@@ -9,19 +9,7 @@ export class ManeuversServiceMock {
 
   constructor(private http: Http) { }
 
-  getManeuver(): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
   get(data: any): Promise<any> {
-    return Promise.resolve("ok");
-  }
-  
-  uploadRecele(file: any, date): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  consignmentFilters(filter): Promise<any> {
     return Promise.resolve("ok");
   }
 
@@ -47,10 +35,6 @@ export class ManeuversServiceMock {
   }
 
   getGroupsConsigment(date: any): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  getByGroup(id: any): Promise<any> {
     return Promise.resolve("ok");
   }
 

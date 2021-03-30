@@ -1,5 +1,4 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
-import { FlowService } from '../../../api/services/sio/flow.service';
 import { isNullOrUndefined } from 'util';
 import { environment } from 'src/environments/environment';
 import Utils from 'src/app/utils/utils';
@@ -9,6 +8,7 @@ import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { Router } from '@angular/router';
+import { ReceleService } from 'src/app/api/services/sio/recele.service';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -27,7 +27,7 @@ export class ReceleDashboardComponent implements OnInit {
   errorFlagPI: boolean = false;
   @Output() dataFlowsForDay = new EventEmitter();
   utilities = new Utilities();
-  constructor(private flowService: FlowService,
+  constructor(private receleService: ReceleService,
     private router: Router,
     private sioAlertService: SioAlertService,
     private signalrRecelePI: SignalrRecelePI,) {
@@ -57,7 +57,7 @@ export class ReceleDashboardComponent implements OnInit {
   }
 
   getReceleForCurrentDay() {
-    this.flowService.getFlowsReceleDashboard({})
+    this.receleService.getFlowsReceleDashboard({})
       .then((data) => {
         this.recommendationsForDay = data;
         this.transformDataReceleForCurrentDay();

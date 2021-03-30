@@ -11,7 +11,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { TooltipComponent, Tooltip, DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { ConsignacionesService } from '../../api/services/sio/consignaciones.service';
 import { ManeuversService } from '../../api/services/sio/maneuvers.service';
-import { AffecttionsService } from '../../api/services/sio/affectations.service';
 import { FlowService } from '../../api/services/sio/flow.service';
 import utils from '../../utils/utils';
 import { TypeValuesService } from '../../api/services/sio/type-values.service';
@@ -22,7 +21,6 @@ import { Blade } from 'src/app/components/blader';
 import { LoadingScreenService } from '../../api/services/sio/loading-screen.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConsignmentFilterModel } from 'src/app/model/ConsignmentFilter.model';
-import { FilterConsignmentComponent } from 'src/app/components/filter-consignment/filter-consignment.component';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { MultiSelectComponent, ComboBoxComponent } from '@syncfusion/ej2-angular-dropdowns';
@@ -42,6 +40,7 @@ import UtilsSecuences from '../../utils/utilsSecuences';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import Utilities from 'src/app/utils/utilities';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+import { ReceleService } from 'src/app/api/services/sio/recele.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -70,7 +69,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   @ViewChild('childtemplateFlagEnd') public childtemplateFlagEnd: any;
   @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
-  @ViewChild(FilterConsignmentComponent) filterConsignment: any;
   @ViewChild('multiselect')
   @ViewChild('comboGroup')
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
@@ -231,9 +229,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     private formBuider: FormBuilder,
     private consignacionesService: ConsignacionesService,
     private maneuversService: ManeuversService,
-    private affecttionsService: AffecttionsService,
     private typeValuesService: TypeValuesService,
     private flowService: FlowService,
+    private receleService: ReceleService,
     private clockService: ClockService,
     private dateTimeServiceEvent: DateTimeServiceEvent,
     private loadingScreenService: LoadingScreenService,
@@ -649,7 +647,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       consignamentConsecutive = this.data.map(item => item.consecutive);
       const today = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
       let period = new Date().getHours() + 1;
-      this.flowService.getRecommendationsByConsignmentByDate(consignamentConsecutive, today, period)
+      this.receleService.getRecommendationsByConsignmentByDate(consignamentConsecutive, today, period)
         .then((consignmentData) => {
           this.consignmentConsecutive = consignmentData;
         })
@@ -1747,7 +1745,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       if (!isNullOrUndefined(workbook.Sheets[day]) && numberWeek[0] === weekNow) {
         fileSelect = JSON.stringify(XLSX.utils.sheet_to_json(workbook.Sheets[day], { blankrows: false }));
         if (!isNullOrUndefined(fileSelect)) {
-          this.maneuversService.uploadRecele(JSON.parse(fileSelect), latestDate).
+          this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             then((result) => {
               if (!isNullOrUndefined(result)) {
                 this.searchConsignments();
@@ -1776,7 +1774,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     reader.readAsBinaryString(file);
   }
   createPiFormulasEvent() {
-    this.maneuversService.createPiFormulas()
+    this.receleService.createPiFormulas()
       .then((data) => {
       })
       .catch((error) => {

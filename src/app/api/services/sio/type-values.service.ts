@@ -15,16 +15,6 @@ export class TypeValuesService {
       .catch(this.handleError);
   }
 
-  getAllTypes(): Promise<any> {
-    return this.http
-      .get('TypeValue/types')
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-  }
-
-  // getTargetByType(TypeId: string)
-
   getbytype(name: any): Promise<any> {
     return this.http
       .get(`typevalue/getbytype/${name}`)
@@ -41,32 +31,6 @@ export class TypeValuesService {
       .catch(this.handleError);
   }
 
-  deleteTypeDependency(id: any): Promise<any> {
-    return this.http
-      .post(`TypeValue/delete/${id}`, id)
-      .toPromise()
-      .then(this.extractDataResponse)
-      .catch(this.handleError);
-  }
-
-  async createTypeValue(TypeValuesModel: TypeValuesModel) {
-   const respuesta = await this.http
-     .post('TypeValue/create', TypeValuesModel)
-     .toPromise()
-     .then(this.extractDataResponse)
-     .catch(this.handleError);
-   return respuesta;
- }
-
- async updateTypeValue(TypeValuesModel: TypeValuesModel, id: any) {
-  const respuesta = await this.http
-    .post(`TypeValue/update/${id}`, TypeValuesModel)
-    .toPromise()
-    .then(this.extractDataResponse)
-    .catch(this.handleError);
-  return respuesta;
-}
-
   getMatrix(): Promise<any> {
     return this.http
       .get('typevalue/getdependencies')
@@ -75,20 +39,17 @@ export class TypeValuesService {
       .catch(this.handleError);
   }
 
-  getCreateDependency(data: any): Promise<any> {
+  getTemplateStatus(statusId: string): Promise<any> {
     return this.http
-      .post('typeValue/createTypeDependency', data)
+      .get(`TypeValue/getTarget/${statusId}`)
       .toPromise()
-      .then(this.extractDataResponse)
+      .then(this.extractArrayData)
       .catch(this.handleError);
   }
 
-  getDeleteDependency(id): Promise<any> {
-    return this.http
-      .post(`typeValue/deleteTypeDependency/${id}`, id)
-      .toPromise()
-      .then(this.extractDataResponse)
-      .catch(this.handleError);
+  private extractArrayData(res: Response) {
+    const body = res.json();
+    return body || [];
   }
 
   private extractData(res: Response) {

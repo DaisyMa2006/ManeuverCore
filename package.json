@@ -10,7 +10,7 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "build:single-spa": "ng build --deploy-url https://mvm-xm-sio-maneuver-dev.azurewebsites.net/",
-    "serve:single-spa": "ng serve --disable-host-check --port 4500 --deploy-url http://localhost:4500 --live-reload false",
+    "serve:single-spa": "ng serve --disable-host-check --port 4503 --deploy-url http://localhost:4503 --live-reload false",
     "test:ci": "ng test --no-watch --code-coverage --no-progress --browsers ChromeHeadlessCI",
     "e2e:ci": "ng e2e --protractor-config=e2e/protractor-ci.conf.js"
   },

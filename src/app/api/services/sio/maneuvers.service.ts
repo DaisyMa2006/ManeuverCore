@@ -7,33 +7,9 @@ export class ManeuversService {
 
   constructor(private http: Http) { }
 
-  getManeuver(): Promise<any> {
-    return this.http
-      .get('maneuver/index')
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-  }
-
   get(data: any): Promise<any> {
     return this.http
       .post('maneuverconsignment/get', data)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-  }
-
-  uploadRecele(file: any, date): Promise<any> {
-    return this.http
-      .post(`RECELE/SetImpact/${date}`, file)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-  }
-
-  consignmentFilters(filter): Promise<any> {
-    return this.http
-      .post('maneuverconsignment/consignmentFilters', filter)
       .toPromise()
       .then(this.extractData)
       .catch(this.handleError);
@@ -80,25 +56,9 @@ export class ManeuversService {
       .catch(this.handleError);
   }
 
-  lockAuthorizationManuallyConsignment(data: any): Promise<any> {
-    return this.http
-      .post(`maneuverconsignment/LockAuthorizationManually`, data)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-  }
-
   getGroupsConsigment(date: any): Promise<any> {
     return this.http
       .get(`maneuverconsignment/getGroups/${date}`)
-      .toPromise()
-      .then(this.extractDataResponse)
-      .catch(this.handleError);
-  }
-
-  getByGroup(id: any): Promise<any> {
-    return this.http
-      .get(`ManeuverConsignment/getbygroup/${id}`)
       .toPromise()
       .then(this.extractDataResponse)
       .catch(this.handleError);
@@ -125,14 +85,6 @@ export class ManeuversService {
       .post(`maneuverconsignment/getRadicados?startDate=${data.startDate}&endDate=${data.endDate}`, {})
       .toPromise()
       .then(this.extractData)
-      .catch(this.handleError);
-  }
-
-  createPiFormulas(): Promise<any> {
-    return this.http
-      .get(`RECELE/createPiFormulas`)
-      .toPromise()
-      .then(res => res)
       .catch(this.handleError);
   }
 

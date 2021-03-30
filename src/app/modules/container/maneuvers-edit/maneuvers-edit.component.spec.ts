@@ -507,8 +507,8 @@ describe('ManeuversEditComponent', () => {
   });
 
   it('should set title', () => {
-    flowServices =  TestBed.get(FlowService);
-    spyOn(flowServices, 'getTemplateStatus').and.returnValue(Promise.resolve(statusMock.slice()));
+    typeValuesService =  TestBed.get(TypeValuesService);
+    spyOn(typeValuesService, 'getTemplateStatus').and.returnValue(Promise.resolve(statusMock.slice()));
     let flows = new FlowsMocks();
     const sectionTimesComponent = jasmine.createSpyObj('SectionTimesComponent', ['setStartDatesInEdit','changeValueDescription','consecutive','setChangeEndDate']);
     component.$sectionTimes = sectionTimesComponent;

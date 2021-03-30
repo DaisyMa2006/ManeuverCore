@@ -25,33 +25,10 @@ export class FlowService {
   getFlowById(id: string): Observable<any> {
     return this.httpClient.get(`flow/${id}`)
   }
-  // getFlowById(id: string): Promise<any> {
-  //   return this.http
-  //     .get(`flow/${id}`)
-  //     .toPromise()
-  //     .then(this.extractDataResponse)
-  //     .catch(this.handleError);
-  // }
-
-  getFlow(IdConsignment: string): Promise<any>{
-    return this.http
-      .get(`flow/${IdConsignment}`)
-      .toPromise()
-      .then(this.extractArrayData)
-      .catch(this.handleError);
-  }
 
   getFlowByIdConsignment(id: string): Promise<any> {
     return this.http
       .get(`flow/getflowbyidconsignment/${id}`)
-      .toPromise()
-      .then(this.extractArrayData)
-      .catch(this.handleError);
-  }
-
-  getAllFlows(): Promise<any> {
-    return this.http
-      .get('Flow')
       .toPromise()
       .then(this.extractArrayData)
       .catch(this.handleError);
@@ -62,31 +39,6 @@ export class FlowService {
       .post('flow/update', flow)
       .toPromise()
       .then(this.extractDataResponse)
-      .catch(this.handleError);
-  }
-
-  updateFlow(flow, idFlow: string): Promise<any> {
-    return this.http
-      .post(`Flow/updatefields/${idFlow}`, flow)
-      .toPromise()
-      .then(this.extractDataResponse)
-      .catch(this.handleError);
-  }
-
-  getConsignment(Consignment: ConsignacionesModel) {
-    let result = this.http
-      .post('consignment/get', Consignment)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-    return result;
-  }
-
-  getTemplateStatus(statusId: string): Promise<any> {
-    return this.http
-      .get(`TypeValue/getTarget/${statusId}`)
-      .toPromise()
-      .then(this.extractArrayData)
       .catch(this.handleError);
   }
 
@@ -105,22 +57,6 @@ export class FlowService {
       .then(this.extractData)
       .catch(this.handleError);
     return result;
-  }
-
-  getFlowsReceleDashboard(data: any): Promise<any> {
-    return this.http
-      .post(`RECELE/GetReceleForDashboard`, data)
-      .toPromise()
-      .then(this.extractArrayData)
-      .catch(this.handleError);
-  }
-
-  getRecommendationsByConsignmentByDate(consignments: any, date: any, period: any): Promise<any> {
-    return this.http
-      .post(`RECELE/GetRecommendationsByConsignmentByDate/${date}/${period}`, consignments)
-      .toPromise()
-      .then(this.extractArrayData)
-      .catch(this.handleError);
   }
   
   getFlowsForDashboard(): Promise<any> {

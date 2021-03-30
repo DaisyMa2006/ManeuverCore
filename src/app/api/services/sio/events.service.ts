@@ -68,13 +68,6 @@ export class EventsService {
     let body = res.json();
     return body ||  [];
   }
-  
-
-  private extractData(res: Response) {
-    let body = res.json()
-    .map((model: EventsModel) => new EventsModel().deserialize(model));
-    return body || {};
-  }
 
   private handleError(error: any): Promise<any> {
       return Promise.reject(error.message || error);

@@ -6,7 +6,6 @@ import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pi
 import { FormBuilder} from '@angular/forms';
 import { ConsignacionesService } from 'src/app/api/services/sio/consignaciones.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
-import { AffecttionsService } from 'src/app/api/services/sio/affectations.service';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
@@ -105,7 +104,6 @@ describe('ManeuversComponent', () => {
         SessionStorageService,
         SignalrRecelePI,
         AuthenticationService,
-        AffecttionsService,
         FormBuilder,
         ClockServiceEvent,
         DatePipe,

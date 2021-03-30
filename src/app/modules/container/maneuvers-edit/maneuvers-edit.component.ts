@@ -700,7 +700,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     });
   }
   statusTemplate(status: any) {
-    this.flowService.getTemplateStatus(status)
+    this.typeValuesService.getTemplateStatus(status)
       .then((data) => {
         this.typeStatus = data;
         this.statusTypeId = (this.flow.statusTypeId == environment.cancelledStatus || this.flow.statusTypeId == environment.validated) ?

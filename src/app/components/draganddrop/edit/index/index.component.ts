@@ -23,7 +23,6 @@ import { Subscription } from 'rxjs';
 import { LockedEditComponent } from '../locked-edit/locked-edit.component';
 import { DraggableContentEditComponent } from '../content/content.component';
 import { DraggableElementsEditComponent } from '../elements/elements.component';
-import { ElementModalComponent } from '../../../element-modal/element-modal.component';
 import { TimeAutomaticComponent } from '../../../time-automatic/time-automatic.component';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { Guid } from "guid-typescript";
@@ -125,7 +124,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   @Output() private onChangeEndDate = new EventEmitter();
   @ViewChild('liactions') $liactions: ElementRef;
-  @ViewChild(ElementModalComponent) $elementModal: ElementModalComponent;
   @ViewChild('associatedTimes') $associatedTimes: TimeAutomaticComponent;
   // @ViewChild(ModalActionTimeComponent) $timeActionModal: ModalActionTimeComponent;
   @ViewChild(ModalEditTimesComponent) $timeActionModal: ModalEditTimesComponent;

@@ -38,7 +38,6 @@ import { ManeuversService } from './api/services/sio/maneuvers.service';
 import { AuthenticationService } from './auth/authentication.service';
 import { GeneralService } from './api/services/sio/general.service';
 import { ElementsService } from '../app/api/services/sio/elements.service';
-import { AffecttionsService } from '../app/api/services/sio/affectations.service';
 import { SignalRService } from './events/signalr.service';
 import { SignalrRecelePI } from './events/signalrRecelePI.service';
 import { FlowService } from './api/services/sio/flow.service';
@@ -52,8 +51,6 @@ import { ElementPartnerControllerService } from './db/controller/elementpartner.
 import { ClockService } from './api/services/sio/clock.service';
 import { SessionStorageService } from './api/services/session-storage.service';
 import { TypicalFlowService } from './api/services/sio/typical-flow.service';
-import { VoltageControlElementService } from './api/services/sio/voltage-control-element.service';
-import { VoltageService } from './api/services/sio/voltage.service';
 import { ActionsServiceEvent } from './events/actions.service.Event';
 import { MasterListServiceEvent } from './events/masterList.service.Event';
 import { FlowServiceEvent } from './events/flow.service.Event';
@@ -63,13 +60,10 @@ import { FlowSelectableElementService } from './api/services/sio/flowSelectableE
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { MessageComponent } from './components/message/message.component';
-import { FilterConsignmentComponent } from './components/filter-consignment/filter-consignment.component';
 import { ElementsComponent } from './components/elements/elements.component';
 import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 import { DateComponent } from './components/date/date.component';
-import { SwitchButtonComponent } from './components/switch-button/switch-button.component';
 import { ComboboxComponent } from './components/combobox/combobox.component';
-import { ReactiveComboboxComponent } from './components/combobox.reactive/combobox.reactive.component';
 import { ClockComponent } from './components/clock/clock.component';
 import { LoadingScreenInterceptor } from './utils/loading-interceptor';
 import { AdditionalFieldsEditComponent } from './components/draganddrop/edit/additional-fields-edit/additional-fields-edit.component';
@@ -105,7 +99,6 @@ import { DlDateTimeDateModule, DlDateTimePickerModule, DlDateTimeInputModule } f
 
 /******** modules *************/
 import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
-import { ContainerComponent } from './components/container/container.component';
 import { CheckBoxModule } from '@syncfusion/ej2-angular-buttons';
 import { SidebarModule } from '@syncfusion/ej2-angular-navigations';
 import { DialogModule } from '@syncfusion/ej2-angular-popups';
@@ -126,27 +119,11 @@ import { DraggableFooterErrorsEditComponent } from './components/draganddrop/edi
 import { DraggableFooterOptionEditComponent } from './components/draganddrop/edit/option/option.component';
 import { DraggableElementsEditComponent } from './components/draganddrop/edit/elements/elements.component';
 import { TimeAutomaticComponent } from './components/time-automatic/time-automatic.component';
-import { TypesMasterComponent } from './modules/masters/types-master/types-master.component';
 import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
-import { TrasitionMatrizComponent } from './modules/trasition-matriz/edit-matrix/trasition-matriz.component';
 import { HistoricalComponent } from './components/historical/historical.component';
 import { TypicalComponent } from './components/typical/typical.component';
 import { SubsystemComponent } from './components/subsystem/subsystem.component';
-import { ElementModalComponent } from './components/element-modal/element-modal.component';
-import { ElementsVoltageComponent } from './components/draganddrop/voltage/elements/elements.component';
-import { RecommendedVoltageComponent } from './components/draganddrop/voltage/recommended/recommended.component';
-import { PanelVoltageComponent } from './components/draganddrop/voltage/panel/panel.component';
-import { IndexVoltageComponent } from './components/draganddrop/voltage/index/index.component';
-import { VoltageComponent } from './modules/voltage/voltage.component';
-import { ActionsPanelComponent } from './components/draganddrop/voltage/actions-panel/actions-panel.component';
-import { IndexComponent } from './components/draganddrop/voltage/action/index/index.component';
-import { BodyComponent } from './components/draganddrop/voltage/action/body/body.component';
-import { ErrorComponent } from './components/draganddrop/voltage/action/error/error.component';
-import { OptionComponent } from './components/draganddrop/voltage/action/option/option.component';
-import { TypesComponent } from './modules/masters/types/types.component';
-import { ManagetypeComponent } from './components/master-list-matrix/managetype/managetype.component';
 import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
-import { CreateMatrixComponent } from './modules/trasition-matriz/create-matrix/create-matrix.component';
 import { MenuComponent } from './modules/menu/menu.component';
 import { DateInputsModule } from '@progress/kendo-angular-dateinputs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -154,33 +131,21 @@ import { AssetUrlPipe } from './asset-url.pipe';
 import 'jquery-ui-dist/jquery-ui';
 import 'bootstrap';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
-import { ManeuversActionsComponent } from './modules/maneuvers-actions/maneuvers-actions.component';
 import {ManeuversDashboardComponent} from './components/dashboard/maneuvers/maneuvers.component';
 import { SectionTimesComponent } from './components/draganddrop/section-times/section-times.component';
 import { ConsignmentGroupGridComponent } from './components/draganddrop/consignment-group-grid/consignment-group-grid.component';
 import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
 import { DropdownlistComponent } from './components/dropdownlist/dropdownlist.component';
 import { ActionsDashboardComponent } from './components/dashboard/actions-dashboard/actions-dashboard.component';
-import { AdditionalFieldsActionsComponent } from './components/additional-fields-actions/additional-fields-actions.component';
 import {DragDropModule} from '@angular/cdk/drag-drop';
-import { CreateActionHistoricalComponent } from './components/create-action-historical/create-action-historical.component';
 import { ReceleDashboardComponent } from './components/dashboard/recele-dashboard/recele-dashboard.component';
-import { MasterListComponent } from './modules/master-list/master-list.component';
-import { CausePanelMatrixComponent } from './components/master-list-matrix/cause-panel-matrix/cause-panel-matrix.component';
-import { ActionCauseMatrixComponent } from './components/master-list-matrix/action-cause-matrix/action-cause-matrix.component';
 import { ModalFlowsComponent } from './components/modal-flows/modal-flows.component';
-import { ElementDetailedCauseComponent } from './components/master-list-matrix/element-detailed-cause-matrix/element-detailed-cause.component';
-import { DetailedCauseSystemMatrixComponent } from './components/master-list-matrix/detailed-cause-system-matrix/detailed-cause-system-matrix.component';
 import { AdditionalFieldsConsignmentComponent } from './components/additional-fields-consignment/additional-fields-consignment.component';
 import { AdditionalFieldsSettledComponent } from './components/additional-fields-settled/additional-fields-settled.component';
 import { ModalEditTimesComponent } from './components/draganddrop/modal-edit-times/modal-edit-times.component';
-import { ReceleReportsComponent } from './modules/recele/recele-reports/recele-reports.component';
-import { ReceleContentComponent } from './modules/recele/recele-content/recele-content.component';
-import { ReceleTableComponent } from './modules/recele/recele-content/recele-table/recele-table.component';
 import { CreateEventModalComponent } from './components/create-event-modal/create-event-modal.component';
-import { ReceleEditComponent } from './modules/recele/recele-content/recele-table/recele-edit/recele-edit.component';
 import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuver.component';
-import { ReceleOperationalEditComponent } from './modules/recele/recele-content/recele-operational-edit/recele-operational-edit.component';
+
 
 @NgModule({
   declarations: [
@@ -188,12 +153,9 @@ import { ReceleOperationalEditComponent } from './modules/recele/recele-content/
     NavbarComponent,
     SidebarComponent,
     MessageComponent,
-    FilterConsignmentComponent,
     ElementsComponent,
     DateComponent,
     ComboboxComponent,
-    ReactiveComboboxComponent,
-    SwitchButtonComponent,
     DatetimeComponent,
     ClockComponent,
     EmptyRouteComponent,
@@ -218,7 +180,6 @@ import { ReceleOperationalEditComponent } from './modules/recele/recele-content/
 
     // modules:business rules
     ManeuversComponent,
-    ContainerComponent,
     ConnecteduserComponent,
     DraggableEditComponent,
     DraggableContentEditComponent,
@@ -227,32 +188,15 @@ import { ReceleOperationalEditComponent } from './modules/recele/recele-content/
     DraggableFooterOptionEditComponent,
     DraggableElementsEditComponent,
     TimeAutomaticComponent,
-    TypesMasterComponent,
     TypicalFlowsComponent,
-    TrasitionMatrizComponent,
     EventsManeuversComponent,
     HistoricalComponent,
     TypicalComponent,
     SubsystemComponent,
-    ElementModalComponent,
-    ElementsVoltageComponent,
-    RecommendedVoltageComponent,
-    PanelVoltageComponent,
-    IndexVoltageComponent,
-    VoltageComponent,
-    ActionsPanelComponent,
-    IndexComponent,
-    BodyComponent,
-    ErrorComponent,
-    OptionComponent,
-    TypesComponent,
-    ManagetypeComponent,
     AdditionalFieldsEditComponent,
-    CreateMatrixComponent,
     MenuComponent,
     AssetUrlPipe,
     LockedEditComponent,
-    ManeuversActionsComponent,
     DashboardComponent,
     ManeuversDashboardComponent,
     SectionTimesComponent,
@@ -260,26 +204,14 @@ import { ReceleOperationalEditComponent } from './modules/recele/recele-content/
     ManeuversEditComponent,
     DropdownlistComponent,
     ActionsDashboardComponent,
-    AdditionalFieldsActionsComponent,
-    CreateActionHistoricalComponent,
     ReceleDashboardComponent,
-    MasterListComponent,
-    CausePanelMatrixComponent,
-    ActionCauseMatrixComponent,
     ModalFlowsComponent,
-    ElementDetailedCauseComponent,
-    DetailedCauseSystemMatrixComponent,
     AdditionalFieldsConsignmentComponent,
     AdditionalFieldsSettledComponent,
     ModalEditTimesComponent,
     LoadingScreenComponent,
-    ReceleReportsComponent,
-    ReceleContentComponent,
-    ReceleTableComponent,
     CreateEventModalComponent,
-    ReceleEditComponent,
     CloneManeuverComponent,
-    ReceleOperationalEditComponent
   ],
   entryComponents: [
     MessageComponent
@@ -342,7 +274,7 @@ import { ReceleOperationalEditComponent } from './modules/recele/recele-content/
     LoadingScreenComponent
   ],
   providers: [
-    { provide: APP_BASE_HREF, useValue: '/maniobras' },
+    { provide: APP_BASE_HREF, useValue: '/maneuverCore' },
     { provide: RequestOptions, useClass: CustomRequestOptions },
     LocalStorageService,
     AuthenticationService,
@@ -352,7 +284,6 @@ import { ReceleOperationalEditComponent } from './modules/recele/recele-content/
     ElementActionTypeService,
     TypeValuesService,
     ManeuversService,
-    AffecttionsService,
     TranslationServiceEvent,
     ActivosServiceEvent,
     ErrorServiceEvent,
@@ -391,8 +322,6 @@ import { ReceleOperationalEditComponent } from './modules/recele/recele-content/
       multi: true
     },
     SessionStorageService,
-    VoltageControlElementService,
-    VoltageService,
     FlowSelectableElementService
   ],
   bootstrap: [AppComponent],
