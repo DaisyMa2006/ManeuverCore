@@ -1,0 +1,52 @@
+import { isNullOrUndefined } from 'util';
+import { SioNotification } from '../shared/interface/notification.interface';
+import Utils from './utils';
+
+export default class convertString {
+
+    lowerCaseFirstLetter = (stringValue) => {
+        if (typeof stringValue !== 'string') return ''
+        return stringValue.charAt(0).toLowerCase() + stringValue.slice(1)
+    }
+
+    functionOrderAction(array: Array<any>) {
+        array.sort(function (a, b) {
+            if (a.name.toLowerCase() > b.name.toLowerCase()) {
+                return 1;
+            }
+            if (a.name.toLowerCase() > b.name.toLowerCase()) {
+                return -1;
+            }
+            // a must be equal to b
+            return 0;
+        });
+        return array;
+    }
+    parseMessageServerInMessageUser(error) {
+        let message
+        switch (error.status) {
+            case 400:
+                message = "Se ha producido un error en el servicio, refresque la página y vuelva a intentarlo.";
+                break;
+            case 404:
+                message = "La dirección " + error.url + " no fue encontrada.";
+                break;
+            case 429:
+                message = "Se han realizado múltiples peticiones, espere un momento y vuelva a intentarlo.";
+                break;
+            case 500:
+                message = (!isNullOrUndefined(error.error.userMessage) &&  error.error.userMessage != '') ? "Error en el servidor. " + error.error.userMessage : "Error en el servidor." ;
+                break;
+            case 502:
+                message = "Para la dirección " + error.url + " no hubo una respuesta del servidor.";
+                break;
+            case 503:
+                message = "El servidor no está disponible en este momento. Vuelve a intentarlo más tarde. ";
+                break;
+            default:
+                message = error;
+                break;
+        }
+        return message;
+    }
+}

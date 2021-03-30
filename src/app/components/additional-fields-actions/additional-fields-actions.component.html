@@ -1,0 +1,50 @@
+<div *ngIf="actionList != undefined">
+    <div class="row">
+        <div *ngFor="let item of actionList[3]; trackBy: trackList" class="col-md-3">
+            <span class="label" id="listFields" for="field1">{{item[1]}}</span><br>
+            <div class="row">
+                <div class="col-md-10 padding-right">
+                    <dropdownlist #combobox id="{{item[1] | replace:' ':'' | removeAccent}}" [data]="item[0][0]"
+                        [text]="'Seleccione una opción'" (valueChange)="valueChangeList($event, item[1])" [value]="'value'"
+                        [description]="'description'" [defaultValue]="item[0][1]" [enableClear]="false">
+                    </dropdownlist>
+                </div>
+                <div class="col-md-2 padding-search-button pointer" *ngIf="item[1]=='Consignación'" (click)="openModalConsignments(action)">
+                    <ejs-tooltip #tooltip content="Buscar">
+                        <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
+                    </ejs-tooltip>
+                </div>
+            </div>
+        </div>
+        <div *ngFor="let item of actionList[0]; trackBy: trackList" class="col-md-3">
+            <label id="dateField" for="field1" class="fieldHeading hide-div">{{item.description}}:</label>
+            <date id="dateField" (valueChange)="valueChangeDate($event, item.description)"></date>
+        </div>
+
+        <div *ngFor="let item of actionList[2]; trackBy: trackTextData" class="col-md-3">
+            <span class="label fieldHeading hide-div" id="textField" for="textField">{{item[0].label}}</span><br>
+            <div class="row">
+                <div class="col-md-10 padding-right">
+                    <input class="e-input" maxlength="20" type="text" id="{{item[0].description | replace:' ':'' | removeAccent}}"
+                        value="{{item[1]}}" (change)="valueChangeText($event, item[0].description)"  maxlength="500"/>
+                </div>
+                <div class="col-md-2 padding-search-button pointer" *ngIf="item[0].label == 'Radicado'" (click)="openModalSettled(action)">
+                    <ejs-tooltip #tooltip content="Busqueda por fechas">
+                        <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
+                    </ejs-tooltip>
+                </div>
+            </div>
+        </div>
+
+        <div *ngFor="let item of actionList[1]; trackBy: trackNumber" class="col-md-3">
+            <span class="label fieldHeading hide-div" id="numberField{{action.position}}"
+                for="field1">{{item[0].label}}</span><br>
+            <ejs-numerictextbox #numericTextBox
+                id="{{item[0].label | ReplaceCharacteres: '[%]':'' | replace :' ':'' |  removeAccent}}"
+                [showSpinButton]='false' validateDecimalOnType='true' value='{{item[1]}}'
+                [decimals]='numberFieldProperties.decimals' strictMode="numberFieldProperties.strictMode"
+                [max]="numberFieldProperties.max" [min]="numberFieldProperties.min"
+                (blur)='valueChangeNumber($event, item[0])'></ejs-numerictextbox>
+        </div>
+    </div>
+</div>

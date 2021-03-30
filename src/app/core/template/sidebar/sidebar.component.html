@@ -1,0 +1,34 @@
+<ejs-sidebar id="default-sidebar" #sidebar [showBackdrop]="showBackdrop" [type]='type'
+  [closeOnDocumentClick]='closeOnDocumentClick' (created)="onCreate($event)">
+  <div class="sidebar-content" *ngIf="createSidebar">
+    <div class="title xm-brand">
+      <button type="button" class="btn float-right close" (click)="closeClick()">x</button>
+      <a class="navbar-brand xm-icon-brand" href="#">
+        <img [src]="urlItem.xm" class="icon-xm" alt=""/>
+      </a>
+    </div>
+    <div class="main-menu mt-2">
+      <ejs-treeview id="template" #tree [fields]="field" [expandOn]="'Click'" (nodeSelecting)='onSelectTree($event)'
+        (created)="onCreateTree($event)">
+        <!-- Template to render tree node -->
+        <ng-template #nodeTemplate let-data="">
+          <a class="e-custom" href="#">
+            <img [class]="data.icon" [src]="data.image" aria-hidden="true" *ngIf="data.image != undefined" alt="">
+            <span>{{ data.name }}</span>
+          </a>
+        </ng-template>
+      </ejs-treeview>
+      <div class="sidebar-footer">
+        <div class="user-info user-item">
+          <a class="e-custom" href="#">
+            <em class="fa fa-power-off user-item" aria-hidden="true"></em>
+            <span class="ml-1 user-item" (click)="logout()">Cerrar sesión</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</ejs-sidebar>
+<div>
+  <app-navbar (toggleClick)="toggleClick()"></app-navbar>
+</div>

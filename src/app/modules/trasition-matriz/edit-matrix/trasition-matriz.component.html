@@ -1,0 +1,108 @@
+<div class="sio-container">
+    <h1 class="title">{{valueType}}</h1>
+    <div class="row">
+        <div class = 'col-lg-3'>
+            <div class="card sio-card">
+                <div class="sio-card-header">
+                    <h3 class="title my-2"><span>{{titleCard}}</span></h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <input type="search" class="form-control" placeholder="Buscar Acción" (change)="onchagefilterAction($event)" maxlength="100">
+                            <ul class="list-group" style="height: 400px; overflow-y: scroll">
+                                <li *ngFor="let action of allAction; let posicion=index" class="list-group-item" style="height: 100%; padding: 1.1rem;">
+                                    <ejs-tooltip [content]="action.nuevapropiedad == true ? 'Eliminar item de la matriz' : 'Agregar item a la matriz'" style="vertical-align: middle;">
+                                        <ejs-checkbox #checkbox label="{{action.value}}"
+                                            [checked]="action !=null && action.nuevapropiedad != null && action.nuevapropiedad == true && action.checkPropertie == false
+                                            || action !=null && action.checkPropertie != null && action.checkPropertie == true && action.nuevapropiedad == false"
+                                            (change)="onchangeCheckAction(action.value, $event)" style="vertical-align: middle;"></ejs-checkbox>
+                                    </ejs-tooltip> 
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class = 'col-lg-9'>
+            <div class="card sio-card">
+                <div class="sio-card-header">
+                    <h3 class="title my-2"><span>Matriz De Transición</span></h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-striped table-sm table-hover" aria-describedby="Matriz de transición"
+                        [ngClass]="changeClass ? 'd-block': ''">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="align-middle">Instrucciones hacia adelante</th>
+                                <th scope="col" *ngFor="let actionName of columnsTable" class="align-middle">
+                                    {{actionName.value}}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let rowMatrix of transitionMatriz; let fila=index">
+                                <td *ngFor="let column of rowMatrix; let indice=index" class="align-middle">
+                                    <div *ngIf="indice == 0">
+                                        <strong>{{column}}</strong>
+                                    </div>
+                                    <div *ngIf="column != 'pintar' && indice != 0 && column != 'pintarTrue'">
+                                        <ejs-tooltip [content]="column == true ? 'Eliminar transición' : 'Crear transición'">
+                                            <ejs-checkbox [checked]="column == true"
+                                                (change)="onchageCheckMatrix(fila, indice)"></ejs-checkbox>
+                                        </ejs-tooltip>
+                                    </div>
+                                    <div *ngIf="column == 'pintar' || column == 'pintarTrue' && indice != 0" class="bg-secondary">
+                                        <ejs-tooltip [content]="column == 'pintarTrue' ? 'Eliminar transición' : 'Crear transición'">
+                                            <ejs-checkbox [checked]="column == 'pintarTrue'"
+                                                (change)="onchageCheckMatrix(fila, indice)"></ejs-checkbox>
+                                        </ejs-tooltip>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div id="divMatrix">
+                        <button type="button" class="btn sio-btn-primary" (click)="exportToExcel()" [disabled]="transitionMatriz == null || transitionMatriz == ''">Exportar Excel</button>
+                        <a  routerLink="/create-matrix" class="btn sio-btn-primary" 
+                        *ngIf="idMatrix !== null && idMatrix !== undefined && idMatrix !== ''">Regresar</a>
+                    </div>
+                    <table #table class="table table-bordered table-striped table-sm table-hover" style="height: 250px;" hidden="true" aria-describedby="table to export">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="align-middle">Instrucciones hacia adelante</th>
+                                <th scope="col" *ngFor="let actionName of columnsTable" class="align-middle">
+                                    {{actionName.value}}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let rowMatrix of transitionMatriz; let fila=index">
+                                <td *ngFor="let column of rowMatrix; let indice=index" class="align-middle">
+                                    <div *ngIf="indice == 0">
+                                        <strong>{{column}}</strong>
+                                    </div>
+                                    <div *ngIf="column != 'pintar' && indice != 0">
+                                        <strong *ngIf="column == true || column == 'pintarTrue'">X</strong>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="control-section">
+    <ejs-dialog #modalConfirmDeleteAction [buttons]='confirmDlgButtons' [header]='tittleNotification'
+        [height]='heightModal' [width]='widthModal' [animationSettings]='animationSettings'
+        [showCloseIcon]='showCloseIcon' [visible]='false' [isModal]='isModal'>
+        <ng-template #content>
+            <div class="form-group col-sm-12">
+                <span>¿Desea guardar los cambios realizados?</span>
+            </div>
+        </ng-template>
+    </ejs-dialog>
+</div>

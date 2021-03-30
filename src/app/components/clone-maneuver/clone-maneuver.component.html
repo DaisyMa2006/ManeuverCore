@@ -1,0 +1,55 @@
+<div class="modal fade bd-example-modal-xl" id="cloneManeuversId" 
+    role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modalHeaderModify">
+                <h1 class="title">Clonar Secuencias de Maniobra</h1>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="clearForm()">
+                    <span class="colorButtonClose" aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+              <div class="row m-0">
+                <div class="col-md-4">
+                    <label class="titleModalClone m-0">Fechas de Clonación</label>
+                    <kendo-calendar #calendar [(value)]="dateValue" *ngIf="modalShow" [min]="min" [max]="max" (valueChange)="valueChangeDate($event)" (click)="dateClick()"></kendo-calendar>
+
+                    <div class=" mx-0 p-2 my-2 container-info sio-card-dark card" *ngIf="datesToShow.length > 0">
+                        <div class="row rowHeight" *ngFor="let dateClone of datesToShow">
+                            <div class="col-md-6">
+                                <div class="pl-2 pr-2 bd-highlight text-info-detalle">{{dateClone.dateLeft}}</div>
+                            </div>
+                            <div class="col-md-6" *ngIf="dateClone.dateRight != undefined">
+                                <div class="pl-2 pr-2 bd-highlight text-info-detalle">{{dateClone.dateRight}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                  <label class="titleModalClone m-0">Secuencias de Maniobra</label>
+                  <ejs-grid #gridClone [dataSource]='maneuversToClone' [allowPaging]="false" [enableHover]="false"
+                      [allowSelection]="true" (actionBegin)=begin($event) [filterSettings]='filterSettings' 
+                      [allowFiltering]="true" [selectionSettings]='selectionSettings' [height]='height.cloneGrid'>
+                      <e-columns>
+                          <e-column field=''  headerText='' width='20' textAlign='Center'  [allowFiltering]='false'>
+                              <ng-template #template let-maneuver>
+                                    <ejs-checkbox (change)="onchangeCheckClone(maneuver)"></ejs-checkbox>
+                              </ng-template>
+                          </e-column>
+                          <e-column field='consecutive' headerText='Consecutivo' width='50'></e-column>
+                          <e-column field='flowStatusName' headerText='Estado' width='40'></e-column>
+                          <e-column field='description' headerText='Descripción' width='140'></e-column>
+                      </e-columns>
+                  </ejs-grid>
+                </div>
+              </div>
+            </div>
+            <div class="modalFooterModify">
+                <button type="button" class="btn sio-btn-secondary pointer" (click)="clearForm()" data-dismiss="modal">Cancelar</button>
+                <button type="button" (click)="cloneManeversByDates()" class="btn sio-btn-primary pointer" 
+                        [ngClass]="(datesForClone.length > 0 && flowsToClone.length > 0) ? '' : 'disabledAll'" 
+                        data-dismiss="modal">Clonar</button>
+            </div>
+        </div>
+    </div>
+</div>

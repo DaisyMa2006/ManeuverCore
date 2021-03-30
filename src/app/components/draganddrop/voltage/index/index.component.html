@@ -1,0 +1,39 @@
+<actions-panel-voltage (changeCreateAction)="valueChangeCreateAction($event)" [validated]="validated"></actions-panel-voltage>
+<div class="row m-0">
+  <div class="col-md-7" id="panel-voltage">
+    <panel-voltage #panelvoltage [actions]="actions" [elements]="elements" [transitions]="transitions" [validated]="validated"
+      (changeElement)="valueChangeElement($event)"
+      (changeTransition)="valueChangeTransition($event)"
+      (changeInstructionTime)="valueChangeInstructionTime($event)"
+      (changeInstructionTimeChecked)="valueChangeInstructionTimeChecked($event)"
+      (changeOccurrenceTime)="valueChangeOccurrenceTime($event)"
+      (changeConfirmationTime)="valueChangeConfirmationTime($event)"
+      (onDeleteAction)="deleteAction($event)"
+      (changeTimeAction)="valueChangeTimeAction($event)"
+      (cloneAction)="valueCloneAction($event)"
+      (changeActions)="changeActionsEvent($event)">
+  </panel-voltage>
+  </div>
+    <div class="col-md-5 card pt-2 sio-grid-12">
+    <ejs-tab class="e-fill">
+        <e-tabitems>
+            <e-tabitem *ngIf="validated.CV_VER_EQUIPOS_DISPONIBLES">
+                <ng-template #headerText>
+                    <div>Equipos disponibles</div>
+                </ng-template>
+                <ng-template #content>
+                    <elements-voltage [elements]="elements" [validated]="validated"></elements-voltage> 
+                </ng-template>
+            </e-tabitem>
+            <e-tabitem *ngIf="validated.CV_VER_ACCIONES_RECOMENDADAS">
+                <ng-template #headerText>
+                    <div>Acciones recomendadas</div>
+                </ng-template>
+                <ng-template #content>
+                    <recommended-voltaje (setRecommended)="setRecommended($event)" [validated]="validated"></recommended-voltaje>  
+                </ng-template>
+            </e-tabitem>
+        </e-tabitems>
+    </ejs-tab>  
+  </div>
+</div>

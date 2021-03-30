@@ -1,0 +1,70 @@
+.em-2{
+    size: 1.5em;
+  }
+  
+  span{
+    height: 2vh;
+  }
+  
+  i{
+    padding-left: 0.2em;
+    padding-right: 0.2em;
+    -webkit-text-fill-color: white;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #440099;
+  }
+  
+  .fa-user-circle-o {
+    -webkit-text-fill-color: green;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #440099;
+  }
+  
+  .size-icon{
+    font-size: 3.5vh;
+  }
+  span strong{
+    position: absolute;
+    top:0.5em;
+    right: 10em;
+  }
+  
+  .up{
+    position: absolute;
+    top:-0.7em;
+    right: 10em;
+    color:#440099;
+  }
+  
+  .vl {
+    position: relative;
+    border-left: 1px solid #8f9192;
+    height: 4em !important;
+    padding-left: 0.2em;
+    padding-right: 0.2em;
+    margin-right: 0.2em;
+    margin-left: 0.2em;
+  }
+  
+  img{
+    width: auto !important;
+    height: 14px !important;
+  }
+  
+  .pointer{
+    cursor: pointer;
+  }
+  .icon-volt{
+    margin-right: 10px !important;
+    display: flex !important;
+    flex-direction: row !important;
+  }
+  .disable{
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .marginRight {
+    margin-right: 1rem;
+  }
+  

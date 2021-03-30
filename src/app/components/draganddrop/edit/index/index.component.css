@@ -1,0 +1,308 @@
+  ul{
+    padding-left: 0px;
+    }
+    
+    ul li{
+        background-color:#fff;
+        margin: 0 0 0px 0;
+        list-style:none;
+    }
+        
+    img{
+        position: relative;
+        margin-right: 5px;
+    }
+    
+    .scroll-actions{
+        overflow-y: auto;
+        background-image: url('../../../../../assets/img/iconos/empty-sheet-consignaciones.png');
+        background-repeat: no-repeat;
+        background-size: auto;
+        background-position-x: center;
+        background-position-y: center;
+        position: absolute;
+        top: 30px;
+        bottom: 0;
+        left: 15px;
+        right: 15px;
+    }
+
+    .h-95{
+        height: 650px !important;
+    }
+    .h-95-event{
+        height: 800px !important;
+    }
+    .angle{
+        position: relative;
+        top:4px;
+        padding-left: 5px;
+    }
+    
+    #element{
+        width: 20em;
+    }
+    
+    div.size{
+       padding-right: 0.4em;
+    }
+    
+    .fa-check{
+        color: #949494
+    }
+    
+    .icon-size{
+        padding-left: 0.2em;
+        padding-right: 0.2em;
+        -webkit-text-fill-color:#ede6f5;
+        -webkit-text-stroke-width: 1px;
+        -webkit-text-stroke-color: #440099;
+        font-size: 3vh;
+    }    
+    
+    .rotate {
+        transform: rotate(-180deg);
+      } 
+    
+      .hidden-collpase-body{
+        display: none
+      }
+
+    .islocked-class {    
+    border: 2px solid #a10000d7 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 0px 10px rgba(117, 120, 123, 0.20), 0 0 10px rgba(117, 120, 123, 0.20) !important;
+    margin-bottom: 10px;
+}
+    
+      .disabledAll{
+        pointer-events: none;
+        opacity: 0.8; 
+    }
+    
+    #scheduled{
+        padding-left: 2em;
+    }
+    #action{
+        padding-left: 2em;
+    }
+    #element{
+        padding-left: 3em;
+    }
+    #element-type{
+        width: 100px;
+        padding-left: 0.5em;
+    }
+    #instruction{
+        padding-left: 0.5em;
+    }
+    #occurrence{
+        padding-left: 0.5em;
+    }
+    #confirmation{
+        padding-left: 0.5em;
+    }
+    #associated-element{
+        padding-left: 12em;
+    }
+    
+    #add-element{
+        position: relative;
+        /* top:-10px; */
+        padding-right: 0.2em;
+    }
+    
+    #add-element span.text{
+        color:#440099;
+        padding-left: 1.9em;
+    }
+    
+    .circle {
+        position: absolute;
+        height: 23px;
+        width: 23px;
+        text-align: center;
+        border:2px solid #6c757d;
+        border-radius: 100%;
+        background: #440099  !important;
+        color: #fff;
+      }
+    
+      .pointer{
+        cursor: pointer;
+      }
+
+      .delete{
+        text-align: center;
+    }
+    
+    .delete p.color{
+        color:red;
+    }
+    
+    .disable-actions{
+        pointer-events: none;
+        opacity: 0.8;
+      }
+
+      
+.selectionPositionAction{
+    border: 1px solid #0097fbd7;
+    border-radius: 15px !important;
+    box-shadow: 0 0px 10px rgba(117, 120, 123, 0.20), 0 0 10px rgba(117, 120, 123, 0.20) !important;
+    /* margin-bottom: 10px; */
+  }
+  
+  li.selected {    
+    border: 1px solid #0097fbd7;
+  border-radius: 15px !important;
+  box-shadow: 0 0px 10px rgba(117, 120, 123, 0.20), 0 0 10px rgba(117, 120, 123, 0.20) !important;
+  margin-bottom: 10px;
+}
+/* Row general de tabla de acciones*/
+.panel-row {
+    padding-left: 35px;
+    padding-top: 5px;
+}
+/* col entre columnas para pantalla objetivo */
+@media screen and (max-width: 1680px) {
+    .h-95{
+        height: 425px !important;
+    }
+    .h-95-event{
+        height: 540px !important;
+    }
+}
+
+.cdk-drag-preview {
+    box-sizing: border-box;
+    border-radius: 4px;
+    box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+                0 8px 10px 1px rgba(0, 0, 0, 0.14),
+                0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  }
+  
+.cdk-drag-placeholder {
+    opacity: 0;
+}
+
+.cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.chipModify{
+    background-color: rgba(242, 242, 243, 1);
+    Color:  #666666;
+    font-size: 11px;
+    font-weight: bolder;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(174, 174, 174, 1);
+    border-radius: 10px;
+    float: left;
+    height: 43px;
+    max-width: 130px;
+    display: flex;
+    align-items: center;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 4px;
+    padding-right: 4px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    margin-left: 5px;
+    margin-right: 5px;
+    /* padding: 5px;
+    margin: 5px; */
+}
+
+.list-group-horizontal-lg .list-group-item:last-child {
+    margin-right: 10px;
+    margin-left: 10px;
+    border-top-right-radius: .25rem;
+    border-bottom-right-radius: .25rem;
+    border-bottom-left-radius: 0;
+    text-align: center;
+}
+
+.ulPadding{
+    padding-left: 20px;
+}
+
+.list-group-item{
+    /* padding:0px; */
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 0px;
+    padding-right: 0px;
+    background-color: rgba(242, 242, 243, 1) !important;
+    border: 0px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.chipModify.active{
+    background-color: rgba(233, 233, 233, 1);
+}
+
+.list-group-item.active{
+    Color:  #666666;
+    background-color: rgba(233, 233, 233, 1) !important;
+}
+
+.overlapDivElements{
+    position:absolute; 
+    padding-top: 30px;
+    width: 362px;
+    right: 30px;
+}
+
+.overlapDivElementsBody {
+    max-height: 300px;
+    margin: 0;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.zindexCardElements{
+    z-index:3;
+    width: 362px;
+}
+
+.titleModify{
+    font-weight: bolder;
+    font-size: 14px;
+    color: #333333;
+}
+
+.colorButtonClose {
+    color: #440099;
+}
+
+.col-xl-1-tipo{
+    flex: 0 0 8.333333%;
+    max-width: 3.333333%;
+    padding-left: 10px;
+}
+.col-xl-1-times {
+    flex: 0 0 8.333333%;
+    max-width: 8.333333%;
+    padding-left: 5px;
+}
+.col-md-1-special{
+    flex: 0 0 8.333333%;
+    max-width: 3.333333%;
+}
+.col-md-2-special {
+    flex: 0 0 16.666667%;
+    max-width: 14.666667%;
+}
+.col-md-2-min {
+    flex: 0 0 16.666667%;
+    max-width: 13.666667%;
+    padding-left: 15px;
+}
+.col-md-2-extra {
+    flex: 0 0 18.666667%;
+    max-width: 18.666667%;
+}

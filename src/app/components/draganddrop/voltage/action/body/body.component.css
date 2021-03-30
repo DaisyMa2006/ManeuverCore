@@ -1,0 +1,100 @@
+/* date-two{ */
+    /* position: relative; */
+    /* width: 85px ;
+} */
+ 
+.margin-top{
+    margin-top: 4px;
+}
+
+#icon-element{
+    position: relative;
+    margin-right: 10px;
+}
+/* 
+span{
+    position: relative;
+    bottom: -1.5em;
+    margin-right: 10px;
+} */
+
+span i{
+    position: absolute;
+    top:4px;
+    right: 4px;
+    /* padding-left: 5px; */
+}
+
+#transition{
+    width: 10em;
+}
+
+#element{
+    width: 18em;
+}
+
+div.size{
+    width: 130px;
+   padding-right: 0.4em;
+}
+.card-body{
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+
+.fa-check{
+    color: #949494
+}
+
+.icon-size{
+    padding-left: 0.2em;
+    padding-right: 0.2em;
+    -webkit-text-fill-color:#ede6f5;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #440099;
+    font-size: 2.5vh;
+}
+
+
+.rotate {
+    transform: rotate(-180deg);
+  } 
+
+  .hidden-collpase-body{
+    display: none
+  }
+
+
+.padding-occurrenceTime{
+    padding-left: 8em;
+}
+
+
+.disable-time{
+    pointer-events: none;
+    opacity: 0.4;
+  }
+.disable-funtion{
+    pointer-events: none;
+  }
+
+.pointer{
+    cursor: pointer;
+}
+.pointer img{
+    margin-left: 3px;
+}
+.hidden-element{
+    visibility: hidden; 
+}
+
+.divSpanElementActions {
+    padding-top: 4px; 
+    padding-bottom: 4px;
+}
+
+.hide-field{
+    visibility: hidden;
+}
+
+

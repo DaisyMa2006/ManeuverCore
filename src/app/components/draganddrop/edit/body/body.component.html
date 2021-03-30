@@ -1,0 +1,220 @@
+<div class="row">
+    <div class="col-index" [ngClass]="action.deleted ? 'deleted' : ''">
+        <draggable-error-edit [action]="action" [typePanel]="typePanel"></draggable-error-edit>
+    </div>
+    <div class="col-md-1"
+        [ngClass]="[(!blockComponent && typePanel  != 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', (isCreatedStatus && typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disable-div')), ((((validated.MANEUVER_EDITAR_TIEMPO_INICIO_ACCION) || (validated.MANEUVER_EDITAR_TIEMPO_INICIO_ACCION_AGENTE) && isCreatedStatus) && typePanel != 'typicalsFlows' )? '' : 'disable-div')]">
+        <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeStartDate($event)" [format]="'HH:mm'"
+            [date]="action.scheduledStartDate"></datetime>
+    </div>
+    <div class="col-md-1-special" [ngClass]="action.deleted ? 'deleted' : ''">
+        <span>+{{action.daysBetween}}D</span>
+    </div>
+    <div class="col-md-2-special" id="transition" *ngIf="action.actionTypeId != verification_action"
+        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || ((validated.MANEUVER_EDITAR_ACCION_AGENTE) && isCreatedStatus)) || typePanel == 'typicalsFlows') ? '' : 'disable-div')]">
+        <combobox #transitions [data]="action.transitions" [text]="'Seleccione acción'" *ngIf="activateComboAction"
+            (closeEvent)='activateComboActions()' [defaultValue]="action.actionTypeId"
+            (valueChange)="valueChangeTransition($event)" [value]="'id'" [description]="'value'" [enableClear]="false">
+        </combobox>
+        <div *ngIf="!activateComboAction" class="divSpanElementActions">
+            <span (click)="activateComboActions()" class="spanElementActions">{{selectedAction}}</span>
+        </div>
+    </div>
+    <div class="col-md-2-extra" id="element" *ngIf="action.actionTypeId != verification_action"
+        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_EQUIPO) || ((validated.MANEUVER_EDITAR_EQUIPO_AGENTE) && isCreatedStatus)) || typePanel == 'typicalsFlows') ? '' :'disable-div'), ((elements!=undefined && elements!= '') && action.actionTypeId!=verification_action) ? '':'hidden-element']">
+        <combobox [data]="elements" [text]="'Seleccione elemento'" [defaultValue]="action.elementId"
+            *ngIf="activateComboElement" (closeEvent)='activateComboElements()'
+            (valueChange)="valueChangeElement($event)" [value]="'id'" [description]="'value'" [enableClear]="false"
+            (actionCompleteChange)="actionCompleteChangeCombobox($event,action)">
+        </combobox>
+        <div *ngIf="!activateComboElement" class="divSpanElementActions">
+            <span (click)="activateComboElements()" class="spanElementActions">{{selectedElement}}</span>
+        </div>
+    </div>
+    <div class="col-md-6-special" *ngIf="action.actionTypeId==verification_action"
+        [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disable-div'))]">
+        <input type="text" class="e-control e-input e-lib" id="name" [(ngModel)]="action.description" name="description"
+            #description="ngModel" maxlength="50" placeholder="Descripción...">
+    </div>
+    <div class="col-md-1-special" [ngClass]="action.deleted ? 'deleted' : ''" *ngIf="action.actionTypeId != verification_action">
+        <ejs-tooltip content="{{action.elementType}}">
+            <span
+                [ngClass]="action.elementType == undefined ? 'hidden-element':'f-25 mr-2 sio-icon ico-'+ action.elementType"
+                id="icon-element"></span>
+        </ejs-tooltip>
+    </div>
+    <div class="col-md-2-min" *ngIf="action.actionTypeId != verification_action"
+        [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus == true?'':((isEditing == true || blockComponent == true || checkValidationTime == true)?'':'disable-div')), agent ? '':'hidden-element']">
+        <ejs-tooltip [content]="agentTooltip" [cssClass]="type" (beforeOpen)="openTooltip($event)">
+            <em id="agent" class="sio-icon ico-user" style="font-size: 20px;"></em>
+            <span class="f-12">{{agent}}</span>
+        </ejs-tooltip>
+    </div>
+    <!-- button verification note -->
+    <div class="col-md-1-special"
+        [ngClass]="[action.deleted ? 'deleted' : '',(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disabled-class'))]">
+        <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'">
+            <div class="right-button" (click)="openModalVerificationNote()">
+                <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"
+                    style="font-size: 1.7rem;"></em>
+                <ng-template #noteActive>
+                    <em class="sio-icon ico-con-nota-verificacion color-blue" style="font-size: 1.7rem;"></em>
+                </ng-template>
+            </div>
+        </ejs-tooltip>
+    </div>
+    <div class="col-md-1"
+        [ngClass]="(blockComponent || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
+        <div class="row"
+            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action && !(action.causeOperationalId == showInstructionTime && typePanel == 'event')">
+            <div
+                [ngClass]="((action.instructionTime==null && action.blockTime==false && action.withPriorAuthorization==false) || (checkValidationTime && action.instructionTimeChecked==false && action.instructionTime==null))?'':'disable-time'">
+                <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeInstructionTime($event)"
+                    [date]="action.instructionTime" [format]="'HH:mm'" [min]="action.scheduledStartDate"
+                    [enabled]="validated.MANEUVER_TIEMPO_INSTRUCCION ? true : false">
+                </datetime>
+            </div>
+            <div
+                [ngClass]="((action.instructionTime==null && action.blockTime==false) || (action.instructionTime!=null && action.instructionTimeChecked==false && action.withPriorAuthorization==false && action.blockTime==false) || (checkValidationTime==true && action.instructionTimeChecked==false && action.instructionTime===null))?'':'disable-time'">
+                <div class="pointer"
+                    [ngClass]="((action.blockTime==false && action.withPriorAuthorization==false) || (checkValidationTime && action.instructionTimeChecked==false))?'':'disable-time'">
+                    <em class="sio-icon ico-enviado" style="font-size: 20px;" *ngIf="action.instructionTime==null"
+                        (click)="instructionTimeEvent()"
+                        [ngClass]="(validated.MANEUVER_TIEMPO_INSTRUCCION) ?  '' : 'disable-time'"></em>
+                    <em class="sio-icon ico-recibido-leido" style="font-size: 20px;" *ngIf="action.instructionTime!=null"
+                        (click)="instructionTimeChecked()"
+                        [ngStyle]="{'color':  action.instructionTimeChecked == true ? instructionColor : confirmationColor}"
+                        [ngClass]="((validated.MANEUVER_CONFIRMAR_INSTRUCCION) || (validated.MANEUVER_CONFIRMAR_INSTRUCCION_AGENTE) && action.validationCompany) ?  '' : 'disable-time'"></em>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1"
+        [ngClass]="((blockComponent) || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
+        <div class="row" id="occurrenceTime{{action.index}}">
+            <div
+                [ngClass]="((action.occurrenceTime==null && action.instructionTimeChecked==true && action.withPriorAuthorization==false && action.blockTime==false) ||
+                            (action.occurrenceTime==null && (action.actionType.typeId==ce || action.actionType.typeId==c || action.actionTypeId==verification_action) && action.blockTime==false) || (action.withPriorAuthorization==true && action.occurrenceTime==null && action.blockTime==false) ||
+                            (checkValidationTime && action.occurrenceTimeChecked==false)  || action.disabledInstructionTime) ? '' : 'disable-time'">
+                <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeOcurrenceTime($event)"
+                    [date]="action.occurrenceTime" [format]="'HH:mm'" [min]="action.scheduledStartDate"
+                    [enabled]="(((validated.MANEUVER_TIEMPO_OCURRENCIA_AGENTE) && action.validationCompany) || validated.MANEUVER_TIEMPO_OCURRENCIA) ? true : false">
+                </datetime>
+            </div>
+            <div [ngClass]="((action.occurrenceTime==null && action.instructionTimeChecked==true && action.blockTime==false) || (action.occurrenceTime!=null && action.occurrenceTimeChecked==false) || (action.occurrenceTime==null && action.instructionTimeChecked==true && action.actionTypeId==verification_action && action.blockTime==false) || (action.withPriorAuthorization==true && action.occurrenceTime==null && action.blockTime==false) ||
+                             (checkValidationTime==true && action.occurrenceTimeChecked==false) || action.disabledInstructionTime)  && ((validated.MANEUVER_TIEMPO_OCURRENCIA) || ((validated.MANEUVER_TIEMPO_OCURRENCIA_AGENTE) && action.validationCompany)) ?'':'disable-time'"
+                (click)="ocurrenceTimeChecked()">
+                <div class="pointer"
+                    [ngClass]="((action.blockTime==false) || (checkValidationTime==true && action.occurrenceTimeChecked==false))?'':'disable-time'">
+                    <em class="sio-icon ico-enviado" style="font-size: 20px;" *ngIf="action.occurrenceTime==null"></em>
+                    <em class="sio-icon ico-recibido-leido" style="font-size: 20px;" *ngIf="action.occurrenceTime!=null"
+                        [ngStyle]="{'color':  action.occurrenceTimeChecked == true ? instructionColor : confirmationColor}"></em>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1"
+        [ngClass]="((blockComponent) || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
+        <div class="row"
+            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action">
+            <div
+                [ngClass]="(action.confirmationTime==null && action.instructionTimeChecked==true && action.blockTime==false) || (action.withPriorAuthorization==true && action.confirmationTime==null && action.blockTime==false) || (checkValidationTime && action.confirmationTimeChecked==false)?'':'disable-time'">
+                <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event)"
+                    [date]="action.confirmationTime" [format]="'HH:mm'" [min]="action.scheduledStartDate"
+                    [enabled]="(((validated.MANEUVER_TIEMPO_CONFIRMACION_AGENTE) && action.validationCompany) || validated.MANEUVER_TIEMPO_CONFIRMACION) ? true : false">
+                </datetime>
+            </div>
+            <div [ngClass]="(((((action.confirmationTime==null && action.instructionTimeChecked==true && action.blockTime==false) || (action.confirmationTime!=null  && action.confirmationTimeChecked==false ) || (action.confirmationTime!=null  && action.confirmationTimeChecked==null && (validated.MANEUVER_TIEMPO_CONFIRMACION) || (validated.MANEUVER_TIEMPO_CONFIRMACION_AGENTE) && action.validationCompany)) ) || (action.withPriorAuthorization==true  && action.blockTime==false && action.confirmationTimeChecked==null) ||
+                             (checkValidationTime==true && action.confirmationTimeChecked==false)) &&  (((validated.MANEUVER_TIEMPO_CONFIRMACION_AGENTE) && action.validationCompany) || validated.MANEUVER_TIEMPO_CONFIRMACION)) ?'':'disable-time'"
+                (click)="confirmationTimeChecked()">
+                <div class="pointer"
+                    [ngClass]="((action.blockTime==false) || (checkValidationTime==true && action.confirmationTimeChecked==false)) ?'':'disable-time'">
+                    <em class="sio-icon ico-enviado" style="font-size: 20px;" *ngIf="action.confirmationTime==null"></em>
+                    <em class="sio-icon ico-recibido-leido" style="font-size: 20px;"
+                        *ngIf="action.confirmationTime!=null"
+                        [ngStyle]="{'color':  action.confirmationTimeChecked == true ? instructionColor : confirmationColor}"></em>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-0-special pl-2 pr-2 m-1" [ngClass]="action.locked ? '': 'hidden-element'">
+        <em class="sio-icon color-purple ico-enclavar" style="font-size: 20px;"></em>
+    </div>
+    <div  class="col-md-0-special" id="propertiesButton{{action.index}}">
+        <span (click)="collapseAction(action.index)" class="pointer" data-toggle="collapse"
+            [ngClass]="(validated.MANEUVER_EDITAR_DETALLE_ACCION) ? '' : (validated.MANEUVER_EDITAR_DETALLE_ACCION_AGENTE) ? '' : 'disabled-class'"
+            [attr.data-target]="collapseBody(action.index)" *ngIf="action.deleted != true">
+            <em id="angle{{action.index}}" class="fa fa-angle-down fa-2x" aria-hidden="true"></em>
+        </span>
+    </div>
+    <div  class="col-md-0-special m-1" id="propertiesButton{{action.index}}">
+        <ejs-tooltip content="{{action.deleted== true?'Restaurar acción':'Panel de configuración'}}">
+            <a class="col-md-0-special-color float-right p-0 m-1 f-12" data-toggle="collapse" href="#footer{{action.index}}"
+                aria-expanded="false" (click)="restoreAction(action.deleted)" id="optionIcon{{action.index}}">
+                <em id="options{{action.index}}" class="{{action.deleted== true?'fa fa-reply':'fa fa-cog'}}"
+                    aria-hidden="true" style="font-size: 12px;"></em>
+            </a>
+        </ejs-tooltip>
+    </div>
+</div>
+<div id="collapse-body{{action.index}}" class="hidden-collpase-body"
+    [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disabled-class'))]">
+    <div id="collapse-body{{action.index}}" class="collapse">
+        <div class="card-body" id="drop-down{{action.index}}">
+            <additional-fields-edit #additionalFields [action]="action" [allElements]="elements" [actions]="actions"
+                [matrixActionCause]="matrixActionCause" [typePanel]="typePanel"
+                [additionalFieldsArray]="additionalFieldsArray" [causesActivedByPanel]="causesActivedByPanel"
+                [consignmentsList]="consignmentsList" [equiposCausantes]="equiposCausantes"
+                (additionalFieldsData)="additionalFieldsData($event)"
+                (disableInstructionTimeByCause)="disableInstructionTimeByCause($event)"
+                (changeAvailability)="onChangeAvailability()"
+                (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)">
+            </additional-fields-edit>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade bd-example-modal-lg" data-toggle="modal" id="verificationNoteModal{{action.index}}" tabindex="-1"
+    role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="myExtraLargeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nota de verificación</h5>
+                <button (click)="closeModal()" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <textarea class="md-textarea form-control textAreaNote" type="text" aria-label="With textarea"
+                    name="verificationNote" #verificationNote maxlength="500" placeholder="Agregar nota de verificación"
+                    rows="8" [ngModel]="action.verificationNote"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn sio-btn-primary"
+                    (click)="createVerificationNote(verificationNote.value)" data-dismiss="modal">Guardar</button>
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModal()"
+                    data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="0" id="additionalFieldsConsignment{{action.index}}" tabindex="-1" role="dialog"
+    data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar elementos</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row m-0 col-12">
+                    <p>grid</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

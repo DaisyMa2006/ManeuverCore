@@ -1,0 +1,19 @@
+@import '../globals/colors';
+
+ejs-radiobutton {
+    .e-radio + label {
+        .e-label {
+            font-size: 1rem;
+        }
+    }
+    .e-radio + label::before {
+        border-color: $color-rolling-stone-60;
+    }
+    .e-radio:checked + label::before{
+        border-color: $color-rebeca-purple!important;
+    }
+    .e-radio:checked + label::after{        
+        background-color: $color-rebeca-purple!important;
+        color: $color-rebeca-purple!important;
+    }
+}

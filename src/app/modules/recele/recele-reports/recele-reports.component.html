@@ -1,0 +1,73 @@
+<div class="col-md-12">
+  <div class="mantenimiento-header d-flex mb-2">
+    <div class="my-auto py-2 flex-grow-1 bd-highlight">
+      <h1 class="title mb-0">Detalle de recele</h1>
+    </div>
+    <div class="d-inline-flex">
+      <button id="btnRegresoTablero" class="sio-a-primary mr-2 p-1 pr-3 tablero-regreso"
+        (click)="redirectLink()">
+        <em class="fa fa-chevron-left"></em> Volver
+      </button>
+      <button class="btn sio-icon ico-editar p-0 color-purple ico-tablero" (click)="changeEditMode()"
+        title="Editar"></button>
+      <button class="btn sio-icon ico-agregar p-0 ico-tablero" (click)="updateFlowByPanel()"
+        title="Crear recele"></button>
+      <button class="btn sio-icon ico-guardar p-0 ico-tablero" (click)="updateFlowByPanel()" title="Guardar"></button>
+      <button class="btn sio-icon ico-cancelado p-0 ico-tablero" (click)="clearForm()" title="Cancelar"></button>
+    </div>
+  </div>
+</div>
+<div class="row col-md-12">
+  <div class="col-md-6">
+    <div class="card h-90">
+      <div class="row py-0 card-body">
+        <div class="col-md-6">
+          <label>
+            <strong>
+              Fecha de creación
+            </strong>
+          </label>
+        </div>
+        <div class="col-md-6">
+          <date id="filterDate" [date]="dateReceleDataDay" [format]="'dd/MM/yyyy'" (valueChange)="searchReceleByDate($event)"></date>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6" *ngIf="receleData != null">
+    <ejs-pager #pager id="pager" class="pagerClass" [pageSize]="pageSize" [totalRecordsCount]='receleData.length'
+      [currentPage]="currentPage" [pageCount]="pageCount" (click)="click($event)"></ejs-pager>
+  </div>
+</div>
+<div *ngIf="receleData != null">
+  <div class="row col-md-12">
+    <div class="col-md-6">
+      <div class="card h-90">
+        <div class="card-body py-0">
+          <div class="row">
+            <div class="col-md-1">
+              <div class="circleWhite divCenterText">
+                <strong style="text-decoration:underline;">{{consecutiveByDate}}</strong>
+              </div>
+            </div>
+            <div class="col-md-5 pt-1">
+              <strong>Clase de recomendación</strong>
+            </div>
+            <div class="col-md-6">
+              <div class="d-block">
+                <div class="d-flex bd-highlight">
+                  <div class="w-100">
+                    <combobox [data]="classAsociation" [text]="'Seleccione elemento'" [value]="'id'" [description]="'value'"
+                      [enableClear]="false" [enabled]="false" [defaultValue]="1">
+                    </combobox>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<recele-content [modeEditEmit]="modeEdit"></recele-content>

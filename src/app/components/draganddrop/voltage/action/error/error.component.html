@@ -1,0 +1,51 @@
+<ejs-tooltip #tooltip id="tooltip" position='RightBottom'>
+  <ng-template #content>
+    <div [ngSwitch]="typeError">
+      <div *ngSwitchCase="'1'">
+        <span><strong>P:&nbsp;</strong>{{action.errorData.scheduledDate | date: 'dd/MM/yyyy HH:mm'}}
+          <span *ngIf="action.errorData.instruction != null">
+            <strong>&nbsp;&nbsp;I:&nbsp;</strong>{{action.errorData.instruction  | date: 'dd/MM/yyyy HH:mm'}}
+          </span>
+          <span *ngIf="action.errorData.ocurrence != null">
+            <strong>&nbsp;&nbsp;O:&nbsp;</strong>{{action.errorData.ocurrence | date: 'dd/MM/yyyy HH:mm'}}
+          </span><br />
+        </span>
+        <span *ngIf="action.errorData.errorInDB">
+          <strong>Acción:</strong>{{action.errorData.transition}} <br /> 
+        </span>
+        <strong>Estado acción:</strong>{{action.errorData.status}}<br />
+        <span >
+          <strong>Panel de origen:</strong>
+          (<span *ngIf="action.errorData.route  != 'Control voltaje' &&  action.errorData.route != 'Histórico' && action.errorData.route != null">
+            <a target="_blank" routerLink="/maneuvers-edit/{{action.errorData.route}}">{{action.errorData.flowConsecutive}}</a>
+          </span> 
+          <span *ngIf="action.errorData.route == 'Control voltaje'">
+            <a target="_blank" >Voltaje</a>
+          </span>
+          <span *ngIf="action.errorData.route == 'Histórico'">
+            <a routerLink="/maneuvers-actions/" target="_blank" >Histórico</a>
+          </span>)
+        </span><br />
+        <strong>{{action.errorData.matrixTransitionName}}: </strong>{{action.errorData.matrixNumber}}
+      </div>
+      <div *ngSwitchCase="'2'">
+        <span>Las fechas fueron cambiadas por el CND</span>
+      </div>
+      <div *ngSwitchCase="'3'">
+        <span>Debe completar la información correctamente para poder continuar</span>
+      </div>
+      <div *ngSwitchCase="'4'">
+        <span>La hora de ocurrencia debe ser mayor o igual a la de instrucción</span>
+      </div>
+      <div *ngSwitchCase="'5'">
+        <span>La hora de confirmación debe ser mayor o igual a la de ocurrencia o de instruccíon</span>
+      </div>
+      <div *ngSwitchDefault>
+        <span>La secuencia no presenta errores.</span>
+      </div>
+    </div>
+</ng-template>
+  <div class="circle" [ngClass]="circleColor" id="errorCircle{{action.index}}">
+    <span *ngIf="action.deleted != true">{{action.index + 1 }}</span>
+  </div>
+</ejs-tooltip>

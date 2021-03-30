@@ -1,0 +1,20 @@
+@import '../globals/colors';
+@import '../globals/fonts';
+@import '../globals/variables';
+
+* {
+    font-family: Arial, Helvetica, sans-serif; 
+}
+
+body {
+    min-height: 100vh;
+}
+  
+
+.sio-container {
+    max-width: 100% !important;
+    background-color: $color-catskill-white;
+    padding: 1rem;
+    padding-top: 0.7rem;
+    min-height: 100%;
+}

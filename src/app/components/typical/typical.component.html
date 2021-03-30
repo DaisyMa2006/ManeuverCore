@@ -1,0 +1,73 @@
+<div class="modal fade bd-example-modal-xl" id="typicalManeuversModal{{element.id}}" tabindex="-1" role="dialog"
+    data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-xl" data-backdrop="false" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="subtitle">{{modalTitle}}</h4>
+                <button type="button" class="close" data-dismiss="modal" #closeTypicalsModal aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <message [data]="dataMessage"></message>
+                <div class="row">
+                    <div class="col-4">
+                        <div class="card">
+                            <div class="px-3 pt-3 p-0">
+                                <h4 class="subtitle m-0">Consecutivos</h4>
+                            </div>
+                            <div class="card-body p-2">
+                                <div class="chip" *ngFor="let typical of typicals"
+                                    [ngClass]="{'active' : typical === selectedTypical, 'borderColor': typical.elementNotCurrent === true }"
+                                    (click)="listActionsFlowsTypical(typical)">{{typical.flowType.description}}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-8">
+                        <div class="card">
+                            <div class="px-3 pt-3 p-0">
+                                <h4 class="subtitle m-0">Acciones y Elementos</h4>
+                            </div>
+                            <div class="card-body p-2">
+                                <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false"
+                                    [dataSource]='actionsTypicals' [allowTextWrap]='true' height='300'>
+                                    <e-columns>
+                                        <e-column field='order' headerText='Orden' width='40'></e-column>
+                                        <e-column field='actionType.value' headerText='Acción' width='100'></e-column>
+                                        <e-column field='elementname' headerText='Elemento' width='200'>
+                                            <ng-template #template let-actionsTypicals>
+                                                <div *ngIf="actionsTypicals.elementNotCurrent; else actionCurrent">
+                                                    {{actionsTypicals.elementname}}
+                                                    <em class="sio-icon ico-rigistro-no-vigente" style="font-size: 1rem;"></em>
+                                                </div>
+                                                <ng-template #actionCurrent>
+                                                    <div>
+                                                        {{actionsTypicals.elementname}}
+                                                    </div>
+                                                </ng-template>
+                                            </ng-template>
+                                        </e-column>
+                                    </e-columns>
+                                </ejs-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="existAssociated == true">
+                    <div class="col-12">
+                        <label class="col-form-label col-form-label-sm">Consignaciones asociadas</label>
+                        <combobox [data]="consignment" [text]="'Seleccione la consignación asociada'"
+                            [value]="'consecutive'" [description]="'consecutive'"
+                            (valueChange)="asignationEvent($event)" [defaultValue]="elementDefault"></combobox>
+                    </div>
+                </div>
+                <div class="form-buttons text-center">
+                    <button type="button" id="btnInsertTypicalsFlows" [disabled]="validate" class="btn sio-btn-primary mr-2"
+                        (click)="insertTypicalFlow()">Insertar</button>
+                    <button type="button" class="btn sio-btn-primary mr-2" [disabled]="true">Crear/Editar</button>
+                    <button type="button" class="btn sio-btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

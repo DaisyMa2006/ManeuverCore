@@ -1,0 +1,70 @@
+/* .card{
+    border-radius: 23px 23px 23px 23px;
+    -moz-border-radius: 23px 23px 23px 23px;
+    -webkit-border-radius: 23px 23px 23px 23px;
+    width: 100%;
+} */
+
+.circle {
+  position: absolute;
+  height: 23px;
+  width: 23px;
+  text-align: center;
+  border:2px solid #6c757d;
+  border-radius: 100%;
+  background: #440099  !important;
+  color: #fff;
+}
+
+.up{
+  float: left;
+  right: 2em;
+}
+
+.down{
+  float: left;
+  padding-right: 0;
+  padding-left: 0;
+  right: 2em;
+}
+
+/* draggable-option-edit{ */
+  /* position: absolute;; */
+  /* right:1em;
+} */
+/* @media screen and (max-width: 1500px) {
+  .card{
+    width: 80%;
+  }
+} */
+
+.card-body{
+  margin-left: 10px!important;
+  padding: 3px;
+}
+.card-footer{
+  padding: 3px;
+}
+
+.card{
+  padding: 0px !important;
+  margin-bottom: 0px;
+}
+.color-background{
+  background-color: #cacaca23;
+}
+
+.opacity-card {
+  opacity: 0.8;
+}
+
+.hide-div {
+  display:none;
+}
+
+@media screen and (min-width: 1520px) {
+  .card{
+    width: 100%;
+  }
+  
+}

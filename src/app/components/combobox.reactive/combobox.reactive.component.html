@@ -1,0 +1,11 @@
+<ejs-combobox #combox 
+ngControlDefault
+[formControlName]="formControlName"
+[dataSource]='data'
+[fields]=fields 
+placeholder={{text}} 
+[enabled]=enabled 
+defaultValue=defaultValue
+(change)="onChange($event)" 
+(click)="onClick($event)">
+</ejs-combobox>

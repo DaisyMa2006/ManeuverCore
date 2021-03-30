@@ -1,0 +1,34 @@
+
+<div id="panel">
+	<div class="btn-group pull-right">
+		<a id="btn-plus" class="pull-right" (click)="newPanel()">+</a>
+		<div class="btn-toggle-panel">
+			<a id="btn-left" >
+				<em class="fa fa-angle-left" aria-hidden="true"></em>
+				<em class="fa fa-angle-left" aria-hidden="true"></em>
+			</a>
+			<a id="btn-rigth">
+				<em class="fa fa-angle-right" aria-hidden="true"></em>
+				<em class="fa fa-angle-right" aria-hidden="true"></em>
+			</a>
+		</div>
+	</div>
+
+	<ul *ngFor="let option of options ; let i =index">
+		<li>
+			<div class="panel-link"  (click)="getParentComponent(i)">
+				<em class="fa fa-building" aria-hidden="true"></em>
+				<a >{{option.name}}</a>
+			</div>
+		</li>
+	</ul>
+</div>
+
+
+<div id="wrapper-panel">
+
+	<div class="row pull-right">
+		<a href="">x</a>
+	</div>
+	<div  #container></div>
+</div>

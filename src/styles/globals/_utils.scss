@@ -1,0 +1,31 @@
+.no-bshadow {
+  box-shadow: none!important;
+}
+
+.special-padding{
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.link-tertiary-action{
+  font-weight: normal;
+  font-size: 13px;
+  color: #333333;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pointer {
+  cursor: pointer;
+}
+.sio-icon-text {
+  font-size: 1.7rem; 
+  vertical-align:middle;
+}
+.div-container-filter {
+  padding-top: 10px!important;
+  padding-bottom: 10px!important;
+}
+/* Margins */
+.sio-mt-10 {
+  margin-top: 10px;
+}

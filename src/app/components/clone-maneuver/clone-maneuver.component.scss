@@ -1,0 +1,64 @@
+.modalHeaderModify {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-top: 1rem;
+    padding-bottom: 0.30rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border-bottom: 0px solid #dee2e6;
+    border-top-left-radius: .3rem;
+    border-top-right-radius: .3rem;
+}
+
+.modalFooterModify{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-top: 0px solid #dee2e6;
+    border-bottom-right-radius: 0.3rem;
+    border-bottom-left-radius: 0.3rem;
+}
+
+.modalFooterModify > :not(:last-child) {
+    margin-right: 1.25rem;
+}
+
+.colorButtonClose {
+    color: #440099;
+}
+
+.titleModalClone {
+    color: #333333;
+    font-size: 18px;
+    font-weight: regular;
+}
+
+.container-info {
+    border-radius: 10px;
+    max-height: 90px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.text-info-detalle {
+    font-size: 12px!important;
+}
+
+.date-Right {
+    float: right;
+}
+
+.rowHeight {
+    height: 20px;
+}
+
+.disabledAll{
+    pointer-events: none;
+    opacity: 0.8; 
+}
+
+.pointer{
+    cursor: pointer;
+}

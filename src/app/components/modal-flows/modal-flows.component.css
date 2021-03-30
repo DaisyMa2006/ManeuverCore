@@ -1,0 +1,31 @@
+.maneuver-late{
+    padding: 9px 7px !important;
+  }
+.maneuver-validated{
+    padding: 9px 7px !important;
+  }
+.maneuver-finished {
+    padding: 9px 7px !important;
+  }
+   .maneuver-inaction {
+    padding: 9px 7px !important;
+  }
+.maneuver-approved {
+    padding: 9px 7px !important;
+  }
+.maneuver-create {
+    padding: 9px 7px !important;
+  }
+.maneuver-solicitada {
+    padding: 9px 7px !important;
+  }
+.maneuver-canceled {
+    padding: 9px 7px !important;
+  }
+  .ponter{
+    cursor: pointer;
+  }
+  .col-md-modificado {
+    flex: 0 0 90%;
+    max-width: 40%;
+}

@@ -1,0 +1,410 @@
+/* $Font NUNITO
+------------------------------------*/
+@import url('https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&display=swap');
+ 
+ @font-face {
+  font-family: 'sio-icons';
+  src:  url('../assets/fonts/xm/sio-icons.eot?3xaxmp');
+  src:  url('../assets/fonts/xm/sio-icons.eot?3xaxmp#iefix') format('embedded-opentype'),
+    url('../assets/fonts/xm/sio-icons.ttf?3xaxmp') format('truetype'),
+    url('../assets/fonts/xm/sio-icons.woff?3xaxmp') format('woff'),
+    url('../assets/fonts/xm/sio-icons.svg?3xaxmp#sio-icons') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.sio-icon {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'sio-icons' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  font-size: 2rem;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+}
+.ico-Subsistema:before {
+  content: "\e97b";
+}
+.ico-AsociadoCND:before {
+  content: "\e957";
+}
+.ico-BahiaSeccionamiento:before {
+  content: "\e958";
+}
+.ico-BahiaTransferencia:before {
+  content: "\e959";
+}
+.ico-Barra:before {
+  content: "\e95a";
+}
+.ico-BarraEquivalente:before {
+  content: "\e95b";
+}
+.ico-BahiaGeneracion:before {
+  content: "\e95c";
+}
+.ico-CanalComunicacion:before {
+  content: "\e95d";
+}
+.ico-Condensador:before {
+  content: "\e95e";
+}
+.ico-BahiaCondensador:before {
+  content: "\e95f";
+}
+.ico-BahiaReactor:before {
+  content: "\e960";
+}
+.ico-BahiaTrafo:before {
+  content: "\e961";
+}
+.ico-Bahia:before {
+  content: "\e962";
+}
+.ico-BahiaAcople:before {
+  content: "\e963";
+}
+.ico-BahiaCentral:before {
+  content: "\e964";
+}
+.ico-BahiaCompensacion:before {
+  content: "\e965";
+}
+.ico-BahiaLinea:before {
+  content: "\e966";
+}
+.ico-Capacitor:before {
+  content: "\e967";
+}
+.ico-GrupoGeneracion:before,
+.ico-Planta::before,
+.ico-Recurso::before {
+  content: "\e968";
+}
+.ico-Interruptor:before {
+  content: "\e969";
+}
+.ico-ProtDiferencial:before {
+  content: "\e96a";
+}
+.ico-Svc:before {
+  content: "\e96b";
+}
+.ico-Vqc:before {
+  content: "\e96c";
+}
+.ico-Cogenerador:before {
+  content: "\e96d";
+}
+.ico-EquipoAuxiliar:before {
+  content: "\e96e";
+}
+.ico-Reactor:before {
+  content: "\e96f";
+}
+.ico-SegmentoBarra:before {
+  content: "\e970";
+}
+.ico-Subestacion:before {
+  content: "\e971";
+}
+.ico-Transformador:before {
+  content: "\e972";
+}
+.ico-Linea:before {
+  content: "\e973";
+}
+.ico-ModuloBarraje:before {
+  content: "\e974";
+}
+.ico-ModuloComun:before {
+  content: "\e975";
+}
+.ico-ObjSistemaPotencia:before {
+  content: "\e976";
+}
+.ico-Unidad:before,
+.ico-UnidadEolica:before,
+.ico-UnidadHidraulica:before,
+.ico-UnidadSolar:before,
+.ico-UnidadTermica:before {
+  content: "\e977";
+}
+.ico-Demanda:before {
+  content: "\e978";
+}
+.ico-EsquemaSuplementarioProteccion:before {
+  content: "\e979";
+}
+.ico-ServicioAuxiliar:before {
+  content: "\e97a";
+}
+.ico-recomendacion-violacion-outline:before {
+  content: "\e954";
+}
+.ico-calculo-fallado-outline:before {
+  content: "\e955";
+}
+.ico-periodo-siguiente-outline:before {
+  content: "\e956";
+}
+.ico-finaliza-recomendacion:before {
+  content: "\e950";
+}
+.ico-calculo-fallado:before {
+  content: "\e951";
+}
+.ico-periodo-siguiente:before {
+  content: "\e952";
+}
+.ico-recomendacion-violacion:before {
+  content: "\e953";
+}
+.ico-informacion:before {
+  content: "\e94f";
+}
+.ico-no-disponible:before {
+  content: "\e946";
+}
+.ico-notificacion-alerta:before {
+  content: "\e947";
+}
+.ico-notificacion-error:before {
+  content: "\e948";
+}
+.ico-notificacion-informativo:before {
+  content: "\e949";
+}
+.ico-notificacion-valida:before {
+  content: "\e94e";
+}
+.ico-arrow-left:before {
+  content: "\e94a";
+}
+.ico-arrow-rigth:before {
+  content: "\e94b";
+}
+.ico-arrow-top:before {
+  content: "\e94c";
+}
+.ico-arrow-botton:before {
+  content: "\e94d";
+}
+.ico-documento:before {
+  content: "\e945";
+}
+.ico-guardar:before {
+  content: "\e944";
+}
+.ico-autorizacion:before {
+  content: "\e943";
+}
+.ico-cancelado:before {
+  content: "\e942";
+}
+.ico-copiar-tiempo:before {
+  content: "\e93b";
+}
+.ico-tiempo-lighter:before {
+  content: "\e93c";
+}
+.ico-tiempo-outline:before {
+  content: "\e93d";
+}
+.ico-bajar-reactivos_1:before {
+  content: "\e93e";
+}
+.ico-documentacion:before {
+  content: "\e93f";
+}
+.ico-nueva-ventana:before {
+  content: "\e940";
+}
+.ico-subir-reactivos_1:before {
+  content: "\e941";
+}
+.ico-con-asociacion-tiempo:before {
+  content: "\e932";
+}
+.ico-con-nota-verificacion:before {
+  content: "\e933";
+}
+.ico-rigistro-no-vigente:before {
+  content: "\e938";
+}
+.ico-sin-asociacion-tiempo:before {
+  content: "\e939";
+}
+.ico-sin-nota-verificacion:before {
+  content: "\e93a";
+}
+.ico-bajar-set-point-voltaje:before {
+  content: "\e934";
+}
+.ico-control-vq-automatico:before {
+  content: "\e935";
+}
+.ico-control-vq-manual:before {
+  content: "\e936";
+}
+.ico-subir-set-point-voltaje:before {
+  content: "\e937";
+}
+.ico-bajar-tap:before {
+  content: "\e92c";
+}
+.ico-subir-tap:before {
+  content: "\e92d";
+}
+.ico-cambiar-estado1:before {
+  content: "\e92e";
+}
+.ico-desplazar1:before {
+  content: "\e92f";
+}
+.ico-reporte-2:before {
+  content: "\e930";
+}
+.ico-reportes:before {
+  content: "\e931";
+}
+.ico-disponible:before {
+  content: "\e914";
+}
+.ico-expandir1:before {
+  content: "\e915";
+}
+.ico-indisponible:before {
+  content: "\e917";
+}
+.ico-reducir1:before {
+  content: "\e918";
+}
+.ico-cambio-estado:before {
+  content: "\e91a";
+}
+.ico-cambio-operativo:before {
+  content: "\e920";
+}
+.ico-enviado:before {
+  content: "\e921";
+}
+.ico-expandir:before {
+  content: "\e922";
+}
+.ico-exportar-excel:before {
+  content: "\e923";
+}
+.ico-recibido-leido:before {
+  content: "\e924";
+}
+.ico-reducir:before {
+  content: "\e925";
+}
+.ico-user:before {
+  content: "\e926";
+}
+.ico-enclavar:before {
+  content: "\e927";
+}
+.ico-enclavado-cumplido:before {
+  content: "\e928";
+}
+.ico-flag-inactive:before {
+  content: "\e929";
+}
+.ico-limpiar:before {
+  content: "\e92a";
+}
+.ico-flag:before {
+  content: "\e92b";
+}
+.ico-agregar:before {
+  content: "\e90f";
+}
+.ico-asignar-hora:before {
+  content: "\e910";
+}
+.ico-buscar:before {
+  content: "\e911";
+}
+.ico-cerrar-sesion:before {
+  content: "\e912";
+}
+.ico-eliminar:before {
+  content: "\e913";
+}
+.ico-enviar-cambio:before {
+  content: "\e916";
+}
+.ico-hora-asignada:before {
+  content: "\e919";
+}
+.ico-llamar:before {
+  content: "\e91b";
+}
+.ico-m1:before {
+  content: "\e91c";
+}
+.ico-m2:before {
+  content: "\e91d";
+}
+.ico-m3:before {
+  content: "\e91e";
+}
+.ico-notificaciones:before {
+  content: "\e91f";
+}
+.ico-mantenimiento:before {
+  content: "\e90c";
+}
+.ico-listas-maestras:before {
+  content: "\e90b";
+}
+.ico-maniobras-tipicas:before {
+  content: "\e905";
+}
+.ico-consignaciones:before {
+  content: "\e906";
+}
+.ico-home:before {
+  content: "\e90a";
+}
+.ico-ver-afectaciones:before {
+  content: "\e900";
+}
+.ico-borrar:before {
+  content: "\e901";
+}
+.ico-editar:before {
+  content: "\e902";
+}
+.ico-reporte:before {
+  content: "\e903";
+}
+.ico-actualizar:before {
+  content: "\e904";
+}
+.ico-cambiar-estado:before {
+  content: "\e907";
+}
+.ico-copiar:before {
+  content: "\e908";
+}
+.ico-desplazar:before {
+  content: "\e909";
+}
+.ico-exportar:before {
+  content: "\e90d";
+}
+.ico-ingresar:before {
+  content: "\e90e";
+}

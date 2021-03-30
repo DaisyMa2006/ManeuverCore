@@ -1,0 +1,83 @@
+$color-rebeca-purple: rgba(68, 0, 153, 1);
+$color-orange: rgba(255, 106, 19, 1);
+$color-lilac: rgba(146,127,198,1); //#927fc6
+$color-lilacs: rgba(236, 229, 245,1); //#ece5f5
+$color-plum: rgba(140,43,106,1); // #8c2b6a
+$color-purples: rgba(68, 0, 153, 1); // #440099
+$color-pigment-indigo: rgba(69,0,153,1); //#450099
+$color-rolling-stone: rgba(117, 120, 123 , 1); // #75787b
+$color-catskill-white: rgba(238, 243, 248, 1); // #eef3f8
+$color-rolling-stone-60: rgba(117, 120, 123 , 0.6); 
+$color-mine-shaft: rgba(51, 51, 51, 1); //#333333
+$color-dusty-gray: rgba(148, 148, 148, 1);//#949494
+$color-white-silver: rgba(241,243,245,1); // #f1f2f3
+$color-white-gray: rgba(164, 164, 164, 1); // #a4a4a4
+$color-white-lilac: rgba(237, 230, 245, 1);//#ede6f5
+$color-white-lilac-50: rgba(237, 230, 245, 0.5);//#ede6f5
+
+.color-red {
+    color: #FF6A13;    
+}
+.color-gray {
+    color:#999999;
+}
+.color-blue {
+    color: #598BBF; 
+}
+.color-purple {
+    color: $color-rebeca-purple;
+};
+.color-orange {
+    color: $color-orange;
+}
+.color-lilac {
+    color: $color-lilac;
+}
+.color-white-lilac {
+    color: $color-white-lilac;
+}
+.color-mine-shaft {
+    color: $color-mine-shaft;
+}
+.color-dusty-gray {
+    color: $color-dusty-gray;
+}
+.color-catskill-white {
+    color: $color-catskill-white;
+}
+.color-white-silver {
+    color: $color-white-silver;
+}
+
+.bg-sio-purple {
+    background-color: $color-rebeca-purple;
+};
+.bg-sio-orange {
+    background-color: $color-orange;
+}
+.bg-sio-lilac {
+    background-color: $color-lilac;
+}
+.bg-sio-white-lilac {
+    background-color: $color-white-lilac;
+}
+.bg-sio-mine-shaft {
+    background-color: $color-mine-shaft;
+}
+.bg-sio-dusty-gray {
+    background-color: $color-dusty-gray;
+}
+.bg-sio-catskill-white {
+    background-color: $color-catskill-white;
+}
+.bg-sio-white-silver {
+    background-color: $color-white-silver;
+}
+.bg-sio-white-gray {
+    background-color: $color-white-gray;
+}
+
+
+
+
+

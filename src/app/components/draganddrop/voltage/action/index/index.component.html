@@ -1,0 +1,25 @@
+<div class="card liControlColtaje">
+    <div class="card-body p-0">
+      <body-action-voltage #bodyVoltaje  [action]="action"[elements]="elements" [transitions]="transitions" [validated]="validated"
+        (changeElement)="valueChangeElement($event)"
+        (changeTransition)="valueChangeTransition($event)"
+        (changeSaveAction)="valueChangeSaveAction($event)"
+        (changeInstructionTime)="valueChangeInstructionTime($event)"
+        (changeInstructionTimeChecked)="valueChangeInstructionTimeChecked($event)"
+        (changeOccurrenceTime)="valueChangeOccurrenceTime($event)"
+        (changeConfirmationTime)="valueChangeConfirmationTime($event)"
+        (changeErrorTime)="valueChangeErrorTime($event)"
+        (cleanErrorTime)="valueCleanErrorTime($event)"
+        (checkedTimes)="onCheckedTimes($event)">
+    </body-action-voltage>
+    </div>
+    <div class="card-footer collapse" id="footer{{action.index}}" style="height:4em">
+      <div class="row f-10 flexOption">
+            <option-action-voltage [index]="index" [action]="action" [validated]="validated"
+              (onEditAction)="editAction($event)"
+              (onDeleteAction)="deleteAction($event)"   
+              (cloneAction)="valueCloneAction($event)"   
+            ></option-action-voltage>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,326 @@
+<div class="sio-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h1 class="title">Detalle de consignaciones</h1>
+        </div>
+        <div class="col-md-2">
+            <a class="sio-a-primary f-10 text-right float-right" (click)="redirectLink()">
+                <em class="fa fa-chevron-left"></em>Volver al tablero de control
+            </a>
+        </div>
+    </div>
+    <div class="row h-p100">
+        <div class="col-md-4 pr-0 h-p100">
+            <div class="card sio-card round-border h-p100">
+                <div class="card-body sio-card-body">
+                    <h3 class="card-title">
+                        <div class="row m-0 detail-consignacion">
+                            <div class="col-md-4 col-sm-12 px-0 d-flex">
+                                <h3 class="title m-0 align-self-center line-break-strict">Consignaciones</h3>
+                            </div>
+                            <div class="col-md-8 col-sm-12 p-0 my-1 div-info">
+                                <span class="info-card ml-2 d-flex px-1">
+                                    <em id="tooltipDatosBasicos"
+                                        class="align-self-center mr-2 sio-icon ico-informacion color-purple icon-question-circle"></em>
+                                    Selecciona un número de consignación para visualizar su información.
+                                </span>
+                            </div>
+                        </div>
+                    </h3>
+                    <div id="grid-consignment" class="container-grid mt-3 sio-grid-11">
+                        <ejs-grid #gridReportConsignment 
+                            [height]="height.consignaciones"
+                            [sortSettings]='sortOptions' 
+                            [allowPaging]="false"
+                            allowReordering='true' 
+                            [allowSorting]="true" 
+                            [pageSettings]="pageSettings"
+                            [searchSettings]="searchSettings" 
+                            [allowFiltering]="true" 
+                            [filterSettings]='filterSettings'
+                            [allowSelection]='true' 
+                            [selectionSettings]='selectionSettings'
+                            [dataSource]='dataGridReport'
+                            [allowTextWrap]='true' (rowSelected)='rowSelected($event)' (dataBound)='dataBound($event)'>
+                            <e-columns>
+                                <e-column field='consecutive' headerText='Código' [filter]='filter' width='80'>
+                                </e-column>
+                                <e-column field='flowConsignmentGroup.groupNumber' headerText='Grupo' width='80' [filter]='filter'>
+                                    <ng-template #template let-dataGridReport>
+                                        <div
+                                            *ngIf="dataGridReport.flowConsignmentGroup.groupNumber != 0; else templateNameThree">
+                                            <div class="d-inline-flex p-2">
+                                                <div class="circle">
+                                                    <span><strong>{{dataGridReport.flowConsignmentGroup.groupNumber}}</strong></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <ng-template #templateNameThree>
+                                            ...
+                                        </ng-template>
+                                    </ng-template>
+                                </e-column>
+                                <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160' clipMode='EllipsisWithTooltip'>
+                                </e-column>
+                                <e-column field='consignmentImpact.operativeImpact' headerText='IO' width='50' [filter]='filter'>
+                                    <ng-template #template let-dataConsignment>
+                                        <span [ngClass]="dataConsignment.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                            class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></span>
+                                    </ng-template>
+                                </e-column>
+                                <e-column field='element.subareaName' headerText='Sub área' width='85' [filter]='filter' clipMode='EllipsisWithTooltip'>
+                                </e-column>
+                                <e-column field='scheduledStartDate' headerText='F.inicio' width='105' [visible]="false"></e-column>
+                            </e-columns>
+                        </ejs-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8 pl-1 h-p100">
+            <div id="card-affectations" class="card sio-card round-border h-p100">
+                <div class="card-body sio-card-body">
+                    <h3 class="title get-size">
+                        <span>
+                            <strong>Información de consignación: </strong>{{consecutiveConsignment}}
+                        </span>
+                    </h3>
+                    <div class="container-info-user">
+                        <div class="row get-size">
+                            <div class="col">
+                                <label class="title">Agente</label>
+                                <textarea class="form-control form-control-sm" rows="1" style="height: 25px;"
+                                    [disabled]="true" [(ngModel)]="agent" maxlength="250"></textarea>
+                            </div>
+                            <div class="col">
+                                <label class="title">Tipo de ingreso</label>
+                                <textarea class="form-control form-control-sm" rows="1" style="height: 25px;"
+                                    [disabled]="true" [(ngModel)]="entryType" maxlength="250"></textarea>
+                            </div>
+                            <div class="col">
+                                <label class="title">Origen</label>
+                                <textarea class="form-control form-control-sm" rows="1" style="height: 25px;"
+                                    [disabled]="true" [(ngModel)]="origin" maxlength="250"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row get-size">
+                        <div class="col sio-grid-11">
+                            <ejs-grid #gridDataConsignment [allowPaging]="false" width="auto" allowReordering='true'
+                                [allowSorting]="true" [searchSettings]="searchSettings" [allowFiltering]="false"
+                                [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
+                                [dataSource]='dataConsignment' [allowTextWrap]='true'
+                                [height]='height.consignacionDetalle'>
+                                <e-columns>
+                                    <e-column field='element.typeId' headerText='Tipo' [filter]='filter' width='45'
+                                        textAlign='Center'>
+                                        <ng-template #template let-dataConsignment>
+                                            <div class="icono-in-grid" *ngIf='dataConsignment.element.typeId != "ND"'>
+                                                <span
+                                                    [class]="'f-25 mr-2 sio-icon ico-' + dataConsignment.element.typeId"></span>
+                                            </div>
+                                            <div *ngIf='dataConsignment.element.typeId == "ND"'>
+                                                <span>ND</span>
+                                            </div>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='scheduledStartDate' headerText='Fecha Inicio' width='115'>
+                                        <ng-template #template let-dataConsignment>
+                                            <span>
+                                                <em class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                    [ngClass]="'color-'+dataConsignment.flag.flagStartColorId"></em>
+                                                {{dataConsignment.scheduledStartDate | ddMMyyyy}}
+                                            </span>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='scheduledEndDate' headerText='Fecha Fin' width='115'>
+                                        <ng-template #template let-dataConsignment>
+                                            <span>
+                                                <em class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                    [ngClass]="'color-'+dataConsignment.flag.flagEndColorId"></em>
+                                                {{dataConsignment.scheduledEndDate | ddMMyyyy}}
+                                            </span>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='consignmentImpact.lockedAuthorization' headerText='Autorizado'
+                                        textAlign='Center' [filter]='filter' width='60'>
+                                        <ng-template #template let-dataConsignment>
+                                            <span>
+                                                <em [ngClass]="dataConsignment.consignmentImpact.lockedAuthorization ? 'color-gray' : 'color-purple'"
+                                                    class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></em>
+                                            </span>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='consignmentImpact.operativeImpact' headerText='IO'
+                                        [filter]='filter' width='30'>
+                                        <ng-template #template let-dataConsignment>
+                                            <span
+                                                [ngClass]="dataConsignment.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                                class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></span>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='consignmentImpact.recele' headerText='RE' [filter]='filter'
+                                        width='30'>
+                                        <ng-template #template let-dataConsignment>
+                                            <div class="circle pointer"
+                                                [ngClass]="dataConsignment.receleError ? 'circleRed' : 'circle'"
+                                                *ngIf="dataConsignment.consignmentImpact.recele; else templateNameOne"
+                                                (click)="redirectToRecele(dataConsignment)">
+                                                <a class="a-color"
+                                                    routerLink="/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{'null'}}"
+                                                    target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
+                                            </div>
+                                            <ng-template #templateNameOne>
+                                                <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10"
+                                                    alt="No" />
+                                            </ng-template>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='flowConsignmentGroup.groupNumber' headerText='GRP'
+                                        [filter]='filter' width='35' [visible]='false'>
+                                        <ng-template #template let-dataConsignment>
+                                            <div
+                                                *ngIf="dataConsignment.flowConsignmentGroup.groupNumber != 0; else templateNameThree">
+                                                <div class="d-inline-flex p-2">
+                                                    <div class="circle">
+                                                        <span><strong>{{dataConsignment.flowConsignmentGroup.groupNumber}}</strong></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <ng-template #templateNameThree>
+                                                ...
+                                            </ng-template>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='actualStatus.description' headerText='Estado' [filter]='filter'
+                                        clipMode='EllipsisWithTooltip' width='80'></e-column>
+                                    <e-column headerText='SEC' width='150'>
+                                        <ng-template #template let-dataConsignment>
+                                            <div class="row col-md-12">
+                                                <div *ngFor="let flow of dataConsignment.flows; let i = index">
+                                                    <ejs-tooltip #tooltip
+                                                        content="{{dataConsignment.flows[i].flowStatusName}}">
+                                                        <span *ngIf="i < 4"
+                                                            class="{{dataConsignment.flows[i].classColor}}">M{{i+1}}</span>
+                                                    </ejs-tooltip>
+                                                    <ejs-tooltip content="Detalle maniobras"> <a *ngIf="i == 5">
+                                                            <span class="sio-modal"
+                                                                (click)="modalFlows(dataConsignment.flows, dataConsignment, dataConsignment.consecutive, dataConsignment.flowConsignmentGroup.groupNumber)"
+                                                                data-toggle="modal" data-target="#modalFlows"> ...
+                                                            </span>
+                                                        </a>
+                                                    </ejs-tooltip>
+                                                    &nbsp;
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </e-column>
+                                </e-columns>
+                            </ejs-grid>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div id="grid-afectations" class="col sio-grid-11 container-afectations">
+                            <ejs-grid #gridDataAffectation [sortSettings]='sortOptions' [allowPaging]="false"
+                                [allowSorting]="true" width="100%" [searchSettings]="searchSettings"
+                                [allowFiltering]="true" [filterSettings]='filterSettings' allowReordering='true'
+                                [selectionSettings]='selectionSettings' [dataSource]='dataAfectations'
+                                [allowTextWrap]='true' [height]="height.afectaciones">
+                                <e-columns>
+                                    <e-column field='affectationType.description' headerText='Afectación'
+                                        [filter]='filter' width='110'></e-column>
+                                    <e-column field='aditionalInfo' headerText='Detalle' [filter]='filter' width='90'>
+                                    </e-column>
+                                    <e-column field='scheduledStartDate' headerText='Fecha Inicio' width='100'>
+                                        <ng-template #template let-dataAfectations>
+                                            <span>
+                                                <em _ngcontent-bdm-c18=""
+                                                    class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                    [ngClass]="'color-'+dataAfectations.flag.flagStartColorId"></em>
+                                                {{dataAfectations.scheduledStartDate | ddMMyyyy}}
+                                            </span>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='scheduledEndDate' headerText='Fecha Fin' width='100'>
+                                        <ng-template #template let-dataAfectations>
+                                            <span>
+                                                <em _ngcontent-bdm-c18=""
+                                                    class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                    [ngClass]="'color-'+dataAfectations.flag.flagEndColorId"></em>
+                                                {{dataAfectations.scheduledEndDate | ddMMyyyy}}
+                                            </span>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='element.name' headerText='Elemento' [filter]='filter'
+                                        clipMode='EllipsisWithTooltip' width='90'></e-column>
+                                    <e-column field='element.companyShortName' headerText='Agente' [filter]='filter'
+                                        clipMode='EllipsisWithTooltip' width='80'></e-column>
+                                </e-columns>
+                            </ejs-grid>
+                        </div>
+                    </div>
+                    <div class="row mx-0 p-2 my-2 container-info get-size sio-card-dark card">
+                        <div class="div-info">
+                            <div class="row col-12">
+                                <div class="d-flex bd-highlight">
+                                    <div class="flex-fill bd-highlight font-weight-bold text-info-detalle">Descripción
+                                        trabajo:</div>
+                                    <div class="pl-2 flex-fill bd-highlight text-info-detalle">{{descriptionWork}}</div>
+                                </div>
+                            </div>
+                            <div class="row col-12">
+                                <div class="d-flex bd-highlight">
+                                    <div class="flex-fill bd-highlight font-weight-bold text-info-detalle">
+                                        Observaciones:</div>
+                                    <div class="pl-2 flex-fill bd-highlight text-info-detalle">{{observations}}</div>
+                                </div>
+                            </div>
+                            <div class="row col-12">
+                                <div class="d-flex bd-highlight">
+                                    <div class="flex-fill bd-highlight font-weight-bold text-info-detalle">Observaciones
+                                        CND:</div>
+                                    <div class="pl-2 flex-fill bd-highlight text-info-detalle">{{observationCnd}}</div>
+                                </div>
+                            </div>
+                            <div class="row col-12">
+                                <div class="d-flex bd-highlight">
+                                    <div class="flex-fill bd-highlight font-weight-bold text-info-detalle">Condición
+                                        actual emergencia:</div>
+                                    <div class="pl-2 flex-fill bd-highlight text-info-detalle">{{conditionEmergency}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-12">
+                                <div class="d-flex bd-highlight">
+                                    <div class="flex-fill bd-highlight font-weight-bold text-info-detalle">Observación
+                                        emergencia:</div>
+                                    <div class="pl-2 flex-fill bd-highlight text-info-detalle">{{observationEmergency}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="modalFlows" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detalle de secuencias para: {{tittleConsecutive}}</h5>
+                <button id="realEndDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <modal-flows #modalFlow></modal-flows>
+                <div class="form-buttons text-center">
+                    <button type="button" class="btn sio-btn-primary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

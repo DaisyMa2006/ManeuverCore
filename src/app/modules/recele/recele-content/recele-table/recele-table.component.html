@@ -1,0 +1,320 @@
+<div class="card-body sio-card-body py-0">
+  <div class="control-section divider" *ngFor="let itemTab of dataTable">
+    <div class="col-md-12 pt-2">
+      <div class="row f-11">
+        <div class="col-md-4">
+          <strong>Consignación: </strong>{{itemTab.consecutive}}
+        </div>
+        <div class="col-md-5">
+          <strong>Recomendación: </strong>{{itemTab.description}}
+        </div>
+        <div class="col-md-2">
+          <strong>Valor real: </strong><em class="sio-icon ico-recomendacion-violacion icon-length"
+            aria-hidden="false"></em>
+        </div>
+        <div class="col-md-1">
+          <button *ngIf="modeEditEmit" class="btn sio-icon ico-editar p-0 color-purple ico-tablero"
+            (click)="emitChangeEditTable(itemTab)" title="Editar"></button>
+          <button class="btn sio-icon ico-cambio-operativo p-0 color-purple ico-tablero"
+            title="Configuración de fórmula"></button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <strong>Periodos</strong>
+    </div>
+      <ejs-grid id="grid{{itemTab.id}}" [dataSource]='[itemTab.values]' [gridLines]="gridLines" rowHeight='20'
+      [allowTextWrap]=true>
+      <e-columns>
+        <e-column field='1' headerText='1' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[1] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[1] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[1] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[1] == 1">C</div>
+                <div *ngIf="data[1] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='2' headerText='2' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[2] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[2] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[2] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[2] == 1">C</div>
+                <div *ngIf="data[2] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='3' headerText='3' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[3] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[3] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[3] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[3] == 1">C</div>
+                <div *ngIf="data[3] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='4' headerText='4' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[4] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[4] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[4] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[4] == 1">C</div>
+                <div *ngIf="data[4] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='5' headerText='5' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[5] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[5] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[5] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[5] == 1">C</div>
+                <div *ngIf="data[5] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='6' headerText='6' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[6] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[6] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[6] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[6] == 1">C</div>
+                <div *ngIf="data[6] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='7' headerText='7' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[7] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[7] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[7] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[7] == 1">C</div>
+                <div *ngIf="data[7] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='8' headerText='8' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[8] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[8] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[8] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[8] == 1">C</div>
+                <div *ngIf="data[8] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='9' headerText='9' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[9] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[9] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[9] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[9] == 1">C</div>
+                <div *ngIf="data[9] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='10' headerText='10' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[10] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[10] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[10] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[10] == 1">C</div>
+                <div *ngIf="data[10] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='11' headerText='11' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[11] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[11] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[11] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[11] == 1">C</div>
+                <div *ngIf="data[11] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='12' headerText='12' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[12] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[12] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[12] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[12] == 1">C</div>
+                <div *ngIf="data[12] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='13' headerText='13' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[13] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[13] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[13] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[13] == 1">C</div>
+                <div *ngIf="data[13] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='14' headerText='14' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[14] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[14] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[14] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[14] == 1">C</div>
+                <div *ngIf="data[14] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='15' headerText='15' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[15] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[15] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[15] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[15] == 1">C</div>
+                <div *ngIf="data[15] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='16' headerText='16' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[16] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[16] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[16] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[16] == 1">C</div>
+                <div *ngIf="data[16] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='17' headerText='17' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[17] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[17] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[17] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[17] == 1">C</div>
+                <div *ngIf="data[17] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='18' headerText='18' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[18] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[18] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[18] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[18] == 1">A</div>
+                <div *ngIf="data[18] == 0">C</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='19' headerText='19' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[19] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[19] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[19] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[19] == 1">C</div>
+                <div *ngIf="data[19] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='20' headerText='20' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[20] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[20] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[20] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[20] == 1">C</div>
+                <div *ngIf="data[20] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='21' headerText='21' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[21] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[21] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[21] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[21] == 1">C</div>
+                <div *ngIf="data[21] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='22' headerText='22' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[22] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[22] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[22] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[22] == 1">C</div>
+                <div *ngIf="data[22] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='23' headerText='23' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[23] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[23] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[23] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[23] == 1">C</div>
+                <div *ngIf="data[23] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+        <e-column field='24' headerText='24' textAlign='Center'>
+          <ng-template #template let-data>
+            <div *ngIf="data[24] != undefined && itemTab.category != category.reconfiguracion; else validateData"> {{data[24] | number:'1.0-1'}}</div>
+            <ng-template #validateData>
+              <div *ngIf="data[24] != undefined && itemTab.category == category.reconfiguracion; else dataUndefined">
+                <div *ngIf="data[24] == 1">C</div>
+                <div *ngIf="data[24] == 0">A</div>
+              </div>
+            <ng-template #dataUndefined>X</ng-template>
+            </ng-template>
+          </ng-template>
+        </e-column>
+      </e-columns>
+    </ejs-grid>
+  </div>
+</div>

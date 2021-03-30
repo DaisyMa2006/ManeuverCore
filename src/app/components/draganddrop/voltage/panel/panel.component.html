@@ -1,0 +1,44 @@
+<div class="row h-95">
+    <div class="col-md">
+        <div class="row m-0 f-11">
+            <div class="col-md-1">
+                <span><strong>Acción</strong> </span>
+            </div>
+            <div class="col-md-3">
+                <span><strong>Elemento</strong> </span>
+            </div>
+            <div class="col-md-1">
+                <span><strong>Tipo</strong> </span>
+            </div>
+            <div class="col-md-2">
+                <span><strong>Instrucción</strong> </span>
+            </div>
+            <div class="col-md-2">
+                <span><strong>Ocurrencia</strong> </span><br>
+            </div>
+            <div class="col-md-2">
+                <span><strong>Confirmación</strong> </span><br>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col scrollControlVoltaje pl-0">
+                <ul *ngIf="actions!=undefined">
+                    <li *ngFor="let action of actions; let i=index" class="liControlColtaje">
+                        <index-action-voltage #contentvoltage [action]="action" [elements]="elements"
+                            [transitions]="transitions" [index]="i" [validated]="validated"
+                            (changeElement)="valueChangeElement($event)"
+                            (changeTransition)="valueChangeTransition($event)"
+                            (changeInstructionTime)="valueChangeInstructionTime($event)"
+                            (changeInstructionTimeChecked)="valueChangeInstructionTimeChecked($event)"
+                            (changeOccurrenceTime)="valueChangeOccurrenceTime($event)"
+                            (changeConfirmationTime)="valueChangeConfirmationTime($event)"
+                            (onEditAction)="editAction($event)" (cloneAction)="valueCloneAction($event)"
+                            (onDeleteAction)="deleteAction($event)" (checkedTimesAction)="onCheckedTimesAction($event)">
+                        </index-action-voltage>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<modal-edit-times (changeTimeAction)="valueChangeTimeAction($event)"></modal-edit-times>

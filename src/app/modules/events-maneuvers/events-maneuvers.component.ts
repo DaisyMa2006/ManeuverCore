@@ -1,0 +1,782 @@
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef } from '@angular/core';
+import {
+  PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
+  SelectionSettingsModel, EditService, ToolbarItems,
+  ToolbarService, SaveEventArgs, SelectionService
+} from '@syncfusion/ej2-angular-grids';
+import { ElementModel } from '../../model/element.model';
+import utils from '../../utils/utils'
+import { TypeValuesService } from '../../api/services/sio/type-values.service'
+import { environment } from '../../../environments/environment'
+import { TypeValuesModel } from '../../model/type-values.model'
+import { Blade } from 'src/app/components/blader'
+import { EventsService } from '../../api/services/sio/events.service'
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { EmitType } from '@syncfusion/ej2-base';
+import { DatePipe } from '@angular/common';
+//Services
+import { SignalRService } from 'src/app/events/signalr.service';
+import { ElementControllerService } from '../../db/controller/element.controller.service';
+import { EventsModel } from 'src/app/model/events.model';
+//Events
+import { EventManeuverServiceEvent } from '../../events/events-maneuver.service.Event';
+import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
+import { FlowModel } from 'src/app/model/Flow.model';
+import { FlowService } from '../../api/services/sio/flow.service';
+import { Router } from '@angular/router';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { ModalFlowsComponent } from 'src/app/components/modal-flows/modal-flows.component';
+import UtilsSecuences from '../../utils/utilsSecuences';
+import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
+import { ClickEventArgs, ItemModel } from '@syncfusion/ej2-angular-navigations';
+import { CreateEventModalComponent } from 'src/app/components/create-event-modal/create-event-modal.component';
+import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+
+declare var require: any;
+const $ = require('jquery');
+@Component({
+  selector: 'events-maneuvers',
+  templateUrl: './events-maneuvers.component.html',
+  styleUrls: ['./events-maneuvers.component.css'],
+  providers: [ToolbarService, EditService, PageService, SelectionService],
+})
+export class EventsManeuversComponent implements OnInit, Blade {
+  utils = new utils();
+  /**
+   * Elementos del modal de eventos
+   */
+  public modeEdition = false;
+  public toolbar: (ToolbarItems | ItemModel)[];
+  public editSettings: Object;
+  public selectedEvents;
+  public editparams: Object;
+  elementsEvents = [];
+  tittleConsecutive: any;
+  /*------------------------------*/
+  /**
+   * Formulario de registro de eventos
+   */
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  utilsSecuences = new UtilsSecuences();
+  utilities = new Utilities();
+  eventManeuvers: any;
+  startDate = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
+  elementId: string;
+  element: ElementModel;
+  flow = new FlowModel();
+  description: string;
+  statusTypeId: string;
+  statusType: TypeValuesModel;
+  eventTypeId: string;
+  eventType: TypeValuesModel;
+  causeTypeId: string;
+  causeType: TypeValuesModel;
+  consecutive: string;
+  detailedCauses: Array<any> = []
+  classificationList: Array<TypeValuesModel> = []
+  statusCauseValue: string;
+  elementsNow: string;
+  elements: Array<any> = [];
+  elementSelected: Array<any> = [];
+  causeTypes: string;
+  eventTypes: string;
+  eventDescription: string;
+  user: object;
+  public dateNow = this.utils.convertDateWithHours(new Date());
+  private eventId: string;
+  /*------------------------------*/
+  /**
+   * Carga datos grid
+   */
+  @ViewChild('grid') public grid: GridComponent;
+  pageSettings: PageSettingsModel
+  searchSettings: SearchSettingsModel;
+  toolbarOptions: ToolbarItems[];
+  selectionSettings: SelectionSettingsModel;
+  public sortOptions = { columns: [{ field: 'date', direction: 'Descending' }] };
+  filter;
+  eventsData: Array<any> = [];
+  dateCause;
+  /*---------------*/
+  id: number;
+  title = 'Maniobras';
+  isDirty = false;
+  statusValue
+  typeValue
+  messageError;
+  stateEventError;
+  cardFiltersCollapsed: boolean = false;
+  stateDateError;
+  stateCauseError;
+  data: Array<any> = []
+  statusEvent
+  date = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
+  filterSettings
+  model: EventsModel;
+  stateNow;
+  dateFilter: any = null;
+  eventCategories: Array<any> = [];
+  deleteFlag: boolean = false;
+  public dataMessage = {
+    "message": '',
+    "class": '',
+    "visibility": false
+  };
+  eventsFilter: EventsModel = new EventsModel();
+  search: any = {
+    'text': '',
+    'backwardStartRed': '',
+    'backwardEndRed': '',
+    'backwardStartYellow': '',
+    'backwardEndYellow': ''
+  }
+  descriptionFlow: string = '';
+  descriptionFlowAditional: string = '';
+  // Activa modal de notificación de error
+  public aceptBtnClick: EmitType<object> = () => {
+    this.modalNotification.hide();
+  }
+  @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
+  //Propiedades del modal de notificación
+  @ViewChild('modalNotification')
+  @ViewChild('createEvent') $createEventModal: CreateEventModalComponent;
+  public modalNotification: DialogComponent;
+  public isModal: boolean = true;
+  public showCloseIcon = true;
+  public animationSettings = { effect: 'None' };
+  public tittleNotification = 'Notificación';
+  public heightModal = '30%';
+  public widthModal = '30%';
+  public messageNotification: string;
+  public aceptButtons = [{ click: this.aceptBtnClick.bind(this), buttonModel: { content: 'Aceptar', isPrimary: true } }];
+  validated: any[];
+  height = {
+    eventos: 350
+  };
+  message: string;
+  private sioAlert: any
+
+  constructor(private signalRService: SignalRService,
+    private typeValuesService: TypeValuesService,
+    private elementControllerService: ElementControllerService,
+    private eventManeuverServiceEvent: EventManeuverServiceEvent,
+    private eventManerversControllerService: EventsService,
+    private auth: AuthenticationService,
+    private datePipe: DatePipe,
+    private flowService: FlowService,
+    private router: Router,
+    private sioAlertService: SioAlertService,
+    private loadingScreenService: LoadingScreenService,
+    @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
+    this.sioAlert = new sioAlertMessage(sioAlertService);
+  }
+
+  ngOnInit() {
+    this.getAllElements();
+    this.loadEventCategories();
+    this.loadDetailedCauses();
+    this.loadClassificationEvent();
+    this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
+    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
+    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 'Delete'];
+    this.typeValuesService.getbytype(environment.type_values.statusEvent).
+      then((data) => {
+        this.statusEvent = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    this.typeValuesService.getbytype(environment.type_values.causeType).
+      then((data) => {
+        this.causeType = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    this.typeValuesService.getbytype(environment.type_values.eventType).
+      then((data) => {
+        this.eventType = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    this.typeValuesService.gettypes(environment.type_values.stateNow)
+      .then((data) => {
+        this.stateNow = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    this.eventManerversControllerService.getLastEvents('')
+      .then((data) => {
+        this.elementObject(data);
+        data = this.utilsSecuences.listSecuences(data);
+        this.eventsData = JSON.parse(JSON.stringify(data));
+        this.maneuverSecuence(this.eventsData);
+        this.TempFilter();
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    this.filter = { type: "Excel" };
+    this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
+
+    this.pageSettings = { pageSizes: true, pageSize: 10 }
+    this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
+    this.toolbarOptions = ['ExcelExport'];
+    this.filterSettings = { type: 'Excel' };
+    this.editparams = { params: { popupHeight: '300px' } };
+    this.validated = this.auth.objectPermissions();
+    this.loadingScreenService.stopLoading();
+  }
+
+  loadEventCategories() {
+    this.eventCategories = environment.eventCategories.map(item => item.description.slice(13))
+  }
+
+  loadClassificationEvent() {
+    this.typeValuesService.getbytype(environment.type_values.classificationEvent)
+      .then(res => {
+        this.classificationList = res
+      })
+      .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)))
+  }
+
+  loadDetailedCauses() {
+    environment.eventCategories.forEach(item => {
+      this.typeValuesService.getbytype(item.description)
+        .then(res => {
+          this.detailedCauses.push({ description: item.description.slice(13), data: res });
+        })
+        .catch((error) => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+    })
+  }
+  /**
+   * carga inicial para la grid de eventos
+   */
+  listEventInit() {
+    this.eventManerversControllerService.getLastEvents('')
+      .then((data) => {
+        this.getEventsByDate(data);
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+  /**
+   * Se crea objeto Element para realtime
+   * @param data 
+   */
+  elementObject(data: any) {
+    data.forEach(element => {
+      element.elementObject = {
+        "id": element.elementId,
+        "name": element.elementName,
+        "subareaName": element.elementSubareaName
+      };
+      element.infoAditional = {
+        "description": element.description,
+      }
+    });
+  }
+  /* istanbul ignore next */
+  ngAfterViewInit() {
+    this.signalRService.broadCastListener("AddEvent", this.addEventModeListener, this);
+    this.signalRService.broadCastListener('EditEvent_', this.editEventModeListener, this);
+    this.signalRService.broadCastListener("DeleteEvent", this.deleteEventModeListener, this);
+    this.disable();
+    $('#modalFlows').draggable({ handle: '.modal-header' }); // Acciona drag a modal
+    this.user = this.auth.user();//obtiene la información de loggin del usuario
+  }
+
+  ngOnDestroy(): void {
+    this.sioAlertService.closeAlert();
+  }
+
+  collapseCardFilter(): void {
+    this.cardFiltersCollapsed = !this.cardFiltersCollapsed;
+  }
+
+  /**
+   * deshabilita opciones crud en la grid de eventos
+   */
+  disable() {
+    const arg = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) &&
+      this.hasPermission(environment.permissions.EVENT_CREAR_EVENTO) && this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))
+    if (!arg) {
+      this.grid.editSettings.allowAdding = false;
+      this.grid.editSettings.allowEditing = false;
+      this.grid.editSettings.allowDeleting = false;
+    }
+  }
+  /**
+   * trigger event real time in add
+   * @param data 
+   */
+  addEventModeListener(data) {
+    if (isNullOrUndefined(this.dateFilter)) {
+      this.listEventInit();
+    }
+  }
+  /**
+   * trigger event real time in delete
+   * @param id 
+   */
+  deleteEventModeListener(id: string) {
+    if (isNullOrUndefined(this.dateFilter)) {
+      this.eventsData = this.eventsData.filter(item => item.id != id);
+      this.maneuverSecuence(this.eventsData);
+    }
+  }
+  /**
+   * trigger event real time in update
+   * @param eventDomain 
+   */
+  editEventModeListener(eventDomain) {
+    if (isNullOrUndefined(this.dateFilter)) {
+      const index = this.eventsData.findIndex(item => item.id == eventDomain.id);
+      if (index != -1) {
+        this.setDataEvent(eventDomain, index);
+      }
+    }
+  }
+  /**
+   * Se asigna nuevos valores según realtime
+   * @param eventDomain 
+   * @param index 
+   */
+  setDataEvent(eventDomain, index) {
+    this.eventsData[index].date = eventDomain.date;
+    this.eventsData[index].infoAditional.description = eventDomain.description;
+    this.eventsData[index].statusTypeId = eventDomain.actualStatusId;
+    this.eventsData[index].statusType.id = eventDomain.statusType.id;
+    this.eventsData[index].statusType.value = eventDomain.statusType.value;
+    this.eventsData[index].statusType.description = eventDomain.statusType.description;
+    this.eventsData[index].elementObject.id = isNullOrUndefined(eventDomain.element) ? eventDomain.elementId : eventDomain.element.id;
+    this.eventsData[index].elementObject.name = isNullOrUndefined(eventDomain.element) ? eventDomain.elementName : eventDomain.element.name;
+    this.eventsData[index].elementObject.subareaName = isNullOrUndefined(eventDomain.element) ? eventDomain.elementSubareaName : eventDomain.element.subareaName;
+
+    if (!isNullOrUndefined(eventDomain.causeType)) {
+      this.eventsData[index].causeTypeId = eventDomain.causeTypeId;
+      this.eventsData[index].causeType.id = eventDomain.causeType.id;
+      this.eventsData[index].causeType.value = eventDomain.causeType.value;
+      this.eventsData[index].causeType.description = eventDomain.causeType.description;
+    }
+    if (!isNullOrUndefined(eventDomain.flows)) {
+      //Agrega nuevas maniobras en tiempo real
+      if (this.eventsData[index].flows.length < eventDomain.flows.length) {
+        let flowsNew = Math.max(this.eventsData[index].flows.length, eventDomain.flows.length);
+        for (let item = 0; item < flowsNew; item++) {
+          this.eventsData[index].flows[item] = eventDomain.flows[item];
+        }
+      }
+      //Elimina maniobras en tiempo real
+      if (this.eventsData[index].flows.length > eventDomain.flows.length) {
+        let itemLess = 0;
+        const flowsLength = this.eventsData[index].flows.length;
+        for (let item = 0; item < flowsLength; item++) {
+          if (!isNullOrUndefined(eventDomain.flows[item])) {
+            this.eventsData[index].flows[item] = eventDomain.flows[item];
+          }
+          else {
+            this.eventsData[index].flows.splice(item - itemLess, 1);
+            itemLess++;
+          }
+        }
+      }
+      //Valida los cambios de estado en tiempo real
+      if (this.eventsData[index].flows.length > 0 && eventDomain.flows.length > 0) {
+        this.eventsData[index].flows.forEach(dataGrid => {
+          eventDomain.flows.forEach(dataFlows => {
+            if (dataGrid.flowId === dataFlows.flowId) {
+              dataGrid.flowId = dataFlows.flowId;
+              dataGrid.flowStatusId = dataFlows.flowStatusId;
+              dataGrid.flowStatusName = dataFlows.flowStatusName;
+              dataGrid.startDate = dataFlows.startDate;
+              dataGrid.endDate = dataFlows.endDate;
+            }
+          });
+        });
+      }
+    }
+    this.maneuverSecuence(this.eventsData);
+  }
+  /**
+   * Carga de todos lo elementos en indexDB
+   */
+  getAllElements() {
+    this.elementControllerService.index()
+      .then((data) => {
+        data[0].forEach(function (element) {
+          if (element.substations == null) {
+            element.substations = '';
+          }
+        });
+        this.elements = [];
+        this.elementsEvents = data[0];
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+  onChangeDateNow(dateEvent) {
+    if (dateEvent !== null) {
+      this.stateDateError = false;
+      this.dateNow = this.utils.convertDateWithHours(dateEvent);
+    } else {
+      this.dateNow = null;
+    }
+
+  }
+  /**
+ * 
+ * @param args tipos de eventos personalizados en grid
+ */
+  clickHandler(args: ClickEventArgs): void {
+    switch (args.item.id) {
+      case 'btnNewEvents':
+        this.$createEventModal.title = 'Nuevo reporte';
+        this.$createEventModal.clearForm();
+        this.$createEventModal.showModal('modalNewEvents', true);
+        break;
+      case 'btnEditEvents':
+        this.$createEventModal.title = 'Editar reporte';
+        let rowsSelected = this.grid.getSelectedRecords().length
+        if (rowsSelected == 1) {
+          this.$createEventModal.showModal('modalNewEvents', false, this.selectedEvents[0]);
+        }
+        else { this.messageSio() }
+        break;
+    }
+  }
+
+  messageSio() {
+    const texto = "Debe seleccionar un evento para editarlo";
+    const alertModel = new SioAlertModel(
+      {
+        type: "info",
+        title: "",
+        text: texto
+      }
+    );
+    this.sioAlertService.alert(alertModel).then()
+      .catch(err => {
+        const alertModelMessage = new SioAlertModel(
+          {
+            type: "error",
+            title: "",
+            text: "se produjo un error"
+          }
+        );
+        this.sioAlertService.alert(alertModelMessage);
+      });
+  }
+
+  /**
+   * Acciones de eventos dentro de la grid
+   * @param args 
+   */
+  async actionBegin(args: SaveEventArgs) {
+    if (args.requestType == 'refresh') { this.grid.clearSelection() }
+    if (args.requestType === 'delete') {
+      let notification: boolean = false;
+      let eventsNotDelete: string = '';
+      let message: string = '';
+      let validateDelete: any = null;
+      this.deleteFlag = true;
+      this.selectedEvents = this.grid.getSelectedRecords();
+      this.selectedEvents.forEach(event => {
+        validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
+        if (validateDelete.length == 0) {
+          this.grid.clearSelection();
+          this.eventManerversControllerService.deleteEvent(event.id).then()
+            .catch((error) => {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            });
+        } else {
+          eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
+          message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
+          notification = true;
+          args.cancel = true;
+        }
+      });
+      if (notification) {
+        const alertModel = new SioAlertModel(
+          {
+            type: "error",
+            title: "Notificación por eliminación de eventos",
+            text: message,
+            showCloseButton: false,
+            showCancelButton: false,
+            showConfirmButton: true
+          }
+        );
+        var lastChar = message.substr(message.length - 1);
+        message = lastChar == ',' ? message.slice(0, -1) : message;
+        this.sioAlertService.alert(alertModel).then();
+      }
+
+    }
+  }
+
+  /* istanbul ignore next */
+  filterConsignments(searchConsecutive) {
+    this.grid.search(searchConsecutive);
+  }
+
+  onRefreshGrid(event) {
+    const position = this.eventsData.findIndex(item => item.id == event.id);
+    let elementObjectTemp = this.eventsData[position].elementObject;
+    this.eventsData[position] = event;
+    this.eventsData[position].elementObject = elementObjectTemp;
+    this.eventsData = JSON.parse(JSON.stringify(this.eventsData));
+  }
+
+  /**
+   * metodo del grid. obtiene los registros seleccionados del grid
+   * @param args:
+   */
+  rowSelected(args: RowSelectEventArgs) {
+    this.selectedEvents = JSON.parse(JSON.stringify(this.grid.getSelectedRecords()));
+    if (this.selectedEvents.length == 1) {
+      this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
+    }
+    this.validateRowSelection(this.selectedEvents);
+  }
+  /**
+   * metodo del grid. obtiene los registros seleccionados del grid
+   * @param args:
+   */
+  rowDeselected(args: RowSelectEventArgs) {
+    this.selectedEvents = this.grid.getSelectedRecords();
+    if (this.selectedEvents.length == 1) {
+      this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
+    }
+    this.validateRowSelection(this.selectedEvents);
+  }
+  /**
+   * valida permisos y cantidad eventos seleccionados
+   * @param rowSelects contiene los eventos seleccionados
+   */
+  validateRowSelection(rowSelects) {
+    if (rowSelects.length > 1) {
+      this.grid.editSettings.allowEditing = false;
+      this.validateDeleteSelection(rowSelects);
+    } else {
+      if (rowSelects.length != 0) {
+        let conditional = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) && ((rowSelects[0].statusTypeId == environment.statusEventInCreated) || (rowSelects[0].statusTypeId == environment.statusEventInAction))))
+        if (conditional) {
+          this.grid.editSettings.allowEditing = true;
+        } else {
+          this.grid.editSettings.allowEditing = false;
+        }
+        this.validateDeleteSelection(rowSelects);
+      } else {
+        if ((this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE)) && (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))) {
+          this.grid.editSettings.allowEditing = true;
+          this.grid.editSettings.allowDeleting = true;
+        }
+      }
+    }
+  }
+
+  /**
+   * valida permisos y controla opcion eliminar segun selección
+   * @param rowSelects contiene los eventos seleccionados
+   */
+  validateDeleteSelection(rowSelects) {
+    let statusIsInaction: boolean = false;
+    rowSelects.forEach(event => {
+      let validationPermission = (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE));
+      if (!(validationPermission && (event.statusTypeId == environment.statusEventInCreated))) {
+        statusIsInaction = true;
+      }
+    });
+    if (statusIsInaction) {
+      this.grid.editSettings.allowDeleting = false;
+    } else { this.grid.editSettings.allowDeleting = true; }
+  }
+  /**
+   * petición del guardado
+   */
+  async peticionDateEvent() {
+    const rpt = await this.eventManerversControllerService.createEvent(this.eventManeuvers)
+      .then((data) => {
+        this.eventManeuverServiceEvent.addEvent(true);
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    return rpt;
+  }
+  /**
+   * 
+   */
+  async peticionEditDateEvent() {
+    const rpt = await this.eventManerversControllerService.updateEvent(this.eventManeuvers)
+      .then((data) => { })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    return rpt;
+  }
+
+  getEventsByDate(data) {
+    this.elementObject(data);
+    data = this.utilsSecuences.listSecuences(data);
+    this.eventsData = JSON.parse(JSON.stringify(data));
+    this.maneuverSecuence(this.eventsData);
+  }
+
+  onModalClosed(event) {
+    if (event) this.grid.clearSelection();
+  }
+
+  //filtra por fecha
+  changeStartDateManeuver(event) {
+    this.dateFilter = this.datePipe.transform(event, 'yyyy-MM-dd hh:mm:ss');
+    if (this.dateFilter != null) {
+      this.eventManerversControllerService.getEventsByDate(this.dateFilter)
+        .then((data) => {
+          this.getEventsByDate(data);
+        })
+        .catch((error) => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    } else {
+      this.eventManerversControllerService.getLastEvents('')
+        .then((data) => {
+          data = this.utilsSecuences.listSecuences(data);
+          this.elementObject(data);
+          data = this.utilsSecuences.listSecuences(data);
+          this.eventsData = JSON.parse(JSON.stringify(data));
+          this.maneuverSecuence(this.eventsData);
+        })
+        .catch((error) => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
+    localStorage.setItem('TempFilter', this.dateFilter);
+    this.TempFilter();
+  }
+
+  /* istanbul ignore next */
+  exportExcel() {
+    this.grid.excelExport();
+  }
+
+  openTooltip(description) {
+    this.descriptionFlow = '';
+    this.descriptionFlowAditional = '';
+
+    if (!isNullOrUndefined(description)) {
+      this.descriptionFlow = description.length > 40 ? description.slice(0, 40) : description;
+      this.descriptionFlowAditional = description.length > 40 ? description.slice(40, description.length) : '';
+    }
+  }
+
+  //se guarda la maniobra en la tabla flow
+  saveManeuver(data) {
+    this.flow.consignmentId = data.consecutive;
+    this.flow.startDate = this.datePipe.transform(data.date, 'MM/dd/yyyy HH:mm');
+    this.flow.endDate = this.flow.startDate;
+    this.flow.eventId = data.id;
+    this.flow.flowTypeId = environment.FlowType.programada;
+    this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
+    this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
+    this.flow.realStartDate = null;
+    this.flow.realEndDate = null;
+    this.flow.actions = [];
+    this.flowService.saveFlow(this.flow)
+      .then((flow) => {
+        this.router.navigate(['/maneuvers-edit/event/' + flow.id]);
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+  //Guarda los filtros seleccionados por el usuario    
+  TempFilter() {
+    var tmp = localStorage.getItem('TempFilter');
+    if (tmp != null) {
+      if (tmp.length > 19) {
+        localStorage.removeItem('TempFilter');
+      }
+    }
+
+    if (localStorage.getItem('TempFilter') != null) {
+      this.dateFilter = localStorage.getItem('TempFilter');
+      this.eventManerversControllerService.getEventsByDate(this.dateFilter)
+        .then((data) => {
+          this.maneuverSecuence(data);
+          this.elementObject(data);
+          data = this.utilsSecuences.listSecuences(data);
+          this.eventsData = data;
+        })
+        .catch((error) => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
+    else {
+      if (this.dateFilter != null) {
+        localStorage.setItem('TempFilter', this.dateFilter);
+      }
+    }
+
+  }
+
+  get permissions() {
+    return environment.permissions
+  }
+  hasPermission(permission): boolean {
+    let resp = this.auth.hasUserPermissions(permission);
+    return resp;
+  }
+  hasRole(role): boolean {
+    return this.auth.hasUserRoles(role);
+  }
+  //Fin de roles,permisos
+
+  maneuverSecuence(data: any) {
+    const datePipe = this.datePipe;
+    const min = environment.timeManeuverSecuence * 60 * 1000;
+    const timeServer = datePipe.transform(new Date(), 'yyyy-MM-dd HH:mm:ss');
+    const timeDay = timeServer.substring(11, 19);
+    let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
+    const dateConsult = datePipe.transform((dateCurrent + ' ' + timeDay).toString(), 'yyyy-MM-dd HH:mm:ss');
+    data.forEach(flowmaneuver => {
+      if (flowmaneuver.flows !== undefined && flowmaneuver.flows.length !== 0) {
+        flowmaneuver.flows.forEach(secuenceManeuver => {
+          const dateProgIni = datePipe.transform(new Date(secuenceManeuver.startDate).getTime() - (min), 'yyyy-MM-dd HH:mm:ss');
+          if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
+            secuenceManeuver['classColor'] = 'maneuver-late';
+          } else {
+            secuenceManeuver['classColor'] = this.setClassButtonFlow(secuenceManeuver.flowStatusName)
+          }
+        });
+      }
+    });
+
+  }
+
+  setClassButtonFlow(status: string) {
+    let classButtonFlow: string;
+    const statusSearched = environment.statusClassFlow.find(item => item.status === status)
+    if (!isNullOrUndefined(statusSearched)) { classButtonFlow = statusSearched.className; }
+    else { classButtonFlow = "maneuver-create" }
+    return classButtonFlow;
+  }
+
+  //Invocación a modal de flujos de maniobra
+  modalFlows(flows, data, consecutive) {
+    this.tittleConsecutive = consecutive;
+    this.modalFlow.panel = 'event';
+    this.modalFlow.date = this.date;
+    this.modalFlow.data = data;
+    this.modalFlow.flows = flows;
+  }
+}

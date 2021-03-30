@@ -1,0 +1,14 @@
+<div class="control-section">
+	<ejs-grid #grid [dataSource]='dataGrid' allowPaging='true' height=365 [pageSettings]='initialPage' allowFiltering='true' [filterSettings]='filterSettings' (actionComplete)="actionComplete($event)">
+		<e-columns>
+      <e-column [field]="'type'" [headerText]="'Tipo acción'" [width]="90"></e-column>
+      <e-column [field]="'name'" [headerText]="'Acción'" [width]="90"></e-column>
+			<e-column *ngFor="let column of columns" [field]="column.field" [headerText]="column.headerText"
+				[width]="column.width" headerTextAlign='center' textAlign='center' >
+        <ng-template #template let-data>
+          <ejs-checkbox [(checked)]="data[column.field]"  (change)='changeCheck($event, data, column)'></ejs-checkbox>
+        </ng-template>
+        </e-column>
+		</e-columns>
+	</ejs-grid>
+</div>

@@ -1,0 +1,15 @@
+
+.chip {
+    background-color:#ebebeb;
+    Color:  #440099;
+    font-weight: bolder;
+    border-radius: 50px;
+    float: left;;
+    font-size: 10px;
+    padding: 5px;
+    margin: 5px 0;
+    &.active {
+        background-color:#440099;
+        color: #fff;
+    }
+}

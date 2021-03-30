@@ -1,0 +1,60 @@
+import { Injectable } from '@angular/core';
+import * as signalR from '@microsoft/signalr';
+import {environment} from '../../environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SignalrRecelePI {
+  private hubConnection: signalR.HubConnection;
+  private message: string;
+  public startConnection(): Promise<any> {
+
+    return new Promise((resolve, reject) => {
+      this.hubConnection = new signalR.HubConnectionBuilder()
+      .withUrl(environment.base_host_RecelePI + 'NotificationHub/')
+      .withAutomaticReconnect([0, 2000, 10000, 20000, null])
+      .configureLogging(signalR.LogLevel.Information)
+      .build();
+
+      this.hubConnection
+      .start()
+      .then(() => {
+        resolve('ok');
+        }) 
+      .catch(err => {
+        reject(err);
+      });
+
+      this.hubConnection.onreconnecting((error) => {
+        this.message = 'Se ha perdido la conexión con el Servidor. Intentando Reconectar... ';
+        console.log(this.message + error);
+        // this.disableUi(true);
+      });
+
+      this.hubConnection.onclose((error) => {
+        this.message = 'Se ha perdido la conexión con el Servidor. ';
+        console.log(this.message);
+        this.disableUi(true);
+      });
+
+      this.hubConnection.onreconnected((connectionId) => {
+        this.message = 'Conexión reestablecida! ';
+        console.log(this.message + ' Con Id: ' + connectionId);
+        this.disableUi(false);
+      });
+
+    });
+  }
+
+  broadCastListener(method, callback, component) {
+    this.hubConnection.on(method, (result) => {
+      callback.apply(component, new Array(result));
+    });
+  }
+
+  disableUi(show: boolean) {
+    document.getElementById('reconnect-modal').style.display =  show ? 'block' : 'none';
+    document.getElementById('reconnect-modal-message').innerText = this.message;
+}
+}

@@ -1,0 +1,9 @@
+#wrapper{
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.disabled-class{
+    pointer-events: none;
+    opacity: 0.4;
+}

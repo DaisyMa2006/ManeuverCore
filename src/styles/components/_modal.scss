@@ -1,0 +1,31 @@
+@import 'button';
+@import '../globals/colors';
+.modal-dialog {
+    margin: 1.75rem auto;
+    .modal-content {
+        border: none;
+        border-radius: 10px;
+        .modal-header {   
+            padding: 8px 16px;  
+            border: none;     
+            .modal-title {
+                font-size: 1.25rem;
+                color: $color-purples!important;
+                font-weight: normal;
+            }
+            .close {
+                font-weight: bolder!important;
+                color: $color-purples!important;
+                padding-top: 20px;
+            }
+        }
+        .modal-body {
+            padding: 8px 16px;
+        }
+        .modal-footer {
+            border-top: 0px;
+            margin: auto;
+            padding: 8px 16px;
+        }
+    }
+}

@@ -1,0 +1,75 @@
+<div class="div-search my-2">
+    <label class="title mb-0">Nombre de elemento: </label>
+    <input type="text" class="e-control e-input e-lib w-100 pb-0 mb-0"  placeholder="Buscar" [(ngModel)]="filter.text"
+        (input)="searchByName($event.target.value)" [disabled]="!validated.CV_FILTRAR_EQUIPOS_DISPONIBLES"
+        maxlength="150">
+</div>
+<div class="div-grid">
+    <div class="sio-grid-12 sio-grid-mini-padding">
+        <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
+            <ejs-grid #grid [dataSource]="elements" [sortSettings]='sortOptions' [allowSelection]="true"
+                [allowPaging]="true" [allowSorting]="true" [pageSettings]="pageSettings"
+                [searchSettings]="searchSettings" [allowFiltering]='validated.CV_FILTRAR_GRID' [allowTextWrap]='true'
+                [selectionSettings]='selectionSettings' [toolbar]='toolbar' (actionBegin)=begin($event)
+                [filterSettings]='filterSettings' [editSettings]='editSettings' (actionBegin)='actionBegin($event)'
+                (rowDeselected)="rowDeselected($event)" (rowSelected)='rowSelected($event)'
+                (recordDoubleClick)="doubleclick($event)" height="100%" (toolbarClick)='clickHandler($event)'
+                (mouseover)='mouseover($event)'>
+                <e-columns>
+                    <e-column type='checkbox' width='30' [customAttributes]='disablecheckbox'></e-column>
+                    <e-column field='elementId' headerText='Id' isPrimaryKey='true' width='50' [visible]="false">
+                    </e-column>
+                    <e-column field='elementName' headerText=' ' width='20' textAlign='Center'>
+                        <ng-template #template let-data>
+                            <em *ngIf='data.elementName?.indexOf("(No Vigente)") >= 0'
+                                class="sio-icon ico-rigistro-no-vigente" style="font-size: 1rem;"></em>
+                        </ng-template>
+                    </e-column>
+                    <e-column field='elementName' headerText='Elemento' width='100'>
+                        <ng-template #template let-data>
+                            <div *ngIf='data.elementName?.indexOf("(No Vigente)") >= 0; else modalElement'>
+                                <span>{{data.elementName?.replace("(No Vigente)"," ")}}</span>
+                            </div>
+                            <ng-template #modalElement>
+                                <div class="context">
+                                    {{data.elementName}}
+                                </div>
+                            </ng-template>
+                        </ng-template>
+                    </e-column>
+                    <e-column field='elementType' headerText='Tipo' width='50' textAlign='Center'>
+                        <ng-template #template let-data>
+                            <div class="icono-in-grid"
+                                *ngIf='data.elementType !== null && data.elementType !== undefined'>
+                                <span [class]="'f-25 mr-2 sio-icon ico-'+data.elementType"> </span>
+                            </div>
+                        </ng-template>
+                    </e-column>
+                    <e-column field='lastStatus' headerText='U.Estado' width='65'></e-column>
+                    <e-column field='lastAction' headerText='U.Acción' width='65'></e-column>
+                    <e-column field='nextAction.value' headerText='S.Acción' width='80'></e-column>
+                </e-columns>
+            </ejs-grid>
+        </ejs-tooltip>
+    </div>
+</div>
+<div class="modal fade bd-example-modal-lg" data-toggle="modal" id="elementsModal" tabindex="-1" role="dialog"
+    data-backdrop="static" data-keyboard="false" aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar elementos</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row m-0 col-12">
+                    <elements [allElementsInDB]='elementsEvents' [elementAsociated]='elementAsociated'
+                        (messageElements)='messageElementsMethod($event)'
+                        (addingElements)='changeAditionalElements($event)'></elements>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

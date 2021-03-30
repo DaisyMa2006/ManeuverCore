@@ -1,0 +1,19 @@
+.pagerClass {
+    border: none !important;
+}
+
+.card-footer-modify {
+    padding: 0.1rem 0.25rem;
+    background-color: rgba(0, 0, 0, 0);
+    border-top: 0px solid rgba(0, 0, 0, 0.125);
+}
+
+/*card-tittle*/
+.card-title-modify {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+    font-size: 16px;
+    font-weight: bold;
+   /*  font-family: 'Nunito', sans-serif; */
+    cursor: pointer;
+}

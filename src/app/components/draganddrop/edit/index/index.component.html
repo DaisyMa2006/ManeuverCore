@@ -1,0 +1,164 @@
+<div *ngIf="openActionsByGroup && (isCreatedStatus || typePanel == 'typicalsFlows' || isEditing)"
+    [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((!isEditing || !blockComponent) ? 'disabledAll': '')">
+    <div class="row"
+        [ngClass]="((((validated.MANEUVER_AGREGAR_ACCIONES || (validated.MANEUVER_AGREGAR_ACCIONES_AGENTE && (flowStatus == statusCompare))) && isEditing) || typePanel == 'typicalsFlows') && (matrices!=undefined && matrices!='') && (elements != undefined && elements != null && elements.length > 0)) ? '' : 'disable-actions'">
+        <ul class="list-group list-group-horizontal-lg ulPadding">
+            <div class="chipModify hover" *ngFor="let actionGrop of actionGroupSelected; let posicion=index"
+                [ngClass]="{'active' : posicion === numberActionSelected}" (mouseover)='mouseOverActions(posicion)'
+                (mouseout)='mouseOutActions()'>
+                <li class="list-group-item" [ngClass]="{'active' : posicion === numberActionSelected}"
+                    (click)="createActionWithDiferentElements(actionGrop.typeId, actionGrop.id)">
+                    {{actionGrop.description}}</li>
+            </div>
+        </ul>
+    </div>
+</div>
+<div class="row h-95">
+    <div class="col-xl">
+        <div class="row panel-row f-11">
+            <div class="col-md-1">
+                <span><strong>Programada</strong></span><br>
+            </div>
+            <div class="col-md-1-special">
+                <span><strong>Día</strong></span><br>
+            </div>
+            <div class="col-md-2-special">
+                <span><strong>Acción</strong> </span>
+            </div>
+            <div class="col-md-2-extra">
+                <span><strong>Elemento</strong> </span>
+            </div>
+            <div class="col-md-1-special">
+                <span><strong>Tipo</strong> </span>
+            </div>
+            <div class="col-md-2-min">
+                <span><strong>Agente</strong></span><br>
+            </div>
+            <div class="col-md-1-special"></div>
+            <div class="col-md-1">
+                <span><strong>Instrucción</strong> </span><br>
+            </div>
+            <div class="col-md-1">
+                <span><strong>Ocurrencia</strong> </span><br>
+            </div>
+            <div class="col-md-1">
+                <span><strong>Confirmación</strong> </span><br>
+            </div>
+        </div>
+        <div class="row scroll-actions p-relative"
+            *ngIf="elements != undefined && elements != null && elements.length > 0">
+            <div class="col"
+                [ngClass]="(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing|| blockComponent || checkValidationTime)?'':'disabledAll'))">
+                <div cdkDropList #actionsedit="cdkDropList" [cdkDropListData]="actions"
+                    (cdkDropListDropped)="drop($event)">
+                    <div [ngClass]="{
+                        'preautorizada': action.withPriorAuthorization === true, 
+                        'selectionPositionAction': (action.selected && !action.deleted) === true, 'islocked-class': action.locked }"
+                        *ngFor="let action of actions; let i=index" cdkDragLockAxis="y" cdkDrag
+                        [cdkDragDisabled]="action.disabledAction">
+                        <draggable-content-edit id="{{i}}" (click)="getContentIndex(action.index)"
+                            [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
+                            [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [action]="action"
+                            [elementsType]="elementsType" [systemsInDb]="systemsInDb" [elements]="elements"
+                            [consignmentsList]="consignmentListData" [actions]="actions"
+                            [causesActivedByPanel]="causesActivedByPanel" [matrixActionCause]="matrixActionCause"
+                            [matrixDetailedCausesSystems]="matrixDetailedCausesSystems" [flowStatus]="flowStatus"
+                            [additionalFieldsArray]="additionalField" [blockComponent]="blockComponent"
+                            [hiddenActionFilter]="hiddenActionFilter" [checkValidationTime]="checkValidationTime"
+                            [validated]="validated" [typePanel]="typePanel"
+                            (changeStartDate)="valueChangeStartDate($event,i)"
+                            (changeElement)="valueChangeElement($event,i)"
+                            (changeTransition)="valueChangeTransition($event,i)" (onDeleteAction)="deleteAction($event)"
+                            (cloneAction)="clone($event)" (onEditAction)="editAction(i)"
+                            (priorAuthorizationWasClickedContent)="priorAuthorizationIndex($event)"
+                            (changeAssociatedTime)="valueChangeAssociatedTime($event)"
+                            (changeInstructionTime)="valueChangeInstructionTime($event)"
+                            (changeOccurrenceTime)="valueChangeOccurrenceTime($event)"
+                            (actionLocked)="actionLockedModal($event)"
+                            (changeConfirmationTime)="valueChangeConfirmationTime($event)"
+                            (additionalFieldsEmit)="additionalFieldsEmit($event)"
+                            (restoredAction)="restoredAction($event)" (changeContentEmit)="valueChangeContentEmit()"
+                            (changeAvailability)="onChangeAvailability()"
+                            (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)">
+                        </draggable-content-edit>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="overlapDivElements"
+        *ngIf="openElements && (isCreatedStatus || typePanel == 'typicalsFlows' || isEditing)">
+        <div class="card">
+            <div class="card-body p-2" id="elementsBody"
+                [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : (!isEditing ? 'disabledAll' : '')">
+
+                <div class="row f-10 mb-2">
+                    <div class="col-xl">
+                        <h3 class="titleModify my-2">Elementos</h3>
+                    </div>
+                    <div class="col-xl">
+                        <button type="button" class="close" aria-label="Close" (click)="hideShowCardElements(false)">
+                            <span class="colorButtonClose" aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="row f-10 mb-2">
+                    <div class="col-xl">
+                        <span class="sio-a-primary f-10" data-toggle="modal" data-target="#elementsModal">
+                            <img alt="Agregar elemento" [src]="'img/iconos/ic_plus.png' | assetUrl" />Agregar elemento
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row overlapDivElementsBody"
+                    [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : (!isEditing ? 'disabledAll' : '')">
+                    <div class="col elements-scroll f-10 pl-0 pr-2">
+                        <ul #elementsedit class="right">
+                            <li *ngFor="let element of elements; let i=index">
+                                <draggable-elements-edit id="{{i}}" *ngIf="element.disabled === 'false'" #contentedit
+                                    [element]="element" [elementsIndexDb]="allElements" [consignment]="consignment"
+                                    [blockComponent]="blockComponent" [flowStatus]="flowStatus" [validated]="validated"
+                                    (changeElementSelected)="valueChangeElementSelected($event)"
+                                    (historicalsElements)="historicalsElementsReceive($event)"
+                                    (typicalsElements)="typicalsElementsReceive($event)"
+                                    (subsystemsElements)="subsystemsElementsReceive($event)"
+                                    (sendActionHistoricalsIndex)="receiveActionsHistoricals($event)"
+                                    (sendActionTypicalsIndex)="receiveActionsTypicals($event)"
+                                    (sendDisabledButtonSaveAddIndex)="receiveDisabledButtonSaveAddCreate($event)">
+                                </draggable-elements-edit>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade bd-example-modal-xl" id="elementsModal" tabindex="-1" role="dialog" data-backdrop="static"
+    data-keyboard="false" aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar elementos</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row m-0 col-12">
+                    <elements [allElementsInDB]='allElements' [elementAsociated]='elements'
+                        (messageElements)='messageElementsMethod($event)'
+                        (addingElements)='changeAditionalElements($event)'></elements>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<time-automatic [elements]="elements" [data]="actions" #associatedTimes
+    (sendActionsTodraggableEdit)="receiveActionsInDraggableEdit($event)"></time-automatic>
+
+<modal-edit-times (changeTimeAction)="valueChangeTimeAction($event)"></modal-edit-times>
+<locked-edit #actionLocked [actions]="actions" [elements]='allElements'></locked-edit>
+<additional-fields-consignment (addConsignmentAdditionalFields)="addConsignmentAdditionalFieldsEvent($event)"></additional-fields-consignment>
+<additional-fields-settled (addSettledNumberOfAdditionalFields)="addSettledNumberOfAdditionalFieldsEvent($event)"></additional-fields-settled>

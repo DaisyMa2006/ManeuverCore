@@ -1,0 +1,25 @@
+ejs-multiselect {
+    .e-input-group, .e-input-group.e-control-wrapper {
+        width: 100%!important;
+        background-color: transparent!important;
+    }
+    .e-input-group-icon.e-ddl-icon.e-search-icon {
+        background-color: transparent!important;
+    }
+    .e-multi-select-wrapper {
+        padding: 0;
+        min-height: 1.5625rem;
+
+        .e-delim-view.e-delim-values.e-delim-total {
+            width: calc(100% - 2rem);
+            .e-remain { padding: 0;}
+        }
+        .e-searcher.e-search-custom-width{
+            width: calc(100% - 2rem);
+        }
+        .e-dropdownbase {
+            height: 1.5625rem!important;   
+            min-height: 1.5625rem!important;   
+        }
+    }
+}

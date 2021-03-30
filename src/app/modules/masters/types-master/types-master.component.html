@@ -1,0 +1,50 @@
+<message [data]="dataMessage"></message>
+<div class="sio-grid-12">
+    <ejs-grid #gridTypeValues [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
+        [allowGrouping]="true" [allowSorting]="true" [pageSettings]="pageSettings" [searchSettings]="searchSettings"
+        [allowFiltering]="true" [allowExcelExport]='true' [filterSettings]='filterSettings'
+        [selectionSettings]='selectionSettings' [dataSource]='typeValues' [allowTextWrap]='true'
+        [editSettings]='editSettings' [toolbar]='toolbar' (actionBegin)=begin($event)
+        (actionComplete)='actionComplete($event)' (actionBegin)='actionBegin($event)'>
+        <e-columns>
+            <e-column type='checkbox' width='40'></e-column>
+            <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true'></e-column>
+            <e-column field='typeId' headerText='Tipo' [visible]="false"></e-column>
+            <e-column field='value' headerText='Nombre' width='150'></e-column>
+            <e-column field='description' headerText='Descripción' width='250'></e-column>
+            <e-column field='edit' headerText='Editar' width='50' *ngIf="ocultColumn">
+                <ng-template #template let-typeValues>
+                    <a class="text-right" routerLink="/transition-matrix/{{typeValues.id}}/{{typeValues.value}}">
+                        <img alt="" [src]="'img/iconos/ic_change_operative.png' | assetUrl" width="12">
+                    </a>
+                </ng-template>
+            </e-column>
+            <e-column field='order' headerText='Orden' width='50'></e-column>
+        </e-columns>
+        <ng-template #editSettingsTemplate>
+            <div class="control-section">
+                <form [formGroup]="formDescriptionEvent" novalidate disable>
+                    <div class="form-row">
+                        <div class="col-12">
+                            <label class="col-form-label col-form-label-sm">Nombre</label>
+                            <textarea formControlName="eventValue" name="value" class="form-control form-control-sm"
+                                placeholder="Nombre" (valueChange)="valueChange($event)" rows="1" 
+                                maxlength="50">
+                                </textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-12">
+                            <label class="col-form-label col-form-label-sm">Descripción</label>
+                            <textarea formControlName="eventDescription" name="description"
+                                class="form-control form-control-sm" placeholder="Descripción"
+                                (valueChange)="descriptionChange($event)" rows="3"
+                                maxlength="250">
+                                </textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </ng-template>
+    </ejs-grid>
+</div>

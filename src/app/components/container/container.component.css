@@ -1,0 +1,29 @@
+
+  body, html {
+    height: 100%;
+  }
+  
+  #wrapper-container {
+    height: 100%;
+  }
+
+#wrapper-container {
+  position: absolute;
+  width: 1180px;
+  height: 400px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  margin:0;
+  /* background-color: rgb(112, 106, 106); */
+}
+#content-elements{
+    position: relative;
+}
+
+.scrolling-wrapper {
+  overflow: scroll;
+  overflow-y: hidden;
+  width: 100px;
+  overflow-x: visible;
+}

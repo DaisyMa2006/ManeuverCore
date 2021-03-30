@@ -1,0 +1,40 @@
+<div class="modal" id="editOperational" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content" *ngIf="dataTableSelect">
+      <div class="modal-header">
+        <h5 class="modal-title">Nueva Recomendación</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row m-1">
+          <div class="col-md-12 col-sm-12 m-1">
+            <label class="title">Consignación asociada</label>
+            <ejs-multiselect #multiselect [value]='defaultMultiselect' [dataSource]='listConsignament' [mode]='type'
+              (change)="changeSelectConsigment($event)" [fields]='fields' [showDropDownIcon]='true'>
+            </ejs-multiselect>
+          </div>
+          <div class="col-md-12 col-sm-12 m-1">
+            <label class="title">Recomendación<span class="sio-required">*</span></label>
+            <textarea id="recommendation" placeholder="Recomendación..." [value]="dataTableSelect.description"
+              (change)="updateDescription($event)" class="form-control form-control-sm sio-textarea" rows="4"
+              maxlength="1000"></textarea>
+            <div *ngIf="buttonDescription" class="m-1">
+              <div class="alert alert-danger" role="alert">
+                El campo Recomendación es obligatorio.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" (click)="updateValuesRecommendation()" class="btn sio-btn-primary"
+          [disabled]="buttonDescription">Guardar
+        </button>
+        <button type="button" class="btn sio-btn-secondary" (click)="clearForm(true)" data-dismiss="modal">Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

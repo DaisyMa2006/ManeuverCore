@@ -1,0 +1,23 @@
+<ejs-grid #gridSecuence [dataSource]="flows" [allowSorting]='true' [sortSettings]='sortOptions' rowHeight='30'>
+  <e-columns>
+    <e-column field='statusType.description' headerText='' width='40'>
+      <ng-template #template let-color>
+        <div class="col-md-modificado" [ngClass]="color.classColor"></div>
+      </ng-template>
+    </e-column>
+    <e-column field='consecutive' headerText='Secuencias' width='90'>
+      <ng-template #template let-data>
+        <div class="ponter sio-a-primary" (click)="openManeuvers(data)">
+          {{data.consecutive}}
+        </div>
+      </ng-template>
+    </e-column>
+    <e-column field='statusType.description' headerText='Estado' width='100'></e-column>
+    <e-column field='startDate' headerText='Fecha' width='120'>
+      <ng-template #template let-data>
+        {{data.startDate | date :'dd/MM/yyyy HH:mm'}}
+      </ng-template>
+    </e-column>
+    <e-column field='description' headerText='Description' width='200'></e-column>
+  </e-columns>
+</ejs-grid>

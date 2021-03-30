@@ -1,0 +1,235 @@
+<div class="row mt-2">
+  <div class="col">
+    <span class="sio-a-primary pull-right pointer link-primary-action linkModalConventions" style="padding: 6px 0px;"
+      data-toggle="modal" data-target="#conventionsModalRecele">
+      Ver convenciones
+    </span>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 sio-grid-12">
+    <ejs-grid #gridElements [dataSource]='dataGrid' [allowTextWrap]='true' [allowSelection]="true"
+      (actionBegin)=begin($event) [searchSettings]="searchSettings" [filterSettings]='filterSettings'
+      [selectionSettings]='selectionSettings' [editSettings]='editSettings' [toolbar]='toolbar' height='520'>
+      <e-columns>
+        <e-column field='id' headerText='id' [visible]="false"></e-column>
+        <e-column field='number' headerText='#' width='10'>
+          <ng-template #template let-recommendationsForDay>
+            <div [ngClass]="recommendationsForDay.errorFlagPI ? 'circleRed' : 'circleWhite'">
+              <div class="divCenterText ponter">
+                <p style="color:#000">
+                  <a class="a-color" style="text-decoration:underline;"
+                    routerLink="/recele-reports/{{'dashboard'}}/{{recommendationsForDay.number}}/{{'null'}}"
+                    target="_blank">{{recommendationsForDay.number}}</a>
+                </p>
+              </div>
+            </div>
+          </ng-template>
+        </e-column>
+        <e-column field="origin" headerText='Origen' width='30'></e-column>
+        <e-column field='cuts' headerText='Cortes' width='10'>
+          <ng-template #template let-recommendationsForDay>
+            <div *ngIf="recommendationsForDay.cuts.circle === 'C. Blanco'" class="divCircle">
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.cuts.circle === 'C. Blanco F. Derecha'" class="divCircle">
+              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.cuts.circle === 'C. Blanco Slash'" class="divCircle">
+              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+            </div>
+
+            <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
+              (click)="getDataReceleModal(recommendationsForDay.cuts.recommendations)">
+              <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Claro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Claro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Claro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+
+              <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Oscuro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Oscuro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+            </div>
+          </ng-template>
+        </e-column>
+        <e-column field='generation' headerText='Generación' width='15' textAlign='Center'>
+          <ng-template #template let-recommendationsForDay>
+            <div *ngIf="recommendationsForDay.generation.circle === 'C. Blanco'" class="divCircle">
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.generation.circle === 'C. Blanco F. Derecha'" class="divCircle">
+              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.generation.circle === 'C. Blanco Slash'" class="divCircle">
+              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+            </div>
+
+            <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
+              (click)="getDataReceleModal(recommendationsForDay.generation.recommendations)">
+              <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Claro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Claro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Claro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+
+              <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Oscuro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Oscuro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+            </div>
+          </ng-template>
+        </e-column>
+        <e-column field='tension' headerText='Tensión' width='10'>
+          <ng-template #template let-recommendationsForDay>
+            <div *ngIf="recommendationsForDay.tension.circle === 'C. Blanco'" class="divCircle">
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.tension.circle === 'C. Blanco F. Derecha'" class="divCircle">
+              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.tension.circle === 'C. Blanco Slash'" class="divCircle">
+              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+            </div>
+
+            <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
+              (click)="getDataReceleModal(recommendationsForDay.tension.recommendations)">
+              <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Claro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Claro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Claro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+
+              <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Oscuro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Oscuro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+            </div>
+          </ng-template>
+        </e-column>
+        <e-column field='topology' headerText='Topología' width='13'>
+          <ng-template #template let-recommendationsForDay>
+            <div *ngIf="recommendationsForDay.topology.circle === 'C. Blanco'" class="divCircle">
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.topology.circle === 'C. Blanco F. Derecha'" class="divCircle">
+              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+            </div>
+            <div *ngIf="recommendationsForDay.topology.circle === 'C. Blanco Slash'" class="divCircle">
+              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+            </div>
+
+            <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
+              (click)="getDataReceleModal(recommendationsForDay.topology.recommendations)">
+              <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Claro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Claro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Claro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+              </div>
+
+              <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Oscuro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+              <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Oscuro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+              </div>
+            </div>
+          </ng-template>
+        </e-column>
+      </e-columns>
+    </ejs-grid>
+  </div>
+</div>
+
+<div class="modal" id="conventionsModalRecele" role="dialog" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered" data-backdrop="false" role="document">
+    <div class="modal-content">
+      <div class="modalHeaderModify">
+        <h1 class="title">RECELE - Convenciones</h1>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span class="colorButtonClose" aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modalBodyModify">
+        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='conventions' [allowTextWrap]='true'>
+          <e-columns>
+            <e-column field='convention' headerText='Convención' width="18">
+              <ng-template #template let-conventions>
+                <div [ngClass]="conventions.convention"></div>
+              </ng-template>
+            </e-column>
+            <e-column field='description' headerText='Descripción' width="50"></e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="recommendationsModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modalHeaderModify">
+        <h1 class="title">Recomendaciones</h1>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span class="colorButtonClose" aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modalBodyModify">
+        <ejs-grid #gridRecommendations [allowPaging]="false" [allowGrouping]="false" [dataSource]='recommendations'
+          [allowTextWrap]='true' height="400">
+          <e-columns>
+            <e-column field='description' headerText='N. Recomendación' width="80"></e-column>
+            <e-column field='value' headerText='V. Recomendado' width="30" textAlign='Center'></e-column>
+            <e-column field='valuePI' headerText='Valor PI' width="20" textAlign='Center'></e-column>
+            <e-column field='flagPI' headerText='Estado' width="20" textAlign='Center'>
+              <ng-template #template let-state>
+                <em *ngIf="state.flagPI == null" class="sio-icon ico-disponible" style="font-size: 1.7rem;"></em>
+                <em *ngIf="state.flagPI == 'breach'" class="sio-icon ico-notificacion-alerta"
+                  style="font-size: 1.7rem;"></em>
+                <em *ngIf="state.flagPI == 'errorPI'" class="sio-icon ico-notificacion-error"
+                  style="font-size: 1.7rem;"></em>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<div *ngIf="isCND" class="float-right" [ngClass]="{'user-online': isOnline}">
+  <em class="fa fa-user-circle fa-2x" aria-hidden="true"></em>
+</div>
+<div *ngIf="!isCND" [ngClass]="{'user-online': isOnline}">
+    <em class="fa fa-user fa-lg" aria-hidden="true"></em>
+</div>

@@ -1,0 +1,55 @@
+<h4 class="subtitle">Asociación de causas detalladas con sistemas</h4>
+<div class="row" id="divPrimary"> 
+    <div class="col-lg-4">
+        <div class="card no-bshadow">
+            <div class="py-2 px-3">
+                <h3 class="card-title mb-0">
+                    <div class="row m-0 detail-consignacion">
+                        <div class="col-md-4 col-sm-12 px-0 d-flex">
+                            <h3 class="title m-0 align-self-center line-break-strict">Causas detalladas</h3>
+                        </div>
+                        <div class="col-md-8 col-sm-12 p-0 my-1 div-info">
+                            <span class="info-card ml-2 d-flex">
+                                <em id="tooltipDatosBasicos"
+                                    class="align-self-center mr-2 sio-icon ico-informacion color-purple icon-question-circle"></em>
+                                Para realizar una asociación, se debe escoger una causa detallada.
+                            </span>
+                        </div>
+                    </div>
+                </h3>
+            </div>
+            <div class="px-3 pb-3">
+                <div class="row">
+                    <div class="col-12">
+                        <ul class="list-group" style="height: 500px; overflow-y: scroll">
+                            <div class="chip" *ngFor="let cause of detailedCausesActived; let position=index" [ngClass]="{'active' : position === index}">
+                                <li class="list-group-item" [ngClass]="{'active' : position === index}"
+                                 (click)="onClickElement(position, cause.id)">
+                                 {{cause.value}}</li>
+                            </div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class = 'col-lg-8 pl-0'>
+        <div class="no-bshadow card ">
+            <h3 class="title p-3 mb-0">Tabla de asociación de sistemas</h3>
+            <div class="card-body px-3 pt-0" >
+                <div class="sio-grid-12">
+                    <ejs-grid #grid width="100%" [allowSorting]="true" allowFiltering='true' [pageSettings]="pageSettings" [dataSource]='dataGrid'  [filterSettings]='filterSettings' (actionComplete)="actionComplete($event)">
+                        <e-columns>
+                            <e-column field='description'  headerText='Sistema' width='70' [filter]='filter'></e-column>
+                            <e-column field='disabled'  headerText='Habilitar' width='100' >
+                                <ng-template #template let-data>
+                                        <ejs-checkbox [(checked)]="data.disabled"  (change)='changeCheck($event, data)'></ejs-checkbox>
+                                </ng-template>
+                            </e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>

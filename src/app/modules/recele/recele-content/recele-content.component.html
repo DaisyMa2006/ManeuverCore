@@ -1,0 +1,235 @@
+<div *ngIf="receleDataDay != null">
+  <div class="col-md-12">
+    <div class="card sio-card" *ngIf="consignament.length > 0">
+      <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('consignation')" data-toggle="collapse"
+        aria-expanded="false" href="#consignation">
+        <h3 class="title my-2">
+          <span class="float-left mr-3">
+            <em
+              [ngClass]="(consignationCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+              aria-hidden="false"></em>
+          </span>
+          <span>Consignaciones</span>
+        </h3>
+      </div>
+      <div class="card-body sio-card-body collapse content-scroll" id="consignation">
+        <div class="row">
+          <div class="col-md-4" *ngFor="let rows of consignament">
+            <div class="card sio-card-bordered h-90">
+              <div class="row py-0 card-body">
+                <table class="table mb-0" aria-describedby="recomendationRecele">
+                  <thead><tr class="hiddenTr"><th scope="col"></th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td id="number" class="align-middle card-recomendations">
+                        <strong>{{rows.item}}</strong>
+                      </td>
+                      <td id="consecutive" class="w-100 align-middle f-14">
+                        <span class="d-block">({{rows.consecutive}}) {{rows.elementName}}</span>
+                        <div *ngIf="rows.periods != null" class="f-12">
+                          Periodos: Del {{rows.periods}}
+                        </div>
+                      </td>
+                      <td id="delete" class="text-rigth align-middle p-0">
+                        <em class="sio-icon ico-eliminar"></em>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="tensions.length > 0 || cortes.length > 0 || planta.length > 0 || agc.length > 0 || trasladoDNA.length > 0 || reconfiguracion.length > 0 || operational.length > 0">
+    <div class="col-md-6 m-2">
+      <strong>Recomendaciones</strong>
+    </div>
+    <div class="col-md-12" id="uno">
+      <div class="card sio-card" *ngIf="tensions.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('tensions')" data-toggle="collapse"
+          aria-expanded="false" href="#tensions">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(tensionsCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Tensiones</span>
+          </h3>
+        </div>
+        <div class="collapse" id="tensions">
+          <recele-table [dataTable]="tensions" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="dos">
+      <div class="card sio-card" *ngIf="cortes.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('cortes')" data-toggle="collapse"
+          aria-expanded="false" href="#cortes">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(cortesCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Cortes / Limites de intercambio y cortes(MW)</span>
+          </h3>
+        </div>
+        <div class="collapse" id="cortes">
+          <recele-table [dataTable]="cortes" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="tres">
+      <div class="card sio-card" *ngIf="planta.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('planta')" data-toggle="collapse"
+          aria-expanded="false" href="#planta">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(plantaCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Planta / MW / Unidades</span>
+          </h3>
+        </div>
+        <div class="collapse" id="planta">
+          <recele-table [dataTable]="planta" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="cuatro">
+      <div class="card sio-card" *ngIf="agc.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('agc')" data-toggle="collapse"
+          aria-expanded="false" href="#agc">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(agcCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>AGC MW Máx</span>
+          </h3>
+        </div>
+        <div class="collapse" id="agc">
+          <recele-table [dataTable]="agc" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="cinco">
+      <div class="card sio-card" *ngIf="trasladoDNA.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('tdna')" data-toggle="collapse"
+          aria-expanded="false" href="#tdna">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(tdnaCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Traslado de carga - Demanda no atendida  (MW)</span>
+          </h3>
+        </div>
+        <div class="collapse" id="tdna">
+          <recele-table [dataTable]="trasladoDNA" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="seis">
+      <div class="card sio-card" *ngIf="reconfiguracion.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('reconfiguracion')" data-toggle="collapse"
+          aria-expanded="false" href="#reconfiguracion">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(reconfiguracionCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Reconfiguraciones</span>
+          </h3>
+        </div>
+        <div class="collapse" id="reconfiguracion">
+          <recele-table [dataTable]="reconfiguracion" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="siete">
+      <div class="card sio-card" *ngIf="desconexion.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('desconexion')" data-toggle="collapse"
+          aria-expanded="false" href="#desconexion">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(desconexionCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Desconexión preventiva de demanda (MW)</span>
+          </h3>
+        </div>
+        <div class="collapse" id="desconexion">
+          <recele-table [dataTable]="desconexion" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="ocho">
+      <div class="card sio-card" *ngIf="dna.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('dna')" data-toggle="collapse"
+          aria-expanded="false" href="#dna">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(dnaCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Demandas no atendidas  (MW)</span>
+          </h3>
+        </div>
+        <div class="collapse" id="dna">
+          <recele-table [dataTable]="dna" [modeEditEmit]="modeEditEmit" (emitChangeEdit)="emitChangeEditContent($event)"></recele-table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="cuatro">
+      <div class="card sio-card" *ngIf="operational.length > 0">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('operational')" data-toggle="collapse"
+          aria-expanded="false" href="#operational">
+          <h3 class="title my-2">
+            <span class="float-left mr-3">
+              <em
+                [ngClass]="(operationalCollapsed) ? 'sio-icon ico-arrow-botton icon-length' : 'sio-icon ico-arrow-rigth icon-length'"
+                aria-hidden="false"></em>
+            </span>
+            <span>Recomendaciones operativas adicionales</span>
+          </h3>
+        </div>
+        <div class="card-body sio-card-body collapse py-0" id="operational">
+          <div class="control-section">
+            <div class="row col-md-12">
+              <div class="col-md-4">
+                <strong>Consignación</strong>
+              </div>
+              <div class="col-md-8">
+                <strong>Recomendación</strong>
+              </div>
+            </div>
+            <div class="row col-md-12 divider" *ngFor="let details of operational">
+              <div class="col-md-4">
+                {{details.consignmentConsecutives}}
+              </div>
+              <div class="col-md-7">
+                {{details.description}}
+              </div>
+              <div class="col-md-1">
+                <button *ngIf="modeEditEmit" class="btn sio-icon ico-editar p-0 color-purple ico-tablero" (click)="changeEditOperational(details)" title="Editar"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<recele-edit id="idSection{{section}}" [consignament]='consignament' (updateRecommendationEvent)="updateRecommendationReceive($event)"></recele-edit>
+<recele-operational-edit id="idSectionOperational"></recele-operational-edit>

@@ -1,0 +1,13 @@
+.modal-footer{
+    display: inline-block;
+    text-align: center;
+}
+
+.align-left{
+    margin-left: 0px;
+}
+.disabled-button{
+    pointer-events: none;
+    opacity: 0.4;
+}
+

@@ -1,0 +1,13 @@
+.chip.borderColor{
+    border-width: 2px;
+    border-color: brown;
+}
+.chip{
+    border-style: solid;
+    border-color: white;
+    margin: 2px;
+}
+
+.chip.active{
+    margin: 2px;
+}

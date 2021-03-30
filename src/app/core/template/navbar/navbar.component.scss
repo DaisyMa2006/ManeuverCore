@@ -1,0 +1,51 @@
+.sio-navbar {
+  background-color: white!important;
+  .sio-icon-menu {
+    background-image: url('../../../../assets/img/iconos/ico-menu-curve.svg');
+    height: 40px !important;
+    width: 40px;
+    display: inherit;
+    background-repeat: no-repeat;
+  }
+  .icon-sio {
+    height: 1.8rem;
+  }
+  .sio-icon-brand {
+    border-right: 2px solid #eef3f8;
+    padding-right: 15px;
+  }
+  .sio-title-project {
+    font-size: 20px;
+    color: #ff6a13!important;
+    font-weight: bold;
+  }
+  .sio-item{
+    color: gray; 
+    margin: 10px auto;
+    &.separator {
+      border-right: 2px solid #eef3f8;   
+    }
+    .item-text {
+      font-size: 1rem!important;
+      margin: auto 1rem;
+    }
+  }
+  .sio-icon-options {
+    font-size: 2.2rem;
+    margin: auto 5px;
+    color: #440099;
+  }
+  .sio-item-user {
+    margin-right: 140px;
+  }
+  .sio-item-clock {
+    background-color:#eef3f8;
+    position: absolute;
+    top: 0;
+    right: 50px;
+    padding: 0.6rem 1rem 0.35em 1rem;
+    border-bottom-right-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+  }
+}
+

@@ -1,0 +1,156 @@
+<div class="modal fade" id="associationTimesActionModal" tabindex="-1" role="dialog" data-backdrop="static"
+  data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{modalTitle}}</h5>
+        <button type="button" class="close" data-dismiss="modal" #closeAutomaticTime aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+
+          <div class="col-3" *ngIf="action && actionIndexSelected">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="card-title">Tiempos Acción</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-group">
+                  <div
+                    *ngIf="action.actionType.typeId == ce || action.actionType.typeId == c || action.actionTypeId == va;then cambioestado else cambiooperativo">
+                  </div>
+                  <ng-template #cambioestado>
+                    <div class="chip" [ngClass]="{'active' : tabIndex === 2 }">
+                      <li [ngClass]="{'active' : tabIndex === 2 }" class="list-group-item"
+                        (click)="getTypeTimeAssociated(2)">
+                        Ocurrencia</li>
+                    </div>
+                  </ng-template>
+                  <ng-template #cambiooperativo>
+                    <div class="chip" [ngClass]="{'active' : TypeTimeAssociated === 1 }"
+                      *ngIf="(action.actionType.typeId==co || action.actionType.typeId==ms) && !action.disabledInstructionTime">
+                      <li *ngIf="action.actionType.typeId==co || action.actionType.typeId==ms" class="list-group-item"
+                        [ngClass]="{'active' : TypeTimeAssociated === 1 }" (click)="getTypeTimeAssociated(1)">
+                        Instrucción
+                      </li>
+                    </div>
+                    <div class="chip" [ngClass]="{'active' : tabIndex === 2 }">
+                      <li [ngClass]="{'active' : tabIndex === 2 }" class="list-group-item"
+                        (click)="getTypeTimeAssociated(2)">
+                        Ocurrencia</li>
+                    </div>
+                    <div class="chip" [ngClass]="{'active' : TypeTimeAssociated === 3 }"
+                      *ngIf="action.actionType.typeId==co || action.actionType.typeId==ms">
+                      <li *ngIf="action.actionType.typeId==co || action.actionType.typeId==ms" class="list-group-item"
+                        [ngClass]="{'active' : TypeTimeAssociated === 3 }" (click)="getTypeTimeAssociated(3)">
+                        Confirmación
+                      </li>
+                    </div>
+                  </ng-template>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6" *ngIf="action">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="card-title">Acciones a asociar</h5>
+              </div>
+              <div class="card-body">
+                <div *ngIf="actionIndexSelected !== null">
+                  <message [data]="dataMessageActions"></message>
+                  <ul class="list-group" *ngFor="let dat of arrayActionsReverse.reverse()">
+                    <li class="list-group-action" [ngClass]="{'active' : dat === actionIndexSelected}"
+                      (click)="getActionsAssociated(dat)">
+                      <div class="row">
+                        <div *ngIf="dat.index != null || dat.index != undefined; else data_order">
+                          {{ dat.index + 1 }}
+                        </div>
+                        <ng-template #data_order>
+                          <div class="col-1">
+                            {{ dat.order + 1 }}
+                          </div>
+                        </ng-template>
+                        <div class="col-4">
+                          {{ dat.scheduledStartDate | date: 'dd/MM/yyyy' }}
+                        </div>
+                        <div class="col-12" *ngFor="let element of elements">
+                          <div *ngIf="dat.elementId===element.id">{{ element.description }}</div>
+                        </div>
+                        <div class="col-12" *ngFor="let d of dat.transitions">
+                          <div
+                            *ngIf="dat.actionTypeId===d.id && d.description != null && d.description != undefined; else d_value">
+                            {{ d.description }}
+                          </div>
+                          <ng-template #d_value>
+                            <div *ngIf="dat.actionTypeId===d.id && d.value != null && d.value != undefined"
+                              class="col-12">
+                              {{ d.value }}
+                            </div>
+                          </ng-template>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-3" *ngIf="actionIndexSelected">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="card-title">Tiempos a asociar</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-group">
+                  <div
+                    *ngIf="btnce === ce || btnce == c || actionIndexSelected.actionTypeId == va;then cambio_estado else cambio_operativo">
+                  </div>
+                  <ng-template #cambio_estado>
+                    <div class="chip" [ngClass]="{'active' : ParentTypeTimeAssociated === 2 }">
+                      <li [ngClass]="{'active' : ParentTypeTimeAssociated === 2 }" class="list-group-item"
+                        (click)="getParentTypeTimeAssociated(2)">
+                        Ocurrencia</li>
+                    </div>
+                  </ng-template>
+                  <ng-template #cambio_operativo>
+                    <div class="chip" [ngClass]="{'active' : ParentTypeTimeAssociated === 1 }"
+                      *ngIf="!actionIndexSelected.disabledInstructionTime">
+                      <li [ngClass]="{'active' : ParentTypeTimeAssociated === 1 }" class="list-group-item"
+                        (click)="getParentTypeTimeAssociated(1)">
+                        Instrucción</li>
+                    </div>
+                    <div class="chip" [ngClass]="{'active' : ParentTypeTimeAssociated === 2 }">
+                      <li [ngClass]="{'active' : ParentTypeTimeAssociated === 2 }" class="list-group-item"
+                        (click)="getParentTypeTimeAssociated(2)">
+                        Ocurrencia</li>
+                    </div>
+                    <div class="chip" [ngClass]="{'active' : ParentTypeTimeAssociated === 3 }">
+                      <li [ngClass]="{'active' : ParentTypeTimeAssociated === 3 }" class="list-group-item"
+                        (click)="getParentTypeTimeAssociated(3)">
+                        Confirmación</li>
+                    </div>
+                  </ng-template>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <message [data]="dataMessageButtons"></message>
+        <button type="button" class="btn sio-btn-primary" (click)="saveTimesActions(action)">Aceptar</button>
+        <button type="button" class="btn sio-btn-primary" (click)="deleteTimesActions()">Eliminar</button>
+        <button type="button" class="btn sio-btn-secondary" data-dismiss="modal" (click)="hideModal()">Cancelar</button>
+      </div>
+
+    </div>
+  </div>
+</div>

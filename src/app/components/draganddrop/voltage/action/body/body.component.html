@@ -1,0 +1,115 @@
+<div class="row mx-1 f-10">
+    <div class="p-0 margin-top">
+        <error-action-voltage #errorvoltage [action]="action"></error-action-voltage>
+    </div>
+    <div id="transition" class="col-md-1 py-0 px-2" [ngClass]="'disable-time'">
+        <combobox [data]="action.transitions" *ngIf="activateComboAction" (closeEvent)='activateComboActions()'
+            [text]="'Seleccione acción'" [defaultValue]="action.actionTypeId"
+            (valueChange)="valueChangeTransition($event)" [value]="'id'" [description]="'value'">
+        </combobox>
+        <div *ngIf="!activateComboAction" class="divSpanElementActions">
+            <span (click)="activateComboActions()" class="spanElementActions">{{selectedAction}}</span>
+        </div>
+    </div>
+    <div id="element" class="col-md-3 p-0" [ngClass]="(action.instructionTime==null)?'':'disable-time'">
+        <combobox #comboElements [data]="elements" [text]="'Seleccione elemento'" *ngIf="activateComboElement"
+            [defaultValue]="action.elementId" (valueChange)="valueChangeElement($event)" [value]="'elementId'"
+            [description]="'elementName'" [enableClear]="false" (closeEvent)='activateComboElements()'
+            (actionCompleteChange)="actionCompleteChangeCombobox($event,action)">
+        </combobox>
+        <div *ngIf="!activateComboElement" class="divSpanElementActions"
+            [ngClass]="validated.CV_EDITAR_ELEMENTO_ACCION ? '' : 'disable-funtion'">
+            <span (click)="activateComboElements()" class="spanElementActions">{{selectedElement}}</span>
+        </div>
+    </div>
+    <div class="text-center" style="width: 25px;">
+        <ejs-tooltip [content]="action.elementType" [cssClass]="type" *ngIf="action.elementType != undefined">
+            <span
+                [ngClass]="action.elementType == undefined ? 'hidden-element':'f-25 mr-2 sio-icon ico-'+action.elementType"
+                id="icon-element"></span>
+        </ejs-tooltip>
+    </div>
+    <div class="col p-0">
+        <div class="row m-0"
+            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==pvq || action.actionType.typeId==cop)">
+            <div class="col-md-12 pr-4">
+                <div class="f-10 div-time">
+                    <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeInstructionTime($event)"
+                        [ngClass]="(action.instructionTime==null)?'':'disable-time'" [date]="action.instructionTime"
+                        [format]="'HH:mm'" [enabled]="validated.CV_TIEMPO_INSTRUCCION ? true : false">
+                    </datetime>
+                    <span class="pointer" [ngClass]="(!action.instructionTimeChecked)?'':'disable-time'">
+                        <em class="sio-icon ico-enviado" style="font-size: 20px;" *ngIf="action.instructionTime==null"
+                            (click)="instructionTimeEvent()"
+                            [ngClass]="validated.CV_TIEMPO_INSTRUCCION ?  '' : 'disable-time'"></em>
+                        <em class="sio-icon ico-recibido-leido" style="font-size: 20px;"
+                            *ngIf="action.instructionTime!=null" (click)="instructionTimeChecked()"
+                            [ngClass]="((validated.CV_CONFIRMAR_INSTRUCCION) || (validated.CV_CONFIRMAR_INSTRUCCION_AGENTE) && action.validationCompany) ?  '' : 'disable-time'"
+                            [ngStyle]="{'color':  action.instructionTimeChecked == true ? instructionColor : confirmationColor}"></em>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col p-0">
+        <div class="row m-0">
+            <div class="col-md-12 pr-4">
+                <div class="f-10 div-time"
+                    [ngClass]="(action.occurrenceTime==null && action.instructionTimeChecked==true) ?'' : 'disable-time'">
+                    <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeOcurrenceTime($event)"
+                        [date]="action.occurrenceTime" [format]="'HH:mm'"
+                        [enabled]="((validated.CV_TIEMPO_OCURRENCIA) || (validated.CV_TIEMPO_OCURRENCIA_AGENTE) && action.validationCompany) ? true : false">
+                    </datetime>
+                    <span (click)="occurrenceTimeChecked()" class="pointer"
+                        [ngClass]="((validated.CV_TIEMPO_OCURRENCIA) || (validated.CV_TIEMPO_OCURRENCIA_AGENTE) && action.validationCompany) ?'':'disable-time'">
+                        <em class="sio-icon ico-enviado" style="font-size: 20px;"
+                            *ngIf="action.occurrenceTime==null"></em>
+                        <em class="sio-icon ico-recibido-leido" style="font-size: 20px;"
+                            *ngIf="action.occurrenceTime!=null"
+                            [ngStyle]="{'color':  action.occurrenceTimeChecked == true ? instructionColor : confirmationColor}"></em>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col p-0">
+        <div class="row m-0"
+            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==pvq || action.actionType.typeId==cop)">
+            <div class="col-md-12 pr-4">
+                <div class="f-10 div-time"
+                    [ngClass]="(action.confirmationTime==null && action.instructionTimeChecked==true)?'':'disable-time'">
+                    <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event)"
+                        [date]="action.confirmationTime" [format]="'HH:mm'"
+                        [enabled]="((validated.CV_TIEMPO_CONFIRMACION) || (validated.CV_TIEMPO_CONFIRMACION_AGENTE) && action.validationCompany) ? true : false">
+                    </datetime>
+                    <span (click)="confirmationTimeChecked()" class="pointer"
+                        [ngClass]="((validated.CV_TIEMPO_CONFIRMACION) || (validated.CV_TIEMPO_CONFIRMACION_AGENTE) && action.validationCompany) ? '' : 'disable-time'">
+                        <em class="sio-icon ico-enviado" style="font-size: 20px;"
+                            *ngIf="action.confirmationTime==null"></em>
+                        <em class="sio-icon ico-recibido-leido" style="font-size: 20px;"
+                            *ngIf="action.confirmationTime!=null"
+                            [ngStyle]="{'color':  action.confirmationTimeChecked == true ? instructionColor : confirmationColor}"></em>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1 p-0" [ngClass]="!showInputValue ? 'hide-field': ''">
+        <ejs-numerictextbox #numericTextBox id="{{action.id}}" disabled="disabled" [decimals]='1'
+            [showSpinButton]='false' validateDecimalOnType='true' [value]="action.additionalFieldsValue"
+            strictMode="true" (keyup)="keyup($event)" (change)="valueChange($event)" [max]="9999.9" [min]="-9999.9">
+        </ejs-numerictextbox>
+    </div>
+
+    <div>
+        <ejs-tooltip content="{{action.deleted== true?'Restaurar acción':'Panel de configuración'}}">
+            <a class="text-right float-right link-tertiary-action" data-toggle="collapse" href="#footer{{action.index}}"
+                aria-expanded="false" id="optionIcon{{action.index}}"
+                [ngClass]="validated.CV_VER_PANEL_CONFIGURACION ? '' : 'disable-time'">
+                <em id="options{{action.index}}" class="{{'fa fa-cog'}}" aria-hidden="true"></em>
+            </a>
+        </ejs-tooltip>
+    </div>
+</div>

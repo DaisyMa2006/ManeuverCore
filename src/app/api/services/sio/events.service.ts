@@ -1,0 +1,92 @@
+import { Injectable } from '@angular/core';
+import { Http,Response} from '@angular/http';
+
+//Models
+import { EventsModel } from '../../../model/events.model'
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EventsService {
+
+  constructor(private http: Http) { } 
+
+  getLastEvents(idEvent): Promise<any>{
+    return this.http
+    .get(`Event?eventId=${idEvent}`)
+    .toPromise()
+    .then(this.extractArrayData)
+    .catch(this.handleError);
+  }
+
+  getEventsByDate(date: string): Promise<any>{
+    return this.http
+      .get(`Event/getbyday/${date}`)
+      .toPromise()
+      .then(this.extractArrayData)
+      .catch(this.handleError);
+  }
+
+  getEventById(id: string): Promise<any>{
+    return this.http
+      .get(`Event/getById/${id}`)
+      .toPromise()
+      .then(this.extractDataResponse)
+      .catch(this.handleError);
+  }
+
+  createEvent(Event: EventsModel): Promise<any>{
+    return this.http
+    .post('event/create', Event)
+    .toPromise()
+    .then(this.extractDataResponse)
+    .catch(this.handleError);
+  }
+
+  deleteEvent(id: string){
+    return this.http
+    .post(`event/delete/${id}`, id)
+    .toPromise()
+    .then(this.extractDataResponse)
+    .catch(this.handleError);
+  }
+
+    /**
+   * Edición de eventos
+   * @param events 
+   * @param id 
+   */
+  updateEvent(events: EventsModel): Promise<any> {
+    return this.http
+      .post('event/update', events)
+      .toPromise()
+      .then(this.extractDataResponse)
+      .catch(this.handleError);
+  }
+
+  private extractArrayData(res: Response) {
+    let body = res.json();
+    return body ||  [];
+  }
+  
+
+  private extractData(res: Response) {
+    let body = res.json()
+    .map((model: EventsModel) => new EventsModel().deserialize(model));
+    return body || {};
+  }
+
+  private handleError(error: any): Promise<any> {
+      return Promise.reject(error.message || error);
+  }
+
+  private extractDataResponse(res: Response) {
+    if (res.text() === 'true') {
+      return {};
+    }
+    let body = res.json();
+    return body || {};
+  }
+}
+
+

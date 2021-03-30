@@ -1,0 +1,74 @@
+
+.backward{
+    display: inline
+}
+
+.backward span{
+    padding-right: 0.5em;
+}
+
+.ponter{
+    cursor: pointer;
+}
+
+.edit-inline{
+    top:0;
+    float: left;
+    margin: 0 0;
+    padding-right: 0px;
+
+}
+.context{
+    cursor: context-menu;
+}
+
+.margin{
+   margin-bottom: 5px; 
+}
+
+.right{
+    position: absolute;
+    float: right;
+    right: 2em;
+  }
+
+  hr {
+    clear: both;
+    visibility: hidden;
+}
+
+.circle {
+    position: relative;
+    height: 23px;
+    width: 23px;
+    text-align: center;
+    border-radius: 100%;
+    border:2px solid #440099;
+    background: #fff !important;
+    color: #440099;
+  }
+
+.e-tooltip-wrap .e-tip-content { 
+    line-height: 20px; 
+    white-space: nowrap;
+}
+
+  
+
+.toolbarContainer {
+    height: 80px;
+    width: 250px;
+    overflow: hidden;
+ }
+
+ .colorLetter{
+    color: #fff
+}
+
+.divColManeuver {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    padding-right: 0px;
+    padding-left: 15px;
+}

@@ -1,0 +1,191 @@
+
+
+#panel{
+	top:0;
+	position: absolute;
+	width: 200px;
+	height: 100%;
+	background-color: rgba(255, 255, 255, 0.781);
+	transition: all 200ms linear;
+	box-shadow: 0px 0px 7px 0px #aaa;
+}
+
+#panel a{
+	color: #000;
+}
+
+.btn-toggle-panel{
+	top:0;
+	position: relative;
+	width: 100%;
+	height: 2rem;
+	z-index: 1;
+}
+.btn-group:hover{
+	background-color: rgb(221, 219, 219);
+}
+
+.btn-toggle-panel a{
+	margin-right: 0.5em;
+	font-size: 14px;
+}
+#btn-rigth{
+	display: none;
+}
+#btn-rigth.active{
+	display: block;
+}
+
+#btn-left.active{
+	display: none;
+}
+
+#btn-plus{
+	margin-right: 10px;
+}
+
+#panel.active-hiden {
+	width: 50px;
+}
+
+.panel-text{
+	display: none;
+}
+
+#panel div a{
+	color:#000;
+}
+
+
+#panel ul{
+    padding: 0px 0px 0px 20px;
+}
+
+
+
+#panel ul li{
+    color: #000;
+    padding-top: 10px;
+    padding-bottom: 1px;
+    /* border-bottom:1px solid rgba(100,100,100,0.4); */
+	list-style: none;
+    
+}
+
+
+#panel  .panel-link a{
+	margin-left: 30px;
+}
+
+#panel ul li .icon{
+    padding-left:2px;
+    width: 20px;
+}
+
+
+#wrapper-panel {
+	top:0;
+	position: absolute;
+	max-width: 80%;
+	height: 100%;
+	left: 200px;
+	transition: all 200ms linear;
+  }
+  
+  #wrapper-panel.active{
+	  left: 280px;
+	  margin-left: 10px;
+  }
+  
+  #wrapper-panel.active-hiden{
+	left: 50px;
+	max-width: 100%;
+}
+ 
+
+	
+#wrapper-panel	a{
+	color: #000;
+}
+
+
+@media (min-width: 320px) {
+	#wrapper-panel {
+	  width: 320px;
+	}
+	#wrapper-panel.active{
+	  width: 260px;
+	}
+  }
+ 
+  @media (min-width: 360px) {
+	#wrapper-panel {
+	  width: 60px;
+	}
+	#wrapper-panel.active{
+	  width: 20px;
+	}
+	#wrapper-panel.active-expand{
+		width: 240px;
+	}
+  }
+
+  @media (min-width: 576px) {
+	#wrapper-panel {
+	  width: 120px;
+	}
+	#wrapper-panel.active{
+	  width: 60px;
+	}
+	#wrapper-panel.active-expand{
+		width: 240px;
+	}
+  }
+  
+  @media (min-width: 768px) {
+	#wrapper-panel {
+	  width: 410px;
+	}
+	#wrapper-panel.active{
+	  width: 620px;
+	}
+	#wrapper-panel.active-expand{
+		width: 640px;
+	}
+  }
+  
+  @media (min-width: 992px) {
+	#wrapper-panel {
+	  width: 1140px;
+	}
+	#wrapper-panel.active{
+	  width: 1320px;
+	}
+	#wrapper-panel.active-expand{
+		width: 860px;
+	}
+  }
+  
+  @media (min-width: 1020px) {
+	#wrapper-panel {
+	  width: 720px;
+	}
+	#wrapper-panel.active{
+	  width: 920px;
+	}
+	#wrapper-panel.active-expand{
+		width: 900px;
+	}
+  }
+  
+  @media (min-width: 1200px) {
+	#wrapper-panel {
+	  width:1050px;
+	}
+  
+	#wrapper-panel.active-expand{
+		width: 1250px;
+	}
+  }
+  
+  

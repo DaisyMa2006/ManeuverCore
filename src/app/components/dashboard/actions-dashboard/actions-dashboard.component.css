@@ -1,0 +1,93 @@
+.circleInGrid {
+    border-radius: 100%; 
+    border:1px solid #000000;
+    text-align: left;
+    font-size: 16px;
+    height: 25px;
+    width: 25px;
+    top: 3px;
+}
+
+.EnEjecucion {
+    background: #949494;
+    color: #000000;
+}
+
+.Ejecutada {
+    background: #C9C9C9;
+    color: #000000;
+}
+
+.subTitleModal{
+    font-weight: normal;
+    font-size: 18px;
+    margin-top: unset;
+}
+
+.colDiv {
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    padding-top: 6px;
+}
+
+.e-grid .e-detailcell {
+    border-top-style: solid;
+    border-top-width: 1px;
+    padding-left: .3em !important;
+    padding-right: .3em !important;
+    padding-top: .0em !important;
+    padding-bottom: .0em !important;
+}
+
+.e-grid .e-rowcell, .e-grid .e-groupcaption, .e-grid .e-indentcell, .e-grid .e-recordplusexpand, .e-grid .e-recordpluscollapse, .e-grid .e-detailrowcollapse, .e-grid .e-detailrowexpand, .e-grid .e-detailindentcell, .e-grid .e-detailcell {
+    border-color: #ffffff;
+}
+
+.e-grid .e-frozencontent table tr td:first-child:empty, .e-grid .e-movablecontent table tr td:first-child:empty, .e-grid .e-frozenhdrcont table tr td:first-child:empty, .e-grid:not(.e-grid-min-height) .e-gridcontent tr td:not(.e-indentcell):first-child:empty, .e-grid:not(.e-grid-min-height) .e-gridcontent tr.e-row .e-rowcell:empty {
+    height: 20px !important;
+}
+
+/* en caso de que se dañe backGround colocar clase ejs-grid .e-grid table td:first-child */
+.e-grid table td:first-child {
+     background: none !important; 
+}
+
+.e-grid .e-rowcell {
+    height:30px;
+ }
+
+.linkModalConventions {
+    padding: 6px 0px;
+    font-size: 14px;
+}
+
+.colorButtonClose {
+    color: #440099;
+}
+
+.modalHeaderModify {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    /* padding: 1rem 1rem; */
+    padding-top: 1rem;
+    padding-bottom: 0.30rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border-bottom: 0px solid #dee2e6;
+    border-top-left-radius: .3rem;
+    border-top-right-radius: .3rem;
+}
+
+.modalBodyModify {
+    position: relative;
+    flex: 1 1 auto;
+    /* padding: 1rem; */
+    padding-top: 0.30rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+

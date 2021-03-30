@@ -1,0 +1,62 @@
+@import 'globals/colors';
+
+a {
+    cursor: pointer;
+}
+
+h1.title {
+    font-weight: 600;
+    color: $color-rebeca-purple;
+    font-size: 1.25rem;
+}
+h2.subtitle {
+    font-weight: normal;
+    font-size: 1.125rem;
+    color: $color-mine-shaft;
+}
+h3.title {
+    font-weight: bolder;
+    font-size: 1rem;
+    color: $color-mine-shaft;
+}
+h4.subtitle {
+    font-weight: normal;
+    font-size: 0.875rem;
+    color: $color-purples;
+}
+label.title {
+    font-weight: normal;
+    font-size: 0.875rem;
+    color: $color-dusty-gray;
+    margin-bottom: 0;
+    display: block!important;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+.f-10 {
+    font-size: 10px!important;
+}
+.f-11 {
+    font-size: 11px!important;
+}
+.f-12 {
+    font-size: 12px!important;
+}
+.f-13 {
+    font-size: 13px!important;
+}
+.f-14 {
+    font-size: 14px!important;
+}
+.f-20 {
+    font-size: 20px!important;
+}
+.f-25 {
+    font-size: 25px!important;
+}
+.f-32 {
+    font-size: 2rem!important;
+}

@@ -1,0 +1,118 @@
+
+<div class="sio-container">
+    <h1 class="title">Maniobras Típicas</h1>
+    <div class="control-section">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-8 sio-grid-12">
+                        <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
+                            <ejs-grid #gridElements [sortSettings]='sortOptionsElements' [allowSelection]="true"
+                                [filterSettings]='filterSettings' allowFiltering='true' [allowPaging]="true"
+                                [allowGrouping]="true" [allowSorting]="true" (actionBegin)=begin($event)
+                                [allowFiltering]="true"  [dataSource]='elements' [allowTextWrap]='true'  (rowSelected)='rowSelectedElements($event)'
+                                (mouseover)='mouseover($event)'>
+                                <e-columns>
+                                    <e-column field='id' headerText='ElementId' [visible]="false"></e-column>
+                                    <e-column field="data.name.includes('- No Vigente')" headerText='Vigencia'
+                                        width='10'>
+                                        <ng-template #template let-data>
+                                            <div class="row">
+                                                <div *ngIf="data.name.includes('- No Vigente')" class="col-auto">
+                                                    <ejs-tooltip content="Elemento no vigente">
+                                                        <a class="text-right">
+                                                            <em class="sio-icon ico-rigistro-no-vigente"
+                                                                style="font-size: 1rem;"></em>
+                                                        </a>
+                                                    </ejs-tooltip>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='name' headerText='Elemento' width='30'></e-column>
+                                    <e-column field='typeId' headerText='Tipo Elemento' width='15' textAlign='Center'>
+                                        <ng-template #template let-data>
+                                            <div class="icono-in-grid">
+                                                <span [class]="'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
+                                            </div>
+                                        </ng-template>
+                                    </e-column>
+                                    <e-column field='substations' headerText='Subestación' width='15'></e-column>
+                                    <e-column field="data.name.includes('- No Vigente')" headerText='Eliminar'
+                                        width='7'>
+                                        <ng-template #template let-data>
+                                            <div class="row">
+                                                <div *ngIf="data.name.includes('- No Vigente')" class="col-auto">
+                                                    <ejs-tooltip content="Eliminar Secuencias de Maniobras">
+                                                        <a class="text-right"
+                                                            (click)="deleteAllTypicalsFlowByElementId(data.id)">
+                                                            <img [src]="'img/iconos/delete.png' | assetUrl" width="20"
+                                                                alt="search">
+                                                        </a>
+                                                    </ejs-tooltip>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </e-column>
+                                </e-columns>
+                            </ejs-grid>
+                        </ejs-tooltip>
+                    </div>
+                    <div class="col-4 sio-grid-12">
+                        <ejs-grid #gridTypicalFlowTypes [sortSettings]='sortOptionsTypicalFlowTypes' [allowSelection]="true" [filterSettings]='filterSettings' [dataSource]='typicalFlowsByElement' [allowTextWrap]='true'>
+                            <e-columns>
+                                <e-column field='elementId' headerText='elementId' [visible]="false" width='50'>
+                                </e-column>
+                                <e-column field='elementName' headerText='elementName' [visible]="false" width='150'>
+                                </e-column>
+                                <e-column field='typicalFlowTypeId' headerText='typicalFlowTypeId' [visible]="false"
+                                    width='100'></e-column>
+                                <e-column field='typicalFlowTypeName' headerText='Maniobra Típica' width='150'>
+                                    <ng-template #template let-data>
+                                        <div *ngIf="data.containsInactiveElementInActions; else actionCurrent">
+                                            <ejs-tooltip content="La secuencia presenta elementos no vigentes">
+                                                {{data.typicalFlowTypeName}}
+                                                <em class="sio-icon ico-rigistro-no-vigente"
+                                                    style="font-size: 1rem;"></em>
+                                            </ejs-tooltip>
+                                        </div>
+                                        <ng-template #actionCurrent>
+                                            <div>
+                                                {{data.typicalFlowTypeName}}
+                                            </div>
+                                        </ng-template>
+                                    </ng-template>
+                                </e-column>
+                                <e-column field='associated' headerText=' ' type='boolean' [displayAsCheckBox]="true"
+                                    width='100'></e-column>
+                                <e-column headerText='Secuencia Maniobra' width='120'>
+                                    <ng-template #template let-data>
+                                        <div class="row">
+                                            <div *ngIf="data.associated" class="col-auto">
+                                                <ejs-tooltip content="Editar Secuencia de Maniobra">
+                                                    <a class="text-right"
+                                                        routerLink="/maneuvers-edit/typicalsFlows/{{data.typicalFlowTypeId}}/{{data.typicalFlowId}}/{{data.elementId}}">
+                                                        <img [src]="'img/iconos/ic_search.png' | assetUrl" width="12"
+                                                            alt="search">
+                                                    </a>
+                                                </ejs-tooltip>
+                                            </div>
+                                            <div *ngIf="!data.associated" class="col-auto">
+                                                <ejs-tooltip content="Crear Secuencia de Maniobra">
+                                                    <a class="text-right" (click)="saveManeuver(data)">
+                                                        <img [src]="'img/iconos/ic_plus.png' | assetUrl" width="12"
+                                                            alt="search">
+                                                    </a>
+                                                </ejs-tooltip>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </e-column>
+                            </e-columns>
+                        </ejs-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
