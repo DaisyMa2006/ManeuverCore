@@ -7,14 +7,6 @@ export class TypeValuesService {
 
   constructor(private http: Http) {  }
 
-  gettypes(name: any): Promise<any> {
-    return this.http
-      .get(`maneuverconsignment/gettypes/${name}`)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-  }
-
   getbytype(name: any): Promise<any> {
     return this.http
       .get(`typevalue/getbytype/${name}`)
@@ -55,14 +47,6 @@ export class TypeValuesService {
   private extractData(res: Response) {
     const body = res.json()
       .map((model: TypeValuesModel) => new TypeValuesModel().deserialize(model));
-    return body || {};
-  }
-
-  private extractDataResponse(res: Response) {
-    if (res.text() === 'true') {
-      return {};
-    }
-    let body = res.json();
     return body || {};
   }
   

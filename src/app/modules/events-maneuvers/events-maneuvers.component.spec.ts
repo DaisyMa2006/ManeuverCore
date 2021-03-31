@@ -31,6 +31,7 @@ import { objectPermissionsMock } from '@mocks/authMock';
 import { UserMocks } from '@mocks/userLogginMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -38,7 +39,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   let componentModal: ModalFlowsComponent;
   let fixtureModal: ComponentFixture<ModalFlowsComponent>;
   let eventsService: EventsService;
-  let typeValuesService: TypeValuesService
+  let typeValuesService: TypeValuesService;
+  let maneuversService: ManeuversService;
   let sioAlertService: SioAlertService
   let dataServiceEvents = new mocksEventsService();
   let serviceSignal: SignalRService;
@@ -85,6 +87,7 @@ describe('Test in EventsManeuversComponent: ', () => {
         EventManeuverServiceEvent,
         AuthenticationService,
         TypeValuesService,
+        ManeuversService,
         ElementControllerService,
         SioAlertService,
         DatePipe,
@@ -108,6 +111,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     eventsService = TestBed.get(EventsService);
     sioAlertService = TestBed.get(SioAlertService)
     typeValuesService = TestBed.get(TypeValuesService);
+    maneuversService = TestBed.get(ManeuversService);
     flowService = TestBed.get(FlowService);
     elementControllerService = TestBed.get(ElementControllerService);
 
@@ -332,9 +336,9 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.getAllElements = () => {};
     component.loadEventCategories = () => {};
     component.loadClassificationEvent = () => {};
-    spyOn(typeValuesService ,'gettypes').and.returnValue(Promise.resolve([{id:"1"}]))
+    spyOn(maneuversService ,'gettypes').and.returnValue(Promise.resolve([{id:"1"}]))
     component.ngOnInit();
-    expect(typeValuesService.gettypes).toHaveBeenCalled();
+    expect(maneuversService.gettypes).toHaveBeenCalled();
   })
 
   it('Should set last event', () => {

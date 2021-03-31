@@ -12,26 +12,6 @@ export enum KEY_CODE {
 let lastActionSelected;
 
 export default class EditUtil {
-  valueChangeDataAction(actions): Promise<any> {
-    return new Promise((resolve) => {
-      actions.forEach((action, index) => {
-        if (action.instructionTime == null || action.instructionTime == undefined)
-          action.blockTimes.instruction.time = false
-        else
-          action.blockTimes.instruction.time = true
-
-        if (action.instructionTimeChecked == null || action.instructionTimeChecked == undefined)
-          action.blockTimes.instruction.checked = false
-        else
-          action.blockTimes.instruction.checked = true
-
-        // if(action.blockTimes.instruction.time==true && action.blockTimes.instruction.checked==true )
-        //     action.blockTimes.instruction.enable=tr
-      });
-
-      resolve(actions)
-    });
-  }
 
   blockTimesOrder(actions: Array<ActionsModel>) {
     if (actions != undefined) {
@@ -68,48 +48,6 @@ export default class EditUtil {
       item.order = i;
       return item;
     })
-  }
-
-  pressKeytoSelectAction(actionsSelected,actions, event){
-    let lastAction = actionsSelected[actionsSelected.length-1].index;
-    let firstAction = actionsSelected[0].index;
-
-    if (event.shiftKey && event.keyCode == KEY_CODE.DOWN_ARROW) {
-      lastActionSelected = lastActionSelected == undefined ? (lastAction+1) : lastActionSelected;
-      if(lastActionSelected <= firstAction ){
-        lastActionSelected = lastActionSelected > actions.length-1 ? actions.length-1 : lastActionSelected;
-        actions[lastActionSelected].selected = !actions[lastActionSelected].selected;
-      }
-      else{
-        lastAction = lastAction+1
-        lastAction = lastAction > actions.length-1 ? actions.length-1 : lastAction;
-        actions[lastAction].selected = !actions[lastAction].selected;
-      }
-      lastActionSelected = lastActionSelected <= firstAction ? lastActionSelected+1 : lastAction;
-    }
-
-    else if(event.shiftKey && event.keyCode == KEY_CODE.UP_ARROW){
-      lastActionSelected =  lastActionSelected == undefined ? (firstAction-1): lastActionSelected;
-      switch(true){
-        case (lastActionSelected < firstAction):
-          lastActionSelected = lastActionSelected < 0 ? 0 : lastActionSelected;
-          actions[lastActionSelected].selected = !actions[lastActionSelected].selected;
-          break;
-        case (lastActionSelected == lastAction):
-          lastAction =  lastAction < 0 ? 0 : lastAction;
-          actions[lastAction].selected = !actions[lastAction].selected;
-          lastAction = lastAction-1;
-          break;
-        default:
-          firstAction = firstAction-1;
-          firstAction = firstAction < 0 ? 0 : firstAction;
-          actions[firstAction].selected = !actions[firstAction].selected; 
-          break;
-      }
-      lastActionSelected = lastActionSelected < firstAction ? (lastAction - 1) : ((lastActionSelected == (lastAction+1)) ? lastAction : firstAction);
-    }
-    lastActionSelected = actions.filter(item => item.selected).length > 0 ? lastActionSelected : undefined;
-    return actions;
   }
 
   lockActionTimes(actions: Array<ActionsModel>, positionActionLocked?){

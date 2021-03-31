@@ -852,7 +852,7 @@ describe('AdditionalFieldsEditComponent', () => {
 
   it('should set settled number', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
-    let settledNumberSelected = {settledNumber: {number: '124572'}};
+    let settledNumberSelected = {settledNumber: {number: 'test'}};
     component.setNewSettledNumber(settledNumberSelected);
     expect(component.action['fileDocumentNumber']).toEqual(settledNumberSelected.settledNumber.number);
   });

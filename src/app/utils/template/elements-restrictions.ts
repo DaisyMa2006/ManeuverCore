@@ -1,7 +1,4 @@
-import {ActionsModel} from '../../model/Actions.model'
 import {ElementActionTypeControllerService} from '../../db/controller/elementactiontype.controller.service'
-import { Item } from '@syncfusion/ej2-navigations';
-
 export default class ElementsRestrictionsUtil {
     elementActionTypeControllerService:ElementActionTypeControllerService
     constructor(elementActionTypeControllerService:ElementActionTypeControllerService){

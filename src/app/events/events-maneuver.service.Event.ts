@@ -3,8 +3,6 @@ import { Injectable, EventEmitter } from '@angular/core';
 @Injectable()
 export class EventManeuverServiceEvent {
   public peticionDateEvent: EventEmitter<boolean> = new EventEmitter<boolean>();
-  public deleteEventsManeuvers: EventEmitter<boolean> = new EventEmitter<boolean>();
-  public peticionEditDateEvent: EventEmitter<any> = new EventEmitter<any>();
   public peticionOpenModalEvent: EventEmitter<any> = new EventEmitter<any>();
   public cancelOnSelectTreeEvent: EventEmitter<any> = new EventEmitter<any>();
 
@@ -12,14 +10,6 @@ export class EventManeuverServiceEvent {
 
   public addEvent(data: boolean) {
     this.peticionDateEvent.emit(data);
-  }
-
-  public editDateEvent(data: any) {
-    this.peticionEditDateEvent.emit(data);
-  }
-
-  public deleteEvents(data: boolean) {
-    this.deleteEventsManeuvers.emit(data);
   }
 
   public openModalConfirmationExitSidebar(data: any) {

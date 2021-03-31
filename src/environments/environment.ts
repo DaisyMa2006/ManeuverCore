@@ -4,20 +4,10 @@ export const environment = {
   base_host_RecelePI: 'https://mvm-xm-sio-electricrecommendations-api-dev.azurewebsites.net/', // develop
   type_values: {
     stateNow: 'Estado Actual',
-    entryType: 'Tipo Ingreso',
     originType: 'Origen de acción',
-    Personalization: 'Clasificacion',
-    color: 'Color Consignacion',
     levelImpact: 'Nivel Impacto',
-    origenMantenimiento: 'Origen Mantenimiento',
-    descripcionTrabajos: 'Descripcion trabajos',
-    observaciones: 'Observaciones',
-    proyectos: 'Proyecto',
-    typePenalty: 'Tipo Penalizacion',
-    afectaciones: 'Afectacion',
     StatusCauses: 'Causas cambio estado',
     detailedCauses: 'Causa Cambio Disponibilidad',
-    DateCauses: 'Causas cambio fecha',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
@@ -28,7 +18,6 @@ export const environment = {
     event: 'Evento',
     esp: 'Actuación ESP',
     cndInstructionString: 'Instrucción CND',
-    detailedCauseTypeId:'a6963e57-4994-4c38-82c4-8c84ff53538e',
     maneuver: 'Mantenimiento',
     causePanel:'275e3546-cc5b-4117-a851-a1debb7f8898',
     actionCause:'33f2c9c7-67b2-4885-af1f-a380a42d511d',
@@ -36,7 +25,6 @@ export const environment = {
     elementDetailedCause: '35af3bd8-3657-45a9-b5ad-dfd9c4b8bb12',
     elementsType:'Tipo Elemento',
     statusAction: 'Estado de Acciones de Maniobra', 
-    statusConsignment: 'Estado Actual',
     causeToHide: 'Instrucción CND',
     statusCreateAction: '6e8b871a-df99-4ef3-840f-1647f23a1ac5',
     statusApprovedAction: '3b606bb9-8edd-408d-89ff-4995699241c6',
@@ -46,7 +34,6 @@ export const environment = {
     statusEditAction: '6027369a-b693-487b-9498-6bec4fb10862',
     statusValidatedAction: '749f0c3b-b419-4e0f-9838-e566c28c960c',
     disponible: '6adc442e-27ac-4ea0-9d50-c254a01c507f',
-    idCauses:'cd310690-df46-4492-9d4d-568b9a734a9a',
     catastrofeNatural:{
       id:'c159be35-3331-4a28-801d-361f4c698509',
       description:'Catástrofe Natural'
@@ -81,7 +68,6 @@ export const environment = {
       description: 'Nueva Disponibilidad',
       id: 'a4eac475-bcbd-44af-9ff8-15bc5c26fa28'
     },
-    transitionMatrices: 'Matrices Maniobras',
     groupActionTypical: {name: 'Acciones típicas', shortName: 'Acciones típicas', order: 0, id: undefined},
     actionsTypical: [
       {
@@ -195,7 +181,6 @@ export const environment = {
     }
     ],
 
-    typeState: { name: 'Estado de Flujo Maniobra', id: '045e53e5-8f0e-47ec-94f0-dfc12363a27f' },
 
     aditional_Fields_DefaultValue: [{
       description: 'Inicia Consignación',

@@ -88,6 +88,26 @@ export class ManeuversService {
       .catch(this.handleError);
   }
 
+  gettypes(name: any): Promise<any> {
+    return this.http
+      .get(`maneuverconsignment/gettypes/${name}`)
+      .toPromise()
+      .then(this.extractData)
+      .catch(this.handleError);
+  }
+
+  setOperationalImpact(date: any): Promise<any> {
+    return this.http
+      .get(`maneuverConsignment/SetOperationalImpact/${date}`)
+      .toPromise()
+      .then((res) => {
+        return res.json();
+      })
+      .catch((error) => {
+        return Promise.reject(error.message || error);
+      });
+  }
+
   private extractData(res: Response) {
     if (res.text() === 'true') {
       return {};

@@ -3,18 +3,8 @@ export const environment = {
   base_host: 'https://maneuverapiprb.azurewebsites.net/',
   type_values: {
     stateNow: 'Estado Actual',
-    entryType: 'Tipo Ingreso',
-    Personalization: 'Clasificacion',
-    color: 'Color Consignacion',
     levelImpact: 'Nivel Impacto',
-    origenMantenimiento: 'Origen Mantenimiento',
-    descripcionTrabajos: 'Descripcion trabajos',
-    observaciones: 'Observaciones',
-    proyectos: 'Proyecto',
-    typePenalty: 'Tipo Penalizacion',
-    afectaciones: 'Afectacion',
     StatusCauses: 'Causas cambio estado',
-    DateCauses: 'Causas cambio fecha',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
     eventType: 'Tipo de Evento',
@@ -23,7 +13,6 @@ export const environment = {
     cndInstructionString: 'Instrucción CND',
     maneuver: 'Mantenimiento',
     statusAction: 'Estado de Acciones de Maniobra',
-    statusConsignment: 'Estado Actual',
     causeToHide: 'Instrucción CND',
     statusCreateAction: '6e8b871a-df99-4ef3-840f-1647f23a1ac5',
     statusApprovedAction: '3b606bb9-8edd-408d-89ff-4995699241c6',
@@ -54,7 +43,7 @@ export const environment = {
       description: 'Nueva Disponibilidad',
       id: 'a4eac475-bcbd-44af-9ff8-15bc5c26fa28'
     },
-    transitionMatrices: 'Matrices Maniobras',
+    
     matrixTypeActions: [{
       name: 'Acciones Cambio Estado',
       id: '9303ce99-f32b-47e7-99b8-d233e17e21fb'
@@ -73,7 +62,6 @@ export const environment = {
     }
     ],
 
-    typeState: { name: 'Estado de Flujo Maniobra', id: '045e53e5-8f0e-47ec-94f0-dfc12363a27f' },
 
     aditional_Fields_DefaultValue: [{
       description: 'Inicia Consignación',

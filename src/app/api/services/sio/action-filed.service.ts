@@ -17,15 +17,6 @@ export class ActionFieldService {
     .catch(this.handleError);
   }
 
-  getLastAcionsTransitionsByElements(elements): Promise<any> { 
-    return this.http
-    .post('action/getlastactionstatus',elements)
-    .toPromise()
-    .then(this.extracDataAny)
-    .catch(this.handleError);
-  }
-  
-
   private extractData(res: Response) {
     let body = res.json()
     .map((model: ActionsModel) => new ActionsModel().deserialize(model));

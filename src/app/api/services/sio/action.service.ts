@@ -19,7 +19,15 @@ export class ActionService {
       .catch(this.handleError);
   }
 
-  getLastAcionsTransitionsByElements(elements, actionInstructionTime): Promise<any> {
+  getLastAcionsTransitionsByElements(elements): Promise<any> { 
+    return this.http
+    .post('action/getlastactionstatus',elements)
+    .toPromise()
+    .then(this.extracDataAny)
+    .catch(this.handleError);
+  }
+
+  getLastAcionsTransitionsByElementsVc(elements, actionInstructionTime): Promise<any> {
     return this.http
       .post(`action/getLastActionStatusVC?actionInstructionTime=${actionInstructionTime}`, elements)
       .toPromise()

@@ -75,6 +75,14 @@ export class FlowService {
       .catch(this.handleError);
   }
 
+  historicalFlowGetByElementId(idElement: string): Promise<any> {
+    return this.http
+      .get(`flow/historical/${idElement}`)
+      .toPromise()
+      .then(this.extractData)
+      .catch(this.handleError);
+  }
+
   private extractArrayData(res: Response) {
     const body = res.json();
     return body || [];
@@ -99,21 +107,5 @@ export class FlowService {
 
   private handleError(error: any): Promise<any> {
     return Promise.reject(error.message || error);
-  }
-
-  typicalFlowGetByElementId(idElement: string): Promise<any> {
-    return this.http
-      .get(`typicalflow/getbyelement/${idElement}`)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
-  }
-
-  historicalFlowGetByElementId(idElement: string): Promise<any> {
-    return this.http
-      .get(`flow/historical/${idElement}`)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
   }
 }

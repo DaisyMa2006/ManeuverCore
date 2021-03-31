@@ -9,11 +9,9 @@ import { Button } from '@syncfusion/ej2-buttons';
 import { ClickEventArgs } from '@syncfusion/ej2-angular-navigations';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { TooltipComponent, Tooltip, DialogComponent } from '@syncfusion/ej2-angular-popups';
-import { ConsignacionesService } from '../../api/services/sio/consignaciones.service';
 import { ManeuversService } from '../../api/services/sio/maneuvers.service';
 import { FlowService } from '../../api/services/sio/flow.service';
 import utils from '../../utils/utils';
-import { TypeValuesService } from '../../api/services/sio/type-values.service';
 import { environment } from '../../../environments/environment';
 import { AffectationModel } from '../../model/Affectations.model';
 import { DateTimeServiceEvent } from '../../events/datetime.service.Event';
@@ -227,9 +225,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   updateDateService: any;
   constructor(
     private formBuider: FormBuilder,
-    private consignacionesService: ConsignacionesService,
     private maneuversService: ManeuversService,
-    private typeValuesService: TypeValuesService,
     private flowService: FlowService,
     private receleService: ReceleService,
     private clockService: ClockService,
@@ -296,28 +292,28 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     this.formModalCauseStatus = this.formBuider.group({
       observation: [''],
     });
-    this.typeValuesService.gettypes(environment.type_values.stateNow)
+    this.maneuversService.gettypes(environment.type_values.stateNow)
       .then((data) => {
         this.stateNow = this.states = data;
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    this.typeValuesService.gettypes(environment.type_values.StatusCauses).
+    this.maneuversService.gettypes(environment.type_values.StatusCauses).
       then((data) => {
         this.statusCauses = data;
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    this.typeValuesService.gettypes(environment.type_values.DateCausesAffectation).
+    this.maneuversService.gettypes(environment.type_values.DateCausesAffectation).
       then((data) => {
         this.dateCause = data;
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    this.typeValuesService.gettypes(environment.type_values.levelImpact)
+    this.maneuversService.gettypes(environment.type_values.levelImpact)
       .then((data) => {
         this.levelImpact = data;
       })
@@ -1814,7 +1810,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       const date = new Date(this.date);
       const latestDate = this.datePipe.transform(date, 'yyyy-MM-dd');
       this.loadingScreenService.startLoading();
-      this.consignacionesService.setOperationalImpact(latestDate).
+      this.maneuversService.setOperationalImpact(latestDate).
         then((data) => {
           if (!isNullOrUndefined(data)) {
             this.searchConsignments();

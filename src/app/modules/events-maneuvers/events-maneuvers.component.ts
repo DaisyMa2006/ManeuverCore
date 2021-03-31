@@ -34,6 +34,7 @@ import { ClickEventArgs, ItemModel } from '@syncfusion/ej2-angular-navigations';
 import { CreateEventModalComponent } from 'src/app/components/create-event-modal/create-event-modal.component';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -161,6 +162,7 @@ export class EventsManeuversComponent implements OnInit, Blade {
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
+    private maneuversService: ManeuversService,
     private elementControllerService: ElementControllerService,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
     private eventManerversControllerService: EventsService,
@@ -203,7 +205,7 @@ export class EventsManeuversComponent implements OnInit, Blade {
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    this.typeValuesService.gettypes(environment.type_values.stateNow)
+    this.maneuversService.gettypes(environment.type_values.stateNow)
       .then((data) => {
         this.stateNow = data;
       })

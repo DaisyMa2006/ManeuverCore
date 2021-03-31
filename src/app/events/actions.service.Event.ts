@@ -13,9 +13,6 @@ export class ActionsServiceEvent{
     public onChangeAditionalFields: EventEmitter<boolean> = new EventEmitter<boolean>();
     public onChangeShowTransitionsErrors: EventEmitter<boolean> = new EventEmitter<boolean>();
     public onChangeTransitionsWhenDeleteActions: EventEmitter<boolean> = new EventEmitter<boolean>();
-    public onChangeDependencies: EventEmitter<boolean> = new EventEmitter<boolean>();
-    public onLoadActionsUpdated: EventEmitter<boolean> = new EventEmitter<boolean>();
-    public onLoadActionsGrid: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     public change(data:Array<any>) {
         this.onChange.emit(data);
@@ -47,17 +44,5 @@ export class ActionsServiceEvent{
 
     public showTransitionsErrorsWhenDeleteActions(data: any) {
         this.onChangeTransitionsWhenDeleteActions.emit(data);
-    }
-
-    public loadDependencies(data: any){
-        this.onChangeDependencies.emit(data);
-    }
-
-    public loadActionsUpdated(data: any){
-        this.onLoadActionsUpdated.emit(data);
-    }
-
-    public loadChangesInGrid(data: any){
-        this.onLoadActionsGrid.emit(data)
     }
 }

@@ -39,7 +39,6 @@ export const newCauseMock: any = JSON.parse(`{
 }`)
 
 export const eventMock: any = JSON.parse(`{"srcElement": { "value" : "test"}}`)
-export const eventErrorMock: any = JSON.parse(`{"srcElement": { "value" : "Evento"}}`)
 
 export const dataGrid: any = JSON.parse(`[
    {
@@ -71,54 +70,6 @@ export const dataGrid: any = JSON.parse(`[
       "description":"Evento",
       "order":3,
       "disabled":true
-   }
-]`)
-
-export const panelsMock: any = JSON.parse(`[
-   {
-      "id":"286150a3-bb6d-47b3-806b-59978eda3d31",
-      "type":null,
-      "typeId":"4c6e3327-cac2-4312-abe5-7dd335d0672f",
-      "value":"Consignaciones",
-      "description":"Consignaciones",
-      "order":1,
-      "disabled":false
-   },
-   {
-      "id":"61729763-ae41-480c-8573-fd3bec3e05cc",
-      "type":null,
-      "typeId":"4c6e3327-cac2-4312-abe5-7dd335d0672f",
-      "value":"Control voltaje",
-      "description":"Control voltaje",
-      "order":2,
-      "disabled":false
-   },
-   {
-      "id":"4278ab3c-2de6-40c6-b46d-b7a218126be5",
-      "type":null,
-      "typeId":"4c6e3327-cac2-4312-abe5-7dd335d0672f",
-      "value":"Eventos",
-      "description":"Eventos",
-      "order":3,
-      "disabled":false
-   },
-   {
-      "id":"87c93011-6247-4a16-862f-4f8fd4cad547",
-      "type":null,
-      "typeId":"4c6e3327-cac2-4312-abe5-7dd335d0672f",
-      "value":"Histórico",
-      "description":"Histórico",
-      "order":4,
-      "disabled":false
-   },
-   {
-      "id":"00df3b6d-6779-46f5-a781-e92149ed7568",
-      "type":null,
-      "typeId":"4c6e3327-cac2-4312-abe5-7dd335d0672f",
-      "value":"Típicas",
-      "description":"Típicas",
-      "order":5,
-      "disabled":false
    }
 ]`)
 

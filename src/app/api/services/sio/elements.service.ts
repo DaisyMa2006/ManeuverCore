@@ -27,6 +27,14 @@ export class ElementsService {
     .catch(this.handleError);
   }
 
+  getCompanies(): Promise<any> { 
+    return this.http
+    .get('elements/getcompanies')
+    .toPromise()
+    .then(this.extractData)
+    .catch(this.handleError);
+  }
+
   getSubsystems(elementId: string): Promise<any> {
     elementId = (elementId === null || elementId === undefined) ? '' : '/'+elementId;
     return this.http
@@ -42,6 +50,12 @@ export class ElementsService {
     .toPromise()
     .then(this.extractDataResponse)
     .catch(this.handleError);
+  }
+
+  private extractData(res: Response) {
+    let body = res.json()
+    .map((model: ElementModel) => new ElementModel().deserialize(model));
+    return body || {};
   }
 
   private handleError(error: any): Promise<any> {

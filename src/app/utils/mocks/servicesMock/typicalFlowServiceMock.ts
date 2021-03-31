@@ -14,13 +14,7 @@ export class TypicalFlowServiceMock {
 
   constructor(private http: Http) { }
 
-  getAllTypicalFlows(): Promise<any> {
-    return Promise.resolve("ok");
-  }
 
-  getTypicalTypesFlowByElementId(idElement: string): Promise<any> {
-    return Promise.resolve("ok");
-  }
 
   getTypicalFlowByElementId(idElement: string): Promise<any> {
     return Promise.resolve("ok");
@@ -34,10 +28,6 @@ export class TypicalFlowServiceMock {
     return Promise.resolve("ok");
   }
 
-  updateTypicalFlow(typicalflow, idTypicalflow: string): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
   getTypicalFlowById(id: string): Promise<any> {
     return Promise.resolve("ok");
   }
@@ -48,39 +38,7 @@ export class TypicalFlowServiceMock {
     //return Promise.resolve("ok");
   }
 
-  getFlowByIdConsignment(id: string): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  getAllTypicalFlow(): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  getConsignment(Consignment: ConsignacionesModel) {
-    return Promise.resolve("ok");
-  }
-
-  getTemplateStatus(statusId: string): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  getMatrixById(id): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  deleteTypicalFlow(typicalflow): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
   deleteAllTypicalsFlowByElementId(elementId): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  typicalFlowGetByElementId(idElement: string): Promise<any> {
-    return Promise.resolve("ok");
-  }
-
-  historicalFlowGetByElementId(idElement: string): Promise<any> {
     return Promise.resolve("ok");
   }
 

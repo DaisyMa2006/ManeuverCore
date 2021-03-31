@@ -4,11 +4,9 @@ import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core'
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
 import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { FormBuilder} from '@angular/forms';
-import { ConsignacionesService } from 'src/app/api/services/sio/consignaciones.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
-import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { ClockServiceEvent } from 'src/app/events/clock.service.Event';
 import { DateTimeServiceEvent } from 'src/app/events/datetime.service.Event';
@@ -20,7 +18,6 @@ import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { SignalRService } from 'src/app/events/signalr.service';
 import { dataWithValueMockEditListener, dataWithValueMockEditListenerTwo, maneuversMocksService } from '@mocks/maneuversMocks';
 import 'jquery-ui-dist/jquery-ui';
-import { TypeValuesServiceMock } from '@mocks/servicesMock/typeValuesServiceMock';
 import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
 import { UserMocks } from '@mocks/userLogginMock';
@@ -41,16 +38,10 @@ import { FlowModel } from 'src/app/model/Flow.model';
 import { objectPermissionsMock } from '@mocks/authMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { ReceleService } from 'src/app/api/services/sio/recele.service';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
-class ConsignacionesServiceHub {
-  setOperationalImpact(date: any): Promise<any> {
-    return new Promise((resolve) => {
-      return resolve("ok");
-    });
-  }
-}
 class DateTimeServiceEventHub {
   minDateChange(date: any) {
     return of(true);
@@ -64,13 +55,12 @@ describe('ManeuversComponent', () => {
   let dataConsignametFlows = new ConsignamentsMocks();
   let userLogginMock = new UserMocks();
   let objectPermissions = new objectPermissionsMock();
-  let typeValuesService: TypeValuesService;
   let maneuversService: ManeuversService;
   let auth: AuthenticationService;
   let flowService: FlowService;
+  let receleService: ReceleService;
   let sioAlertService: SioAlertService;
   let loading: LoadingScreenService;
-  let consignacionesService: ConsignacionesService;
   let router: Router;
   const formBuilder: FormBuilder = new FormBuilder();
 
@@ -88,13 +78,10 @@ describe('ManeuversComponent', () => {
         ReplacePipe,
       ],
       providers: [
-        { provide: ConsignacionesService, useClass: ConsignacionesServiceHub },
-        { provide: TypeValuesService, useClass: TypeValuesServiceMock },
         { provide: FlowService, useClass: FlowServiceMock },
         { provide: DateTimeServiceEvent, useClass: DateTimeServiceEventHub },
         {provide:SignalRService, useClass:SignalRService},
         ManeuversService,
-        TypeValuesService,
         FlowService,
         LoadingScreenService,
         SioAlertService,
@@ -121,10 +108,10 @@ describe('ManeuversComponent', () => {
     component = fixture.componentInstance;
     const service: AuthenticationService = TestBed.get(AuthenticationService);
     const serviceSignal: SignalRService = TestBed.get(SignalRService);
-    typeValuesService = TestBed.get(TypeValuesService);
     maneuversService = TestBed.get(ManeuversService);
     auth = TestBed.get(AuthenticationService);
     flowService = TestBed.get(FlowService);
+    receleService = TestBed.get(ReceleService);
     sioAlertService = TestBed.get(SioAlertService);
     loading = TestBed.get(LoadingScreenService);
     router = TestBed.get(Router);
@@ -355,9 +342,9 @@ describe('ManeuversComponent', () => {
 
   it('Should test then of ngOnInit services', () => {
     const promise = Promise.resolve([{ id: "1" }])
-    spyOn(typeValuesService, 'gettypes').and.returnValue(promise)
+    spyOn(maneuversService, 'gettypes').and.returnValue(promise)
     component.ngOnInit();
-    expect(typeValuesService.gettypes).toHaveBeenCalled();
+    expect(maneuversService.gettypes).toHaveBeenCalled();
   })
 
   it('Should call maneuverService', () => {
@@ -560,10 +547,10 @@ describe('ManeuversComponent', () => {
   // })
 
   it('Should call getRecommendationsByConsignmentByDate', () => {
-    spyOn(flowService,'getRecommendationsByConsignmentByDate').and.callThrough();
+    spyOn(receleService,'getRecommendationsByConsignmentByDate').and.callThrough();
     component.data = [{consecutive:'1'},{consecutive:'2'}];
     component.getReceleConsignmet();
-    expect(flowService.getRecommendationsByConsignmentByDate).toHaveBeenCalled();
+    expect(receleService.getRecommendationsByConsignmentByDate).toHaveBeenCalled();
   })
 
   it('Should test searchByFilters',() => {
@@ -1642,9 +1629,9 @@ describe('ManeuversComponent', () => {
   it('Should test getReceleConsignmet', () => {
     component.data = [];
     const promise = Promise.resolve(true)
-    spyOn(flowService,'getRecommendationsByConsignmentByDate').and.returnValue(promise)
+    spyOn(receleService,'getRecommendationsByConsignmentByDate').and.returnValue(promise)
     component.getReceleConsignmet();
-    expect(flowService.getRecommendationsByConsignmentByDate).toHaveBeenCalled();
+    expect(receleService.getRecommendationsByConsignmentByDate).toHaveBeenCalled();
   })
 
   it('Should test calcularSemana', () => {
@@ -1686,18 +1673,16 @@ describe('ManeuversComponent', () => {
 
   it('should test classifyOperationalImpact method', () => {
     component.date = '2020-02-23';
-    consignacionesService = TestBed.get(ConsignacionesService);
-    spyOn(consignacionesService, 'setOperationalImpact').and.returnValue(Promise.resolve([{id:'1'}]));
+    spyOn(maneuversService, 'setOperationalImpact').and.returnValue(Promise.resolve([{id:'1'}]));
     component.classifyOperationalImpact();
-    expect(consignacionesService.setOperationalImpact).toHaveBeenCalled();
+    expect(maneuversService.setOperationalImpact).toHaveBeenCalled();
   });
 
   it('should test classifyOperationalImpact method when the service return for the catch', () => {
     component.date = '2020-02-23';
-    consignacionesService = TestBed.get(ConsignacionesService);
-    spyOn(consignacionesService, 'setOperationalImpact').and.returnValue(Promise.reject({status:500}));
+    spyOn(maneuversService, 'setOperationalImpact').and.returnValue(Promise.reject({status:500}));
     component.classifyOperationalImpact();
-    expect(consignacionesService.setOperationalImpact).toHaveBeenCalled();
+    expect(maneuversService.setOperationalImpact).toHaveBeenCalled();
   });
 
   it('should ocult affectations', () => {

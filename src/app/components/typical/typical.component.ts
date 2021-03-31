@@ -11,6 +11,7 @@ import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { TypicalFlowService } from 'src/app/api/services/sio/typical-flow.service';
 declare var require: any
 var $ = require('jquery');
 @Component({
@@ -49,7 +50,8 @@ export class TypicalComponent implements OnInit {
   constructor(private elementControllerService: ElementControllerService,
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
-    private flowService: FlowService,) { }
+    private flowService: FlowService,
+    private typicalFlowService: TypicalFlowService) { }
 
   ngOnInit() {
     $('#partners').sortable({
@@ -96,7 +98,7 @@ export class TypicalComponent implements OnInit {
       this.consignmentId = this.elementDefault;
     }
     //Obtener maniobras típicas por id de elemento
-    this.flowService.typicalFlowGetByElementId(element.id)
+    this.typicalFlowService.typicalFlowGetByElementId(element.id)
       .then((data) => {
         if (data.length == 0) {
           this.typicals = null;

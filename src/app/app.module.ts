@@ -32,7 +32,6 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 /*********** Services ************/
 import { CustomRequestOptions } from './api/api';
 import { LocalStorageService } from './api/services/local-storage.service';
-import { ConsignacionesService } from './api/services/sio/consignaciones.service';
 import { TypeValuesService } from './api/services/sio/type-values.service';
 import { ManeuversService } from './api/services/sio/maneuvers.service';
 import { AuthenticationService } from './auth/authentication.service';
@@ -52,7 +51,6 @@ import { ClockService } from './api/services/sio/clock.service';
 import { SessionStorageService } from './api/services/session-storage.service';
 import { TypicalFlowService } from './api/services/sio/typical-flow.service';
 import { ActionsServiceEvent } from './events/actions.service.Event';
-import { MasterListServiceEvent } from './events/masterList.service.Event';
 import { FlowServiceEvent } from './events/flow.service.Event';
 import { FlowSelectableElementService } from './api/services/sio/flowSelectableElement.service';
 
@@ -78,16 +76,11 @@ import { TooltipModule } from '@syncfusion/ej2-angular-popups';
 import { MaskedTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 
 /******** Events *************/
-import { TranslationServiceEvent } from './events/translation.service.Event'
-import { ActivosServiceEvent } from './events/activos.service.Event'
-import { ErrorServiceEvent } from './events/error.service.Event'
 import { DateTimeServiceEvent } from './events/datetime.service.Event'
 import { DragManeuverServiceEvent } from './events/drag-maneuver.service.Event'
 import { EventManeuverServiceEvent } from './events/events-maneuver.service.Event'
 import { ClockServiceEvent } from './events/clock.service.Event'
 import { UserServiceEvent } from './events/user.service.Event'
-import { VoltageServiceEvent } from './events/voltage.service.Event'
-import { IndexedDBServiceEvent } from './events/indexedDB.service.Event'
 
 /******** Pipes *************/
 import { BreadCrumbPipe } from './pipe/breadcrumb.pipe';
@@ -278,25 +271,18 @@ import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuv
     { provide: RequestOptions, useClass: CustomRequestOptions },
     LocalStorageService,
     AuthenticationService,
-    ConsignacionesService,
     GeneralService,
     ElementsService,
     ElementActionTypeService,
     TypeValuesService,
     ManeuversService,
-    TranslationServiceEvent,
-    ActivosServiceEvent,
-    ErrorServiceEvent,
     DateTimeServiceEvent,
     DragManeuverServiceEvent,
     EventManeuverServiceEvent,
     ClockServiceEvent,
     UserServiceEvent,
     ActionsServiceEvent,
-    MasterListServiceEvent,
     FlowServiceEvent,
-    VoltageServiceEvent,
-    IndexedDBServiceEvent,
     PageService,
     SortService,
     FilterService,

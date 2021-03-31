@@ -2,7 +2,6 @@ import { TypicalsActionsModel, CreateTypicalsActionsParams } from 'src/app/model
 import { TypeValueModel } from '../../model/TypeValue';
 import { TypeModel } from '../../model/type.model';
 import { ElementControllerService } from '../../db/controller/element.controller.service';
-import { environment } from '../../../environments/environment';
 import { Guid } from "guid-typescript";
 import { isNullOrUndefined } from 'util';
 import { errorTooltipModel } from 'src/app/model/error-tooltip.model';
@@ -74,46 +73,6 @@ export default class CreateTypicalFlowsUtil {
         model.system = typicalActionModel.system;
         model.errorData = new errorTooltipModel();
         return model;
-    }
-
-    checkCompletedField(actions): Promise<any> {
-        return new Promise((resolve, reject) => {
-            actions.forEach((action) => {
-                if (!action.deleted) {
-                    if (/*action.scheduledStartDate == null || */action.actionTypeId == null || action.elementId == null)
-                        action.completed = false;
-                         reject(action.index);
-                }
-                action.completed = true;
-            });
-            resolve(true);
-        });
-    }
-
-    removeAllErrorsTransitions(actions) {
-        actions = actions.map(item => {item.error = false; item.errorIndex = undefined; return item});
-        return actions;
-    }
-
-    checkTransition(actions, matrices) {
-        return new Promise((resolve) => {
-            for (let i = 0; i < actions.length - 1; i++) {
-                if (actions[i].index === -1 || isNullOrUndefined(actions[i].elementId)) {
-                    continue;
-                }
-                const father = actions[i];
-                const childIndex = actions.findIndex(item => item.index > actions[i].index && item.index !== -1 && !isNullOrUndefined(item.elementId) && father.elementId == item.elementId);
-                if (childIndex !== -1) {
-                    this.searchInMatrices(father.actionTypeId, actions[childIndex].actionTypeId, matrices)
-                    // .then((value) => {
-                    actions[childIndex].error = !this.transitionError;
-                    actions[childIndex].errorIndex = !this.transitionError ? father.index : actions[childIndex].errorIndex;
-                    actions[childIndex] = !this.transitionError ? this.setErrorDataInAction(actions[childIndex]) : this.clearErrorDataInAction(actions[childIndex]);
-                    // });
-                }
-            }
-            resolve(actions);
-        });
     }
 
     checkTransitionModify(matrices, actions, actionCheck) {
@@ -196,74 +155,6 @@ export default class CreateTypicalFlowsUtil {
         });
     }
 
-    moveAction(actions, start, end) {
-        if (start == end) { return(actions); }
-
-        let arrayHead = actions.slice(0, start);
-        let arrayTail = actions.slice(start, actions.length);
-        let actionToMove = arrayTail.shift();
-        let reorderedActions = arrayHead.concat(arrayTail);
-        reorderedActions.splice(end, 0, actionToMove);
-
-        return reorderedActions;
-    }
-
-    moveAdditionalFields(additionalFields, start, end) {
-        return new Promise((resolve) => {
-            if (start == end) { resolve(additionalFields); }
-            let arrayHead = additionalFields.slice(0, start);
-            let arrayTail = additionalFields.slice(start, additionalFields.length);
-            let actionToMove = arrayTail.shift();
-            let reorderedFields = arrayHead.concat(arrayTail);
-            reorderedFields.splice(end, 0, actionToMove);
-
-            resolve(reorderedFields);
-        })
-    }
-
-    private changeScheduleDateAction(actions: TypicalsActionsModel, start, end) {
-        return new Promise((resolve) => {
-            // let aux = actions[start].scheduledStartDate;
-            // actions[start].scheduledStartDate = actions[end].scheduledStartDate;
-            // actions[end].scheduledStartDate = aux;
-            resolve(actions);
-        });
-    }
-
-    moveActionIndex(actions) {
-        return new Promise((resolve) => {
-            for (let index = 0; index < actions.length; index++) {
-                actions[index].index = index;
-            }
-            resolve(actions);
-        });
-    }
-
-    checkIsFirstElementOfAction(actions, start) {
-        return this.isFirstElementOfAction(actions, start);
-    }
-
-    private isFirstElementOfAction(actions, start) {
-        let element = actions[start].elementId;
-        let firstElement = actions.find(item => item.elementId == element && item.index != -1);
-
-        if (!isNullOrUndefined(firstElement)) {
-            if (firstElement.index === start) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    setOrderActions(actions: Array<TypicalsActionsModel>) {
-        return new Promise((resolve) => {
-            actions.forEach((action, index) => {
-                action.order = index;
-            });
-            resolve(actions);
-        });
-    }
-
     changeOrderIndexAction(actions: Array<TypicalsActionsModel>) {
         // return new Promise((resolve) => {
             let index = 0;
@@ -279,78 +170,6 @@ export default class CreateTypicalFlowsUtil {
             });
             return actions;
         // });
-    }
-
-    orderByDateAction(actions, column) {
-        return new Promise((resolve) => {
-            actions.sort((a: any, b: any) => {
-                let left = Number(new Date(a[column]));
-                let right = Number(new Date(b[column]));
-                return right - left;
-            });
-            resolve(actions);
-        })
-    }
-
-    checkTransitionFirstAction(actions, action, matrices) {
-        // return new Promise((resolve) => {
-        if(!isNullOrUndefined(actions)){
-            for (let i = 0; i <= actions.length - 1; i++) {
-                if (actions[i].actionId != action.id && actions[i].actionId != null) {
-                    this.searchInMatrices(actions[i].actionTypeId, action.actionTypeId, matrices)
-                    // .then((value) => {
-                    if (!this.transitionError) {
-                        action.error = true;
-                        action.errorIndex = i//action.index
-                        action = this.setErrorDataInAction(action);
-                    }
-                    else {
-                        action.error = false;
-                        action.errorIndex = undefined;
-                        action = this.clearErrorDataInAction(action);
-                    }
-                    // });
-                }
-                else
-                return action;
-                    // resolve(action);
-            }
-        }
-        return action
-        //     resolve(action)
-        // });
-    }
-
-    changeOrderCreate(actions) {
-        let aux = actions[0];
-        actions[0] = actions[actions.length - 1];
-        actions[actions.length - 1] = aux;
-        return actions;
-    }
-
-    changeScheduleStartDateOtherActions(actions: Array<TypicalsActionsModel>, action: TypicalsActionsModel) {
-        return new Promise((resolve) => {
-            for (let index = action.index; index < actions.length; index++) {
-                actions[index].scheduledStartDate = action.scheduledStartDate;
-            }
-
-            resolve(actions);
-        })
-    }
-
-    checkActionsCompleted(actions) {
-        actions.forEach(action => {
-            if (action.scheduledStartDate == null || action.actionTypeId == null || action.elementId == null)
-                action.completed = false;
-        });
-        return actions;
-    }
-
-    onlyCompletedActions(actions) {
-        let items = actions.filter((action) => {
-            if (action.completed) return true;
-        })
-        return items;
     }
 
     setErrorDataInAction(action) {

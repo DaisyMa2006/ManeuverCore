@@ -108,20 +108,6 @@ export default class CreateUtil {
         });
     }
 
-    checkCompletedFieldVoltage(actions): Promise<any> {
-        return new Promise((resolve, reject) => {
-            actions.forEach((action) => {
-                if (action.actionTypeId == null || action.elementId == null || action.error != false) {
-                    action.completed = false;
-                    reject(action.index);
-                }else {
-                    action.completed = true;
-                }
-            });
-            resolve(true);
-        });
-    }
-
     removeAllErrorsTransitions(actions) {
         actions = actions.map(item => {item.error = false; item.errorIndex = undefined; item.errorType = null; return item});
         return actions;
@@ -251,88 +237,6 @@ export default class CreateUtil {
         return resultSearch;
     }
 
-    moveAction(actions, start, end) {
-        // return new Promise((resolve) => {
-            if (start == end) { return(actions); }
-            let scheduleStartDates = actions.map(item => item.scheduledStartDate);
-            let datesMin = actions.map(item => item.dateMin);
-
-            let arrayHead = actions.slice(0, start);
-            let arrayTail = actions.slice(start, actions.length);
-            let actionToMove = arrayTail.shift();
-            let reorderedActions = arrayHead.concat(arrayTail);
-            reorderedActions.splice(end, 0, actionToMove);
-
-            //se reordenan las fechas programadas al mover una acción
-            reorderedActions.forEach((item, index) => {
-                item.scheduledStartDate = scheduleStartDates[index]
-                item.dateMin = datesMin[index]
-            });
-            let positionActionIsLocked = reorderedActions.findIndex(item => item.locked)
-            if(positionActionIsLocked == -1){
-                // resolve(reorderedActions);
-                return reorderedActions;
-            }
-            let positionActionToDoLocked = reorderedActions.findIndex(item => item.id == reorderedActions[positionActionIsLocked].lockedByActionId)
-            if (positionActionToDoLocked != -1 && positionActionIsLocked != -1) {
-                if (positionActionToDoLocked > positionActionIsLocked) {
-                    reorderedActions = this.validateLockedAction(reorderedActions, positionActionIsLocked);
-                }
-            }
-            return reorderedActions;
-            // resolve(reorderedActions);
-        // });
-    }
-
-    validateLockedAction(actions, position) {
-        return new Promise((resolve) => {
-            actions[position].locked = false
-            actions[position].lockedByActionId = null
-            resolve(actions)
-        })
-    }
-
-    moveActionIndex(actions) {
-        return new Promise((resolve) => {
-            for (let index = 0; index < actions.length; index++) {
-                actions[index].index = index;
-            }
-            resolve(actions);
-        });
-    }
-
-    moveActionIndexVoltage(actions) {
-        return new Promise((resolve) => {
-            this.newOrderArrayVoltage(actions)
-                .then((array: Array<any>) => {
-                    for (let index = 0; index < array.length; index++) {
-                        array[index].index = index;
-                        if (index == array.length - 1)
-                            resolve(array);
-                    }
-                });
-        });
-    }
-
-    newOrderArrayVoltage(actions: Array<ActionsModel>) {
-        return new Promise((resolve) => {
-            let a = [];
-            let b = [];
-
-            for (let index = 0; index < actions.length; index++) {
-                if (actions[index].instructionTime != undefined)
-                    a.push(actions[index])
-                else
-                    b.push(actions[index])
-            }
-            for (let index = 0; index < a.length; index++) {
-                b.push(a[index]);
-            }
-            // b.concat(a);
-            resolve(b);
-        });
-    }
-
     checkIsFirstElementOfAction(actions, start) {
         if(!isNullOrUndefined(start) && start != - 1){
             return this.isFirstElementOfAction(actions, start)
@@ -352,15 +256,6 @@ export default class CreateUtil {
         return false;
     }
 
-    setOrderActions(actions: Array<ActionsModel>) {
-        return new Promise((resolve) => {
-            actions.forEach((action, index) => {
-                action.order = index;
-            });
-            resolve(actions);
-        });
-    }
-
     changeOrderIndexAction(actions: Array<ActionsModel>) {
         // return new Promise((resolve) => {
             let index = 0;
@@ -377,17 +272,6 @@ export default class CreateUtil {
             return actions;
             // resolve(actions);
         // });
-    }
-
-    orderByDateAction(actions, column) {
-        return new Promise((resolve) => {
-            actions.sort((a: any, b: any) => {
-                let left = Number(new Date(a[column]));
-                let right = Number(new Date(b[column]));
-                return right - left;
-            });
-            resolve(actions);
-        })
     }
 
     setErrorDataInAction(action){
@@ -439,13 +323,6 @@ export default class CreateUtil {
             return action;
     }
 
-    changeOrderCreate(actions) {
-        let aux = actions[0];
-        actions[0] = actions[actions.length - 1];
-        actions[actions.length - 1] = aux;
-        return actions;
-    }
-
     changeScheduleStartDateOtherActions(actions: Array<ActionsModel>, action: ActionsModel) {
         let dateToCompare = this.utils.convertDateToNumber(action.scheduledStartDate)
         return new Promise((resolve) => {
@@ -474,6 +351,7 @@ export default class CreateUtil {
         });
         return actions;
     }
+
     onlyCompletedActions(actions) {
         let items = actions.filter((action) => {
             if (action.completed)
@@ -481,83 +359,4 @@ export default class CreateUtil {
         })
         return items;
     }
-
-    checkTransitionsInHistoryActions(actionsDb, actionCheck, matrices) {
-        let transitionIsValid = null;
-        for(let i = 0; i <= matrices.length - 1; i++){
-            let findAction = matrices[i].matrix.find(action => action.typeOriginId === actionCheck.actionTypeId || action.typeTargetId === actionCheck.actionTypeId);
-            if(matrices[i].matrix.length != 0 && !isNullOrUndefined(findAction)) {
-                let actionDbBefore = actionsDb.lastActionsBefore.find(item => item.matrixId == matrices[i].id && !isNullOrUndefined(item.action) && item.actionId != actionCheck.id);
-                let actionDbAfter = actionsDb.lastActionsAfter.find(item => item.matrixId == matrices[i].id && !isNullOrUndefined(item.action) && item.actionId != actionCheck.id);
-                if(!isNullOrUndefined(actionDbBefore)) {
-                    if(!(this.validateTrasitionInMatrix(actionDbBefore, actionCheck, matrices[i].matrix))) {
-                        transitionIsValid = {"matrixNumber": matrices[i].matrix[0].dependencyGroup.order, "actiondB": actionDbBefore.action, "actionError": 'anterior'};
-                        // transitionIsValid = this.setErrorForHistoryActions(actionDbBefore, matrices[i].matrix[0].dependencyGroup.order);
-                        break;
-                    }
-                }
-
-                if(!isNullOrUndefined(actionDbAfter)) {
-                    if(!(this.validateTrasitionInMatrix(actionCheck, actionDbAfter, matrices[i].matrix))){
-                        transitionIsValid = {"matrixNumber": matrices[i].matrix[0].dependencyGroup.order, "actiondB": actionDbAfter.action, "actionError": 'posterior'};
-                        // transitionIsValid = this.setErrorForHistoryActions(actionDbAfter, matrices[i].matrix[0].dependencyGroup.order);
-                        break;
-                    }
-                }
-            }
-        }
-        return transitionIsValid;
-    }
-
-    checkTransitionsInHistoryPanelWhenDeleteActions(actionsDb, matrices, actionsToValidate) {
-        let transitionIsValid = {"actionsWithoutError":[], "actionsWithError": []};
-        let actionsDbGrouped = this.groupedItemsOfArray(actionsDb, "actionId");
-        actionsDbGrouped.forEach(actionDb => {
-            for(let i = 0; i <= matrices.length - 1; i++){
-                let actionOfMatrix = actionDb.objectsOfGroup.find(actionFind => actionFind.matrixId == matrices[i].id);
-                let backAction = !isNullOrUndefined(actionOfMatrix) ? actionOfMatrix.backAction : undefined;
-                let nextAction = !isNullOrUndefined(actionOfMatrix) ? actionOfMatrix.nextAction : undefined;
-                if(!isNullOrUndefined(backAction) && !isNullOrUndefined(nextAction)) {
-                    if(!(this.validateTrasitionInMatrix(backAction, nextAction, matrices[i].matrix))) {
-                        transitionIsValid.actionsWithError.push({"matrixNumber": matrices[i].matrix[0].dependencyGroup.order, 
-                            "actiondB": backAction, "actionError": actionsToValidate.find(action => action.id == actionDb.id)});
-                            break;
-                    }else if(i == matrices.length - 1){
-                        transitionIsValid.actionsWithoutError.push({"actiondB": backAction, "actionToDelete": actionsToValidate.find(actionFindDelete => actionFindDelete.id == actionDb.id)});
-                    }
-                }else if(i == matrices.length - 1){
-                    transitionIsValid.actionsWithoutError.push({"actiondB": backAction, "actionToDelete": actionsToValidate.find(actionFindDelete => actionFindDelete.id == actionDb.id)});
-                }
-            }
-        });
-        transitionIsValid.actionsWithoutError = this.removeActionsToDeleteInHistoryPanel(transitionIsValid);
-        return transitionIsValid;
-    }
-
-    //remueve las acciones seleccionadas a borrar cuando existe error de validacion con otra accion del mismo elemento.
-    removeActionsToDeleteInHistoryPanel(actionsValidated) {
-        let actionsDelete = [];
-        actionsValidated.actionsWithoutError.forEach(actionValidated => {
-            if(!(actionsValidated.actionsWithError.some(itemFind => itemFind.actionError.elementId == actionValidated.actionToDelete.elementId))) {
-                actionsDelete.push(actionValidated);
-            }
-        });
-        return actionsDelete;
-    }
-    
-
-    //Agrupa objetos de un array en un nuevo array
-    groupedItemsOfArray(arrayToGroup, parameterGroup) {
-        let arrayGrouped = [];
-        arrayToGroup.forEach(itemGroup => {
-            let arrayGroupedIndex = arrayGrouped.findIndex(item => item.id == itemGroup[parameterGroup]);
-            if(arrayGroupedIndex != -1) {
-                arrayGrouped[arrayGroupedIndex].objectsOfGroup.push(itemGroup);
-            }else {
-                arrayGrouped.push({id: itemGroup[parameterGroup], objectsOfGroup: [itemGroup]});
-            }
-        });
-        return arrayGrouped;
-    }
-
 }
