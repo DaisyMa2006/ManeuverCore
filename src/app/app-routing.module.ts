@@ -30,13 +30,6 @@ const routes: Routes = [
     component: BladerComponent,
     canDeactivate: [CanDeactivateBladerComponent]
   },
-  // {
-  //   path:'activos',component:ActivosComponent,
-  //   data: {breadcrumb:'activos'},
-  //   children:[
-  //     {path:'test',component:TestComponent,data: {breadcrumb:'test'}}
-  //   ]
-  // },
   { path: '**', redirectTo: 'menu' }
 ];
 

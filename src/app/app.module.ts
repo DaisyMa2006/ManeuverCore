@@ -55,14 +55,11 @@ import { FlowServiceEvent } from './events/flow.service.Event';
 import { FlowSelectableElementService } from './api/services/sio/flowSelectableElement.service';
 
 /******** Components *************/
-import { NavbarComponent } from './components/navbar/navbar.component';
-import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { MessageComponent } from './components/message/message.component';
 import { ElementsComponent } from './components/elements/elements.component';
 import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 import { DateComponent } from './components/date/date.component';
 import { ComboboxComponent } from './components/combobox/combobox.component';
-import { ClockComponent } from './components/clock/clock.component';
 import { LoadingScreenInterceptor } from './utils/loading-interceptor';
 import { AdditionalFieldsEditComponent } from './components/draganddrop/edit/additional-fields-edit/additional-fields-edit.component';
 import { UploaderModule } from '@syncfusion/ej2-angular-inputs';
@@ -143,14 +140,11 @@ import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuv
 @NgModule({
   declarations: [
     AppComponent,
-    NavbarComponent,
-    SidebarComponent,
     MessageComponent,
     ElementsComponent,
     DateComponent,
     ComboboxComponent,
     DatetimeComponent,
-    ClockComponent,
     EmptyRouteComponent,
     ConsignmentReportComponent,
 

@@ -180,8 +180,6 @@ export const environment = {
       id: '7d22d046-2880-4475-b738-5b339b8c9550'
     }
     ],
-
-
     aditional_Fields_DefaultValue: [{
       description: 'Inicia Consignación',
       defaultValue: '83a4d5b0-1797-46f1-ab84-d1bedb988a70'
@@ -400,20 +398,11 @@ export const environment = {
       description: 'Cambio de disponibilidad',
       name: 'NewAvailability'
     },
-    additionalFieldsValue: 'AdditionalFieldsValue',
     indisponible: {
       id: 'c706edba-da80-4e40-ba77-977e47143e4a',
       description: 'Indisponible',
       name: 'Indisponible'
     },
-    spa: 'c6725cf4-7fc8-4242-aecd-b0859062a05f',
-    bpa: 'f1043dc9-805f-4b53-845d-f4582047fd50',
-    sr: 'de6b71b3-7247-46c2-8f1b-5001660a7d83',
-    br: '6a2b34a5-7690-4dc4-8d55-5d2e06d4ed62',
-    sspv: '6b9a8c45-292d-4352-9431-fc362147072e',
-    bspv: 'a02085f7-1567-409a-a9ed-4c1fe57977eb',
-    st: '343e9f0f-8ff6-4fba-a100-8934ba1967f1',
-    bt: 'f0c2fb03-5737-4e7e-ae05-0117195e557a',
   },
 
   fieldsTypeNumber: [
@@ -423,16 +412,6 @@ export const environment = {
     { name: "ValorkV" },
     { name: "ValorTAP" }
   ],
-
-  validateStatus: {
-    "id": "749f0c3b-b419-4e0f-9838-e566c28c960c",
-    "type": null,
-    "typeId": "9a74de2f-4ba5-4456-8b1c-c7ab4535b945",
-    "value": "Validada",
-    "description": "Validada",
-    "order": 6,
-    "disabled": false
-  },
 
   eventCategories:[
     {id:"453ef0b1-27a0-4fd1-931c-b13f97f89de0", description:"Causa Evento-Cableado secundario AC o DC"},
@@ -490,7 +469,6 @@ export const environment = {
       id: '3441aece-998d-400d-aefd-88589dfa8e8d'
     }
   ],
-  additionalFieldsCambioDisponibilidad: ['298b664b-4b3f-44d4-a01a-2050558543f5', '3a35b294-670a-4074-b8a5-a93ee6949963', '06b56008-570f-4197-8d85-e157768e3798'],
 
   nuevaDisponibilidad: {
     description: 'Nueva Disponibilidad',
@@ -520,9 +498,6 @@ export const environment = {
       id: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
     }],
 
-  emergencyId: '7e31008f-b0fb-492d-aa1e-e9d74b9e76ed',
-  expansionId: '80a2cceb-3056-4790-8b94-a2cd482c1695',
-  joinedId: '2ea57431-2aa6-4e9a-ab82-9638e57571af',
   ce: '9303ce99-f32b-47e7-99b8-d233e17e21fb',
   co: 'e8416b20-b71b-4025-b67a-375188f48353',
   ms: 'e0f66166-36fb-48c0-a264-6b1b2f0c4dfe',
@@ -530,16 +505,10 @@ export const environment = {
   pvq: '9df1d971-dbb3-4d25-8eaf-50aec928ef42',
   cop: '6f1692fe-0885-4a23-8f21-97a77230d6ff',
   verification_action: '0d30900e-b6aa-4e9a-a242-2643ac29ca5e',
-  administrator: 'SIO_Coordinador',
-  administratorXM: 'SIO_Administrador_XM',
-  operator: 'SIO_Agente_Consulta',
   initialStatusTemplate: 'ac652d90-474a-49c2-ac66-70d158202f25',
-  actualstatus: 'ac652d90-474a-49c2-ac66-70d158202f25',
   event: '50dc77df-6f0e-444f-a223-fef8f3de3614',
-  riesgoDeVidaHumana: '',
   maneuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
   cndInstruction: '87da577c-0006-4e38-a4f4-dcbfa64aee89',
-  historicalPanel: '87c93011-6247-4a16-862f-4f8fd4cad547',
 
   FlowType: {
     programada: '52439E58-84BB-437E-A463-2D533F645345',
@@ -548,47 +517,32 @@ export const environment = {
   },
 
   defaultCauseConsingment: 'RelAgente',
-  defaultCauseAction: 'f7ccb7bf-a9bb-400e-a5d0-3e9661caa8f3',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
   db: 'maneuverDb',
   collections_maneuvers: "Matrices Maniobras",
-  collectaionName: "matrix",
-  VarStatusTipeIdEnEjecucion: "82DD8017-F5CF-44DA-AF5A-BF5EA3A1DECF",
   cambioDisponibilidad: '2fa2bee7-1338-48c4-a170-3ce876abc9c7',
   finalizaCambioDisponibilidad: 'f695f1d9-fccd-43b2-833c-e0d802ff31d0',
   indisponible: 'c706edba-da80-4e40-ba77-977e47143e4a',
   eventCause: '50dc77df-6f0e-444f-a223-fef8f3de3614',
-
   cancelledStatus: 'a7a2b3ab-4921-47c2-8b31-2adab78d960e',
   approved: '8ffeeb36-49d5-4345-8240-bfa85c70fc78',
   inaction: '82dd8017-f5cf-44da-af5a-bf5ea3a1decf',
-  solicitated: 'fcb0587e-e04a-4ee5-b7c4-de9caa2dbd35',
   finished: '224b989e-3eec-4c2b-9178-548ec15b60dd',
   validated: '6f1adb05-b5f0-4b4b-91f6-b2ecfd0e58b3',
   created: 'ac652d90-474a-49c2-ac66-70d158202f25',
-  creadaStatus: 'AC652D90-474A-49C2-AC66-70D158202F25',
   dateFiledType: "be49864b-b0b1-465b-9278-3b670ff4ad35",
   listFieldType: "6059f523-79d6-408c-9801-59ede4c5c009",
   numberFieldType: "c52bd327-8526-47f3-8178-8e5b2818cbe6",
   textFieldType: "f5366d9f-514c-459e-9cbd-e44ede3aa9f4",
-
-  flowTypeValues: ['Aprobada', 'EnEjecucion'],
   rolEditFlow: 'coordinador',
   xmId: 'CND',
   instructionTime: '3C3B72C7-0688-4FCD-8C5B-71C9D6141F22',
   ocurrrenceTime: 'E43CA36E-FC82-4F19-9104-8CB2FED4642F',
   confirmationTime: 'AB9FD002-4050-4AE9-BB8B-FDED963CB367',
-
-  forzado: '8482fad5-2e54-4078-8741-7d8759dc1413',
-  condicionOperativa: '47cb7f9c-c229-4894-b140-67828534b6fe',
-  maniobraOperativa: '4d66f919-f674-40c8-acc7-3073330f8179',
-  maniobraForzada: 'c7507829-5f3b-496f-b235-c08deb2ead2e',
   creado: '47c1e6db-6432-4f07-a415-933094b8fb25',
   canceladaId: '963d6fa7-9cc8-48dd-9032-d1c4e641e5ee',
-  canceladaStatusFlow: 'a7a2b3ab-4921-47c2-8b31-2adab78d960e',
-  accionesParesId: 'd4ffe932-523c-449f-ae2d-48d83b76bb75',
   noOperativo: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
 
   typesEvent: [
@@ -616,7 +570,7 @@ export const environment = {
   veryCloseToRunning: 10,
   nextToRun: 30,
   delayed: 3,
-  executed: 10,
+  
   //valor para generar scroll a partir de la 10 acción ingresada o ejecutada
   valueIndexScroll: 9,
 
@@ -747,17 +701,6 @@ export const environment = {
     confirmationColor: '#440099',
     instructionColor: '#999999',
   },
-  recele:{
-    tensiones: 'TENSIONES',
-    planta: 'PLANTA /  MW / UNIDADES',
-    AGC: 'AGC MW Máx',
-    trasladoDNA: 'TRASLADO DE CARGA - DEMANDA NO ANTENDIDA  (MW)',
-    dna: 'DEMANDAS NO ATENDIDAS (MW)',
-    cortes: 'CORTES  /   LIMITES DE INTERCAMBIO Y CORTES (MW)',
-    reconfiguracion: 'RECONFIGURACIONES',
-    desconexion: 'DESCONEXION PREVENTIVA DE DEMANDA (MW)',
-    operativas: 'RECOMENDACIONES OPERATIVAS ADICIONALES',
-  },
   panelActions: {
     "historical": 'Histórico',
     "consignments": 'Consignaciones',
@@ -773,7 +716,6 @@ export const environment = {
   statusEventInAction: 'eca63cb3-0f3d-43b8-a388-8851766ceef6',
   statusEventInCreated: '47c1e6db-6432-4f07-a415-933094b8fb25',
 
-  actionsWithInputValueInVoltage:["de6b71b3-7247-46c2-8f1b-5001660a7d83","6a2b34a5-7690-4dc4-8d55-5d2e06d4ed62", "6b9a8c45-292d-4352-9431-fc362147072e","a02085f7-1567-409a-a9ed-4c1fe57977eb","343e9f0f-8ff6-4fba-a100-8934ba1967f1","f0c2fb03-5737-4e7e-ae05-0117195e557a" ],
   consignmentState: {
     executed: "Ejecutada", 
     cancelled: "Cancelada", 
