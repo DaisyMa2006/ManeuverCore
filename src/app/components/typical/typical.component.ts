@@ -1,6 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import { ElementControllerService } from '../../db/controller/element.controller.service';
-import { FlowService } from '../../api/services/sio/flow.service';
 import { FlowModel } from '../../model/Flow.model';
 import { environment } from 'src/environments/environment';
 import { ConsignacionesModel } from '../../model/consignaciones.model';
@@ -50,7 +49,6 @@ export class TypicalComponent implements OnInit {
   constructor(private elementControllerService: ElementControllerService,
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
-    private flowService: FlowService,
     private typicalFlowService: TypicalFlowService) { }
 
   ngOnInit() {

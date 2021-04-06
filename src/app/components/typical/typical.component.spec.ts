@@ -9,8 +9,6 @@ import { ElementControllerService } from 'src/app/db/controller/element.controll
 import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControllerServiceMock';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
-import { FlowService } from 'src/app/api/services/sio/flow.service';
-import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { historicalsAndTypicalsMock } from '@mocks/historicalsAndTypicalsMock';
 import { elementsMockClass } from '@mocks/elementsMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
@@ -24,7 +22,7 @@ describe('TypicalComponent', () => {
   let fixture: ComponentFixture<TypicalComponent>;
   let typicalsMock = new historicalsAndTypicalsMock();
   let elementsIndexDb = new elementsMockClass();
-  let flowService: FlowService;
+  let typicalFlowService: TypicalFlowService;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -40,7 +38,6 @@ describe('TypicalComponent', () => {
       providers: [
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: DbService, useClass:DbServiceMock},
-        {provide: FlowService, useClass: FlowServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         TypicalFlowService
       ],
@@ -55,8 +52,8 @@ describe('TypicalComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TypicalComponent);
     component = fixture.componentInstance;
-    flowService = TestBed.get(FlowService);
-    spyOn(flowService, 'typicalFlowGetByElementId').and.returnValue(Promise.resolve(typicalsMock.loadTypicalsMock().slice()));
+    typicalFlowService = TestBed.get(TypicalFlowService);
+    spyOn(typicalFlowService, 'typicalFlowGetByElementId').and.returnValue(Promise.resolve(typicalsMock.loadTypicalsMock().slice()));
     fixture.detectChanges();
   });
 
