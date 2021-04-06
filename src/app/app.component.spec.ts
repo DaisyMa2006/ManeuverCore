@@ -1,7 +1,6 @@
 import { TestBed, async } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
-import { NavbarComponent } from './components/navbar/navbar.component';
 // import { LoadingScreenComponent } from './components/loading-screen/loading-screen.component';
 import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -42,7 +41,6 @@ describe('AppComponent', () => {
       ],
       declarations: [
         AppComponent,
-        NavbarComponent,
         LoadingScreenComponent,
         AssetUrlPipe
       ],

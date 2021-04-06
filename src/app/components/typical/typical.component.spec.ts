@@ -16,6 +16,7 @@ import { elementsMockClass } from '@mocks/elementsMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TypicalFlowService } from 'src/app/api/services/sio/typical-flow.service';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 describe('TypicalComponent', () => {
@@ -41,6 +42,7 @@ describe('TypicalComponent', () => {
         {provide: DbService, useClass:DbServiceMock},
         {provide: FlowService, useClass: FlowServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        TypicalFlowService
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
