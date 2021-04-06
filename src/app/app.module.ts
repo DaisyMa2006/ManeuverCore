@@ -8,7 +8,6 @@ import { HttpModule, JsonpModule, RequestOptions } from '@angular/http';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
 import { APP_BASE_HREF } from '@angular/common';
-import { CoreModule } from './core/core.module';
 import { SharedModule } from './shared/shared.module';
 import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
 
@@ -114,7 +113,6 @@ import { HistoricalComponent } from './components/historical/historical.componen
 import { TypicalComponent } from './components/typical/typical.component';
 import { SubsystemComponent } from './components/subsystem/subsystem.component';
 import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
-import { MenuComponent } from './modules/menu/menu.component';
 import { DateInputsModule } from '@progress/kendo-angular-dateinputs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AssetUrlPipe } from './asset-url.pipe';
@@ -181,7 +179,6 @@ import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuv
     TypicalComponent,
     SubsystemComponent,
     AdditionalFieldsEditComponent,
-    MenuComponent,
     AssetUrlPipe,
     LockedEditComponent,
     DashboardComponent,
@@ -205,7 +202,6 @@ import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuv
   ],
   imports: [
     SharedModule,
-    CoreModule,
     UploaderModule,
     BrowserModule,
     FormsModule,

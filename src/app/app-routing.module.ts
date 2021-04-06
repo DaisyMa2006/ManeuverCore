@@ -4,16 +4,15 @@ import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
 import { BladerComponent, CanDeactivateBladerComponent } from './components/blader';
 import { EventsManeuversComponent } from './modules/events-maneuvers/events-maneuvers.component';
 import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
-import { MenuComponent } from './modules/menu/menu.component';
 import { APP_BASE_HREF } from '@angular/common';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
 import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
+import { EmptyComponent } from './shared/components/empty/empty.component';
 
 
 const routes: Routes = [
-  { path: '', redirectTo: 'menu', pathMatch: 'full' },
-  { path: 'menu', component: MenuComponent },
+  { path: '', component: EmptyComponent, pathMatch: 'full' },
   { path: 'maneuvers', component: ManeuversComponent },
   { path: 'events-maneuvers', component: EventsManeuversComponent },
   { path: 'maneuvers-edit/:panel/:id', component: ManeuversEditComponent },
@@ -30,14 +29,14 @@ const routes: Routes = [
     component: BladerComponent,
     canDeactivate: [CanDeactivateBladerComponent]
   },
-  { path: '**', redirectTo: 'menu' }
+  { path: '**', redirectTo: '' }
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes, { useHash: false })],
   exports: [RouterModule],
   providers: [
-    { provide: APP_BASE_HREF, useValue: '/menu' },
+    { provide: APP_BASE_HREF, useValue: '/' },
   ],
 })
 export class AppRoutingModule { }
