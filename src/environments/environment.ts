@@ -1,6 +1,7 @@
 export const environment = {
   production: false,
-  base_host: 'https://mvm-xm-sio-maneuver-api-dev.azurewebsites.net/',
+  // base_host: 'https://mvm-xm-sio-maneuver-api-dev.azurewebsites.net/',
+  base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
   base_host_RecelePI: 'https://mvm-xm-sio-electricrecommendations-api-dev.azurewebsites.net/', // develop
   type_values: {
     stateNow: 'Estado Actual',
