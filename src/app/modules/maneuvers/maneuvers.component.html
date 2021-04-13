@@ -476,7 +476,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">Cambio de horario</h5>
                 <button id="realStartDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close"
-                    (click)="clearForm()">
+                    (click)="closeModalsDates()">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -551,7 +551,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
                     data-dismiss="modal">Cerrar</button>
                 <button type="button" (click)="updateRealStartDate()" class="btn sio-btn-primary"
                     [disabled]="disabledButtonSaveModalDates || model.CauseRealStartDateChangeId == ''">Guardar</button>
@@ -567,7 +567,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">Cambio de horario</h5>
                 <button id="realStartDateElementModal" type="button" class="close" data-dismiss="modal"
-                    aria-label="Close" (click)="clearForm()">
+                    aria-label="Close" (click)="closeModalsDates()">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -657,7 +657,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
                     data-dismiss="modal">Cerrar</button>
                 <button type="button" (click)="updateChangeAffectation()" class="btn sio-btn-primary"
                     [disabled]="disabledButtonSaveModalDates || affectations.CauseRealStartDateChangeId == ''">Guardar</button>
@@ -673,7 +673,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">Cambio de horario</h5>
                 <button id="realEndDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true" (click)="clearForm()">&times;</span>
+                    <span aria-hidden="true" (click)="closeModalsDates()">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
@@ -730,7 +730,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
                     data-dismiss="modal">Cerrar</button>
                 <button type="button" (click)="updateRealEndDate()" class="btn sio-btn-primary"
                     [disabled]="disabledButtonSaveModalDates || model.CauseRealEndDateChangeId == ''">Guardar</button>
@@ -747,7 +747,7 @@
                 <h5 class="modal-title">Cambio de horario</h5>
                 <button id="realEndDateElementModal" type="button" class="close" data-dismiss="modal"
                     aria-label="Close">
-                    <span aria-hidden="true" (click)="clearForm()">&times;</span>
+                    <span aria-hidden="true" (click)="closeModalsDates()">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
@@ -824,7 +824,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
                     data-dismiss="modal">Cerrar</button>
                 <button type="button" (click)="updateEndChangeAffectation()" class="btn sio-btn-primary"
                     [disabled]="disabledButtonSaveModalDates || affectations.CauseRealEndDateChangeId == ''">Guardar</button>

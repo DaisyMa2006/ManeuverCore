@@ -532,7 +532,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (this.elements.length > 0 && this.actions.length > 0) {
       let element = this.elements.find(item => item.id == this.actions[order].elementId);
       //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-      this.actions[order].validationCompany = !isNullOrUndefined(this.user['companies'].find(item => item.companiaID == element.companyId));
+      this.actions[order].validationCompany = (this.user['companies'].companiaID == element.companyId);
     }
   }
 

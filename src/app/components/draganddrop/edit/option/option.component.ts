@@ -111,9 +111,8 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   //Valida si el elemento pertenece al agente logueado
   validateCompany() {
     let element = this.elements.find(item => item.id == this.action.elementId)
-    if (!isNullOrUndefined(element)) {
-      //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-      this.permissionCopany = !isNullOrUndefined(this.user['companies'].find(item => item.companiaID == element.companyId)) ? true : false;
+    if (!isNullOrUndefined(element)) { 
+      this.permissionCopany = (this.user['companies'].companiaID == element.companyId);
       return this.permissionCopany;
     }
   }
