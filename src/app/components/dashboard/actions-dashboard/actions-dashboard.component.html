@@ -28,7 +28,7 @@
                     routerLink="/maneuvers-edit/event/dashboard/{{action.flowId}}">
                     <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flowConsecutive}}</strong></span>
                   </a>
-                  <a *ngIf="action.originPanelId == actionOriginPanelIdVoltageControl" class="link pointer" routerLink="/voltage/S">
+                  <a *ngIf="action.originPanelId == actionOriginPanelIdVoltageControl" class="link pointer" href="/voltageControl/voltage/S">
                     <span id="linkManeuvers" class="sio-a-primary"><strong>Voltaje</strong></span>
                   </a>
                 </ng-template>
