@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
-  base_host: 'https://apps07-sio-back-maneuver-core-prb.azurewebsites.net/',
-  base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prb.azurewebsites.net/', 
+  base_host: 'https://apps07-sio-back-maneuver-core-prd.azurewebsites.net/',
+  base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prd.azurewebsites.net/', 
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
