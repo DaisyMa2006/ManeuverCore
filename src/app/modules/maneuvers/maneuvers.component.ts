@@ -1428,10 +1428,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
     updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
-      this.dateActual = new Date(this.clockService.getServerTime());
-      this.dateResult = new Date(this.dateActual);
-      this.dateString = this.dateResult.toDateString();
-      updatedData.date = this.utils.setYearMonthDayInDate(this.dateString);
+      this.dateResult = new Date();
+      updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }
     this.UpdateImpactOperativeLevel(updatedData);
   }
@@ -1493,7 +1491,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       this.realStartDateConsignmentIsOk = false;
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
-    this.agentDate = !isNullOrUndefined(this.user['companies'].find(item => item.companiaID == data.element.companyId));
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
     this.lockValidate = !data.consignmentImpact.lockedAuthorization;
   }
 
@@ -1515,7 +1513,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       this.realEndDateConsignmentIsOk = false;
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
-    this.agentDate = !isNullOrUndefined(this.user['companies'].find(item => item.companiaID == data.element.companyId));
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
     this.lockValidate = !data.consignmentImpact.lockedAuthorization;
   }
 
@@ -2040,6 +2038,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     } else {
       return reference - comparer;
     }
+  }
+
+  closeModalsDates() {
+    this.clearForm();
+    this.hideModals();
   }
 
 }

@@ -339,7 +339,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       if (isNullOrUndefined(this.action.elementId)) { return this.permissionCopany = false; }
       let element = this.elements.find(item => item.id == this.action.elementId)
       //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-      this.permissionCopany = !isNullOrUndefined(this.user['companies'].find(item => item.companiaID == element.companyId)) ? true : false;
+      this.permissionCopany = (this.user['companies'].companiaID == element.companyId);
       return this.permissionCopany;
     }
   }
@@ -350,8 +350,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       this.actions.forEach(action => {
         let element = this.elements.find(item => item.id == action.elementId)
         //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-        if (!isNullOrUndefined(element))
-          action.validationCompany = !isNullOrUndefined(this.user['companies'].find(item => item.companiaID == element.companyId)) ? true : false;
+        if (!isNullOrUndefined(element)) { action.validationCompany = (this.user['companies'].companiaID == element.companyId)}
       });
     }
   }
