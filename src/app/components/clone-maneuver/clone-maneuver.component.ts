@@ -13,6 +13,11 @@ import Utilities from 'src/app/utils/utilities';
 import { EventsService } from 'src/app/api/services/sio/events.service';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { DateInputComponent } from '@progress/kendo-angular-dateinputs';
+import { FlowService } from 'src/app/api/services/sio/flow.service';
+import { environment } from 'src/environments/environment';
+import { ActionService } from 'src/app/api/services/sio/action.service';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import CreateUtils from 'src/app/utils/template/create';
 
 declare var require: any
 var $ = require('jquery');
@@ -27,6 +32,7 @@ export class CloneManeuverComponent implements OnInit {
   @Input() consignmentId: string;
   @Input() dateFilter: any;
   @Input() eventId: string;
+  @Input() validated: Array<any>;
 
   modalShow = false;
   min: Date;
@@ -36,6 +42,7 @@ export class CloneManeuverComponent implements OnInit {
   consignment: any;
   maneuversToClone: Array<any> = [];
   flowsToClone: Array<any> = [];
+  flowsToCloneComplete: Array<any> = [];
   datesForClone: Array<any> = [];
   datesToShow: Array<any> = [];
   daysForWeek: Array<any> = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -44,10 +51,13 @@ export class CloneManeuverComponent implements OnInit {
   sioAlert;
   typePanel: string;
   startDate: string;
+  actionsDb = {actionsBefore: [], actionsAfter: []};
   utilities = new Utilities();
   height = {
     cloneGrid: 325
   };
+  createUtils: any;
+  matrices: Array<any> = [];
   @ViewChild('gridClone') public grid: GridComponent;
   @ViewChild('calendar') public calendar: DateInputComponent;
 
@@ -55,11 +65,15 @@ export class CloneManeuverComponent implements OnInit {
     private datePipe: DatePipe,
     private maneuversService: ManeuversService,
     private eventManerversControllerService: EventsService,
+    private flowService: FlowService,
+    private actionService: ActionService,
     private loadingScreenService: LoadingScreenService,
+    private elementControllerService: ElementControllerService,
     private readonly sioAlertService: SioAlertService,
   ) {
     this.utils = new Utils();
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.createUtils = new CreateUtils(elementControllerService);
   }
 
   ngOnInit() {
@@ -74,6 +88,7 @@ export class CloneManeuverComponent implements OnInit {
 
   show(typePanel, startDate) {
     this.loadingScreenService.startLoading();
+    this.clearForm();
     this.typePanel = typePanel;
     this.startDate = startDate;
     typePanel == 'event' ? this.getManeuversOfEvent() : this.getManeuversOfConsignment();
@@ -157,6 +172,7 @@ export class CloneManeuverComponent implements OnInit {
     } else {
       this.datesForClone.splice(dateIsPresentInArray, 1);
     }
+    this.datesForClone = this.sortingByMinorDate(this.datesForClone);
     this.orderDatesToShow(this.datesForClone);
   }
 
@@ -177,6 +193,16 @@ export class CloneManeuverComponent implements OnInit {
     });
   }
 
+  sortingByMinorDate(datesToClone) {
+    let utils = this.utils;
+    datesToClone.sort(function (a, b) {
+      a = utils.convertDateToNumberWithHour(a.dateSelected);
+      b = utils.convertDateToNumberWithHour(b.dateSelected);
+      return a - b;
+    });
+    return datesToClone;
+  }
+
   onchangeCheckClone(maneuverCheck) {
     if (this.flowsToClone.length > 0) {
       let flowToCloneIndex = this.flowsToClone.findIndex(flowToClone => flowToClone.consecutive == maneuverCheck.consecutive);
@@ -186,8 +212,117 @@ export class CloneManeuverComponent implements OnInit {
     }
   }
 
+  sortingFlowByMinorHour(flowsToClone) {
+    flowsToClone.sort(function (a, b) {
+      let dateA = new Date(a.startDate);
+      let dateB = new Date(b.startDate);
+      a = ('0' + dateA.getHours()).slice(-2) + ('0' + dateA.getMinutes()).slice(-2);
+      b = ('0' + dateB.getHours()).slice(-2) + ('0' + dateB.getMinutes()).slice(-2);
+      return a - b;
+    });
+    return flowsToClone;
+  }
+
   cloneManeversByDates() {
-    this.clearForm();
+    this.loadingScreenService.startLoading();
+    let idsFlows = this.flowsToClone.map(flow => flow.flowId);
+    this.getFlows(idsFlows)
+      .then(() => {
+        this.loadingScreenService.stopLoading();
+        for(let i = 0; i < this.datesForClone.length; i++) {
+          for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
+            this.flowsToCloneComplete[j] = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
+            this.getLastAndAfterActions(this.flowsToCloneComplete[j])
+              .then(() => {
+                this.validateTransitions(this.flowsToCloneComplete[j].actions[0]);
+              });
+          }
+        }
+      });
+  }
+
+  validateTransitions(actionCheck) {
+    let actionValidated = this.createUtils.checkTransitionFirstAction(this.actionsDb.actionsBefore, actionCheck, this.matrices);
+    if(actionValidated.error) {
+      //mapear error
+    }
+  }
+
+  getFlows(idsFlows) {
+    return new Promise((resolve) => {
+      let cont = 0;
+      idsFlows.forEach(idFlow => {
+          this.flowService.getFlowById(idFlow).subscribe((data) => {
+            this.flowsToCloneComplete.push(data);
+            cont ++;
+            if(cont == idsFlows.length) {
+              this.flowsToCloneComplete = this.sortingFlowByMinorHour(this.flowsToCloneComplete);
+              resolve(true)
+            }
+          })
+      });
+    });
+  }
+
+  getDataFlowToClone(flowToClone, dateToClone) {
+    flowToClone.startDate = this.setFormatDates(dateToClone, flowToClone.startDate.substring(11,16));
+    flowToClone.endDate = this.setFormatDates(dateToClone, flowToClone.endDate.substring(11,16));
+    flowToClone.realStartDate = null;
+    flowToClone.realEndDate = null;
+    flowToClone.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
+    flowToClone.actions.forEach(action => {
+      action.scheduledStartDate = this.setFormatDates(dateToClone, action.scheduledStartDate.substring(11,16));
+      action.instructionTime = null;
+      action.instructionTimeChecked = false;
+      action.occurrenceTime = null;
+      action.occurrenceTimeChecked = false;
+      action.confirmationTime = null;
+      action.confirmationTimeChecked = false;
+      action.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.type_values.statusApprovedAction : environment.type_values.statusCreateAction;
+    });
+
+    return flowToClone;
+  }
+
+  setFormatDates(date, hour) {
+    let dateConcat = this.datePipe.transform(date.dateSelected, 'MM-dd-yyyy');
+    dateConcat = dateConcat + ' ' + hour;
+    return dateConcat;
+  }
+
+  getLastAndAfterActions(flowToClone) {
+    return new Promise((resolve) => {
+      var promises = [];
+      for(let i = 0; i < 2; i++) {
+        if(i == 0) {
+          promises.push(
+            this.actionService.getLastAcionsTransitionsByElementsByScheduleStartDate([flowToClone.actions[0].elementId], flowToClone.actions[0].scheduledStartDate, flowToClone.statusTypeId, flowToClone.id)
+              .then((actionsBeforeDb: Array<any>) => {
+                this.actionsDb.actionsBefore = actionsBeforeDb;
+              })
+              .catch((error) => {
+                this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              })
+          );
+        }
+        // }else if(i == 1) {
+        //   promises.push(
+        //     this.actionService.getLastActionsAroundByElement([])
+        //       .then((actionsAfterDb) => {
+        //         this.actionsDb.actionsAfter = actionsAfterDb.lastActionsAfter;
+        //       })
+        //       .catch((error) => {
+        //         this.loadingScreenService.stopLoading();
+        //         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        //       })
+        //   );
+        // }
+      }
+      Promise.all(promises).then(() => {
+        resolve(true);
+      });
+    });
   }
 
   clearForm() {

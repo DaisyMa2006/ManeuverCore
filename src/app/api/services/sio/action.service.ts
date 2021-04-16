@@ -19,14 +19,6 @@ export class ActionService {
       .catch(this.handleError);
   }
 
-  getLastAcionsTransitionsByElements(elements): Promise<any> { 
-    return this.http
-    .post('action/getlastactionstatus',elements)
-    .toPromise()
-    .then(this.extracDataAny)
-    .catch(this.handleError);
-  }
-
   getLastAcionsTransitionsByElementsVc(elements, actionInstructionTime): Promise<any> {
     return this.http
       .post(`action/getLastActionStatusVC?actionInstructionTime=${actionInstructionTime}`, elements)
@@ -41,6 +33,14 @@ export class ActionService {
       .post(`action/getlastactionstatus`, {elements, date, flowStatusTypeId, flowId})
       .toPromise()
       .then(this.extractData)
+      .catch(this.handleError);
+  }
+
+  getLastActionsAroundByElement(data: any): Promise<any>{
+    return this.http
+      .post('action/getLastActionsAroundByElement', data)
+      .toPromise()
+      .then(this.extractArrayData)
       .catch(this.handleError);
   }
 
@@ -66,6 +66,11 @@ export class ActionService {
     let body = res.json()
     .map((model: ActionsModel) => new ActionsModel().deserialize(model));
     return body || {};
+  }
+
+  private extractArrayData(res: Response) {
+    let body = res.json();
+    return body || [];
   }
 
   extracDataAny(res: Response) {
