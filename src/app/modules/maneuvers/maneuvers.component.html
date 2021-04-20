@@ -269,8 +269,8 @@
                                 [sortComparer]="sortComparer"
                                 textAlign="center">
                             <ng-template #template let-data>
-                                <div class="circle ponter m-auto" *ngIf="data.consignmentImpact.recele; else templateNameOne">
-                                    <a class="a-color"
+                                <div class="circle ponter m-auto" *ngIf="data.consignmentImpact.recele; else templateNameOne" [ngClass]="data.receleError ? 'circleRed' : ''">
+                                    <a [ngClass]="data.receleError ? 'a-circleRed' : 'a-color'"
                                         routerLink="/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{'null'}}"
                                         target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
                                 </div>
