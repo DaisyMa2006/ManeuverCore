@@ -20,6 +20,8 @@ import { ElementControllerService } from 'src/app/db/controller/element.controll
 import CreateUtils from 'src/app/utils/template/create';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { THROW_IF_NOT_FOUND } from '@angular/core/src/di/injector';
+import { FlowModel } from 'src/app/model/Flow.model';
+import { CreateActionsParams } from 'src/app/model/Actions.model';
 
 declare var require: any
 var $ = require('jquery');
@@ -251,31 +253,36 @@ export class CloneManeuverComponent implements OnInit {
       .then(() => {
         this.getAllActionsDb()
           .then(() => {
-            console.log("llego hacer validacion de transiciones", this.dataCompleteForClone);
             for(let i = 0; i < this.dataCompleteForClone.length; i++) {
               console.log("llego a for", this.actionsDb);
-              let actionsDbFind = this.actionsDb.find(actionDb => actionDb.idFlow == this.dataCompleteForClone[i].flowClone.id && actionDb.dateToClone.dateSelectedWithFormat == this.dataCompleteForClone[i].dateClone.dateSelectedWithFormat);
+              let actionsDbFind = this.actionsDb.find(actionDb => actionDb.idFlow == this.dataCompleteForClone[i].idFlow && actionDb.dateToClone.dateSelectedWithFormat == this.dataCompleteForClone[i].dateClone.dateSelectedWithFormat);
               if(!isNullOrUndefined(actionsDbFind)) {
                 actionValidated = this.validateTransitions(this.dataCompleteForClone[i].flowClone.actions, actionsDbFind);
                 if(actionValidated.error) {
-                  this.getErrorDatDb(actionValidated, this.dataCompleteForClone[i].flowClone);
+                  this.getErrorDatDb(actionValidated, this.dataCompleteForClone[i].flowClone, this.dataCompleteForClone[i].idFlow);
                   break;
                 }else {
-                  // this.flowService.saveFlow(this.flowsToCloneComplete[i])
-                  //   .then(() => {
-                      if(i == (this.dataCompleteForClone.length - 1)) {
-                        this.loadingScreenService.stopLoading();
-                        this.showMessageOfConfirmation();
-                      }
-                    // })
-                    // .catch((error) => {
-                    //   this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-                    // });
-                  
+                  this.saveManeuver(i, this.dataCompleteForClone[i].flowClone);
                 }
+              }else {
+                this.saveManeuver(i, this.dataCompleteForClone[i].flowClone);
               }
             }
           });
+      });
+  }
+
+  saveManeuver(contFor, flowToSave) {
+    this.flowService.saveFlow(flowToSave)
+      .then(() => {
+        if(contFor == (this.dataCompleteForClone.length - 1)) {
+          this.loadingScreenService.stopLoading();
+          this.showMessageOfConfirmation();
+        }
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
 
@@ -310,23 +317,46 @@ export class CloneManeuverComponent implements OnInit {
   }
 
   getDataFlowToClone(flowToClone, dateToClone) {
-    flowToClone.startDate = this.setFormatDates(dateToClone, flowToClone.startDate.substring(11,16));
-    flowToClone.endDate = this.setFormatDates(dateToClone, flowToClone.endDate.substring(11,16));
-    flowToClone.realStartDate = null;
-    flowToClone.realEndDate = null;
-    flowToClone.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
+    let flow = new FlowModel();
+    let actions = [];
+    flow.flowTypeId = flowToClone.flowTypeId;
+    flow.consignmentId = flowToClone.consignmentId;
+    flow.startDate = this.setFormatDates(dateToClone, flowToClone.startDate.substring(11,16));
+    flow.endDate = this.setFormatDates(dateToClone, flowToClone.endDate.substring(11,16));
+    flow.realStartDate = null;
+    flow.realEndDate = null;
+    flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
+    flow.userEditing = flowToClone.userEditing;
+    flow.description = flowToClone.description;
+    flow.eventId = flowToClone.eventId;
     flowToClone.actions.forEach(action => {
-      action.scheduledStartDate = this.setFormatDates(dateToClone, action.scheduledStartDate.substring(11,16));
-      action.instructionTime = null;
-      action.instructionTimeChecked = false;
-      action.occurrenceTime = null;
-      action.occurrenceTimeChecked = false;
-      action.confirmationTime = null;
-      action.confirmationTimeChecked = false;
-      action.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.type_values.statusApprovedAction : environment.type_values.statusCreateAction;
+      const actionsParams = new CreateActionsParams();
+      actionsParams.elementId = action.elementId;
+      actionsParams.PriorAuthorizationValue = action.withPriorAuthorization;
+      actionsParams.order = action.order;
+      actionsParams.type = action.actionType.typeId;
+      actionsParams.actionTypeId = action.actionTypeId;
+      actionsParams.consignmentId = action.consignmentId;
+      actionsParams.isNew = true;
+      actionsParams.originPanelId = action.originPanelId;
+      actionsParams.elementName = action.elementName;
+      actionsParams.elementTypeId = action.elementTypeId;
+      actionsParams.elementCompanyName = action.elementCompanyName;
+      actionsParams.elementCompanyShortName = action.elementCompanyShortName;
+      actionsParams.system = action.system;
+      let actionCreate = this.createUtils.createActionModel(actionsParams)
+      actionCreate.scheduledStartDate = this.setFormatDates(dateToClone, action.scheduledStartDate.substring(11,16));
+      actionCreate.instructionTime = null;
+      actionCreate.instructionTimeChecked = false;
+      actionCreate.occurrenceTime = null;
+      actionCreate.occurrenceTimeChecked = false;
+      actionCreate.confirmationTime = null;
+      actionCreate.confirmationTimeChecked = false;
+      actionCreate.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.type_values.statusApprovedAction : environment.type_values.statusCreateAction;
+      actions.push(actionCreate);
     });
-
-    return flowToClone;
+    flow.actions = actions;
+    return flow;
   }
 
   setFormatDates(date, hour) {
@@ -342,10 +372,10 @@ export class CloneManeuverComponent implements OnInit {
       for(let i = 0; i < this.datesForClone.length; i++) {
         for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
           let flowsToCloneComplete = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
-           this.dataCompleteForClone.push({dateClone: this.datesForClone[i], flowClone: JSON.parse(JSON.stringify(flowsToCloneComplete))});
+           this.dataCompleteForClone.push({dateClone: this.datesForClone[i], idFlow: this.flowsToCloneComplete[j].id, flowClone: JSON.parse(JSON.stringify(flowsToCloneComplete))});
           // this.flowsToCloneComplete[j] = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
           if(this.flowsToCloneComplete[j].actions.length > 0) {
-            this.getLastAndAfterActions(flowsToCloneComplete, this.datesForClone[i])
+            this.getLastAndAfterActions(flowsToCloneComplete, this.datesForClone[i], this.flowsToCloneComplete[j].id)
               .then((actionsDb) => {
                 this.actionsDb.push(actionsDb);
                 if(i == (this.datesForClone.length - 1) && j == (this.flowsToCloneComplete.length - 1)) {resolve(true)}
@@ -356,10 +386,10 @@ export class CloneManeuverComponent implements OnInit {
     });
   }
 
-  getLastAndAfterActions(flowToClone, dateForClone) {
+  getLastAndAfterActions(flowToClone, dateForClone, flowId) {
     return new Promise((resolve) => {
       var promises = [];
-      let actionsDb = {idFlow: flowToClone.id, dateToClone: dateForClone, actionsBefore: [], actionsAfter: []}
+      let actionsDb = {idFlow: flowId, dateToClone: dateForClone, actionsBefore: [], actionsAfter: []}
       for(let i = 0; i < 2; i++) {
         if(i == 0) {
           promises.push(
@@ -392,9 +422,9 @@ export class CloneManeuverComponent implements OnInit {
     });
   }
 
-  getErrorDatDb(actionValidated, flowToCloneComplete) {
+  getErrorDatDb(actionValidated, flowToCloneComplete, idFlow) {
     let actionDb = this.actionsDbToValidate.find(action => action.actionId == actionValidated.errorData.idActionDB);
-    this.actionsServiceEvent.onchangeValidateTransitions.subscribe({
+    this.actionsServiceEvent.onchangeErrorInTransition.subscribe({
       next: (res: any) => {
         let statusValue = this.statusAction.find(item => item.id == actionDb.action.statusTypeId);
         actionValidated.errorData.status = statusValue.value;
@@ -404,44 +434,46 @@ export class CloneManeuverComponent implements OnInit {
         actionValidated.errorData.transition = actionDb.action.actionType.value;
         actionValidated.errorData.flowConsecutive = !isNullOrUndefined(actionDb.action.flow) ? actionDb.action.flow.consecutive : null;
         actionValidated.errorData.routerLink = this.getPageRoute(actionDb);
+        let consecutiveFlow = this.flowsToCloneComplete.find(flow => flow.id == idFlow).consecutive;
         this.actionValidatedError =  actionValidated;
         this.loadingScreenService.stopLoading();
-        this.showErrorValidateTransitions(flowToCloneComplete);
+        this.showErrorValidateTransitions(flowToCloneComplete, consecutiveFlow);
       }
     });
     if(actionDb.action.originPanelId  == environment.actionOriginPanelIdConsignments) {
       this.getConsignments({consecutive: actionDb.action.flow.consignmentId})
         .then((data) => {
           this.consignmentError = data[0];
-          this.actionsServiceEvent.validateTransitions(true);
+          this.actionsServiceEvent.errorInTransition(true);
         });
     }else {
-      this.actionsServiceEvent.validateTransitions(true);
+      this.actionsServiceEvent.errorInTransition(true);
     }
   }
 
-  showErrorValidateTransitions(flowToCloneComplete) {
+  showErrorValidateTransitions(flowToCloneComplete, consecutiveFlow) {
     let message = '';
     let route = '';
     if(!isNullOrUndefined(this.actionValidatedError.errorData.routerLink.route)) {
       route = "<span>" +
-                "<a target='_blank' href=" + this.actionValidatedError.errorData.routerLink.route + ">" + this.actionValidatedError.errorData.routerLink.name + "</a>" +
+                "<a style='color: #440099' target='_blank' href=" + this.actionValidatedError.errorData.routerLink.route + ">" + this.actionValidatedError.errorData.routerLink.name + "</a>" +
               "</span>"
     }else {
-      route = "<span><a target='_blank'>" + this.actionValidatedError.errorData.routerLink.name + "</a></span>"
+      route = "<span><a style='color: #440099' target='_blank'>" + this.actionValidatedError.errorData.routerLink.name + "</a></span>"
     }
-    let maneuverError = "<br/><span><strong>P:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.scheduledDate) +
-      "<span><strong>&nbsp;&nbsp;I:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.instruction) + "</span><span><strong>&nbsp;&nbsp;O:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.ocurrence) + "</span><br /></span>" +
-    "<span><strong>Acción:</strong>" + this.actionValidatedError.errorData.transition + "<br/></span>" +
-    "<strong>Estado acción:</strong>" + this.actionValidatedError.errorData.status +
-    "<span><br/>" +
-    "<strong>Panel de origen:</strong>(" +
-    route +
-    ")</span>"
+    let maneuverError = "<br/><span><strong>P:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.scheduledDate) + "<br/></span>" +
+      "<span><strong>I:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.instruction) + "</span><span><strong>&nbsp;&nbsp;O:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.ocurrence) + "</span><br/>" +
+      "<span><strong>Acción:&nbsp;</strong>" + this.actionValidatedError.errorData.transition + "<br/></span>" +
+      "<strong>Estado acción:&nbsp;</strong>" + this.actionValidatedError.errorData.status +
+      "<span><br/>" +
+      "<strong>Panel de origen:&nbsp;</strong>(" +
+      route +
+      ")</span>"
       
-    message = message + "No es posible clonar la secuencia de maniobra " + flowToCloneComplete.consecutive + 
+    message = message + "<p align='left'>No es posible clonar la secuencia de maniobra " + consecutiveFlow + 
       " para el día " + this.utils.convertDateddMMyyyy(flowToCloneComplete.startDate) + 
-      " porque presenta un conflicto respecto a la siguiente secuencia de maniobra." + maneuverError;
+      " porque presenta un conflicto respecto a la siguiente secuencia de maniobra." + maneuverError + "<br/>" +
+      "<strong>" + this.actionValidatedError.errorData.matrixTransitionName + ":&nbsp;" + "</strong>" + this.actionValidatedError.errorData.matrixNumber + "</p>";
     const alertModel = new SioAlertModel(
       {
         type: "error",
@@ -462,6 +494,9 @@ export class CloneManeuverComponent implements OnInit {
       }
     );
     this.sioAlertService.alert(alertModel)
+      .then(() => {
+        $('#cloneManeuversId').modal('hide');
+      });
   }
 
   getPageRoute(actionError): any {
