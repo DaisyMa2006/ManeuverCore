@@ -1403,6 +1403,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   cloneManeuver() {
     this.$cloneManeuver.matrices = this.$draggableEdit.matrices;
+    this.$cloneManeuver.statusAction = this.$draggableEdit.statusAction;
     this.$cloneManeuver.show(this.typePanel, this.flow.startDate);
   }
 }

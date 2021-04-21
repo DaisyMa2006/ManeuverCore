@@ -18,6 +18,8 @@ import { environment } from 'src/environments/environment';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import CreateUtils from 'src/app/utils/template/create';
+import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
+import { THROW_IF_NOT_FOUND } from '@angular/core/src/di/injector';
 
 declare var require: any
 var $ = require('jquery');
@@ -40,9 +42,11 @@ export class CloneManeuverComponent implements OnInit {
   utils: any;
   event: any;
   consignment: any;
+  consignmentError: any;
   maneuversToClone: Array<any> = [];
   flowsToClone: Array<any> = [];
   flowsToCloneComplete: Array<any> = [];
+  dataCompleteForClone: Array<any> = [];
   datesForClone: Array<any> = [];
   datesToShow: Array<any> = [];
   daysForWeek: Array<any> = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -51,12 +55,15 @@ export class CloneManeuverComponent implements OnInit {
   sioAlert;
   typePanel: string;
   startDate: string;
-  actionsDb = {actionsBefore: [], actionsAfter: []};
+  actionsDb: Array<any> = [];
+  actionsDbToValidate: Array<any> = [];
   utilities = new Utilities();
   height = {
     cloneGrid: 325
   };
   createUtils: any;
+  statusAction;
+  actionValidatedError;
   matrices: Array<any> = [];
   @ViewChild('gridClone') public grid: GridComponent;
   @ViewChild('calendar') public calendar: DateInputComponent;
@@ -67,6 +74,7 @@ export class CloneManeuverComponent implements OnInit {
     private eventManerversControllerService: EventsService,
     private flowService: FlowService,
     private actionService: ActionService,
+    private actionsServiceEvent: ActionsServiceEvent,
     private loadingScreenService: LoadingScreenService,
     private elementControllerService: ElementControllerService,
     private readonly sioAlertService: SioAlertService,
@@ -93,9 +101,10 @@ export class CloneManeuverComponent implements OnInit {
     this.startDate = startDate;
     typePanel == 'event' ? this.getManeuversOfEvent() : this.getManeuversOfConsignment();
   }
+
   getManeuversOfConsignment() {
-    this.maneuversService.get(this.consigmentsFilter)
-      .then((data) => {
+    this.getConsignments(this.consigmentsFilter)
+      .then((data: Array<any>) => {
         if (!isNullOrUndefined(data) && data.length > 0) {
           if (!isNullOrUndefined(data[0].flows)) {
             this.consignment = data[0];
@@ -119,16 +128,27 @@ export class CloneManeuverComponent implements OnInit {
           this.errorDataNullClone();
         }
       })
+  }
+
+  getConsignments(consigmentsFilter) {
+    return new Promise((resolve) => {
+      this.maneuversService.get(consigmentsFilter)
+      .then((data) => {
+        resolve(data);
+      })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+    });
   }
+
   errorDataNullClone() {
     this.loadingScreenService.stopLoading();
     const alertModel = new SioAlertModel({ type: "info", title: "No es posible clonar maniobras", text: 'No existen maniobras que clonar para el día de hoy.' });
     this.sioAlertService.alert(alertModel);
   }
+
   getManeuversOfEvent() {
     this.eventManerversControllerService.getLastEvents(this.eventId)
       .then((data) => {
@@ -226,31 +246,56 @@ export class CloneManeuverComponent implements OnInit {
   cloneManeversByDates() {
     this.loadingScreenService.startLoading();
     let idsFlows = this.flowsToClone.map(flow => flow.flowId);
+    let actionValidated = undefined;
     this.getFlows(idsFlows)
       .then(() => {
-        this.loadingScreenService.stopLoading();
-        for(let i = 0; i < this.datesForClone.length; i++) {
-          for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
-            this.flowsToCloneComplete[j] = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
-            this.getLastAndAfterActions(this.flowsToCloneComplete[j])
-              .then(() => {
-                this.validateTransitions(this.flowsToCloneComplete[j].actions[0]);
-              });
-          }
-        }
+        this.getAllActionsDb()
+          .then(() => {
+            console.log("llego hacer validacion de transiciones", this.dataCompleteForClone);
+            for(let i = 0; i < this.dataCompleteForClone.length; i++) {
+              console.log("llego a for", this.actionsDb);
+              let actionsDbFind = this.actionsDb.find(actionDb => actionDb.idFlow == this.dataCompleteForClone[i].flowClone.id && actionDb.dateToClone.dateSelectedWithFormat == this.dataCompleteForClone[i].dateClone.dateSelectedWithFormat);
+              if(!isNullOrUndefined(actionsDbFind)) {
+                actionValidated = this.validateTransitions(this.dataCompleteForClone[i].flowClone.actions, actionsDbFind);
+                if(actionValidated.error) {
+                  this.getErrorDatDb(actionValidated, this.dataCompleteForClone[i].flowClone);
+                  break;
+                }else {
+                  // this.flowService.saveFlow(this.flowsToCloneComplete[i])
+                  //   .then(() => {
+                      if(i == (this.dataCompleteForClone.length - 1)) {
+                        this.loadingScreenService.stopLoading();
+                        this.showMessageOfConfirmation();
+                      }
+                    // })
+                    // .catch((error) => {
+                    //   this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                    // });
+                  
+                }
+              }
+            }
+          });
       });
   }
 
-  validateTransitions(actionCheck) {
-    let actionValidated = this.createUtils.checkTransitionFirstAction(this.actionsDb.actionsBefore, actionCheck, this.matrices);
-    if(actionValidated.error) {
-      //mapear error
+  validateTransitions(actions, actionsDb) {
+    let actionValidated = undefined
+    for(let k = 0; k < 2; k++) {
+      let actionCheck = k == 0 ? actions[0] : actions[actions.length - 1];
+      this.actionsDbToValidate = k == 0 ? actionsDb.actionsBefore : actionsDb.actionsAfter;
+      actionValidated = this.createUtils.checkTransitionFirstAction(this.actionsDbToValidate, actionCheck, this.matrices, k == 0 ? undefined : true);
+      if(actionValidated.error) {
+        break;
+      }
     }
+    return actionValidated;
   }
 
   getFlows(idsFlows) {
     return new Promise((resolve) => {
       let cont = 0;
+      this.flowsToCloneComplete = [];
       idsFlows.forEach(idFlow => {
           this.flowService.getFlowById(idFlow).subscribe((data) => {
             this.flowsToCloneComplete.push(data);
@@ -290,15 +335,49 @@ export class CloneManeuverComponent implements OnInit {
     return dateConcat;
   }
 
-  getLastAndAfterActions(flowToClone) {
+  getAllActionsDb() {
+    return new Promise((resolve) => {
+      this.actionsDb = [];
+      this.dataCompleteForClone = [];
+      for(let i = 0; i < this.datesForClone.length; i++) {
+        for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
+          let flowsToCloneComplete = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
+           this.dataCompleteForClone.push({dateClone: this.datesForClone[i], flowClone: JSON.parse(JSON.stringify(flowsToCloneComplete))});
+          // this.flowsToCloneComplete[j] = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
+          if(this.flowsToCloneComplete[j].actions.length > 0) {
+            this.getLastAndAfterActions(flowsToCloneComplete, this.datesForClone[i])
+              .then((actionsDb) => {
+                this.actionsDb.push(actionsDb);
+                if(i == (this.datesForClone.length - 1) && j == (this.flowsToCloneComplete.length - 1)) {resolve(true)}
+              });
+          }
+        }
+      }
+    });
+  }
+
+  getLastAndAfterActions(flowToClone, dateForClone) {
     return new Promise((resolve) => {
       var promises = [];
+      let actionsDb = {idFlow: flowToClone.id, dateToClone: dateForClone, actionsBefore: [], actionsAfter: []}
       for(let i = 0; i < 2; i++) {
         if(i == 0) {
           promises.push(
             this.actionService.getLastAcionsTransitionsByElementsByScheduleStartDate([flowToClone.actions[0].elementId], flowToClone.actions[0].scheduledStartDate, flowToClone.statusTypeId, flowToClone.id)
               .then((actionsBeforeDb: Array<any>) => {
-                this.actionsDb.actionsBefore = actionsBeforeDb;
+                actionsDb.actionsBefore = actionsBeforeDb;
+              })
+              .catch((error) => {
+                this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              })
+          );
+        }else if(i == 1) {
+          let dataActionForConsult = { "element": flowToClone.actions[flowToClone.actions.length - 1].elementId, "date": flowToClone.actions[flowToClone.actions.length - 1].scheduledStartDate };
+          promises.push(
+            this.actionService.getLastActionsAroundByElement(dataActionForConsult)
+              .then((actionsAfterDb) => {
+                actionsDb.actionsAfter = actionsAfterDb.lastActionsAfter;
               })
               .catch((error) => {
                 this.loadingScreenService.stopLoading();
@@ -306,27 +385,119 @@ export class CloneManeuverComponent implements OnInit {
               })
           );
         }
-        // }else if(i == 1) {
-        //   promises.push(
-        //     this.actionService.getLastActionsAroundByElement([])
-        //       .then((actionsAfterDb) => {
-        //         this.actionsDb.actionsAfter = actionsAfterDb.lastActionsAfter;
-        //       })
-        //       .catch((error) => {
-        //         this.loadingScreenService.stopLoading();
-        //         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        //       })
-        //   );
-        // }
       }
       Promise.all(promises).then(() => {
-        resolve(true);
+        resolve(actionsDb);
       });
     });
   }
 
+  getErrorDatDb(actionValidated, flowToCloneComplete) {
+    let actionDb = this.actionsDbToValidate.find(action => action.actionId == actionValidated.errorData.idActionDB);
+    this.actionsServiceEvent.onchangeValidateTransitions.subscribe({
+      next: (res: any) => {
+        let statusValue = this.statusAction.find(item => item.id == actionDb.action.statusTypeId);
+        actionValidated.errorData.status = statusValue.value;
+        actionValidated.errorData.scheduledDate = actionDb.action.scheduledStartDate;
+        actionValidated.errorData.instruction = actionDb.action.instructionTime;
+        actionValidated.errorData.ocurrence = actionDb.action.occurrenceTime;
+        actionValidated.errorData.transition = actionDb.action.actionType.value;
+        actionValidated.errorData.flowConsecutive = !isNullOrUndefined(actionDb.action.flow) ? actionDb.action.flow.consecutive : null;
+        actionValidated.errorData.routerLink = this.getPageRoute(actionDb);
+        this.actionValidatedError =  actionValidated;
+        this.loadingScreenService.stopLoading();
+        this.showErrorValidateTransitions(flowToCloneComplete);
+      }
+    });
+    if(actionDb.action.originPanelId  == environment.actionOriginPanelIdConsignments) {
+      this.getConsignments({consecutive: actionDb.action.flow.consignmentId})
+        .then((data) => {
+          this.consignmentError = data[0];
+          this.actionsServiceEvent.validateTransitions(true);
+        });
+    }else {
+      this.actionsServiceEvent.validateTransitions(true);
+    }
+  }
+
+  showErrorValidateTransitions(flowToCloneComplete) {
+    let message = '';
+    let route = '';
+    if(!isNullOrUndefined(this.actionValidatedError.errorData.routerLink.route)) {
+      route = "<span>" +
+                "<a target='_blank' href=" + this.actionValidatedError.errorData.routerLink.route + ">" + this.actionValidatedError.errorData.routerLink.name + "</a>" +
+              "</span>"
+    }else {
+      route = "<span><a target='_blank'>" + this.actionValidatedError.errorData.routerLink.name + "</a></span>"
+    }
+    let maneuverError = "<br/><span><strong>P:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.scheduledDate) +
+      "<span><strong>&nbsp;&nbsp;I:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.instruction) + "</span><span><strong>&nbsp;&nbsp;O:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.ocurrence) + "</span><br /></span>" +
+    "<span><strong>Acción:</strong>" + this.actionValidatedError.errorData.transition + "<br/></span>" +
+    "<strong>Estado acción:</strong>" + this.actionValidatedError.errorData.status +
+    "<span><br/>" +
+    "<strong>Panel de origen:</strong>(" +
+    route +
+    ")</span>"
+      
+    message = message + "No es posible clonar la secuencia de maniobra " + flowToCloneComplete.consecutive + 
+      " para el día " + this.utils.convertDateddMMyyyy(flowToCloneComplete.startDate) + 
+      " porque presenta un conflicto respecto a la siguiente secuencia de maniobra." + maneuverError;
+    const alertModel = new SioAlertModel(
+      {
+        type: "error",
+        title: "",
+        html: message
+      }
+    );
+    this.sioAlertService.alert(alertModel);
+  }
+
+  showMessageOfConfirmation() {
+    const mns = 'Las secuencias de maniobra se han clonado de forma exitosa para los dias seleccionados';
+    const alertModel = new SioAlertModel(
+      {
+        type: "success",
+        title: "",
+        text: mns
+      }
+    );
+    this.sioAlertService.alert(alertModel)
+  }
+
+  getPageRoute(actionError): any {
+    let pageRoute = {};
+    switch (actionError.action.originPanelId) {
+      case environment.actionOriginPanelIdConsignments:
+        if (!isNullOrUndefined(actionError.action.flow)) {
+          let consignmentGroupNumber = isNullOrUndefined(this.consignmentError.flowConsignmentGroup) ? '0' : this.consignmentError.flowConsignmentGroup.groupNumber;
+          let route = "/maneuverCore/maneuvers-edit/maneuvers/" + this.consignmentError.consecutive + "/" + actionError.action.flowId + "/" +
+            consignmentGroupNumber + "/" + this.consignmentError.actualStatusId + "/" +
+            this.datePipe.transform(actionError.action.flow.startDate, "MM-dd-yyyy");
+          pageRoute = { "route": route, "name": actionError.action.flow.consecutive };
+        } else {
+          pageRoute = { "route": null, "name": "Histórico" };
+        }
+        break;
+      case environment.actionOriginPanelIdEvents:
+        if (!isNullOrUndefined(actionError.action.flow)) {
+          pageRoute = { "route": "/maneuverCore/maneuvers-edit/event/" + actionError.action.flowId, "name": actionError.action.flow.consecutive };
+        } else {
+          pageRoute = { "route": null, "name": "Histórico" };
+        }
+        break;
+      case environment.actionOriginPanelIdVoltageControl:
+        pageRoute = { "route": null, "name": "Voltaje" };
+        break;
+      case environment.actionOriginPanelIdHistorical:
+        pageRoute = { "route": null, "name": "Histórico" };
+        break;
+    }
+    return pageRoute;
+  }
+
   clearForm() {
     this.flowsToClone = [];
+    this.flowsToCloneComplete = [];
     this.datesForClone = [];
     this.datesToShow = [];
     this.dateValue = null;
