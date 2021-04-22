@@ -373,7 +373,6 @@ export class CloneManeuverComponent implements OnInit {
         for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
           let flowsToCloneComplete = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
            this.dataCompleteForClone.push({dateClone: this.datesForClone[i], idFlow: this.flowsToCloneComplete[j].id, flowClone: JSON.parse(JSON.stringify(flowsToCloneComplete))});
-          // this.flowsToCloneComplete[j] = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
           if(this.flowsToCloneComplete[j].actions.length > 0) {
             this.getLastAndAfterActions(flowsToCloneComplete, this.datesForClone[i], this.flowsToCloneComplete[j].id)
               .then((actionsDb) => {
