@@ -631,6 +631,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
           let foundRecommendations = recommendationsError.find(r => recommendationsDescriptions.some(rm => rm == r.description));
           if (!isNullOrUndefined(foundRecommendations) && !foundRecommendations.isOk) {
             this.data[index].receleError = true;
+            this.data = JSON.parse(JSON.stringify(this.data));
           }
         }
       });

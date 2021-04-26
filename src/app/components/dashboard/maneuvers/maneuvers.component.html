@@ -21,7 +21,7 @@
               </td>
               <td id="tdRecele">
                 <ejs-tooltip class="tooltipClass" *ngIf="flow.receleIsPresent" content="Recomendación Eléctrica">
-                  <div class="circle" [ngClass]="'nextToRun'">
+                  <div class="circle" [ngClass]="flow.receleError ? 'delayed' : 'nextToRun'">
                     <div class="divCenterText">
                       <span class="underlineCircle">{{flow.consignmentImpact.receleConsecutiveByDate}}</span>
                     </div>
