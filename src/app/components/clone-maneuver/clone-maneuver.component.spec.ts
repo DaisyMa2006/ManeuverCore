@@ -27,7 +27,7 @@ import { CloneManeuverComponent } from './clone-maneuver.component';
 declare var require: any;
 const $ = require('jquery');
 
-fdescribe('CloneManeuverComponent', () => {
+describe('CloneManeuverComponent', () => {
   let component: CloneManeuverComponent;
   let fixture: ComponentFixture<CloneManeuverComponent>;
   let eventManerversControllerService: EventsService;
