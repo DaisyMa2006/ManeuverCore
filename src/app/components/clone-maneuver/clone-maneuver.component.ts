@@ -254,7 +254,6 @@ export class CloneManeuverComponent implements OnInit {
         this.getAllActionsDb()
           .then(() => {
             for(let i = 0; i < this.dataCompleteForClone.length; i++) {
-              console.log("llego a for", this.actionsDb);
               let actionsDbFind = this.actionsDb.find(actionDb => actionDb.idFlow == this.dataCompleteForClone[i].idFlow && actionDb.dateToClone.dateSelectedWithFormat == this.dataCompleteForClone[i].dateClone.dateSelectedWithFormat);
               if(!isNullOrUndefined(actionsDbFind)) {
                 actionValidated = this.validateTransitions(this.dataCompleteForClone[i].flowClone.actions, actionsDbFind);
@@ -369,6 +368,9 @@ export class CloneManeuverComponent implements OnInit {
     return new Promise((resolve) => {
       this.actionsDb = [];
       this.dataCompleteForClone = [];
+      let filterFlowsWithActions = this.flowsToCloneComplete.filter(flow => !isNullOrUndefined(flow.actions) && flow.actions.length > 0);
+      let cont = 0;
+      let lenthDataComplete = this.datesForClone.length * this.flowsToCloneComplete.length;
       for(let i = 0; i < this.datesForClone.length; i++) {
         for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
           let flowsToCloneComplete = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
@@ -376,9 +378,14 @@ export class CloneManeuverComponent implements OnInit {
           if(this.flowsToCloneComplete[j].actions.length > 0) {
             this.getLastAndAfterActions(flowsToCloneComplete, this.datesForClone[i], this.flowsToCloneComplete[j].id)
               .then((actionsDb) => {
+                cont++;
                 this.actionsDb.push(actionsDb);
-                if(i == (this.datesForClone.length - 1) && j == (this.flowsToCloneComplete.length - 1)) {resolve(true)}
+                if(this.dataCompleteForClone.length == lenthDataComplete && cont == filterFlowsWithActions.length) {resolve(true)}
               });
+          }else {
+            if(this.dataCompleteForClone.length == lenthDataComplete && filterFlowsWithActions.length == 0) {
+              resolve(true);
+            } 
           }
         }
       }
