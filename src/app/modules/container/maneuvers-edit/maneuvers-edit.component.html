@@ -27,7 +27,7 @@
         [ngClass]="validated.MANEUVER_EDITAR || typePanel == 'typicalsFlows' ? '' : 'disabled-class'" title="Editar">
       </button>
       <button class="btn sio-icon ico-agregar p-0 ico-tablero" (click)="cloneManeuver()" *ngIf="typePanel != 'typicalsFlows'"
-        [ngClass]=" (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA) ? '' : 'disabled-class'"
+        [ngClass]=" (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA) && !disableSaveTemplate ? '' : 'disabled-class'" 
         title="Clonar">
       </button>
       <button class="btn sio-icon ico-eliminar p-1 ico-tablero" (click)="deleteFlow()"
@@ -141,4 +141,4 @@
   </div>
 </div>
 
-<clone-maneuver [consignmentId]="consignmentId" [dateFilter]="dateFilter" [eventId]="flow.eventId"></clone-maneuver>
+<clone-maneuver [consignmentId]="consignmentId" [dateFilter]="dateFilter" [eventId]="flow.eventId" [validated]="validated"></clone-maneuver>

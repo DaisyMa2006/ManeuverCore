@@ -462,11 +462,11 @@ describe('ManeuversComponent', () => {
       ).toBeFalsy()
   })
 
-  it('Should call flowService', () => {
-    spyOn(flowService,'getFlowByIdConsignment').and.returnValue(true)
-    component.getFlowsByIdConsignment('123');
-    expect(flowService.getFlowByIdConsignment).toHaveBeenCalled();
-  })
+  // it('Should call flowService', () => {
+  //   spyOn(flowService,'getFlowByIdConsignment').and.returnValue(true)
+  //   component.getFlowsByIdConsignment('123');
+  //   expect(flowService.getFlowByIdConsignment).toHaveBeenCalled();
+  // })
 
   it('Should set recele true', () => {
     component.QuestionTwo({checked:true});

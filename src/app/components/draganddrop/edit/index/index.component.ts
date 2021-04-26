@@ -140,7 +140,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   private editUtils: any;
   private elementsResctrictionsUtils: any;
   private multiSortableUtils: any;
-  private matrices: Array<any> = [];
   // private elementSelected: any;
   private selectedElements: Array<any> = [];
   private elementsCollapsed = false;
@@ -151,6 +150,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   private templateStatusTypeId: string;
   blockComponent = false;
   private additionalFiledsUtils: any;
+  matrices: Array<any> = [];
   sioAlert: any
   additionalField: Array<Array<any[4]>> = [];
   hiddenActionFilter = false;

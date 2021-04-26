@@ -296,13 +296,16 @@ export default class CreateUtil {
         return action;  
     }
 
-    checkTransitionFirstAction(actions, action, matrices) {
+    checkTransitionFirstAction(actions, action, matrices, validateWithAfterAction?) {
             for (let i = 0; i <= actions.length - 1; i++) {
                 if (actions[i].actionId != action.id && actions[i].actionId != null) {
                     let matrixAction = matrices.find(matrix => matrix.id == actions[i].matrixId);
                     let findActionInMatrix = matrixAction.matrix.find(actionFind => actionFind.typeOriginId === action.actionTypeId || actionFind.typeTargetId === action.actionTypeId);
                     if(!isNullOrUndefined(findActionInMatrix)) {
-                        if(!this.validateTrasitionInMatrix(actions[i].action, action, matrixAction.matrix)) {
+                        let previousAction = !isNullOrUndefined(validateWithAfterAction) ? action : actions[i].action;
+                        let actionCheck = !isNullOrUndefined(validateWithAfterAction) ? actions[i].action : action;
+                        // if(!this.validateTrasitionInMatrix(actions[i].action, action, matrixAction.matrix)) {
+                        if(!this.validateTrasitionInMatrix(previousAction, actionCheck, matrixAction.matrix)) {
                             action.error = true;
                             action.errorIndex = i;
                             action.errorType = 1;

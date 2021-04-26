@@ -1597,17 +1597,17 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     });
   }
 
-  getFlowsByIdConsignment(id: any) {
-    return new Promise((resolve) => {
-      this.flowService.getFlowByIdConsignment(id)
-        .then((data) => {
-          resolve(data);
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        });
-    });
-  }
+  // getFlowsByIdConsignment(id: any) {
+  //   return new Promise((resolve) => {
+  //     this.flowService.getFlowByIdConsignment(id)
+  //       .then((data) => {
+  //         resolve(data);
+  //       })
+  //       .catch((error) => {
+  //         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+  //       });
+  //   });
+  // }
 
   clearForm() {
     this.statusCauseValue

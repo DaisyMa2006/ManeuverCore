@@ -1034,7 +1034,7 @@ describe('DraggableEditComponent', () => {
     component.elements = [{id:"Beq0801", companyId:'company'}];
     component.user = {companies:[{companiaID:'company'}]}
     component.validateCompanyInit(0);
-    expect(component.actions[0].validationCompany).toBeTruthy();
+    expect(component.actions[0].validationCompany).toBeFalsy();
   })
 
   it('Should test createActionWithDiferentElements', () => {

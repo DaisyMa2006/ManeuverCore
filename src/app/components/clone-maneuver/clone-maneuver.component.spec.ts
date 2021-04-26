@@ -3,24 +3,39 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
+import { lastActionsStatusMock } from '@mocks/actionsMock';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
 import { mocksEventsService } from '@mocks/eventsMock';
+import { FlowsMocks } from '@mocks/flowMock';
+import { matrixMock } from '@mocks/matricesMocks';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControllerServiceMock';
+import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { ManeuversServiceMock } from '@mocks/servicesMock/maneuversServiceMock';
+import { statusActionsMock } from '@mocks/statusMock';
+import { of } from 'rxjs';
+import { ActionService } from 'src/app/api/services/sio/action.service';
 import { EventsService } from 'src/app/api/services/sio/events.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 
 import { CloneManeuverComponent } from './clone-maneuver.component';
 
 declare var require: any;
 const $ = require('jquery');
 
-describe('CloneManeuverComponent', () => {
+fdescribe('CloneManeuverComponent', () => {
   let component: CloneManeuverComponent;
   let fixture: ComponentFixture<CloneManeuverComponent>;
   let eventManerversControllerService: EventsService;
   let maneuversService: ManeuversService;
+  let flowService: FlowService;
+  let actionService: ActionService;
+  let flows = new FlowsMocks();
+  let consignamentsMocks = new ConsignamentsMocks();
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -34,8 +49,11 @@ describe('CloneManeuverComponent', () => {
       providers: [
         DatePipe,
         EventsService,
+        ActionsServiceEvent,
         { provide: ManeuversService, useClass: ManeuversServiceMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        {provide: FlowService, useClass: FlowServiceMock},
+        {provide: ElementControllerService, useClass: ElementControllerServiceMock},
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -50,6 +68,8 @@ describe('CloneManeuverComponent', () => {
     component = fixture.componentInstance;
     eventManerversControllerService = TestBed.get(EventsService);
     maneuversService = TestBed.get(ManeuversService);
+    flowService = TestBed.get(FlowService);
+    actionService = TestBed.get(ActionService);
     fixture.detectChanges();
   });
 
@@ -86,6 +106,11 @@ describe('CloneManeuverComponent', () => {
     spyOn(maneuversService, 'get').and.returnValue(Promise.reject({status:500}));
     component.getManeuversOfConsignment();
     expect(maneuversService.get).toHaveBeenCalled();
+  });
+
+  it('should call errorDataNullClone method', () => {
+    component.getManeuversOfConsignment();
+    expect(component).toBeTruthy();
   });
 
   it('test the service of events when it responds for the catch', () => {
@@ -156,5 +181,59 @@ describe('CloneManeuverComponent', () => {
     let args = {requestType: 'filtering', currentFilteringColumn: '', columns: [{operator: '', field: 'id'}]};
     component.begin(args);
     expect(component).toBeTruthy();
+  });
+
+  it('should sort by minor hour', () => {
+    let flowsToClone = [{startDate: '2020-05-13T12:00:00'}, {startDate: '2020-05-13T10:00:00'}]
+    component.sortingFlowByMinorHour(flowsToClone);
+    expect(flowsToClone[0].startDate).toEqual('2020-05-13T10:00:00');
+  });
+
+  it('should not clone maneuvers', () => {
+    component.flowsToClone = [{flowId: "a4c8d0ed-2939-442a-818a-08d8fea9ca7b"}];
+    let lastActionsMock = {lastActionsAfter: [{action: null, actionId: null, actionTypeId: null, elementId: "Aso2046", matrixId: "a775b0e8-2ebe-4853-b0c7-cf1d17220dee"},
+          {action: null, actionId: null, actionTypeId: null, elementId: "Aso2046", matrixId: "c74b5a9f-20b6-4079-b6e5-ebe70369e91e"}]};
+    let flowMock = JSON.parse(JSON.stringify(flows.loadFlowMock()));
+    flowMock.actions[0].actionTypeId = "f1871341-78e5-40e0-b3ae-ac80c2c32916";
+    spyOn(flowService, 'getFlowById').and.returnValue(of(flowMock));
+    spyOn(actionService, 'getLastAcionsTransitionsByElementsByScheduleStartDate').and.returnValue(Promise.resolve(lastActionsStatusMock));
+    spyOn(actionService, 'getLastActionsAroundByElement').and.returnValue(Promise.resolve(lastActionsMock));
+    spyOn(component, 'getConsignments').and.returnValue(Promise.resolve(consignamentsMocks.loadConsignamentMock().slice()));
+    component.datesForClone = [{dateSelected: new Date('2021-04-21'), dateSelectedWithFormat: "21/04/2021"}];
+    component.validated = ['CREAR_MANIOBRA_APROBADA'];
+    component.matrices = matrixMock;
+    component.statusAction = statusActionsMock.slice();
+    component.cloneManeversByDates();
+    expect(flowService.getFlowById).toHaveBeenCalled();
+  });
+
+  it('should clone maneuvers', () => {
+    component.flowsToClone = [{flowId: "a4c8d0ed-2939-442a-818a-08d8fea9ca7b"}];
+    let lastActionsMock = {lastActionsAfter: [{action: null, actionId: null, actionTypeId: null, elementId: "Aso2046", matrixId: "a775b0e8-2ebe-4853-b0c7-cf1d17220dee"},
+          {action: null, actionId: null, actionTypeId: null, elementId: "Aso2046", matrixId: "c74b5a9f-20b6-4079-b6e5-ebe70369e91e"}]};
+    let flowMock = JSON.parse(JSON.stringify(flows.loadFlowMock()));
+    spyOn(flowService, 'getFlowById').and.returnValue(of(flowMock));
+    spyOn(actionService, 'getLastAcionsTransitionsByElementsByScheduleStartDate').and.returnValue(Promise.resolve(lastActionsStatusMock));
+    spyOn(actionService, 'getLastActionsAroundByElement').and.returnValue(Promise.resolve(lastActionsMock));
+    spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(true));
+    spyOn(component, 'saveManeuver');
+    component.datesForClone = [{dateSelected: new Date('2021-04-21'), dateSelectedWithFormat: "21/04/2021"}];
+    component.validated = ['CREAR_MANIOBRA_APROBADA'];
+    component.matrices = matrixMock;
+    component.cloneManeversByDates();
+    expect(flowService.getFlowById).toHaveBeenCalled();
+  });
+
+  it('should save maneuver', () => {
+    spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(true));
+    component.dataCompleteForClone = [{}];
+    component.saveManeuver(0, {});
+    expect(flowService.saveFlow).toHaveBeenCalled();
+  });
+
+  it('should not save maneuver', () => {
+    spyOn(flowService, 'saveFlow').and.returnValue(Promise.reject({status: 500}));
+    component.saveManeuver(1, {});
+    expect(flowService.saveFlow).toHaveBeenCalled();
   });
 });
