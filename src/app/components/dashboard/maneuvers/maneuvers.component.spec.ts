@@ -13,12 +13,15 @@ import { SignalRService } from 'src/app/events/signalr.service';
 import { DashboardMocks } from '@mocks/dashboardMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { receleDashboardMock } from '@mocks/receleDashboardMock';
+import { isNullOrUndefined } from 'util';
 
 
 describe('ManeuversComponent', () => {
   let component: ManeuversDashboardComponent;
   let fixture: ComponentFixture<ManeuversDashboardComponent>;
   let dashboardMocks = new DashboardMocks();
+  let _receleDashboardMock = new receleDashboardMock();
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -111,6 +114,14 @@ describe('ManeuversComponent', () => {
     component.dateCurrent = component.utils.convertDate(component.utils.getDateWithoutHours()).slice(0, 10);
     component.editManeuverModeListener(flowForMethodRealTime);
     expect(component.flowsForDay.length).toEqual(3);
+  });
+
+  it('should update data of flow with realtime', () => {
+    let recomendations = {data : _receleDashboardMock.loadReceleRecomendationsPiMock().slice()};
+    let flowsMock = dashboardMocks.loadFlowMock();
+    component.flowsForDayView = flowsMock.slice(0,3);
+    component.recomendationsPiModeListener(recomendations);
+    expect(!isNullOrUndefined(component.flowsForDayView.find(x => x.receleError == true))).toEqual(true);
   });
 
 });
