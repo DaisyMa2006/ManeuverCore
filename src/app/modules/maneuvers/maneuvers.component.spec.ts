@@ -39,6 +39,9 @@ import { objectPermissionsMock } from '@mocks/authMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
+import { receleDashboardMock } from '@mocks/receleDashboardMock';
+import { DashboardMocks } from '@mocks/dashboardMock';
+import { isNullOrUndefined } from 'util';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -63,6 +66,8 @@ describe('ManeuversComponent', () => {
   let loading: LoadingScreenService;
   let router: Router;
   const formBuilder: FormBuilder = new FormBuilder();
+  let dashboardMocks = new DashboardMocks();
+  let _receleDashboardMock = new receleDashboardMock();
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -156,6 +161,14 @@ describe('ManeuversComponent', () => {
   it('should create component of maneuvers', () => {
     fixture = TestBed.createComponent(ManeuversComponent);
     component = fixture.componentInstance;
+  });
+  
+  it('should update data of flow with realtime', () => {
+    let recomendations = {data : _receleDashboardMock.loadReceleRecomendationsPiMock().slice()};
+    let flowsMock = dashboardMocks.loadFlowMock();
+    component.data = flowsMock.slice(0,3);
+    component.recomendationsPiModeListener(recomendations);
+    expect(!isNullOrUndefined(component.data.find(x => x.receleError == true))).toEqual(true);
   });
 
   it('Listen events of realtime in maneuvers', () => {
@@ -1618,14 +1631,6 @@ describe('ManeuversComponent', () => {
     expect(result).not.toBeNull();
   })
 
-  it('Should test recomendationsPiModeListener', () => {
-    const recommendations = {data:[{isOk:false,description:'test'}]};
-    component.data = [{consecutive:'123', receleError:false}];
-    component.consignmentConsecutive = [{recommendationDetails:[{consignmentId:'123', description:'test'}],consignmentId:123}];
-    component.recomendationsPiModeListener(recommendations);
-    expect(component.data[0].receleError).toBeTruthy();
-  })
-
   it('Should test getReceleConsignmet', () => {
     component.data = [];
     const promise = Promise.resolve(true)
@@ -1731,5 +1736,5 @@ describe('LocalStorage ManeuversComponent', () => {
   it('should set an value filter variable', () => {
     localStorage.setItem('TempFilter', '07/29/2020');
     expect(localStorage.getItem('TempFilter')).toBe('07/29/2020');
-  });
+  });  
 });
