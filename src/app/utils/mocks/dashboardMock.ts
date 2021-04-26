@@ -256,7 +256,20 @@ const flowsMock: Array<any> = JSON.parse(`[
           }
         ],
         "removeTimeValidation": false,
-        "consignmentImpact": null,
+        "consignmentImpact": {
+          "id": "61ca9528-5113-417b-2187-08d908e3e63d",
+          "consignmentId": "C0092806",
+          "date": "2021-04-26T00:00:00",
+          "operativeImpact": false,
+          "hasOperativeImpact": "No",
+          "operativeImpactManually": false,
+          "lockedAuthorization": false,
+          "hasAuthorization": "Si",
+          "lockedAuthorizationManually": false,
+          "recele": true,
+          "hasRECELE": "Si",
+          "receleConsecutiveByDate": 2
+        },
         "consignmentGroup": null
     },
     {
@@ -454,7 +467,20 @@ const flowsMock: Array<any> = JSON.parse(`[
           }
         ],
         "removeTimeValidation": false,
-        "consignmentImpact": null,
+        "consignmentImpact": {
+          "id": "3b057343-62df-42f1-2189-08d908e3e63d",
+          "consignmentId": "C0173618",
+          "date": "2021-04-26T00:00:00",
+          "operativeImpact": false,
+          "hasOperativeImpact": "No",
+          "operativeImpactManually": false,
+          "lockedAuthorization": false,
+          "hasAuthorization": "Si",
+          "lockedAuthorizationManually": false,
+          "recele": true,
+          "hasRECELE": "Si",
+          "receleConsecutiveByDate": 3
+        },
         "consignmentGroup": null
     },
     {
@@ -596,7 +622,20 @@ const flowsMock: Array<any> = JSON.parse(`[
           }
         ],
         "removeTimeValidation": false,
-        "consignmentImpact": null,
+        "consignmentImpact": {
+          "id": "00000000-0000-0000-0000-000000000000",
+          "consignmentId": null,
+          "date": "0001-01-01T00:00:00",
+          "operativeImpact": false,
+          "hasOperativeImpact": "No",
+          "operativeImpactManually": false,
+          "lockedAuthorization": false,
+          "hasAuthorization": "Si",
+          "lockedAuthorizationManually": false,
+          "recele": false,
+          "hasRECELE": "No",
+          "receleConsecutiveByDate": 0
+        },
         "consignmentGroup": null
     },
     {

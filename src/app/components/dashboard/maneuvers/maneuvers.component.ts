@@ -22,7 +22,7 @@ const $ = require('jquery');
   styleUrls: ['./maneuvers.component.css']
 })
 export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
-  @Input() private flowsForDayView;
+  @Input() flowsForDayView;
   @Input() private startPage;
   @Output() dataFlowsForDay = new EventEmitter();
 
@@ -103,8 +103,7 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
         if(!isNullOrUndefined(flow.consignmentImpact)){
           let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x=> x == flow.consignmentImpact.consignmentId));
           flow.receleError = flowWithError || flow.receleError;
-        }
-        
+        }        
       }
       );
     }

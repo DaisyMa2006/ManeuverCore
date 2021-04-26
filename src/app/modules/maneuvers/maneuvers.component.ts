@@ -621,20 +621,19 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     }
   }
 
+  
   recomendationsPiModeListener(recommendations) {
+
     let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
+
     if (recommendationsError.length > 0) {
       this.data.forEach((consignment, index) => {
-        let consigmentRecele = this.consignmentConsecutive.find(item => item.consignmentId == consignment.consecutive);
-        if (!isNullOrUndefined(consigmentRecele)) {
-          let recommendationsDescriptions: Array<any> = consigmentRecele.recommendationDetails.map(r => r.description);
-          let foundRecommendations = recommendationsError.find(r => recommendationsDescriptions.some(rm => rm == r.description));
-          if (!isNullOrUndefined(foundRecommendations) && !foundRecommendations.isOk) {
-            this.data[index].receleError = true;
-            this.data = JSON.parse(JSON.stringify(this.data));
-          }
-        }
-      });
+        if(!isNullOrUndefined(consignment.consignmentImpact)){
+          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x=> x == consignment.consignmentImpact.consignmentId));
+          consignment.receleError = flowWithError || consignment.receleError;
+        }        
+      }
+      );
     }
   }
 

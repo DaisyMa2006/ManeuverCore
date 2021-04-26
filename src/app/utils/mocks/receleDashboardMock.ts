@@ -16,21 +16,33 @@ const recomendationsPi: Array<any> = JSON.parse(`
     "error": null,
     "isOk": true,
     "period": 16,
-    "piValue": "10"
+    "piValue": "10",
+    "consignmentConsecutives": [
+      "C0092806",
+      "C004"
+    ]
   },
   {
     "description": "Primavera 230/500 ",
     "error": null,
     "isOk": false,
     "period": 16,
-    "piValue": "232"
+    "piValue": "232",
+    "consignmentConsecutives": [
+      "C002",
+      "C0092806"
+    ]
   },
   {
     "description": "Primavera 230/500 ",
     "error": "Error: error en formula de Pi",
     "isOk": null,
     "period": 16,
-    "piValue": null
+    "piValue": null,
+    "consignmentConsecutives": [
+      "C003",
+      "C0092806"
+    ]
   }
 ]
 `)
