@@ -31,35 +31,35 @@
         <e-column field='cuts' headerText='Cortes' width='10'>
           <ng-template #template let-recommendationsForDay>
             <div *ngIf="recommendationsForDay.cuts.circle === 'C. Blanco'" class="divCircle">
-              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" ></em>
             </div>
             <div *ngIf="recommendationsForDay.cuts.circle === 'C. Blanco F. Derecha'" class="divCircle">
-              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-periodo-siguiente" ></em>
             </div>
             <div *ngIf="recommendationsForDay.cuts.circle === 'C. Blanco Slash'" class="divCircle">
-              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-calculo-fallado" ></em>
             </div>
 
             <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
               (click)="getDataReceleModal(recommendationsForDay.cuts.recommendations)">
               <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Claro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Claro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Claro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" ></em>
               </div>
 
               <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Oscuro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.cuts.circle === 'C. G. Oscuro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" ></em>
               </div>
             </div>
           </ng-template>
@@ -67,35 +67,35 @@
         <e-column field='generation' headerText='Generación' width='15' textAlign='Center'>
           <ng-template #template let-recommendationsForDay>
             <div *ngIf="recommendationsForDay.generation.circle === 'C. Blanco'" class="divCircle">
-              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" ></em>
             </div>
             <div *ngIf="recommendationsForDay.generation.circle === 'C. Blanco F. Derecha'" class="divCircle">
-              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-periodo-siguiente" ></em>
             </div>
             <div *ngIf="recommendationsForDay.generation.circle === 'C. Blanco Slash'" class="divCircle">
-              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-calculo-fallado" ></em>
             </div>
 
             <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
               (click)="getDataReceleModal(recommendationsForDay.generation.recommendations)">
               <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Claro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Claro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Claro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" ></em>
               </div>
 
               <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Oscuro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.generation.circle === 'C. G. Oscuro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" ></em>
               </div>
             </div>
           </ng-template>
@@ -103,35 +103,35 @@
         <e-column field='tension' headerText='Tensión' width='10'>
           <ng-template #template let-recommendationsForDay>
             <div *ngIf="recommendationsForDay.tension.circle === 'C. Blanco'" class="divCircle">
-              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" ></em>
             </div>
             <div *ngIf="recommendationsForDay.tension.circle === 'C. Blanco F. Derecha'" class="divCircle">
-              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-periodo-siguiente" ></em>
             </div>
             <div *ngIf="recommendationsForDay.tension.circle === 'C. Blanco Slash'" class="divCircle">
-              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-calculo-fallado" ></em>
             </div>
 
             <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
               (click)="getDataReceleModal(recommendationsForDay.tension.recommendations)">
               <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Claro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Claro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Claro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" ></em>
               </div>
 
               <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Oscuro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.tension.circle === 'C. G. Oscuro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" ></em>
               </div>
             </div>
           </ng-template>
@@ -139,35 +139,35 @@
         <e-column field='topology' headerText='Topología' width='13'>
           <ng-template #template let-recommendationsForDay>
             <div *ngIf="recommendationsForDay.topology.circle === 'C. Blanco'" class="divCircle">
-              <em class="sio-icon ico-recomendacion-violacion colorWhite" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" ></em>
             </div>
             <div *ngIf="recommendationsForDay.topology.circle === 'C. Blanco F. Derecha'" class="divCircle">
-              <em class="sio-icon ico-periodo-siguiente" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-periodo-siguiente" ></em>
             </div>
             <div *ngIf="recommendationsForDay.topology.circle === 'C. Blanco Slash'" class="divCircle">
-              <em class="sio-icon ico-calculo-fallado" style="font-size: 42px;"></em>
+              <em class="sio-icon ico-calculo-fallado" ></em>
             </div>
 
             <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
               (click)="getDataReceleModal(recommendationsForDay.topology.recommendations)">
               <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Claro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Claro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" ></em>
               </div>
               <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Claro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayClear" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" ></em>
               </div>
 
               <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Oscuro'" class="divCircle">
-                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
-                <em class="sio-icon ico-periodo-siguiente colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" ></em>
               </div>
               <div *ngIf="recommendationsForDay.topology.circle === 'C. G. Oscuro Slash'" class="divCircle">
-                <em class="sio-icon ico-calculo-fallado colorGrayDark" style="font-size: 42px;"></em>
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" ></em>
               </div>
             </div>
           </ng-template>

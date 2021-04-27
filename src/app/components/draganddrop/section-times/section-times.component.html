@@ -18,7 +18,7 @@
               <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="realStartDateIsOk">
                 <span class="pointer" data-toggle="modal" data-target="#startRealDateModal"
                   (click)="openCalendarStartRealDate()">
-                  <em class="sio-icon" [ngClass]="flagDateColorStart == '' ?
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorStart == '' ?
                      'ico-tiempo-outline':
                      'color-'+flagDateColorStart +' ico-tiempo-lighter'">
               </em>
@@ -26,7 +26,7 @@
               </ejs-tooltip>
               <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="!realStartDateIsOk">
                 <span>
-                  <em class="sio-icon" [ngClass]="flagDateColorStart == '' ?
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorStart == '' ?
                    'ico-tiempo-outline':
                    'color-'+flagDateColorStart +' ico-tiempo-lighter'">
                 </em>
@@ -50,7 +50,7 @@
               <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="realEndDateIsOk">
                 <span class="pointer" data-toggle="modal" data-target="#endRealDateModal"
                   (click)="openCalendarEndRealDate()">
-                  <em class="sio-icon" [ngClass]="flagDateColorEnd == '' ?
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorEnd == '' ?
                     'ico-tiempo-outline':
                     'color-'+flagDateColorEnd +' ico-tiempo-lighter'">
               </em>
@@ -58,7 +58,7 @@
               </ejs-tooltip>
               <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="!realEndDateIsOk">
                 <span>
-                  <em class="sio-icon" [ngClass]="flagDateColorEnd == '' ?
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorEnd == '' ?
                     'ico-tiempo-outline':
                     'color-'+flagDateColorEnd +' ico-tiempo-lighter'">
                 </em>
