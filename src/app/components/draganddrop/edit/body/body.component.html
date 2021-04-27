@@ -55,8 +55,7 @@
         [ngClass]="[action.deleted ? 'deleted' : '',(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disabled-class'))]">
         <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'">
             <div class="right-button" (click)="openModalVerificationNote()">
-                <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"
-                    style="font-size: 1.7rem;"></em>
+                <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"></em>
                 <ng-template #noteActive>
                     <em class="sio-icon ico-con-nota-verificacion color-blue" style="font-size: 1.7rem;"></em>
                 </ng-template>
@@ -78,10 +77,10 @@
                 [ngClass]="((action.instructionTime==null && action.blockTime==false) || (action.instructionTime!=null && action.instructionTimeChecked==false && action.withPriorAuthorization==false && action.blockTime==false) || (checkValidationTime==true && action.instructionTimeChecked==false && action.instructionTime===null))?'':'disable-time'">
                 <div class="pointer"
                     [ngClass]="((action.blockTime==false && action.withPriorAuthorization==false) || (checkValidationTime && action.instructionTimeChecked==false))?'':'disable-time'">
-                    <em class="sio-icon ico-enviado" style="font-size: 20px;" *ngIf="action.instructionTime==null"
+                    <em class="sio-icon ico-enviado" style="font-size: 14px;" *ngIf="action.instructionTime==null"
                         (click)="instructionTimeEvent()"
                         [ngClass]="(validated.MANEUVER_TIEMPO_INSTRUCCION) ?  '' : 'disable-time'"></em>
-                    <em class="sio-icon ico-recibido-leido" style="font-size: 20px;" *ngIf="action.instructionTime!=null"
+                    <em class="sio-icon ico-recibido-leido" style="font-size: 16px;" *ngIf="action.instructionTime!=null"
                         (click)="instructionTimeChecked()"
                         [ngStyle]="{'color':  action.instructionTimeChecked == true ? instructionColor : confirmationColor}"
                         [ngClass]="((validated.MANEUVER_CONFIRMAR_INSTRUCCION) || (validated.MANEUVER_CONFIRMAR_INSTRUCCION_AGENTE) && action.validationCompany) ?  '' : 'disable-time'"></em>
@@ -106,8 +105,8 @@
                 (click)="ocurrenceTimeChecked()">
                 <div class="pointer"
                     [ngClass]="((action.blockTime==false) || (checkValidationTime==true && action.occurrenceTimeChecked==false))?'':'disable-time'">
-                    <em class="sio-icon ico-enviado" style="font-size: 20px;" *ngIf="action.occurrenceTime==null"></em>
-                    <em class="sio-icon ico-recibido-leido" style="font-size: 20px;" *ngIf="action.occurrenceTime!=null"
+                    <em class="sio-icon ico-enviado" style="font-size: 14px;" *ngIf="action.occurrenceTime==null"></em>
+                    <em class="sio-icon ico-recibido-leido" style="font-size: 16px;" *ngIf="action.occurrenceTime!=null"
                         [ngStyle]="{'color':  action.occurrenceTimeChecked == true ? instructionColor : confirmationColor}"></em>
                 </div>
             </div>
@@ -129,8 +128,8 @@
                 (click)="confirmationTimeChecked()">
                 <div class="pointer"
                     [ngClass]="((action.blockTime==false) || (checkValidationTime==true && action.confirmationTimeChecked==false)) ?'':'disable-time'">
-                    <em class="sio-icon ico-enviado" style="font-size: 20px;" *ngIf="action.confirmationTime==null"></em>
-                    <em class="sio-icon ico-recibido-leido" style="font-size: 20px;"
+                    <em class="sio-icon ico-enviado" style="font-size: 14px;" *ngIf="action.confirmationTime==null"></em>
+                    <em class="sio-icon ico-recibido-leido" style="font-size: 16px;"
                         *ngIf="action.confirmationTime!=null"
                         [ngStyle]="{'color':  action.confirmationTimeChecked == true ? instructionColor : confirmationColor}"></em>
                 </div>

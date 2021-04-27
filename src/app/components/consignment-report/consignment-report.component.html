@@ -128,7 +128,7 @@
                                     <e-column field='scheduledStartDate' headerText='Fecha Inicio' width='115'>
                                         <ng-template #template let-dataConsignment>
                                             <span>
-                                                <em class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                <em class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+dataConsignment.flag.flagStartColorId"></em>
                                                 {{dataConsignment.scheduledStartDate | ddMMyyyy}}
                                             </span>
@@ -137,7 +137,7 @@
                                     <e-column field='scheduledEndDate' headerText='Fecha Fin' width='115'>
                                         <ng-template #template let-dataConsignment>
                                             <span>
-                                                <em class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                <em class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+dataConsignment.flag.flagEndColorId"></em>
                                                 {{dataConsignment.scheduledEndDate | ddMMyyyy}}
                                             </span>
@@ -236,7 +236,7 @@
                                         <ng-template #template let-dataAfectations>
                                             <span>
                                                 <em _ngcontent-bdm-c18=""
-                                                    class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                    class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+dataAfectations.flag.flagStartColorId"></em>
                                                 {{dataAfectations.scheduledStartDate | ddMMyyyy}}
                                             </span>
@@ -246,7 +246,7 @@
                                         <ng-template #template let-dataAfectations>
                                             <span>
                                                 <em _ngcontent-bdm-c18=""
-                                                    class="sio-icon ico-tiempo-lighter sio-icon-text"
+                                                    class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+dataAfectations.flag.flagEndColorId"></em>
                                                 {{dataAfectations.scheduledEndDate | ddMMyyyy}}
                                             </span>
