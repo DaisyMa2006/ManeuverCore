@@ -54,9 +54,9 @@
   width: 23px;
   border-radius: 100%;
   text-align: center;
-  border:2px solid #440099;
+  border:2px solid black;
   background: rgb(250, 0, 0) !important;
-  color: #440099;
+  color: white;
  }
 
 .modal-xl{
@@ -122,11 +122,17 @@
   font-size: 14px!important;
 }
 .sio-icon-searchs {
-  font-size: 1.6rem;
+  font-size: 1.3rem;
 }
 
 .a-color {
   color: #440099;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+a-circleRed {
+  color: #ffffff !important;
   text-decoration: none;
   background-color: transparent;
 }

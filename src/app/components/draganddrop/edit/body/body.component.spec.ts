@@ -235,7 +235,7 @@ describe('BodyComponent', () => {
     component.user = {companies:[{companiaID:'123'},{companiaID:'INTERCOLOMBIA'}]}
     component.elements = elementsMock;
     const result = component.validateCompany();
-    expect(result).toBeTruthy();
+    expect(result).toBeFalsy();
   })
 
   it('Should test validateCompany permission true', () => {

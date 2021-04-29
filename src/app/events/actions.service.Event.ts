@@ -13,6 +13,7 @@ export class ActionsServiceEvent{
     public onChangeAditionalFields: EventEmitter<boolean> = new EventEmitter<boolean>();
     public onChangeShowTransitionsErrors: EventEmitter<boolean> = new EventEmitter<boolean>();
     public onChangeTransitionsWhenDeleteActions: EventEmitter<boolean> = new EventEmitter<boolean>();
+    public onchangeErrorInTransition: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     public change(data:Array<any>) {
         this.onChange.emit(data);
@@ -44,5 +45,9 @@ export class ActionsServiceEvent{
 
     public showTransitionsErrorsWhenDeleteActions(data: any) {
         this.onChangeTransitionsWhenDeleteActions.emit(data);
+    }
+
+    public errorInTransition(data: any) {
+        this.onchangeErrorInTransition.emit(data);
     }
 }

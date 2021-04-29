@@ -9,6 +9,7 @@ import { isNullOrUndefined } from 'util';
 import { Router } from '@angular/router';
 import { ConsignmentFilterModel } from '../../../model/ConsignmentFilter.model';
 import { SignalRService } from 'src/app/events/signalr.service';
+import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
 import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
@@ -21,7 +22,7 @@ const $ = require('jquery');
   styleUrls: ['./maneuvers.component.css']
 })
 export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
-  @Input() private flowsForDayView;
+  @Input() flowsForDayView;
   @Input() private startPage;
   @Output() dataFlowsForDay = new EventEmitter();
 
@@ -43,12 +44,16 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
     private datePipe: DatePipe,
     private router: Router,
     private signalRService: SignalRService,
+    private signalrRecelePI: SignalrRecelePI,
   ) {
     this.utils = new Utils()
   }
 
   ngAfterViewInit() {
     this.signalRService.broadCastListener("DashboardFlow", this.editManeuverModeListener, this);
+
+    this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
+
   }
 
   ngOnInit() {
@@ -86,6 +91,21 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
         this.flowsForDay = this.sortingByMinorDate(this.flowsForDay);
         this.dataFlowsForDay.emit(this.flowsForDay);
       }
+    }
+  }
+
+  recomendationsPiModeListener(recommendations) {
+
+    let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
+
+    if (recommendationsError.length > 0) {
+      this.flowsForDayView.forEach((flow, index) => {
+        if(!isNullOrUndefined(flow.consignmentImpact)){
+          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x=> x == flow.consignmentImpact.consignmentId));
+          flow.receleError = flowWithError || flow.receleError;
+        }        
+      }
+      );
     }
   }
 

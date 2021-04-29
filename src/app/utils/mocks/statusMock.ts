@@ -1,5 +1,5 @@
 export const statusMock: Array<any> = JSON.parse(`[ 
-    {
+      {
         "id": "ac652d90-474a-49c2-ac66-70d158202f25",
         "type": null,
         "typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
@@ -48,3 +48,42 @@ export const statusEventMock: Array<any> = JSON.parse(`[
          "disabled":false
       }
    ]`)
+
+export const statusActionsMock: Array<any> = JSON.parse(`[
+   {
+      "id": "6e8b871a-df99-4ef3-840f-1647f23a1ac5",
+      "type": null,
+      "typeId": "9a74de2f-4ba5-4456-8b1c-c7ab4535b945",
+      "value": "Creada",
+      "description": "Creada",
+      "order": 1,
+      "disabled": false
+    },
+    {
+      "id": "3b606bb9-8edd-408d-89ff-4995699241c6",
+      "type": null,
+      "typeId": "9a74de2f-4ba5-4456-8b1c-c7ab4535b945",
+      "value": "Aprobada",
+      "description": "Aprobada",
+      "order": 2,
+      "disabled": false
+    },
+    {
+      "id": "2766276a-d6f7-473e-83ab-3116d7a96d3c",
+      "type": null,
+      "typeId": "9a74de2f-4ba5-4456-8b1c-c7ab4535b945",
+      "value": "EnEjecucion",
+      "description": "EnEjecucion",
+      "order": 3,
+      "disabled": false
+    },
+    {
+      "id": "15c3b334-50d9-4add-bdea-ce5563814cf3",
+      "type": null,
+      "typeId": "9a74de2f-4ba5-4456-8b1c-c7ab4535b945",
+      "value": "Ejecutada",
+      "description": "Ejecutada",
+      "order": 4,
+      "disabled": false
+    }
+]`)
