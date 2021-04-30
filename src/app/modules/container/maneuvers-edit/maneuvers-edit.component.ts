@@ -1249,7 +1249,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   redirectLink(url?) {
-    if (!isNullOrUndefined(url)) {
+    if (isNullOrUndefined(url)) {
       if (this.typePanel == 'maneuvers' && this.panelDash == null) {
         this.router.navigate(['/maneuvers']);
       }
