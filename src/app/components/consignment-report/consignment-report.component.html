@@ -47,17 +47,17 @@
                                 </e-column>
                                 <e-column field='flowConsignmentGroup.groupNumber' headerText='Grupo' width='80' [filter]='filter'>
                                     <ng-template #template let-dataGridReport>
-                                        <div
-                                            *ngIf="dataGridReport.flowConsignmentGroup.groupNumber != 0; else templateNameThree">
-                                            <div class="d-inline-flex p-2">
-                                                <div class="circle">
+                                        <div class="pointer"  [ngClass]="validated.ASIGNAR_GRUPO ? '' : 'disabled'">
+                                            <div class="d-inline-flex p-2" (click)="openAsociationGroup(dataGridReport.id)">
+                                                <div class="circle" 
+                                                    *ngIf="(dataGridReport.actualStatus.description === 'Aprobada' || dataGridReport.actualStatus.description === 'EnEjecucion') && (dataGridReport.flowConsignmentGroup.groupNumber != 0); else templateNameThree">
                                                     <span><strong>{{dataGridReport.flowConsignmentGroup.groupNumber}}</strong></span>
                                                 </div>
+                                                <ng-template #templateNameThree>
+                                                    ...
+                                                </ng-template>
                                             </div>
                                         </div>
-                                        <ng-template #templateNameThree>
-                                            ...
-                                        </ng-template>
                                     </ng-template>
                                 </e-column>
                                 <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160' clipMode='EllipsisWithTooltip'>
@@ -324,3 +324,5 @@
         </div>
     </div>
 </div>
+
+<consignment-group #selectGroup [dateConsult]="dateConsult" (updateGroupd)="updateGroupEvent($event)"></consignment-group>

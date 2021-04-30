@@ -683,7 +683,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   }
 
   async openconsignmentReportModal(data) {
-    let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)) };
+    let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dateConsult: this.date };
     this.router.navigateByUrl("/consignment-report", { state: getObjectData });
   }
 
