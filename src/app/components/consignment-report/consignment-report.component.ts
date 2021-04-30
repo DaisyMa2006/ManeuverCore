@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import {
   PageSettingsModel,
@@ -16,7 +16,7 @@ import { isNullOrUndefined } from 'util';
   templateUrl: './consignment-report.component.html',
   styleUrls: ['./consignment-report.component.css']
 })
-export class ConsignmentReportComponent implements OnInit, AfterViewInit {
+export class ConsignmentReportComponent implements OnInit {
 
   pageSettings: PageSettingsModel;
   searchSettings: SearchSettingsModel;
@@ -61,10 +61,10 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   dataFilter: any;
   purl: string;
   tittleConsecutive: any;
+  dataUrl: any;
 
-  constructor(private route: ActivatedRoute, private router: Router) { }
-  ngAfterViewInit(): void {
-    // const allSizes = this.getSizeContent();
+  constructor(private route: ActivatedRoute, private router: Router) { 
+    this.dataUrl = this.router.getCurrentNavigation().extras.state;
   }
 
   ngOnInit() {
@@ -73,17 +73,17 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.filterSettings = { type: 'Excel' };
     this.filter = { type: 'Excel' };
     this.selectionSettings = { mode: 'Both' };
-    this.typePanel = this.route.snapshot.paramMap.get('panel');
-    this.consignmentId = this.route.snapshot.paramMap.get('consignmentId');
-    this.data = JSON.parse(decodeURIComponent(this.route.snapshot.paramMap.get('data')));
+    this.typePanel = this.dataUrl.panel;
+    this.consignmentId = this.dataUrl.consignmentId;
+    this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
     if (isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
-    this.dataGridReportN = JSON.parse(decodeURIComponent(this.route.snapshot.paramMap.get('dataGridReport')));
-    this.dataFilter = JSON.parse(decodeURIComponent(this.route.snapshot.paramMap.get('dataFilter')));
-    this.purl = decodeURIComponent(this.route.snapshot.paramMap.get('purl'));
+    this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
+    
     if (this.data != null) {
       const dataConsignment: Array<any> = [this.data];
       const dataConsignmentEdit: Array<any> = [this.data[0]];
-      if (this.purl != 'null') {
+      if (!isNullOrUndefined(this.dataUrl.purl)) {
+        this.purl = decodeURIComponent(this.dataUrl.purl);
         this.dataConsignment = dataConsignmentEdit;
       }
       else {
@@ -141,7 +141,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     return data;
   }
   redirectLink() {
-    if (this.typePanel == 'maneuvers' && this.purl == 'null') {
+    if (this.typePanel == 'maneuvers' && isNullOrUndefined(this.purl)) {
       this.router.navigate(['/maneuvers']);
     } else {
       this.router.navigate([this.purl]);
