@@ -23,7 +23,7 @@ const routes: Routes = [
   { path: 'typical-flows', component: TypicalFlowsComponent }, //borrar
   { path: 'dashboard', component: DashboardComponent },
   { path: 'maneuvers', component: ManeuversComponent, data: { breadcrumb: 'maniobras' } },
-  { path: 'consignment-report/:panel/:consignmentId', component: ConsignmentReportComponent },
+  { path: 'consignment-report', component: ConsignmentReportComponent },
   {
     path: 'blader/:entry',
     component: BladerComponent,

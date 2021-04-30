@@ -1142,16 +1142,17 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       );
       this.sioAlertService.alert(alertModel).then(result => {
         if (result.value) {
-          if (!isNullOrUndefined(url) && url.length > 0 && url[0].includes('/consignment-report/maneuvers/')) {
-            this.router.navigate([url[0], { data: encodeURIComponent(JSON.stringify(url[1])), dataGridReport: encodeURIComponent(JSON.stringify(url[2])), dataFilter: encodeURIComponent(JSON.stringify(url[3])), purl: encodeURIComponent(url[4]) }]);
+          if (!isNullOrUndefined(url)) {
+            
+            this.router.navigateByUrl("/consignment-report", { state: url });
           }
           else
             this.redirectLink(url);
         }
       })
     } else {
-      if (!isNullOrUndefined(url) && url.length > 0 && url[0].includes('/consignment-report/maneuvers/')) {
-        this.router.navigate([url[0], { data: encodeURIComponent(JSON.stringify(url[1])), dataGridReport: encodeURIComponent(JSON.stringify(url[2])), dataFilter: encodeURIComponent(JSON.stringify(url[3])), purl: encodeURIComponent(url[4]) }]);
+      if (!isNullOrUndefined(url)) {
+        this.router.navigateByUrl("/consignment-report", { state: url });
       }
       else
         this.redirectLink(url);
@@ -1247,8 +1248,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     return array;
   }
 
-  redirectLink(url = null) {
-    if (url == null) {
+  redirectLink(url?) {
+    if (!isNullOrUndefined(url)) {
       if (this.typePanel == 'maneuvers' && this.panelDash == null) {
         this.router.navigate(['/maneuvers']);
       }
@@ -1261,8 +1262,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       if (this.typePanel == 'typicalsFlows' && this.panelDash == null) {
         this.router.navigate(['/typical-flows']);
       }
-    } else {
-      this.router.navigate([url]);
     }
   }
   // Fin compareChanges
