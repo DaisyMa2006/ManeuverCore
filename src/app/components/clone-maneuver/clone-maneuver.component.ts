@@ -19,7 +19,6 @@ import { ActionService } from 'src/app/api/services/sio/action.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import CreateUtils from 'src/app/utils/template/create';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
-import { THROW_IF_NOT_FOUND } from '@angular/core/src/di/injector';
 import { FlowModel } from 'src/app/model/Flow.model';
 import { CreateActionsParams } from 'src/app/model/Actions.model';
 
