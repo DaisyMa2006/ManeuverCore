@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { enableRipple } from '@syncfusion/ej2-base';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
@@ -8,6 +8,7 @@ import Utilities from 'src/app/utils/utilities';
 import utils from 'src/app/utils/utils';
 import { ConsigmentGroupsModel } from 'src/app/model/consignmentGroups.model';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { DropdownlistComponent } from '../dropdownlist/dropdownlist.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -22,12 +23,16 @@ export class ConsignmentGroupComponent implements OnInit {
   @Input() dateConsult;
   @Output() updateGroupd = new EventEmitter()
 
+  @ViewChild('listGroup') public $listGroup: DropdownlistComponent;
+
   sioAlert: any;
   utilities = new Utilities();
   utils = new utils();
   consignmentGroup: ConsigmentGroupsModel;
   groupValue: string;
   groupConsecutive: Array<any> = [];
+  callModal;
+  disableButtonSave: boolean = false;
 
   constructor(
     private maneuversService: ManeuversService,
@@ -41,45 +46,56 @@ export class ConsignmentGroupComponent implements OnInit {
   ngOnInit() {
   }
 
-  async showModal(consignmentSelected: any) {
+  async showModal(consignmentSelected: any, callModal) {
     const date = this.utils.setYearMonthDayInDate(this.dateConsult);
+    this.callModal = callModal;
     this.consignmentGroup.id = consignmentSelected.flowConsignmentGroup.id;
     this.consignmentGroup.consignmentId = consignmentSelected.consecutive;
     this.consignmentGroup.date = date;
     this.groupValue = consignmentSelected.flowConsignmentGroup.groupNumber == 0 ? ""
-      : consignmentSelected.flowConsignmentGroup.groupNumber;
+            : consignmentSelected.flowConsignmentGroup.groupNumber.toString();
+            // this.groupValue = consignmentSelected.flowConsignmentGroup.groupNumber == 0 ? ""
+            //   : consignmentSelected.flowConsignmentGroup.groupNumber;
+    this.disableButtonSave =  this.groupValue == '' ? true : false;
     this.groupConsecutive = [];
+    $("#selectGrupo").modal("show");
     await this.maneuversService.getGroupsConsigment(date)
       .then((groupsDay) => {
         const groupConsecutive = this.groupConsecutive;
         if (!isNullOrUndefined(this.groupValue) && this.groupValue != '0' && this.groupValue != '') {
-          const groupZero = { id: 0, value: 0, description: 'Desasignar grupo', flowGroupConsecutive: null };
+          const groupZero = { id: 0, value: 'Desasignar grupo', description: '' };
+          // const groupZero = { id: 0, value: 0, description: 'Desasignar grupo', flowGroupConsecutive: null };
           groupConsecutive.push(groupZero);
         }
         
         groupsDay.forEach(group => {
           const flowGroup = {
-            id: group.groupNumber, value: group.groupNumber, description:
-              group.flowGroupConsecutive != null ? group.groupNumber : group.groupNumber
-                + ' (Nuevo Grupo) ', flowGroupConsecutive: group.flowGroupConsecutive
+            id: group.groupNumber, value:
+              group.flowGroupConsecutive != null ? group.groupNumber.toString() : group.groupNumber
+                + ' (Nuevo Grupo) ', description: ''
           };
+          // const flowGroup = {
+          //   id: group.groupNumber, value: group.groupNumber, description:
+          //     group.flowGroupConsecutive != null ? group.groupNumber : group.groupNumber
+          //       + ' (Nuevo Grupo) ', flowGroupConsecutive: group.flowGroupConsecutive
+          // };
           groupConsecutive.push(flowGroup);
         });
-        $("#selectGrupo").modal("show");
+        this.$listGroup.value = this.groupValue;
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         $("#selectGrupo").modal("hide");
       });
-    this.groupConsecutive = JSON.parse(JSON.stringify(this.groupConsecutive));
   }
 
   // evento de seleccion de grupo para una consignacion
-  changeSelectGroup(event: any) {
+  onChangeSelectGroup(event: any) {
     if (event.itemData != null) {
       this.consignmentGroup.groupNumber = event.itemData.value;
       this.groupValue = event.itemData.value;
       this.consignmentGroup.flowGroupConsecutive = event.itemData.flowGroupConsecutive;
+      this.disableButtonSave =  event.itemData.value == '' && event.itemData.description == '' ? true : false;
     } else {
       this.groupValue = '';
     }
@@ -97,7 +113,7 @@ export class ConsignmentGroupComponent implements OnInit {
         let typeMessage = 'success';
         
         this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-        this.updateGroupd.emit(this.consignmentGroup);
+        if(this.callModal == 'consignmentReport') {this.updateGroupd.emit(this.consignmentGroup);}
       })
       .catch((response) => {
         this.loadingScreenService.stopLoading();
@@ -109,7 +125,7 @@ export class ConsignmentGroupComponent implements OnInit {
   }
 
   clearForm() {
-
+    this.groupValue = undefined;
   }
 
 }

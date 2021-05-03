@@ -48,7 +48,7 @@
                                 <e-column field='flowConsignmentGroup.groupNumber' headerText='Grupo' width='80' [filter]='filter'>
                                     <ng-template #template let-dataGridReport>
                                         <div class="pointer"  [ngClass]="validated.ASIGNAR_GRUPO ? '' : 'disabled'">
-                                            <div class="d-inline-flex p-2" (click)="openAsociationGroup(dataGridReport.id)">
+                                            <div class="d-inline-flex p-2" (click)="openAsociationGroup(dataGridReport)">
                                                 <div class="circle" 
                                                     *ngIf="(dataGridReport.actualStatus.description === 'Aprobada' || dataGridReport.actualStatus.description === 'EnEjecucion') && (dataGridReport.flowConsignmentGroup.groupNumber != 0); else templateNameThree">
                                                     <span><strong>{{dataGridReport.flowConsignmentGroup.groupNumber}}</strong></span>

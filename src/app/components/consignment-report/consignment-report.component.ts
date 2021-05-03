@@ -170,8 +170,8 @@ export class ConsignmentReportComponent implements OnInit {
     this.modalFlow.flows = flows;
   }
 
-  openAsociationGroup(id) {
-    this.$selectGroup.showModal(this.dataGridReport.find((item) => item.id == id));
+  openAsociationGroup(consignmentSelected) {
+    this.$selectGroup.showModal(consignmentSelected, 'consignmentReport');
   }
 
   updateGroupEvent(event) {
