@@ -198,6 +198,7 @@ export class ConsignmentReportComponent implements OnInit {
 
 
   changeAutorizationOrLevelImpact(data: any, type: any, dataGrid: any) {
+    this.loadingScreenService.startLoading();
     this.openLockedAuthorization(data, dataGrid);
     type == 1 ? this.QuestionThree() : this.QuestionOne();
     this.updateOperativeLevelImpact();

@@ -1143,7 +1143,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.sioAlertService.alert(alertModel).then(result => {
         if (result.value) {
           if (!isNullOrUndefined(url)) {
-            
             this.router.navigateByUrl("/consignment-report", { state: url });
           }
           else

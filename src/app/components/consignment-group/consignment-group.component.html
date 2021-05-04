@@ -15,7 +15,7 @@
                             <div class="col-sm-12">
                                 <span class="label">Grupo</span>
                                 <dropdownlist #listGroup [data]="groupConsecutive" [text]="'Seleccione grupo'" [defaultValue]="groupValue"
-                                    (valueChange)="onChangeSelectGroup($event)" [value]="'id'" [description]="'value'"
+                                    (valueChange)="onChangeSelectGroup($event)" [value]="'id'" [description]="'description'"
                                     [enableClear]="false">
                                 </dropdownlist>
                             </div>
@@ -24,7 +24,6 @@
                 </div>
             </div>
             <div class="modal-footer">
-                {{groupValue}}
                 <button type="button" (click)="updateConsignmentGroup()" class="btn sio-btn-primary"
                     [disabled]="disableButtonSave">Guardar
                 </button>

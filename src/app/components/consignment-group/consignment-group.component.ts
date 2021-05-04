@@ -30,10 +30,11 @@ export class ConsignmentGroupComponent implements OnInit {
   utils = new utils();
   consignmentGroup: ConsigmentGroupsModel;
   groupValue: any;
-  groupConsecutive: { id: number; value: string; }[];
-  // groupConsecutive: Array<any> = [];
+  groupConsecutive: { id: number; value: number; description: string, flowGroupConsecutive: string }[];
   callModal;
   disableButtonSave: boolean = false;
+  groupsForDay: Array<any> = [];
+  dateConsultConvert: any;
 
   constructor(
     private maneuversService: ManeuversService,
@@ -45,61 +46,68 @@ export class ConsignmentGroupComponent implements OnInit {
   }
 
   ngOnInit() {
+    
   }
 
-  async showModal(consignmentSelected: any, callModal) {
-    this.$listGroup.defaultValue = undefined;
-    const date = this.utils.setYearMonthDayInDate(this.dateConsult);
+  showModal(consignmentSelected: any, callModal) {
+    this.clearForm();
+    this.dateConsultConvert = this.utils.setYearMonthDayInDate(this.dateConsult);
     this.callModal = callModal;
     this.consignmentGroup.id = consignmentSelected.flowConsignmentGroup.id;
     this.consignmentGroup.consignmentId = consignmentSelected.consecutive;
-    this.consignmentGroup.date = date;
+    this.consignmentGroup.date = this.dateConsultConvert;
     let groupValue = consignmentSelected.flowConsignmentGroup.groupNumber == 0 ? ""
             : consignmentSelected.flowConsignmentGroup.groupNumber;
-            // this.groupValue = consignmentSelected.flowConsignmentGroup.groupNumber == 0 ? ""
-            //   : consignmentSelected.flowConsignmentGroup.groupNumber;
     this.disableButtonSave =  groupValue == '' ? true : false;
-    this.groupConsecutive = [];
-    await this.maneuversService.getGroupsConsigment(date)
-      .then((groupsDay) => {
-        const groupConsecutive = this.groupConsecutive;
+    this.getGroupsForDay(this.dateConsultConvert, false)
+      .then(() => {
+        const groupConsecutive = [];
         if (!isNullOrUndefined(groupValue) && groupValue != 0 && groupValue != '') {
-          const groupZero = {id: 0, value: 'Desasignar grupo'};
-          // const groupZero = { id: 0, value: 0, description: 'Desasignar grupo', flowGroupConsecutive: null };
+          const groupZero = {id: 999, value: 0, description: 'Desasignar grupo', flowGroupConsecutive: null};
           groupConsecutive.push(groupZero);
         }
         
-        groupsDay.forEach(group => {
+        this.groupsForDay.forEach(group => {
           const flowGroup = {
-            id: group.groupNumber, value:
-              group.flowGroupConsecutive != null ? group.groupNumber.toString() : group.groupNumber
-                + ' (Nuevo Grupo) '
+            id: group.groupNumber, 
+            value: group.groupNumber,
+            description: group.flowGroupConsecutive != null ? group.groupNumber.toString() : group.groupNumber + ' (Nuevo Grupo) ',
+            flowGroupConsecutive: group.flowGroupConsecutive
           };
-          // const flowGroup = {
-          //   id: group.groupNumber, value: group.groupNumber, description:
-          //     group.flowGroupConsecutive != null ? group.groupNumber : group.groupNumber
-          //       + ' (Nuevo Grupo) ', flowGroupConsecutive: group.flowGroupConsecutive
-          // };
+          
           groupConsecutive.push(flowGroup);
         });
-        this.groupConsecutive = [...this.groupConsecutive];
+        this.groupConsecutive = [...groupConsecutive];
         this.groupValue = groupValue;
         $("#selectGrupo").modal("show");
-        // this.$listGroup.value = this.groupValue;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        $("#selectGrupo").modal("hide");
       });
+  }
+
+  getGroupsForDay(date, update) {
+    return new Promise((resolve) => {
+      if(this.groupsForDay.length == 0 || update) {
+          this.maneuversService.getGroupsConsigment(date)
+          .then((groupsDay) => {
+            this.groupsForDay = groupsDay;
+            resolve(true);
+          })
+          .catch((error) => {
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            $("#selectGrupo").modal("hide");
+          });
+      }else {
+        resolve(true);
+      }
+    });
   }
 
   // evento de seleccion de grupo para una consignacion
   onChangeSelectGroup(event: any) {
     if (event.itemData != null) {
       this.consignmentGroup.groupNumber = event.itemData.value;
-      this.groupValue = parseInt(event.itemData.value);
+      this.groupValue = event.itemData.value == 0 ? event.itemData.id : event.itemData.value;
       this.consignmentGroup.flowGroupConsecutive = event.itemData.flowGroupConsecutive;
-      this.disableButtonSave =  event.itemData.value == '' && event.itemData.description == '' ? true : false;
+      this.disableButtonSave = isNullOrUndefined(this.groupValue) ? true : false;
     } else {
       this.groupValue = undefined;
     }
@@ -110,6 +118,7 @@ export class ConsignmentGroupComponent implements OnInit {
     this.maneuversService.updateGroupConsignment(this.consignmentGroup)
       .then((data) => {
         console.log("data save", data);
+        this.getGroupsForDay(this.dateConsultConvert, true);
         $("#selectGrupo").modal('hide');
         this.loadingScreenService.stopLoading();
         this.groupValue = undefined;
@@ -117,7 +126,10 @@ export class ConsignmentGroupComponent implements OnInit {
         let typeMessage = 'success';
         
         this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-        if(this.callModal == 'consignmentReport') {this.updateGroupd.emit(this.consignmentGroup);}
+        if(this.callModal == 'consignmentReport') {
+          let dataConsignment = data.consignments.find(consignment => consignment.consecutive == this.consignmentGroup.consignmentId);
+          this.updateGroupd.emit(dataConsignment);
+        }
       })
       .catch((response) => {
         this.loadingScreenService.stopLoading();
@@ -131,6 +143,9 @@ export class ConsignmentGroupComponent implements OnInit {
   clearForm() {
     this.$listGroup.clean();
     this.groupValue = undefined;
+    this.consignmentGroup = new ConsigmentGroupsModel();
+    this.$listGroup.defaultValue = undefined;
+    this.$listGroup.value = undefined;
   }
 
 }
