@@ -148,12 +148,12 @@
                                         <ng-template #template let-data>
                                             <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
                                                 class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment)">
-                                                <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-gray' : 'color-purple'"
+                                                <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
                                                     class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
                                             </span>
                                             <ng-template #notLockedAuthorization>
                                                 <span>
-                                                    <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-gray' : 'color-purple'"
+                                                    <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
                                                         class="sio-icon ico-autorizacion"
                                                         style="font-size: 1.5rem;"></em>
                                                 </span>

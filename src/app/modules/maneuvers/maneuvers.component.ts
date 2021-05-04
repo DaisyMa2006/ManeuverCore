@@ -462,7 +462,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       }
     }
     this.maneuverSecuence(this.data);
-    this.data = JSON.parse(JSON.stringify(this.data));
+    this.data = [...this.data];
   }
   /**
    * Se actualiza data desde los flujos de maniobra
@@ -503,7 +503,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
           });
         }
         this.maneuverSecuence(this.data);
-        this.data = JSON.parse(JSON.stringify(this.data));
+        this.data = this.data = [...this.data];
       }
     });
   }
@@ -536,7 +536,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       this.data[index].statusChangeObservation = data.statusChangeObservation;
       this.data[index].flows = this.updateDataFlowConsignment(index, data.flows);
       this.maneuverSecuence(this.data);
-      this.data = JSON.parse(JSON.stringify(this.data));
+      this.data = this.data = [...this.data];
     }
   }
 

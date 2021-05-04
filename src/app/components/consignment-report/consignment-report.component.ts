@@ -218,22 +218,13 @@ export class ConsignmentReportComponent implements OnInit {
   // Manejo de radiobutton de Impacto Operativo
   QuestionOne() {
     this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
-    this.saveLevelImpact = true;
-    if (this.consignmentImpact.operativeImpact) {
-      this.consignmentImpact.operativeImpactManually = true;
-    } else {
-      this.consignmentImpact.operativeImpactManually = false;
-    }
+    this.consignmentImpact.operativeImpact ? this.consignmentImpact.operativeImpactManually = true : this.consignmentImpact.operativeImpactManually = false;
   }
 
   QuestionThree() {
-    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
     this.saveAuthorization = true;
-    if (this.consignmentImpact.lockedAuthorization) {
-      this.consignmentImpact.lockedAuthorizationManually = true;
-    } else {
-      this.consignmentImpact.lockedAuthorizationManually = false;
-    }
+    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
+    this.consignmentImpact.lockedAuthorization ? this.consignmentImpact.lockedAuthorizationManually = true : this.consignmentImpact.lockedAuthorizationManually = false;
   }
 
   // Manejo button Guardar de operativeImpact
@@ -262,7 +253,6 @@ export class ConsignmentReportComponent implements OnInit {
       this.maneuversService.updateConsignmentImpact(updatedData).then((data) => {
           this.loadingScreenService.stopLoading();
           this.saveAuthorization = false;
-          this.saveLevelImpact = false;
           let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
           let typeMessage = 'success';
           this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
