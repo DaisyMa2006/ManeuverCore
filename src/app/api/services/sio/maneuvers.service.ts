@@ -52,7 +52,7 @@ export class ManeuversService {
     return this.http
       .post(`maneuverconsignment/updateGroup`, data)
       .toPromise()
-      .then(this.extractData)
+      .then(this.extractDataResponse)
       .catch(this.handleError);
   }
 

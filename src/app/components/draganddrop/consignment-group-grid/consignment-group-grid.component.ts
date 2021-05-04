@@ -346,11 +346,11 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
     this.dataGridReport = data;
     const dataFilter = this.dataGridReport.filter(item => item.consecutive == consecutive);
     if (this.maneuverStateTrackerService.GetManeuverEditing()) {
-      let getObjectData = { panel: 'maneuvers', consignmentId: consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), purl: encodeURIComponent(this.prevUrl) };
+      let getObjectData = { panel: 'maneuvers', consignmentId: consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), purl: encodeURIComponent(this.prevUrl), dateConsult: this.dateFilter };
       this.eventManeuverServiceEvent.openModalConfirmationExitSidebar(getObjectData);
     }
     else {
-      let getObjectData = { panel: 'maneuvers', consignmentId: consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), purl: encodeURIComponent(this.prevUrl) };
+      let getObjectData = { panel: 'maneuvers', consignmentId: consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), purl: encodeURIComponent(this.prevUrl), dateConsult: this.dateFilter };
       this.router.navigateByUrl("/consignment-report", { state: getObjectData });
     }
   }

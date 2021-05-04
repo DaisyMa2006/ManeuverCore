@@ -10,14 +10,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ModalFlowsComponent } from '../modal-flows/modal-flows.component';
 import UtilsSecuences from '../../utils/utilsSecuences';
 import { isNullOrUndefined } from 'util';
-import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
-import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { ConsigmentGroupsModel } from 'src/app/model/consignmentGroups.model';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+
+import { ConsignmentGroupComponent } from '../consignment-group/consignment-group.component';
+import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
+import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import Utilities from 'src/app/utils/utilities';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
-import { AuthenticationService } from 'src/app/auth/authentication.service';
 
 @Component({
   selector: 'consignment-report',
@@ -65,6 +68,7 @@ export class ConsignmentReportComponent implements OnInit {
   @ViewChild('gridReportConsignment') public gridReportConsignment: GridComponent;
   @ViewChild('gridDataAffectation') public gridDataAffectation: GridComponent;
   @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   typePanel: string;
   consignmentId: string;
   consignmentsfilter: any = [];
@@ -74,9 +78,10 @@ export class ConsignmentReportComponent implements OnInit {
   purl: string;
   tittleConsecutive: any;
   dataUrl: any;
+  validated: any[];
+  dateConsult: any;
   sioAlert: any;
   utilities = new Utilities();
-  validated: any[];
 
   constructor(private route: ActivatedRoute, private router: Router,
     private maneuversService: ManeuversService,
@@ -99,6 +104,7 @@ export class ConsignmentReportComponent implements OnInit {
       this.selectionSettings = { mode: 'Both' };
       this.typePanel = this.dataUrl.panel;
       this.consignmentId = this.dataUrl.consignmentId;
+      this.dateConsult = this.dataUrl.dateConsult;
       this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
       if (isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
       this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
@@ -179,8 +185,20 @@ export class ConsignmentReportComponent implements OnInit {
     this.modalFlow.flows = flows;
   }
 
+  openAsociationGroup(consignmentSelected) {
+    this.$selectGroup.showModal(consignmentSelected, 'consignmentReport');
+  }
+
+  updateGroupEvent(event) {
+    let indexConsignment = this.dataGridReport.findIndex((item) => item.id == event.consignmentId);
+    if(indexConsignment != - 1) {
+      this.dataGridReport[indexConsignment].flowConsignmentGroup.groupNumber = event.groupNumber;
+    }
+  }
+
 
   changeAutorizationOrLevelImpact(data: any, type: any, dataGrid: any) {
+    this.loadingScreenService.startLoading();
     this.openLockedAuthorization(data, dataGrid);
     type == 1 ? this.QuestionThree() : this.QuestionOne();
     this.updateOperativeLevelImpact();
