@@ -216,8 +216,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   };
   consignmentConsecutive: Array<any>;
   lockValidate: any;
-  saveAuthorization: boolean = false;
-  saveLevelImpact: boolean = false;
   utilities = new Utilities();
   sioAlert
   dateChangeValue: number;
@@ -389,7 +387,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     $('#endRealDateElementModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#levelImpactModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#levelImpactOperativeModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
-    $('#receleModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#selectGrupo').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#actualStatusModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#consignmentReportModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
@@ -824,30 +821,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   }
 
   changeAutorizationOrLevelImpact(data: any, type: any) {
-    this.loadingScreenService.startLoading();
-
-    this.openLockedAuthorization(data);
-    type == 1 ? this.QuestionThree() : this.QuestionOne();
-    this.updateOperativeLevelImpact();
-  }
-
-  openLevelImpact(data: any) {
-    const consignmentSelected = this.data.filter((item) => item.id === data.id)[0];
-    this.model.Id = data.id;
-    this.model.Consecutive = data.consecutive;
-    this.levelImpactValue = consignmentSelected.levelImpactId;
-  }
-
-  openLockedAuthorization(data: any) {
-    const consignmentSelected = this.data.filter((item) => item.id === data.id)[0];
-    this.model.Id = data.id;
-    this.model.Consecutive = data.consecutive;
-    this.consignmentImpact.consignmentId = consignmentSelected.consecutive;
-    this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
-    this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
-    this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
-    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
+    this.consignmentReport.changeAutorizationOrLevelImpact(data,type,this.data);
   }
 
   async openAsociationGroup(id: any) {
@@ -1380,88 +1354,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     } else {
       this.activeCombo = true;
     }
-  }
-
-  // Manejo de radiobutton de Impacto Operativo
-  QuestionOne() {
-    this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
-    this.saveLevelImpact = true;
-    if (this.consignmentImpact.operativeImpact) {
-      this.consignmentImpact.operativeImpactManually = true;
-    } else {
-      this.consignmentImpact.operativeImpactManually = false;
-    }
-  }
-
-  QuestionThree() {
-    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
-    this.saveAuthorization = true;
-    if (this.consignmentImpact.lockedAuthorization) {
-      this.consignmentImpact.lockedAuthorizationManually = true;
-    } else {
-      this.consignmentImpact.lockedAuthorizationManually = false;
-    }
-  }
-
-  // Manejo de radiobutton de recele
-  QuestionTwo(event: any) {
-    this.consignmentImpact.recele = event.checked;
-  }
-
-  // Manejo button Guardar de recele
-  updateRecele() {
-    this.changeReceleOrOperativeImpact();
-  }
-
-  // Manejo button Guardar de operativeImpact
-  updateOperativeLevelImpact() {
-    this.changeReceleOrOperativeImpact();
-  }
-
-  changeReceleOrOperativeImpact() {
-    const updatedData = new OperativeImpactLevelModel();
-    updatedData.date = this.consignmentImpact.date;
-    updatedData.recele = this.consignmentImpact.recele;
-    updatedData.consignmentId = this.consignmentImpact.consignmentId;
-    updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
-    updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
-    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
-    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
-    if (updatedData.date === undefined) {
-      this.dateResult = new Date();
-      updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
-    }
-    this.UpdateImpactOperativeLevel(updatedData);
-  }
-
-  // Ejecución del servicio
-  UpdateImpactOperativeLevel(updatedData: any) {
-    return new Promise((resolve) => {
-      this.loadingScreenService.startLoading();
-      this.maneuversService.updateConsignmentImpact(updatedData)
-        .then((data) => {
-          this.loadingScreenService.stopLoading();
-          this.saveAuthorization = false;
-          this.saveLevelImpact = false;
-          let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
-          let typeMessage = 'success';
-          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          resolve(data);
-          setTimeout(() => {
-            this.loadingScreenService.stopLoading();
-          }, 1000);
-        })
-        .catch((error) => {
-          this.loadingScreenService.stopLoading();
-          const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
-          const message = "Se ha producido un error al guardar " + authorizationOrLevelImpact + " de la consignación " + updatedData.consignmentId;
-          const typeMessage = 'error';
-          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          setTimeout(() => {
-            this.loadingScreenService.stopLoading();
-          }, 1000);
-        });
-    });
   }
 
   changeCause(event: any) {

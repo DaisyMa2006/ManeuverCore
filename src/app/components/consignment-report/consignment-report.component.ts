@@ -10,6 +10,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ModalFlowsComponent } from '../modal-flows/modal-flows.component';
 import UtilsSecuences from '../../utils/utilsSecuences';
 import { isNullOrUndefined } from 'util';
+import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
+import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
+import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+import Utilities from 'src/app/utils/utilities';
+import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
 
 @Component({
   selector: 'consignment-report',
@@ -17,7 +25,11 @@ import { isNullOrUndefined } from 'util';
   styleUrls: ['./consignment-report.component.css']
 })
 export class ConsignmentReportComponent implements OnInit {
-
+  model: ConsignacionesModel;
+  consignmentImpact: any;
+  saveLevelImpact: boolean;
+  saveAuthorization: boolean;
+  dateResult: Date;
   pageSettings: PageSettingsModel;
   searchSettings: SearchSettingsModel;
   selectionSettings: SelectionSettingsModel;
@@ -62,41 +74,53 @@ export class ConsignmentReportComponent implements OnInit {
   purl: string;
   tittleConsecutive: any;
   dataUrl: any;
+  sioAlert: any;
+  utilities = new Utilities();
+  validated: any[];
 
-  constructor(private route: ActivatedRoute, private router: Router) { 
+  constructor(private route: ActivatedRoute, private router: Router,
+    private maneuversService: ManeuversService,
+    private loadingScreenService: LoadingScreenService,
+    private auth: AuthenticationService,
+    private readonly sioAlertService: SioAlertService) {
     this.dataUrl = this.router.getCurrentNavigation().extras.state;
+    this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.model = new ConsignacionesModel();
+    this.consignmentImpact = new OperativeImpactLevelModel();
   }
 
   ngOnInit() {
-    this.pageSettings = { pageSizes: true, pageSize: 10 };
-    this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
-    this.filterSettings = { type: 'Excel' };
-    this.filter = { type: 'Excel' };
-    this.selectionSettings = { mode: 'Both' };
-    this.typePanel = this.dataUrl.panel;
-    this.consignmentId = this.dataUrl.consignmentId;
-    this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
-    if (isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
-    this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
-    
-    if (this.data != null) {
-      const dataConsignment: Array<any> = [this.data];
-      const dataConsignmentEdit: Array<any> = [this.data[0]];
-      if (!isNullOrUndefined(this.dataUrl.purl)) {
-        this.purl = decodeURIComponent(this.dataUrl.purl);
-        this.dataConsignment = dataConsignmentEdit;
-      }
-      else {
-        this.dataConsignment = dataConsignment;
-      }
-      const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
-      if (isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
-      this.dataAfectations = dataFilter[0].affectations;
-      this.dataGridReport = this.dataGridReportN;
-      this.consecutiveConsignment = this.consignmentId;
-      this.functionGrid(this.dataGridReport);
-    }
+    this.validated = this.auth.objectPermissions();
+    if (!isNullOrUndefined(this.dataUrl)) {
+      this.pageSettings = { pageSizes: true, pageSize: 10 };
+      this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
+      this.filterSettings = { type: 'Excel' };
+      this.filter = { type: 'Excel' };
+      this.selectionSettings = { mode: 'Both' };
+      this.typePanel = this.dataUrl.panel;
+      this.consignmentId = this.dataUrl.consignmentId;
+      this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
+      if (isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
+      this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
 
+      if (this.data != null) {
+        const dataConsignment: Array<any> = [this.data];
+        const dataConsignmentEdit: Array<any> = [this.data[0]];
+        if (!isNullOrUndefined(this.dataUrl.purl)) {
+          this.purl = decodeURIComponent(this.dataUrl.purl);
+          this.dataConsignment = dataConsignmentEdit;
+        }
+        else {
+          this.dataConsignment = dataConsignment;
+        }
+        const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
+        if (isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
+        this.dataAfectations = dataFilter[0].affectations;
+        this.dataGridReport = this.dataGridReportN;
+        this.consecutiveConsignment = this.consignmentId;
+        this.functionGrid(this.dataGridReport);
+      }
+    }
   }
 
   async functionGrid(dataGrid) {
@@ -153,6 +177,94 @@ export class ConsignmentReportComponent implements OnInit {
     this.tittleConsecutive = groupNumber != 0 ? groupNumber : consecutive;
     this.modalFlow.data = data;
     this.modalFlow.flows = flows;
+  }
+
+
+  changeAutorizationOrLevelImpact(data: any, type: any, dataGrid: any) {
+    this.openLockedAuthorization(data, dataGrid);
+    type == 1 ? this.QuestionThree() : this.QuestionOne();
+    this.updateOperativeLevelImpact();
+  }
+
+  openLockedAuthorization(data: any, dataGrid: any) {
+    const consignmentSelected = dataGrid.filter((item) => item.id === data.id)[0];
+    this.model.Id = data.id;
+    this.model.Consecutive = data.consecutive;
+    this.consignmentImpact.consignmentId = consignmentSelected.consecutive;
+    this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
+    this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
+    this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
+    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
+    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
+  }
+
+  // Manejo de radiobutton de Impacto Operativo
+  QuestionOne() {
+    this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
+    this.saveLevelImpact = true;
+    if (this.consignmentImpact.operativeImpact) {
+      this.consignmentImpact.operativeImpactManually = true;
+    } else {
+      this.consignmentImpact.operativeImpactManually = false;
+    }
+  }
+
+  QuestionThree() {
+    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
+    this.saveAuthorization = true;
+    if (this.consignmentImpact.lockedAuthorization) {
+      this.consignmentImpact.lockedAuthorizationManually = true;
+    } else {
+      this.consignmentImpact.lockedAuthorizationManually = false;
+    }
+  }
+
+  // Manejo button Guardar de operativeImpact
+  updateOperativeLevelImpact() {
+    this.changeReceleOrOperativeImpact();
+  }
+
+  changeReceleOrOperativeImpact() {
+    const updatedData = new OperativeImpactLevelModel();
+    updatedData.date = this.consignmentImpact.date;
+    updatedData.recele = this.consignmentImpact.recele;
+    updatedData.consignmentId = this.consignmentImpact.consignmentId;
+    updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
+    updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
+    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
+    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
+    if (updatedData.date === undefined) {
+      this.dateResult = new Date();
+      updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
+    }
+    this.UpdateImpactOperativeLevel(updatedData);
+  }
+
+  // Ejecución del servicio
+  UpdateImpactOperativeLevel(updatedData: any) {
+      this.maneuversService.updateConsignmentImpact(updatedData).then((data) => {
+          this.loadingScreenService.stopLoading();
+          this.saveAuthorization = false;
+          this.saveLevelImpact = false;
+          let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
+          let typeMessage = 'success';
+          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+          this.updataDataGrid(data.consignments[0]);
+        })
+        .catch((error) => {
+          const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
+          const message = "Se ha producido un error al guardar " + authorizationOrLevelImpact + " de la consignación " + updatedData.consignmentId;
+          const typeMessage = 'error';
+          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+        });
+  }
+
+  updataDataGrid(data){
+    let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == data.id);
+    this.dataGridReport[dataUpdateIndex].consignmentImpact = {...data.consignmentImpact};
+    this.dataGridReport[dataUpdateIndex].flowConsignmentGroup = {...data.flowConsignmentGroup};
+    this.dataGridReport = [...this.dataGridReport];
   }
 
 }
