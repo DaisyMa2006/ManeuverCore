@@ -1,4 +1,4 @@
-<div class="sio-container">
+<div class="sio-container" *ngIf="dataUrl != null && dataUrl != undefined">
     <div class="row">
         <div class="col-md-10">
             <h1 class="title">Detalle de consignaciones</h1>
@@ -145,19 +145,35 @@
                                     </e-column>
                                     <e-column field='consignmentImpact.lockedAuthorization' headerText='Autorizado'
                                         textAlign='Center' [filter]='filter' width='60'>
-                                        <ng-template #template let-dataConsignment>
-                                            <span>
-                                                <em [ngClass]="dataConsignment.consignmentImpact.lockedAuthorization ? 'color-gray' : 'color-purple'"
-                                                    class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></em>
+                                        <ng-template #template let-data>
+                                            <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
+                                                class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment)">
+                                                <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-gray' : 'color-purple'"
+                                                    class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
                                             </span>
+                                            <ng-template #notLockedAuthorization>
+                                                <span>
+                                                    <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-gray' : 'color-purple'"
+                                                        class="sio-icon ico-autorizacion"
+                                                        style="font-size: 1.5rem;"></em>
+                                                </span>
+                                            </ng-template>
                                         </ng-template>
                                     </e-column>
                                     <e-column field='consignmentImpact.operativeImpact' headerText='IO'
                                         [filter]='filter' width='30'>
-                                        <ng-template #template let-dataConsignment>
-                                            <span
-                                                [ngClass]="dataConsignment.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
-                                                class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></span>
+                                        <ng-template #template let-data>
+                                            <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
+                                                <div class="ponter" (click)="changeAutorizationOrLevelImpact(data, 2, dataConsignment)">
+                                                    <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                                        class="sio-icon ico-autorizacion"
+                                                        style="font-size: 1.5rem;"></em>
+                                                </div>
+                                            </div>
+                                            <ng-template #dontShowModalrol>
+                                                <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                                    class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
+                                            </ng-template>
                                         </ng-template>
                                     </e-column>
                                     <e-column field='consignmentImpact.recele' headerText='RE' [filter]='filter'

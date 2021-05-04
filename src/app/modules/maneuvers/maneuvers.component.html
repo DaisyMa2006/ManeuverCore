@@ -879,36 +879,6 @@
     </div>
 </div>
 
-<div class="modal" tabindex="0" id="receleModal" tabindex="-1" role="dialog" onload="" data-backdrop="static"
-    data-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Recele</h5>
-                <button id="receleModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="card">
-                    <div class="card-body">
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <ejs-checkbox label="Recele" [checked]="this.consignmentImpact.recele"
-                                    (change)='QuestionTwo($event)'></ejs-checkbox>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn sio-btn-primary" (click)="updateRecele()">Guardar</button>
-                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()" data-dismiss="modal">Cancelar
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
 <!--Modal de asignación de grupo-->
 <consignment-group #selectGroup [dateConsult]="date"></consignment-group>
 
@@ -1003,3 +973,4 @@
         [width]='widthModal' [animationSettings]='animationSettings' [showCloseIcon]='showCloseIcon' [visible]='false'
         [content]='messageNotification' [isModal]='isModal'> </ejs-dialog>
 </div>
+<consignment-report #consignmentReport></consignment-report>
