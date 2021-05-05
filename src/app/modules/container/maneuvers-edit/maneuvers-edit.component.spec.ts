@@ -389,13 +389,6 @@ describe('ManeuversEditComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/typical-flows']);
   });
 
-  it('should redirect to link', () => {
-    component.typePanel = '';
-    component.panelDash = null;
-    component.redirectLink('');
-    expect(router.navigate).toHaveBeenCalledWith(['']);
-  });
-
   it('should init userEditingFlow', () => {
     serviceSignal = TestBed.get(SignalRService);
     serviceSignal.broadCastListener = function (any, callback) {
@@ -672,14 +665,21 @@ describe('ManeuversEditComponent', () => {
 
   it('should test event of button 1', () => {
     component.compareChangesForm = () => {return false}
-    let url = ['/consignment-report/maneuvers/', [{consecutive: '1'}], '', '', ''];
+    let url = { 
+        panel: 'maneuvers', 
+        consignmentId: 'C0097843',
+        data: {},
+        dataGridReport: {},
+        dateConsult: '05-05-2021'
+    }
+    spyOn(router, 'navigateByUrl');
     component.buttonReturnBoardControl(false, url);
-    expect(router.navigate).toHaveBeenCalled();
+    expect(router.navigateByUrl).toHaveBeenCalled();
   });
 
   it('should test event of button 2', () => {
     component.compareChangesForm = () => {return false}
-    let url = ['/events', [{consecutive: '1'}], '', '', ''];
+    let url = null;
     component.redirectLink = () => {};
     spyOn(component, 'redirectLink');
     component.buttonReturnBoardControl(false, url);

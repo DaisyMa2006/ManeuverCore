@@ -15,6 +15,7 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { receleDashboardMock } from '@mocks/receleDashboardMock';
 import { isNullOrUndefined } from 'util';
+import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
 
 
 describe('ManeuversComponent', () => {
@@ -57,10 +58,17 @@ describe('ManeuversComponent', () => {
     serviceSignal.broadCastListener = function (any, callback, component) {
       callback('foo');
     }
+
+    const serviceSignalRecelePi: SignalrRecelePI = TestBed.get(SignalrRecelePI);
+    serviceSignalRecelePi.broadCastListener = function (any, callback, component) {
+      callback('foo');
+    }
+    
     component.editManeuverModeListener= function(){
       component.flowsForDay = [];
       // component.flowsForDay = dashboardMocks.loadFlowMock();
     }
+    component.recomendationsPiModeListener = () => {}
     component.ngOnInit()
     component.ngAfterViewInit()
     fixture.detectChanges();
