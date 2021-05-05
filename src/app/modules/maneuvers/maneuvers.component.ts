@@ -25,7 +25,6 @@ import { MultiSelectComponent, ComboBoxComponent } from '@syncfusion/ej2-angular
 import * as XLSX from 'xlsx';
 import { DatePipe } from '@angular/common';
 import { SignalRService } from 'src/app/events/signalr.service';
-import { ConsigmentGroupsModel } from '../../model/consignmentGroups.model';
 import { ManiobrasModel } from 'src/app/model/maniobras.model';
 import { isNullOrUndefined } from 'util';
 import { ClockService } from 'src/app/api/services/sio/clock.service';
@@ -39,6 +38,7 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import Utilities from 'src/app/utils/utilities';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
+import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/consignment-group.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -68,7 +68,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
   @ViewChild('multiselect')
-  @ViewChild('comboGroup')
+  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
@@ -114,10 +114,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   realTimeResult;
   dateString: string;
   finishDateBefore: any;
-  groupConsecutive: Array<any> = [];
   SecuenceStates: Array<any> = [];
-  // groupConsecutive: Array<any> = [{id: 0, value: 'Sin Grupo', description: 'Sin Grupo'}, {id: 1, value: 'Grupo 1', description: 'Grupo 1'}];
-  groupValue: string;
 
   public datesEndAffectation: Array<string> = new Array<string>();
   public datesStartAffectation: Array<string> = new Array<string>();
@@ -142,7 +139,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   filterByConsigments: ConsignmentFilterModel = new ConsignmentFilterModel();
   affectations: AffectationModel;
   consignmentImpact: OperativeImpactLevelModel;
-  consignmentGroup: ConsigmentGroupsModel;
   levelImpact: any;
   stateNow: any;
   actualDateTime: any;
@@ -216,8 +212,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   };
   consignmentConsecutive: Array<any>;
   lockValidate: any;
-  saveAuthorization: boolean = false;
-  saveLevelImpact: boolean = false;
   utilities = new Utilities();
   sioAlert
   dateChangeValue: number;
@@ -245,7 +239,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     this.model = new ConsignacionesModel();
     this.affectations = new AffectationModel();
     this.consignmentImpact = new OperativeImpactLevelModel();
-    this.consignmentGroup = new ConsigmentGroupsModel();
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
@@ -330,24 +323,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       this.consigmentsFilter.ActualStatusIds = this.defaultMultiselect;
     }
 
-    this.maneuversService.getGroupsConsigment(this.utils.setYearMonthDayInDate(this.date))
-      .then((groupsDay) => {
-        const groupConsecutive = this.groupConsecutive;
-        const groupZero = { id: 0, value: 0, description: 'Desasignar grupo', flowGroupConsecutive: null };
-        groupConsecutive.push(groupZero);
-        groupsDay.forEach((group) => {
-          const flowGroup = {
-            id: group.groupNumber, value: group.groupNumber, description:
-              group.flowGroupConsecutive != null ? group.groupNumber : group.groupNumber
-                + ' (Nuevo Grupo) ', flowGroupConsecutive: group.flowGroupConsecutive
-          };
-          groupConsecutive.push(flowGroup);
-        });
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-
     this.filter = { type: 'Excel' };
     this.selectionSettings = { persistSelection: true, type: 'Multiple', checkboxOnly: true };
     this.pageSettings = { pageSizes: true, pageSize: 20 };
@@ -389,7 +364,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     $('#endRealDateElementModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#levelImpactModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#levelImpactOperativeModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
-    $('#receleModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#selectGrupo').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#actualStatusModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#consignmentReportModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
@@ -488,7 +462,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       }
     }
     this.maneuverSecuence(this.data);
-    this.data = JSON.parse(JSON.stringify(this.data));
+    this.data = [...this.data];
   }
   /**
    * Se actualiza data desde los flujos de maniobra
@@ -529,7 +503,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
           });
         }
         this.maneuverSecuence(this.data);
-        this.data = JSON.parse(JSON.stringify(this.data));
+        this.data = this.data = [...this.data];
       }
     });
   }
@@ -562,7 +536,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       this.data[index].statusChangeObservation = data.statusChangeObservation;
       this.data[index].flows = this.updateDataFlowConsignment(index, data.flows);
       this.maneuverSecuence(this.data);
-      this.data = JSON.parse(JSON.stringify(this.data));
+      this.data = this.data = [...this.data];
     }
   }
 
@@ -683,8 +657,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   }
 
   async openconsignmentReportModal(data) {
-    const dataFilter = this.dataGridReport.filter(item => item.consecutive === data.consecutive);
-    this.router.navigate(['/consignment-report/maneuvers/' + data.consecutive, { data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dataFilter: encodeURIComponent(JSON.stringify(dataFilter)) }]);
+    let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dateConsult: this.date };
+    this.router.navigateByUrl("/consignment-report", { state: getObjectData });
   }
 
   openCalendarStartRealDate(data: any) {
@@ -824,63 +798,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   }
 
   changeAutorizationOrLevelImpact(data: any, type: any) {
-    this.loadingScreenService.startLoading();
-
-    this.openLockedAuthorization(data);
-    type == 1 ? this.QuestionThree() : this.QuestionOne();
-    this.updateOperativeLevelImpact();
+    this.consignmentReport.changeAutorizationOrLevelImpact(data,type,this.data);
   }
 
-  openLevelImpact(data: any) {
-    const consignmentSelected = this.data.filter((item) => item.id === data.id)[0];
-    this.model.Id = data.id;
-    this.model.Consecutive = data.consecutive;
-    this.levelImpactValue = consignmentSelected.levelImpactId;
-  }
-
-  openLockedAuthorization(data: any) {
-    const consignmentSelected = this.data.filter((item) => item.id === data.id)[0];
-    this.model.Id = data.id;
-    this.model.Consecutive = data.consecutive;
-    this.consignmentImpact.consignmentId = consignmentSelected.consecutive;
-    this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
-    this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
-    this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
-    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
-  }
-
-  async openAsociationGroup(id: any) {
-    const date = this.utils.setYearMonthDayInDate(this.date);
-    const consignmentSelected = this.data.filter((item) => item.id === id)[0];
-    this.consignmentGroup.id = consignmentSelected.flowConsignmentGroup.id;
-    this.consignmentGroup.consignmentId = consignmentSelected.consecutive;
-    this.consignmentGroup.date = date;
-    this.groupValue = consignmentSelected.flowConsignmentGroup.groupNumber === 0 ? null
-      : consignmentSelected.flowConsignmentGroup.groupNumber;
-    this.groupConsecutive = [];
-    this.activeCombo = this.groupValue == null;
-    await this.maneuversService.getGroupsConsigment(date)
-      .then((groupsDay) => {
-        const groupConsecutive = this.groupConsecutive;
-        if (this.groupValue != null && this.groupValue !== '0') {
-          const groupZero = { id: 0, value: 0, description: 'Desasignar grupo', flowGroupConsecutive: null };
-          groupConsecutive.push(groupZero);
-        }
-        
-        groupsDay.forEach(group => {
-          const flowGroup = {
-            id: group.groupNumber, value: group.groupNumber, description:
-              group.flowGroupConsecutive != null ? group.groupNumber : group.groupNumber
-                + ' (Nuevo Grupo) ', flowGroupConsecutive: group.flowGroupConsecutive
-          };
-          groupConsecutive.push(flowGroup);
-        });
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    this.groupConsecutive = JSON.parse(JSON.stringify(this.groupConsecutive));
+  openAsociationGroup(consignmentSelected) {
+    this.$selectGroup.showModal(consignmentSelected, 'consignmentPanel');
   }
 
   openActualStatus(data: any) {
@@ -1144,27 +1066,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     }
   }
 
-  updateConsignmentGroup() {
-    this.loadingScreenService.startLoading();
-    this.maneuversService.updateGroupConsignment(this.consignmentGroup)
-      .then(() => {
-        $("#selectGrupo").modal('hide');
-        this.loadingScreenService.stopLoading();
-        this.groupValue = undefined;
-        let message = 'Consignación: ' + this.consignmentGroup.consignmentId + ' actualizada.';
-        let typeMessage = 'success';
-        
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-      })
-      .catch((response) => {
-        this.loadingScreenService.stopLoading();
-        $("#selectGrupo").modal('hide');
-        let message = "Se ha producido un error al guardar grupo de la consignación " + this.consignmentGroup.consignmentId;
-        let typeMessage = 'error';
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-      });
-  }
-
   // actuliaza la data en grid de consignaciones
   saveChangeConsignment(consigmentData: ConsignacionesModel) {
     this.loadingScreenService.startLoading();
@@ -1370,100 +1271,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
     this.model.LevelImpactId = event.itemData.id;
   }
 
-  // evento de seleccion de grupo para una consignacion
-  changeSelectGroup(event: any) {
-    if (event.itemData != null) {
-      this.activeCombo = false;
-      this.consignmentGroup.groupNumber = event.itemData.value;
-      this.groupValue = event.itemData.value;
-      this.consignmentGroup.flowGroupConsecutive = event.itemData.flowGroupConsecutive;
-    } else {
-      this.activeCombo = true;
-    }
-  }
-
-  // Manejo de radiobutton de Impacto Operativo
-  QuestionOne() {
-    this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
-    this.saveLevelImpact = true;
-    if (this.consignmentImpact.operativeImpact) {
-      this.consignmentImpact.operativeImpactManually = true;
-    } else {
-      this.consignmentImpact.operativeImpactManually = false;
-    }
-  }
-
-  QuestionThree() {
-    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
-    this.saveAuthorization = true;
-    if (this.consignmentImpact.lockedAuthorization) {
-      this.consignmentImpact.lockedAuthorizationManually = true;
-    } else {
-      this.consignmentImpact.lockedAuthorizationManually = false;
-    }
-  }
-
-  // Manejo de radiobutton de recele
-  QuestionTwo(event: any) {
-    this.consignmentImpact.recele = event.checked;
-  }
-
-  // Manejo button Guardar de recele
-  updateRecele() {
-    this.changeReceleOrOperativeImpact();
-  }
-
-  // Manejo button Guardar de operativeImpact
-  updateOperativeLevelImpact() {
-    this.changeReceleOrOperativeImpact();
-  }
-
-  changeReceleOrOperativeImpact() {
-    const updatedData = new OperativeImpactLevelModel();
-    updatedData.date = this.consignmentImpact.date;
-    updatedData.recele = this.consignmentImpact.recele;
-    updatedData.consignmentId = this.consignmentImpact.consignmentId;
-    updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
-    updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
-    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
-    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
-    if (updatedData.date === undefined) {
-      this.dateResult = new Date();
-      updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
-    }
-    this.UpdateImpactOperativeLevel(updatedData);
-  }
-
-  // Ejecución del servicio
-  UpdateImpactOperativeLevel(updatedData: any) {
-    return new Promise((resolve) => {
-      this.loadingScreenService.startLoading();
-      this.maneuversService.updateConsignmentImpact(updatedData)
-        .then((data) => {
-          this.loadingScreenService.stopLoading();
-          this.saveAuthorization = false;
-          this.saveLevelImpact = false;
-          let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
-          let typeMessage = 'success';
-          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          resolve(data);
-          setTimeout(() => {
-            this.loadingScreenService.stopLoading();
-          }, 1000);
-        })
-        .catch((error) => {
-          this.loadingScreenService.stopLoading();
-          const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
-          const message = "Se ha producido un error al guardar " + authorizationOrLevelImpact + " de la consignación " + updatedData.consignmentId;
-          const typeMessage = 'error';
-          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          setTimeout(() => {
-            this.loadingScreenService.stopLoading();
-          }, 1000);
-        });
-    });
-  }
-
   changeCause(event: any) {
     let itemDataId = !isNullOrUndefined(event.itemData) ? !isNullOrUndefined(event.itemData.id) && event.itemData.id != '' ? event.itemData.id : undefined : undefined;
     if (!isNullOrUndefined(itemDataId)) {
@@ -1624,7 +1431,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
       = this.levelImpactValue
       = this.realStartDate
       = '';
-    this.groupValue = undefined;
     this.showAlert = false;
     this.showAlert1 = false;
     this.showAlert2 = false;

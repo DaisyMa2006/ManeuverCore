@@ -133,6 +133,7 @@ import { AdditionalFieldsSettledComponent } from './components/additional-fields
 import { ModalEditTimesComponent } from './components/draganddrop/modal-edit-times/modal-edit-times.component';
 import { CreateEventModalComponent } from './components/create-event-modal/create-event-modal.component';
 import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuver.component';
+import { ConsignmentGroupComponent } from './components/consignment-group/consignment-group.component';
 
 
 @NgModule({
@@ -196,6 +197,7 @@ import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuv
     LoadingScreenComponent,
     CreateEventModalComponent,
     CloneManeuverComponent,
+    ConsignmentGroupComponent,
   ],
   entryComponents: [
     MessageComponent

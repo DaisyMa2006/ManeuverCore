@@ -152,10 +152,10 @@ describe('ConsignmentGroupGridComponent', () => {
     let router: Router;
     router = TestBed.get(Router);
     spyOn(maneuverStateTracker, 'GetManeuverEditing').and.returnValue(false);
-    spyOn(router, 'navigate');
+    spyOn(router, 'navigateByUrl');
     let data = [{consecutive: 'C03452354'}];
     component.openconsignmentReportModal(data,data);
-    expect(router.navigate).toHaveBeenCalled();
+    expect(router.navigateByUrl).toHaveBeenCalled();
   });
 
   it('should get permission', () => {

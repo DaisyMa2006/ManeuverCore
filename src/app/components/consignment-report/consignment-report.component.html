@@ -1,4 +1,4 @@
-<div class="sio-container">
+<div class="sio-container" *ngIf="dataUrl != null && dataUrl != undefined">
     <div class="row">
         <div class="col-md-10">
             <h1 class="title">Detalle de consignaciones</h1>
@@ -47,17 +47,17 @@
                                 </e-column>
                                 <e-column field='flowConsignmentGroup.groupNumber' headerText='Grupo' width='80' [filter]='filter'>
                                     <ng-template #template let-dataGridReport>
-                                        <div
-                                            *ngIf="dataGridReport.flowConsignmentGroup.groupNumber != 0; else templateNameThree">
-                                            <div class="d-inline-flex p-2">
-                                                <div class="circle">
+                                        <div class="pointer"  [ngClass]="validated.ASIGNAR_GRUPO ? '' : 'disabled'">
+                                            <div class="d-inline-flex p-2" (click)="openAsociationGroup(dataGridReport)">
+                                                <div class="circle" 
+                                                    *ngIf="(dataGridReport.actualStatus.description === 'Aprobada' || dataGridReport.actualStatus.description === 'EnEjecucion') && (dataGridReport.flowConsignmentGroup.groupNumber != 0); else templateNameThree">
                                                     <span><strong>{{dataGridReport.flowConsignmentGroup.groupNumber}}</strong></span>
                                                 </div>
+                                                <ng-template #templateNameThree>
+                                                    ...
+                                                </ng-template>
                                             </div>
                                         </div>
-                                        <ng-template #templateNameThree>
-                                            ...
-                                        </ng-template>
                                     </ng-template>
                                 </e-column>
                                 <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160' clipMode='EllipsisWithTooltip'>
@@ -145,19 +145,35 @@
                                     </e-column>
                                     <e-column field='consignmentImpact.lockedAuthorization' headerText='Autorizado'
                                         textAlign='Center' [filter]='filter' width='60'>
-                                        <ng-template #template let-dataConsignment>
-                                            <span>
-                                                <em [ngClass]="dataConsignment.consignmentImpact.lockedAuthorization ? 'color-gray' : 'color-purple'"
-                                                    class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></em>
+                                        <ng-template #template let-data>
+                                            <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
+                                                class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment)">
+                                                <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
+                                                    class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
                                             </span>
+                                            <ng-template #notLockedAuthorization>
+                                                <span>
+                                                    <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
+                                                        class="sio-icon ico-autorizacion"
+                                                        style="font-size: 1.5rem;"></em>
+                                                </span>
+                                            </ng-template>
                                         </ng-template>
                                     </e-column>
                                     <e-column field='consignmentImpact.operativeImpact' headerText='IO'
                                         [filter]='filter' width='30'>
-                                        <ng-template #template let-dataConsignment>
-                                            <span
-                                                [ngClass]="dataConsignment.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
-                                                class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></span>
+                                        <ng-template #template let-data>
+                                            <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
+                                                <div class="ponter" (click)="changeAutorizationOrLevelImpact(data, 2, dataConsignment)">
+                                                    <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                                        class="sio-icon ico-autorizacion"
+                                                        style="font-size: 1.5rem;"></em>
+                                                </div>
+                                            </div>
+                                            <ng-template #dontShowModalrol>
+                                                <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                                    class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
+                                            </ng-template>
                                         </ng-template>
                                     </e-column>
                                     <e-column field='consignmentImpact.recele' headerText='RE' [filter]='filter'
@@ -324,3 +340,5 @@
         </div>
     </div>
 </div>
+
+<consignment-group #selectGroup [dateConsult]="dateConsult" (updateGroupd)="updataDataGrid($event)"></consignment-group>
