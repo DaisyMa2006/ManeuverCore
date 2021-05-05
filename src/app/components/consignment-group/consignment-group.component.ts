@@ -117,7 +117,6 @@ export class ConsignmentGroupComponent implements OnInit {
     this.loadingScreenService.startLoading();
     this.maneuversService.updateGroupConsignment(this.consignmentGroup)
       .then((data) => {
-        console.log("data save", data);
         this.getGroupsForDay(this.dateConsultConvert, true);
         $("#selectGrupo").modal('hide');
         this.loadingScreenService.stopLoading();

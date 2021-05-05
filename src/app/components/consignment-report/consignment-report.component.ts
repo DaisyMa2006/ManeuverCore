@@ -6,12 +6,10 @@ import {
   SelectionSettingsModel
 } from '@syncfusion/ej2-angular-grids';
 import utils from '../../utils/utils';
-import { ActivatedRoute, Router } from '@angular/router';
 import { ModalFlowsComponent } from '../modal-flows/modal-flows.component';
 import UtilsSecuences from '../../utils/utilsSecuences';
 import { isNullOrUndefined } from 'util';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
-import { ConsigmentGroupsModel } from 'src/app/model/consignmentGroups.model';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
@@ -21,6 +19,7 @@ import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import Utilities from 'src/app/utils/utilities';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'consignment-report',
@@ -82,13 +81,14 @@ export class ConsignmentReportComponent implements OnInit {
   dateConsult: any;
   sioAlert: any;
   utilities = new Utilities();
+  dataUrlConstructor: any
 
-  constructor(private route: ActivatedRoute, private router: Router,
+  constructor(private router: Router,
     private maneuversService: ManeuversService,
     private loadingScreenService: LoadingScreenService,
     private auth: AuthenticationService,
     private readonly sioAlertService: SioAlertService) {
-    this.dataUrl = this.router.getCurrentNavigation().extras.state;
+    this.dataUrlConstructor = this.router.getCurrentNavigation();
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.model = new ConsignacionesModel();
     this.consignmentImpact = new OperativeImpactLevelModel();
@@ -96,35 +96,38 @@ export class ConsignmentReportComponent implements OnInit {
 
   ngOnInit() {
     this.validated = this.auth.objectPermissions();
-    if (!isNullOrUndefined(this.dataUrl)) {
-      this.pageSettings = { pageSizes: true, pageSize: 10 };
-      this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
-      this.filterSettings = { type: 'Excel' };
-      this.filter = { type: 'Excel' };
-      this.selectionSettings = { mode: 'Both' };
-      this.typePanel = this.dataUrl.panel;
-      this.consignmentId = this.dataUrl.consignmentId;
-      this.dateConsult = this.dataUrl.dateConsult;
-      this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
-      if (isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
-      this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
-
-      if (this.data != null) {
-        const dataConsignment: Array<any> = [this.data];
-        const dataConsignmentEdit: Array<any> = [this.data[0]];
-        if (!isNullOrUndefined(this.dataUrl.purl)) {
-          this.purl = decodeURIComponent(this.dataUrl.purl);
-          this.dataConsignment = dataConsignmentEdit;
+    if(!isNullOrUndefined(this.dataUrlConstructor)) {
+      if (!isNullOrUndefined(this.dataUrlConstructor.extras.state)) {
+        this.dataUrl = this.dataUrlConstructor.extras.state;
+        this.pageSettings = { pageSizes: true, pageSize: 10 };
+        this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
+        this.filterSettings = { type: 'Excel' };
+        this.filter = { type: 'Excel' };
+        this.selectionSettings = { mode: 'Both' };
+        this.typePanel = this.dataUrl.panel;
+        this.consignmentId = this.dataUrl.consignmentId;
+        this.dateConsult = this.dataUrl.dateConsult;
+        this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
+        if (isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
+        this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
+  
+        if (this.data != null) {
+          const dataConsignment: Array<any> = [this.data];
+          const dataConsignmentEdit: Array<any> = [this.data[0]];
+          if (!isNullOrUndefined(this.dataUrl.purl)) {
+            this.purl = decodeURIComponent(this.dataUrl.purl);
+            this.dataConsignment = dataConsignmentEdit;
+          }
+          else {
+            this.dataConsignment = dataConsignment;
+          }
+          const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
+          if (isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
+          this.dataAfectations = dataFilter[0].affectations;
+          this.dataGridReport = this.dataGridReportN;
+          this.consecutiveConsignment = this.consignmentId;
+          this.functionGrid(this.dataGridReport);
         }
-        else {
-          this.dataConsignment = dataConsignment;
-        }
-        const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
-        if (isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
-        this.dataAfectations = dataFilter[0].affectations;
-        this.dataGridReport = this.dataGridReportN;
-        this.consecutiveConsignment = this.consignmentId;
-        this.functionGrid(this.dataGridReport);
       }
     }
   }
