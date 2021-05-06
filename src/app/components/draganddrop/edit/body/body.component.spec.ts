@@ -82,12 +82,6 @@ describe('BodyComponent', () => {
     component.flow = flowMocks.loadFlowMock();
   });
 
-  it('should load modal verification note and add string in field', () => {
-    component.createVerificationNote('Test angular');
-    expect(component.action.verificationNote).toEqual('Test angular');
-    fixture.destroy();
-  });
-
   it('should get permission', () => {
     let permissions = component.permissions;
     expect(permissions).toBeDefined();
@@ -197,10 +191,10 @@ describe('BodyComponent', () => {
     expect(component.instructionTime).not.toBeNull()
   })
 
-  it('Should test createVerificationNote', () =>{
-    const event = 'test';
-    component.createVerificationNote(event);
-    expect(component.action.verificationNote).toEqual('test');
+  it('Should test openModalVerificationNote', () =>{
+    spyOn(component.openModalVerificationNoteEvent, 'emit');
+    component.openModalVerificationNote();
+    expect(component.openModalVerificationNoteEvent.emit).toHaveBeenCalled();
   })
 
   it('Should test valueChangeStartDate',() => {
