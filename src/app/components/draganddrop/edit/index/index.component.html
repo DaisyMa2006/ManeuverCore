@@ -79,7 +79,8 @@
                             (additionalFieldsEmit)="additionalFieldsEmit($event)"
                             (restoredAction)="restoredAction($event)" (changeContentEmit)="valueChangeContentEmit()"
                             (changeAvailability)="onChangeAvailability()"
-                            (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)">
+                            (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
+                            (openModalVerificationNoteEvent)="openModalVerificationNote($event)">
                         </draggable-content-edit>
                     </div>
                 </div>
@@ -150,6 +151,31 @@
                         (messageElements)='messageElementsMethod($event)'
                         (addingElements)='changeAditionalElements($event)'></elements>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" data-toggle="modal" id="verificationNoteModal" tabindex="-1"
+    role="dialog" data-backdrop="static" data-keyboard="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modalDialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nota de verificación</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <textarea class="md-textarea form-control textAreaNote" type="text" aria-label="With textarea"
+                    name="verificationNote" #verificationNote maxlength="500" placeholder="Agregar nota de verificación"
+                    rows="8" [(ngModel)]="verificationNoteValue"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn sio-btn-primary"
+                    (click)="createVerificationNote(verificationNote.value)" data-dismiss="modal">Guardar</button>
+                <button type="button" class="btn sio-btn-secondary"
+                    data-dismiss="modal">Cancelar</button>
             </div>
         </div>
     </div>

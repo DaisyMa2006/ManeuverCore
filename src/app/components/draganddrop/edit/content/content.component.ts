@@ -49,6 +49,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Output() changeContentEmit = new EventEmitter();
   @Output() changeAvailability = new EventEmitter();
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
+  @Output() openModalVerificationNoteEvent = new EventEmitter();
 
   @Output() additionalFieldsEmit = new EventEmitter();
 
@@ -175,5 +176,9 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   openModalAdditionalFieldsConsignmentEvent(dataModal) {
     this.openModalAdditionalFieldsConsignment.emit(dataModal);
+  }
+
+  openModalVerificationNote(action) {
+    this.openModalVerificationNoteEvent.emit(action);
   }
 }

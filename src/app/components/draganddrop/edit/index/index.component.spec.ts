@@ -1436,5 +1436,23 @@ describe('DraggableEditComponent', () => {
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled();
   })
+
+  it('should test openModalVerificationNote method', () => {
+    component.actions = actionsMock.slice();
+    let action = component.actions[0];
+    $.fn.hide = () => {}
+    $.fn.modal = () => {}
+    spyOn($.fn, 'modal');
+    component.openModalVerificationNote(action);
+    expect($.fn.modal).toHaveBeenCalled();
+  })
+
+  it('Should test createVerificationNote', () =>{
+    const event = 'test';
+    component.indexActionForVerificationNote = 0;
+    component.actions = actionsMock.slice();
+    component.createVerificationNote(event);
+    expect(component.actions[component.indexActionForVerificationNote].verificationNote).toEqual('test');
+  })
 });
 

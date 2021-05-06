@@ -99,18 +99,6 @@ div.col{
     margin-right: 0px !important;
 }
 
-.textAreaNote {
-    font-size: 0.7rem !important;    
-    border-radius: 1rem;    
-    resize:both !important;
-    min-width: 10rem !important;
-}
-
-.modal-dialog {
-    width: 400px !important; /* New width for default modal */
-    height: 400px!important;
-}
-
 .spanElementActions {
     font-size: 12px;
 }
