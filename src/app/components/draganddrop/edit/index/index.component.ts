@@ -196,6 +196,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   saveFlagFlow: boolean = false;
   private createTypicalFlowsUtil;
   indexActionForChangeCnd: any = -1;
+  verificationNoteValue = '';
+  indexActionForVerificationNote;
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -1670,5 +1672,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         content.$body.$additionalFieldsEdit.setNewSettledNumber(event.settledNumber);
       }
     });
+  }
+
+  openModalVerificationNote(action) {
+    this.indexActionForVerificationNote = this.actions.findIndex(actionFind => actionFind.id == action.id);
+    this.verificationNoteValue = !isNullOrUndefined(this.indexActionForVerificationNote) && this.indexActionForVerificationNote != -1 ? 
+      this.actions[this.indexActionForVerificationNote].verificationNote : '';
+    $('#verificationNoteModal').modal('show');
+    //Move modal of position
+    $('#verificationNoteModal').draggable({ handle: ".modal-header" });
+  }
+
+  createVerificationNote(event) {
+    if(!isNullOrUndefined(this.indexActionForVerificationNote) && this.indexActionForVerificationNote != -1 ) {
+      this.actions[this.indexActionForVerificationNote].verificationNote = event;
+    }
   }
 }

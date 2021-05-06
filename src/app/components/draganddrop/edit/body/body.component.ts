@@ -64,6 +64,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() restoredAction = new EventEmitter();
   @Output() changeAvailability = new EventEmitter();
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
+  @Output() openModalVerificationNoteEvent = new EventEmitter();
 
   @ViewChild(AdditionalFieldsEditComponent) $additionalFieldsEdit: AdditionalFieldsEditComponent;
   @ViewChild(DraggableFooterErrorsEditComponent) $error: DraggableFooterErrorsEditComponent;
@@ -181,26 +182,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     }
   }
 
-  /* istanbul ignore next */
   openModalVerificationNote() {
-    $(`#verificationNoteModal${this.action.index}`).modal('show');
-    //Move modal of position
-    $(`#verificationNoteModal${this.action.index}`).draggable({ handle: ".modal-header" });
+    this.openModalVerificationNoteEvent.emit(this.action);
   }
 
-  createVerificationNote(event) {
-    this.action.verificationNote = event;
-  }
-
-  /* istanbul ignore next */
-  closeModal() {
-    $(`#verificationNoteModal${this.action.index}`).modal('hide');
-    $('body').removeClass('modal-open');
-    $('.modal-backdrop').remove();
-    if (isNullOrUndefined(this.action.verificationNote)) {
-      this.action.verificationNote = '';
-    }
-  }
   //Valida roles, permisos y obtiene los permisos logeados
   get permissions() {
     return environment.permissions

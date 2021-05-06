@@ -146,4 +146,10 @@ describe('ContentComponent', () => {
     component.openModalAdditionalFieldsConsignmentEvent({});
     expect(component.openModalAdditionalFieldsConsignment.emit).toHaveBeenCalledWith({});
   });
+
+  it('should emit openModalVerificationNoteEvent', () => {
+    spyOn(component.openModalVerificationNoteEvent, 'emit');
+    component.openModalVerificationNote({});
+    expect(component.openModalVerificationNoteEvent.emit).toHaveBeenCalledWith({});
+  });
 });
