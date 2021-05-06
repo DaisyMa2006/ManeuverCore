@@ -16,12 +16,13 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
-describe('ConsignmentReportComponent', () => {
+fdescribe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
   let fixture: ComponentFixture<ConsignmentReportComponent>;
   let consignmentsMocks = new ConsignamentsMocks();
+  let dataConsignametFlows = new ConsignamentsMocks();
   let router: Router;
-  
+  let maneuversService: ManeuversService;
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [
@@ -39,15 +40,6 @@ describe('ConsignmentReportComponent', () => {
         ManeuversService,
         AuthenticationService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
-        // {provide: Router, useClass: RouterStub},
-        // {provide: ActivatedRoute, useValue: { 
-        //   snapshot: {
-        //     paramMap: convertToParamMap(
-        //       {
-        //         data: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock())),
-        //         dataGridReport: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock())),
-        //         consignmentId: 'C0097843',
-        //       })}}},
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -60,6 +52,7 @@ describe('ConsignmentReportComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ConsignmentReportComponent);
     router = TestBed.get(Router);
+    maneuversService = TestBed.get(ManeuversService);
     component = fixture.componentInstance;
     component.utilsSecuences = new UtilsSecuences();
     component.utilsSecuences.asignationStructFlag = () => true
@@ -140,120 +133,35 @@ describe('ConsignmentReportComponent', () => {
     expect(component.modalFlow.flows).toEqual(consignment.flows);
   });
 
-  // it('Should defined consignmentImpact', () => {
-  //   let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
-  //   component.data = consignmentMock;
-  //   component.openLockedAuthorization(consignmentMock[0]);
-  //   expect(component.consignmentImpact).toBeDefined();
-  //   fixture.destroy();
-  // });
-  // it('Change flag authomatization', () => {
-  //   component.consignmentImpact.lockedAuthorization = false;
-  //   component.QuestionThree();
-  //   expect(component.consignmentImpact.lockedAuthorization).toBeTruthy();
-  // });
-  // it('Change flag operativeImpact', () => {
-  //   component.consignmentImpact.operativeImpact = false;
-  //   component.QuestionOne();
-  //   expect(component.consignmentImpact.operativeImpact).toBeTruthy();
-  // });
-  // it('Should set recele true', () => {
-  //   component.QuestionTwo({checked:true});
-  //   expect(component.consignmentImpact.recele).toBeTruthy();
-  // })
+  it('Should defined consignmentImpact QuestionOne', () => {
+    let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
+    spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
+    component.data = consignmentMock;
+    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock);
+    expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
+  });
 
-  // it('Should call changeReceleOrOperativeImpact from updateRecele',() => {
-  //   spyOn(component,'changeReceleOrOperativeImpact');
-  //   component.updateRecele();
-  //   expect(component.changeReceleOrOperativeImpact).toHaveBeenCalled();
-  // })
-  // it('Should test changeAuthorizationOrLevelImpact',() => {
-  //   const type = 1;
-  //   const data = {}
-  //   spyOn(component,'openLockedAuthorization')
-  //   spyOn(component,'updateOperativeLevelImpact')
-  //   spyOn(component,'QuestionThree')
-  //   spyOn(component,'QuestionOne')
-  //   component.changeAutorizationOrLevelImpact(data,type)
-  //   expect(component.QuestionThree).toHaveBeenCalled();
-  // })
+  it('Should defined consignmentImpact QuestionThree', () => {
+    let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
+    spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
+    component.data = consignmentMock;
+    component.changeAutorizationOrLevelImpact(consignmentMock[0],3,consignmentMock);
+    expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
+  });
 
-  // it('Should test changeAuthorizationOrLevelImpact call questionOne',() => {
-  //   const type = 2;
-  //   const data = {}
-  //   spyOn(component,'openLockedAuthorization')
-  //   spyOn(component,'updateOperativeLevelImpact')
-  //   spyOn(component,'QuestionThree')
-  //   spyOn(component,'QuestionOne')
-  //   component.changeAutorizationOrLevelImpact(data,type)
-  //   expect(component.QuestionOne).toHaveBeenCalled();
-  // })
-  // it('Should test openLevelImpact', () => {
-  //   const data = {id:'12',consecutive:'1'};
-  //   component.data = [
-  //     {consecutive:'1', 
-  //     realStartDate:'01/01/2020', 
-  //     scheduledStartDate:'01/01/2020',
-  //     flagStartColor:'red', 
-  //     causeRealStartDateChangeId:'12345',
-  //     id:'12',
-  //     realEndDate:'01/01/2020', 
-  //     affectations:[{realStartDate:null, id:'33',consignmentId:'12'}],
-  //     actualStatusId:'1234556',
-  //     causeStatusChangeId:'111',
-  //     statusChangeDate:'999',
-  //     statusChangeObservation:'asdf',
-  //     levelImpactId:'asdf'
-  //   }];
-  //   component.openLevelImpact(data)
-  //   expect(component.model.Id).toEqual('12')
-  //   expect(component.model.Consecutive).toEqual('1')
-  //   expect(component.levelImpactValue).toEqual('asdf')
-  // })
-  // it('Should call changeReceleOrOperativeImpact', () => {
-  //   spyOn(component,'changeReceleOrOperativeImpact')
-  //   component.updateOperativeLevelImpact();
-  //   expect(component.changeReceleOrOperativeImpact).toHaveBeenCalled();
-  // })
-  // it('Should test QuestionOne with opeartiveImpact false', () => {
-  //   component.consignmentImpact = new OperativeImpactLevelModel();
-  //   component.consignmentImpact.operativeImpact = true;
-  //   component.QuestionOne();
-  //   expect(component.consignmentImpact.operativeImpactManually).toBeFalsy()
-  // })
+  it('Should updataDataGride', () => {
+    let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
+    component.dataGridReport = consignmentMock;
+    component.updataDataGrid(consignmentMock[0]); 
+    expect(component.dataGridReport).toEqual(consignmentMock);
+  });
 
-  // it('Should test QuestionThree with lockedAuthorizationManually  false', () => {
-  //   component.consignmentImpact = new OperativeImpactLevelModel();
-  //   component.consignmentImpact.lockedAuthorization = true;
-  //   component.QuestionThree();
-  //   expect(component.consignmentImpact.lockedAuthorization).toBeFalsy()
-  // })
+  it('Should defined consignmentImpact error service', () => {
+    let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
+    spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.reject('false'));
+    component.data = consignmentMock;
+    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock);
+    expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
+  });
 
-  // it('Should test changeReceleOrOperativeImpact', () => {
-  //   component.consignmentImpact = new OperativeImpactLevelModel();
-  //   let data = null;
-  //   component.utils = new utils();
-  //   spyOn(component,'UpdateImpactOperativeLevel').and.callThrough()
-  //   spyOn(component.utils,'setYearMonthDayInDate');
-  //   component.consignmentImpact.date = '01/01/2020'
-  //   component.changeReceleOrOperativeImpact();
-  //   expect(component.utils.setYearMonthDayInDate).not.toHaveBeenCalled()
-  // })
-
-  // it('Should test changeReceleOrOperativeImpact', () => {
-  //   component.consignmentImpact = new OperativeImpactLevelModel();
-  //   let data = null;
-  //   component.utils = new utils();
-  //   spyOn(component,'UpdateImpactOperativeLevel').and.callThrough()
-  //   spyOn(component.utils,'setYearMonthDayInDate');
-  //   component.consignmentImpact.date = undefined
-  //   component.changeReceleOrOperativeImpact();
-  //   expect(component.utils.setYearMonthDayInDate).toHaveBeenCalled()
-  // });
-
-  // it('Should test service in UpdateImpactOperativeLevel method', () => {
-  //   spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.resolve([{id:'1'}]));
-  //   component.UpdateImpactOperativeLevel({});
-  //   expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled()
-  // });
 });
