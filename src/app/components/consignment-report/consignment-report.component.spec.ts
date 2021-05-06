@@ -16,7 +16,7 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
-fdescribe('ConsignmentReportComponent', () => {
+describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
   let fixture: ComponentFixture<ConsignmentReportComponent>;
   let consignmentsMocks = new ConsignamentsMocks();
