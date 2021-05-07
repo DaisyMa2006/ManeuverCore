@@ -73,11 +73,7 @@
               "outputHashing": "none",
               "namedChunks": false,
               "extractLicenses": false,
-              "vendorChunk": false,
-              "sourceMap": false,
-              "optimization": true,
-              "aot": false,
-              "buildOptimizer": false
+              "vendorChunk": true
             },
             "qa": {
               "fileReplacements": [
