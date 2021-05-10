@@ -227,13 +227,13 @@ describe('CloneManeuverComponent', () => {
   it('should save maneuver', () => {
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(true));
     component.dataCompleteForClone = [{}];
-    component.saveManeuver(0, {});
+    component.saveManeuver({});
     expect(flowService.saveFlow).toHaveBeenCalled();
   });
 
   it('should not save maneuver', () => {
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.reject({status: 500}));
-    component.saveManeuver(1, {});
+    component.saveManeuver({});
     expect(flowService.saveFlow).toHaveBeenCalled();
   });
 });
