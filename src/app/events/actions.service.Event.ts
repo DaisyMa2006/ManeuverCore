@@ -14,6 +14,7 @@ export class ActionsServiceEvent{
     public onChangeShowTransitionsErrors: EventEmitter<boolean> = new EventEmitter<boolean>();
     public onChangeTransitionsWhenDeleteActions: EventEmitter<boolean> = new EventEmitter<boolean>();
     public onchangeErrorInTransition: EventEmitter<boolean> = new EventEmitter<boolean>();
+    public onchangevalidateTransitionsForClone: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     public change(data:Array<any>) {
         this.onChange.emit(data);
@@ -49,5 +50,9 @@ export class ActionsServiceEvent{
 
     public errorInTransition(data: any) {
         this.onchangeErrorInTransition.emit(data);
+    }
+
+    public validateTransitionsForClone(data: any) {
+        this.onchangevalidateTransitionsForClone.emit(data);
     }
 }

@@ -37,6 +37,9 @@ export class CloneManeuverComponent implements OnInit {
   @Input() eventId: string;
   @Input() validated: Array<any>;
 
+  @ViewChild('gridClone') public grid: GridComponent;
+  @ViewChild('calendar') public calendar: DateInputComponent;
+
   modalShow = false;
   min: Date;
   max: Date;
@@ -66,8 +69,8 @@ export class CloneManeuverComponent implements OnInit {
   statusAction;
   actionValidatedError;
   matrices: Array<any> = [];
-  @ViewChild('gridClone') public grid: GridComponent;
-  @ViewChild('calendar') public calendar: DateInputComponent;
+  contFlowsToValidate = 0;
+  validateFlowToSave: boolean = false;
 
   constructor(
     private datePipe: DatePipe,
@@ -88,6 +91,7 @@ export class CloneManeuverComponent implements OnInit {
   ngOnInit() {
     this.consigmentsFilter.Consecutive = this.consignmentId;
     this.consigmentsFilter.ScheduledStartDate = this.dateFilter;
+    this.validateFlowsForSave();
   }
 
   ngAfterViewInit() {
@@ -247,35 +251,46 @@ export class CloneManeuverComponent implements OnInit {
   cloneManeversByDates() {
     this.loadingScreenService.startLoading();
     let idsFlows = this.flowsToClone.map(flow => flow.flowId);
-    let actionValidated = undefined;
+    this.contFlowsToValidate = 0;
+    this.validateFlowToSave = false;
+    this.dataCompleteForClone = [];
     this.getFlows(idsFlows)
       .then(() => {
-        this.getAllActionsDb()
-          .then(() => {
-            for(let i = 0; i < this.dataCompleteForClone.length; i++) {
-              let actionsDbFind = this.actionsDb.find(actionDb => actionDb.idFlow == this.dataCompleteForClone[i].idFlow && actionDb.dateToClone.dateSelectedWithFormat == this.dataCompleteForClone[i].dateClone.dateSelectedWithFormat);
-              if(!isNullOrUndefined(actionsDbFind)) {
-                actionValidated = this.validateTransitions(this.dataCompleteForClone[i].flowClone.actions, actionsDbFind);
-                if(actionValidated.error) {
-                  this.getErrorDatDb(actionValidated, this.dataCompleteForClone[i].flowClone, this.dataCompleteForClone[i].idFlow);
-                  break;
-                }else {
-                  this.saveManeuver(i, this.dataCompleteForClone[i].flowClone);
-                }
-              }else {
-                this.saveManeuver(i, this.dataCompleteForClone[i].flowClone);
-              }
-            }
-          });
+        this.actionsServiceEvent.validateTransitionsForClone(true);
       });
   }
 
-  saveManeuver(contFor, flowToSave) {
+  validateFlowsForSave() {
+    this.actionsServiceEvent.onchangevalidateTransitionsForClone.subscribe({
+      next: (res: any) => {
+        let actionValidated = undefined;
+        this.getLastAndAfterActions(this.dataCompleteForClone[this.contFlowsToValidate].flowToClone)
+          .then((actionsDB) => {
+            if(!isNullOrUndefined(actionsDB)) {
+              actionValidated = this.validateTransitions(this.dataCompleteForClone[this.contFlowsToValidate].flowToClone.actions, actionsDB);
+              if(actionValidated.error) {
+                this.getErrorDatDb(actionValidated, this.dataCompleteForClone[this.contFlowsToValidate].flowToClone, this.dataCompleteForClone[this.contFlowsToValidate].idFlow);
+              }else {
+                this.saveManeuver(this.dataCompleteForClone[this.contFlowsToValidate].flowToClone);
+              }
+            }else {
+              this.saveManeuver(this.dataCompleteForClone[this.contFlowsToValidate].flowToClone);
+            }
+          });
+      }
+    });
+  }
+
+  saveManeuver(flowToSave) {
     this.flowService.saveFlow(flowToSave)
       .then(() => {
-        if(contFor == (this.dataCompleteForClone.length - 1)) {
+        if(this.contFlowsToValidate == (this.dataCompleteForClone.length - 1)) {
           this.loadingScreenService.stopLoading();
           this.showMessageOfConfirmation();
+        }
+        else {
+          this.contFlowsToValidate++
+          this.actionsServiceEvent.validateTransitionsForClone(true);
         }
       })
       .catch((error) => {
@@ -307,11 +322,20 @@ export class CloneManeuverComponent implements OnInit {
             cont ++;
             if(cont == idsFlows.length) {
               this.flowsToCloneComplete = this.sortingFlowByMinorHour(this.flowsToCloneComplete);
+              this.getDataCopleteFlowsByDate();
               resolve(true)
             }
           })
       });
     });
+  }
+
+  getDataCopleteFlowsByDate() {
+    for(let i = 0; i < this.datesForClone.length; i++) {
+      for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
+         this.dataCompleteForClone.push({idFlow: this.flowsToCloneComplete[j].id, flowToClone: this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i])});
+      }
+    }
   }
 
   getDataFlowToClone(flowToClone, dateToClone) {
@@ -363,67 +387,43 @@ export class CloneManeuverComponent implements OnInit {
     return dateConcat;
   }
 
-  getAllActionsDb() {
+  getLastAndAfterActions(flowToClone) {
     return new Promise((resolve) => {
-      this.actionsDb = [];
-      this.dataCompleteForClone = [];
-      let filterFlowsWithActions = this.flowsToCloneComplete.filter(flow => !isNullOrUndefined(flow.actions) && flow.actions.length > 0);
-      let cont = 0;
-      let lenthDataComplete = this.datesForClone.length * this.flowsToCloneComplete.length;
-      for(let i = 0; i < this.datesForClone.length; i++) {
-        for(let j = 0; j < this.flowsToCloneComplete.length; j++) {
-          let flowsToCloneComplete = this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]);
-           this.dataCompleteForClone.push({dateClone: this.datesForClone[i], idFlow: this.flowsToCloneComplete[j].id, flowClone: JSON.parse(JSON.stringify(flowsToCloneComplete))});
-          if(this.flowsToCloneComplete[j].actions.length > 0) {
-            this.getLastAndAfterActions(flowsToCloneComplete, this.datesForClone[i], this.flowsToCloneComplete[j].id)
-              .then((actionsDb) => {
-                cont++;
-                this.actionsDb.push(actionsDb);
-                if(this.dataCompleteForClone.length == lenthDataComplete && cont == filterFlowsWithActions.length) {resolve(true)}
-              });
-          }else {
-            if(this.dataCompleteForClone.length == lenthDataComplete && filterFlowsWithActions.length == 0) {
-              resolve(true);
-            } 
+      if(flowToClone.actions.length == 0) {
+        resolve(undefined);
+      }else {
+        var promises = [];
+        let actionsDb = {actionsBefore: [], actionsAfter: []}
+        for(let i = 0; i < 2; i++) {
+          if(i == 0) {
+            promises.push(
+              this.actionService.getLastAcionsTransitionsByElementsByScheduleStartDate([flowToClone.actions[0].elementId], flowToClone.actions[0].scheduledStartDate, flowToClone.statusTypeId, flowToClone.id)
+                .then((actionsBeforeDb: Array<any>) => {
+                  actionsDb.actionsBefore = actionsBeforeDb;
+                })
+                .catch((error) => {
+                  this.loadingScreenService.stopLoading();
+                  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                })
+            );
+          }else if(i == 1) {
+            let dataActionForConsult = { "element": flowToClone.actions[flowToClone.actions.length - 1].elementId, "date": flowToClone.actions[flowToClone.actions.length - 1].scheduledStartDate };
+            promises.push(
+              this.actionService.getLastActionsAroundByElement(dataActionForConsult)
+                .then((actionsAfterDb) => {
+                  actionsDb.actionsAfter = actionsAfterDb.lastActionsAfter;
+                })
+                .catch((error) => {
+                  this.loadingScreenService.stopLoading();
+                  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                })
+            );
           }
         }
+        Promise.all(promises).then(() => {
+          resolve(actionsDb);
+        });
       }
-    });
-  }
-
-  getLastAndAfterActions(flowToClone, dateForClone, flowId) {
-    return new Promise((resolve) => {
-      var promises = [];
-      let actionsDb = {idFlow: flowId, dateToClone: dateForClone, actionsBefore: [], actionsAfter: []}
-      for(let i = 0; i < 2; i++) {
-        if(i == 0) {
-          promises.push(
-            this.actionService.getLastAcionsTransitionsByElementsByScheduleStartDate([flowToClone.actions[0].elementId], flowToClone.actions[0].scheduledStartDate, flowToClone.statusTypeId, flowToClone.id)
-              .then((actionsBeforeDb: Array<any>) => {
-                actionsDb.actionsBefore = actionsBeforeDb;
-              })
-              .catch((error) => {
-                this.loadingScreenService.stopLoading();
-                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-              })
-          );
-        }else if(i == 1) {
-          let dataActionForConsult = { "element": flowToClone.actions[flowToClone.actions.length - 1].elementId, "date": flowToClone.actions[flowToClone.actions.length - 1].scheduledStartDate };
-          promises.push(
-            this.actionService.getLastActionsAroundByElement(dataActionForConsult)
-              .then((actionsAfterDb) => {
-                actionsDb.actionsAfter = actionsAfterDb.lastActionsAfter;
-              })
-              .catch((error) => {
-                this.loadingScreenService.stopLoading();
-                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-              })
-          );
-        }
-      }
-      Promise.all(promises).then(() => {
-        resolve(actionsDb);
-      });
     });
   }
 
@@ -466,9 +466,14 @@ export class CloneManeuverComponent implements OnInit {
     }else {
       route = "<span><a style='color: #440099' target='_blank'>" + this.actionValidatedError.errorData.routerLink.name + "</a></span>"
     }
-    let maneuverError = "<br/><span><strong>P:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.scheduledDate) + "<br/></span>" +
-      "<span><strong>I:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.instruction) + "</span><span><strong>&nbsp;&nbsp;O:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.ocurrence) + "</span><br/>" +
-      "<span><strong>Acción:&nbsp;</strong>" + this.actionValidatedError.errorData.transition + "<br/></span>" +
+    let maneuverError = "<br/><span><strong>P:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.scheduledDate) + "<br/></span>";
+    if(!isNullOrUndefined(this.actionValidatedError.errorData.instruction)){
+      maneuverError = maneuverError + "<span><strong>I:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.instruction) + "</span>";
+    }
+    if(!isNullOrUndefined(this.actionValidatedError.errorData.ocurrence)) {
+      maneuverError = maneuverError + "<span><strong>&nbsp;&nbsp;O:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.ocurrence) + "</span>"
+    }
+    maneuverError = maneuverError +  "<br/><span><strong>Acción:&nbsp;</strong>" + this.actionValidatedError.errorData.transition + "<br/></span>" +
       "<strong>Estado acción:&nbsp;</strong>" + this.actionValidatedError.errorData.status +
       "<span><br/>" +
       "<strong>Panel de origen:&nbsp;</strong>(" +
