@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
@@ -21,6 +21,7 @@ import CreateUtils from 'src/app/utils/template/create';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { FlowModel } from 'src/app/model/Flow.model';
 import { CreateActionsParams } from 'src/app/model/Actions.model';
+import { Subscription } from 'rxjs';
 
 declare var require: any
 var $ = require('jquery');
@@ -30,7 +31,7 @@ var $ = require('jquery');
   templateUrl: './clone-maneuver.component.html',
   styleUrls: ['./clone-maneuver.component.scss']
 })
-export class CloneManeuverComponent implements OnInit {
+export class CloneManeuverComponent implements OnInit, OnDestroy {
 
   @Input() consignmentId: string;
   @Input() dateFilter: any;
@@ -71,6 +72,8 @@ export class CloneManeuverComponent implements OnInit {
   matrices: Array<any> = [];
   contFlowsToValidate = 0;
   validateFlowToSave: boolean = false;
+  cloneSubscription: Subscription;
+  actionsServiceEventSuscription: Subscription;
 
   constructor(
     private datePipe: DatePipe,
@@ -86,6 +89,12 @@ export class CloneManeuverComponent implements OnInit {
     this.utils = new Utils();
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.createUtils = new CreateUtils(elementControllerService);
+  }
+
+  ngOnDestroy(): void {
+    if (!isNullOrUndefined(this.cloneSubscription)) {
+      this.cloneSubscription.unsubscribe();
+    }
   }
 
   ngOnInit() {
@@ -261,7 +270,7 @@ export class CloneManeuverComponent implements OnInit {
   }
 
   validateFlowsForSave() {
-    this.actionsServiceEvent.onchangevalidateTransitionsForClone.subscribe({
+    this.cloneSubscription = this.actionsServiceEvent.onchangevalidateTransitionsForClone.subscribe({
       next: (res: any) => {
         let actionValidated = undefined;
         this.getLastAndAfterActions(this.dataCompleteForClone[this.contFlowsToValidate].flowToClone)
@@ -429,7 +438,7 @@ export class CloneManeuverComponent implements OnInit {
 
   getErrorDatDb(actionValidated, flowToCloneComplete, idFlow) {
     let actionDb = this.actionsDbToValidate.find(action => action.actionId == actionValidated.errorData.idActionDB);
-    this.actionsServiceEvent.onchangeErrorInTransition.subscribe({
+    this.actionsServiceEventSuscription = this.actionsServiceEvent.onchangeErrorInTransition.subscribe({
       next: (res: any) => {
         let statusValue = this.statusAction.find(item => item.id == actionDb.action.statusTypeId);
         actionValidated.errorData.status = statusValue.value;
@@ -491,7 +500,9 @@ export class CloneManeuverComponent implements OnInit {
         html: message
       }
     );
-    this.sioAlertService.alert(alertModel);
+    this.sioAlertService.alert(alertModel).then(result => {
+      this.actionsServiceEventSuscription.unsubscribe();
+    });
   }
 
   showMessageOfConfirmation() {
