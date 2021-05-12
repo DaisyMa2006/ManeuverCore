@@ -798,7 +798,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   }
 
   changeAutorizationOrLevelImpact(data: any, type: any) {
-    this.consignmentReport.changeAutorizationOrLevelImpact(data,type,this.data);
+    this.consignmentReport.changeAutorizationOrLevelImpact(data,type,this.data, this.date);
   }
 
   openAsociationGroup(consignmentSelected) {

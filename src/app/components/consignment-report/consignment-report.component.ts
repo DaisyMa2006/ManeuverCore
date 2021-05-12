@@ -200,7 +200,8 @@ export class ConsignmentReportComponent implements OnInit {
   }
 
 
-  changeAutorizationOrLevelImpact(data: any, type: any, dataGrid: any) {
+  changeAutorizationOrLevelImpact(data: any, type: any, dataGrid: any, calendarDate) {
+    this.dateResult = calendarDate;
     this.loadingScreenService.startLoading();
     this.openLockedAuthorization(data, dataGrid);
     type == 1 ? this.QuestionThree() : this.QuestionOne();
@@ -246,7 +247,7 @@ export class ConsignmentReportComponent implements OnInit {
     updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
     updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
-      this.dateResult = new Date();
+      // this.dateResult = new Date();
       updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }
     this.UpdateImpactOperativeLevel(updatedData);
