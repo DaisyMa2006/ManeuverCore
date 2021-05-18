@@ -147,7 +147,7 @@
                                         textAlign='Center' [filter]='filter' width='60'>
                                         <ng-template #template let-data>
                                             <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
-                                                class="pointer" (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment)">
+                                                class="pointer" (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment, dateConsult)">
                                                 <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
                                                     class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
                                             </span>
@@ -164,7 +164,7 @@
                                         [filter]='filter' width='30'>
                                         <ng-template #template let-data>
                                             <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
-                                                <div class="pointer" (click)="changeAutorizationOrLevelImpact(data, 2, dataConsignment)">
+                                                <div class="pointer" (click)="changeAutorizationOrLevelImpact(data, 2, dataConsignment, dateConsult)">
                                                     <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
                                                         class="sio-icon ico-autorizacion"
                                                         style="font-size: 1.5rem;"></em>

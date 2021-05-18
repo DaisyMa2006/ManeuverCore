@@ -1532,8 +1532,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   parseExcel(file) {
     const date = new Date(this.date);
     const latestDate = this.datePipe.transform(date, 'yyyy-MM-dd');
-    const DayWeek = new Array('Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo');
-    const day = DayWeek[date.getDay() - 1];
+    const DayWeek = new Array('Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado');
+    const day = DayWeek[date.getDay()];
     const numbers = /(\d+)/g;
     const weekNow = this.calcularSemana(date);
     const numberWeek = file.name.match(numbers);
