@@ -34,16 +34,16 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   };
 
   // Grid Elements
-  @ViewChild('gridElements') public gridElements: GridComponent;
+  @ViewChild('gridElements', {static: false}) public gridElements: GridComponent;
   public selectedEventsElements;
   public sortOptionsElements = { columns: [{ field: 'name', direction: 'Ascending' }] };
 
   // Grid Typicals Flows Types
-  @ViewChild('gridTypicalFlowTypes') public gridTypicalFlowTypes: GridComponent;
+  @ViewChild('gridTypicalFlowTypes', {static: false}) public gridTypicalFlowTypes: GridComponent;
   public selectedEventsTypicalFlowTypes;
   public sortOptionsTypicalFlowTypes = { columns: [{ field: 'order', direction: 'Ascending' }] };
 
-  @ViewChild("tooltip") public tooltip: TooltipComponent;
+  @ViewChild("tooltip", {static: false}) public tooltip: TooltipComponent;
 
   constructor(private typeValuesService: TypeValuesService,
     public typicalFlowService: TypicalFlowService,

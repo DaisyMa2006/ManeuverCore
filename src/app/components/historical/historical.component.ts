@@ -30,7 +30,7 @@ export class HistoricalComponent implements OnInit {
   elements: Array<any> = [];
   consinaciones: any = null;
   validate: boolean = true;
-  @Input() element: Array<any> = [];
+  @Input() element: any;
   @Input() consignment: Array<ConsignacionesModel>;
   @Input() historicals: Array<FlowModel>;
   @Input() elementsIndexDb: Array<ElementModel>;
@@ -39,7 +39,7 @@ export class HistoricalComponent implements OnInit {
   @Output() addHistoricalsElement = new EventEmitter();
   @Output() disabledButtonSaveAddIndex = new EventEmitter();
 
-  @ViewChild('closeHistoricalsModal') closeHistoricalsModal: ElementRef;
+  @ViewChild('closeHistoricalsModal', {static: false}) closeHistoricalsModal: ElementRef;
 
   public dataMessage = {
     "message": '',
@@ -47,7 +47,7 @@ export class HistoricalComponent implements OnInit {
     "visibility": false
   };
 
-  @ViewChild('grid')
+  @ViewChild('grid', {static: false})
   grid: GridComponent;
 
   constructor(private elementControllerService: ElementControllerService,

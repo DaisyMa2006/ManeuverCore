@@ -21,11 +21,11 @@ export class SubsystemComponent implements OnInit {
   elements: Array<any> = [];
   validate: boolean = true;
   utilities = new Utilities();
-  @Input() element: Array<any> = [];
+  @Input() element: any;
 
   @Output() addSubsystemElement = new EventEmitter();
 
-  @ViewChild('closeSubsystemModal') closeSubsystemModal: ElementRef;
+  @ViewChild('closeSubsystemModal', {static: false}) closeSubsystemModal: ElementRef;
 
   public dataMessageSubsystems = {
     "message": '',

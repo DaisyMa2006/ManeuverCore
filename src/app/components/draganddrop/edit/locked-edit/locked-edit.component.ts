@@ -30,9 +30,9 @@ const NUMBER_OF_ELEMENTS_GRID = 10;
 export class LockedEditComponent implements OnInit {
   @Input() actions: Array<ActionsModel> = [];
   @Input() elements;
-  @ViewChild('calendarStartDate') public dateFromDateTime: DatetimeComponent;
-  @ViewChild('calendarEndDate') public dateToDateTime: DatetimeComponent;
-  @ViewChild('lockedGrid') public grid: GridComponent;
+  @ViewChild('calendarStartDate', {static: false}) public dateFromDateTime: DatetimeComponent;
+  @ViewChild('calendarEndDate', {static: false}) public dateToDateTime: DatetimeComponent;
+  @ViewChild('lockedGrid', {static: false}) public grid: GridComponent;
   private editUtils: any;
   private utils: any;
   index
@@ -59,6 +59,7 @@ export class LockedEditComponent implements OnInit {
   idLocked;
   lastPage: number;
   actionSelected: ActionsModel;
+  filterSettings;
 
   constructor(private actionService: ActionService,
     private elementControllerService: ElementControllerService,
@@ -71,6 +72,7 @@ export class LockedEditComponent implements OnInit {
   ngOnInit() {
     this.initialPage = { pageSize: NUMBER_OF_ELEMENTS_GRID };
     $('#actionLocked').draggable({ handle: '.modal-header' });
+    this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
   }
 
   /* istanbul ignore next */

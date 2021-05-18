@@ -12,7 +12,7 @@ var $ = require('jquery');
   styleUrls: ['./option.component.css']
 })
 export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit {
-  @Input() validated: Array<any>;
+  @Input() validated: any;
   @Input() flowStatus: any;
   @Input() agent: string;
   @Input() elements: Array<any>;
@@ -27,7 +27,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   @Output() cloneAction = new EventEmitter();
   showButtonHiddenAction: boolean = true;
 
-  @ViewChild('tooltip')
+  @ViewChild('tooltip', {static: false})
   public tooltip: TooltipComponent;
   user: object;
   permissionCopany: boolean = true;

@@ -53,13 +53,12 @@
           <div class="col-md-7">
             <label class="col-form-label col-form-label-sm ">Categoria</label>
             <combobox #categoryCombo [data]="eventCategories" [text]="'Seleccione el estado actual'"
-              (valueChange)="onChangeCategory($event)" [value]="'id'" [description]="'value'"
-              [defaultValue]="statusCauseValue"></combobox>
+              (valueChange)="onChangeCategory($event)" [value]="'id'" [description]="'value'"></combobox>
           </div>
           <div class="col-md-5">
             <label class="col-form-label col-form-label-sm ">Causa detallada</label>
             <combobox #detailedCauseCombo [data]="detailedCausesByCategory" [text]="'Seleccione el estado actual'" [value]="'id'"
-              [description]="'value'" [defaultValue]="statusCauseValue" (valueChange)="onChangeCause($event)" #causeCombo></combobox>
+              [description]="'value'" (valueChange)="onChangeCause($event)" #causeCombo></combobox>
           </div>
         </div>
         <div class="form-row align-items-center">

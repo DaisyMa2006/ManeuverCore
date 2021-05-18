@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
-import { BladerComponent, CanDeactivateBladerComponent } from './components/blader';
 import { EventsManeuversComponent } from './modules/events-maneuvers/events-maneuvers.component';
 import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
 import { APP_BASE_HREF } from '@angular/common';
@@ -24,11 +23,6 @@ const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent },
   { path: 'maneuvers', component: ManeuversComponent, data: { breadcrumb: 'maniobras' } },
   { path: 'consignment-report', component: ConsignmentReportComponent },
-  {
-    path: 'blader/:entry',
-    component: BladerComponent,
-    canDeactivate: [CanDeactivateBladerComponent]
-  },
   { path: '**', redirectTo: '' }
 ];
 
