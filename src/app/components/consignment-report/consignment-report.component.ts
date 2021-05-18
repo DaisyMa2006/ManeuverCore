@@ -64,10 +64,10 @@ export class ConsignmentReportComponent implements OnInit {
   @Input() dataGridReport;
   @Input() consigmentsFilter;
   @Input() dataConsignment;
-  @ViewChild('gridReportConsignment') public gridReportConsignment: GridComponent;
-  @ViewChild('gridDataAffectation') public gridDataAffectation: GridComponent;
-  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
-  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('gridReportConsignment', {static: false}) public gridReportConsignment: GridComponent;
+  @ViewChild('gridDataAffectation', {static: false}) public gridDataAffectation: GridComponent;
+  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
+  @ViewChild('selectGroup', {static: false}) public $selectGroup: ConsignmentGroupComponent;
   typePanel: string;
   consignmentId: string;
   consignmentsfilter: any = [];
@@ -77,7 +77,7 @@ export class ConsignmentReportComponent implements OnInit {
   purl: string;
   tittleConsecutive: any;
   dataUrl: any;
-  validated: any[];
+  validated: any;
   dateConsult: any;
   sioAlert: any;
   utilities = new Utilities();

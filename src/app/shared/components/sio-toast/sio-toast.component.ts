@@ -12,7 +12,7 @@ export class SioToastComponent {
   public message:string = '';
   public type:string = 'e-toast-warning';
   public icon:string = 'ico-notificacion-alerta';
-  @ViewChild('elementToast') element;
+  @ViewChild('elementToast', {static: false}) element;
   
   public onchangeValidateTransitions: EventEmitter<boolean> = new EventEmitter<boolean>();
 

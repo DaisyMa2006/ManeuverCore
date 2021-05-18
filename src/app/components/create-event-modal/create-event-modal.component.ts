@@ -35,18 +35,18 @@ export class CreateEventModalComponent implements OnInit {
   @Output() modalClosed = new EventEmitter();
   @Output() refreshGrid = new EventEmitter();
 
-  @ViewChild('elementsCombo') elementsCombo: ComboboxComponent;
-  @ViewChild('classificationCombo') classificationCombo: ComboboxComponent;
-  @ViewChild('causeCombo') causeCombo: ComboboxComponent;
-  @ViewChild('typeCombo') typeCombo: ComboboxComponent;
-  @ViewChild('canoCombo') canoCombo: ComboboxComponent;
-  @ViewChild('categoryCombo') categoryCombo: ComboboxComponent;
-  @ViewChild('detailedCauseCombo') detailedCauseCombo: ComboboxComponent;
-  @ViewChild('descriptionTexBox') descriptionTexBox: TextBoxComponent;
-  @ViewChild('dateTime') dateTime: DatetimeComponent;
-  @ViewChild('DNACheckbox') DNAcombobox: CheckBoxComponent;
-  @ViewChild('frequencyCheckbox') frequencyCheckbox: CheckBoxComponent;
-  @ViewChild('voltageCheckbox') voltageCheckbox: CheckBoxComponent;
+  @ViewChild('elementsCombo', {static: false}) elementsCombo: ComboboxComponent;
+  @ViewChild('classificationCombo', {static: false}) classificationCombo: ComboboxComponent;
+  @ViewChild('causeCombo', {static: false}) causeCombo: ComboboxComponent;
+  @ViewChild('typeCombo', {static: false}) typeCombo: ComboboxComponent;
+  @ViewChild('canoCombo', {static: false}) canoCombo: ComboboxComponent;
+  @ViewChild('categoryCombo', {static: false}) categoryCombo: ComboboxComponent;
+  @ViewChild('detailedCauseCombo', {static: false}) detailedCauseCombo: ComboboxComponent;
+  @ViewChild('descriptionTexBox', {static: false}) descriptionTexBox: TextBoxComponent;
+  @ViewChild('dateTime', {static: false}) dateTime: DatetimeComponent;
+  @ViewChild('DNACheckbox', {static: false}) DNAcombobox: CheckBoxComponent;
+  @ViewChild('frequencyCheckbox', {static: false}) frequencyCheckbox: CheckBoxComponent;
+  @ViewChild('voltageCheckbox', {static: false}) voltageCheckbox: CheckBoxComponent;
 
   elementsAsociated = []
   typesList: Array<any> = [];

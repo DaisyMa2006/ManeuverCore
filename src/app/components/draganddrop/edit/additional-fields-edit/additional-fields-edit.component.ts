@@ -40,7 +40,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalAdditionalFieldsSettled = new EventEmitter();
   @ViewChildren('combobox') private $combobox: QueryList<ComboboxComponent>;
-  @ViewChild("numericTextBox") $numericTextBox: NumericTextBox;
+  @ViewChild("numericTextBox", {static: false}) $numericTextBox: NumericTextBox;
 
   actionList: Array<any[4]> = [];
   private sioAlert: any

@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import { IndexedDBAngular } from 'indexeddb-angular'
 import { DbService } from '../indexeddb.service'
-import _ from 'lodash'
-import { element } from '@angular/core/src/render3';
 
 
 @Injectable()

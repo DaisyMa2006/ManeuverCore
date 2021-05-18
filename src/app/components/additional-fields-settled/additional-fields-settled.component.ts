@@ -19,7 +19,7 @@ var $ = require('jquery');
   styleUrls: ['./additional-fields-settled.component.scss']
 })
 export class AdditionalFieldsSettledComponent implements OnInit {
-  @ViewChild('gridSettled') grid:GridComponent
+  @ViewChild('gridSettled', {static: false}) grid:GridComponent
   filterSettings;
   pageSettings;
   selectionSettings: SelectionSettingsModel;

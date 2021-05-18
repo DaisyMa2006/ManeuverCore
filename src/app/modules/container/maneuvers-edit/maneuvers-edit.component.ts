@@ -47,7 +47,7 @@ const equal = require('deep-equal');
   styleUrls: ['./maneuvers-edit.component.css']
 })
 export class ManeuversEditComponent implements OnInit, OnDestroy {
-  @Output() validated: any[];
+  @Output() validated: any;
   disableSaveTemplate;
   typePanel: string;
   consignmentId: string;
@@ -109,9 +109,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   lastActions: Array<any> = [];
   idsLockedActions: Array<any> = [];
   sendDataStatusInEdit: { typeStatus: any[]; statusTypeId: string; };
-  @ViewChild(SectionTimesComponent) $sectionTimes: SectionTimesComponent;
-  @ViewChild(DraggableEditComponent) $draggableEdit: DraggableEditComponent;
-  @ViewChild(CloneManeuverComponent) $cloneManeuver: CloneManeuverComponent;
+  @ViewChild(SectionTimesComponent, {static: false}) $sectionTimes: SectionTimesComponent;
+  @ViewChild(DraggableEditComponent, {static: false}) $draggableEdit: DraggableEditComponent;
+  @ViewChild(CloneManeuverComponent, {static: false}) $cloneManeuver: CloneManeuverComponent;
   eventSubscription: any;
 
   typicalFlowId: string;

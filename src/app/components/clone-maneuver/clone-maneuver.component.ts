@@ -35,10 +35,10 @@ export class CloneManeuverComponent implements OnInit {
   @Input() consignmentId: string;
   @Input() dateFilter: any;
   @Input() eventId: string;
-  @Input() validated: Array<any>;
+  @Input() validated: any;
 
-  @ViewChild('gridClone') public grid: GridComponent;
-  @ViewChild('calendar') public calendar: DateInputComponent;
+  @ViewChild('gridClone', {static: false}) public grid: GridComponent;
+  @ViewChild('calendar', {static: false}) public calendar: DateInputComponent;
 
   modalShow = false;
   min: Date;

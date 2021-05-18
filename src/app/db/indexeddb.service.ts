@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
 import { IndexedDBAngular } from 'indexeddb-angular'
 import { environment } from '../../environments/environment'
-
-import _ from 'lodash'
-
 @Injectable()
 export class DbService {
 

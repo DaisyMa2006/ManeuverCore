@@ -36,7 +36,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() elementsType;
   @Input() matrixActionCause;
   @Input() matrixDetailedCausesSystems;
-  @Input() validated: Array<any> = [];
+  @Input() validated: any;
   @Input() systemsInDb: Array<any>;
   @Input() consignmentsList;
   @Input() actions: Array<ActionsModel>;
@@ -66,20 +66,20 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalVerificationNoteEvent = new EventEmitter();
 
-  @ViewChild(AdditionalFieldsEditComponent) $additionalFieldsEdit: AdditionalFieldsEditComponent;
-  @ViewChild(DraggableFooterErrorsEditComponent) $error: DraggableFooterErrorsEditComponent;
-  @ViewChild('transitions') $comboboxTransitions: ComboboxComponent;
+  @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
+  @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
+  @ViewChild('transitions', {static: false}) $comboboxTransitions: ComboboxComponent;
   utilities = new Utilities();
-  private editUtils
-  private utils;
-  private ce: string = environment.ce;
-  private co: string = environment.co;
-  private ms: string = environment.ms;
-  private c: string = environment.c;
-  private pvq: string = environment.pvq;
-  private cop: string = environment.cop;
-  private verification_action: string = environment.verification_action;
-  private agent: string;
+  editUtils
+  utils;
+  ce: string = environment.ce;
+  co: string = environment.co;
+  ms: string = environment.ms;
+  c: string = environment.c;
+  pvq: string = environment.pvq;
+  cop: string = environment.cop;
+  verification_action: string = environment.verification_action;
+  agent: string;
   instructionTime: string;
   occurrenceTime: string;
   confirmationTime: string;
@@ -115,7 +115,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   ngOnInit() {
     this.confirmationColor = environment.colors.confirmationColor;
     this.instructionColor = environment.colors.instructionColor;
-    this.setDetailedCausesFromMatrix(this.action.elementTypeId, this.action.elementId)
     if (isNullOrUndefined(this.action.verificationNote)) { this.action.verificationNote = ''; }
     let actionSelectect = !isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
     this.selectedAction = !isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
@@ -125,6 +124,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     }
     this.setSubscribers();
     this.user = this.auth.user();//obtiene la información de loggin del usuario
+   
   }
   //desusbcrición 
   ngOnDestroy(): void {
@@ -199,6 +199,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   ngAfterViewInit() {
+    this.setDetailedCausesFromMatrix(this.action.elementTypeId, this.action.elementId)
     this.setCheckboxPriorAuthorization();
     if (!isNullOrUndefined(this.action)) {
       //Valida qu elas acciones esten cargadas y invoca función para posicionar scroll segun validaciones

@@ -42,7 +42,7 @@ export class SectionTimesComponent implements OnInit {
   realEndDateTooltip: any;
   utils: any;
   alertDate: any;
-  @Input() validated: Array<any>;
+  @Input() validated: any;
   @Input() actions: Array<ActionsModel>;
   @Output() sendDatesInitials = new EventEmitter();
   @Output() sendChangeDates = new EventEmitter();
@@ -53,8 +53,8 @@ export class SectionTimesComponent implements OnInit {
   @Output() realEndDateManeuverEmit = new EventEmitter();
   @Output() descriptionEmit = new EventEmitter();
   @Output() actualstatusEmit = new EventEmitter();
-  @ViewChild('dateRealStart') public dateRealStart: DatetimeComponent;
-  @ViewChild('dateRealEnd') public dateRealEnd: DatetimeComponent;
+  @ViewChild('dateRealStart', {static: false}) public dateRealStart: DatetimeComponent;
+  @ViewChild('dateRealEnd', {static: false}) public dateRealEnd: DatetimeComponent;
   statusByOperator: string;
   statusvalidate: string;
   notChangeStatus: boolean = true;

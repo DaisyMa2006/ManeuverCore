@@ -16,7 +16,7 @@ import { environment } from '../environments/environment'
 import { SignalRService } from './events/signalr.service'
 import { SignalrRecelePI } from './events/signalrRecelePI.service';
 import { L10n, setCulture } from '@syncfusion/ej2-base';
-import _ from 'lodash'
+import { map } from 'lodash'
 
 // Translator Syncfusion
 import locale_ES from '../assets/l10n/es'
@@ -75,7 +75,7 @@ export class AppComponent implements OnInit {
   setAllMatrix() {
     this.typeValuesService.getbytype(environment.collections_maneuvers)
       .then((data) => {
-        this.localStorageService.setMatrixIds(_.map(data, "id"))
+        this.localStorageService.setMatrixIds(map(data, "id"))
         this.flowService.getMatrixById(data[0].typeId)
           .then((dataMatrix) => {
             let ids: Array<any> = this.localStorageService.getMatrixIds();      
