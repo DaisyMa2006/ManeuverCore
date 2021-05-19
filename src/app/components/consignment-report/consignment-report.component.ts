@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import {
   PageSettingsModel,
@@ -20,6 +20,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import Utilities from 'src/app/utils/utilities';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { Router } from '@angular/router';
+import { ModalCreateManeuversComponent } from './modal-create-maneuvers/modal-create-maneuvers.component';
 
 @Component({
   selector: 'consignment-report',
@@ -27,6 +28,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./consignment-report.component.css']
 })
 export class ConsignmentReportComponent implements OnInit {
+  @Output() createManeuversEmit = new EventEmitter();
   model: ConsignacionesModel;
   consignmentImpact: any;
   saveLevelImpact: boolean;
@@ -68,6 +70,7 @@ export class ConsignmentReportComponent implements OnInit {
   @ViewChild('gridDataAffectation', {static: false}) public gridDataAffectation: GridComponent;
   @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
   @ViewChild('selectGroup', {static: false}) public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('createManeuver', {static: false}) public createManeuver: ModalCreateManeuversComponent;
   typePanel: string;
   consignmentId: string;
   consignmentsfilter: any = [];
@@ -130,6 +133,7 @@ export class ConsignmentReportComponent implements OnInit {
         }
       }
     }
+    console.log('datagrid: ', this.dataConsignment)
   }
 
   async functionGrid(dataGrid) {
@@ -149,21 +153,21 @@ export class ConsignmentReportComponent implements OnInit {
   }
 
   rowSelected(args: any) {
-    if (isNullOrUndefined(args.data.flag)) { this.utilsSecuences.asignationStructFlag([args.data]) }
-    const dataFilter = this.dataConsultConsignment.filter(item => item.consecutive == args.data['consecutive']);
-    this.dataConsignment = [args.data];
+    let dataSelect = isNullOrUndefined(args.data.flag) ?  args.data[0] : args.data;
+    const dataFilter =  this.dataConsultConsignment.filter(item => item.consecutive == dataSelect['consecutive']);
+    this.dataConsignment =  [dataSelect];
     this.dataAfectations = dataFilter[0].affectations;
-    this.consecutiveConsignment = args.data['consecutive'];
-
-    this.agent = args.data['element'].companyShortName;
-    this.entryType = args.data['entryTypeId'];
-    this.origin = args.data['maintenanceOrigin'];
-    this.descriptionWork = args.data['descriptionWork'];
-    this.observations = args.data['observations'];
-    this.observationCnd = args.data['observationCnd'];
-    this.conditionEmergency = args.data['conditionEmergency'];
-    this.observationEmergency = args.data['observationEmergency'];
+    this.consecutiveConsignment =  dataSelect['consecutive'];
+    this.agent =  dataSelect['element'].companyShortName;
+    this.entryType =  dataSelect['entryTypeId'];
+    this.origin =  dataSelect['maintenanceOrigin'];
+    this.descriptionWork =  dataSelect['descriptionWork'];
+    this.observations =  dataSelect['observations'];
+    this.observationCnd =  dataSelect['observationCnd'];
+    this.conditionEmergency =  dataSelect['conditionEmergency'];
+    this.observationEmergency =  dataSelect['observationEmergency'];
   }
+
   functionOrder(data: Array<any>) {
     let utilsToFunction = this.utils;
     data.sort(function (a, b) {
@@ -277,6 +281,10 @@ export class ConsignmentReportComponent implements OnInit {
     this.dataGridReport[dataUpdateIndex].consignmentImpact = {...data.consignmentImpact};
     this.dataGridReport[dataUpdateIndex].flowConsignmentGroup = {...data.flowConsignmentGroup};
     this.dataGridReport = [...this.dataGridReport];
+  }
+
+  modalCreateManeuver(dataConsignment){
+    this.createManeuver.showModal(dataConsignment);
   }
 
 }
