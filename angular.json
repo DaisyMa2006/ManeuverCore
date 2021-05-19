@@ -72,14 +72,13 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
+              "outputHashing": "none",
               "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
               "aot": true,
-              "extractLicenses": true,
-              "vendorChunk": false,
               "buildOptimizer": true
             },
             "dev": {
@@ -89,14 +88,13 @@
                   "with": "src/environments/environment.dev.ts"
                 }
               ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
+              "outputHashing": "none",
               "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
               "aot": true,
-              "extractLicenses": true,
-              "vendorChunk": false,
               "buildOptimizer": true
             },
             "qa": {
@@ -106,14 +104,13 @@
                   "with": "src/environments/environment.qa.ts"
                 }
               ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
+              "outputHashing": "none",
               "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
               "aot": true,
-              "extractLicenses": true,
-              "vendorChunk": false,
               "buildOptimizer": true
             }
           }
@@ -225,15 +222,14 @@
                     "with": "src/environments/environment.prod.ts"
                   }
                 ],
-                "optimization": true,
-                "outputHashing": "all",
-                "sourceMap": false,
-                "extractCss": true,
-                "namedChunks": false,
-                "aot": true,
-                "extractLicenses": true,
-                "vendorChunk": false,
-                "buildOptimizer": true,
+                "outputHashing": "none",
+              "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true,
                 "budgets": [
                   {
                     "type": "initial",
