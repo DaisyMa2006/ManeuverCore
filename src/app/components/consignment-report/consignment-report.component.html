@@ -353,4 +353,4 @@
 </div>
 
 <consignment-group #selectGroup [dateConsult]="dateConsult" (updateGroupd)="updataDataGrid($event)"></consignment-group>
-<modal-create-maneuvers #createManeuver></modal-create-maneuvers>
+<modal-create-maneuvers #createManeuver [validated]='validated' [user]='user' (newFlowEmit)='newFlowEmit($event)'></modal-create-maneuvers>

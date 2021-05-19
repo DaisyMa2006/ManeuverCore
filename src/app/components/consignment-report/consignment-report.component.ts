@@ -28,7 +28,6 @@ import { ModalCreateManeuversComponent } from './modal-create-maneuvers/modal-cr
   styleUrls: ['./consignment-report.component.css']
 })
 export class ConsignmentReportComponent implements OnInit {
-  @Output() createManeuversEmit = new EventEmitter();
   model: ConsignacionesModel;
   consignmentImpact: any;
   saveLevelImpact: boolean;
@@ -85,6 +84,7 @@ export class ConsignmentReportComponent implements OnInit {
   sioAlert: any;
   utilities = new Utilities();
   dataUrlConstructor: any
+  user: object;
 
   constructor(private router: Router,
     private maneuversService: ManeuversService,
@@ -99,6 +99,7 @@ export class ConsignmentReportComponent implements OnInit {
 
   ngOnInit() {
     this.validated = this.auth.objectPermissions();
+    this.user = this.auth.user();//obtiene la información de loggin del usuario
     if(!isNullOrUndefined(this.dataUrlConstructor)) {
       if (!isNullOrUndefined(this.dataUrlConstructor.extras.state)) {
         this.dataUrl = this.dataUrlConstructor.extras.state;
@@ -133,7 +134,6 @@ export class ConsignmentReportComponent implements OnInit {
         }
       }
     }
-    console.log('datagrid: ', this.dataConsignment)
   }
 
   async functionGrid(dataGrid) {
@@ -285,6 +285,13 @@ export class ConsignmentReportComponent implements OnInit {
 
   modalCreateManeuver(dataConsignment){
     this.createManeuver.showModal(dataConsignment);
+  }
+
+  newFlowEmit(event){
+    debugger
+    let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == event.consignmentId);
+    this.dataGridReport[dataUpdateIndex].flows =[...this.dataGridReport[dataUpdateIndex].flows, event];
+    this.dataGridReport = [...this.dataGridReport];
   }
 
 }
