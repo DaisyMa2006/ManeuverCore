@@ -460,7 +460,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data[index].flows[item] = data.flows[item];
       }
     }
-    this.maneuverSecuence(this.data);
+    this.utilsSecuences.maneuverSecuence(this.data);
     this.data = [...this.data];
   }
   /**
@@ -501,7 +501,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
             });
           });
         }
-        this.maneuverSecuence(this.data);
+        this.utilsSecuences.maneuverSecuence(this.data);
         this.data = this.data = [...this.data];
       }
     });
@@ -534,7 +534,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.data[index].updateRealDate = data.updateRealDate;
       this.data[index].statusChangeObservation = data.statusChangeObservation;
       this.data[index].flows = this.updateDataFlowConsignment(index, data.flows);
-      this.maneuverSecuence(this.data);
+      this.utilsSecuences.maneuverSecuence(this.data);
       this.data = this.data = [...this.data];
     }
   }
@@ -587,7 +587,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const seconds = new Date(timeSecuence).getSeconds();
     const minutes = new Date(timeSecuence).getMinutes();
     if (seconds === 0) {
-      this.maneuverSecuence(this.data);
+      this.utilsSecuences.maneuverSecuence(this.data);
     }
     if (minutes === 0 && seconds === 0) {
       this.getReceleConsignmet();
@@ -1222,10 +1222,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.TempFilter();
     this.maneuversService.get(this.consigmentsFilter)
       .then((data) => {
-        this.maneuverSecuence(data);
         data = this.utilsSecuences.listSecuences(data);
         this.dataGridReport = data;
         this.data = this.changeData === true ? this.afectationOcult(data) : data;
+        this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         if(!isNullOrUndefined(this.grid)) {
           this.grid.searchSettings.key = '';
@@ -1247,9 +1247,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.loadingScreenService.startLoading();
     this.maneuversService.get(this.filterByConsigments)
       .then((data) => {
-        this.maneuverSecuence(data);
         this.dataGridReport = data;
         this.data = data;
+        this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         this.grid.searchSettings.key = '';
         this.grid.clearFiltering();

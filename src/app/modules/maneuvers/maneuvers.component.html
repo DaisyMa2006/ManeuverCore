@@ -271,7 +271,7 @@
                             <ng-template #template let-data>
                                 <div class="circle ponter m-auto" *ngIf="data.consignmentImpact.recele; else templateNameOne" [ngClass]="data.receleError ? 'circleRed' : ''">
                                     <a [ngClass]="data.receleError ? 'a-circleRed' : 'a-color'"
-                                        routerLink="/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{'null'}}"
+                                    href="/recele/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{'null'}}"
                                         target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
                                 </div>
                                 <ng-template #templateNameOne>

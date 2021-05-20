@@ -344,7 +344,6 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
 
   async openconsignmentReportModal(data, consecutive) {
     this.dataGridReport = data;
-    const dataFilter = this.dataGridReport.filter(item => item.consecutive == consecutive);
     if (this.maneuverStateTrackerService.GetManeuverEditing()) {
       let getObjectData = { panel: 'maneuvers', consignmentId: consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), purl: encodeURIComponent(this.prevUrl), dateConsult: this.dateFilter };
       this.eventManeuverServiceEvent.openModalConfirmationExitSidebar(getObjectData);

@@ -103,6 +103,12 @@
   background-color: transparent;
 }
 
+.notLink-color {
+  color: white;
+  text-decoration: none;
+  background-color: transparent;
+}
+
 .disabled{
   pointer-events: none;
   opacity: 0.4;
