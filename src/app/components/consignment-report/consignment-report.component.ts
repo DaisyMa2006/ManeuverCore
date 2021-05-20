@@ -57,7 +57,7 @@ export class ConsignmentReportComponent implements OnInit {
   utilsSecuences = new UtilsSecuences();
   height = {
     consignaciones: 490,
-    consignacionDetalle: 40,
+    consignacionDetalle: 45,
     afectaciones: 290
   };
   public sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] }
@@ -288,9 +288,9 @@ export class ConsignmentReportComponent implements OnInit {
   }
 
   newFlowEmit(event){
-    debugger
     let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == event.consignmentId);
     this.dataGridReport[dataUpdateIndex].flows =[...this.dataGridReport[dataUpdateIndex].flows, event];
+    this.utilsSecuences.maneuverSecuence([this.dataGridReport[dataUpdateIndex]]);
     this.dataGridReport = [...this.dataGridReport];
   }
 

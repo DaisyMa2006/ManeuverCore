@@ -84,7 +84,6 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.flowService.saveFlow(this.flow)
       .then((resp) => {
         this.flowEmit= {
-          'classColor' :'',
           'consecutive': resp.consecutive,
           'description': resp.flow.description,
           'endDate': resp.flow.endDate,
