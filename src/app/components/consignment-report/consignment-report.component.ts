@@ -265,7 +265,8 @@ export class ConsignmentReportComponent implements OnInit {
           let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
           let typeMessage = 'success';
           this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          if (!isNullOrUndefined(this.dataUrl)) { this.updataDataGrid(data.consignments[0]); }
+          if (!isNullOrUndefined(this.dataUrl)) 
+          { this.updataDataGrid(data.consignments[data.consignments.findIndex(item => item.id == updatedData.consignmentId)]); }
         })
         .catch((error) => {
           const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
