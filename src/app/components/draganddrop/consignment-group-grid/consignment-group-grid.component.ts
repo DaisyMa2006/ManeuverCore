@@ -1,4 +1,14 @@
-import { Component, OnInit, Input, EventEmitter, ViewContainerRef, Inject, ViewChild, Output, OnDestroy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  EventEmitter,
+  ViewContainerRef,
+  Inject,
+  ViewChild,
+  Output,
+  OnDestroy,
+} from '@angular/core';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
@@ -17,12 +27,12 @@ import { EventManeuverServiceEvent } from 'src/app/events/events-maneuver.servic
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import Utilities from 'src/app/utils/utilities';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
-import  sioAlertMessage  from 'src/app/utils/template/sioAlertMessage';
+import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 
 @Component({
   selector: 'consignment-group-grid',
   templateUrl: './consignment-group-grid.component.html',
-  styleUrls: ['./consignment-group-grid.component.css']
+  styleUrls: ['./consignment-group-grid.component.css'],
 })
 export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   public cardFiltersCollapsed: boolean = true;
@@ -30,6 +40,8 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   EndDateManeuver: string;
   dateConsignment: any;
   utils: any;
+  filterSettings: any;
+  filter: any;
   dataInitialForManeuvers: any;
   childGrid: GridModel;
   detail: Array<any> = [];
@@ -54,26 +66,30 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   @Output() consignmentList = new EventEmitter();
   @Output() initialDates = new EventEmitter();
   @Output() dataInitialForManeuversEmit = new EventEmitter();
-  @ViewChild("tooltip", {static: false}) public tooltip: TooltipComponent;
-  @ViewChild('childtemplateStartDate', {static: false}) public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate', {static: false}) public childtemplateEndDate: any;
+  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
+  @ViewChild('childtemplateStartDate', { static: false })
+  public childtemplateStartDate: any;
+  @ViewChild('childtemplateEndDate', { static: false })
+  public childtemplateEndDate: any;
   public dataMessage = {
-    "message": '',
-    "class": '',
-    "visibility": false
+    message: '',
+    class: '',
+    visibility: false,
   };
 
-  constructor(private maneuversService: ManeuversService,
+  constructor(
+    private maneuversService: ManeuversService,
     private flowService: FlowService,
     private loadingScreenService: LoadingScreenService,
     private datePipe: DatePipe,
     private elementPartnerControllerService: ElementPartnerControllerService,
-    private route: ActivatedRoute,private router: Router,
+    private route: ActivatedRoute,
+    private router: Router,
     private auth: AuthenticationService,
     private maneuverStateTrackerService: ManeuverStateTracker,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
     private sioAlertService: SioAlertService,
-    @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef,
+    @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef
   ) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.utils = new Utils();
@@ -81,6 +97,8 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this.filterSettings = { type: 'Excel' };
+    this.filter = { type: 'Excel' };
     if (!this.consignmentGroupGrid.flowId) {
       this.dateConsignment = this.consignmentGroupGrid.dateConsignment;
       this.consignmentGroupData.ScheduledStartDate = this.consignmentGroupGrid.dateConsignment;
@@ -93,6 +111,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       this.dateFilter = this.consignmentGroupGrid.dateFilter;
       this.actualStatusConsignment = this.consignmentGroupGrid.actualStatusConsignment;
     }
+
     //this.addChildGrid();
     if (isNullOrUndefined(this.flow)) {
       this.loadGridInCreate();
@@ -100,9 +119,9 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       this.setSubscribers();
     }
   }
-  //desusbcrición 
+  //desusbcrición
   ngOnDestroy(): void {
-    if(!isNullOrUndefined(this.flowSubscription)){
+    if (!isNullOrUndefined(this.flowSubscription)) {
       this.flowSubscription.unsubscribe();
     }
   }
@@ -119,46 +138,64 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    if(this.hasPermission(environment.permissions.MANEUVER_VER_CONSIGNACIONES_ASOCIADAS)){
+    if (
+      this.hasPermission(
+        environment.permissions.MANEUVER_VER_CONSIGNACIONES_ASOCIADAS
+      )
+    ) {
       this.childtemplateStartDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
       this.childtemplateEndDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
-      this.childtemplateStartDate.elementRef.nativeElement.propName = 'template';
+      this.childtemplateStartDate.elementRef.nativeElement.propName =
+        'template';
       this.childtemplateEndDate.elementRef.nativeElement.propName = 'template';
     }
   }
   loadGridInCreate() {
     this.loadingScreenService.startLoading();
-    this.maneuversService.getConsigmentsGroup(this.consignmentGroupData)
+    this.maneuversService
+      .getConsigmentsGroup(this.consignmentGroupData)
       .then((data) => {
         this.GroupConsignmentList = this.afectationOcult(data);
         this.GroupConsignmentList.forEach((item: any) => {
-          let count = this.partnersElements.filter(element => element.elementId === item.elementId).length;
+          let count = this.partnersElements.filter(
+            (element) => element.elementId === item.elementId
+          ).length;
           if (count < 1) {
-            this.partnersElements = [...this.partnersElements, this.createElementPartner(item.element)];
+            this.partnersElements = [
+              ...this.partnersElements,
+              this.createElementPartner(item.element),
+            ];
           }
           this.setAffectationInAsociatedElement(item['affectations']);
-          this.StartDateManeuver = this.EndDateManeuver = this.getLowerDate(this.GroupConsignmentList);
+          this.StartDateManeuver = this.EndDateManeuver = this.getLowerDate(
+            this.GroupConsignmentList
+          );
           this.initialDates.emit(this.StartDateManeuver);
           this.dataInitialForManeuvers = {
-            "groupConsignmentList": this.GroupConsignmentList,
-            "partnersElements": this.partnersElements
-          }
+            groupConsignmentList: this.GroupConsignmentList,
+            partnersElements: this.partnersElements,
+          };
           this.dataInitialForManeuversEmit.emit(this.dataInitialForManeuvers);
         });
         this.loadingScreenService.stopLoading();
       })
-      .catch((error) =>{
+      .catch((error) => {
         this.loadingScreenService.stopLoading();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.sioAlert.userMessages(
+          'error',
+          this.utilities.parseMessageServerInMessageUser(error)
+        );
       });
   }
 
   getElementsByConsignmentId(event: any) {
     const id = event.data.id;
     this.detail.length = 0;
-    event.data.affectations.forEach(affectation => {
+    event.data.affectations.forEach((affectation) => {
       try {
-        let affe = this.detail.find(item => item.idAffectation === affectation.id);
+        let affe = this.detail.find(
+          (item) => item.idAffectation === affectation.id
+        );
 
         if (!affe) {
           affe = new Object();
@@ -169,19 +206,26 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         if (affectation.element.typeId === 'ND') {
           affe.urlTypeElement = 'ND';
         } else {
-          affe.urlTypeElement = '<span class="f-25 mr-2 sio-icon ico-' + affectation.element.typeId + '"></span>';
+          affe.urlTypeElement =
+            '<span class="f-25 mr-2 sio-icon ico-' +
+            affectation.element.typeId +
+            '"></span>';
         }
         affe.id = id;
         affe.idAffectation = affectation.id;
         affe.scheduledStartDate = affectation.scheduledStartDate;
-        affe.scheduledEndDate = this.utils.convertDateddMMyyyy(affectation.scheduledEndDate);
+        affe.scheduledEndDate = this.utils.convertDateddMMyyyy(
+          affectation.scheduledEndDate
+        );
         affe.flagStartColor = affectation.flagStartColor;
         affe.flagEndColor = affectation.flagEndColor;
         affe.name = affectation.element.name;
         affe.company = affectation.element.companyName;
         affe.shorName = affectation.element.companyShortName;
         affe.realStartDateAffectation = affectation.realStartDate;
-        affe.realEndDateAffectation = this.utils.convertDate(affectation.realEndDate);
+        affe.realEndDateAffectation = this.utils.convertDate(
+          affectation.realEndDate
+        );
         affe.realStartDate = event.data.realStartDate;
         affe.realEndDate = event.data.realEndDate;
         affe.CauseRealStartDateChangeId = event.data.statusStartDateElement;
@@ -206,17 +250,30 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
     const dateConvert = this.datePipe.transform(this.dateFilter, 'yyyy-MM-dd');
     // const dateConvert = this.datePipe.transform(this.dateConsignment, 'yyyy-MM-dd');
     let affectationArray = [];
-    data.forEach(consigmentAfectation => {
+    data.forEach((consigmentAfectation) => {
       affectationArray = [];
-      consigmentAfectation.affectations.forEach(affectation => {
-        const scheduledStartDate = this.datePipe.transform(affectation.scheduledStartDate, 'yyyy-MM-dd');
-        const scheduledEndDate = this.datePipe.transform(affectation.scheduledEndDate, 'yyyy-MM-dd');
-        const realStartDate = affectation.realStartDate !== null ?
-          this.datePipe.transform(affectation.realStartDate, 'yyyy-MM-dd') : affectation.realStartDate;
-        const realEndDate = affectation.realEndDate !== null ?
-          this.datePipe.transform(affectation.realEndDate, 'yyyy-MM-dd') : affectation.realEndDate;
-        if ((scheduledStartDate) <= (dateConvert) && !(((scheduledEndDate) < (dateConvert)) && ((realStartDate) == null)) &&
-          !(((realEndDate) !== null) && ((realEndDate) < (dateConvert)))) {
+      consigmentAfectation.affectations.forEach((affectation) => {
+        const scheduledStartDate = this.datePipe.transform(
+          affectation.scheduledStartDate,
+          'yyyy-MM-dd'
+        );
+        const scheduledEndDate = this.datePipe.transform(
+          affectation.scheduledEndDate,
+          'yyyy-MM-dd'
+        );
+        const realStartDate =
+          affectation.realStartDate !== null
+            ? this.datePipe.transform(affectation.realStartDate, 'yyyy-MM-dd')
+            : affectation.realStartDate;
+        const realEndDate =
+          affectation.realEndDate !== null
+            ? this.datePipe.transform(affectation.realEndDate, 'yyyy-MM-dd')
+            : affectation.realEndDate;
+        if (
+          scheduledStartDate <= dateConvert &&
+          !(scheduledEndDate < dateConvert && realStartDate == null) &&
+          !(realEndDate !== null && realEndDate < dateConvert)
+        ) {
           affectationArray.push(affectation);
         }
       });
@@ -228,29 +285,45 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   setAffectationInAsociatedElement(data) {
     if (!isNullOrUndefined(data)) {
       data.forEach((item) => {
-        let count = this.partnersElements.filter(element => element.elementId === item.elementId).length
+        let count = this.partnersElements.filter(
+          (element) => element.elementId === item.elementId
+        ).length;
         if (count < 1) {
           if (!isNullOrUndefined(item.element)) {
-            this.partnersElements = [...this.partnersElements, this.createElementPartner(item.element)];
+            this.partnersElements = [
+              ...this.partnersElements,
+              this.createElementPartner(item.element),
+            ];
           }
         }
       });
     }
-    this.setAffectationToShowIntoGrid()
+    this.setAffectationToShowIntoGrid();
   }
 
   getLowerDate(dataConsigment) {
     let dataAfectations = [];
     let utils = this.utils;
     let lowerDate = null;
-    dataConsigment.forEach(consignment => {
-      if (consignment.affectations !== null && consignment.affectations !== undefined) {
+    dataConsigment.forEach((consignment) => {
+      if (
+        consignment.affectations !== null &&
+        consignment.affectations !== undefined
+      ) {
         let dateConsignment = this.utils.convertDate(this.dateConsignment);
-        const filterAffectations = consignment.affectations.filter(item => utils.convertDateToNumberWithHour(item.scheduledStartDate) >= utils.convertDateToNumberWithHour(dateConsignment));
+        const filterAffectations = consignment.affectations.filter(
+          (item) =>
+            utils.convertDateToNumberWithHour(item.scheduledStartDate) >=
+            utils.convertDateToNumberWithHour(dateConsignment)
+        );
         dataAfectations = dataAfectations.concat(filterAffectations);
       }
     });
-    if (dataAfectations !== null && dataAfectations !== undefined && dataAfectations.length !== 0) {
+    if (
+      dataAfectations !== null &&
+      dataAfectations !== undefined &&
+      dataAfectations.length !== 0
+    ) {
       dataAfectations.sort(function (a, b) {
         a = utils.convertDateToNumberWithHour(a.scheduledStartDate);
         b = utils.convertDateToNumberWithHour(b.scheduledStartDate);
@@ -258,9 +331,11 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       });
       lowerDate = dataAfectations[0].scheduledStartDate;
     }
-    return lowerDate !== null ? lowerDate : this.utils.convertDate(this.dateConsignment).slice(0, 10);
+    return lowerDate !== null
+      ? lowerDate
+      : this.utils.convertDate(this.dateConsignment).slice(0, 10);
   }
-  
+
   /**
    * muestra tooltip segun tipo de elemento in grid
    * @param args obtiene evento mouseover in grid
@@ -280,19 +355,27 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
   //Carga la lista de elementos de consignaciones, afectaciones y acciones
   setAsociatedElementsAndAffectations(Flow: any) {
-    this.consignmentGroupData.ScheduledStartDate = this.utils.setYearMonthDayInDate(this.dateFilter);
+    this.consignmentGroupData.ScheduledStartDate = this.utils.setYearMonthDayInDate(
+      this.dateFilter
+    );
     this.consignmentGroupData.Id = this.consignmentId;
-    this.consignmentGroupData.ConsignmentGroup = this.consignmentGroup
-    
-    this.maneuversService.getConsigmentsGroup(this.consignmentGroupData)
+    this.consignmentGroupData.ConsignmentGroup = this.consignmentGroup;
+
+    this.maneuversService
+      .getConsigmentsGroup(this.consignmentGroupData)
       .then((data) => {
         this.GroupConsignmentList = this.afectationOcult(data);
         this.consignmentList.emit(this.GroupConsignmentList);
         this.elementPartnerControllerService.clean();
         this.GroupConsignmentList.forEach((item: any, index: any) => {
-          const count = this.partnersElements.filter(element => element.elementId === item.elementId).length;
+          const count = this.partnersElements.filter(
+            (element) => element.elementId === item.elementId
+          ).length;
           if (count < 1) {
-            this.partnersElements = [... this.partnersElements, this.createElementPartner(item.element)];
+            this.partnersElements = [
+              ...this.partnersElements,
+              this.createElementPartner(item.element),
+            ];
           }
           this.setAffectationInAsociatedElement(item.affectations);
         });
@@ -301,18 +384,23 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
           item.index = item.order;
           item.position = i.toString();
 
-          const count = this.partnersElements.filter(element => element.id === item.elementId).length;
+          const count = this.partnersElements.filter(
+            (element) => element.id === item.elementId
+          ).length;
           if (count < 1) {
-            this.partnersElements = [...this.partnersElements, {
-              id: item.elementId,
-              elementId: item.elementId,
-              value: item.elementName,
-              description: item.elementName,
-              elementType: item.elementTypeId,
-              company: item.elementCompanyShortName,
-              companyName: item.elementCompanyName,
-              system: item.system
-            }];
+            this.partnersElements = [
+              ...this.partnersElements,
+              {
+                id: item.elementId,
+                elementId: item.elementId,
+                value: item.elementName,
+                description: item.elementName,
+                elementType: item.elementTypeId,
+                company: item.elementCompanyShortName,
+                companyName: item.elementCompanyName,
+                system: item.system,
+              },
+            ];
           }
           if (item.actionTypeId !== environment.verification_action) {
             item.active = true;
@@ -323,9 +411,12 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         this.dataSendDataElementsEmit.emit(this.partnersElements);
         this.loadingScreenService.stopLoading();
       })
-      .catch((error) =>{
+      .catch((error) => {
         this.loadingScreenService.stopLoading();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.sioAlert.userMessages(
+          'error',
+          this.utilities.parseMessageServerInMessageUser(error)
+        );
       });
   }
 
@@ -338,33 +429,50 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       elementType: item.typeId,
       company: item.companyShortName,
       companyName: item.companyName,
-      system: item.system
-    }
+      system: item.system,
+    };
   }
 
   async openconsignmentReportModal(data, consecutive) {
     this.dataGridReport = data;
     if (this.maneuverStateTrackerService.GetManeuverEditing()) {
-      let getObjectData = { panel: 'maneuvers', consignmentId: consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), purl: encodeURIComponent(this.prevUrl), dateConsult: this.dateFilter };
-      this.eventManeuverServiceEvent.openModalConfirmationExitSidebar(getObjectData);
-    }
-    else {
-      let getObjectData = { panel: 'maneuvers', consignmentId: consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), purl: encodeURIComponent(this.prevUrl), dateConsult: this.dateFilter };
-      this.router.navigateByUrl("/consignment-report", { state: getObjectData });
+      let getObjectData = {
+        panel: 'maneuvers',
+        consignmentId: consecutive,
+        data: encodeURIComponent(JSON.stringify(data)),
+        dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)),
+        purl: encodeURIComponent(this.prevUrl),
+        dateConsult: this.dateFilter,
+      };
+      this.eventManeuverServiceEvent.openModalConfirmationExitSidebar(
+        getObjectData
+      );
+    } else {
+      let getObjectData = {
+        panel: 'maneuvers',
+        consignmentId: consecutive,
+        data: encodeURIComponent(JSON.stringify(data)),
+        dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)),
+        purl: encodeURIComponent(this.prevUrl),
+        dateConsult: this.dateFilter,
+      };
+      this.router.navigateByUrl('/consignment-report', {
+        state: getObjectData,
+      });
     }
   }
 
-  setAffectationToShowIntoGrid(){
-    this.dataGrid = []
-    this.GroupConsignmentList.forEach(item => {
-      item['affectations'].forEach(affectation => {
+  setAffectationToShowIntoGrid() {
+    this.dataGrid = [];
+    this.GroupConsignmentList.forEach((item) => {
+      item['affectations'].forEach((affectation) => {
         this.dataGrid.push(affectation);
-      })
-    })    
+      });
+    });
   }
   //Valida roles, permisos y obtiene los permisos logeados
   get permissions() {
-    return environment.permissions
+    return environment.permissions;
   }
   hasPermission(permission): boolean {
     let resp = this.auth.hasUserPermissions(permission);
