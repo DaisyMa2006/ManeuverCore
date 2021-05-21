@@ -128,6 +128,7 @@ import { ModalEditTimesComponent } from './components/draganddrop/modal-edit-tim
 import { CreateEventModalComponent } from './components/create-event-modal/create-event-modal.component';
 import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuver.component';
 import { ConsignmentGroupComponent } from './components/consignment-group/consignment-group.component';
+import { ModalCreateManeuversComponent } from './components/consignment-report/modal-create-maneuvers/modal-create-maneuvers.component';
 
 @NgModule({
   declarations: [
@@ -191,6 +192,7 @@ import { ConsignmentGroupComponent } from './components/consignment-group/consig
     CreateEventModalComponent,
     CloneManeuverComponent,
     ConsignmentGroupComponent,
+    ModalCreateManeuversComponent,
   ],
   entryComponents: [
     MessageComponent

@@ -1,4 +1,5 @@
 import * as moment from 'moment'
+import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
 import utils from '../utils/utils';
 
@@ -81,6 +82,37 @@ export default class UtilsSecuences {
             'flagEndColorId': element.flagEndColor,
           }
         });
+      });
+    }
+
+    maneuverSecuence(data: any) {
+      const min = environment.timeManeuverSecuence * 60 * 1000;
+      const timeServer = moment().format('YYYY/MM/DD HH:mm:ss');
+      const timeDay = timeServer.substring(11, 19);
+      let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
+      const dateConsult = moment((dateCurrent + ' ' + timeDay).toString()).format('YYYY/MM/DD HH:mm:ss');
+      data.forEach(flowmaneuver => {
+        flowmaneuver.param = '';
+        flowmaneuver.receleError = false;
+        if (flowmaneuver.flows !== undefined && flowmaneuver.flows.length !== 0) {
+          flowmaneuver.param = 'SI';
+          flowmaneuver.flows.forEach(secuenceManeuver => {
+            const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
+            if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
+              secuenceManeuver['classColor'] = 'maneuver-late';
+            } else {
+              secuenceManeuver['classColor'] = secuenceManeuver.flowStatusName === 'Creada' ? 'maneuver-create' :
+                secuenceManeuver.flowStatusName === 'Aprobada' ? 'maneuver-approved' :
+                  secuenceManeuver.flowStatusName === 'Solicitada' ? 'maneuver-solicitada' :
+                    secuenceManeuver.flowStatusName === 'En Ejecución' ? 'maneuver-inaction' :
+                      secuenceManeuver.flowStatusName === 'Cancelada' ? 'maneuver-canceled' :
+                        secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
+            }
+          });
+        } else {
+          flowmaneuver.param = 'NO';
+        }
+        this.listSecuences(data);
       });
     }
 }

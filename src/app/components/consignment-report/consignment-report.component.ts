@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import {
   PageSettingsModel,
@@ -20,6 +20,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import Utilities from 'src/app/utils/utilities';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { Router } from '@angular/router';
+import { ModalCreateManeuversComponent } from './modal-create-maneuvers/modal-create-maneuvers.component';
 
 @Component({
   selector: 'consignment-report',
@@ -56,7 +57,7 @@ export class ConsignmentReportComponent implements OnInit {
   utilsSecuences = new UtilsSecuences();
   height = {
     consignaciones: 490,
-    consignacionDetalle: 40,
+    consignacionDetalle: 45,
     afectaciones: 290
   };
   public sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] }
@@ -68,6 +69,7 @@ export class ConsignmentReportComponent implements OnInit {
   @ViewChild('gridDataAffectation', {static: false}) public gridDataAffectation: GridComponent;
   @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
   @ViewChild('selectGroup', {static: false}) public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('createManeuver', {static: false}) public createManeuver: ModalCreateManeuversComponent;
   typePanel: string;
   consignmentId: string;
   consignmentsfilter: any = [];
@@ -82,6 +84,7 @@ export class ConsignmentReportComponent implements OnInit {
   sioAlert: any;
   utilities = new Utilities();
   dataUrlConstructor: any
+  user: object;
 
   constructor(private router: Router,
     private maneuversService: ManeuversService,
@@ -96,6 +99,7 @@ export class ConsignmentReportComponent implements OnInit {
 
   ngOnInit() {
     this.validated = this.auth.objectPermissions();
+    this.user = this.auth.user();//obtiene la información de loggin del usuario
     if(!isNullOrUndefined(this.dataUrlConstructor)) {
       if (!isNullOrUndefined(this.dataUrlConstructor.extras.state)) {
         this.dataUrl = this.dataUrlConstructor.extras.state;
@@ -149,21 +153,21 @@ export class ConsignmentReportComponent implements OnInit {
   }
 
   rowSelected(args: any) {
-    if (isNullOrUndefined(args.data.flag)) { this.utilsSecuences.asignationStructFlag([args.data]) }
-    const dataFilter = this.dataConsultConsignment.filter(item => item.consecutive == args.data['consecutive']);
-    this.dataConsignment = [args.data];
+    let dataSelect = isNullOrUndefined(args.data.flag) ?  args.data[0] : args.data;
+    const dataFilter =  this.dataConsultConsignment.filter(item => item.consecutive == dataSelect['consecutive']);
+    this.dataConsignment =  [dataSelect];
     this.dataAfectations = dataFilter[0].affectations;
-    this.consecutiveConsignment = args.data['consecutive'];
-
-    this.agent = args.data['element'].companyShortName;
-    this.entryType = args.data['entryTypeId'];
-    this.origin = args.data['maintenanceOrigin'];
-    this.descriptionWork = args.data['descriptionWork'];
-    this.observations = args.data['observations'];
-    this.observationCnd = args.data['observationCnd'];
-    this.conditionEmergency = args.data['conditionEmergency'];
-    this.observationEmergency = args.data['observationEmergency'];
+    this.consecutiveConsignment =  dataSelect['consecutive'];
+    this.agent =  dataSelect['element'].companyShortName;
+    this.entryType =  dataSelect['entryTypeId'];
+    this.origin =  dataSelect['maintenanceOrigin'];
+    this.descriptionWork =  dataSelect['descriptionWork'];
+    this.observations =  dataSelect['observations'];
+    this.observationCnd =  dataSelect['observationCnd'];
+    this.conditionEmergency =  dataSelect['conditionEmergency'];
+    this.observationEmergency =  dataSelect['observationEmergency'];
   }
+
   functionOrder(data: Array<any>) {
     let utilsToFunction = this.utils;
     data.sort(function (a, b) {
@@ -261,7 +265,8 @@ export class ConsignmentReportComponent implements OnInit {
           let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
           let typeMessage = 'success';
           this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          if (!isNullOrUndefined(this.dataUrl)) { this.updataDataGrid(data.consignments[0]); }
+          if (!isNullOrUndefined(this.dataUrl)) 
+          { this.updataDataGrid(data.consignments[data.consignments.findIndex(item => item.id == updatedData.consignmentId)]); }
         })
         .catch((error) => {
           const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
@@ -276,6 +281,17 @@ export class ConsignmentReportComponent implements OnInit {
     let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == data.id);
     this.dataGridReport[dataUpdateIndex].consignmentImpact = {...data.consignmentImpact};
     this.dataGridReport[dataUpdateIndex].flowConsignmentGroup = {...data.flowConsignmentGroup};
+    this.dataGridReport = [...this.dataGridReport];
+  }
+
+  modalCreateManeuver(dataConsignment){
+    this.createManeuver.showModal(dataConsignment);
+  }
+
+  newFlowEmit(event){
+    let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == event.consignmentId);
+    this.dataGridReport[dataUpdateIndex].flows =[...this.dataGridReport[dataUpdateIndex].flows, event];
+    this.utilsSecuences.maneuverSecuence([this.dataGridReport[dataUpdateIndex]]);
     this.dataGridReport = [...this.dataGridReport];
   }
 
