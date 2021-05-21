@@ -19,7 +19,7 @@ var $ = require('jquery');
   styleUrls: ['./additional-fields-consignment.component.scss']
 })
 export class AdditionalFieldsConsignmentComponent implements OnInit {
-  @ViewChild('gridConsignments') grid:GridComponent
+  @ViewChild('gridConsignments', {static: false}) grid:GridComponent
   filterSettings;
   pageSettings;
   selectionSettings: SelectionSettingsModel;

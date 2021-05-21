@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
 import { IndexedDBAngular } from 'indexeddb-angular';
 import { DbService } from '../indexeddb.service';
-import { environment } from '../../../environments/environment'
-import _ from 'lodash';
-
+import { map} from 'lodash';
+import { mapValues } from 'lodash';
+import { groupBy } from 'lodash';
+import { keyBy } from 'lodash';
+import { values } from 'lodash';
 @Injectable()
 export class MatrixControllerService {
     db: IndexedDBAngular
@@ -32,8 +34,8 @@ export class MatrixControllerService {
             this.db.getAll('matrix')
                 .then((matrix) => {
                     var data = []
-                    var grouped = _.mapValues(_.groupBy(matrix[0][0], "typeOrigin.id"), v => _.keyBy(v, "typeOrigin.id"))
-                    _.map(grouped, _.values).forEach(item => {
+                    var grouped = mapValues(groupBy(matrix[0][0], "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
+                    map(grouped, values).forEach(item => {
                         data.push(item[0].typeOrigin)
                     });
                     resolve(data)
@@ -46,8 +48,8 @@ export class MatrixControllerService {
             this.db.getAll('matrix')
                 .then((matrix) => {
                     var data = [];
-                    var grouped = _.mapValues(_.groupBy(matrix[0][index], "typeOrigin.id"), v => _.keyBy(v, "typeOrigin.id"))
-                    _.map(grouped, _.values).forEach(item => {
+                    var grouped = mapValues(groupBy(matrix[0][index], "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
+                    map(grouped, values).forEach(item => {
                         data.push({ id: item[0].typeOrigin.id, value: item[0].typeOrigin.id, description: item[0].typeOrigin.description })
                     });
                     resolve(data);
@@ -64,9 +66,9 @@ export class MatrixControllerService {
                         matrixAllActions = matrixAllActions.concat(m);
                     });
                     var data = [];
-                    var grouped = _.mapValues(_.groupBy(matrixAllActions, "typeOrigin.id"), v => _.keyBy(v, "typeOrigin.id"))
-                    // var grouped = _.mapValues(_.groupBy(matrix[0][0], "typeOrigin.id"), v => _.keyBy(v, "typeOrigin.id"))
-                    _.map(grouped, _.values).forEach(item => {
+                    var grouped = mapValues(groupBy(matrixAllActions, "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
+                    // var grouped = mapValues(groupBy(matrix[0][0], "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
+                    map(grouped, values).forEach(item => {
                         if (item[0].typeOrigin.typeId == type.toLocaleLowerCase())
                             data.push({ id: item[0].typeOrigin.id, value: item[0].typeOrigin.value, description: item[0].typeOrigin.description })
                     });
@@ -80,8 +82,8 @@ export class MatrixControllerService {
             this.db.getAll(`matrix${index}`)
                 .then((matrix) => {
                     var data = []
-                    var grouped = _.mapValues(_.groupBy(matrix[0][index], "typeOrigin.id"), v => _.keyBy(v, "typeOrigin.id"))
-                    _.map(grouped, _.values).forEach(item => {
+                    var grouped = mapValues(groupBy(matrix[0][index], "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
+                    map(grouped, values).forEach(item => {
                         data.push(item[0].typeOrigin)
                     });
                     resolve(data)
@@ -167,7 +169,7 @@ export class MatrixControllerService {
                     matrix[0].forEach(m => {
                         matrixAllActions = matrixAllActions.concat(m);
                     });
-                    var grouped = _.mapValues(_.groupBy(matrixAllActions, "typeOrigin.id"), v => _.keyBy(v, "typeOrigin.id"))
+                    var grouped = mapValues(groupBy(matrixAllActions, "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
                     resolve(grouped);
                 })
         });

@@ -15,7 +15,6 @@ import utils from '../../utils/utils';
 import { environment } from '../../../environments/environment';
 import { AffectationModel } from '../../model/Affectations.model';
 import { DateTimeServiceEvent } from '../../events/datetime.service.Event';
-import { Blade } from 'src/app/components/blader';
 import { LoadingScreenService } from '../../api/services/sio/loading-screen.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConsignmentFilterModel } from 'src/app/model/ConsignmentFilter.model';
@@ -51,25 +50,25 @@ enableRipple(true);
   providers: [DetailRowService, PageService, SortService, GroupService, FilterService]
 })
 
-export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
+export class ManeuversComponent implements OnInit, AfterViewInit {
   // Propiedades del modal de notificación
   // Activa modal de notificación de error
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
   }
-  @ViewChild('modalNotification') public modalNotification: DialogComponent;
-  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
-  @ViewChild('file') file: ElementRef;
-  @ViewChild('grid') public grid: GridComponent;
-  @ViewChild('childtemplateStartDate') public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate') public childtemplateEndDate: any;
-  @ViewChild('childtemplateFlag') public childtemplateFlag: any;
-  @ViewChild('childtemplateFlagEnd') public childtemplateFlagEnd: any;
-  @ViewChild('tooltip') public tooltip: TooltipComponent;
+  @ViewChild('modalNotification', {static: false}) public modalNotification: DialogComponent;
+  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
+  @ViewChild('file', {static: false}) file: ElementRef;
+  @ViewChild('grid', {static: false}) public grid: GridComponent;
+  @ViewChild('childtemplateStartDate', {static: false}) public childtemplateStartDate: any;
+  @ViewChild('childtemplateEndDate', {static: false}) public childtemplateEndDate: any;
+  @ViewChild('childtemplateFlag', {static: false}) public childtemplateFlag: any;
+  @ViewChild('childtemplateFlagEnd', {static: false}) public childtemplateFlagEnd: any;
+  @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
-  @ViewChild('multiselect')
-  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
-  @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
+  @ViewChild('multiselect', {static: false})
+  @ViewChild('selectGroup', {static: false}) public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('consignmentReport', {static: false}) consignmentReport: ConsignmentReportComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';
@@ -203,7 +202,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit, Blade {
   content: any;
   boleanTooltip: boolean;
   showGrid: any;
-  validated: any[];
+  validated: any;
   recommendationsRecelePi: Array<any> = [];
   onSelectFlows: Array<any> = [];
   tittleConsecutive: any;

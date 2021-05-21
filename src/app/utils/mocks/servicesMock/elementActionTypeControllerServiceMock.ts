@@ -1,7 +1,5 @@
 import { Injectable } from '@angular/core';
 import { DbService } from 'src/app/db/indexeddb.service';
-import _ from 'lodash'
-
 
 @Injectable()
 export class ElementActionTypeControllerServiceMock {

@@ -18,7 +18,7 @@ export class DraggableElementsEditComponent implements AfterViewInit {
   @Input() element: any;
   @Input() blockComponent;
   @Input() flowStatus;
-  @Input() validated: Array<any>;
+  @Input() validated: any;
   @Input() consignment: Array<ConsignacionesModel>
   @Output() changeElementSelected = new EventEmitter();
   @Output() historicalsElements = new EventEmitter();
@@ -28,9 +28,9 @@ export class DraggableElementsEditComponent implements AfterViewInit {
   @Output() sendActionTypicalsIndex = new EventEmitter();
   @Output() sendDisabledButtonSaveAddIndex = new EventEmitter();
   @Input() elementsIndexDb: Array<ElementModel>;
-  @ViewChild('historical') $historical: HistoricalComponent;
-  @ViewChild('typical') $typical: TypicalComponent;
-  @ViewChild('subsystem') $subsystem: SubsystemComponent;
+  @ViewChild('historical', {static: false}) $historical: HistoricalComponent;
+  @ViewChild('typical', {static: false}) $typical: TypicalComponent;
+  @ViewChild('subsystem', {static: false}) $subsystem: SubsystemComponent;
   statusCompare: any;
   public dataMessage = {
     "message": '',

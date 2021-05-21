@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import _ from 'lodash';
 import { DbService } from 'src/app/db/indexeddb.service';
 
 @Injectable()

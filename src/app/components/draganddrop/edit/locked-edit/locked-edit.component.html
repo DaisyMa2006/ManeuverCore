@@ -28,7 +28,7 @@
             </div>
           </div>
             <div class="row">
-            <ejs-grid #lockedGrid [allowPaging]="true" [dataSource]='actionsArray' [filterSettings]='filterSettings' [pageSettings]='initialPage'  [allowFiltering]="true" (rowSelecting)='rowSelecting($event)' (rowDataBound)='rowDataBound($event)' (dataBound)='dataBound($event)' [sortSettings]='sortOptions' [allowSorting]='true' (rowDeselected)="rowDeselected($event)">
+            <ejs-grid #lockedGrid [allowPaging]="true" [dataSource]='actionsArray' [filterSettings]='filterSettings' [pageSettings]='initialPage'  [allowFiltering]="true" (rowSelecting)='rowSelecting($event)' (rowDataBound)='rowDataBound($event)' (dataBound)='dataBound()' [sortSettings]='sortOptions' [allowSorting]='true' (rowDeselected)="rowDeselected($event)">
                   <e-columns>
                     <e-column type='checkbox' width='50'></e-column>
                       <e-column field='flowConsecutive' headerText='Maniobra' width='100'></e-column>

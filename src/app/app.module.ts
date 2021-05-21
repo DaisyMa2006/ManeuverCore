@@ -94,12 +94,6 @@ import { DialogModule } from '@syncfusion/ej2-angular-popups';
 import { DatetimeComponent } from './components/datetime/datetime.component';
 import { EventsManeuversComponent } from './modules/events-maneuvers/events-maneuvers.component';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
-
-import {
-  BladerModule,
-  BladeRegistry,
-  BladeMetaData
-} from './components/blader/index';
 import { ConnecteduserComponent } from './components/connecteduser/connecteduser.component';
 import { DraggableEditComponent } from './components/draganddrop/edit/index/index.component';
 import { DraggableContentEditComponent } from './components/draganddrop/edit/content/content.component';
@@ -134,7 +128,6 @@ import { ModalEditTimesComponent } from './components/draganddrop/modal-edit-tim
 import { CreateEventModalComponent } from './components/create-event-modal/create-event-modal.component';
 import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuver.component';
 import { ConsignmentGroupComponent } from './components/consignment-group/consignment-group.component';
-
 
 @NgModule({
   declarations: [
@@ -243,7 +236,6 @@ import { ConsignmentGroupComponent } from './components/consignment-group/consig
     DlDateTimePickerModule,
     DlDateTimeDateModule,
     DlDateTimeInputModule,
-    BladerModule,
     CheckBoxModule,
     SidebarModule,
     DialogModule,
@@ -304,10 +296,4 @@ import { ConsignmentGroupComponent } from './components/consignment-group/consig
   ],
   bootstrap: [AppComponent],
 })
-export class AppModule {
-  public constructor(
-    private _bladeRegistry: BladeRegistry
-  ) {
-    this._bladeRegistry.register(new BladeMetaData('entry', ManeuversComponent));
-  }
-}
+export class AppModule {}

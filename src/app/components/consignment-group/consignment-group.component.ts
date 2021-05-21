@@ -23,7 +23,7 @@ export class ConsignmentGroupComponent implements OnInit {
   @Input() dateConsult;
   @Output() updateGroupd = new EventEmitter()
 
-  @ViewChild('listGroup') public $listGroup: DropdownlistComponent;
+  @ViewChild('listGroup', {static: false}) public $listGroup: DropdownlistComponent;
 
   sioAlert: any;
   utilities = new Utilities();
