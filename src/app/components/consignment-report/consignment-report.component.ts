@@ -20,6 +20,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import Utilities from 'src/app/utils/utilities';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { Router } from '@angular/router';
+import { findIndex } from 'rxjs/operators';
 
 @Component({
   selector: 'consignment-report',
@@ -261,7 +262,8 @@ export class ConsignmentReportComponent implements OnInit {
           let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
           let typeMessage = 'success';
           this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          if (!isNullOrUndefined(this.dataUrl)) { this.updataDataGrid(data.consignments[0]); }
+          if (!isNullOrUndefined(this.dataUrl)) 
+          { this.updataDataGrid(data.consignments[data.consignments.findIndex(item => item.id == updatedData.consignmentId)]); }
         })
         .catch((error) => {
           const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
