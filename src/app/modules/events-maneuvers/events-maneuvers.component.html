@@ -120,26 +120,6 @@
         </div>
     </div>
 </div>
-<div class="modal fade bd-example-modal-lg" data-toggle="modal" id="elementsModal" tabindex="-1" role="dialog"
-    data-backdrop="static" data-keyboard="false" aria-labelledby="myExtraLargeModalLabel" aria-hidden="true"
-    style="z-index: 1600;">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Agregar elementos</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row m-0 col-12">
-                    <elements [allElementsInDB]='elementsEvents' [elementAsociated]='elements' [callPage]='false'
-                        (addingElements)='changeAditionalElements($event)'></elements>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
 <div class="control-section">
     <ejs-dialog #modalNotification [buttons]='aceptButtons' [header]='tittleNotification' [height]='heightModal'

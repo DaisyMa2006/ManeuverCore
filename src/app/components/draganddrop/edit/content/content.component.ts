@@ -17,7 +17,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Input() clone: any;
   @Input() elements: Array<any>;
   @Input() systemsInDb: Array<any>;
-  @Input() validated: Array<any>;
+  @Input() validated: any;
   @Input() consignmentsList;
   @Input() typePanel;
   @Input() matrixActionCause;
@@ -53,7 +53,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   @Output() additionalFieldsEmit = new EventEmitter();
 
-  @ViewChild(DraggableContentBodyEditComponent) $body: DraggableContentBodyEditComponent;
+  @ViewChild(DraggableContentBodyEditComponent, {static: false}) $body: DraggableContentBodyEditComponent;
 
   date = new Date();
   utils

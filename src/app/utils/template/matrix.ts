@@ -1,5 +1,5 @@
 import { ActionsModel } from '../../model/Actions.model'
-import _ from 'lodash'
+import { filter } from 'lodash'
 
 export default class MatrixUtil {
 
@@ -7,7 +7,7 @@ export default class MatrixUtil {
         return new Promise((resolve)=>{
             let matrices:Array<any>=[];
             ids.forEach((id)=>{
-                let matrix=_.filter(data,item=>item.dependencyGroup.id==id)
+                let matrix=filter(data,item=>item.dependencyGroup.id==id)
                 matrices=[...matrices,matrix]
             });
 

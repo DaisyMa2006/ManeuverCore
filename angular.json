@@ -15,7 +15,7 @@
       },
       "architect": {
         "build": {
-          "builder": "single-spa-angular:build",
+          "builder": "@angular-builders/custom-webpack:browser",
           "options": {
             "outputPath": "dist/Xm-Sio-Web",
             "index": "src/index.html",
@@ -47,8 +47,22 @@
               "node_modules/@syncfusion/ej2-splitbuttons/styles/material.css",
               "node_modules/@syncfusion/ej2-inputs/styles/material.css"
             ],
-            "scripts": [],
-            "es5BrowserSupport": true
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/popper.js/dist/umd/popper.js",
+              "node_modules/jquery-ui/ui/scroll-parent.js",
+              "node_modules/jquery-ui/ui/data.js",
+              "node_modules/jquery-ui/ui/widget.js",
+              "node_modules/jquery-ui/ui/widgets/mouse.js",
+              "node_modules/jquery-ui/ui/widgets/sortable.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/bootstrap-datetimepicker-npm/build/js/bootstrap-datetimepicker.min.js"
+            ],
+            "es5BrowserSupport": true,
+            "customWebpackConfig": {
+              "path": "./extra-webpack.config.js"
+            }
           },
           "configurations": {
             "production": {
@@ -61,7 +75,11 @@
               "outputHashing": "none",
               "namedChunks": false,
               "extractLicenses": false,
-              "vendorChunk": true
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
             },
             "dev": {
               "fileReplacements": [
@@ -73,7 +91,11 @@
               "outputHashing": "none",
               "namedChunks": false,
               "extractLicenses": false,
-              "vendorChunk": true
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
             },
             "qa": {
               "fileReplacements": [
@@ -85,14 +107,19 @@
               "outputHashing": "none",
               "namedChunks": false,
               "extractLicenses": false,
-              "vendorChunk": true
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
             }
           }
         },
         "serve": {
-          "builder": "single-spa-angular:dev-server",
+          "builder": "@angular-builders/custom-webpack:dev-server",
           "options": {
-            "browserTarget": "Xm-Sio-Web:single-spa"
+            "browserTarget": "Xm-Sio-Web:build"
+
           },
           "configurations": {
             "production": {
@@ -195,15 +222,14 @@
                     "with": "src/environments/environment.prod.ts"
                   }
                 ],
-                "optimization": true,
-                "outputHashing": "all",
-                "sourceMap": false,
-                "extractCss": true,
-                "namedChunks": false,
-                "aot": true,
-                "extractLicenses": true,
-                "vendorChunk": false,
-                "buildOptimizer": true,
+                "outputHashing": "none",
+              "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true,
                 "budgets": [
                   {
                     "type": "initial",

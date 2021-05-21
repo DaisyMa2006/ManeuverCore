@@ -28,8 +28,8 @@
                 <div class="col-md-8">
                   <label class="titleModalClone m-0">Secuencias de Maniobra</label>
                   <ejs-grid #gridClone [dataSource]='maneuversToClone' [allowPaging]="false" [enableHover]="false"
-                      [allowSelection]="true" (actionBegin)=begin($event) [filterSettings]='filterSettings' 
-                      [allowFiltering]="true" [selectionSettings]='selectionSettings' [height]='height.cloneGrid'>
+                      [allowSelection]="true" (actionBegin)=begin($event)  
+                      [allowFiltering]="true" [height]='height.cloneGrid'>
                       <e-columns>
                           <e-column field=''  headerText='' width='20' textAlign='Center'  [allowFiltering]='false'>
                               <ng-template #template let-maneuver>

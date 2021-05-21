@@ -11,16 +11,6 @@ export class TimesPipe implements PipeTransform {
 }
 
 @Pipe({
-  name: 'getHour'
-})
-export class getHourPipe implements PipeTransform {
-  transform(value: string): any {
-    // if (value == null) { return ''; }
-    return 'xxx';
-  }
-}
-
-@Pipe({
   name: 'clearTime',
   pure: false
 })

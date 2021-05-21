@@ -1,7 +1,7 @@
 import { ActionsModel } from '../../model/Actions.model';
 import { TypicalsActionsModel } from 'src/app/model/TypicalActions.model';
 import { environment } from '../../../environments/environment';
-import _ from 'lodash'
+import { map } from 'lodash'
 
 export enum KEY_CODE {
   UP_ARROW = 38,
@@ -15,7 +15,7 @@ export default class EditUtil {
 
   blockTimesOrder(actions: Array<ActionsModel>) {
     if (actions != undefined) {
-      _.map(actions, (actions: ActionsModel) => { actions.blockTime = true; })
+      map(actions, (actions: ActionsModel) => { actions.blockTime = true; })
       for (let index = 0; index < actions.length; index++) {
         const action = actions[index];
         if (action.actionType.typeId == environment.co || action.actionType.typeId == environment.ms) {
@@ -37,7 +37,7 @@ export default class EditUtil {
 
   blockTimesOrderTypicalFlows(actions: Array<TypicalsActionsModel>) {
     if (actions != undefined) {
-      _.map(actions, (actions: TypicalsActionsModel) => { actions.blockTime = true; })
+      map(actions, (actions: TypicalsActionsModel) => { actions.blockTime = true; })
     }
     return actions;
   }

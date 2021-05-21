@@ -84,6 +84,7 @@ export class ActionsModel extends Deserializable {
     validationCompany: boolean;
     equiposCausantes: Array<any>;
     disabledAction: boolean = false;
+    daysBetween: any;
 }
 
 export class CreateActionsParams extends Deserializable {

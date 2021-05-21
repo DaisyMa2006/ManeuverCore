@@ -9,7 +9,6 @@ import utils from '../../utils/utils'
 import { TypeValuesService } from '../../api/services/sio/type-values.service'
 import { environment } from '../../../environments/environment'
 import { TypeValuesModel } from '../../model/type-values.model'
-import { Blade } from 'src/app/components/blader'
 import { EventsService } from '../../api/services/sio/events.service'
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { EmitType } from '@syncfusion/ej2-base';
@@ -44,7 +43,7 @@ const $ = require('jquery');
   styleUrls: ['./events-maneuvers.component.css'],
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
-export class EventsManeuversComponent implements OnInit, Blade {
+export class EventsManeuversComponent implements OnInit {
   utils = new utils();
   /**
    * Elementos del modal de eventos
@@ -60,7 +59,7 @@ export class EventsManeuversComponent implements OnInit, Blade {
   /**
    * Formulario de registro de eventos
    */
-  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
   utilsSecuences = new UtilsSecuences();
   utilities = new Utilities();
   eventManeuvers: any;
@@ -92,7 +91,7 @@ export class EventsManeuversComponent implements OnInit, Blade {
   /**
    * Carga datos grid
    */
-  @ViewChild('grid') public grid: GridComponent;
+  @ViewChild('grid', {static: false}) public grid: GridComponent;
   pageSettings: PageSettingsModel
   searchSettings: SearchSettingsModel;
   toolbarOptions: ToolbarItems[];
@@ -142,8 +141,8 @@ export class EventsManeuversComponent implements OnInit, Blade {
   }
   @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
   //Propiedades del modal de notificación
-  @ViewChild('modalNotification')
-  @ViewChild('createEvent') $createEventModal: CreateEventModalComponent;
+  @ViewChild('modalNotification', {static: false})
+  @ViewChild('createEvent', {static: false}) $createEventModal: CreateEventModalComponent;
   public modalNotification: DialogComponent;
   public isModal: boolean = true;
   public showCloseIcon = true;
@@ -153,7 +152,7 @@ export class EventsManeuversComponent implements OnInit, Blade {
   public widthModal = '30%';
   public messageNotification: string;
   public aceptButtons = [{ click: this.aceptBtnClick.bind(this), buttonModel: { content: 'Aceptar', isPrimary: true } }];
-  validated: any[];
+  validated: any;
   height = {
     eventos: 350
   };

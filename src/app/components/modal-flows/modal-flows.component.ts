@@ -14,7 +14,7 @@ const $ = require('jquery');
 export class ModalFlowsComponent implements OnInit {
   @Input() onSelectFlows;
   utils = new utils();
-  @ViewChild("gridSecuence")  public gridSecuence: GridComponent;
+  @ViewChild("gridSecuence", {static: false})  public gridSecuence: GridComponent;
   public sortOptions = { columns: [{ field: 'startDate', direction: 'Ascending' }] };
   pageSettings: PageSettingsModel;
   date: any;

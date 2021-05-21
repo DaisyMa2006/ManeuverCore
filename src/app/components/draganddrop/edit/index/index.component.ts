@@ -67,7 +67,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Input() private flowId: string;
   @Input() elementsPartners: Array<any> = [];
   @Input() typePanel: string;
-  @Input() validated: Array<any>;
+  @Input() validated: any;
 
   private _actions: Array<any>;
   statusCompare: string;
@@ -98,11 +98,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Input() private PriorAuthorizationValue = false;
   @Input() flowStatus;
   @Input() private switchWasClicked: boolean;
-  @Input() consignment: Array<ConsignacionesModel>; //borrar
   @Input() consignmentListData: Array<ConsignacionesModel>;
   @Input() checkValidationTime: boolean;
-  @Input() private isEditing;
-  @Input() private isCreatedStatus = true;
+  @Input() isEditing;
+  @Input() isCreatedStatus = true;
   @Input() dateFilterConsignment;
   @Input() openActionsByGroup;
   @Input() actionGroupSelected;
@@ -123,17 +122,17 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Output() private elementsPersistInDb = new EventEmitter();
 
   @Output() private onChangeEndDate = new EventEmitter();
-  @ViewChild('liactions') $liactions: ElementRef;
-  @ViewChild('associatedTimes') $associatedTimes: TimeAutomaticComponent;
+  @ViewChild('liactions', {static: false}) $liactions: ElementRef;
+  @ViewChild('associatedTimes', {static: false}) $associatedTimes: TimeAutomaticComponent;
   // @ViewChild(ModalActionTimeComponent) $timeActionModal: ModalActionTimeComponent;
-  @ViewChild(ModalEditTimesComponent) $timeActionModal: ModalEditTimesComponent;
-  @ViewChild('actionLocked') $actionLocked: LockedEditComponent;
-  @ViewChild(AdditionalFieldsConsignmentComponent) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
-  @ViewChild(AdditionalFieldsSettledComponent) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
-  @ViewChild(DraggableContentEditComponent) $contentEditFuntions: DraggableContentEditComponent;
+  @ViewChild(ModalEditTimesComponent, {static: false}) $timeActionModal: ModalEditTimesComponent;
+  @ViewChild('actionLocked', {static: false}) $actionLocked: LockedEditComponent;
+  @ViewChild(AdditionalFieldsConsignmentComponent, {static: false}) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
+  @ViewChild(AdditionalFieldsSettledComponent, {static: false}) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
+  @ViewChild(DraggableContentEditComponent, {static: false}) $contentEditFuntions: DraggableContentEditComponent;
   @ViewChildren(DraggableContentEditComponent) public $content: QueryList<DraggableContentEditComponent>;
   @ViewChildren(DraggableElementsEditComponent) private $elements: QueryList<DraggableElementsEditComponent>;
-  @ViewChild('sidebar') sidebar: SidebarComponent;
+  @ViewChild('sidebar', {static: false}) sidebar: SidebarComponent;
 
   private utils: any;
   createUtils: any;

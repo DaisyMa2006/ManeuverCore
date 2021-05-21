@@ -46,7 +46,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   utilities = new Utilities();
   private prevUrl: string = undefined;
   sioAlert: any;
-  @Input() validated: Array<any>;
+  @Input() validated: any;
   @Input() consignmentGroupGrid;
   @Input() flow;
   @Input() dateFilter;
@@ -54,9 +54,9 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   @Output() consignmentList = new EventEmitter();
   @Output() initialDates = new EventEmitter();
   @Output() dataInitialForManeuversEmit = new EventEmitter();
-  @ViewChild("tooltip") public tooltip: TooltipComponent;
-  @ViewChild('childtemplateStartDate') public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate') public childtemplateEndDate: any;
+  @ViewChild("tooltip", {static: false}) public tooltip: TooltipComponent;
+  @ViewChild('childtemplateStartDate', {static: false}) public childtemplateStartDate: any;
+  @ViewChild('childtemplateEndDate', {static: false}) public childtemplateEndDate: any;
   public dataMessage = {
     "message": '',
     "class": '',

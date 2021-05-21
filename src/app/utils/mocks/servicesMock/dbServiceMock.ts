@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import { IndexedDBAngular } from 'indexeddb-angular'
 
-import _ from 'lodash'
-
 @Injectable()
 export class DbServiceMock {
 

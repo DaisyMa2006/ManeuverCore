@@ -29,7 +29,7 @@ export class TypicalComponent implements OnInit {
   consignmentId;
   existAssociated: boolean = false;
   elementDefault;
-  @Input() element: Array<any> = [];
+  @Input() element: any;
   @Input() typicals: Array<FlowModel>;
   @Input() consignment: Array<ConsignacionesModel>;
   @Input() elementsIndexDb: Array<ElementModel>;
@@ -38,8 +38,8 @@ export class TypicalComponent implements OnInit {
   @Output() addTypicalElement = new EventEmitter();
   @Output() disabledButtonSaveAddIndex = new EventEmitter();
 
-  @ViewChild('grid') public grid: GridComponent;
-  @ViewChild('closeTypicalsModal') closeTypicalsModal: ElementRef;
+  @ViewChild('grid', {static: false}) public grid: GridComponent;
+  @ViewChild('closeTypicalsModal', {static: false}) closeTypicalsModal: ElementRef;
   validate: boolean = true;
   public dataMessage = {
     "message": '',

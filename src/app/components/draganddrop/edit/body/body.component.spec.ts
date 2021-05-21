@@ -14,7 +14,7 @@ import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { FlowsMocks } from '@mocks/flowMock';
 import { environment } from 'src/environments/environment';
-import { AdditionalFieldsEditComponentMock } from '@mocks/additionalFieldsComponentMock';
+//import { AdditionalFieldsEditComponentMock } from '@mocks/additionalFieldsComponentMock';
 import { detailedCausesMock } from '@mocks/eventsMock';
 import { elementsType } from '@mocks/masterListMocks';
 import { elementsIndexDbMock, elementsMock } from '@mocks/elementsMock';
@@ -42,7 +42,7 @@ describe('BodyComponent', () => {
       declarations: [ 
         DraggableContentBodyEditComponent,
         AssetUrlPipe,
-        AdditionalFieldsEditComponentMock
+      //  AdditionalFieldsEditComponentMock
       ],
       imports: [
         RouterTestingModule,
