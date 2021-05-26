@@ -85,6 +85,8 @@ export class ConsignmentReportComponent implements OnInit {
   utilities = new Utilities();
   dataUrlConstructor: any
   user: object;
+  public actionOrderDirection = '';
+
 
   constructor(private router: Router,
     private maneuversService: ManeuversService,
@@ -293,6 +295,15 @@ export class ConsignmentReportComponent implements OnInit {
     this.dataGridReport[dataUpdateIndex].flows =[...this.dataGridReport[dataUpdateIndex].flows, event];
     this.utilsSecuences.maneuverSecuence([this.dataGridReport[dataUpdateIndex]]);
     this.dataGridReport = [...this.dataGridReport];
+  }
+
+  actionBegin(args) {
+    if (args.requestType == "sorting") {
+      this.actionOrderDirection = args.direction;
+    }
+  }
+  public sortComparer = (reference: number, comparer: number) => {
+    return this.utils.sortComparer(reference, comparer, this.actionOrderDirection);
   }
 
 }
