@@ -208,4 +208,23 @@ export default class Utils {
       let dateTwo = moment(valueTwo);
       return  dateTwo.diff(dateOne, 'days');
     }
+
+    sortComparer (reference: number, comparer: number, action:string) {
+      var sortD = action;
+      var sortAsc = sortD == 'Ascending';
+      if (sortAsc && reference === 0) {
+        return 1;
+      }
+      else if (sortAsc && comparer === 0) {
+        return -1;
+      }
+      else if (!sortAsc && reference === 0) {
+        return -1;
+      }
+      else if (!sortAsc && comparer === 0) {
+        return 1;
+      } else {
+        return reference - comparer;
+      }
+    }
 }

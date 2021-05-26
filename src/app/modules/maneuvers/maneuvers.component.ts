@@ -38,6 +38,7 @@ import Utilities from 'src/app/utils/utilities';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
 import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/consignment-group.component';
+import Utils from '../../utils/utils';
 
 declare var require: any;
 const $ = require('jquery');
@@ -216,6 +217,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   dateChangeValue: number;
   messageError: boolean = false;
   updateDateService: any;
+
   constructor(
     private formBuider: FormBuilder,
     private maneuversService: ManeuversService,
@@ -239,6 +241,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations = new AffectationModel();
     this.consignmentImpact = new OperativeImpactLevelModel();
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.utils = new Utils();
   }
 
   ngAfterViewInit() {
@@ -1827,22 +1830,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
   
   public sortComparer = (reference: number, comparer: number) => {
-    var sortD = this.action;
-    var sortAsc = sortD == 'Ascending';
-    if (sortAsc && reference === 0) {
-      return 1;
-    }
-    else if (sortAsc && comparer === 0) {
-      return -1;
-    }
-    else if (!sortAsc && reference === 0) {
-      return -1;
-    }
-    else if (!sortAsc && comparer === 0) {
-      return 1;
-    } else {
-      return reference - comparer;
-    }
+    return this.utils.sortComparer(reference, comparer, this.action);
   }
 
   closeModalsDates() {

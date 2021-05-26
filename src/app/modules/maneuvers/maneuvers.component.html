@@ -131,14 +131,23 @@
                 </div>
             </div>
             <div class="sio-grid-12">
-                <ejs-grid #grid [sortSettings]='sortOptions' [childGrid]='childGrid' [allowPaging]="true"
-                    [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings"
-                    [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
-                    (toolbarClick)='toolbarClick($event)' [filterSettings]='filterSettings'
-                    [selectionSettings]='selectionSettings' [dataSource]='data'
-                    (detailDataBound)="getElementsByConsignmentId($event)" [allowTextWrap]='true'
-                    (actionBegin)="actionBegin($event)"
-                    [height]='height.consignaciones'>
+                <ejs-grid #grid 
+                    [sortSettings]='sortOptions' 
+                    [childGrid]='childGrid' 
+                    [allowPaging]="true"
+                    [allowGrouping]="false" 
+                    [allowSorting]="true" 
+                    [pageSettings]="pageSettings"
+                    [searchSettings]="searchSettings" 
+                    [allowFiltering]="true" [allowExcelExport]='true'
+                    [filterSettings]='filterSettings'
+                    [selectionSettings]='selectionSettings' 
+                    [allowTextWrap]='true'
+                    [height]='height.consignaciones'
+                    [dataSource]='data'
+                    (toolbarClick)='toolbarClick($event)' 
+                    (detailDataBound)="getElementsByConsignmentId($event)"
+                    (actionBegin)="actionBegin($event)">                    
                     <e-columns>
                         <e-column field='id' headerText='Id' [visible]="false"></e-column>
                         <e-column field='consecutive' headerText='Código' [filter]='filter' width='75'>
@@ -237,13 +246,12 @@
                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
                                     class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1)">
                                     <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
-                                        class="sio-icon ico-autorizacion sio-icon-auth" style="font-size: 1.5rem;"></em>
+                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                 </span>
                                 <ng-template #notLockedAuthorization>
                                     <span>
                                         <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
-                                            class="sio-icon ico-autorizacion sio-icon-auth"
-                                            style="font-size: 1.5rem;"></em>
+                                            class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                     </span>
                                 </ng-template>
                             </ng-template>
@@ -254,13 +262,12 @@
                                 <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
                                     <div class="ponter" (click)="changeAutorizationOrLevelImpact(data, 2)">
                                         <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
-                                            class="sio-icon ico-autorizacion sio-icon-auth"
-                                            style="font-size: 1.5rem;"></em>
+                                            class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                     </div>
                                 </div>
                                 <ng-template #dontShowModalrol>
                                     <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
-                                        class="sio-icon ico-autorizacion sio-icon-auth" style="font-size: 1.5rem;"></em>
+                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                 </ng-template>
                             </ng-template>
                         </e-column>
