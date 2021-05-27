@@ -28,17 +28,28 @@
                         </div>
                     </h3>
                     <div id="grid-consignment" class="container-grid mt-3 sio-grid-11">
-                        <ejs-grid #gridReportConsignment [height]="height.consignaciones" [sortSettings]='sortOptions'
-                            [allowPaging]="false" allowReordering='true' [allowSorting]="true"
-                            [pageSettings]="pageSettings" [searchSettings]="searchSettings" [allowFiltering]="true"
-                            [filterSettings]='filterSettings' [allowSelection]='true'
-                            [selectionSettings]='selectionSettings' [dataSource]='dataGridReport' [allowTextWrap]='true'
-                            (rowSelected)='rowSelected($event)' (dataBound)='dataBound($event)'>
+                        <ejs-grid #gridReportConsignment 
+                            [height]="height.consignaciones" 
+                            [sortSettings]='sortOptions'
+                            [allowPaging]="false" 
+                            allowReordering='true' 
+                            [allowSorting]="true"
+                            [pageSettings]="pageSettings" 
+                            [searchSettings]="searchSettings" 
+                            [allowFiltering]="true"
+                            [filterSettings]='filterSettings' 
+                            [allowSelection]='true'
+                            [selectionSettings]='selectionSettings' 
+                            [dataSource]='dataGridReport' 
+                            [allowTextWrap]='true'
+                            (rowSelected)='rowSelected($event)' 
+                            (dataBound)='dataBound($event)'
+                            (actionBegin)="actionBegin($event)">
                             <e-columns>
                                 <e-column field='consecutive' headerText='Código' [filter]='filter' width='80'>
                                 </e-column>
                                 <e-column field='flowConsignmentGroup.groupNumber' headerText='Grupo' width='80'
-                                    [filter]='filter'>
+                                    [filter]='filter' [sortComparer]="sortComparer">
                                     <ng-template #template let-dataGridReport>
                                         <div class="pointer" [ngClass]="validated.ASIGNAR_GRUPO ? '' : 'disabled'">
                                             <div class="d-inline-flex p-2"
@@ -57,12 +68,12 @@
                                 <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'
                                     clipMode='EllipsisWithTooltip'>
                                 </e-column>
-                                <e-column field='consignmentImpact.operativeImpact' headerText='IO' width='50'
+                                <e-column field='consignmentImpact.hasOperativeImpact' headerText='IO' width='50'
                                     [filter]='filter'>
                                     <ng-template #template let-dataConsignment>
                                         <span
                                             [ngClass]="dataConsignment.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
-                                            class="sio-icon ico-autorizacion" style="font-size: 1.7rem;"></span>
+                                            class="sio-icon ico-autorizacion"></span>
                                     </ng-template>
                                 </e-column>
                                 <e-column field='element.subareaName' headerText='Sub área' width='85' [filter]='filter'
@@ -116,8 +127,7 @@
                                         <ng-template #template let-dataConsignment>
                                             <div class="icono-in-grid" *ngIf='dataConsignment.element.typeId != "ND"'>
                                                 <span
-                                                    [class]="'f-25 mr-2 sio-icon ico-' + dataConsignment.element.typeId"
-                                                    style="font-size: 1.5rem;"></span>
+                                                    [class]="'f-16 mr-2 sio-icon ico-' + dataConsignment.element.typeId"></span>
                                             </div>
                                             <div *ngIf='dataConsignment.element.typeId == "ND"'>
                                                 <span>ND</span>
@@ -127,7 +137,7 @@
                                     <e-column field='scheduledStartDate' headerText='Fecha Inicio' width='115'>
                                         <ng-template #template let-dataConsignment>
                                             <span>
-                                                <em class="sio-icon ico-tiempo-lighter" style="font-size: 1.5rem;"
+                                                <em class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+dataConsignment.flag.flagStartColorId"></em>
                                                 {{dataConsignment.scheduledStartDate | ddMMyyyy}}
                                             </span>
@@ -136,7 +146,7 @@
                                     <e-column field='scheduledEndDate' headerText='Fecha Fin' width='115'>
                                         <ng-template #template let-dataConsignment>
                                             <span>
-                                                <em class="sio-icon ico-tiempo-lighter" style="font-size: 1.5rem;"
+                                                <em class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+dataConsignment.flag.flagEndColorId"></em>
                                                 {{dataConsignment.scheduledEndDate | ddMMyyyy}}
                                             </span>
@@ -150,13 +160,12 @@
                                                 class="pointer"
                                                 (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment, dateConsult)">
                                                 <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
-                                                    class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
+                                                    class="sio-icon ico-autorizacion"></em>
                                             </span>
                                             <ng-template #notLockedAuthorization>
                                                 <span>
                                                     <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
-                                                        class="sio-icon ico-autorizacion"
-                                                        style="font-size: 1.5rem;"></em>
+                                                        class="sio-icon ico-autorizacion"></em>
                                                 </span>
                                             </ng-template>
                                         </ng-template>
@@ -168,13 +177,12 @@
                                                 <div class="pointer"
                                                     (click)="changeAutorizationOrLevelImpact(data, 2, dataConsignment, dateConsult)">
                                                     <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
-                                                        class="sio-icon ico-autorizacion"
-                                                        style="font-size: 1.5rem;"></em>
+                                                        class="sio-icon ico-autorizacion"></em>
                                                 </div>
                                             </div>
                                             <ng-template #dontShowModalrol>
                                                 <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
-                                                    class="sio-icon ico-autorizacion" style="font-size: 1.5rem;"></em>
+                                                    class="sio-icon ico-autorizacion"></em>
                                             </ng-template>
                                         </ng-template>
                                     </e-column>
@@ -186,7 +194,7 @@
                                                 *ngIf="dataConsignment.consignmentImpact.recele; else templateNameOne"
                                                 (click)="redirectToRecele(dataConsignment)">
                                                 <a class="a-color"
-                                                    href="/recele/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{'null'}}"
+                                                    href="/recele/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{dateConsult | replace:'/':'-'}}/{{'null'}}"
                                                     target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
                                             </div>
                                             <ng-template #templateNameOne>
@@ -268,8 +276,7 @@
                                         <ng-template #template let-dataAfectations>
                                             <span>
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                                    style="font-size: 1.5rem;"
-                                                    [ngClass]="'color-'+dataAfectations.flag.flagStartColorId"></em>
+                                                [ngClass]="'color-'+dataAfectations.flag.flagStartColorId"></em>
                                                 {{dataAfectations.scheduledStartDate | ddMMyyyy}}
                                             </span>
                                         </ng-template>
@@ -278,8 +285,7 @@
                                         <ng-template #template let-dataAfectations>
                                             <span>
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                                    style="font-size: 1.5rem;"
-                                                    [ngClass]="'color-'+dataAfectations.flag.flagEndColorId"></em>
+                                                [ngClass]="'color-'+dataAfectations.flag.flagEndColorId"></em>
                                                 {{dataAfectations.scheduledEndDate | ddMMyyyy}}
                                             </span>
                                         </ng-template>

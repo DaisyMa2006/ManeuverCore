@@ -86,6 +86,8 @@ export class ConsignmentReportComponent implements OnInit {
   utilities = new Utilities();
   dataUrlConstructor: any
   user: object;
+  public actionOrderDirection = '';
+
 
   constructor(private router: Router,
     private maneuversService: ManeuversService,
@@ -190,6 +192,8 @@ export class ConsignmentReportComponent implements OnInit {
   //Invocación a modal de flujos de maniobra
   modalFlows(flows, data, consecutive, groupNumber) {
     this.tittleConsecutive = groupNumber != 0 ? groupNumber : consecutive;
+    this.modalFlow.panel = 'maneuvers';
+    this.modalFlow.date = this.dateConsult;
     this.modalFlow.data = data;
     this.modalFlow.flows = flows;
   }
@@ -300,6 +304,15 @@ export class ConsignmentReportComponent implements OnInit {
   redirectTo(dataConsignment,flow){
     const openLink = "/maneuverCore/maneuvers-edit/maneuvers/"+dataConsignment.id+"/"+flow.flowId+"/"+dataConsignment.flowConsignmentGroup.groupNumber+"/"+dataConsignment.actualStatus.id+"/"+this.utils.convertDateMMddAAAATwo(this.dateConsult);
     window.open(openLink, '_blank');
+  }
+
+  actionBegin(args) {
+    if (args.requestType == "sorting") {
+      this.actionOrderDirection = args.direction;
+    }
+  }
+  public sortComparer = (reference: number, comparer: number) => {
+    return this.utils.sortComparer(reference, comparer, this.actionOrderDirection);
   }
 
 }
