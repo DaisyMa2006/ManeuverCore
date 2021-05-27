@@ -194,7 +194,7 @@
                                                 *ngIf="dataConsignment.consignmentImpact.recele; else templateNameOne"
                                                 (click)="redirectToRecele(dataConsignment)">
                                                 <a class="a-color"
-                                                    href="/recele/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{'null'}}"
+                                                    href="/recele/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{dateConsult | replace:'/':'-'}}/{{'null'}}"
                                                     target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
                                             </div>
                                             <ng-template #templateNameOne>
@@ -229,7 +229,7 @@
                                                         content="{{dataConsignment.flows[i].flowStatusName}}">
                                                         <div *ngIf="i < 4" class="pointer"
                                                             [ngClass]="[dataConsignment.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
-                                                            routerLink="/maneuvers-edit/{{'maneuvers'}}/{{dataConsignment.id}}/{{flow.flowId}}/{{dataConsignment.flowConsignmentGroup.groupNumber}}/{{dataConsignment.actualStatus.id}}/{{dateConsult | replace:'/':'-'}}"
+                                                            (click)="redirectTo(dataConsignment,flow)"
                                                             target="_blank">
                                                             <span>M{{i+1}}</span>
                                                         </div>
