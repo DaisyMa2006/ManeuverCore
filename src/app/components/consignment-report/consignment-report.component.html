@@ -221,7 +221,7 @@
                                                         content="{{dataConsignment.flows[i].flowStatusName}}">
                                                         <div *ngIf="i < 4" class="pointer"
                                                             [ngClass]="[dataConsignment.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
-                                                            routerLink="/maneuvers-edit/{{'maneuvers'}}/{{dataConsignment.id}}/{{flow.flowId}}/{{dataConsignment.flowConsignmentGroup.groupNumber}}/{{dataConsignment.actualStatus.id}}/{{dateConsult | replace:'/':'-'}}"
+                                                            (click)="redirectTo(dataConsignment,flow)"
                                                             target="_blank">
                                                             <span>M{{i+1}}</span>
                                                         </div>

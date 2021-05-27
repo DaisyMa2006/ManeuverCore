@@ -21,6 +21,7 @@ import Utilities from 'src/app/utils/utilities';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { Router } from '@angular/router';
 import { ModalCreateManeuversComponent } from './modal-create-maneuvers/modal-create-maneuvers.component';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'consignment-report',
@@ -90,6 +91,7 @@ export class ConsignmentReportComponent implements OnInit {
     private maneuversService: ManeuversService,
     private loadingScreenService: LoadingScreenService,
     private auth: AuthenticationService,
+    private datePipe: DatePipe,
     private readonly sioAlertService: SioAlertService) {
     this.dataUrlConstructor = this.router.getCurrentNavigation();
     this.sioAlert = new sioAlertMessage(sioAlertService);
@@ -293,6 +295,11 @@ export class ConsignmentReportComponent implements OnInit {
     this.dataGridReport[dataUpdateIndex].flows =[...this.dataGridReport[dataUpdateIndex].flows, event];
     this.utilsSecuences.maneuverSecuence([this.dataGridReport[dataUpdateIndex]]);
     this.dataGridReport = [...this.dataGridReport];
+  }
+
+  redirectTo(dataConsignment,flow){
+    const openLink = "/maneuverCore/maneuvers-edit/maneuvers/"+dataConsignment.id+"/"+flow.flowId+"/"+dataConsignment.flowConsignmentGroup.groupNumber+"/"+dataConsignment.actualStatus.id+"/"+this.utils.convertDateMMddAAAATwo(this.dateConsult);
+    window.open(openLink, '_blank');
   }
 
 }
