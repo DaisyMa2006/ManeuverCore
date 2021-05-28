@@ -12,10 +12,10 @@
     *ngIf="validated.MANEUVER_VER_CONSIGNACIONES_ASOCIADAS">
     <div class="row m-0">
       <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='dataGrid'
-        (detailDataBound)="getElementsByConsignmentId($event)" [allowTextWrap]='true'>
+        (detailDataBound)="getElementsByConsignmentId($event)" [allowTextWrap]='true' [allowFiltering]="true"  [filterSettings]='filterSettings' >
         <e-columns>
-          <e-column field='id' headerText='Id' [visible]="false"></e-column>
-          <e-column field='consignmentId' headerText='Código' width='60'>
+          <e-column field='id' headerText='Id' [visible]="false" [filter]='filter'></e-column>
+          <e-column field='consignmentId' headerText='Código' width='60' [filter]='filter'>
             <ng-template #template let-data>
               <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
                 <div class="pointer padding-left" (click)="openconsignmentReportModal(GroupConsignmentList,data.consignmentId)">
@@ -29,8 +29,8 @@
               </ng-template>
             </ng-template>
           </e-column>
-          <e-column field='affectationTypeId' headerText='Afectación' width='80'></e-column>
-          <e-column field='scheduledStartDate' headerText='Fecha inicio' width='60' headerTextAlign='center'>
+          <e-column field='affectationTypeId' headerText='Afectación' width='80' [filter]='filter'></e-column>
+          <e-column field='scheduledStartDate' headerText='Fecha inicio' width='80' headerTextAlign='center' [filter]='filter'>
             <ng-template #template let-date>
               <div class="context row">
                 <div class="col-md-3">
@@ -43,7 +43,7 @@
               </div>
             </ng-template>
           </e-column>
-          <e-column field='scheduledEndDate' headerText='Fecha fin' width='60' headerTextAlign='center'>
+          <e-column field='scheduledEndDate' headerText='Fecha fin' width='80' headerTextAlign='center' [filter]='filter'>
             <ng-template #template let-date>
               <div class="context row">
                 <div class="col-md-3">
@@ -58,8 +58,8 @@
               </div>
             </ng-template>
           </e-column>
-          <e-column field='element.name' headerText='Elemento' width='120'></e-column>
-          <e-column field='element.typeId' headerText='Tipo' width='80' textAlign='Center'>
+          <e-column field='element.name' headerText='Elemento' width='120' [filter]='filter'></e-column>
+          <e-column field='element.typeId' headerText='Tipo' width='80' textAlign='Center' [filter]='filter'>
             <ng-template #template let-GroupConsignmentList>
               <ejs-tooltip id='tooltip' position='TopCenter' [content]='GroupConsignmentList.element.typeId'
                 target=".icono-in-grid">
@@ -72,7 +72,7 @@
               </ejs-tooltip>
             </ng-template>
           </e-column>
-          <e-column field='element.companyShortName' headerText='Agente' width='100'>
+          <e-column field='element.companyShortName' headerText='Agente' width='100' [filter]='filter'>
             <ng-template #template let-data>
               <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
                 <div>
@@ -81,7 +81,7 @@
               </ejs-tooltip>
             </ng-template>
           </e-column>
-          <e-column field='aditionalInfo' headerText='Detalle' width='80'></e-column>
+          <e-column field='aditionalInfo' headerText='Detalle' width='80' [filter]='filter'></e-column>
         </e-columns>
       </ejs-grid>
       <ng-template #childtemplateStartDate let-GroupConsignmentList>
