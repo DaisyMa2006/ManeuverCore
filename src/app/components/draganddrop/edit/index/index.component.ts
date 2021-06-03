@@ -1185,16 +1185,109 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.$actionLocked.showModal(event);
   }
 
-  valueChangeInstructionTime(action: any) {
-    this.updateFieldsService(action, false);
+  valueChangeInstructionTime(event) {
+    if(this.checkValidationTime) {
+      let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
+      let actionIndexError = event.instructionTimeChecked ? undefined : this.searchErrorInSetTimesForManyActions(positionActionInArray, event.dateTimeSelected);
+      if(isNullOrUndefined(actionIndexError)) {
+        this.setTimesActions(positionActionInArray, event, 'instructionTime');
+      }else {
+        let error = { text: 'El tiempo de instrucción de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
+        this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
+      }
+    }else {
+      // this.updateFieldsService(event.action, false);
+    }
   }
 
-  valueChangeOccurrenceTime(action) {
-    this.updateFieldsService(action, false);
+  valueChangeOccurrenceTime(event) {
+    if(this.checkValidationTime) {
+      let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
+      let actionIndexError = event.instructionTimeChecked ? undefined : this.searchErrorInSetTimesForManyActions(positionActionInArray, event.dateTimeSelected);
+      if(isNullOrUndefined(actionIndexError)) {
+        this.setTimesActions(positionActionInArray, event, 'occurrenceTime');
+      }else {
+        let error = { text: 'El tiempo de ocurrencia de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
+        this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
+      }
+    }else {
+        // this.updateFieldsService(event.action, false);
+    }
   }
 
   valueChangeConfirmationTime(action) {
-    this.updateFieldsService(action, false);
+    if(this.checkValidationTime) {
+
+    }else {
+        // this.updateFieldsService(action, false);
+    }
+  }
+
+  searchErrorInSetTimesForManyActions(positionActionInArray, dateSelected) {
+    let positionErrorAction = undefined;
+    for(let i = 0; i < positionActionInArray; i++) {
+      if(this.utils.convertDateFormatServer(this.actions[i].instructionTime) > dateSelected || this.utils.convertDateFormatServer(this.actions[i].occurrenceTime) > dateSelected || this.utils.convertDateFormatServer(this.actions[i].confirmationTime) > dateSelected) {
+        positionErrorAction = i + 1
+        break;
+      }
+    }
+    return positionErrorAction;
+  }
+
+  setTimesActions(positionActionInArray, infoActionToSet, timeSet) {
+    for(let i = 0; i <= positionActionInArray; i++) {
+      if(infoActionToSet.instructionTimeChecked) {
+        this.actions[i].instructionTimeChecked = true;
+      }else {
+        const actionContent = this.$content.find(content => content.action.id == this.actions[i].id);
+        actionContent.$body.$error.clean();
+        if(timeSet == 'instructionTime') {
+          if(!this.actions[i].disabledInstructionTime && isNullOrUndefined(this.actions[i].instructionTime)) {
+            this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
+            this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+          }
+        }
+        if(timeSet == 'occurrenceTime') {
+          if(isNullOrUndefined(this.actions[i].occurrenceTime)) {
+            this.actions[i].occurrenceTimeChecked = true;
+            this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
+            this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c ? this.actions[i].occurrenceTime : null;
+            this.actions[i].instructionTimeChecked = true;
+            this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ? 
+              isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : null;
+            this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+            let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
+            this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+          }
+
+        }
+        if(timeSet == 'confirmationTime') {
+          
+        }
+      }
+      // this.updateFieldsService(this.actions[i], false);
+    }
+  }
+
+  setStatusActionWhenSetTimes(timeSet, action) {
+    let status = action.statusTypeId;
+    if(timeSet == 'occurrenceTime') {
+      if (action.withPriorAuthorization && action.actionTypeId != environment.verification_action && 
+        (action.actionType.typeId == environment.co || action.actionType.typeId == environment.pvq ||
+        action.actionType.typeId == environment.cop || action.actionType.typeId == environment.ms)) {
+          status = environment.type_values.statusEnEjecucionAction;
+      }
+      if (action.actionType.typeId == environment.ce || action.actionType.typeId == environment.c || 
+        action.actionTypeId == environment.verification_action) { 
+          status = environment.type_values.statusEjecutadaAction; 
+      }
+    }else {
+      if (action.actionType.typeId == environment.co || action.actionType.typeId == environment.pvq ||
+        action.actionType.typeId == environment.cop || action.actionType.typeId == environment.ms) {
+          status = timeSet == 'instructionTime' ? environment.type_values.statusEnEjecucionAction : environment.type_values.statusEjecutadaAction;
+      }
+    }
+    return status;
   }
 
   unlockedAction(action) {
