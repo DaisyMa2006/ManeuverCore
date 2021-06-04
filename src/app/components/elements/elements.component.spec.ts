@@ -117,13 +117,13 @@ describe('ElementsComponent', () => {
   })
 
   it('Should test changeAditionalElements', () => {
-    spyOn(component.addingElements,'emit').and.returnValue(true)
+    spyOn(component.addingElements,'emit').and.returnValue()
     component.changeAditionalElements(true);
     expect(component.addingElements.emit).toHaveBeenCalled()
   })
 
   it('Should test messageElementsMethod', () => {
-    spyOn(component.messageElements,'emit').and.returnValue(true)
+    spyOn(component.messageElements,'emit').and.returnValue()
     component.messageElementsMethod(true);
     expect(component.messageElements.emit).toHaveBeenCalled()
   })

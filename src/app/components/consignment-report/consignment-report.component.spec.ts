@@ -137,7 +137,7 @@ describe('ConsignmentReportComponent', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock);
+    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
@@ -145,7 +145,7 @@ describe('ConsignmentReportComponent', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0],3,consignmentMock);
+    component.changeAutorizationOrLevelImpact(consignmentMock[0],3,consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
@@ -160,7 +160,7 @@ describe('ConsignmentReportComponent', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.reject('false'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock);
+    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
