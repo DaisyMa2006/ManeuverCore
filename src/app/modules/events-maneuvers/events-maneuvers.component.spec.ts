@@ -347,9 +347,9 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.maneuverSecuence = () => {};
     component.ngOnInit();
     let arrayData = [{id:"1"}]
-    spyOn(eventsService ,'getLastEvents').and.returnValue((arrayData) => {
+    spyOn(eventsService ,'getLastEvents').and.returnValue(Promise.resolve((arrayData) => {
       expect(component.eventsData).toEqual(arrayData);
-    })
+    }));
   })
 
   it('Should call eventsManeuver service', () => {
@@ -497,7 +497,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     let args = {requestType:'delete'}
     component.grid.getSelectedRecords = () => [{flows:[{flowStatusId:'82dd8017-f5cf-44da-af5a-bf5ea3a1decf'}]}]
     component.grid.clearSelection = () => {}
-    spyOn(eventsService,'deleteEvent').and.returnValue(true);
+    spyOn(eventsService,'deleteEvent').and.returnValue(Promise.resolve());
     component.actionBegin(args);
     expect(eventsService.deleteEvent).not.toHaveBeenCalled();
   })
@@ -506,7 +506,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     let args = {requestType:'delete'}
     component.grid.getSelectedRecords = () => [{flows:[{flowStatusId:'123'}]}]
     component.grid.clearSelection = () => {}
-    spyOn(eventsService,'deleteEvent').and.returnValue([{flowStatusId:'123'}]);
+    spyOn(eventsService,'deleteEvent').and.returnValue(Promise.resolve([{flowStatusId:'123'}]));
     component.actionBegin(args);
     expect(eventsService.deleteEvent).toHaveBeenCalled();
   })

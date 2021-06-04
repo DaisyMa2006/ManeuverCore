@@ -122,7 +122,7 @@ describe('TypicalFlowsComponent', () => {
   describe('When getElementsTypicalFlow() is called', () => {
     it('should handle error', () => {
       //Método Espía spyOn
-      spyOn(component.typicalFlowService, 'getElementsTypicalFlow').and.returnValue(throwError({ error: 'error' })); //throwError: Con error
+      spyOn(component.typicalFlowService, 'getElementsTypicalFlow').and.returnValue(Promise.reject(throwError({ error: 'error' }))); //throwError: Con error
       component.getElementsTypicalFlow();
       expect(component.elements).toBeTruthy();//Esperamos que sea verdadero
     });

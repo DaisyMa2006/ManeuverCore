@@ -54,11 +54,11 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
-  @Output() private changeInstructionTime = new EventEmitter();
-  @Output() private changeOccurrenceTime = new EventEmitter();
-  @Output() private changeConfirmationTime = new EventEmitter();
-  @Output() private changeErrorTime = new EventEmitter();
-  @Output() private cleanErrorTime = new EventEmitter();
+  @Output() changeInstructionTime = new EventEmitter();
+  @Output() changeOccurrenceTime = new EventEmitter();
+  @Output() changeConfirmationTime = new EventEmitter();
+  @Output() changeErrorTime = new EventEmitter();
+  @Output() cleanErrorTime = new EventEmitter();
   @Output() additionalFieldsDataEmit = new EventEmitter();
   @Output() changeStartDate = new EventEmitter();
   @Output() restoredAction = new EventEmitter();
