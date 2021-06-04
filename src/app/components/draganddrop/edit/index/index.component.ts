@@ -1196,7 +1196,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
-      // this.updateFieldsService(event.action, false);
+      this.updateFieldsService(event.action, false);
     }
   }
 
@@ -1211,15 +1211,22 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
-        // this.updateFieldsService(event.action, false);
+        this.updateFieldsService(event.action, false);
     }
   }
 
-  valueChangeConfirmationTime(action) {
+  valueChangeConfirmationTime(event) {
     if(this.checkValidationTime) {
-
+      let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
+      let actionIndexError = event.instructionTimeChecked ? undefined : this.searchErrorInSetTimesForManyActions(positionActionInArray, event.dateTimeSelected);
+      if(isNullOrUndefined(actionIndexError)) {
+        this.setTimesActions(positionActionInArray, event, 'confirmationTime');
+      }else {
+        let error = { text: 'El tiempo de confirmación de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
+        this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
+      }
     }else {
-        // this.updateFieldsService(action, false);
+        this.updateFieldsService(event.action, false);
     }
   }
 
@@ -1241,31 +1248,45 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }else {
         const actionContent = this.$content.find(content => content.action.id == this.actions[i].id);
         actionContent.$body.$error.clean();
-        if(timeSet == 'instructionTime') {
-          if(!this.actions[i].disabledInstructionTime && isNullOrUndefined(this.actions[i].instructionTime)) {
-            this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
-            this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
-          }
-        }
-        if(timeSet == 'occurrenceTime') {
-          if(isNullOrUndefined(this.actions[i].occurrenceTime)) {
-            this.actions[i].occurrenceTimeChecked = true;
-            this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
-            this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c ? this.actions[i].occurrenceTime : null;
-            this.actions[i].instructionTimeChecked = true;
-            this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ? 
-              isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : null;
-            this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
-            let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
-            this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-          }
-
-        }
-        if(timeSet == 'confirmationTime') {
-          
+        switch(timeSet) {
+          case 'instructionTime':
+            if(!this.actions[i].disabledInstructionTime && isNullOrUndefined(this.actions[i].instructionTime)) {
+              this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
+              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+              this.updateFieldsService(this.actions[i], false);
+            }
+            break;
+          case 'occurrenceTime':
+            if(isNullOrUndefined(this.actions[i].occurrenceTime)) {
+              this.actions[i].occurrenceTimeChecked = true;
+              this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
+              this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
+              this.actions[i].instructionTimeChecked = true;
+              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ? 
+                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : null;
+              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+              let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
+              this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+              this.updateFieldsService(this.actions[i], false);
+            }
+            break;
+          case 'confirmationTime':
+            if(isNullOrUndefined(this.actions[i].confirmationTime)) {
+              this.actions[i].confirmationTimeChecked = true;
+              this.actions[i].confirmationTime = infoActionToSet.dateTimeSelected;
+              this.actions[i].occurrenceTime = this.actions[i].occurrenceTime == null ? this.actions[i].confirmationTime : this.actions[i].occurrenceTime;
+              this.actions[i].occurrenceTimeChecked = this.actions[i].occurrenceTime != null ? true : this.actions[i].occurrenceTimeChecked;
+              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ? 
+                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime : null;
+              this.actions[i].instructionTimeChecked = this.actions[i].instructionTime != null ? true : this.actions[i].instructionTimeChecked;
+              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+              let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+              this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+              this.updateFieldsService(this.actions[i], false);
+            }
+            break;
         }
       }
-      // this.updateFieldsService(this.actions[i], false);
     }
   }
 
