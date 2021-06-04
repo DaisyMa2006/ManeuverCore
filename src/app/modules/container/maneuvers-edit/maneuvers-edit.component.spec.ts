@@ -138,8 +138,8 @@ describe('ManeuversEditComponent', () => {
     spyOn(flowTypicalServices, 'getTypicalFlowById').and.returnValue(of(flows.loadFlowTypicalMock()));
     spyOn(flowTypicalServices, 'updateTypical').and.returnValue(Promise.resolve(flows.loadFlowTypicalMock()));
     eventManeuverServiceEvent =  TestBed.get(EventManeuverServiceEvent);
-    spyOn(eventManeuverServiceEvent, 'peticionOpenModalEvent').and.returnValue('test');
-    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree').and.returnValue('');
+    // spyOn(eventManeuverServiceEvent, 'peticionOpenModalEvent').and.returnValue('test');
+    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree').and.returnValue();
     const sectionTimesComponent = jasmine.createSpyObj('SectionTimesComponent', ['setStartDatesInEdit','changeValueDescription','consecutive','setChangeEndDate']);
     component.$sectionTimes = sectionTimesComponent;
     const dragComponent = jasmine.createSpyObj('DraggableEditComponent', ['getTransitionsByAction','valueChangeFlowStatus','changeEndDateTemplate','valueChangeScheduledStartDateFlow','valueChangeStartDate','hiddenFilter']);
@@ -407,7 +407,7 @@ describe('ManeuversEditComponent', () => {
     }
     let flows = new FlowsMocks();
     component.flow = flows.loadFlowMock();+
-    spyOn(component, 'setTemplateValuesEvent').and.returnValue(true);
+    spyOn(component, 'setTemplateValuesEvent').and.returnValue();
     component.userEditingFlow({'userEditing': null});
     expect(component.setTemplateValuesEvent).toHaveBeenCalled();
   });
