@@ -1,0 +1,76 @@
+<div class="modal fade bd-example-modal-xl" id="additionalFieldsUnavailability" 
+    role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modalHeaderModify">
+                <h1 class="title">Agregar Elemento Indisponible</h1>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span class="colorButtonClose" aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card sio-card">
+                    <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardFilter()" data-toggle="collapse"
+                        role="button" href="#cardFiltersSearch">
+                        <h3 class="title my-1">
+                            Filtros de consulta
+                            <span class="float-right">
+                                <em [ngClass]="(cardFiltersCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'"
+                                    aria-hidden="false"></em>
+                            </span>
+                        </h3>
+                    </div>
+                    <div class="card-body sio-card-body collapse show div-container-filter" id="cardFiltersSearch">
+                        <div class="row m-0">
+                            <div class="col-md-3">
+                                <label class="title m-0">Fecha Inicial</label>
+                                    <datetime #dateRealStart [date]='startDateFilter' (valueChange)="valueChangeStartDate($event)" [max]="endDateFilter"></datetime>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="title m-0">Fecha Final</label>
+                                <datetime [date]='endDateFilter' (valueChange)="valueChangeEndDate($event)" [min]="startDateFilter" 
+                                [max]="endDateFilter"></datetime>
+                            </div>
+                            <div class="col-md-3 alignButton">
+                                <button type="submit" id="searchActionsHistory" class="btn sio-btn-primary pointer"
+                                [ngClass]="disabledButtonSearch ? 'disabledAll' : ''"
+                                (click)="searchActionsByDates()">Buscar</button>
+                            </div>
+                        </div>
+                        <div class="row mx-1" *ngIf="messageError != null">
+                            <span *ngIf="messageError != null" style="color:red;">{{ messageError }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-3 mx-1">
+                    <ejs-grid #gridActionsUnavailable [dataSource]='actionsUnavailable' [allowPaging]="true" [enableHover]="false"
+                        [allowSelection]="true" (actionBegin)=begin($event) [filterSettings]='filterSettings' 
+                        [allowFiltering]="true" [selectionSettings]='selectionSettings' [pageSettings]="pageSettings">
+                        <e-columns>
+                            <e-column field=''  headerText='' width='50' textAlign='Center'  [allowFiltering]='false'>
+                                <ng-template #template let-action>
+                                        <ejs-checkbox 
+                                        [checked]="action.propertieCheck"
+                                        (change)="onchangeCheckAction(action)"></ejs-checkbox>
+                                </ng-template>
+                            </e-column>
+                            <e-column field='occurrenceTime' headerText='Fecha inicial' width='100'></e-column>
+                            <e-column field='occurrenceTime' headerText='Fecha Final' width='100'></e-column>
+                            <e-column field='id' headerText='Consecutivo' width='100'></e-column>
+                            <e-column field='elementName' headerText='Elemento' width='220'></e-column>
+                            <e-column field='causeOrigin' headerText='Detalle' width='100'></e-column>
+                            <e-column field='statusType.value' headerText='Estado' width='90'></e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </div>
+            </div>
+            <div class="modalFooterModify">
+                <button type="button" class="btn sio-btn-secondary" data-dismiss="modal">Cancelar</button>
+                <button type="button" (click)="addActionUnavailable()" class="btn sio-btn-primary" 
+                        [ngClass]="dataGridAction != undefined && dataGridAction != null ? '' : 'disabledAll'" 
+                        data-dismiss="modal">Insertar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -50,6 +50,8 @@ import Utilities from 'src/app/utils/utilities';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ModalEditTimesComponent } from '../../modal-edit-times/modal-edit-times.component';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+import { Breakpoints } from '@angular/cdk/layout';
+import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
 
 declare var require: any;
 var $ = require('jquery');
@@ -129,6 +131,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @ViewChild('actionLocked', {static: false}) $actionLocked: LockedEditComponent;
   @ViewChild(AdditionalFieldsConsignmentComponent, {static: false}) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
   @ViewChild(AdditionalFieldsSettledComponent, {static: false}) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
+  @ViewChild(AdditionalFieldsUnavailabilityComponent, {static: false}) $additionalFieldsUnavailability: AdditionalFieldsUnavailabilityComponent;
   @ViewChild(DraggableContentEditComponent, {static: false}) $contentEditFuntions: DraggableContentEditComponent;
   @ViewChildren(DraggableContentEditComponent) public $content: QueryList<DraggableContentEditComponent>;
   @ViewChildren(DraggableElementsEditComponent) private $elements: QueryList<DraggableElementsEditComponent>;
@@ -710,12 +713,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           }
         });
         this.setElementCausingByAction(index);
-        if(event.actionTypeId == environment.noOperativo && event.system == environment.systemSTR) {
-          let actionContent = this.$content.find(content => content.action.id == event.id);
-          if (!isNullOrUndefined(actionContent)) {
-            actionContent.$body.$additionalFieldsEdit.getSubsystemsByElementOfSTR(event.elementId);
-          }
-        }
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -733,10 +730,15 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   openModalAdditionalFieldsConsignmentEvent(dataModal) {
-    if (dataModal.modal == 'consignments') {
-      this.$additionalfieldsconsignment.show(dataModal.action, dataModal.panel);
-    } else if (dataModal.modal == 'settled') {
-      this.$additionalfieldsSettledNumbers.show(dataModal.action);
+    switch(dataModal.modal) {
+      case 'Consignación': this.$additionalfieldsconsignment.show(dataModal.action, dataModal.panel);
+      break;
+
+      case 'Elemento Indisponible': this.$additionalFieldsUnavailability.show(dataModal.action);
+      break;
+
+      case 'settled': this.$additionalfieldsSettledNumbers.show(dataModal.action);
+      break;
     }
   }
 
@@ -1789,6 +1791,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.$content.forEach((content, i) => {
       if (i == event.positionAction) {
         content.$body.$additionalFieldsEdit.setNewSettledNumber(event.settledNumber);
+      }
+    });
+  }
+
+  addActionAdditionalFieldsEvent(event) {
+    this.$content.forEach((content, i) => {
+      if (i == event.positionAction) {
+        content.$body.$additionalFieldsEdit.setElementUnavailable(event.action);
       }
     });
   }

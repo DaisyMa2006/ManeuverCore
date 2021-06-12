@@ -10,7 +10,7 @@
                         [value]="'value'" [description]="'description'" [defaultValue]="item[0][1]" [enableClear]="false">
                     </dropdownlist>
                 </div>
-                <div class="col-md-2 padding-search-button pointer" *ngIf="item[1]=='Consignación'" (click)="openModalsAdditionalFields('consignments', action)">
+                <div class="col-md-2 padding-search-button pointer" *ngIf="item[1]=='Consignación' || item[1]=='Elemento Indisponible'" (click)="openModalsAdditionalFields(item[1], action)">
                     <ejs-tooltip #tooltip content="Buscar">
                         <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
                     </ejs-tooltip>
