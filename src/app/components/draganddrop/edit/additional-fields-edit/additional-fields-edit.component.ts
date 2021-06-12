@@ -84,6 +84,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     strictMode: false,
     decimals: 0
   }
+  subsystemsNoOperative : Array<any> = [];
 
   constructor(private aditionalFieldControllerService: AditionalFieldControllerService,
     private typeValuesService: TypeValuesService,
@@ -100,6 +101,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.loadSuplementarySchemes(this.action.elementId);
     this.valuesWereSetted = false;
     this.actionList = [];
+    if(this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR) {this.getSubsystemsByElementOfSTR(this.action.elementId)}
     if (this.typePanel != "typicalsFlows") {
       this.GroupConsignmentList = [];
       this.panel = this.route.snapshot.paramMap.get("panel");
@@ -238,7 +240,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
           let ValueList = action[fieldNameAction];
           let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
           let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
-          this.equiposCausantes = this.action.equiposCausantes;
+          this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
+          // this.equiposCausantes = this.action.equiposCausantes;
           this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
         })
 
@@ -527,7 +530,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.equipoCausante.description.toLowerCase())
         .forEach(itemList => {
-          this.equiposCausantes = this.action.equiposCausantes;
+          this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
+          // this.equiposCausantes = this.action.equiposCausantes;
           this.listFields.push([[this.equiposCausantes, ''], itemList.label]);
         })
 
@@ -593,7 +597,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       if (this.actionList[3].length > 0) {
         let index = this.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label)
         if (index != -1) {
-          this.actionList[3][index][0][0] = listElementCausing.length != 0 ? listElementCausing : ['']
+          this.actionList[3][index][0][0] = listElementCausing.length != 0 ? this.setUnavailableElements(this.action.equiposCausantes) : ['']
         }
       }
     }
@@ -979,5 +983,30 @@ export class AdditionalFieldsEditComponent implements OnInit {
   setNewSettledNumber(settledNumber) {
     this.setValueText(settledNumber.number, "Radicado");
     $(`#Radicadodedocumento${this.action.position}`).val(settledNumber.number);
+  }
+
+  getSubsystemsByElementOfSTR(elementId) {
+    this.elementsService.getSubsystems(elementId)
+    .then((subsystems) => {
+      this.subsystemsNoOperative = subsystems;
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
+  }
+
+  //filtra elementos indisponibles cuando la accion es no operativo y el elemento de la accion pertenece al sistema STR
+  setUnavailableElements(equiposCausantes) {
+    if(this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.length > 0) {
+      this.subsystemsNoOperative.forEach(subSystem => {
+        subSystem.elements.forEach(elementSubSystem => {
+          let elementIndex = equiposCausantes.findIndex(itemElement => itemElement.id == elementSubSystem.id);
+          if(elementIndex != -1) {
+            equiposCausantes.splice(elementIndex, 1);
+          }
+        });
+      });
+    }
+    return equiposCausantes;
   }
 }

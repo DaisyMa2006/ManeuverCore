@@ -710,6 +710,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           }
         });
         this.setElementCausingByAction(index);
+        if(event.actionTypeId == environment.noOperativo && event.system == environment.systemSTR) {
+          let actionContent = this.$content.find(content => content.action.id == event.id);
+          if (!isNullOrUndefined(actionContent)) {
+            actionContent.$body.$additionalFieldsEdit.getSubsystemsByElementOfSTR(event.elementId);
+          }
+        }
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
