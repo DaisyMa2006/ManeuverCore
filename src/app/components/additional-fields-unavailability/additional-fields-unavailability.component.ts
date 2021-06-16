@@ -61,32 +61,36 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     this.clearFields();
     this.action = action;
     // this.panel = panel;
-    const dataSearch = this.calculateDefaultFilters();
+    const dataSearch = this.calculateFilters("showModal");
     this.getActionsByDates(dataSearch);
     $('#additionalFieldsUnavailability').modal('show');
     $('#additionalFieldsUnavailability').draggable({ handle: ".modal-header" });
   }
 
-  calculateDefaultFilters() {
-    this.startDateFilter = this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00';
-    this.endDateFilter = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
-    // this.endDateFilter = !isNullOrUndefined(this.action.occurrenceTime) ? 
-    //   this.datePipe.transform(this.action.occurrenceTime, 'MM/dd/yyyy') :  
-    //   this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 23:59';
+  calculateFilters(callMethod) {
+    if(callMethod =="showModal") {
+      this.startDateFilter = this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00';
+      this.endDateFilter = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
+      // this.endDateFilter = !isNullOrUndefined(this.action.occurrenceTime) ? 
+      //   this.datePipe.transform(this.action.occurrenceTime, 'MM/dd/yyyy') :  
+      //   this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 23:59';
+    }
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
     
     const dataSearch = {
-      'dateFrom': this.utils.convertDate(this.startDateFilter), 
+      'dateFrom': this.utils.convertDate(this.startDateFilter),
       'dateTo': this.utils.convertDate(this.endDateFilter),
       'statusIds': [
-        environment.type_values.statusCreateAction,
         environment.type_values.statusApprovedAction,
         environment.type_values.statusEnEjecucionAction,
         environment.type_values.statusEjecutadaAction,
         environment.type_values.statusEditAction,
         environment.type_values.statusValidatedAction
       ],
-      'actionTypeIds': [environment.indisponible],
+      'actionTypeIds': [
+        environment.indisponible,
+        environment.type_values.disponible
+      ],
       'limitTo': 10000
     };
     return dataSearch;
@@ -98,17 +102,39 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     .then((data) => {
       let dataConvertDates = data.filter(action => action.causeOperationalId == environment.eventCause);
       dataConvertDates = this.sortingByHighestDate(data);
-      this.actionsUnavailable = dataConvertDates.map(item => {
-        item.occurrenceTime = !isNullOrUndefined(item.occurrenceTime) ? this.utils.convertDateddMMyyyy(item.occurrenceTime) : item.occurrenceTime;
-        // item.scheduledEndDate = this.utils.convertDateddMMyyyy(item.scheduledEndDate);
-        return item
-      });
+      this.actionsUnavailable = this.mapElementsUnavailable(dataConvertDates)
       this.loadingScreenService.stopLoading();
     })
     .catch((err) => {
       this.loadingScreenService.stopLoading();
       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(err));
     });
+  }
+
+  mapElementsUnavailable(data) {
+    let unavailableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.indisponible);
+    let availableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.disponible);
+    let actionsGrid = unavailableActions.map(action => {
+      let actionEndDateItem = null;
+      if(availableActions.length > 0) {
+        let dateFilter = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
+        actionEndDateItem = availableActions.find(item => (dateFilter >= item.occurrenceTime || dateFilter >= item.scheduledStartDate) && item.elementId == action.elementId);
+      }
+      let actionsIndisponibles = {
+        id: action.id,
+        startDate: !isNullOrUndefined(action.occurrenceTime) ? this.utils.convertDateddMMyyyy(action.occurrenceTime) : this.utils.convertDateddMMyyyy(action.scheduledStartDate), 
+        endDate: !isNullOrUndefined(actionEndDateItem) ? !isNullOrUndefined(actionEndDateItem.occurrenceTime) ? this.utils.convertDateddMMyyyy(actionEndDateItem.occurrenceTime) :  this.utils.convertDateddMMyyyy(action.scheduledStartDate): null, 
+        elementName: action.elementName,
+        elementId: action.elementId,
+        elementTypeId: action.elementTypeId,
+        detail: action.causeOrigin, 
+        statusValue: action.statusType.value, 
+        statusId: action.statusTypeId
+      };
+      
+      return actionsIndisponibles;
+    });
+    return actionsGrid;
   }
 
   sortingByHighestDate(actions) {
@@ -124,21 +150,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   searchActionsByDates() {
     if(this.utils.convertDateToNumberWithHour(this.startDateFilter) <= this.utils.convertDateToNumberWithHour(this.endDateFilter)) {
       this.messageError = null;
-      
-      const dataSearch = {
-        'dateFrom': this.utils.convertDate(this.startDateFilter), 
-        'dateTo': this.utils.convertDate(this.endDateFilter), 
-        'statusIds': [
-          environment.type_values.statusCreateAction,
-          environment.type_values.statusApprovedAction,
-          environment.type_values.statusEnEjecucionAction,
-          environment.type_values.statusEjecutadaAction,
-          environment.type_values.statusEditAction,
-          environment.type_values.statusValidatedAction
-        ],
-        'actionTypeIds': [environment.indisponible],
-        'limitTo': 10000
-      };
+      const dataSearch = this.calculateFilters("buttonSearch");
       this.getActionsByDates(dataSearch);
     }else {
       this.messageError = 'La fecha final debe ser mayor a la inicial.';

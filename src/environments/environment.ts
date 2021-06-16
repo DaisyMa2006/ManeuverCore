@@ -725,4 +725,5 @@ export const environment = {
   },
 
   systemSTR: "Str",
+  subSystemField: 'Subsistema',
 };
