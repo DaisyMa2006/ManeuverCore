@@ -216,7 +216,7 @@ export default class additionalFieldsUtils {
 
   equipoCausante(actions, elements, positionAction?) {
     if (!isNullOrUndefined(positionAction)) {
-      this.calculateEquipoCausante(actions, positionAction)
+      actions[positionAction].equiposCausantes = this.calculateEquipoCausante(actions, elements, positionAction);
     }
     else {
       actions.forEach((item, i) => {
@@ -224,8 +224,8 @@ export default class additionalFieldsUtils {
           item = this.calculateEquipoCausante(actions, elements, i)
         }
       });
-      return actions;
     }
+    return actions;
   }
 
   calculateEquipoCausante(actions: Array<ActionsModel>, elements, positionAction?) {
@@ -243,7 +243,8 @@ export default class additionalFieldsUtils {
             equiposCausantes.push({
               id: data[0].id,
               description: data[0].description,
-              value: data[0].description
+              value: data[0].description,
+              idAction: action.id
             });
           }
         }

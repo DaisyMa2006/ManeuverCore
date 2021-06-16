@@ -129,6 +129,7 @@ import { CreateEventModalComponent } from './components/create-event-modal/creat
 import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuver.component';
 import { ConsignmentGroupComponent } from './components/consignment-group/consignment-group.component';
 import { ModalCreateManeuversComponent } from './components/consignment-report/modal-create-maneuvers/modal-create-maneuvers.component';
+import { AdditionalFieldsUnavailabilityComponent } from './components/additional-fields-unavailability/additional-fields-unavailability.component';
 
 @NgModule({
   declarations: [
@@ -193,6 +194,7 @@ import { ModalCreateManeuversComponent } from './components/consignment-report/m
     CloneManeuverComponent,
     ConsignmentGroupComponent,
     ModalCreateManeuversComponent,
+    AdditionalFieldsUnavailabilityComponent,
   ],
   entryComponents: [
     MessageComponent
