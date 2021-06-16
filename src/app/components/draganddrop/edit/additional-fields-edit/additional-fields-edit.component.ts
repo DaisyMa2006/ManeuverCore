@@ -272,6 +272,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           promises.push(
             this.typeValuesService.getbytype(item.domainType.name)
               .then((fields) => {
+
                 fields = fields.filter(itemFields => !itemFields.disabled);
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
                 fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action)
@@ -751,6 +752,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
                       this.actionList[3] = JSON.parse(JSON.stringify(this.actionList[3]));
                       this.copyActionList = JSON.parse(JSON.stringify(this.actionList));
                       this.compareValuesToReplace(this.originalActionList);
+                    }else {
+                      let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
+                      if(indexField != -1) {
+                        this.actionList[3].splice(indexField, 1);
+                      }
                     }
                   });
               }
@@ -1096,16 +1102,21 @@ export class AdditionalFieldsEditComponent implements OnInit {
             }
             return newSubSystem;
           });
-          subSistems.push({id: Guid.create().toString(), description: 'Dummy', value: 'Dummy'});
+          // subSistems.push({id: Guid.create().toString(), description: 'Dummy', value: 'Dummy'});
           let subSystemSelected = '';
-          if(!isNullOrUndefined(this.action.subSystemUnavailableAction)) {
-            let subSystemFind = subSistems.find(itemsubSystemField => itemsubSystemField.value == this.action.subSystemUnavailableAction);
-            subSystemSelected = !isNullOrUndefined(subSystemFind) ? subSystemFind.value : subSistems[0].value;
+          let subSystemField = [];
+          if(subSistems.length > 0) {
+            if(!isNullOrUndefined(this.action.subSystemUnavailableAction)) {
+              let subSystemFind = subSistems.find(itemsubSystemField => itemsubSystemField.value == this.action.subSystemUnavailableAction);
+              subSystemSelected = !isNullOrUndefined(subSystemFind) ? subSystemFind.value : subSistems[0].value;
+            }else {
+              subSystemSelected = subSistems[0].value;
+            }
+            this.action.subSystemUnavailableAction = subSystemSelected;
+            subSystemField = [[subSistems, subSystemSelected], 'Subsistema'];
           }else {
-            subSystemSelected = subSistems[0].value
+            this.action.subSystemUnavailableAction = undefined;
           }
-          this.action.subSystemUnavailableAction = subSistems.length > 0 ? subSistems[0].value : this.action.subSystemUnavailableAction;
-          let subSystemField = [[subSistems, subSystemSelected], 'Subsistema'];
           resolve(subSystemField);
         });
     });
