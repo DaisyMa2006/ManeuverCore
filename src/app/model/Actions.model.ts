@@ -52,6 +52,8 @@ export class ActionsModel extends Deserializable {
     originPanelId: string;
     causeOrigin: string;
     additionalFieldsValue;
+    unavailableActionId:string;
+    subSystemUnavailableAction:string;
 
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
     actionType: TypeValueModel;
