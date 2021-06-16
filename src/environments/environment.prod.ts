@@ -724,4 +724,5 @@ export const environment = {
     inExecutionSuspended: "Ejecucion_Suspendida"
   },
   systemSTR: "Str",
+  subSystemField: 'Subsistema',
 };

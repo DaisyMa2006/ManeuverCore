@@ -71,9 +71,6 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     if(callMethod =="showModal") {
       this.startDateFilter = this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00';
       this.endDateFilter = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
-      // this.endDateFilter = !isNullOrUndefined(this.action.occurrenceTime) ? 
-      //   this.datePipe.transform(this.action.occurrenceTime, 'MM/dd/yyyy') :  
-      //   this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 23:59';
     }
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
     
