@@ -1149,9 +1149,9 @@ describe('ManeuversComponent', () => {
     const arg = new AffectationModel();
     const promise = Promise.reject(true);
     component.saveChangeAffectation(arg)
-    spyOn(maneuversService,'updateAffectation').and.returnValue(promise => {
+    spyOn(maneuversService,'updateAffectation').and.returnValue(Promise.resolve(() => {
       expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    }));
   })
 
   it('Should test deleteRealStartDate', () => {
@@ -1250,9 +1250,9 @@ describe('ManeuversComponent', () => {
     component.TempFilter = () => {}
     component.maneuverSecuence = () => {}
     component.searchConsignments(filterByState)
-    spyOn(maneuversService,'get').and.returnValue(promise => {
+    spyOn(maneuversService,'get').and.returnValue(Promise.resolve(() => {
       expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    }));
   })
 
   it('Should test searchByConsecutive', () => {
@@ -1324,10 +1324,10 @@ describe('ManeuversComponent', () => {
     component.validated = (objectPermissions.loadPermissions()).slice();
     component.getLowerDate = () => {'01/01/2020'}
     component.saveManeuver(data)
-    spyOn(flowService,'saveFlow').and.returnValue(promise => {
+    spyOn(flowService,'saveFlow').and.returnValue(Promise.resolve(() => {
       expect(navigateSpy).toHaveBeenCalled();
       expect(flowService.saveFlow).toHaveBeenCalled();
-    })
+    }));
   })
 
   it('Should test saveManeuver when the maneuver will create with approbed state', () => {
@@ -1340,10 +1340,10 @@ describe('ManeuversComponent', () => {
     component.user = userLogginMock.loadUserLogginMock();
     component.getLowerDate = () => {'01/01/2020'}
     component.saveManeuver(data)
-    spyOn(flowService,'saveFlow').and.returnValue(promise => {
+    spyOn(flowService,'saveFlow').and.returnValue(Promise.resolve(() => {
       expect(navigateSpy).toHaveBeenCalled();
       expect(flowService.saveFlow).toHaveBeenCalled();
-    })
+    }));
   })
 
   it('Should test getLowerDate', () => {
@@ -1444,9 +1444,9 @@ describe('ManeuversComponent', () => {
     component.date = '01/01/2020';
     const promise = Promise.reject('error')   
     component.asociationGroupAutomatic();
-    spyOn(maneuversService,'setGroups').and.returnValue(promise => {
+    spyOn(maneuversService,'setGroups').and.returnValue(Promise.resolve(() => {
       expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    }));
   })
 
   it('Should test permissions', () => {

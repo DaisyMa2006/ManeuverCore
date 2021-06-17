@@ -50,7 +50,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
-describe('DraggableEditComponent', () => {
+fdescribe('DraggableEditComponent', () => {
   let component: DraggableEditComponent;
   let fixture: ComponentFixture<DraggableEditComponent>;
   let actionsServiceEventMock = new ActionsServiceEvent();
@@ -522,9 +522,9 @@ describe('DraggableEditComponent', () => {
     spyOn(loading,'startLoading')
     component.actionCNDchange = () => {};
     component.updateFieldsService(action, true);
-    spyOn(actionService,'updateFields').and.returnValue(promise => {
+    spyOn(actionService,'updateFields').and.returnValue(Promise.resolve(() => {
       expect(actionService.updateFields).toHaveBeenCalled(); 
-    })
+    }));
   })
 
   it('Should test actionCNDchange', () => {
@@ -840,9 +840,9 @@ describe('DraggableEditComponent', () => {
     spyOn(component['sioAlert'],'userMessages');
     const promise = Promise.reject()
     component.ngOnInit();
-    spyOn(typeValuesService,'getbytype').and.returnValue(promise => {
+    spyOn(typeValuesService,'getbytype').and.returnValue(Promise.resolve(() => {
       expect(component['sioAlert'].userMessages).toHaveBeenCalled();
-    })
+    }));
   })
 
   it('Should test ngOnInit then', () => {
@@ -993,7 +993,7 @@ describe('DraggableEditComponent', () => {
   it('Shold test editModeListenerAction',() => {
     component.getTransitionsByAction = () => []
     spyOn(actionServiceEvent,'changeTime');
-    spyOn(component,'actionCNDchange').and.returnValue(true);
+    spyOn(component,'actionCNDchange').and.returnValue();
     const childComponent = jasmine.createSpyObj('DraggableContentEditComponent', ['$body']);
     component.$contentEditFuntions = childComponent;
     const childComponentBody = jasmine.createSpyObj('DraggableContentBodyEditComponent', ['validatePositionIndex']);
@@ -1135,7 +1135,7 @@ describe('DraggableEditComponent', () => {
   it('Should test valueChangeTransition', () => {
     component.removeErrors = () => {}; 
     spyOn(component,'setElementCausingByAction') 
-    spyOn(component,'validateTransitions').and.returnValue(true) 
+    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true))
     component['createUtils'].removeAllErrorsTransitions = () => actionsMock.slice();
     component.valueChangeTransition(actionsMock[0],0);
     expect(component.setElementCausingByAction).toHaveBeenCalled();
@@ -1149,17 +1149,17 @@ describe('DraggableEditComponent', () => {
     spyOn(component,'setElementCausingByAction')
     component['createUtils'].removeAllErrorsTransitions = () => actionsMock.slice();
     component.removeErrors = () => {}; 
-    spyOn(component,'validateTransitions').and.returnValue(true) 
+    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true)) 
     component.validateActionToBeElement = () =>{}
     component.valueChangeElement(event,0);
-    spyOn(component['matrixControllerService'],'getTransitionsByTypeTransitions').and.returnValue(promise => {
+    spyOn(component['matrixControllerService'],'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve(() => {
       expect(component.setElementCausingByAction).toHaveBeenCalled();
-    })
+    }));
   })
 
   it('Should test valueChangeContentEmit',() => {
-    spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue(true);
-    spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue(true);
+    spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue();
+    spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue();
     component.valueChangeContentEmit(true);
     expect(component['actionsServiceEvent'].aditionalFields).toHaveBeenCalled();
   })
@@ -1188,7 +1188,7 @@ describe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue('ok')
+    spyOn(component,'setElementCausingByAction').and.returnValue()
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
@@ -1205,7 +1205,7 @@ describe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue('ok')
+    spyOn(component,'setElementCausingByAction').and.returnValue()
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
     spyOn(component['createUtils'],'removeAllErrorsTransitions').and.returnValue(actionsMock.slice());
@@ -1284,7 +1284,7 @@ describe('DraggableEditComponent', () => {
   it('Should test priorAuthorizationIndex true', () => {
     component.actions = actionsMock.slice();
     component.actions[0].withPriorAuthorization = true;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(true);
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue();
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toBeTruthy();
   })
@@ -1293,7 +1293,7 @@ describe('DraggableEditComponent', () => {
     let actions = actionsMock.slice();
     actions.forEach(item => item.withPriorAuthorization = false);
     component.actions = actions;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(false);
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue();
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toHaveBeenCalled();
   })
@@ -1413,9 +1413,9 @@ describe('DraggableEditComponent', () => {
     spyOn(component['loadingScreenService'],'startLoading');
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
-    spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue(of('validateActionsTypicalsOrHistoricals'));
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
-    spyOn(component.changeActions,'emit').and.returnValue(true);
+    // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue(of('validateActionsTypicalsOrHistoricals'));
+    spyOn(actionServiceEvent,'aditionalFields').and.returnValue();
+    spyOn(component.changeActions,'emit').and.returnValue();
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled()
   })
@@ -1430,9 +1430,9 @@ describe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(component.actions);
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
-    spyOn(component.changeActions,'emit').and.returnValue(true);
-    spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue('validateActionsTypicalsOrHistoricals')
+    spyOn(actionServiceEvent,'aditionalFields').and.returnValue();
+    spyOn(component.changeActions,'emit').and.returnValue();
+    // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue('validateActionsTypicalsOrHistoricals')
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled();
   })

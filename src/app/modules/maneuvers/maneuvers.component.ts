@@ -1537,7 +1537,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const DayWeek = new Array('Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado');
     const day = DayWeek[date.getDay()];
     const numbers = /(\d+)/g;
-    const weekNow = this.calcularSemana(date);
+    let weekNow = day != 'Domingo' ? this.calcularSemana(date) : String(Number(this.calcularSemana(date))-1);
     const numberWeek = file.name.match(numbers);
     const reader = new FileReader();
     let fileSelect;

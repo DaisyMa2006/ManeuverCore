@@ -87,9 +87,9 @@ describe('SubsystemComponent', () => {
     const promise = Promise.reject(false)
     spyOn(component['sioAlert'],'userMessages')
     component.getSubsystemsByElementId('test');
-    spyOn(elementsService,'getSubsystems').and.returnValue(promise => {
+    spyOn(elementsService,'getSubsystems').and.returnValue(Promise.resolve(() => {
       expect(component['sioAlert'].userMessages).toHaveBeenCalled()
-    })
+    }));
   })
 
   it('Should test listSubsystemElements', () => {
