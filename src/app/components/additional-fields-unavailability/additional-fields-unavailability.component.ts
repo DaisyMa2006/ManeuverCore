@@ -36,6 +36,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   utilities = new Utilities();
   action: ActionsModel;
   sioAlert: any;
+  maxDate;
 
   @Output() addActionAdditionalFields = new EventEmitter();
   
@@ -70,7 +71,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   calculateFilters(callMethod) {
     if(callMethod =="showModal") {
       this.startDateFilter = this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00';
-      this.endDateFilter = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
+      this.endDateFilter = this.maxDate = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
     }
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
     
@@ -98,7 +99,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {
       let dataConvertDates = data.filter(action => action.causeOperationalId == environment.eventCause);
-      dataConvertDates = this.sortingByHighestDate(data);
+      dataConvertDates = this.sortingByLessDate(data);
       this.actionsUnavailable = this.mapElementsUnavailable(dataConvertDates)
       this.loadingScreenService.stopLoading();
     })
@@ -115,7 +116,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
       let actionEndDateItem = null;
       if(availableActions.length > 0) {
         let dateFilter = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
-        actionEndDateItem = availableActions.find(item => (dateFilter >= item.occurrenceTime || dateFilter >= item.scheduledStartDate) && item.elementId == action.elementId);
+        actionEndDateItem = availableActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == action.elementId);
       }
       let actionsIndisponibles = {
         id: action.id,
@@ -134,12 +135,12 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     return actionsGrid;
   }
 
-  sortingByHighestDate(actions) {
+  sortingByLessDate(actions) {
     let utils = this.utils;
     actions.sort(function (a, b) {
         a = utils.convertDateToNumberWithHour(utils.convertDate(a.scheduledStartDate));
         b = utils.convertDateToNumberWithHour(b.scheduledStartDate);
-        return b - a;
+        return a - b;
       });
     return actions;
   }
@@ -180,12 +181,12 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   }
 
   valueChangeStartDate(event) {
-    this.startDateFilter = event;
+    this.startDateFilter = this.datePipe.transform(event, 'MM/dd/yyyy HH:mm') > this.maxDate ? new Date(this.startDateFilter) : event;
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
   }
 
   valueChangeEndDate(event) {
-    this.endDateFilter = event;
+    this.endDateFilter = this.datePipe.transform(event, 'MM/dd/yyyy HH:mm') > this.maxDate ? new Date(this.endDateFilter) : event;
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
   }
 
