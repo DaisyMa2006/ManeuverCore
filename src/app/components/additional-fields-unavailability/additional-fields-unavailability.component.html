@@ -45,7 +45,7 @@
                 
                 <div class="row mb-3 mx-1">
                     <ejs-grid #gridActionsUnavailable [dataSource]='actionsUnavailable' [allowPaging]="true" [enableHover]="false"
-                        [allowSelection]="true" (actionBegin)=begin($event) [filterSettings]='filterSettings' 
+                        [allowSelection]="true" (actionBegin)=begin($event) [filterSettings]='filterSettings' [allowTextWrap]='true'
                         [allowFiltering]="true" [selectionSettings]='selectionSettings' [pageSettings]="pageSettings">
                         <e-columns>
                             <e-column field=''  headerText='' width='50' textAlign='Center'  [allowFiltering]='false'>
