@@ -613,7 +613,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
         if (index != -1) {
           this.getSubsystemsByElementOfSTR(this.action.elementId, 'update')
             .then(() => {
-              this.actionList[3][index][0][0] = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : ['']
+              this.actionList[3][index][0][0] = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : [''];
+              let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
+              if(indexField != -1) {
+                isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1])) ? this.actionList[3].splice(indexField, 1) : this.actionList[3];
+              }
             });
         }
       }
