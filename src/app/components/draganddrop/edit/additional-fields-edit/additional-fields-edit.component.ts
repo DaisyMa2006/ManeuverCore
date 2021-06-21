@@ -242,20 +242,25 @@ export class AdditionalFieldsEditComponent implements OnInit {
         .forEach(itemList => {
           let fieldNameAction = this.convertString.lowerCaseFirstLetter(itemList.fieldName)
           let ValueList = action[fieldNameAction];
-          let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
-          let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
-          this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
-          // this.equiposCausantes = this.action.equiposCausantes;
-          this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
-          if(!isNullOrUndefined(elementEquipoCausante)) {
-            promises.push(
-            this.setFieldSubsystem(elementEquipoCausante.id)
-              .then((dataSubSistems: Array<any>) => {
-                if(dataSubSistems.length > 0) {
-                  this.listFields.push(dataSubSistems);
+          promises.push(
+            this.searchAndSetEquiposCausantes(ValueList)
+              .then(() => {
+                let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
+                let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
+                this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
+                // this.equiposCausantes = this.action.equiposCausantes;
+                this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
+                if(!isNullOrUndefined(elementEquipoCausante)) {
+                  promises.push(
+                  this.setFieldSubsystem(elementEquipoCausante.id)
+                    .then((dataSubSistems: Array<any>) => {
+                      if(dataSubSistems.length > 0) {
+                        this.listFields.push(dataSubSistems);
+                      }
+                    }));
                 }
-              }));
-          }
+              })
+          );
         })
 
         this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
@@ -1073,6 +1078,30 @@ export class AdditionalFieldsEditComponent implements OnInit {
             callMethod == 'update' ? this.loadingScreenService.stopLoading() : '';
             resolve(true);
           }); 
+      }else {
+        resolve(true);
+      }
+    });
+  }
+
+  searchAndSetEquiposCausantes(idElement) {
+    return new Promise((resolve) => {
+      if(!isNullOrUndefined(idElement) && idElement != '' && isNullOrUndefined(this.action.equiposCausantes.find(item => item.id == idElement))) {
+        this.elementsService.getElementById(idElement)
+          .then((element) => {
+            let newEquipoCausante = {
+              id: element.id,
+              description: element.name,
+              value: element.name,
+              idAction: this.action.unavailableActionId
+            }
+            if(!isNullOrUndefined(this.action.equiposCausantes)) {
+              this.action.equiposCausantes.push(newEquipoCausante);
+            }else {
+              this.action.equiposCausantes = [newEquipoCausante];
+            }
+            resolve(true);
+          });
       }else {
         resolve(true);
       }
