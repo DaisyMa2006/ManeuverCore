@@ -28,7 +28,12 @@
             <label id="textField{{action.position}}" for="textField"
                 class="fieldHeading hide-div">{{item[0].label}}:</label>
             <div class="row">
-                <div class="col-md-10 padding-right">
+                <div class="col-md-10 padding-right" *ngIf="item[0].label!='Zona CNE'">
+                    <input class="e-input" type="text" maxlength="20"
+                        id="{{item[0].description | replace:' ':'' | removeAccent}}{{action.position}}"
+                        value="{{item[1]}}" (change)="valueChangeText($event, item[0])" maxlength="500"/>
+                </div>
+                <div class="col-md-3 padding-right disabledAll" *ngIf="item[0].label=='Zona CNE'">
                     <input class="e-input" type="text" maxlength="20"
                         id="{{item[0].description | replace:' ':'' | removeAccent}}{{action.position}}"
                         value="{{item[1]}}" (change)="valueChangeText($event, item[0])" maxlength="500"/>
@@ -37,7 +42,11 @@
                     <ejs-tooltip #tooltip content="Buscar">
                         <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
                     </ejs-tooltip>
-
+                </div>
+                <div class="col-md-2 padding-search-button pointer" *ngIf="item[0].label == 'Zona CNE'" (click)="updateCneZone()">
+                    <ejs-tooltip #tooltip content="Actualizar">
+                        <em class="sio-icon ico-actualizar" style="font-size: 1.6rem;"></em>
+                    </ejs-tooltip>
                 </div>
             </div>
         </div>

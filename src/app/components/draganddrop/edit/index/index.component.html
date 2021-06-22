@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="row scroll-actions p-relative"
-            *ngIf="elements != undefined && elements != null && elements.length > 0">
+            *ngIf="elements != undefined && elements != null && elements.length > 0 && allElements != undefined && allElements != null && allElements.length > 0">
             <div class="col"
                 [ngClass]="(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing|| blockComponent || checkValidationTime)?'':'disabledAll'))">
                 <div cdkDropList #actionsedit="cdkDropList" [cdkDropListData]="actions"
@@ -65,7 +65,7 @@
                             [matrixDetailedCausesSystems]="matrixDetailedCausesSystems" [flowStatus]="flowStatus"
                             [additionalFieldsArray]="additionalField" [blockComponent]="blockComponent"
                             [hiddenActionFilter]="hiddenActionFilter" [checkValidationTime]="checkValidationTime"
-                            [validated]="validated" [typePanel]="typePanel"
+                            [validated]="validated" [typePanel]="typePanel" [allElementsInDb]="allElements"
                             (changeStartDate)="valueChangeStartDate($event,i)"
                             (changeElement)="valueChangeElement($event,i)"
                             (changeTransition)="valueChangeTransition($event,i)" (onDeleteAction)="deleteAction($event)"

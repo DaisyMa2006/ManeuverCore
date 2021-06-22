@@ -43,6 +43,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() detailedCausesActived: Array<TypeDependency>;
   @Input() detailedCauses: Array<any>;
   @Input() elements: Array<any> = [];
+  @Input() allElementsInDb: Array<any>;
   @Input() additionalFieldsArray;
   @Input() equiposCausantes;
   @Input() causesActivedByPanel;

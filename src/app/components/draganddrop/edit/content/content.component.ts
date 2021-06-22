@@ -16,6 +16,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Input() elementsType: any;
   @Input() clone: any;
   @Input() elements: Array<any>;
+  @Input() allElementsInDb: Array<any>;
   @Input() systemsInDb: Array<any>;
   @Input() validated: any;
   @Input() consignmentsList;

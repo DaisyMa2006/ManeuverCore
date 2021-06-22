@@ -37,6 +37,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Input() matrixActionCause;
   @Input() causesActivedByPanel;
   @Input() allElements;
+  @Input() allElementsInDb;
   @Output() additionalFieldsData = new EventEmitter();
   @Output() disableInstructionTimeByCause = new EventEmitter();
   @Output() changeAvailability = new EventEmitter();
@@ -210,9 +211,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
   loadAndSetTextFields() {
     let defaultValueText = '';
     this.text.forEach(itemText => {
-      defaultValueText = this.getDefaultValue(itemText.description);
+      if(itemText.description != environment.type_values.cneZone.description) {
+        defaultValueText = this.getDefaultValue(itemText.description);
+      }else {
+        let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
+        defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
+      }
       this.textFields.push([itemText, defaultValueText]);
-      this.setValueText(defaultValueText, itemText.label)
+      this.setValueText(defaultValueText, itemText.label);
     });
   }
 
@@ -221,7 +227,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.textFields.forEach(item => {
       let value = this.convertString.lowerCaseFirstLetter(item.fieldName)
       if (item.label != environment.type_values.numeroRadicado.description) {
-        textValue = action[value];
+        textValue = item.label != environment.type_values.cneZone.description ? action[value] : !action[value] ? 'No' : 'Si';
         this.textFieldsList.push([item, textValue]);
       }
     });
@@ -242,25 +248,21 @@ export class AdditionalFieldsEditComponent implements OnInit {
         .forEach(itemList => {
           let fieldNameAction = this.convertString.lowerCaseFirstLetter(itemList.fieldName)
           let ValueList = action[fieldNameAction];
-          promises.push(
-            this.searchAndSetEquiposCausantes(ValueList)
-              .then(() => {
-                let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
-                let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
-                this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
-                // this.equiposCausantes = this.action.equiposCausantes;
-                this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
-                if(!isNullOrUndefined(elementEquipoCausante)) {
-                  promises.push(
-                  this.setFieldSubsystem(elementEquipoCausante.id)
-                    .then((dataSubSistems: Array<any>) => {
-                      if(dataSubSistems.length > 0) {
-                        this.listFields.push(dataSubSistems);
-                      }
-                    }));
+          this.searchAndSetEquiposCausantes(ValueList)
+          let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
+          let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
+          this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
+          // this.equiposCausantes = this.action.equiposCausantes;
+          this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
+          if(!isNullOrUndefined(elementEquipoCausante)) {
+            promises.push(
+            this.setFieldSubsystem(elementEquipoCausante.id)
+              .then((dataSubSistems: Array<any>) => {
+                if(dataSubSistems.length > 0) {
+                  this.listFields.push(dataSubSistems);
                 }
-              })
-          );
+              }));
+          }
         })
 
         this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
@@ -1085,27 +1087,18 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   searchAndSetEquiposCausantes(idElement) {
-    return new Promise((resolve) => {
-      if(!isNullOrUndefined(idElement) && idElement != '' && isNullOrUndefined(this.action.equiposCausantes.find(item => item.id == idElement))) {
-        this.elementsService.getElementById(idElement)
-          .then((element) => {
-            let newEquipoCausante = {
-              id: element.id,
-              description: element.name,
-              value: element.name,
-              idAction: this.action.unavailableActionId
-            }
-            if(!isNullOrUndefined(this.action.equiposCausantes)) {
-              this.action.equiposCausantes.push(newEquipoCausante);
-            }else {
-              this.action.equiposCausantes = [newEquipoCausante];
-            }
-            resolve(true);
-          });
-      }else {
-        resolve(true);
-      }
-    });
+    let element = this.allElementsInDb.find(itemElement => itemElement.id == idElement);
+    let newEquipoCausante = {
+      id: element.id,
+      description: element.name,
+      value: element.name,
+      idAction: this.action.unavailableActionId
+    }
+    if(!isNullOrUndefined(this.action.equiposCausantes)) {
+      this.action.equiposCausantes.push(newEquipoCausante);
+    }else {
+      this.action.equiposCausantes = [newEquipoCausante];
+    }
   }
 
   //filtra elementos indisponibles cuando la accion es no operativo y el elemento de la accion pertenece al sistema STR
@@ -1153,5 +1146,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
           resolve(subSystemField);
         });
     });
+  }
+
+  updateCneZone() {
+
   }
 }
