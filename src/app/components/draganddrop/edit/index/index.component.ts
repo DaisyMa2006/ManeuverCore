@@ -52,6 +52,7 @@ import { ModalEditTimesComponent } from '../../modal-edit-times/modal-edit-times
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
+import * as moment from 'moment';
 
 declare var require: any;
 var $ = require('jquery');
@@ -447,7 +448,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   valueChangeScheduledStartDateFirstAction(action: ActionsModel) {
     this.dragManeuverServiceEvent.dateChangeScheduleStart(action.scheduledStartDate);
-    this.endDate = action.scheduledStartDate;
+    this.endDate = this.utils.convertDateToNumber(action.scheduledStartDate) > this.utils.convertDateToNumber(this.endDate) ? moment(action.scheduledStartDate).add(5,'m').format('MM/DD/YYYY HH:mm:ss') : this.endDate;
     this.date = action.scheduledStartDate;
   }
 
