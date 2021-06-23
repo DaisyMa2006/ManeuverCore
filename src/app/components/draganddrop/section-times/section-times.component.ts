@@ -9,6 +9,7 @@ import { DatetimeComponent } from '../../datetime/datetime.component';
 import { FlowModel } from 'src/app/model/Flow.model';
 import { isNullOrUndefined } from 'util';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
+import * as moment from 'moment';
 
 declare var require: any
 var $ = require('jquery');
@@ -118,7 +119,7 @@ export class SectionTimesComponent implements OnInit {
     this.dragManeuverServiceEvent.onDateChangeScheduleStart.subscribe({
       next: (date: any) => {
         this.startDateManeuver = this.utils.convertDate(date)
-        this.endDateManeuver = this.utils.convertDate(date);
+        this.endDateManeuver = this.equalsChangeDates(this.startDateManeuver,this.endDateManeuver) ? moment(this.startDateManeuver).add(5,'m').format('MM/DD/YYYY HH:mm:ss') : this.endDateManeuver;
       }
     });
   }
@@ -135,7 +136,7 @@ export class SectionTimesComponent implements OnInit {
     let date = this.utils.convertDate(event);
     this.formPlantillaManiobras.value.ScheduledStartDate = date;
     this.startDateManeuver = event;
-    this.endDateManeuver = this.equalsChangeDates(event, this.endDateManeuver) ? this.startDateManeuver : this.endDateManeuver;
+    this.endDateManeuver = this.equalsChangeDates(event, this.endDateManeuver) ?  moment(this.startDateManeuver).add(5,'m').format('MM/DD/YYYY HH:mm:ss') : this.endDateManeuver;
     this.functionflagDate();
     let dates = { "startDateManeuver": date, "endDateManeuver": this.endDateManeuver }
     this.sendChangeDates.emit(dates);
