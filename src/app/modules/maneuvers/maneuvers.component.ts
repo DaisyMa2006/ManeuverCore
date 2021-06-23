@@ -39,6 +39,7 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
 import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/consignment-group.component';
 import Utils from '../../utils/utils';
+import * as moment from 'moment';
 
 declare var require: any;
 const $ = require('jquery');
@@ -1698,7 +1699,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     this.flow.consignmentId = data.id;
     this.flow.startDate = this.getLowerDate(consignmentGroup);
-    this.flow.endDate = this.flow.startDate;
+    this.flow.endDate =  moment(this.flow.startDate).add(5,'m').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
     this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
