@@ -118,8 +118,8 @@ export class SectionTimesComponent implements OnInit {
   onChangeScheduledStartDate() {
     this.dragManeuverServiceEvent.onDateChangeScheduleStart.subscribe({
       next: (date: any) => {
-        this.startDateManeuver = this.utils.convertDate(date)
-        this.endDateManeuver = this.equalsChangeDates(this.startDateManeuver,this.endDateManeuver) ? moment(this.startDateManeuver).add(5,'m').format('MM/DD/YYYY HH:mm:ss') : this.endDateManeuver;
+        this.startDateManeuver = this.utils.convertDate(date);
+        this.endDateManeuver =  moment(this.endDateManeuver).diff(this.startDateManeuver,'m') < 5 ? moment(this.startDateManeuver).add(5,'m').format('MM/DD/YYYY HH:mm:ss') : this.endDateManeuver;
       }
     });
   }

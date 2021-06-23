@@ -331,7 +331,7 @@ export default class additionalFieldsUtils {
     array.forEach(item => {
       if (item.label == label) {
         let fieldName = item.fieldName.charAt(0).toLowerCase() + item.fieldName.slice(1)
-        action[fieldName] = data
+        action[fieldName] = label != environment.type_values.cneZone.description ? data : data == 'Si' ? true : false;
       }
     })
     return action;

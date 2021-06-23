@@ -43,6 +43,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() detailedCausesActived: Array<TypeDependency>;
   @Input() detailedCauses: Array<any>;
   @Input() elements: Array<any> = [];
+  @Input() allElementsInDb: Array<any>;
   @Input() additionalFieldsArray;
   @Input() equiposCausantes;
   @Input() causesActivedByPanel;
@@ -65,6 +66,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() changeAvailability = new EventEmitter();
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalVerificationNoteEvent = new EventEmitter();
+  @Output() updateCneZone = new EventEmitter();
 
   @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
   @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
@@ -606,5 +608,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     }
     this.activateComboAction = false;
     this.activateComboElement = !this.activateComboElement;
+  }
+
+  updateCneZoneEvent(action) {
+    this.updateCneZone.emit(action);
   }
 }
