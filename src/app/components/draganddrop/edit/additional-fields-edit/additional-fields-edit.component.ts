@@ -43,6 +43,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Output() changeAvailability = new EventEmitter();
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalAdditionalFieldsSettled = new EventEmitter();
+  @Output() updateCneZone = new EventEmitter();
   @ViewChildren('combobox') private $combobox: QueryList<ComboboxComponent>;
   @ViewChild("numericTextBox", {static: false}) $numericTextBox: NumericTextBox;
 
@@ -213,12 +214,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.text.forEach(itemText => {
       if(itemText.description != environment.type_values.cneZone.description) {
         defaultValueText = this.getDefaultValue(itemText.description);
-      }else {
-        let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
-        defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
+        this.textFields.push([itemText, defaultValueText]);
+        this.setValueText(defaultValueText, itemText.label);
+      }else if(!isNullOrUndefined(this.action.elementId) && this.action.elementId !== '') {
+          let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
+          defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
+          this.textFields.push([itemText, defaultValueText]);
+          this.setValueText(defaultValueText, itemText.label);
       }
-      this.textFields.push([itemText, defaultValueText]);
-      this.setValueText(defaultValueText, itemText.label);
     });
   }
 
@@ -1087,17 +1090,19 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   searchAndSetEquiposCausantes(idElement) {
-    let element = this.allElementsInDb.find(itemElement => itemElement.id == idElement);
-    let newEquipoCausante = {
-      id: element.id,
-      description: element.name,
-      value: element.name,
-      idAction: this.action.unavailableActionId
-    }
-    if(!isNullOrUndefined(this.action.equiposCausantes)) {
-      this.action.equiposCausantes.push(newEquipoCausante);
-    }else {
-      this.action.equiposCausantes = [newEquipoCausante];
+    if(!isNullOrUndefined(idElement)) {
+      let element = this.allElementsInDb.find(itemElement => itemElement.id == idElement);
+      let newEquipoCausante = {
+        id: element.id,
+        description: element.name,
+        value: element.name,
+        idAction: this.action.unavailableActionId
+      }
+      if(!isNullOrUndefined(this.action.equiposCausantes)) {
+        isNullOrUndefined(this.action.equiposCausantes.find(itemElement => itemElement.id == newEquipoCausante.id)) ? this.action.equiposCausantes.push(newEquipoCausante) : this.action.equiposCausantes;
+      }else {
+        this.action.equiposCausantes = [newEquipoCausante];
+      }
     }
   }
 
@@ -1148,7 +1153,25 @@ export class AdditionalFieldsEditComponent implements OnInit {
     });
   }
 
-  updateCneZone() {
+  updateCneZoneField() {
+    let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
+    let defaultValueText = '';
+    let textFieldIndex = this.actionList[2].findIndex(itemField => itemField[0].label == environment.type_values.cneZone.description);
+    defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
+    this.setValueText(defaultValueText, environment.type_values.cneZone.description);
+    if(textFieldIndex != -1) {
+      this.actionList[2][textFieldIndex][1] = defaultValueText;
+      this.actionList[2][textFieldIndex][1] = defaultValueText;
+      this.actionList[2][textFieldIndex][1] = JSON.parse(JSON.stringify(this.actionList[2][textFieldIndex][1]));
+    }else {
+      let itemText = this.text.find(itemText => itemText.description == environment.type_values.cneZone.description);
+      this.actionList[2].push([itemText, defaultValueText]);
+    }
+    this.copyActionList = JSON.parse(JSON.stringify(this.actionList));
+    this.compareValuesToReplace(this.originalActionList);
+  }
 
+  updateCneZoneEvent() {
+    this.updateCneZone.emit(this.action);
   }
 }
