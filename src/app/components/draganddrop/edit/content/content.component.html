@@ -4,7 +4,7 @@
     <draggable-body-edit [action]="action" [additionalFieldsArray]="additionalFieldsArray" [actions]="actions" [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
       [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [elements]="elements" [elementsType]="elementsType" [systemsInDb]="systemsInDb"
       [consignmentsList]="consignmentsList" [blockComponent]="blockComponent" [causesActivedByPanel]="causesActivedByPanel"
-  [checkValidationTime]="checkValidationTime" [typePanel]="typePanel" [matrixActionCause]="matrixActionCause" [matrixDetailedCausesSystems]="matrixDetailedCausesSystems"
+  [checkValidationTime]="checkValidationTime" [typePanel]="typePanel" [matrixActionCause]="matrixActionCause" [matrixDetailedCausesSystems]="matrixDetailedCausesSystems" [allElementsInDb]="allElementsInDb"
       (changeStartDate)="valueChangeStartDate($event)" (changeElement)="valueChangeElement($event)"
       [validated]="validated" (changeTransition)="valueChangeTransition($event)"
       (changeInstructionTime)="valueChangeInstructionTime($event)"
@@ -13,7 +13,8 @@
       (additionalFieldsDataEmit)="additionalFieldsDataEmit($event)" (changeErrorTime)="valueChangeErrorTime($event)"
       (cleanErrorTime)="valueCleanErrorTime($event)" (restoredAction)="restoredActionDeleted($event)"
       (changeAvailability)="onChangeAvailability()" (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
-      (openModalVerificationNoteEvent)="openModalVerificationNote($event)">
+      (openModalVerificationNoteEvent)="openModalVerificationNote($event)"
+      (updateCneZone)="updateCneZoneEvent($event)">
     </draggable-body-edit>
   </div>
   <div class="card-footer collapse" id="footer{{action.index}}" style="height:2em" *ngIf="!action.deleted">

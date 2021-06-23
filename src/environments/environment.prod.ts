@@ -72,6 +72,10 @@ export const environment = {
       description: 'Nueva Disponibilidad',
       id: 'a4eac475-bcbd-44af-9ff8-15bc5c26fa28'
     },
+    cneZone: {
+      description: 'Zona CNE',
+      id: '1279392f-a504-4522-8301-b743035404dd'
+    },
     groupActionTypical: {name: 'Acciones típicas', shortName: 'Acciones típicas', order: 0, id: undefined},
     actionsTypical: [
       {

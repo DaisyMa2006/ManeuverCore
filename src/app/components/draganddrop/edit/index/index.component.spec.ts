@@ -50,7 +50,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
-fdescribe('DraggableEditComponent', () => {
+describe('DraggableEditComponent', () => {
   let component: DraggableEditComponent;
   let fixture: ComponentFixture<DraggableEditComponent>;
   let actionsServiceEventMock = new ActionsServiceEvent();

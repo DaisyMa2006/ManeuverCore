@@ -98,8 +98,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     this.loadingScreenService.startLoading();
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {
-      let dataConvertDates = data.filter(action => action.causeOperationalId == environment.eventCause);
-      dataConvertDates = this.sortingByLessDate(data);
+      let dataConvertDates = this.sortingByLessDate(data.filter(action => action.causeOperationalId == environment.eventCause));
       this.actionsUnavailable = this.mapElementsUnavailable(dataConvertDates)
       this.loadingScreenService.stopLoading();
     })
