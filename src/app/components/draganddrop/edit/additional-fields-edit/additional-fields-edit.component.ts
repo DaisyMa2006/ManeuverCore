@@ -17,7 +17,6 @@ import Utilities from 'src/app/utils/utilities';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Guid } from 'guid-typescript';
 
 declare var require: any
@@ -626,7 +625,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.actionList[3][index][0][0] = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : [''];
               let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
               if(indexField != -1) {
-                isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1])) ? this.actionList[3].splice(indexField, 1) : this.actionList[3];
+                if(isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1]))) {this.actionList[3].splice(indexField, 1);}
               }
             });
         }
@@ -1053,7 +1052,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     let index = this.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label)
     if (index != -1) {
       let equiposCausante = this.actionList[3][index][0][0];
-      isNullOrUndefined(equiposCausante.find(item => item.id == element.id)) ? equiposCausante.push(element) : equiposCausante;
+      if(isNullOrUndefined(equiposCausante.find(item => item.id == element.id))) {equiposCausante.push(element);}
       equiposCausante = this.setUnavailableElements(equiposCausante);
       this.actionList[3][index][0][0] = JSON.parse(JSON.stringify(equiposCausante));
     }
@@ -1075,12 +1074,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
   getSubsystemsByElementOfSTR(elementId, callMethod?) {
     return new Promise((resolve) => {
       if(this.subsystemsNoOperative.elementId != elementId) {
-        callMethod == 'update' ? this.loadingScreenService.startLoading() : '';
+        if(callMethod == 'update') {this.loadingScreenService.startLoading();}
         this.subsystemsNoOperative.elementId = elementId
         this.getSubsystemsByElementId(elementId)
           .then((subsystems: Array<any>) => {
             this.subsystemsNoOperative.subSystems = subsystems;
-            callMethod == 'update' ? this.loadingScreenService.stopLoading() : '';
+            if(callMethod == 'update') {this.loadingScreenService.stopLoading();}
             resolve(true);
           }); 
       }else {

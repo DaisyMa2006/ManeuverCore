@@ -50,10 +50,8 @@ import Utilities from 'src/app/utils/utilities';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ModalEditTimesComponent } from '../../modal-edit-times/modal-edit-times.component';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
-import { Breakpoints } from '@angular/cdk/layout';
 import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
-import { Action } from 'rxjs/internal/scheduler/Action';
 
 declare var require: any;
 var $ = require('jquery');
