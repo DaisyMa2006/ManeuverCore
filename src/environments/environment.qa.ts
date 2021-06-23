@@ -38,6 +38,10 @@ export const environment = {
       id:'c159be35-3331-4a28-801d-361f4c698509',
       description:'Catástrofe Natural'
     },
+    ActoTerrorismo:{
+      id:'e28b3e06-1615-49cf-974b-dd61cf358317',
+      description:'Actos de Terrorismo'
+    },
     riesgoVidaHumana:{
       id:'dc6c6ead-6e26-4864-9e90-a3039330057c',
       description:'Riesgo de la Vida Humana'
