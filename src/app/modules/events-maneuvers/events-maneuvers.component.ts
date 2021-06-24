@@ -34,6 +34,7 @@ import { CreateEventModalComponent } from 'src/app/components/create-event-modal
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
+import * as moment from 'moment';
 
 declare var require: any;
 const $ = require('jquery');
@@ -683,7 +684,7 @@ export class EventsManeuversComponent implements OnInit {
   saveManeuver(data) {
     this.flow.consignmentId = data.consecutive;
     this.flow.startDate = this.datePipe.transform(data.date, 'MM/dd/yyyy HH:mm');
-    this.flow.endDate = this.flow.startDate;
+    this.flow.endDate = moment(this.flow.startDate).add(5,'m').format('MM/DD/YYYY HH:mm:ss');
     this.flow.eventId = data.id;
     this.flow.flowTypeId = environment.FlowType.programada;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
