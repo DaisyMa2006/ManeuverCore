@@ -1404,4 +1404,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.$cloneManeuver.statusAction = this.$draggableEdit.statusAction;
     this.$cloneManeuver.show(this.typePanel, this.flow.startDate);
   }
+
+  updateCneZoneEvent() {
+    this.updateTypicalFlow();
+  }
 }

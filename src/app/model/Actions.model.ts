@@ -54,6 +54,7 @@ export class ActionsModel extends Deserializable {
     additionalFieldsValue;
     unavailableActionId:string;
     subSystemUnavailableAction:string;
+    cneZone: boolean;
 
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
     actionType: TypeValueModel;

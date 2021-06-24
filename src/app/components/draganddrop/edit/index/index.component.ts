@@ -50,8 +50,8 @@ import Utilities from 'src/app/utils/utilities';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ModalEditTimesComponent } from '../../modal-edit-times/modal-edit-times.component';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
-import { Breakpoints } from '@angular/cdk/layout';
 import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
+import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
 
 declare var require: any;
@@ -125,6 +125,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Output() private elementsPersistInDb = new EventEmitter();
 
   @Output() private onChangeEndDate = new EventEmitter();
+  @Output() updateCneZone = new EventEmitter();
   @ViewChild('liactions', {static: false}) $liactions: ElementRef;
   @ViewChild('associatedTimes', {static: false}) $associatedTimes: TimeAutomaticComponent;
   // @ViewChild(ModalActionTimeComponent) $timeActionModal: ModalActionTimeComponent;
@@ -222,7 +223,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private loadingScreenService: LoadingScreenService,
     private elementActionTypeService: ElementActionTypeService,
     private typicalFlowService: TypicalFlowService,
-    private auth: AuthenticationService) {
+    private auth: AuthenticationService,
+    private cneZoneService: CneZoneService) {
     this.createTypicalFlowsUtil = new CreateTypicalFlowsUtil(elementControllerService);
     this.utils = new Utils();
     this.additionalFiledsUtils = new additionalFieldsUtils;
@@ -779,7 +781,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   setElementCausingByAction(position?) {
-    console.log("llego a suscribirse");
     this.updateAdditionalFields = this.actionsServiceEvent.onChangeAditionalFields.subscribe({
       next: (data: any) => {
         if (isNullOrUndefined(position)) {
@@ -791,6 +792,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.$content.forEach((content, index) => {
           if (this.actions[index].actionTypeId == environment.noOperativo) {
             content.$body.$additionalFieldsEdit.updateEquipoCausante(this.actions[index].equiposCausantes);
+            content.$body.$additionalFieldsEdit.updateCneZoneField();
           }
         });
       }
@@ -1837,5 +1839,27 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if(!isNullOrUndefined(this.indexActionForVerificationNote) && this.indexActionForVerificationNote != -1 ) {
       this.actions[this.indexActionForVerificationNote].verificationNote = event;
     }
+  }
+
+  updateCneZoneEvent(action: ActionsModel) {
+    let date = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime: action.scheduledStartDate;
+    this.cneZoneService.getCneZoneByElementAndDate(action.elementId, date)
+      .then((data) => {
+        /*En el sprint que viene se debe recibir del servicio si el elemento pertenece o no a una zona cne y se debe actualizar el campo
+        cneZone de la accion para mandarlo a guardar*/
+        if(this.typePanel != "typicalsFlows") {
+          // action.cneZone = !action.cneZone; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
+          this.updateFieldsService(action, false);
+        }else {
+          // action.cneZone = !action.cneZone; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
+          let actionIndex = this.actions.findIndex(itemAction => itemAction.id == action.id);
+          this.actions[actionIndex] = action;
+          this.changeActions.emit(this.actions);
+          this.updateCneZone.emit();
+        }
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
   }
 }
