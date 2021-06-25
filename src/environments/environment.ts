@@ -552,6 +552,7 @@ export const environment = {
   creado: '47c1e6db-6432-4f07-a415-933094b8fb25',
   canceladaId: '963d6fa7-9cc8-48dd-9032-d1c4e641e5ee',
   noOperativo: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
+  operativo: '322bd6a7-ac69-46e2-8fdd-720a187af3c6',
 
   typesEvent: [
     {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
