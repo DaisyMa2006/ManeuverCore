@@ -1512,7 +1512,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             elementTypeId: actionNotOperative.elementTypeId,
             elementCompanyName: actionNotOperative.elementCompanyName,
             elementCompanyShortName: actionNotOperative.elementCompanyShortName,
-            system: actionNotOperative.system
+            system: actionNotOperative.system,
+            cano: ''
           };
           if(operativeActions.length > 0) {
             let dateFilter = !isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
@@ -1548,7 +1549,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           elementTypeId: element.typeId,
           elementCompanyName: element.companyName,
           elementCompanyShortName: element.companyShortName,
-          system: element.system
+          system: element.system,
+          cano: element.cano
         };
         actionsNotOperative.push(this.createNewActionModel(elementInfo, actionInDisponible.scheduledStartDate, environment.noOperativo));
       }
@@ -1565,10 +1567,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     actionsParams.elementCompanyShortName = element.elementCompanyShortName;
     actionsParams.system = element.system;
     actionsParams.PriorAuthorizationValue = false;
-    actionsParams.order = this.actions.length; //verificar este orden
+    actionsParams.order = this.actions.length;
     actionsParams.type = environment.ce;
     actionsParams.actionTypeId = actionTypeId;
-    actionsParams.consignmentId = undefined //verificar esta propiedad;
+    actionsParams.consignmentId = undefined;
     actionsParams.isNew = true;
     actionsParams.date = scheduledStartDate;
     if (this.typePanel == 'event')
@@ -1580,6 +1582,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     action.hidden = true;
     action.transitions = this.actionsByGroupAction.find(item => item.typeId == environment.ce).actions;
     action.statusTypeId = environment.type_values.statusCreateAction;
+    action.cneZone = element.cano != '';
+    action.causeOperationalId = this.typePanel == 'maneuvers' ? environment.maneuver : environment.event;
     return action;
   }
 
