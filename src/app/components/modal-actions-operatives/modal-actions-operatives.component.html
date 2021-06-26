@@ -1,6 +1,6 @@
 <div class="modal fade bd-example-modal-lg" id="modifyDisponibilitiesOfElements" tabindex="-1" role="dialog" data-backdrop="static"
     data-keyboard="false" aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-top-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Modificar Disponibilidades de Elementos</h5>
@@ -9,23 +9,28 @@
                 </button>
             </div>
             <div class="modal-body">
-                <span>{{messageInfo}}</span>
-                <span>{{messageQuestion}}</span>
-                <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='actionsGrid'
-                    [allowTextWrap]='true' [allowFiltering]="true"  [filterSettings]='filterSettings' >
-                    <e-columns>
-                        <!-- <e-column field='id' headerText='Id' [visible]="false" [filter]='filter'></e-column> -->
-                        <e-column field='scheduledStartDate' headerText='Fecha Promagramada' width='80' [filter]='filter'></e-column>
-                        <e-column field='actionName' headerText='Acción' width='80' [filter]='filter'></e-column>
-                        <e-column field='elementName' headerText='Elemento' width='80' [filter]='filter'></e-column>
-                    </e-columns>
-                </ejs-grid>
+                <div class="row m-0">
+                    <div class="col">
+                        <div class="mb-2">
+                            <span>{{messageInfo}}</span>
+                        </div>
+                        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='actionsGrid'
+                            [allowTextWrap]='true' [allowFiltering]="true"  [filterSettings]='filterSettings' height='400'>
+                            <e-columns>
+                                <!-- <e-column field='id' headerText='Id' [visible]="false" [filter]='filter'></e-column> -->
+                                <e-column field='scheduledStartDate' headerText='Fecha Promagramada' width='80' [filter]='filter'></e-column>
+                                <e-column field='actionName' headerText='Acción' width='80' [filter]='filter'></e-column>
+                                <e-column field='elementName' headerText='Elemento' width='80' [filter]='filter'></e-column>
+                            </e-columns>
+                        </ejs-grid>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn sio-btn-primary"
-                    (click)="createActionsOperatives('save')" data-dismiss="modal">Guardar</button>
                 <button type="button" class="btn sio-btn-secondary" (click)="createActionsOperatives('cancel')"
                     data-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn sio-btn-primary"
+                    (click)="createActionsOperatives('save')" data-dismiss="modal">Guardar</button>
             </div>
         </div>
     </div>

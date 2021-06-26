@@ -17,7 +17,6 @@ export class ModalActionsOperativesComponent implements OnInit {
   actionsGrid: Array<any> = [];
   actionsOperatives: Array<any> = [];
   messageInfo = '';
-  messageQuestion = '';
   constructor() { }
 
   ngOnInit() {
@@ -63,14 +62,11 @@ export class ModalActionsOperativesComponent implements OnInit {
 
   setMessages(actionsOperatives) {
     if(actionsOperatives.dataForOperativeAction.length > 0 && actionsOperatives.dataForNotOperativeAction.length == 0) {
-      this.messageInfo = 'Está modificando la disponibilidad de un elemento';
-      this.messageQuestion = '¿Desea cerrar las no operatividades asociadas?'
+      this.messageInfo = 'Está modificando la disponibilidad de un elemento ¿Desea cerrar las no operatividades asociadas?';
     }else if(actionsOperatives.dataForNotOperativeAction.length > 0 && actionsOperatives.dataForOperativeAction.length == 0) {
-      this.messageInfo = 'Está modificando la disponibilidad de un elemento asociado a una zona CNE';
-      this.messageQuestion = '¿Desea ingresar las siguientes acciones?';
+      this.messageInfo = 'Está modificando la disponibilidad de un elemento asociado a una zona CNE ¿Desea ingresar las siguientes acciones?';
     }else {
-      this.messageInfo = 'Está modificando la disponibilidad de un elemento';
-      this.messageQuestion = '¿Desea ingresar las siguientes acciones?';
+      this.messageInfo = 'Está modificando la disponibilidad de un elemento ¿Desea ingresar las siguientes acciones?';
     }
   }
 
