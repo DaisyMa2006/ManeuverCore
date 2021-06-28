@@ -126,6 +126,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   @Output() private onChangeEndDate = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
+  @Output() allElementsInDb = new EventEmitter();
   @ViewChild('liactions', {static: false}) $liactions: ElementRef;
   @ViewChild('associatedTimes', {static: false}) $associatedTimes: TimeAutomaticComponent;
   // @ViewChild(ModalActionTimeComponent) $timeActionModal: ModalActionTimeComponent;
@@ -1653,6 +1654,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           }
           this.allElements = data[0];
           this.currentElements();
+          this.allElementsInDb.emit(this.allElements);
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));

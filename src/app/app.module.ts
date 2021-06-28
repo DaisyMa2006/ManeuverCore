@@ -130,6 +130,7 @@ import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuv
 import { ConsignmentGroupComponent } from './components/consignment-group/consignment-group.component';
 import { ModalCreateManeuversComponent } from './components/consignment-report/modal-create-maneuvers/modal-create-maneuvers.component';
 import { AdditionalFieldsUnavailabilityComponent } from './components/additional-fields-unavailability/additional-fields-unavailability.component';
+import { ModalActionsOperativesComponent } from './components/modal-actions-operatives/modal-actions-operatives.component';
 
 @NgModule({
   declarations: [
@@ -195,6 +196,7 @@ import { AdditionalFieldsUnavailabilityComponent } from './components/additional
     ConsignmentGroupComponent,
     ModalCreateManeuversComponent,
     AdditionalFieldsUnavailabilityComponent,
+    ModalActionsOperativesComponent,
   ],
   entryComponents: [
     MessageComponent
