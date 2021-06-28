@@ -838,7 +838,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //Inicia actualización de la maniobra
   updateFlow() {
-    this.loadingScreenService.startLoading();
     this.$draggableEdit.saveFlagFlow = true;
     this.$draggableEdit.validateTransitionsWhenUpdateFlow()
       .then((actions: Array<any>) => {
@@ -1450,8 +1449,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     if((actionsDisponible.length > 0 || actionsInDisponible.length > 0) && !this.saveNewActionsOperative) {
       this.getDataForCreateActions(actionsDisponible, actionsInDisponible)
         .then((actionsOperatives: any) => {
-          this.loadingScreenService.stopLoading();
           if(actionsOperatives.dataForOperativeAction.length > 0 || actionsOperatives.dataForNotOperativeAction.length > 0) {
+            this.loadingScreenService.stopLoading();
             this.$createActionsOperativesModal.showModal(actionsOperatives);
           }else {
             this.flowServiceEvent.updateFlowWhenLoadActions(true);
@@ -1515,14 +1514,15 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             system: actionNotOperative.system,
             cano: ''
           };
+          let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
           if(operativeActions.length > 0) {
             let dateFilter = !isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
             let actionOperativeFind = operativeActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == actionNotOperative.elementId);
             if(isNullOrUndefined(actionOperativeFind)) {
-              actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo));
+              actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo, transitionsByAction));
             }
           }else {
-            actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo));
+            actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo, transitionsByAction));
           }
         });
         if(!isNullOrUndefined(actionsOperative) && actionsOperative.length > 0) {
@@ -1552,13 +1552,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           system: element.system,
           cano: element.cano
         };
-        actionsNotOperative.push(this.createNewActionModel(elementInfo, actionInDisponible.scheduledStartDate, environment.noOperativo));
+        let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
+        if(!isNullOrUndefined(transitionsByAction) && transitionsByAction.length > 0) {
+          actionsNotOperative.push(this.createNewActionModel(elementInfo, actionInDisponible.scheduledStartDate, environment.noOperativo, transitionsByAction));
+        }
       }
     });
     return actionsNotOperative;
   }
 
-  createNewActionModel(element, scheduledStartDate, actionTypeId) {
+  createNewActionModel(element, scheduledStartDate, actionTypeId, transitions) {
     const actionsParams =  new CreateActionsParams();
     actionsParams.elementId = element.elementId;
     actionsParams.elementName = element.elementName;
@@ -1580,7 +1583,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     
     let action = this.createUtils.createActionModel(actionsParams);
     action.hidden = true;
-    action.transitions = this.actionsByGroupAction.find(item => item.typeId == environment.ce).actions;
+    action.transitions = transitions;
     action.statusTypeId = environment.type_values.statusCreateAction;
     action.cneZone = element.cano != '';
     action.causeOperationalId = this.typePanel == 'maneuvers' ? environment.maneuver : environment.event;
@@ -1588,6 +1591,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   createActionsOperatives(actionsOperatives) {
+    this.loadingScreenService.startLoading();
     if(!isNullOrUndefined(actionsOperatives)) {
       if(!isNullOrUndefined(actionsOperatives.dataForOperativeAction) && actionsOperatives.dataForOperativeAction.length > 0) {
         actionsOperatives.dataForOperativeAction.forEach(actionOperativeItem => {
