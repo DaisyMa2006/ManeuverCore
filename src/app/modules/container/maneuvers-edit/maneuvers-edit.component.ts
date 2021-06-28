@@ -4,7 +4,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import { isNullOrUndefined } from 'util';
 import { environment } from 'src/environments/environment';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ActionsModel } from 'src/app/model/Actions.model';
+import { ActionsModel, CreateActionsParams } from 'src/app/model/Actions.model';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { FlowModel } from 'src/app/model/Flow.model';
 import { FlowServiceEvent } from 'src/app/events/flow.service.Event';
@@ -36,6 +36,9 @@ import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import additionalFieldsUtils from 'src/app/utils/template/additionalFieldsUtils';
 import { CloneManeuverComponent } from 'src/app/components/clone-maneuver/clone-maneuver.component';
+import { ElementModel } from 'src/app/model/element.model';
+import { ModalActionsOperativesComponent } from 'src/app/components/modal-actions-operatives/modal-actions-operatives.component';
+import { Subscription } from 'rxjs';
 
 declare var require: any;
 const $ = require('jquery');
@@ -112,6 +115,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   @ViewChild(SectionTimesComponent, {static: false}) $sectionTimes: SectionTimesComponent;
   @ViewChild(DraggableEditComponent, {static: false}) $draggableEdit: DraggableEditComponent;
   @ViewChild(CloneManeuverComponent, {static: false}) $cloneManeuver: CloneManeuverComponent;
+  @ViewChild(ModalActionsOperativesComponent, {static: false}) $createActionsOperativesModal: ModalActionsOperativesComponent;
   eventSubscription: any;
 
   typicalFlowId: string;
@@ -127,7 +131,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   causesActivedByPanel: Array<TypeDependency> = [];
   matrixActionCause: Array<TypeDependency> = [];
   matrixDetailedCausesSystems: Array<TypeDependency> = [];
-  systems: Array<TypeValuesModel> = []
+  systems: Array<TypeValuesModel> = [];
+  allElements: Array<any>;
+  saveNewActionsOperative: boolean = false;
+  updateFlowSuscription: Subscription;
 
   public dataMessageUpdate = {
     'message': '',
@@ -170,6 +177,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.flowId = null;
     this.sioAlertService.closeAlert();
     this.eventSubscription.unsubscribe();
+    this.updateFlowSuscription.unsubscribe();
   }
 
   getMatrixCausePanel(panel) {
@@ -281,6 +289,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.loadingScreenService.stopLoading();
     this.openModalSidebar();
     this.orderActionsGroup();
+    this.updateFlowSuscriber();
   }
 
   changeTimes() {
@@ -808,18 +817,27 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     }
   }
 
+  updateFlowSuscriber() {
+    this.updateFlowSuscription = this.flowServiceEvent.updateFlowWhenLoadActionsEvent.subscribe({
+      next: (data: any) => {
+        this.updateFlow();
+      }
+    });                                                                      
+  }
+
   updateFlowByPanel() {
-    if (this.typePanel != "typicalsFlows")
-      this.updateFlow();
-    else
+    if (this.typePanel != "typicalsFlows") {
+      this.createNewActionsOperativeOrNotOperative();
+    }
+    else{
       this.updateTypicalFlow();
+    }
 
     this.$draggableEdit.indexAction = undefined //despues de borrar y guardar una acción en el flow el indexAction no se reiniciaba
   }
 
   //Inicia actualización de la maniobra
   updateFlow() {
-    this.loadingScreenService.startLoading();
     this.$draggableEdit.saveFlagFlow = true;
     this.$draggableEdit.validateTransitionsWhenUpdateFlow()
       .then((actions: Array<any>) => {
@@ -926,6 +944,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.dataMessageUpdate.visibility = true;
                   this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
                   this.loadingScreenService.stopLoading();
+                  this.saveNewActionsOperative = false;
                   this.dataMessageUpdate.message = 'Actualización correcta';
                   this.dataMessageUpdate.class = 'alert alert-success';
                 })
@@ -1407,5 +1426,237 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   updateCneZoneEvent() {
     this.updateTypicalFlow();
+  }
+
+  allElementsInDbEvent(elements) {
+    this.allElements = elements;
+  }
+
+  createNewActionsOperativeOrNotOperative() {
+    this.loadingScreenService.startLoading();
+    let actionsDisponible = [];
+    let actionsInDisponible = [];
+    for(let i = 0; i < this.actions.length; i++) {
+      if(this.actions[i].actionTypeId == environment.type_values.disponible && this.actions[i].index != -1 &&
+        isNullOrUndefined(actionsDisponible.find(itemActionDisponible => itemActionDisponible.elementId == this.actions[i].elementId))) {
+        actionsDisponible.push(this.actions[i]);
+      }else if(this.actions[i].actionTypeId == environment.indisponible && isNullOrUndefined(actionsInDisponible.find(itemActionInDisponible => itemActionInDisponible.elementId == this.actions[i].elementId)) &&
+        (this.allElements.find(itemElement => itemElement.id == this.actions[i].elementId)).cano != '' && this.actions[i].index != -1) {
+        actionsInDisponible.push(this.actions[i]);
+      }
+    }
+
+    if((actionsDisponible.length > 0 || actionsInDisponible.length > 0) && !this.saveNewActionsOperative) {
+      this.getDataForCreateActions(actionsDisponible, actionsInDisponible)
+        .then((actionsOperatives: any) => {
+          if(actionsOperatives.dataForOperativeAction.length > 0 || actionsOperatives.dataForNotOperativeAction.length > 0) {
+            this.loadingScreenService.stopLoading();
+            this.$createActionsOperativesModal.showModal(actionsOperatives);
+          }else {
+            this.flowServiceEvent.updateFlowWhenLoadActions(true);
+          }
+        });
+    }else {
+      this.flowServiceEvent.updateFlowWhenLoadActions(true);
+    }
+  }
+
+  getDataForCreateActions(actionsDisponible, actionsInDisponible) {
+    return new Promise((resolve) => {
+      var promises = [];
+      let dataForCreateActions = {dataForOperativeAction: [], dataForNotOperativeAction: []};
+      if(actionsDisponible.length > 0) {
+        promises.push(
+        this.actionService.filterActions({actionTypeIds: [environment.noOperativo, environment.operativo]})
+          .then((dataActions) => {
+            dataForCreateActions.dataForOperativeAction = this.setActionsOperative(dataActions, actionsDisponible);
+          }));
+      }
+
+      if(actionsInDisponible.length > 0) {
+        actionsInDisponible.forEach(actionInDisponible => {
+          promises.push(
+          this.elementsService.getSubsystems(actionInDisponible.elementId)
+          .then((subSystems) => {
+            let actionsToCreateByAction = this.setActionsNotOperative(actionInDisponible, subSystems)
+            if(!isNullOrUndefined(actionsToCreateByAction) && actionsToCreateByAction.length > 0) {
+              dataForCreateActions.dataForNotOperativeAction.push({idActionInDisponible: actionInDisponible.id, actionsToCreate: actionsToCreateByAction});
+            }
+          })
+          .catch((error) => {
+            this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          }));
+        });
+      }
+
+      Promise.all(promises).then(() => {
+        resolve(dataForCreateActions);
+      });
+      
+    });
+  }
+
+  setActionsOperative(actionsOperativeAndNotOperative, actionsDisponible) {
+    let actionsOperativeByAction = [];
+    let notOperativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.noOperativo);
+    let operativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.operativo);
+    actionsDisponible.forEach(actionDisponible => {
+      let actionsNotOperative = notOperativeActions.filter(itemAction => itemAction.elementCausingId == actionDisponible.elementId);
+      if(!isNullOrUndefined(actionsNotOperative) && actionsNotOperative.length > 0) {
+        let actionsOperative = [];
+        actionsNotOperative.forEach(actionNotOperative => {
+          let elementInfo = {
+            elementId: actionNotOperative.elementId,
+            elementName: actionNotOperative.elementName,
+            elementTypeId: actionNotOperative.elementTypeId,
+            elementCompanyName: actionNotOperative.elementCompanyName,
+            elementCompanyShortName: actionNotOperative.elementCompanyShortName,
+            system: actionNotOperative.system,
+            cano: ''
+          };
+          let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
+          if(operativeActions.length > 0) {
+            let dateFilter = !isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
+            let actionOperativeFind = operativeActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == actionNotOperative.elementId);
+            if(isNullOrUndefined(actionOperativeFind)) {
+              actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo, transitionsByAction));
+            }
+          }else {
+            actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo, transitionsByAction));
+          }
+        });
+        if(!isNullOrUndefined(actionsOperative) && actionsOperative.length > 0) {
+          actionsOperativeByAction.push({idActionDisponible: actionDisponible.id, actionsToCreate: actionsOperative});
+        }
+      }
+    });
+    return actionsOperativeByAction;
+  }
+
+  setActionsNotOperative(actionInDisponible, subSystems) {
+    let actionsNotOperative = [];
+    let elementsOfCneZone = this.allElements.filter(itemElement => itemElement.cano == (this.allElements.find(itemCneZone => itemCneZone.id == actionInDisponible.elementId)).cano);
+    elementsOfCneZone.forEach(element => {
+      let elementExistInSubSystem = undefined;
+      for(let i = 0; i < subSystems.length; i++) {
+        elementExistInSubSystem = subSystems[i].elements.find(itemSubSystemElement => itemSubSystemElement.id == element.id);
+        if(!isNullOrUndefined(elementExistInSubSystem)) {break;}
+      };
+      if(isNullOrUndefined(elementExistInSubSystem)) {
+        let elementInfo = {
+          elementId: element.id,
+          elementName: element.name,
+          elementTypeId: element.typeId,
+          elementCompanyName: element.companyName,
+          elementCompanyShortName: element.companyShortName,
+          system: element.system,
+          cano: element.cano
+        };
+        let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
+        if(!isNullOrUndefined(transitionsByAction) && transitionsByAction.length > 0) {
+          actionsNotOperative.push(this.createNewActionModel(elementInfo, actionInDisponible.scheduledStartDate, environment.noOperativo, transitionsByAction));
+        }
+      }
+    });
+    return actionsNotOperative;
+  }
+
+  createNewActionModel(element, scheduledStartDate, actionTypeId, transitions) {
+    const actionsParams =  new CreateActionsParams();
+    actionsParams.elementId = element.elementId;
+    actionsParams.elementName = element.elementName;
+    actionsParams.elementTypeId = element.elementTypeId;
+    actionsParams.elementCompanyName = element.elementCompanyName;
+    actionsParams.elementCompanyShortName = element.elementCompanyShortName;
+    actionsParams.system = element.system;
+    actionsParams.PriorAuthorizationValue = false;
+    actionsParams.order = this.actions.length;
+    actionsParams.type = environment.ce;
+    actionsParams.actionTypeId = actionTypeId;
+    actionsParams.consignmentId = undefined;
+    actionsParams.isNew = true;
+    actionsParams.date = scheduledStartDate;
+    if (this.typePanel == 'event')
+      actionsParams.originPanelId = environment.actionOriginPanelIdEvents;
+    else if (this.typePanel == 'maneuvers')
+      actionsParams.originPanelId = environment.actionOriginPanelIdConsignments;
+    
+    let action = this.createUtils.createActionModel(actionsParams);
+    action.hidden = true;
+    action.transitions = transitions;
+    action.statusTypeId = environment.type_values.statusCreateAction;
+    action.cneZone = element.cano != '';
+    action.causeOperationalId = this.typePanel == 'maneuvers' ? environment.maneuver : environment.event;
+    return action;
+  }
+
+  createActionsOperatives(actionsOperatives) {
+    this.loadingScreenService.startLoading();
+    if(!isNullOrUndefined(actionsOperatives)) {
+      if(!isNullOrUndefined(actionsOperatives.dataForOperativeAction) && actionsOperatives.dataForOperativeAction.length > 0) {
+        actionsOperatives.dataForOperativeAction.forEach(actionOperativeItem => {
+          let indexActionDisponible = this.actions.findIndex(itemAction => itemAction.id == actionOperativeItem.idActionDisponible);
+          actionOperativeItem.actionsToCreate.forEach(actionToCreateDisponible => {
+            this.actions.splice(indexActionDisponible + 1, 0, actionToCreateDisponible);
+            if(isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateDisponible.elementId))) {
+              this.$draggableEdit.elements.push({
+                id: actionToCreateDisponible.elementId,
+                elementId: actionToCreateDisponible.elementId,
+                value: actionToCreateDisponible.elementName,
+                description: actionToCreateDisponible.elementName,
+                elementType: actionToCreateDisponible.elementTypeId,
+                company: actionToCreateDisponible.elementCompanyShortName,
+                companyName: actionToCreateDisponible.elementCompanyName,
+                system: actionToCreateDisponible.system,
+                disabled: 'false'
+              });
+            }
+          });
+        });
+      }
+
+      if(!isNullOrUndefined(actionsOperatives.dataForNotOperativeAction) && actionsOperatives.dataForNotOperativeAction.length > 0) {
+        actionsOperatives.dataForNotOperativeAction.forEach(actionNotOperativeItem => {
+          let indexActionInDisponible = this.actions.findIndex(itemAction => itemAction.id == actionNotOperativeItem.idActionInDisponible);
+          actionNotOperativeItem.actionsToCreate.forEach(actionToCreateInDisponible => {
+            this.actions.splice(indexActionInDisponible + 1, 0, actionToCreateInDisponible);
+            if(isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateInDisponible.elementId))) {
+              this.$draggableEdit.elements.push({
+                id: actionToCreateInDisponible.elementId,
+                elementId: actionToCreateInDisponible.elementId,
+                value: actionToCreateInDisponible.elementName,
+                description: actionToCreateInDisponible.elementName,
+                elementType: actionToCreateInDisponible.elementTypeId,
+                company: actionToCreateInDisponible.elementCompanyShortName,
+                companyName: actionToCreateInDisponible.elementCompanyName,
+                system: actionToCreateInDisponible.system,
+                disabled: 'false'
+              });
+            }
+          });
+        });
+      }
+      this.$draggableEdit.elementsPartners = this.$draggableEdit.elements.slice();
+      this.actions = this.changePositionActions(this.actions);
+      this.saveNewActionsOperative = true;
+    }
+    this.flowServiceEvent.updateFlowWhenLoadActions(true);
+  }
+
+  changePositionActions(actions) {
+    let indexAction = 0;
+    actions.forEach((action, indexArray) => {
+      action.position = indexArray.toString();
+      if (!action.deleted) {
+          action.index = indexAction;
+          action.order = indexAction;
+          indexAction = indexAction + 1;
+      }
+      else {
+          action.index = -1;
+          action.order = indexArray;
+      }
+    });
+    return actions;
   }
 }
