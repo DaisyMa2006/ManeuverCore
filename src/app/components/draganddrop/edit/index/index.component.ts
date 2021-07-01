@@ -1278,8 +1278,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       if(infoActionToSet.instructionTimeChecked) {
         this.actions[i].instructionTimeChecked = true;
       }else {
-        const actionContent = this.$content.find(content => content.action.id == this.actions[i].id);
-        actionContent.$body.$error.clean();
+        this.cleanErrorInActions(i);
         switch(timeSet) {
           case 'instructionTime':
             if(!this.actions[i].disabledInstructionTime && isNullOrUndefined(this.actions[i].instructionTime)) {
@@ -1320,6 +1319,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         }
       }
     }
+  }
+
+  cleanErrorInActions(positionActionArray) {
+    const actionContent = this.$content.find(content => content.action.id == this.actions[positionActionArray].id);
+    actionContent.$body.$error.clean();
   }
 
   setStatusActionWhenSetTimes(timeSet, action) {
