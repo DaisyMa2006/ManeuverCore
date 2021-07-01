@@ -13,10 +13,10 @@ import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControllerServiceMock';
-import { actionsMock, actionSubirPotenciaActivaMock } from '@mocks/actionsMock';
+import { actionsMock, actionsOperativeAndNotOperative, actionSubirPotenciaActivaMock } from '@mocks/actionsMock';
 import { aditionalFieldsMock } from '@mocks/aditionalFieldsMock';
 import {additionalFieldsData, Causelist, numberField, numberMVARField, textFieldsMock, actionMock, textFieldsListMock, consignmentListMock, groupConsignmentListMock, numberFieldMock, numberFieldConfigurationMock, numberFieldResultMock, actionCambioDisponibilidadMock, actionAdditionalFieldMock, suplementarySchemes } from '@mocks/additionalFieldsMock';
-import { elementsIndexDbMock } from '@mocks/elementsMock';
+import { elementsIndexDbMock, elementsMock } from '@mocks/elementsMock';
 import { environment } from 'src/environments/environment';
 import { ElementsService } from 'src/app/api/services/sio/elements.service';
 import { NumericTextBox } from '@syncfusion/ej2-inputs';
@@ -230,8 +230,11 @@ describe('AdditionalFieldsEditComponent', () => {
 
   it('should load and set text fields', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
+    component.action.elementId = 'Aso2110';
     let additonalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.text = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.text[1].description = environment.type_values.cneZone.description;
+    component.allElementsInDb = elementsIndexDbMock.slice();
     component.loadAndSetTextFields();
     expect(component.textFields.length).toBeGreaterThan(0);
   });
@@ -589,9 +592,10 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setListField(component.action);
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.actionList[3].push([[], environment.type_values.equipoCausante.label, "hide"]);
-    let index = component.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label)
+    let index = component.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label);
+    spyOn(component, 'getSubsystemsByElementOfSTR').and.returnValue(Promise.resolve([{id: 'Lin0742'}]));
     component.updateEquipoCausante([]);
-    expect(component.actionList[3][index][0][0]).toEqual(['']);
+    expect(component.getSubsystemsByElementOfSTR).toHaveBeenCalled();
   });
 
   it('should update equiopo causante 1', () => {
@@ -608,8 +612,9 @@ describe('AdditionalFieldsEditComponent', () => {
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.actionList[3].push([[], environment.type_values.equipoCausante.label, "hide"]);
     let index = component.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label)
+    spyOn(component, 'getSubsystemsByElementOfSTR').and.returnValue(Promise.resolve([{id: 'Lin0742'}]));
     component.updateEquipoCausante([{id: '1'}]);
-    expect(component.actionList[3][index][0][0]).toEqual([{id: '1'}]);
+    expect(component.getSubsystemsByElementOfSTR).toHaveBeenCalled();
   });
 
   it('should change value number in propertie action', () => {
@@ -763,6 +768,32 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.actionList).toEqual(component.copyActionList);
   });
 
+  it('should test method valueChangeList when label = Causa and action is No Operativo', () => {
+    let event = {isInteracted: true, itemData: {id: '1', description: 'other', value: 'other', idAction: 'cdfg1d1g'}};
+    let label = "Elemento Indisponible";
+    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.action = JSON.parse(JSON.stringify(actionMock));
+    component.action.consignmentId = 'C0097843';
+    component.action.actionTypeId = environment.noOperativo;
+    component.action.system = environment.systemSTR;
+    component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0376", maintenanceOrigin: "Normal"}]
+    component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list[component.list.length -1].label = 'Elemento Indisponible';
+    component.setNumberField(component.action);
+    component.setTextField(component.action);
+    component.setListField(component.action);
+    component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
+    component.copyActionList = component.actionList;
+    component.originalActionList = component.actionList;
+    spyOn(component ,'setFieldSubsystem').and.returnValue(Promise.resolve([{id: '1'}]));
+    component.validateEmptyFields = function() {}
+    component.valueChangeList(event, label);
+    expect(component.actionList).toEqual(component.copyActionList);
+  });
+
   it('should load additionalFields by cause when cause = idmaneuver', () => {
     let cause = environment.maneuver;
     let clearAction = true;
@@ -855,6 +886,106 @@ describe('AdditionalFieldsEditComponent', () => {
     let settledNumberSelected = {settledNumber: {number: 'test'}};
     component.setNewSettledNumber(settledNumberSelected);
     expect(component.action['fileDocumentNumber']).toEqual(settledNumberSelected.settledNumber.number);
+  });
+
+  it('should set element unavailable', () => {
+    let actionUnavailable = {
+      elementId: 'Lin0742', 
+      elementName: 'MEMBRILLAL - PROELECTRICA 1 66 kV',
+      id: 'da55a126-6565-48ff-11e5-08d86c8396a5'
+    };
+    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.subsystemsNoOperative.subSystems = [{elements: [{id: 'Lin0742'}]}];
+    component.action = JSON.parse(JSON.stringify(actionMock));
+    component.action.actionTypeId = environment.noOperativo;
+    component.action.system = environment.systemSTR;
+    component.list = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == environment.noOperativo);
+    component.list[component.list.length -1].label = "Causa";
+    component.setListField(component.action);
+    component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
+    component.actionList[3].push([[[{id: 'Lin0742'}]], environment.type_values.equipoCausante.label]);
+    component.originalActionList = component.actionList;
+    component.setElementUnavailable(actionUnavailable);
+    expect(component.actionList.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('should get susbsystems by element', () => {
+    spyOn(elementsService, 'getSubsystems').and.returnValue(Promise.resolve([{subsystemType: 'Subsistema', id: '1'}]));
+    component.getSubsystemsByElementId('Lin0742');
+    expect(elementsService.getSubsystems).toHaveBeenCalled();
+  });
+
+  it('should not get susbsystems by element', () => {
+    spyOn(elementsService, 'getSubsystems').and.returnValue(Promise.reject({status:500}));
+    component.getSubsystemsByElementId('Lin0742');
+    expect(elementsService.getSubsystems).toHaveBeenCalled();
+  });
+
+  it('should get subsistems when the element is of the str and this is different to the exist', () => {
+    component.subsystemsNoOperative.elementId = '1';
+    spyOn(component, 'getSubsystemsByElementId').and.returnValue(Promise.resolve([{subsystemType: 'Subsistema', id: '1'}]));
+    component.getSubsystemsByElementOfSTR('Lin0742', 'update');
+    expect(component.getSubsystemsByElementId).toHaveBeenCalled();
+  });
+
+  it('should get subsistems when the element is of the str', () => {
+    component.subsystemsNoOperative.elementId = 'Lin0742';
+    component.getSubsystemsByElementOfSTR('Lin0742', 'update');
+    expect(component).toBeTruthy();
+  });
+
+  it('should set equipos causante for the action when the equiposCausantes.length > 0', () => {
+    component.allElementsInDb = elementsIndexDbMock.slice();
+    component.action = actionsOperativeAndNotOperative.slice()[0];
+    component.action.unavailableActionId = 'cfgd7f0f0g';
+    component.action.equiposCausantes = [{id: '1'}];
+    component.searchAndSetEquiposCausantes('Aso2110');
+    expect(component.action.equiposCausantes.length).toBeGreaterThan(0);
+  });
+
+  it('should set equipos causante for the action when the equiposCausantes.length is undefined', () => {
+    component.allElementsInDb = elementsIndexDbMock.slice();
+    component.action = actionsOperativeAndNotOperative.slice()[0];
+    component.action.unavailableActionId = 'cfgd7f0f0g';
+    component.action.equiposCausantes = undefined;
+    component.searchAndSetEquiposCausantes('Aso2110');
+    expect(component.action.equiposCausantes.length).toBeGreaterThan(0);
+  });
+
+  it('should set subsystem', () => {
+    spyOn(component, 'getSubsystemsByElementId').and.returnValue(Promise.resolve([{name: 'subsistema 1'}]));
+    component.setFieldSubsystem('Lin0742');
+    expect(component.getSubsystemsByElementId).toHaveBeenCalled();
+  });
+
+  //hacer mas pruebas de la anterior
+
+  it('should update cne zone', () => {
+    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.action = JSON.parse(JSON.stringify(actionMock));
+    component.action.elementId = 'Beq0801';
+    component.allElementsInDb = JSON.parse(JSON.stringify(elementsIndexDbMock));
+    component.allElementsInDb[0].cano = 'zona cano';
+    component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list[component.list.length -1].label = "Causa";
+    component.numberFields = [];
+    component.setNumberField(component.action);
+    component.setTextField(component.action);
+    component.setListField(component.action);
+    component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
+    component.actionList[2].push([{label: environment.type_values.cneZone.description}, 'Zona']);
+    component.originalActionList = component.actionList;
+    component.updateCneZoneField();
+    expect(component.actionList.length).toBeGreaterThan(0);
+  });
+
+  it('should emit updateCneZone', () => {
+    spyOn(component.updateCneZone, 'emit');
+    component.updateCneZoneEvent();
+    expect(component.updateCneZone.emit).toHaveBeenCalled();
   });
 
 });

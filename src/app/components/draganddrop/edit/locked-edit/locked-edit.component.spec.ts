@@ -200,6 +200,8 @@ describe('LockedEditComponent', () => {
   });
 
   it('should test rowDataBound method', () => {
+    const childComponent = jasmine.createSpyObj('GridComponent', ['selectRow']);
+    component.grid = childComponent;
     component.grid.selectRow = function() {}
     component.rowPosition = 1;
     component.islocked = true;
@@ -216,9 +218,12 @@ describe('LockedEditComponent', () => {
   });
 
   it('should show modal', () => {
+    const childComponent = jasmine.createSpyObj('GridComponent', ['clearFiltering']);
+    component.grid = childComponent;
     component.grid.clearFiltering = function () {};
     component.grid.pageSettings = {currentPage: 1};
     component.elements = undefined;
+    component.restartOnInitDateTimeComponents = function() {};
     spyOn(elementControllerService, 'index').and.returnValue(Promise.resolve(JSON.parse(JSON.stringify([elementsIndexDbMock]))));
     spyOn(component, 'getActions');
     $.fn.modal = function() {};

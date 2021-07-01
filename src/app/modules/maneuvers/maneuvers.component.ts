@@ -245,6 +245,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.utils = new Utils();
   }
 
+  /* istanbul ignore next */
   ngAfterViewInit() {
     this.childtemplateStartDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
     this.childtemplateEndDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;

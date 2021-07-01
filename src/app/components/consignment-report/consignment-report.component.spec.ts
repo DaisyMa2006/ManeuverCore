@@ -5,7 +5,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { HttpModule } from '@angular/http';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
-import { ConvertDateFormatPipe } from 'src/app/pipe/consignments.pipe';
+import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { GridModule, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
@@ -15,6 +15,7 @@ import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { DatePipe } from '@angular/common';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -29,6 +30,7 @@ describe('ConsignmentReportComponent', () => {
         ConsignmentReportComponent,
         AssetUrlPipe,
         ConvertDateFormatPipe,
+        ReplacePipe
       ],
       imports: [
         RouterTestingModule,
@@ -39,6 +41,7 @@ describe('ConsignmentReportComponent', () => {
       providers: [
         ManeuversService,
         AuthenticationService,
+        DatePipe,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
