@@ -38,6 +38,10 @@ export const environment = {
       id:'c159be35-3331-4a28-801d-361f4c698509',
       description:'Catástrofe Natural'
     },
+    ActoTerrorismo:{
+      id:'e28b3e06-1615-49cf-974b-dd61cf358317',
+      description:'Actos de Terrorismo'
+    },
     riesgoVidaHumana:{
       id:'dc6c6ead-6e26-4864-9e90-a3039330057c',
       description:'Riesgo de la Vida Humana'
@@ -67,6 +71,10 @@ export const environment = {
     newAvailability: {
       description: 'Nueva Disponibilidad',
       id: 'a4eac475-bcbd-44af-9ff8-15bc5c26fa28'
+    },
+    cneZone: {
+      description: 'Zona CNE',
+      id: '1279392f-a504-4522-8301-b743035404dd'
     },
     groupActionTypical: {name: 'Acciones típicas', shortName: 'Acciones típicas', order: 0, id: undefined},
     actionsTypical: [
@@ -544,6 +552,7 @@ export const environment = {
   creado: '47c1e6db-6432-4f07-a415-933094b8fb25',
   canceladaId: '963d6fa7-9cc8-48dd-9032-d1c4e641e5ee',
   noOperativo: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
+  operativo: '322bd6a7-ac69-46e2-8fdd-720a187af3c6',
 
   typesEvent: [
     {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},

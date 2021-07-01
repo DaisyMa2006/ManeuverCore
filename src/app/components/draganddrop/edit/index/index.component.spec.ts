@@ -46,11 +46,13 @@ import { of } from 'rxjs';
 import { errorTooltipModel } from 'src/app/model/error-tooltip.model';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { environment } from 'src/environments/environment';
+import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
-fdescribe('DraggableEditComponent', () => {
+describe('DraggableEditComponent', () => {
   let component: DraggableEditComponent;
   let fixture: ComponentFixture<DraggableEditComponent>;
   let actionsServiceEventMock = new ActionsServiceEvent();
@@ -63,6 +65,8 @@ fdescribe('DraggableEditComponent', () => {
   let loading: LoadingScreenService;
   let elementActionTypeService: ElementActionTypeService;
   let maneuverService: ManeuversService;
+  let localStorageService: LocalStorageService;
+  let cneZoneService: CneZoneService;
 
   
   beforeEach(async(() => {
@@ -128,6 +132,7 @@ fdescribe('DraggableEditComponent', () => {
     typeValuesService = TestBed.get(TypeValuesService);
     sioAlertService = TestBed.get(SioAlertService);
     actionServiceEvent = TestBed.get(ActionsServiceEvent);
+    cneZoneService = TestBed.get(CneZoneService);
     component = fixture.componentInstance;
     component.actions = actionsMock;
   });
@@ -330,7 +335,7 @@ fdescribe('DraggableEditComponent', () => {
     component.actions = actionsMock.slice();
     spyOn(component,'valueChangeScheduledDateBefore')
     component.validateScheduledStartDateForAllActions();
-    expect(component.valueChangeScheduledDateBefore).not.toHaveBeenCalled();
+    expect(component.valueChangeScheduledDateBefore).toHaveBeenCalled();
   })
 
   it('Should test clone',() => {
@@ -472,22 +477,139 @@ fdescribe('DraggableEditComponent', () => {
   })
 
   it('Should test valueChangeInstructionTime',() => {
-    spyOn(component, 'updateFieldsService');
-    component.valueChangeInstructionTime(true);
-    expect(component.updateFieldsService).toHaveBeenCalled();
-  })
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: undefined, dateTimeSelected: '2021-01-18T15:05:00'};
+    component.actions = actionsMock.slice();
+    component.actions[0].instructionTime = '2021-01-19T15:05:00';
+    component.actions[1].id = '44202014-6ff8-9526-519c-28fa5a56b756';
+    component.checkValidationTime = true;
+    component.searchErrorComponent = () => {};
+    spyOn(component, 'searchErrorComponent');
+    component.valueChangeInstructionTime(event);
+    expect(component.searchErrorComponent).toHaveBeenCalled();
+  });
+
+  it('Should test valueChangeInstructionTime 1',() => {
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
+    let actions = actionsMock.slice()
+    component.setTimesActions = () => {}
+    spyOn(component, 'setTimesActions');
+    component.actions = actions;
+    component.checkValidationTime = true;
+    component.valueChangeInstructionTime(event);
+    expect(component.setTimesActions).toHaveBeenCalled();
+  });
+
+  it('Should test valueChangeInstructionTime 2',() => {
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    component.checkValidationTime = false;
+    component.valueChangeInstructionTime(event);
+    expect(actionService.updateFields).toHaveBeenCalled();
+  });
 
   it('Should test valueChangeOccurrenceTime',() => {
-    spyOn(component, 'updateFieldsService');
-    component.valueChangeOccurrenceTime(true);
-    expect(component.updateFieldsService).toHaveBeenCalled();
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: undefined, dateTimeSelected: '2021-01-18T15:05:00'};
+    component.actions = actionsMock.slice();
+    component.actions[0].occurrenceTime = '2021-01-19T15:05:00';
+    component.actions[1].id = '44202014-6ff8-9526-519c-28fa5a56b756';
+    component.checkValidationTime = true;
+    component.searchErrorComponent = () => {};
+    spyOn(component, 'searchErrorComponent');
+    component.valueChangeOccurrenceTime(event);
+    expect(component.searchErrorComponent).toHaveBeenCalled();
   })
 
+  it('Should test valueChangeOccurrenceTime 1',() => {
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
+    let actions = actionsMock.slice()
+    component.setTimesActions = () => {}
+    spyOn(component, 'setTimesActions');
+    component.actions = actions;
+    component.checkValidationTime = true;
+    component.valueChangeOccurrenceTime(event);
+    expect(component.setTimesActions).toHaveBeenCalled();
+  });
+
+  it('Should test valueChangeOccurrenceTime 2',() => {
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    component.checkValidationTime = false;
+    component.valueChangeOccurrenceTime(event);
+    expect(actionService.updateFields).toHaveBeenCalled();
+  });
+
   it('Should test valueChangeConfirmationTime',() => {
-    spyOn(component, 'updateFieldsService');
-    component.valueChangeConfirmationTime(true);
-    expect(component.updateFieldsService).toHaveBeenCalled();
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: undefined, dateTimeSelected: '2021-01-18T15:05:00'};
+    component.actions = actionsMock.slice();
+    component.actions[0].confirmationTime = '2021-01-19T15:05:00';
+    component.actions[1].id = '44202014-6ff8-9526-519c-28fa5a56b756';
+    component.checkValidationTime = true;
+    component.searchErrorComponent = () => {};
+    spyOn(component, 'searchErrorComponent');
+    component.valueChangeConfirmationTime(event);
+    expect(component.searchErrorComponent).toHaveBeenCalled();
   })
+
+  it('Should test valueChangeConfirmationTime 1',() => {
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
+    let actions = actionsMock.slice()
+    component.setTimesActions = () => {}
+    spyOn(component, 'setTimesActions');
+    component.actions = actions;
+    component.checkValidationTime = true;
+    component.valueChangeConfirmationTime(event);
+    expect(component.setTimesActions).toHaveBeenCalled();
+  });
+
+  it('Should test valueChangeConfirmationTime 2',() => {
+    let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    component.checkValidationTime = false;
+    component.valueChangeConfirmationTime(event);
+    expect(actionService.updateFields).toHaveBeenCalled();
+  });
+
+  it('should test setTimesActions method when instructionTimeChecked is true', () => {
+    let action = {instructionTimeChecked: true, dateTimeSelected: '2021-01-19T15:05:00'}
+    component.actions = actionsMock.slice();
+    component.setTimesActions(0, action, 'instructionTime');
+    expect(component.actions[0].instructionTimeChecked).toBeTruthy();
+  });
+
+  it('should set times in actions when timeSet is instructionTime', () => {
+    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00'}
+    component.cleanErrorInActions = () => {}
+    component.actions = actionsMock.slice();
+    component.actions[0].disabledInstructionTime = false;
+    component.actions[0].instructionTime = undefined;
+    spyOn(component, 'updateFieldsService');
+    component.setTimesActions(0, action, 'instructionTime');
+    expect(component.updateFieldsService).toHaveBeenCalled();
+  });
+
+  it('should set times in actions when timeSet is occurrenceTime', () => {
+    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00'}
+    component.cleanErrorInActions = () => {}
+    component.actions = actionsMock.slice();
+    component.actions[0].disabledInstructionTime = false;
+    component.actions[0].occurrenceTime = undefined;
+    component.actions[0].actionType.typeId = environment.ce;
+    spyOn(component, 'updateFieldsService');
+    component.setTimesActions(0, action, 'occurrenceTime');
+    expect(component.updateFieldsService).toHaveBeenCalled();
+  });
+
+  it('should set times in actions when timeSet is confirmationTime', () => {
+    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00'}
+    component.cleanErrorInActions = () => {}
+    component.actions = actionsMock.slice();
+    component.actions[0].disabledInstructionTime = false;
+    component.actions[0].confirmationTime = undefined;
+    component.actions[0].actionType.typeId = environment.co;
+    spyOn(component, 'updateFieldsService');
+    component.setTimesActions(0, action, 'confirmationTime');
+    expect(component.updateFieldsService).toHaveBeenCalled();
+  });
 
   it('Should test actionLockedModal',() => {
     const childComponent = jasmine.createSpyObj('$actionLocked', ['showModal']);
@@ -526,6 +648,12 @@ fdescribe('DraggableEditComponent', () => {
       expect(actionService.updateFields).toHaveBeenCalled(); 
     }));
   })
+
+  it('should test service in updateFieldsService method', () => {
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    component.updateFieldsService({}, true);
+    expect(actionService.updateFields).toHaveBeenCalled();
+  });
 
   it('Should test actionCNDchange', () => {
     spyOn(component,'searchErrorComponent');
@@ -838,7 +966,6 @@ fdescribe('DraggableEditComponent', () => {
     spyOn(component['multiSortableUtils'],'load');
     spyOn(component['loadingScreenService'],'startLoading');
     spyOn(component['sioAlert'],'userMessages');
-    const promise = Promise.reject()
     component.ngOnInit();
     spyOn(typeValuesService,'getbytype').and.returnValue(Promise.resolve(() => {
       expect(component['sioAlert'].userMessages).toHaveBeenCalled();
@@ -993,7 +1120,7 @@ fdescribe('DraggableEditComponent', () => {
   it('Shold test editModeListenerAction',() => {
     component.getTransitionsByAction = () => []
     spyOn(actionServiceEvent,'changeTime');
-    spyOn(component,'actionCNDchange').and.returnValue();
+    spyOn(component,'actionCNDchange').and.returnValue(true);
     const childComponent = jasmine.createSpyObj('DraggableContentEditComponent', ['$body']);
     component.$contentEditFuntions = childComponent;
     const childComponentBody = jasmine.createSpyObj('DraggableContentBodyEditComponent', ['validatePositionIndex']);
@@ -1149,27 +1276,36 @@ fdescribe('DraggableEditComponent', () => {
     spyOn(component,'setElementCausingByAction')
     component['createUtils'].removeAllErrorsTransitions = () => actionsMock.slice();
     component.removeErrors = () => {}; 
-    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true)) 
+    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true))
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
     component.validateActionToBeElement = () =>{}
     component.valueChangeElement(event,0);
-    spyOn(component['matrixControllerService'],'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve(() => {
-      expect(component.setElementCausingByAction).toHaveBeenCalled();
-    }));
+    // spyOn(component['matrixControllerService'],'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve(() => {
+    // }));
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
   })
 
   it('Should test valueChangeContentEmit',() => {
-    spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue();
-    spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue();
+    spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue(true);
+    spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue(true);
     component.valueChangeContentEmit(true);
     expect(component['actionsServiceEvent'].aditionalFields).toHaveBeenCalled();
   })
 
-  it('Should test openModalAdditionalFieldsConsignmentEvent consignment', () => {
-    const dataModal = {modal:'consignments'};
+  it('Should test openModalAdditionalFieldsConsignmentEvent Consignación', () => {
+    const dataModal = {modal:'Consignación'};
     const childComponent = jasmine.createSpyObj('$additionalfieldsconsignment', ['show']);
     component.$additionalfieldsconsignment = childComponent;
     component.openModalAdditionalFieldsConsignmentEvent(dataModal);
     expect(component.$additionalfieldsconsignment.show).toHaveBeenCalled();
+  })
+
+  it('Should test openModalAdditionalFieldsConsignmentEvent Elemento Indisponible', () => {
+    const dataModal = {modal:'Elemento Indisponible'};
+    const childComponent = jasmine.createSpyObj('$additionalFieldsUnavailability', ['show']);
+    component.$additionalFieldsUnavailability = childComponent;
+    component.openModalAdditionalFieldsConsignmentEvent(dataModal);
+    expect(component.$additionalFieldsUnavailability.show).toHaveBeenCalled();
   })
 
   it('Should test openModalAdditionalFieldsConsignmentEvent settled', () => {
@@ -1188,7 +1324,7 @@ fdescribe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue()
+    spyOn(component,'setElementCausingByAction').and.returnValue(true)
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
@@ -1205,7 +1341,7 @@ fdescribe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue()
+    spyOn(component,'setElementCausingByAction').and.returnValue(true)
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
     spyOn(component['createUtils'],'removeAllErrorsTransitions').and.returnValue(actionsMock.slice());
@@ -1284,7 +1420,7 @@ fdescribe('DraggableEditComponent', () => {
   it('Should test priorAuthorizationIndex true', () => {
     component.actions = actionsMock.slice();
     component.actions[0].withPriorAuthorization = true;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue();
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(true);
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toBeTruthy();
   })
@@ -1293,7 +1429,7 @@ fdescribe('DraggableEditComponent', () => {
     let actions = actionsMock.slice();
     actions.forEach(item => item.withPriorAuthorization = false);
     component.actions = actions;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue();
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(true);
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toHaveBeenCalled();
   })
@@ -1414,8 +1550,8 @@ fdescribe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
     // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue(of('validateActionsTypicalsOrHistoricals'));
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue();
-    spyOn(component.changeActions,'emit').and.returnValue();
+    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
+    spyOn(component.changeActions,'emit').and.returnValue(true);
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled()
   })
@@ -1430,8 +1566,8 @@ fdescribe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(component.actions);
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue();
-    spyOn(component.changeActions,'emit').and.returnValue();
+    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
+    spyOn(component.changeActions,'emit').and.returnValue(true);
     // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue('validateActionsTypicalsOrHistoricals')
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled();
@@ -1454,5 +1590,95 @@ fdescribe('DraggableEditComponent', () => {
     component.createVerificationNote(event);
     expect(component.actions[component.indexActionForVerificationNote].verificationNote).toEqual('test');
   })
+
+  it('should test getTransitionsByCollectionIndex when typeId = ce', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('ce');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = co', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('co');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = ms', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('ms');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = c', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('c');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = c but service return for the catch', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.reject({status: 500}));
+    component.getTransitionsByCollectionIndex('c');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test service of getTransitionsByCollectionIndexTypeId method', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndexTypeId('d1');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndexTypeId method', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.reject({status: 500}));
+    component.getTransitionsByCollectionIndexTypeId('d1');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getMatrixByCollectionIndexWithTargets method', () => {
+    localStorageService = TestBed.get(LocalStorageService);
+    spyOn(localStorageService, 'getMatrixIds').and.returnValue(['1']);
+    spyOn(matrixControllerService, 'getMatrixByCollectionIndexWithTargets').and.returnValue(Promise.resolve([{id: '1'}]));
+    component.getMatrixByCollectionIndexWithTargets();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test getMatrixByCollectionIndexWithTargets method when the service return for the catch', () => {
+    localStorageService = TestBed.get(LocalStorageService);
+    spyOn(localStorageService, 'getMatrixIds').and.returnValue(['1']);
+    spyOn(matrixControllerService, 'getMatrixByCollectionIndexWithTargets').and.returnValue(Promise.reject({status: 500}));
+    component.getMatrixByCollectionIndexWithTargets();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test getLastActionsByElementsDb method', () => {
+    let dataConsult = [{elements: elementsMock.loadElements().slice(), dateForConsult: {}}]
+    let actionsTypeFirstActions = [{elementId: 'Beq0376'}];
+    spyOn(component, 'getLastAcionsTransitionsByElements').and.returnValue(Promise.resolve(actionsTypeFirstActions));
+    component.getLastActionsByElementsDb(dataConsult, undefined);
+    expect(component.getLastAcionsTransitionsByElements).toHaveBeenCalled();
+  });
+
+  it('should update cne zone when panel is typicalsFlows', () => {
+    let action = actionsMock.slice()[0];
+    spyOn(cneZoneService, 'getCneZoneByElementAndDate').and.returnValue(Promise.resolve(true));
+    component.typePanel = 'events'
+    component.updateCneZoneEvent(action);
+    expect(cneZoneService.getCneZoneByElementAndDate).toHaveBeenCalled();
+  });
+
+  it('should update cne zone when panel is different to typicalsFlows', () => {
+    let actions = actionsMock.slice();
+    spyOn(cneZoneService, 'getCneZoneByElementAndDate').and.returnValue(Promise.resolve(true));
+    component.typePanel = 'typicalsFlows';
+    component.actions = actions
+    component.updateCneZoneEvent(actions[0]);
+    expect(cneZoneService.getCneZoneByElementAndDate).toHaveBeenCalled();
+  });
+
+  it('should not update cne zone', () => {
+    let action = actionsMock.slice()[0];
+    spyOn(cneZoneService, 'getCneZoneByElementAndDate').and.returnValue(Promise.reject({status: 500}));
+    component.updateCneZoneEvent(action);
+    expect(cneZoneService.getCneZoneByElementAndDate).toHaveBeenCalled();
+  });
 });
 
