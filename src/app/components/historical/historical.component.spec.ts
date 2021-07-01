@@ -30,7 +30,6 @@ describe('HistoricalComponent', () => {
   let fixture: ComponentFixture<HistoricalComponent>;
   let historicalMock = new historicalsAndTypicalsMock();
   let consignamentsMock = new ConsignamentsMocks();
-  let elementsIndexDb = new elementsMockClass();
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -63,6 +62,7 @@ describe('HistoricalComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(HistoricalComponent);
     component = fixture.componentInstance;
+    component.element = {id: 'Aso2110'};
     component.ngOnInit();
     fixture.detectChanges();
   });

@@ -52,6 +52,7 @@ describe('TypicalComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TypicalComponent);
     component = fixture.componentInstance;
+    component.element = {id: 'Aso2110'};
     typicalFlowService = TestBed.get(TypicalFlowService);
     spyOn(typicalFlowService, 'typicalFlowGetByElementId').and.returnValue(Promise.resolve(typicalsMock.loadTypicalsMock().slice()));
     fixture.detectChanges();

@@ -63,6 +63,7 @@ fdescribe('DraggableEditComponent', () => {
   let loading: LoadingScreenService;
   let elementActionTypeService: ElementActionTypeService;
   let maneuverService: ManeuversService;
+  let localStorageService: LocalStorageService
 
   
   beforeEach(async(() => {
@@ -992,7 +993,7 @@ fdescribe('DraggableEditComponent', () => {
   it('Shold test editModeListenerAction',() => {
     component.getTransitionsByAction = () => []
     spyOn(actionServiceEvent,'changeTime');
-    spyOn(component,'actionCNDchange').and.returnValue();
+    spyOn(component,'actionCNDchange').and.returnValue(true);
     const childComponent = jasmine.createSpyObj('DraggableContentEditComponent', ['$body']);
     component.$contentEditFuntions = childComponent;
     const childComponentBody = jasmine.createSpyObj('DraggableContentBodyEditComponent', ['validatePositionIndex']);
@@ -1148,27 +1149,36 @@ fdescribe('DraggableEditComponent', () => {
     spyOn(component,'setElementCausingByAction')
     component['createUtils'].removeAllErrorsTransitions = () => actionsMock.slice();
     component.removeErrors = () => {}; 
-    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true)) 
+    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true))
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
     component.validateActionToBeElement = () =>{}
     component.valueChangeElement(event,0);
-    spyOn(component['matrixControllerService'],'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve(() => {
-      expect(component.setElementCausingByAction).toHaveBeenCalled();
-    }));
+    // spyOn(component['matrixControllerService'],'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve(() => {
+    // }));
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
   })
 
   it('Should test valueChangeContentEmit',() => {
-    spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue();
-    spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue();
+    spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue(true);
+    spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue(true);
     component.valueChangeContentEmit(true);
     expect(component['actionsServiceEvent'].aditionalFields).toHaveBeenCalled();
   })
 
-  it('Should test openModalAdditionalFieldsConsignmentEvent consignment', () => {
-    const dataModal = {modal:'consignments'};
+  it('Should test openModalAdditionalFieldsConsignmentEvent Consignación', () => {
+    const dataModal = {modal:'Consignación'};
     const childComponent = jasmine.createSpyObj('$additionalfieldsconsignment', ['show']);
     component.$additionalfieldsconsignment = childComponent;
     component.openModalAdditionalFieldsConsignmentEvent(dataModal);
-    expect(component.$additionalfieldsconsignment.show).not.toHaveBeenCalled();
+    expect(component.$additionalfieldsconsignment.show).toHaveBeenCalled();
+  })
+
+  it('Should test openModalAdditionalFieldsConsignmentEvent Elemento Indisponible', () => {
+    const dataModal = {modal:'Elemento Indisponible'};
+    const childComponent = jasmine.createSpyObj('$additionalFieldsUnavailability', ['show']);
+    component.$additionalFieldsUnavailability = childComponent;
+    component.openModalAdditionalFieldsConsignmentEvent(dataModal);
+    expect(component.$additionalFieldsUnavailability.show).toHaveBeenCalled();
   })
 
   it('Should test openModalAdditionalFieldsConsignmentEvent settled', () => {
@@ -1187,7 +1197,7 @@ fdescribe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue()
+    spyOn(component,'setElementCausingByAction').and.returnValue(true)
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
@@ -1204,7 +1214,7 @@ fdescribe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue()
+    spyOn(component,'setElementCausingByAction').and.returnValue(true)
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
     spyOn(component['createUtils'],'removeAllErrorsTransitions').and.returnValue(actionsMock.slice());
@@ -1283,7 +1293,7 @@ fdescribe('DraggableEditComponent', () => {
   it('Should test priorAuthorizationIndex true', () => {
     component.actions = actionsMock.slice();
     component.actions[0].withPriorAuthorization = true;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue();
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(true);
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toBeTruthy();
   })
@@ -1292,7 +1302,7 @@ fdescribe('DraggableEditComponent', () => {
     let actions = actionsMock.slice();
     actions.forEach(item => item.withPriorAuthorization = false);
     component.actions = actions;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue();
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(true);
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toHaveBeenCalled();
   })
@@ -1413,8 +1423,8 @@ fdescribe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
     // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue(of('validateActionsTypicalsOrHistoricals'));
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue();
-    spyOn(component.changeActions,'emit').and.returnValue();
+    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
+    spyOn(component.changeActions,'emit').and.returnValue(true);
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled()
   })
@@ -1429,8 +1439,8 @@ fdescribe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(component.actions);
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue();
-    spyOn(component.changeActions,'emit').and.returnValue();
+    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
+    spyOn(component.changeActions,'emit').and.returnValue(true);
     // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue('validateActionsTypicalsOrHistoricals')
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled();
@@ -1453,5 +1463,63 @@ fdescribe('DraggableEditComponent', () => {
     component.createVerificationNote(event);
     expect(component.actions[component.indexActionForVerificationNote].verificationNote).toEqual('test');
   })
+
+  it('should test getTransitionsByCollectionIndex when typeId = ce', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('ce');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = co', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('co');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = ms', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('ms');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = c', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndex('c');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndex when typeId = c but service return for the catch', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.reject({status: 500}));
+    component.getTransitionsByCollectionIndex('c');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test service of getTransitionsByCollectionIndexTypeId method', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
+    component.getTransitionsByCollectionIndexTypeId('d1');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getTransitionsByCollectionIndexTypeId method', () => {
+    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.reject({status: 500}));
+    component.getTransitionsByCollectionIndexTypeId('d1');
+    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
+  });
+
+  it('should test getMatrixByCollectionIndexWithTargets method', () => {
+    localStorageService = TestBed.get(LocalStorageService);
+    spyOn(localStorageService, 'getMatrixIds').and.returnValue(['1']);
+    spyOn(matrixControllerService, 'getMatrixByCollectionIndexWithTargets').and.returnValue(Promise.resolve([{id: '1'}]));
+    component.getMatrixByCollectionIndexWithTargets();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test getMatrixByCollectionIndexWithTargets method when the service return for the catch', () => {
+    localStorageService = TestBed.get(LocalStorageService);
+    spyOn(localStorageService, 'getMatrixIds').and.returnValue(['1']);
+    spyOn(matrixControllerService, 'getMatrixByCollectionIndexWithTargets').and.returnValue(Promise.reject({status: 500}));
+    component.getMatrixByCollectionIndexWithTargets();
+    expect(component).toBeTruthy();
+  });
 });
 

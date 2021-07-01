@@ -480,13 +480,13 @@ describe('BodyComponent', () => {
     expect(component.instructionTime).toEqual('0')
   });
 
-  it('Should test  action.confirmation time null',() => {
+  it('Should test action.confirmation time null',() => {
     component.confirmationTime = '01/01/2021 11:00';
     component.action.instructionTime = null;
     component.action.occurrenceTime = null;
     component.action.confirmationTime = null
     component.confirmationTimeChecked();
-    expect(component.action.confirmationTime).toEqual('2021-01-01T11:00')
+    expect(component.action.confirmationTime).toBeNull();
   })
 
   it('Should test action.confirmation time != null',() => {

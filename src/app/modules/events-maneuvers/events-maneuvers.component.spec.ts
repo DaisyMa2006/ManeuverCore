@@ -262,6 +262,8 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.hasPermission = function(arg) {
       return false;
     }
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    component.grid = childComponent;
     component.disable();
     expect(component.grid.editSettings.allowAdding &&
       component.grid.editSettings.allowEditing &&
@@ -280,11 +282,15 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate rows selected', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    component.grid = childComponent;
     component.validateRowSelection(rowSelectedMock);
     expect(component.grid.editSettings.allowAdding).toBeFalsy()
   })
 
   it('Should test hasPermissino with permission false', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    component.grid = childComponent;
     component.hasPermission = function (arg){return false}
     const araryEmpty = []
     component.validateDeleteSelection(araryEmpty)
@@ -292,6 +298,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate 1 row selected with permission', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    component.grid = childComponent;
     const rowSelected = [rowSelectedMock.pop()];
     component.hasPermission = function (arg){return true}
     component.validateDeleteSelection = function () {}
@@ -300,6 +308,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate 1 row selected with permission', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    component.grid = childComponent;
     const rowSelected = [rowSelectedMock.pop()];
     component.hasPermission = function (arg){return true}
     component.validateDeleteSelection = function () {}
@@ -308,6 +318,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate 1 row selected without permission', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    component.grid = childComponent;
     const rowSelected = [rowSelectedMock.pop()];
     component.hasPermission = function (arg){return false}
     component.validateDeleteSelection = function () {}
@@ -316,6 +328,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate  0 row selected with permission', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    component.grid = childComponent;
     component.hasPermission = function (arg){return true}
     component.validateDeleteSelection = function () {}
     component.validateRowSelection([]);
@@ -390,9 +404,13 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should call create event component to edit an event', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = childComponent;
     const events = [eventsListGridMock[0]]
     component.grid.getSelectedRecords = () => events;
     component.validateRowSelection = () => {}
+    const childComponentCreate = jasmine.createSpyObj('$createEventModal', ['setAllCombobox']);
+    component.$createEventModal = childComponentCreate;
     component.$createEventModal.setAllCombobox = (events) => true
     let args:RowSelectEventArgs;
     component.rowSelected(args);
@@ -400,9 +418,13 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should test rowDeselected function', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = childComponent;
     const events = [eventsListGridMock[0]]
     component.grid.getSelectedRecords = () => events;
     component.validateRowSelection = () => {}
+    const childComponentCreate = jasmine.createSpyObj('$createEventModal', ['setAllCombobox']);
+    component.$createEventModal = childComponentCreate;
     component.$createEventModal.setAllCombobox = (events) => true
     let args:RowSelectEventArgs;
     component.rowDeselected(args);
@@ -414,6 +436,8 @@ describe('Test in EventsManeuversComponent: ', () => {
     args = {item:{
       id:'btnNewEvents'
     }}
+    const childComponent = jasmine.createSpyObj('$createEventModal', ['clearForm', 'showModal']);
+    component.$createEventModal = childComponent;
     component.$createEventModal.clearForm = () => {}
     component.$createEventModal.showModal = () => {}
     component.clickHandler(args);
@@ -425,8 +449,12 @@ describe('Test in EventsManeuversComponent: ', () => {
     args = {item:{
       id:'btnEditEvents'
     }}
+    const childComponentCreate = jasmine.createSpyObj('$createEventModal', ['clearForm', 'showModal']);
+    component.$createEventModal = childComponentCreate;
     component.$createEventModal.clearForm = () => {}
     component.$createEventModal.showModal = () => {}
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = childComponent;
     component.grid.getSelectedRecords = () => [{id:'1'}]
     component.selectedEvents = [{id:'1'}]
     component.clickHandler(args);
@@ -438,8 +466,12 @@ describe('Test in EventsManeuversComponent: ', () => {
     args = {item:{
       id:'btnEditEvents'
     }}
+    const childComponentCreate = jasmine.createSpyObj('$createEventModal', ['clearForm', 'showModal']);
+    component.$createEventModal = childComponentCreate;
     component.$createEventModal.clearForm = () => {}
     component.$createEventModal.showModal = () => {}
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = childComponent;
     component.grid.getSelectedRecords = () => [{id:'1'}, {id:'12'}]
     component.selectedEvents = [{id:'1'}, {id:'12'}]
     component.messageSio = () => true
@@ -448,7 +480,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   });
 
   it('Should call onModalClosed', () => {
-    spyOn(component.grid,'clearSelection');
+    const childComponent = jasmine.createSpyObj('grid', ['clearSelection']);
+    component.grid = childComponent;
     component.onModalClosed(true)
     expect(component.grid.clearSelection).toHaveBeenCalled()
   })
@@ -478,14 +511,17 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should test actionBegin refresh action', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['clearSelection']);
+    component.grid = childComponent;
     let args = {requestType:'refresh'}
-    spyOn(component.grid,'clearSelection');
     component.actionBegin(args);
     expect(component.grid.clearSelection).toHaveBeenCalled();
   })
 
   it('Should test actionBegin catch delete event', () => {
     let args = {requestType:'delete'}
+    const childComponent = jasmine.createSpyObj('grid', ['clearSelection', 'getSelectedRecords']);
+    component.grid = childComponent;
     component.grid.getSelectedRecords = () => [{flows:[{flowStatusId:'123'}]}]
     component.grid.clearSelection = () => {}
     spyOn(eventsService,'deleteEvent').and.returnValue(Promise.reject(false));
@@ -495,6 +531,8 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('Should test actionBegin not call delete event service', () => {
     let args = {requestType:'delete'}
+    const childComponent = jasmine.createSpyObj('grid', ['clearSelection', 'getSelectedRecords']);
+    component.grid = childComponent;
     component.grid.getSelectedRecords = () => [{flows:[{flowStatusId:'82dd8017-f5cf-44da-af5a-bf5ea3a1decf'}]}]
     component.grid.clearSelection = () => {}
     spyOn(eventsService,'deleteEvent').and.returnValue(Promise.resolve());
@@ -503,6 +541,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should test actionBegin delete action', () => {
+    const childComponent = jasmine.createSpyObj('grid', ['clearSelection', 'getSelectedRecords']);
+    component.grid = childComponent;
     let args = {requestType:'delete'}
     component.grid.getSelectedRecords = () => [{flows:[{flowStatusId:'123'}]}]
     component.grid.clearSelection = () => {}
