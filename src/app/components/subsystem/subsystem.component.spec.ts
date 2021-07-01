@@ -39,6 +39,7 @@ describe('SubsystemComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(SubsystemComponent);
     component = fixture.componentInstance;
+    component.element = {id: 'Aso2110'};
     elementsService = TestBed.get(ElementsService);
     fixture.detectChanges();
   });
