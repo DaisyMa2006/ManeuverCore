@@ -1243,7 +1243,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
-        this.updateFieldsService(event.action, false);
+      if(event.action.causeOperationalId == environment.event && this.typePanel == 'event') {
+        event.action.instructionTime = event.action.occurrenceTime;
+        event.action.instructionTimeChecked = true;
+        event.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+      }
+      this.updateFieldsService(event.action, false);
     }
   }
 
@@ -1281,7 +1286,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.cleanErrorInActions(i);
         switch(timeSet) {
           case 'instructionTime':
-            if(!this.actions[i].disabledInstructionTime && isNullOrUndefined(this.actions[i].instructionTime)) {
+            if((!this.actions[i].disabledInstructionTime || (this.actions[i].disabledInstructionTime && this.actions[i].causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(this.actions[i].instructionTime)) {
               this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
               this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
               this.updateFieldsService(this.actions[i], false);
@@ -1293,9 +1298,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
               this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
               this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
               this.actions[i].instructionTimeChecked = true;
-              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ? 
-                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : null;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ?
+                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : this.actions[i].occurrenceTime;
+                this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
               this.updateFieldsService(this.actions[i], false);
@@ -1326,12 +1331,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     actionContent.$body.$error.clean();
   }
 
-  setStatusActionWhenSetTimes(timeSet, action) {
+  setStatusActionWhenSetTimes(timeSet, action, setStatusForOtherActions?) {
     let status = action.statusTypeId;
     if(timeSet == 'occurrenceTime') {
-      if (action.withPriorAuthorization && action.actionTypeId != environment.verification_action && 
+      if ((action.actionTypeId != environment.verification_action &&
         (action.actionType.typeId == environment.co || action.actionType.typeId == environment.pvq ||
-        action.actionType.typeId == environment.cop || action.actionType.typeId == environment.ms)) {
+        action.actionType.typeId == environment.cop || action.actionType.typeId == environment.ms)) || (action.causeOperationalId == environment.event && this.typePanel == 'event')) {
           status = environment.type_values.statusEnEjecucionAction;
       }
       if (action.actionType.typeId == environment.ce || action.actionType.typeId == environment.c || 
