@@ -39,6 +39,7 @@ import { CloneManeuverComponent } from 'src/app/components/clone-maneuver/clone-
 import { ElementModel } from 'src/app/model/element.model';
 import { ModalActionsOperativesComponent } from 'src/app/components/modal-actions-operatives/modal-actions-operatives.component';
 import { Subscription } from 'rxjs';
+import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
 
 declare var require: any;
 const $ = require('jquery');
@@ -77,6 +78,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     rol: ''
   };
   createUtils: any;
+  createTypicalFlowsUtil: any;
   editUtils: any;
   actionsModelTimeAutomatic: any;
   rol: any;
@@ -170,6 +172,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.utils = new Utils();
     this.utilities = new Utilities();
     this.createUtils = new CreateUtils(this.elementControllerService);
+    this.createTypicalFlowsUtil = new CreateTypicalFlowsUtil(elementControllerService);
     this.editUtils = new EditUtils();
   }
 
@@ -976,6 +979,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       if (isNullOrUndefined(action.typicalFlowId))
         action.typicalFlowId = this.flow.id;
     });
+    this.actions.forEach(action => {
+      action.transitions = this.$draggableEdit.actions.find(actionItem => actionItem.id == action.id).transitions;
+    });
     this.flow.actions = this.actions;
     this.flow.actions = this.deleteActionNoActive();
 
@@ -988,7 +994,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       }
     }
 
-    this.createUtils.checkCompletedField(this.flow.actions)
+    this.createTypicalFlowsUtil.checkCompletedField(this.flow.actions)
       .then(() => {
         this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
         this.typicalFlowService.updateTypical(this.flow)

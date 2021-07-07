@@ -53,6 +53,7 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
+import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 
 declare var require: any;
 var $ = require('jquery');
@@ -198,6 +199,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   openElements: boolean = false;
   utilities = new Utilities();
   flowSubscription: Subscription;
+  indexedDbSuscription: Subscription;
   updateAdditionalFields: Subscription;
   saveFlagFlow: boolean = false;
   private createTypicalFlowsUtil;
@@ -225,7 +227,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private elementActionTypeService: ElementActionTypeService,
     private typicalFlowService: TypicalFlowService,
     private auth: AuthenticationService,
-    private cneZoneService: CneZoneService) {
+    private cneZoneService: CneZoneService,
+    private indexedDbServiceEvent: IndexedDbServiceEvent,) {
     this.createTypicalFlowsUtil = new CreateTypicalFlowsUtil(elementControllerService);
     this.utils = new Utils();
     this.additionalFiledsUtils = new additionalFieldsUtils;
@@ -240,6 +243,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   ngOnDestroy(): void {
     if (!isNullOrUndefined(this.flowSubscription)) {
       this.flowSubscription.unsubscribe();
+    }
+    if (!isNullOrUndefined(this.indexedDbSuscription)) {
+      this.indexedDbSuscription.unsubscribe();
     }
   }
 
@@ -947,18 +953,27 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getMatrixByCollectionIndexWithTargets() {
-    const ids: Array<any> = this.localStorageService.getMatrixIds();
-    ids.forEach((id, index) => {
-      setTimeout(() => {
-        this.matrixControllerService.getMatrixByCollectionIndexWithTargets(index)
-          .then((data) => {
-            this.matrices = [...this.matrices, { id, matrix: data }];
-          })
-          .catch((error) => {
-            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-          });
-      }, 500);
-    });
+    this.matrixControllerService.index()
+      .then((matrixResponse: Array<any>) => {
+        this.indexedDbSuscription = this.indexedDbServiceEvent.onLoadMatrix.subscribe({
+          next: () => {
+            const ids: Array<any> = this.localStorageService.getMatrixIds();
+            ids.forEach((id, index) => {
+              this.matrixControllerService.getMatrixByCollectionIndexWithTargets(index)
+                .then((data) => {
+                  this.matrices = [...this.matrices, { id, matrix: data }];
+                })
+                .catch((error) => {
+                  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                });
+            });
+          }
+        });
+
+        if (matrixResponse.length > 0) {
+          this.indexedDbServiceEvent.loadMatrix(true);
+        }
+      });
   }
 
   getActionDate(position) {

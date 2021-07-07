@@ -131,6 +131,7 @@ import { ConsignmentGroupComponent } from './components/consignment-group/consig
 import { ModalCreateManeuversComponent } from './components/consignment-report/modal-create-maneuvers/modal-create-maneuvers.component';
 import { AdditionalFieldsUnavailabilityComponent } from './components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { ModalActionsOperativesComponent } from './components/modal-actions-operatives/modal-actions-operatives.component';
+import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 
 @NgModule({
   declarations: [
@@ -291,6 +292,7 @@ import { ModalActionsOperativesComponent } from './components/modal-actions-oper
     ElementActionTypeControllerService,
     ElementPartnerControllerService,
     ClockService,
+    IndexedDbServiceEvent,
     TypicalFlowService,
     {
       provide: HTTP_INTERCEPTORS,
