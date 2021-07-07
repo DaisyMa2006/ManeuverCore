@@ -48,6 +48,7 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { environment } from 'src/environments/environment';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
+import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -104,7 +105,8 @@ describe('DraggableEditComponent', () => {
         AuthenticationService,
         SignalRService,
         LoadingScreenService,
-        DatePipe
+        DatePipe,
+        IndexedDbServiceEvent
       ],
       schemas: [
         NO_ERRORS_SCHEMA,

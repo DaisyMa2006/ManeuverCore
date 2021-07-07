@@ -976,11 +976,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   updateTypicalFlow() {
     this.loadingScreenService.startLoading();
     this.actions.forEach(action => {
+      action.transitions = this.$draggableEdit.actions.find(actionItem => actionItem.id == action.id).transitions;
       if (isNullOrUndefined(action.typicalFlowId))
         action.typicalFlowId = this.flow.id;
-    });
-    this.actions.forEach(action => {
-      action.transitions = this.$draggableEdit.actions.find(actionItem => actionItem.id == action.id).transitions;
     });
     this.flow.actions = this.actions;
     this.flow.actions = this.deleteActionNoActive();
