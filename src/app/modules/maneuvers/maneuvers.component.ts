@@ -1513,10 +1513,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         });
       });
 
-      const keys = Object.keys(colsWidth);
-
-      keys.forEach(key => {
-        colsLength.push({ wch: colsWidth[key].width, t: colsWidth[key].type });
+      Object.keys(colsWidth).forEach(key => {
+        colsLength.push({ wch: colsWidth[key].width + 2 });
       })
 
       resolve({ "dataToExport": dataToExport, "colsLength": colsLength });
@@ -1528,7 +1526,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     columns = isNullOrUndefined(columns) ? {} : columns;
 
-    if (isNullOrUndefined(columns[columnId])) {
+    if (!(columns[columnId].width > 0)) {
       columns[columnId].width = columnId.length;
     }
 
