@@ -60,7 +60,7 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Formulario de registro de eventos
    */
-  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
+  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
   utilsSecuences = new UtilsSecuences();
   utilities = new Utilities();
   eventManeuvers: any;
@@ -92,7 +92,7 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Carga datos grid
    */
-  @ViewChild('grid', {static: false}) public grid: GridComponent;
+  @ViewChild('grid', { static: false }) public grid: GridComponent;
   pageSettings: PageSettingsModel
   searchSettings: SearchSettingsModel;
   toolbarOptions: ToolbarItems[];
@@ -142,8 +142,8 @@ export class EventsManeuversComponent implements OnInit {
   }
   @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
   //Propiedades del modal de notificación
-  @ViewChild('modalNotification', {static: false})
-  @ViewChild('createEvent', {static: false}) $createEventModal: CreateEventModalComponent;
+  @ViewChild('modalNotification', { static: false })
+  @ViewChild('createEvent', { static: false }) $createEventModal: CreateEventModalComponent;
   public modalNotification: DialogComponent;
   public isModal: boolean = true;
   public showCloseIcon = true;
@@ -493,8 +493,9 @@ export class EventsManeuversComponent implements OnInit {
       this.selectedEvents.forEach(event => {
         validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
         if (validateDelete.length == 0) {
-          this.grid.clearSelection();
-          this.eventManerversControllerService.deleteEvent(event.id).then()
+          this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
+            this.grid.clearSelection();
+          })
             .catch((error) => {
               this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
             });
@@ -590,16 +591,9 @@ export class EventsManeuversComponent implements OnInit {
    * @param rowSelects contiene los eventos seleccionados
    */
   validateDeleteSelection(rowSelects) {
-    let statusIsInaction: boolean = false;
     rowSelects.forEach(event => {
-      let validationPermission = (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE));
-      if (!(validationPermission && (event.statusTypeId == environment.statusEventInCreated))) {
-        statusIsInaction = true;
-      }
+      this.grid.editSettings.allowDeleting = (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE) && (event.statusTypeId == environment.statusEventInCreated))) ? true : false;
     });
-    if (statusIsInaction) {
-      this.grid.editSettings.allowDeleting = false;
-    } else { this.grid.editSettings.allowDeleting = true; }
   }
   /**
    * petición del guardado
@@ -615,7 +609,7 @@ export class EventsManeuversComponent implements OnInit {
     return rpt;
   }
   /**
-   * 
+   * Edición
    */
   async peticionEditDateEvent() {
     const rpt = await this.eventManerversControllerService.updateEvent(this.eventManeuvers)
@@ -684,7 +678,7 @@ export class EventsManeuversComponent implements OnInit {
   saveManeuver(data) {
     this.flow.consignmentId = data.consecutive;
     this.flow.startDate = this.datePipe.transform(data.date, 'MM/dd/yyyy HH:mm');
-    this.flow.endDate = moment(this.flow.startDate).add(5,'m').format('MM/DD/YYYY HH:mm:ss');
+    this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.eventId = data.id;
     this.flow.flowTypeId = environment.FlowType.programada;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;

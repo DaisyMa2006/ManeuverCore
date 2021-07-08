@@ -1415,7 +1415,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   disableSortable() {
-    if (this.templateStatusTypeId === environment.approved || this.templateStatusTypeId === environment.inaction) {
+    if (this.templateStatusTypeId === environment.approved || this.templateStatusTypeId === environment.inaction || this.templateStatusTypeId === environment.requested) {
       this.blockComponent = true;
       if (!this.hasPermission(environment.permissions.MANEUVER_EDITAR)) {
         this.disabledDragActions = true;
