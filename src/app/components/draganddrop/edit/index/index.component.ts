@@ -53,6 +53,7 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
+import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 
 declare var require: any;
 var $ = require('jquery');
@@ -198,6 +199,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   openElements: boolean = false;
   utilities = new Utilities();
   flowSubscription: Subscription;
+  indexedDbSuscription: Subscription;
   updateAdditionalFields: Subscription;
   saveFlagFlow: boolean = false;
   private createTypicalFlowsUtil;
@@ -225,7 +227,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private elementActionTypeService: ElementActionTypeService,
     private typicalFlowService: TypicalFlowService,
     private auth: AuthenticationService,
-    private cneZoneService: CneZoneService) {
+    private cneZoneService: CneZoneService,
+    private indexedDbServiceEvent: IndexedDbServiceEvent,) {
     this.createTypicalFlowsUtil = new CreateTypicalFlowsUtil(elementControllerService);
     this.utils = new Utils();
     this.additionalFiledsUtils = new additionalFieldsUtils;
@@ -240,6 +243,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   ngOnDestroy(): void {
     if (!isNullOrUndefined(this.flowSubscription)) {
       this.flowSubscription.unsubscribe();
+    }
+    if (!isNullOrUndefined(this.indexedDbSuscription)) {
+      this.indexedDbSuscription.unsubscribe();
     }
   }
 
@@ -947,18 +953,27 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getMatrixByCollectionIndexWithTargets() {
-    const ids: Array<any> = this.localStorageService.getMatrixIds();
-    ids.forEach((id, index) => {
-      setTimeout(() => {
-        this.matrixControllerService.getMatrixByCollectionIndexWithTargets(index)
-          .then((data) => {
-            this.matrices = [...this.matrices, { id, matrix: data }];
-          })
-          .catch((error) => {
-            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-          });
-      }, 500);
-    });
+    this.matrixControllerService.index()
+      .then((matrixResponse: Array<any>) => {
+        this.indexedDbSuscription = this.indexedDbServiceEvent.onLoadMatrix.subscribe({
+          next: () => {
+            const ids: Array<any> = this.localStorageService.getMatrixIds();
+            ids.forEach((id, index) => {
+              this.matrixControllerService.getMatrixByCollectionIndexWithTargets(index)
+                .then((data) => {
+                  this.matrices = [...this.matrices, { id, matrix: data }];
+                })
+                .catch((error) => {
+                  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                });
+            });
+          }
+        });
+
+        if (matrixResponse.length > 0) {
+          this.indexedDbServiceEvent.loadMatrix(true);
+        }
+      });
   }
 
   getActionDate(position) {
@@ -1243,7 +1258,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
-        this.updateFieldsService(event.action, false);
+      if(event.action.causeOperationalId == environment.event && this.typePanel == 'event') {
+        event.action.instructionTime = event.action.occurrenceTime;
+        event.action.instructionTimeChecked = true;
+        event.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+      }
+      this.updateFieldsService(event.action, false);
     }
   }
 
@@ -1281,7 +1301,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.cleanErrorInActions(i);
         switch(timeSet) {
           case 'instructionTime':
-            if(!this.actions[i].disabledInstructionTime && isNullOrUndefined(this.actions[i].instructionTime)) {
+            if((!this.actions[i].disabledInstructionTime || (this.actions[i].disabledInstructionTime && this.actions[i].causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(this.actions[i].instructionTime)) {
               this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
               this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
               this.updateFieldsService(this.actions[i], false);
@@ -1293,9 +1313,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
               this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
               this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
               this.actions[i].instructionTimeChecked = true;
-              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ? 
-                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : null;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ?
+                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : this.actions[i].occurrenceTime;
+                this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
               this.updateFieldsService(this.actions[i], false);
@@ -1326,12 +1346,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     actionContent.$body.$error.clean();
   }
 
-  setStatusActionWhenSetTimes(timeSet, action) {
+  setStatusActionWhenSetTimes(timeSet, action, setStatusForOtherActions?) {
     let status = action.statusTypeId;
     if(timeSet == 'occurrenceTime') {
-      if (action.withPriorAuthorization && action.actionTypeId != environment.verification_action && 
+      if ((action.actionTypeId != environment.verification_action &&
         (action.actionType.typeId == environment.co || action.actionType.typeId == environment.pvq ||
-        action.actionType.typeId == environment.cop || action.actionType.typeId == environment.ms)) {
+        action.actionType.typeId == environment.cop || action.actionType.typeId == environment.ms)) || (action.causeOperationalId == environment.event && this.typePanel == 'event')) {
           status = environment.type_values.statusEnEjecucionAction;
       }
       if (action.actionType.typeId == environment.ce || action.actionType.typeId == environment.c || 
@@ -1415,7 +1435,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   disableSortable() {
-    if (this.templateStatusTypeId === environment.approved || this.templateStatusTypeId === environment.inaction) {
+    if (this.templateStatusTypeId === environment.approved || this.templateStatusTypeId === environment.inaction || this.templateStatusTypeId === environment.requested) {
       this.blockComponent = true;
       if (!this.hasPermission(environment.permissions.MANEUVER_EDITAR)) {
         this.disabledDragActions = true;

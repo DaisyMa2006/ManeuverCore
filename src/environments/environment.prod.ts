@@ -537,6 +537,7 @@ export const environment = {
   cancelledStatus: 'a7a2b3ab-4921-47c2-8b31-2adab78d960e',
   approved: '8ffeeb36-49d5-4345-8240-bfa85c70fc78',
   inaction: '82dd8017-f5cf-44da-af5a-bf5ea3a1decf',
+  requested: 'fcb0587e-e04a-4ee5-b7c4-de9caa2dbd35',
   finished: '224b989e-3eec-4c2b-9178-548ec15b60dd',
   validated: '6f1adb05-b5f0-4b4b-91f6-b2ecfd0e58b3',
   created: 'ac652d90-474a-49c2-ac66-70d158202f25',

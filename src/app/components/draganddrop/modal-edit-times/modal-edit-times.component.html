@@ -17,7 +17,7 @@
               </div>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-md-4" [ngClass] = "action.occurrenceTime != null && action.occurrenceTime != undefined ? '' : 'disable-time'">
             <span>Ocurrencia</span>
             <datetime #ocurrenceTimeDateTime class="time" [defaultTab]="'time'" [date]="action.occurrenceTime" [format]="'HH:mm'"
               (valueChange)="valueChangeOcurrenceTime($event)">
@@ -33,7 +33,7 @@
                 </div>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-md-4" [ngClass] = "action.confirmationTime != null && action.confirmationTime != undefined ? '' : 'disable-time'">
             <span>Confirmación</span>
             <datetime #confirmationTimeDateTime class="time" [defaultTab]="'time'" [date]="action.confirmationTime" [format]="'HH:mm'"
               (valueChange)="valueChangeConfirmationTime($event)">
