@@ -147,7 +147,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   private elementsResctrictionsUtils: any;
   private multiSortableUtils: any;
   // private elementSelected: any;
-  private selectedElements: Array<any> = [];
+  selectedElements: Array<any> = [];
   private elementsCollapsed = false;
   private loadInit: boolean = false;
   private showHideOptions: any;
@@ -206,6 +206,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   indexActionForChangeCnd: any = -1;
   verificationNoteValue = '';
   indexActionForVerificationNote;
+  verificationAction = environment.verification_action;
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -1309,9 +1310,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             break;
           case 'occurrenceTime':
             if(isNullOrUndefined(this.actions[i].occurrenceTime)) {
-              this.actions[i].occurrenceTimeChecked = true;
               this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
+              this.actions[i].occurrenceTimeChecked = true;
               this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
+              this.actions[i].confirmationTimeChecked = !isNullOrUndefined(this.actions[i].confirmationTime);
               this.actions[i].instructionTimeChecked = true;
               this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ?
                 isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : this.actions[i].occurrenceTime;
