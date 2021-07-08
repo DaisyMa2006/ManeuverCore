@@ -228,7 +228,7 @@ export default class additionalFieldsUtils {
     return actions;
   }
 
-  calculateEquipoCausante(actions: Array<ActionsModel>, elements, positionAction?) {
+  calculateEquipoCausante(actions: Array<any>, elements, positionAction?) {
     let equiposCausantes = [];
     if (isNullOrUndefined(elements)) { return; }
     if (elements.length != 0) {
@@ -236,6 +236,8 @@ export default class additionalFieldsUtils {
       let scheduledDateActualAction = this.utils.convertDateToNumber(actionToCompare);
       actions.forEach(action => {
         let actionFromActions = this.utils.convertDateToNumber(action.scheduledStartDate);
+        scheduledDateActualAction = !isNullOrUndefined(action.typicalFlowId) ? actionFromActions : scheduledDateActualAction;
+        if(!isNullOrUndefined(action.typicalFlowId) && isNullOrUndefined(action.newAvailability)) action.newAvailability = 0
         if ((action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) && action.newAvailability == 0 && (scheduledDateActualAction >= actionFromActions) && action.index != -1) {
           let found = equiposCausantes.find(item => item.id == action.elementId);
           if (isNullOrUndefined(found)) {

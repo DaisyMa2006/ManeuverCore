@@ -20,6 +20,7 @@ import { map } from 'lodash'
 
 // Translator Syncfusion
 import locale_ES from '../assets/l10n/es'
+import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 setCulture('es');
 L10n.load(locale_ES);
 
@@ -57,6 +58,7 @@ export class AppComponent implements OnInit {
     private elementControllerService: ElementControllerService,
     private signalRService: SignalRService,
     private signalrRecelePIService: SignalrRecelePI,
+    private indexedDbServiceEvent: IndexedDbServiceEvent,
   ) {
 
     this.translate.setDefaultLang('es');
@@ -82,7 +84,10 @@ export class AppComponent implements OnInit {
             this.matrixUtil.separateMatricesinArray(dataMatrix, ids)
               .then((matrices) => {
                 this.matrixControllerService.clean();
-                this.matrixControllerService.add(matrices);
+                this.matrixControllerService.add(matrices)
+                  .then(() => {
+                    this.indexedDbServiceEvent.loadMatrix(true);
+                  });
               });
           });
       });
