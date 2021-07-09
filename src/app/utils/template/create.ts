@@ -55,7 +55,7 @@ export default class CreateUtil {
         model.actionTypeId = actionModel.actionTypeId !== undefined ? actionModel.actionTypeId : null;
         model.type = actionModel.type;
         model.actionType.typeId = actionModel.type;
-        model.instructionTimeChecked = (actionModel.type === environment.ce || actionModel.type === environment.c);
+        model.instructionTimeChecked = (actionModel.type === environment.ce || actionModel.type === environment.c || actionModel.actionTypeId == environment.verification_action);
         model.confirmationTimeChecked = (actionModel.type === environment.ce || actionModel.type === environment.c);
         model.index = actionModel.index;
         if (!isNullOrUndefined(model.index)) {
