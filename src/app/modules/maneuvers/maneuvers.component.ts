@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewInit, ViewContainerRef, Inject, ElementRef} from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, ViewContainerRef, Inject, ElementRef } from '@angular/core';
 import {
   DetailRowService, PageService, FilterService, SortService, GroupService, GridModel,
   PageSettingsModel, SearchSettingsModel
@@ -58,19 +58,19 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
   }
-  @ViewChild('modalNotification', {static: false}) public modalNotification: DialogComponent;
-  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
-  @ViewChild('file', {static: false}) file: ElementRef;
-  @ViewChild('grid', {static: false}) public grid: GridComponent;
-  @ViewChild('childtemplateStartDate', {static: false}) public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate', {static: false}) public childtemplateEndDate: any;
-  @ViewChild('childtemplateFlag', {static: false}) public childtemplateFlag: any;
-  @ViewChild('childtemplateFlagEnd', {static: false}) public childtemplateFlagEnd: any;
-  @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
+  @ViewChild('modalNotification', { static: false }) public modalNotification: DialogComponent;
+  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
+  @ViewChild('file', { static: false }) file: ElementRef;
+  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('childtemplateStartDate', { static: false }) public childtemplateStartDate: any;
+  @ViewChild('childtemplateEndDate', { static: false }) public childtemplateEndDate: any;
+  @ViewChild('childtemplateFlag', { static: false }) public childtemplateFlag: any;
+  @ViewChild('childtemplateFlagEnd', { static: false }) public childtemplateFlagEnd: any;
+  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
-  @ViewChild('multiselect', {static: false})
-  @ViewChild('selectGroup', {static: false}) public $selectGroup: ConsignmentGroupComponent;
-  @ViewChild('consignmentReport', {static: false}) consignmentReport: ConsignmentReportComponent;
+  @ViewChild('multiselect', { static: false })
+  @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('consignmentReport', { static: false }) consignmentReport: ConsignmentReportComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';
@@ -341,12 +341,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   action = '';
-   actionBegin(args) {
+  actionBegin(args) {
     if (args.requestType == "sorting") {
       this.action = args.direction;
     }
-   }
-  
+  }
+
   //Valida roles, permisos y obtiene los permisos logeados
   /* istanbul ignore next */
   get permissions() {
@@ -448,7 +448,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
   setDataRealtime(index: number, data: any) {
     this.data[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
-    this.data[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact ;
+    this.data[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
     this.data[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
     this.data[index].consignmentImpact.hasAuthorization = data.consignmentImpact.hasAuthorization;
     this.data[index].consignmentImpact.recele = data.consignmentImpact.recele;
@@ -547,7 +547,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   updateDataFlowConsignment(consignmentPosition, flows) {
     let updateFlows = this.data[consignmentPosition].flows.map(flowItem => {
       let findFlow = flows.find(item => item.flowId == flowItem.flowId);
-      if(!isNullOrUndefined(findFlow)) {
+      if (!isNullOrUndefined(findFlow)) {
         flowItem = findFlow;
       }
       return flowItem;
@@ -599,17 +599,17 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  
+
   recomendationsPiModeListener(recommendations) {
 
     let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
 
     if (recommendationsError.length > 0) {
       this.data.forEach((consignment, index) => {
-        if(!isNullOrUndefined(consignment.consignmentImpact)){
-          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x=> x == consignment.consignmentImpact.consignmentId));
+        if (!isNullOrUndefined(consignment.consignmentImpact)) {
+          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x => x == consignment.consignmentImpact.consignmentId));
           consignment.receleError = flowWithError || consignment.receleError;
-        }        
+        }
       }
       );
     }
@@ -802,7 +802,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeAutorizationOrLevelImpact(data: any, type: any) {
-    this.consignmentReport.changeAutorizationOrLevelImpact(data,type,this.data, this.date);
+    this.consignmentReport.changeAutorizationOrLevelImpact(data, type, this.data, this.date);
   }
 
   openAsociationGroup(consignmentSelected) {
@@ -825,23 +825,23 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.model.UpdateRealDate = data.updateRealDate;
     this.statusCauseValue = isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
     this.dateChangeValue = new Date().getTime();
-    this.timeValid(this.dateChangeValue , new Date(this.model.UpdateDate));
+    this.timeValid(this.dateChangeValue, new Date(this.model.UpdateDate));
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
   }
 
-  changeDate(event){
+  changeDate(event) {
     this.model.UpdateDate = this.updateDateService;
-    if(!isNullOrUndefined(this.model.UpdateDate) && this.model.UpdateDate != ''){
-      this.timeValid(event,new Date(this.model.UpdateDate));
+    if (!isNullOrUndefined(this.model.UpdateDate) && this.model.UpdateDate != '') {
+      this.timeValid(event, new Date(this.model.UpdateDate));
     }
   }
 
-  timeValid(dateField,updateDate){
-    if(dateField > updateDate){
+  timeValid(dateField, updateDate) {
+    if (dateField > updateDate) {
       this.model.UpdateDate = this.utils.convertDateFormatServer(dateField);
-      return this.messageError=false;    
-    }else{
-      return this.messageError=true;
+      return this.messageError = false;
+    } else {
+      return this.messageError = true;
     }
   }
 
@@ -991,9 +991,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.CauseStatusChangeId = environment.defaultCauseConsingment;
         updatedData.StatusChangeDate = this.model.StatusChangeDate;
         updatedData.StatusChangeObservation = this.model.StatusChangeObservation;
-      }else{
-          updatedData.NewStatusId = this.model.ActualStatusId;
-          updatedData.CauseStatusChangeId = environment.defaultCauseConsingment;
+      } else {
+        updatedData.NewStatusId = this.model.ActualStatusId;
+        updatedData.CauseStatusChangeId = environment.defaultCauseConsingment;
       }
     } else {
       updatedData.removeRealStartDate = true;
@@ -1026,7 +1026,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.CauseStatusChangeId = environment.defaultCauseConsingment;
         updatedData.StatusChangeDate = this.model.StatusChangeDate;
         updatedData.StatusChangeObservation = this.model.StatusChangeObservation;
-      }else{
+      } else {
         updatedData.NewStatusId = this.model.ActualStatusId;
         updatedData.CauseStatusChangeId = environment.defaultCauseConsingment;
       }
@@ -1222,7 +1222,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   // Busqueda de consignaciones a partir de los filtros seleccionados
-  searchConsignments(filterByState: boolean = false) {   
+  searchConsignments(filterByState: boolean = false) {
     this.loadingScreenService.startLoading();
     this.TempFilter();
     this.maneuversService.get(this.consigmentsFilter)
@@ -1232,10 +1232,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data = this.changeData === true ? this.afectationOcult(data) : data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
-        if(!isNullOrUndefined(this.grid)) {
+        if (!isNullOrUndefined(this.grid)) {
           this.grid.searchSettings.key = '';
           this.grid.clearFiltering();
-          if(!isNullOrUndefined(this.grid.renderModule)) {this.grid.refresh()}
+          if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         }
         this.results = this.data.length;
         this.getReceleConsignmet();
@@ -1259,7 +1259,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.grid.searchSettings.key = '';
         this.grid.clearFiltering();
         this.results = this.data.length;
-        if(!isNullOrUndefined(this.grid.renderModule)) {this.grid.refresh()}
+        if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1447,9 +1447,96 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.removeRealStartDate = undefined;
   }
 
-/* istanbul ignore next */
-  exportExcel() {    
+  /* istanbul ignore next */
+  exportExcel() {
     this.grid.excelExport();
+  }
+
+  exportQueryToExcel() {
+
+    this.getDataToExcelExport(this.data)
+      .then((dataExportObject: any) => {
+
+        const wb = XLSX.utils.book_new();
+        const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportObject.dataToExport);
+
+        ws["!cols"] = dataExportObject.colsLength;
+        XLSX.utils.book_append_sheet(wb, ws, 'Consignaciones');
+        XLSX.writeFile(wb, 'Consignaciones.xlsx');
+      })
+      .catch((error) => {
+        console.error('error in method getDataToExcelExport', error);
+      });
+  }
+
+  getDataToExcelExport(dataExportSort) {
+    return new Promise((resolve) => {
+      let dataToExport: Array<any> = [];
+      let colsLength: Array<any> = [];
+      let colsWidth = {
+        'Código': { width: 0, type: null },
+        'Sub Área': { width: 0, type: null },
+        'Tipo': { width: 0, type: null },
+        'Elemento': { width: 0, type: null },
+        'Agente': { width: 0, type: null },
+        'Fecha Inicio': { width: 0, type: 'd' },
+        'Fecha Fin': { width: 0, type: 'd' },
+        'Fecha Inicio Real': { width: 0, type: 'd' },
+        'Fecha Fin Real': { width: 0, type: 'd' },
+        'Autorización': { width: 0, type: null },
+        'Impacto Operativo': { width: 0, type: null },
+        'Recele': { width: 0, type: null },
+        'Grupo': { width: 0, type: null },
+        'Estado': { width: 0, type: null },
+        'Secuencia': { width: 0, type: null },
+      };
+
+      dataExportSort.forEach((maneuver: any, index: number) => {
+        console.log(maneuver);
+        console.log(maneuver.actualStatusId);
+        dataToExport.push({
+          'Código': this.setColumnWidth(colsWidth, 'Código', maneuver.consecutive),
+          'Sub Área': this.setColumnWidth(colsWidth, 'Sub Área', maneuver.element.subareaName),
+          'Tipo': this.setColumnWidth(colsWidth, 'Tipo', maneuver.element.typeId),
+          'Elemento': this.setColumnWidth(colsWidth, 'Elemento', maneuver.element.name),
+          'Agente': this.setColumnWidth(colsWidth, 'Agente', maneuver.element.companyShortName),
+          'Fecha Inicio': this.setColumnWidth(colsWidth, 'Fecha Inicio', maneuver.scheduledStartDate ? this.utils.convertDateddMMyyyy(maneuver.scheduledStartDate) : null),
+          'Fecha Fin': this.setColumnWidth(colsWidth, 'Fecha Fin', maneuver.scheduledStartDate ? this.utils.convertDateddMMyyyy(maneuver.scheduledEndDate) : null),
+          'Fecha Inicio Real': this.setColumnWidth(colsWidth, 'Fecha Inicio Real', maneuver.realStartDate ? this.utils.convertDateddMMyyyy(maneuver.realStartDate) : null),
+          'Fecha Fin Real': this.setColumnWidth(colsWidth, 'Fecha Fin Real', maneuver.realEndDate ? this.utils.convertDateddMMyyyy(maneuver.realEndDate) : null),
+          'Autorización': this.setColumnWidth(colsWidth, 'Autorización', maneuver.consignmentImpact.hasAuthorization),
+          'Impacto Operativo': this.setColumnWidth(colsWidth, 'Impacto Operativo', maneuver.consignmentImpact.hasOperativeImpact),
+          'Recele': this.setColumnWidth(colsWidth, 'Recele', maneuver.consignmentImpact.receleConsecutiveByDate),
+          'Grupo': this.setColumnWidth(colsWidth, 'Grupo', maneuver.flowConsignmentGroup.groupNumber),
+          'Estado': this.setColumnWidth(colsWidth, 'Estado', maneuver.actualStatusId),
+          'Secuencia': this.setColumnWidth(colsWidth, 'Secuencia', maneuver.param)
+        });
+      });
+
+      Object.keys(colsWidth).forEach(key => {
+        colsLength.push({ wch: colsWidth[key].width + 2 });
+      })
+
+      resolve({ "dataToExport": dataToExport, "colsLength": colsLength });
+    });
+
+  }
+
+  setColumnWidth(columns: any, columnId: string, valueToValidate: any) {
+
+    columns = isNullOrUndefined(columns) ? {} : columns;
+
+    if (!(columns[columnId].width > 0)) {
+      columns[columnId].width = columnId.length;
+    }
+
+    if (!isNullOrUndefined(valueToValidate)) {
+      if (valueToValidate.toString().length > columns[columnId].width) {
+        columns[columnId].width = valueToValidate.toString().length;
+      }
+    }
+
+    return valueToValidate;
   }
 
   changeChevron() {
@@ -1539,7 +1626,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const DayWeek = new Array('Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado');
     const day = DayWeek[date.getDay()];
     const numbers = /(\d+)/g;
-    let weekNow = day != 'Domingo' ? this.calcularSemana(date) : String(Number(this.calcularSemana(date))-1);
+    let weekNow = day != 'Domingo' ? this.calcularSemana(date) : String(Number(this.calcularSemana(date)) - 1);
     const numberWeek = file.name.match(numbers);
     const reader = new FileReader();
     let fileSelect;
@@ -1566,7 +1653,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.messageNotification = 'Se produjo un error en la lectura del archivo.';
           this.onFileRemove();
         }
-      }else {
+      } else {
         this.loadingScreenService.stopLoading();
         this.modalNotification.show();
         this.messageNotification = 'El archivo seleccionado no corresponde a la semana actual o al día actual.';
@@ -1700,7 +1787,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     this.flow.consignmentId = data.id;
     this.flow.startDate = this.getLowerDate(consignmentGroup);
-    this.flow.endDate =  moment(this.flow.startDate).add(5,'m').format('MM/DD/YYYY HH:mm:ss');
+    this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
     this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
@@ -1784,21 +1871,21 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let consignmentUpdate = this.data.find(consignmentItem => consignmentItem.consecutive == updatedConsignment.Consecutive);
     let maneuversConsignment: boolean;
     let errorInUpdateConsingment: number;
-    if(updatedConsignment.NewStatusId == environment.consignmentState.executed) {
-      let affectationsIniciated =  consignmentUpdate.affectations.some(affectationItem => !isNullOrUndefined(affectationItem.realStartDate) && isNullOrUndefined(affectationItem.realEndDate));
+    if (updatedConsignment.NewStatusId == environment.consignmentState.executed) {
+      let affectationsIniciated = consignmentUpdate.affectations.some(affectationItem => !isNullOrUndefined(affectationItem.realStartDate) && isNullOrUndefined(affectationItem.realEndDate));
       maneuversConsignment = consignmentUpdate.flows.some(flowItem => (flowItem.flowStatusId == environment.approved) || (flowItem.flowStatusId == environment.inaction));
-      errorInUpdateConsingment = affectationsIniciated ? 1 : isNullOrUndefined(consignmentUpdate.realEndDate) && isNullOrUndefined(updatedConsignment.RealEndDate) ? 2 : 
+      errorInUpdateConsingment = affectationsIniciated ? 1 : isNullOrUndefined(consignmentUpdate.realEndDate) && isNullOrUndefined(updatedConsignment.RealEndDate) ? 2 :
         maneuversConsignment && isNullOrUndefined(updatedConsignment.RealEndDate) ? 3 : maneuversConsignment && !isNullOrUndefined(updatedConsignment.RealEndDate) ? 4 : 0;
-    }else if(updatedConsignment.NewStatusId == environment.consignmentState.cancelled || updatedConsignment.NewStatusId == environment.consignmentState.reprogrammed) {
-      let statusConsignment = (consignmentUpdate.actualStatusId == environment.consignmentState.inExecution) || 
-        (consignmentUpdate.actualStatusId == environment.consignmentState.inExecutionSuspended) || 
-          (consignmentUpdate.actualStatusId == environment.consignmentState.executed);
+    } else if (updatedConsignment.NewStatusId == environment.consignmentState.cancelled || updatedConsignment.NewStatusId == environment.consignmentState.reprogrammed) {
+      let statusConsignment = (consignmentUpdate.actualStatusId == environment.consignmentState.inExecution) ||
+        (consignmentUpdate.actualStatusId == environment.consignmentState.inExecutionSuspended) ||
+        (consignmentUpdate.actualStatusId == environment.consignmentState.executed);
 
       maneuversConsignment = consignmentUpdate.flows.some(flowItem => (flowItem.flowStatusId == environment.inaction) || (flowItem.flowStatusId == environment.finished) || (flowItem.flowStatusId == environment.validated));
       errorInUpdateConsingment = statusConsignment ? 5 : maneuversConsignment ? 6 : 0;
     }
 
-    if(!isNullOrUndefined(errorInUpdateConsingment) && errorInUpdateConsingment != 0) {
+    if (!isNullOrUndefined(errorInUpdateConsingment) && errorInUpdateConsingment != 0) {
       this.hideModals();
       this.errorMessageWhenChangeState(errorInUpdateConsingment);
       changeStatusConsignment = false;
@@ -1808,7 +1895,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   errorMessageWhenChangeState(numberMessage) {
     let message = '';
-    switch(numberMessage) {
+    switch (numberMessage) {
       case 1:
         message = 'No es posible actualizar el estado de la consignación porque existen afectaciones sin finalizar.';
         break;
@@ -1827,10 +1914,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       case 6:
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado en ejecución, finalizada o validada.'
         break;
+    }
+    this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(message));
   }
-  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(message));
-  }
-  
+
   public sortComparer = (reference: number, comparer: number) => {
     return this.utils.sortComparer(reference, comparer, this.action);
   }

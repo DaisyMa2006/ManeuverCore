@@ -17,7 +17,6 @@
                         <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='actionsGrid'
                             [allowTextWrap]='true' [allowFiltering]="true"  [filterSettings]='filterSettings' height='400'>
                             <e-columns>
-                                <!-- <e-column field='id' headerText='Id' [visible]="false" [filter]='filter'></e-column> -->
                                 <e-column field='scheduledStartDate' headerText='Fecha Promagramada' width='80' [filter]='filter'></e-column>
                                 <e-column field='actionName' headerText='Acción' width='80' [filter]='filter'></e-column>
                                 <e-column field='elementName' headerText='Elemento' width='80' [filter]='filter'></e-column>

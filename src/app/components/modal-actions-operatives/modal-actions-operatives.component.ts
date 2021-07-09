@@ -74,7 +74,7 @@ export class ModalActionsOperativesComponent implements OnInit {
     if(event == 'save') {
       this.newActionsOperatives.emit(this.actionsOperatives);
     }else {
-      this.newActionsOperatives.emit(undefined);
+      this.newActionsOperatives.emit();
     }
   }
 
