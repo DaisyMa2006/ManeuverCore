@@ -193,4 +193,20 @@ export default class CreateTypicalFlowsUtil {
         action.errorData.numberAction = undefined
         return action;
     }
+
+    checkCompletedField(actions): Promise<any> {
+        return new Promise((resolve, reject) => {
+            actions.forEach((action) => {
+                if (!action.deleted) {
+                    if (action.actionTypeId == null || action.elementId == null) {
+                        action.completed = false;
+                        reject(action.index);
+                    }else {
+                        action.completed = true;
+                    }
+                }
+            });
+            resolve(true);
+        });
+    }
 }

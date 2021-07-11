@@ -475,6 +475,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
           this.action.instructionTimeChecked = this.action.instructionTime != null ? true : this.action.instructionTimeChecked;
           this.action.confirmationTime = this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c || this.action.actionTypeId == this.verification_action ? this.occurrenceTime : null;
+          this.action.confirmationTimeChecked = !isNullOrUndefined(this.action.confirmationTime);
           if (this.action.withPriorAuthorization && this.action.actionTypeId != this.verification_action && (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms)) {
             this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;

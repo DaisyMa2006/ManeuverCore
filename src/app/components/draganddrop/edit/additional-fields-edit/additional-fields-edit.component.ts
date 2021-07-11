@@ -726,7 +726,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             if(event.itemData == null){return} 
             this.action.causeOrigin = cause.description
             this.setValueText(cause.description, "Origen")
-            if ((event.itemData.value == environment.type_values.riesgoVidaHumana.description) || (event.itemData.value == environment.type_values.catastrofeNatural.description)) {
+            if ((event.itemData.value == environment.type_values.riesgoVidaHumana.description) || (event.itemData.value == environment.type_values.catastrofeNatural.description || this.action.causeOrigin == environment.type_values.ActoTerrorismo.description)) {
               this.copyActionList = this.additionalFieldsUtils.showDocumentFiled(this.copyActionList, this.originalActionList);
             }
             else {

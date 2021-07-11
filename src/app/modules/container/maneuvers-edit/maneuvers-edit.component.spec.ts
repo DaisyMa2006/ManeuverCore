@@ -349,7 +349,14 @@ describe('ManeuversEditComponent', () => {
     component.elements = elements.loadElements();
     component.flow = flows.loadFlowTypicalMock();
     component.elementId = 'Beq0376';
-    component.actions = flows.loadFlowTypicalMock().actions;
+    component.actions = flows.loadFlowTypicalMock().actions.slice();
+    component.actions = component.actions.map(action => {
+      action.transitions = [{id: '1'}];
+      return action;
+    });
+    const childComponent = jasmine.createSpyObj('$draggableEdit', ['currentElements']);
+    component.$draggableEdit = childComponent;
+    component.$draggableEdit.actions = component.actions;
     component.updateTypicalFlow();
     expect(component.changeFlow).toEqual(true);
   });
