@@ -61,7 +61,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('modalNotification', {static: false}) public modalNotification: DialogComponent;
   @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
   @ViewChild('file', {static: false}) file: ElementRef;
-  @ViewChild('grid', {static: false}) public grid: GridComponent;
+  @ViewChild('grid', {static: true}) public grid: GridComponent;
   @ViewChild('childtemplateStartDate', {static: false}) public childtemplateStartDate: any;
   @ViewChild('childtemplateEndDate', {static: false}) public childtemplateEndDate: any;
   @ViewChild('childtemplateFlag', {static: false}) public childtemplateFlag: any;
