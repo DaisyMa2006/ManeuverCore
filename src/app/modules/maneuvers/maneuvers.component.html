@@ -245,7 +245,6 @@
                             <ng-template #template let-data>
                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
                                     class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1)">
-                                    {{data.consignmentImpact.lockedAuthorization}}
                                     <em [ngClass]="!data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
                                         class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                 </span>
@@ -262,7 +261,6 @@
                             <ng-template #template let-data>
                                 <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
                                     <div class="ponter" (click)="changeAutorizationOrLevelImpact(data, 2)">
-                                        {{data.consignmentImpact.operativeImpact}}
                                         <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
                                             class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                     </div>
