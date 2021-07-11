@@ -61,10 +61,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
   @ViewChild('file', {static: false}) file: ElementRef;
   @ViewChild('grid', {static: false}) public grid: GridComponent;
-  @ViewChild('childtemplateStartDate', {static: false}) public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate', {static: false}) public childtemplateEndDate: any;
-  @ViewChild('childtemplateFlag', {static: false}) public childtemplateFlag: any;
-  @ViewChild('childtemplateFlagEnd', {static: false}) public childtemplateFlagEnd: any;
+  @ViewChild('childtemplateStartDate', {static: true}) public childtemplateStartDate: any;
+  @ViewChild('childtemplateEndDate', {static: true}) public childtemplateEndDate: any;
+  @ViewChild('childtemplateFlag', {static: true}) public childtemplateFlag: any;
+  @ViewChild('childtemplateFlagEnd', {static: true}) public childtemplateFlagEnd: any;
   @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
   @ViewChild('multiselect', {static: false})
