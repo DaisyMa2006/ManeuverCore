@@ -4,7 +4,7 @@
         [ngClass]="((((validated.MANEUVER_AGREGAR_ACCIONES || (validated.MANEUVER_AGREGAR_ACCIONES_AGENTE && (flowStatus == statusCompare))) && isEditing) || typePanel == 'typicalsFlows') && (matrices!=undefined && matrices!='') && (elements != undefined && elements != null && elements.length > 0)) ? '' : 'disable-actions'">
         <ul class="list-group list-group-horizontal-lg ulPadding">
             <div class="chipModify hover" *ngFor="let actionGrop of actionGroupSelected; let posicion=index"
-                [ngClass]="{'active' : posicion === numberActionSelected}" (mouseover)='mouseOverActions(posicion)'
+                [ngClass]="[(posicion === numberActionSelected ? 'active' : ''), (actionGrop.id == verificationAction && selectedElements.length == 0 ? 'disable-actions' : '')]" (mouseover)='mouseOverActions(posicion)'
                 (mouseout)='mouseOutActions()'>
                 <li class="list-group-item" [ngClass]="{'active' : posicion === numberActionSelected}"
                     (click)="createActionWithDiferentElements(actionGrop.typeId, actionGrop.id)">
@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="row scroll-actions p-relative"
-            *ngIf="elements != undefined && elements != null && elements.length > 0">
+            *ngIf="elements != undefined && elements != null && elements.length > 0 && allElements != undefined && allElements != null && allElements.length > 0">
             <div class="col"
                 [ngClass]="(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing|| blockComponent || checkValidationTime)?'':'disabledAll'))">
                 <div cdkDropList #actionsedit="cdkDropList" [cdkDropListData]="actions"
@@ -65,7 +65,7 @@
                             [matrixDetailedCausesSystems]="matrixDetailedCausesSystems" [flowStatus]="flowStatus"
                             [additionalFieldsArray]="additionalField" [blockComponent]="blockComponent"
                             [hiddenActionFilter]="hiddenActionFilter" [checkValidationTime]="checkValidationTime"
-                            [validated]="validated" [typePanel]="typePanel"
+                            [validated]="validated" [typePanel]="typePanel" [allElementsInDb]="allElements"
                             (changeStartDate)="valueChangeStartDate($event,i)"
                             (changeElement)="valueChangeElement($event,i)"
                             (changeTransition)="valueChangeTransition($event,i)" (onDeleteAction)="deleteAction($event)"
@@ -80,7 +80,8 @@
                             (restoredAction)="restoredAction($event)" (changeContentEmit)="valueChangeContentEmit()"
                             (changeAvailability)="onChangeAvailability()"
                             (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
-                            (openModalVerificationNoteEvent)="openModalVerificationNote($event)">
+                            (openModalVerificationNoteEvent)="openModalVerificationNote($event)"
+                            (updateCneZone)="updateCneZoneEvent($event)">
                         </draggable-content-edit>
                     </div>
                 </div>
@@ -187,3 +188,4 @@
 <locked-edit #actionLocked [actions]="actions" [elements]='allElements'></locked-edit>
 <additional-fields-consignment (addConsignmentAdditionalFields)="addConsignmentAdditionalFieldsEvent($event)"></additional-fields-consignment>
 <additional-fields-settled (addSettledNumberOfAdditionalFields)="addSettledNumberOfAdditionalFieldsEvent($event)"></additional-fields-settled>
+<additional-fields-unavailability (addActionAdditionalFields)="addActionAdditionalFieldsEvent($event)"></additional-fields-unavailability>

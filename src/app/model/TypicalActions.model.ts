@@ -15,7 +15,7 @@ export class TypicalsActionsModel extends Deserializable {
     causeStatusId: string;
     consignmentId: string;
     causeChangeAvailabilityId: string;
-    newAvailability: number;
+    newAvailability: number = 0;
     elementCausingId: string;
     causeSuspendedExecutionId: string;
     fileDocumentNumber: string;

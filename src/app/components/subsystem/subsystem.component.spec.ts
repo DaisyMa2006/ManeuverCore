@@ -39,6 +39,7 @@ describe('SubsystemComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(SubsystemComponent);
     component = fixture.componentInstance;
+    component.element = {id: 'Aso2110'};
     elementsService = TestBed.get(ElementsService);
     fixture.detectChanges();
   });
@@ -87,9 +88,9 @@ describe('SubsystemComponent', () => {
     const promise = Promise.reject(false)
     spyOn(component['sioAlert'],'userMessages')
     component.getSubsystemsByElementId('test');
-    spyOn(elementsService,'getSubsystems').and.returnValue(promise => {
+    spyOn(elementsService,'getSubsystems').and.returnValue(Promise.resolve(() => {
       expect(component['sioAlert'].userMessages).toHaveBeenCalled()
-    })
+    }));
   })
 
   it('Should test listSubsystemElements', () => {

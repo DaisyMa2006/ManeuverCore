@@ -56,4 +56,8 @@ export class FlowServiceMock {
     let flowDashboardMock = new DashboardMocks();
     return Promise.resolve(flowDashboardMock.loadFlowMock());
   }
+
+  setUserEditing(userEditing: any): Promise<any> {
+    return Promise.resolve("ok");
+  }
 }

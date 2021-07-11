@@ -16,6 +16,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Input() elementsType: any;
   @Input() clone: any;
   @Input() elements: Array<any>;
+  @Input() allElementsInDb: Array<any>;
   @Input() systemsInDb: Array<any>;
   @Input() validated: any;
   @Input() consignmentsList;
@@ -50,8 +51,8 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Output() changeAvailability = new EventEmitter();
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalVerificationNoteEvent = new EventEmitter();
-
   @Output() additionalFieldsEmit = new EventEmitter();
+  @Output() updateCneZone = new EventEmitter();
 
   @ViewChild(DraggableContentBodyEditComponent, {static: false}) $body: DraggableContentBodyEditComponent;
 
@@ -180,5 +181,9 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   openModalVerificationNote(action) {
     this.openModalVerificationNoteEvent.emit(action);
+  }
+
+  updateCneZoneEvent(action) {
+    this.updateCneZone.emit(action);
   }
 }

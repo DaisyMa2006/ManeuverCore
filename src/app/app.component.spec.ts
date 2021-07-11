@@ -26,6 +26,7 @@ import { ElementActionTypeControllerServiceMock } from '@mocks/servicesMock/elem
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { AditionalFieldControllerServiceMock } from '@mocks/servicesMock/aditionalFieldControllerServiceMock';
+import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 class TranslateServiceHub{
   setDefaultLang(lang: string){
     return lang;
@@ -56,7 +57,8 @@ describe('AppComponent', () => {
         {provide: ElementActionTypeControllerService,useClass:ElementActionTypeControllerServiceMock},     
         {provide: ElementControllerService,useClass:ElementControllerServiceMock},  
         SessionStorageService,
-        DragManeuverServiceEvent
+        DragManeuverServiceEvent,
+        IndexedDbServiceEvent
       ],
       schemas: [
         NO_ERRORS_SCHEMA,

@@ -43,6 +43,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() detailedCausesActived: Array<TypeDependency>;
   @Input() detailedCauses: Array<any>;
   @Input() elements: Array<any> = [];
+  @Input() allElementsInDb: Array<any>;
   @Input() additionalFieldsArray;
   @Input() equiposCausantes;
   @Input() causesActivedByPanel;
@@ -54,17 +55,18 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
-  @Output() private changeInstructionTime = new EventEmitter();
-  @Output() private changeOccurrenceTime = new EventEmitter();
-  @Output() private changeConfirmationTime = new EventEmitter();
-  @Output() private changeErrorTime = new EventEmitter();
-  @Output() private cleanErrorTime = new EventEmitter();
+  @Output() changeInstructionTime = new EventEmitter();
+  @Output() changeOccurrenceTime = new EventEmitter();
+  @Output() changeConfirmationTime = new EventEmitter();
+  @Output() changeErrorTime = new EventEmitter();
+  @Output() cleanErrorTime = new EventEmitter();
   @Output() additionalFieldsDataEmit = new EventEmitter();
   @Output() changeStartDate = new EventEmitter();
   @Output() restoredAction = new EventEmitter();
   @Output() changeAvailability = new EventEmitter();
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalVerificationNoteEvent = new EventEmitter();
+  @Output() updateCneZone = new EventEmitter();
 
   @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
   @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
@@ -416,69 +418,83 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   instructionTimeEvent() {
-    if (this.actions[this.action.index - 1] != undefined)
-      this.confirmationTime = this.actions[this.action.index - 1].confirmationTime != null ? this.actions[this.action.index - 1].confirmationTime : '0';
-    else
-      this.confirmationTime = '0';
-
-    this.instructionTime = this.instructionTime == undefined ? this.utils.convertDate(new Date()) :  this.instructionTime;
+    this.instructionTime = this.instructionTime == undefined ? this.utils.convertDate(new Date()) : this.instructionTime;
     this.instructionTime = this.utils.convertDateFormatServer(this.instructionTime);
-    this.confirmationTime = this.confirmationTime != '0' ? this.utils.convertDateFormatServer(this.confirmationTime) : this.confirmationTime;
-
-    if (this.instructionTime != undefined || this.hasPermission(environment.permissions.MANEUVER_TIEMPO_INSTRUCCION)) {
-      if (Date.parse(this.instructionTime) >= Date.parse(this.confirmationTime)) {
-        this.action.instructionTime = this.instructionTime;
-        if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
-          this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
-            this.action.statusTypeId = environment.type_values.statusEnEjecucionAction; 
-        }
-        this.cleanErrorTime.emit(true);
-        this.changeInstructionTime.emit(this.action);
-      }
+    if(!this.checkValidationTime) {
+      if (this.actions[this.action.index - 1] != undefined)
+        this.confirmationTime = this.actions[this.action.index - 1].confirmationTime != null ? this.actions[this.action.index - 1].confirmationTime : '0';
       else
-        this.changeErrorTime.emit({ text: 'La hora de instrucción debe ser mayor o igual a la de confirmacion', type: 3 })
+        this.confirmationTime = '0';
+  
+      this.confirmationTime = this.confirmationTime != '0' ? this.utils.convertDateFormatServer(this.confirmationTime) : this.confirmationTime;
+  
+      if (this.instructionTime != undefined || this.hasPermission(environment.permissions.MANEUVER_TIEMPO_INSTRUCCION)) {
+        if (Date.parse(this.instructionTime) >= Date.parse(this.confirmationTime)) {
+          this.action.instructionTime = this.instructionTime;
+          if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
+            this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
+              this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+          }
+          this.cleanErrorTime.emit(true);
+          this.changeInstructionTime.emit({action: this.action, instructionTimeChecked: false});
+        }
+        else
+          this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser mayor o igual a la de confirmación de la acción anterior.', type: 3 })
+      }
+    }else {
+      this.changeInstructionTime.emit({action: this.action, dateTimeSelected: this.instructionTime, instructionTimeChecked: false});
     }
   }
 
   instructionTimeChecked() {
-    this.action.instructionTimeChecked = true;
-    this.changeInstructionTime.emit(this.action);
+    if(this.checkValidationTime) {
+      this.changeInstructionTime.emit({action: this.action, instructionTimeChecked: true})
+    }else {
+      this.action.instructionTimeChecked = true;
+      this.changeInstructionTime.emit({action: this.action, instructionTimeChecked: false});
+    }
   }
 
   ocurrenceTimeChecked() {
     this.instructionTime = this.action.instructionTime != null ? this.action.instructionTime : '0';
-    if (this.actions[this.action.index - 1] != undefined)
-      this.confirmationTime = this.actions[this.action.index - 1].confirmationTime != null ? this.actions[this.action.index - 1].confirmationTime : this.utils.convertDate(new Date());
-    else
-      this.confirmationTime = '0';
-
+    this.instructionTime = this.instructionTime != '0' ? this.utils.convertDateFormatServer(this.instructionTime) : this.instructionTime;
     this.occurrenceTime = this.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(this.occurrenceTime);
     this.occurrenceTime = this.utils.convertDateFormatServer(this.occurrenceTime);
-    this.instructionTime = this.instructionTime != '0' ? this.utils.convertDateFormatServer(this.instructionTime) : this.instructionTime;
-    this.confirmationTime = this.confirmationTime != '0' ? this.utils.convertDateFormatServer(this.confirmationTime) : this.confirmationTime;
-    if (Date.parse(this.occurrenceTime) >= Date.parse(this.confirmationTime)) {
-      if (Date.parse(this.occurrenceTime) >= Date.parse(this.instructionTime)) {
-        this.action.occurrenceTimeChecked = true;
-        this.action.occurrenceTime = this.occurrenceTime;
-        this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
-        this.action.instructionTimeChecked = this.action.instructionTime != null ? true : this.action.instructionTimeChecked;
-        this.action.confirmationTime = this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c ? this.occurrenceTime : null;
-        if (this.action.withPriorAuthorization && this.action.actionTypeId != this.verification_action && (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
-          this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms)) {
-          this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+    if (Date.parse(this.occurrenceTime) >= Date.parse(this.instructionTime)) {
+      if(!this.checkValidationTime) {
+
+        if (this.actions[this.action.index - 1] != undefined)
+          this.confirmationTime = this.actions[this.action.index - 1].confirmationTime != null ? this.actions[this.action.index - 1].confirmationTime : this.utils.convertDate(new Date());
+        else
+          this.confirmationTime = '0';
+    
+        this.confirmationTime = this.confirmationTime != '0' ? this.utils.convertDateFormatServer(this.confirmationTime) : this.confirmationTime;
+        if (Date.parse(this.occurrenceTime) >= Date.parse(this.confirmationTime)) {
+          this.action.occurrenceTimeChecked = true;
+          this.action.occurrenceTime = this.occurrenceTime;
+          this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
+          this.action.instructionTimeChecked = this.action.instructionTime != null ? true : this.action.instructionTimeChecked;
+          this.action.confirmationTime = this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c || this.action.actionTypeId == this.verification_action ? this.occurrenceTime : null;
+          this.action.confirmationTimeChecked = !isNullOrUndefined(this.action.confirmationTime);
+          if (this.action.withPriorAuthorization && this.action.actionTypeId != this.verification_action && (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
+            this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms)) {
+            this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+          }
+          if (this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c || this.action.actionTypeId == this.verification_action) { this.action.statusTypeId = environment.type_values.statusEjecutadaAction; }
+          this.cleanErrorTime.emit(true);
+          this.validateInstructionTimeVisible();
+          let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+          this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
+          this.changeOccurrenceTime.emit({action: this.action});
         }
-        if (this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c || this.action.actionTypeId == this.verification_action) { this.action.statusTypeId = environment.type_values.statusEjecutadaAction; }
-        this.cleanErrorTime.emit(true);
-        this.validateInstructionTimeVisible();
-        let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
-        this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
-        this.changeOccurrenceTime.emit(this.action);
+        else
+          this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor o igual a la de confirmación de la acción anterior.', type: 3 })
+      }else {
+          this.changeOccurrenceTime.emit({action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false});
       }
-      else
-        this.changeErrorTime.emit({ text: 'La hora de ocurrencia debe ser mayor o igual a la de instrucción', type: 3 })
+    }else {
+      this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.', type: 3 })
     }
-    else
-      this.changeErrorTime.emit({ text: 'La hora de ocurrencia debe ser mayor o igual a la de confirmación', type: 3 })
   }
 
   confirmationTimeChecked() {
@@ -486,25 +502,37 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.confirmationTime = this.action.confirmationTime == null ? this.utils.convertDateFormatServer(this.confirmationTime) : this.action.confirmationTime;
     this.instructionTime = this.action.instructionTime == null ? '0' : this.action.instructionTime;
     this.occurrenceTime = this.action.occurrenceTime == null ? '0' : this.action.occurrenceTime;
+    let confirmationTimeBedore = this.actions[this.action.index - 1] != undefined ? this.actions[this.action.index - 1].confirmationTime != null ? 
+      this.actions[this.action.index - 1].confirmationTime : '0' : '0';
+    confirmationTimeBedore = confirmationTimeBedore != '0' ? this.utils.convertDateFormatServer(confirmationTimeBedore) : confirmationTimeBedore;
+
     if (Date.parse(this.confirmationTime) >= Date.parse(this.occurrenceTime) && Date.parse(this.confirmationTime) >= Date.parse(this.instructionTime)) {
-      this.action.confirmationTimeChecked = true;
-      this.action.confirmationTime = this.action.confirmationTime == null ? this.confirmationTime : this.action.confirmationTime;
-      this.action.occurrenceTime = this.action.occurrenceTime == null ? this.confirmationTime : this.action.occurrenceTime;
-      this.action.instructionTime = this.action.instructionTime == null ? this.confirmationTime : this.action.instructionTime;
-      this.action.instructionTimeChecked = this.action.instructionTime != null ? true : this.action.instructionTimeChecked;
-      this.action.occurrenceTimeChecked = this.action.occurrenceTime != null ? true : this.action.occurrenceTimeChecked;
-      if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
-        this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
-          this.action.statusTypeId = environment.type_values.statusEjecutadaAction; 
+      if(!this.checkValidationTime) {
+        if(Date.parse(this.confirmationTime) >= Date.parse(confirmationTimeBedore)) {
+          this.action.confirmationTimeChecked = true;
+          this.action.confirmationTime = this.action.confirmationTime == null ? this.confirmationTime : this.action.confirmationTime;
+          this.action.occurrenceTime = this.action.occurrenceTime == null ? this.confirmationTime : this.action.occurrenceTime;
+          this.action.instructionTime = this.action.instructionTime == null ? this.confirmationTime : this.action.instructionTime;
+          this.action.instructionTimeChecked = this.action.instructionTime != null ? true : this.action.instructionTimeChecked;
+          this.action.occurrenceTimeChecked = this.action.occurrenceTime != null ? true : this.action.occurrenceTimeChecked;
+          if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
+            this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
+              this.action.statusTypeId = environment.type_values.statusEjecutadaAction; 
+          }
+          this.cleanErrorTime.emit(true);
+          this.validateInstructionTimeVisible();
+          let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+          this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+          this.changeConfirmationTime.emit({action: this.action});
+        }else {
+          this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser mayor o igual a la de confirmación de la acción anterior.', type: 3 })
+        }
+      }else {
+        this.changeConfirmationTime.emit({action: this.action, dateTimeSelected: this.confirmationTime, instructionTimeChecked: false});
       }
-      this.cleanErrorTime.emit(true);
-      this.validateInstructionTimeVisible();
-      let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
-      this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-      this.changeConfirmationTime.emit(this.action);
     }
     else
-      this.changeErrorTime.emit({ text: 'La hora de confirmación debe ser mayor o igual a la de ocurrencia o de instruccíon', type: 3 })
+      this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser mayor o igual a la de ocurrencia o de instruccíon.', type: 3 })
   }
 
   additionalFieldsData(event) {
@@ -581,5 +609,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     }
     this.activateComboAction = false;
     this.activateComboElement = !this.activateComboElement;
+  }
+
+  updateCneZoneEvent(action) {
+    this.updateCneZone.emit(action);
   }
 }

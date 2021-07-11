@@ -38,6 +38,10 @@ export const environment = {
       id:'c159be35-3331-4a28-801d-361f4c698509',
       description:'Catástrofe Natural'
     },
+    ActoTerrorismo:{
+      id:'e28b3e06-1615-49cf-974b-dd61cf358317',
+      description:'Actos de Terrorismo'
+    },
     riesgoVidaHumana:{
       id:'dc6c6ead-6e26-4864-9e90-a3039330057c',
       description:'Riesgo de la Vida Humana'
@@ -67,6 +71,10 @@ export const environment = {
     newAvailability: {
       description: 'Nueva Disponibilidad',
       id: 'a4eac475-bcbd-44af-9ff8-15bc5c26fa28'
+    },
+    cneZone: {
+      description: 'Zona CNE',
+      id: '1279392f-a504-4522-8301-b743035404dd'
     },
     groupActionTypical: {name: 'Acciones típicas', shortName: 'Acciones típicas', order: 0, id: undefined},
     actionsTypical: [
@@ -529,6 +537,7 @@ export const environment = {
   cancelledStatus: 'a7a2b3ab-4921-47c2-8b31-2adab78d960e',
   approved: '8ffeeb36-49d5-4345-8240-bfa85c70fc78',
   inaction: '82dd8017-f5cf-44da-af5a-bf5ea3a1decf',
+  requested: 'fcb0587e-e04a-4ee5-b7c4-de9caa2dbd35',
   finished: '224b989e-3eec-4c2b-9178-548ec15b60dd',
   validated: '6f1adb05-b5f0-4b4b-91f6-b2ecfd0e58b3',
   created: 'ac652d90-474a-49c2-ac66-70d158202f25',
@@ -544,6 +553,7 @@ export const environment = {
   creado: '47c1e6db-6432-4f07-a415-933094b8fb25',
   canceladaId: '963d6fa7-9cc8-48dd-9032-d1c4e641e5ee',
   noOperativo: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
+  operativo: '322bd6a7-ac69-46e2-8fdd-720a187af3c6',
 
   typesEvent: [
     {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
@@ -723,4 +733,7 @@ export const environment = {
     inExecution: "EnEjecucion",
     inExecutionSuspended: "Ejecucion_Suspendida"
   },
+
+  systemSTR: "Str",
+  subSystemField: 'Subsistema',
 };

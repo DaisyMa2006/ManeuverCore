@@ -416,7 +416,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
                 })
             );
           }else if(i == 1) {
-            let dataActionForConsult = { "element": flowToClone.actions[flowToClone.actions.length - 1].elementId, "date": flowToClone.actions[flowToClone.actions.length - 1].scheduledStartDate };
+            let dataActionForConsult = { "element": flowToClone.actions[flowToClone.actions.length - 1].elementId, "date": flowToClone.actions[flowToClone.actions.length - 1].scheduledStartDate, "IdAction": flowToClone.actions[flowToClone.actions.length - 1].id };
             promises.push(
               this.actionService.getLastActionsAroundByElement(dataActionForConsult)
                 .then((actionsAfterDb) => {

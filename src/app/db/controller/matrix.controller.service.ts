@@ -6,6 +6,7 @@ import { mapValues } from 'lodash';
 import { groupBy } from 'lodash';
 import { keyBy } from 'lodash';
 import { values } from 'lodash';
+import { isNullOrUndefined } from 'util';
 @Injectable()
 export class MatrixControllerService {
     db: IndexedDBAngular
@@ -19,9 +20,11 @@ export class MatrixControllerService {
     }
 
     index() {
-        this.db = this.indexedDb.db;
-        return this.db.getAll('matrix')
-            .then((matrix) => { return matrix[0] || [] }, (error) => { return [] });
+        return new Promise((resolve) => {
+            // this.db = this.indexedDb.db;
+            this.db.getAll('matrix')
+                .then((matrix) => { resolve(matrix[0] || []) }, (error) => { resolve([]) });
+        });
     }
 
     indexByCollectionIndex(index) {

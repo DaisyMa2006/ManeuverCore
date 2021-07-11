@@ -55,7 +55,7 @@ export default class CreateUtil {
         model.actionTypeId = actionModel.actionTypeId !== undefined ? actionModel.actionTypeId : null;
         model.type = actionModel.type;
         model.actionType.typeId = actionModel.type;
-        model.instructionTimeChecked = (actionModel.type === environment.ce || actionModel.type === environment.c);
+        model.instructionTimeChecked = (actionModel.type === environment.ce || actionModel.type === environment.c || actionModel.actionTypeId == environment.verification_action);
         model.confirmationTimeChecked = (actionModel.type === environment.ce || actionModel.type === environment.c);
         model.index = actionModel.index;
         if (!isNullOrUndefined(model.index)) {
@@ -297,33 +297,32 @@ export default class CreateUtil {
     }
 
     checkTransitionFirstAction(actions, action, matrices, validateWithAfterAction?) {
-            for (let i = 0; i <= actions.length - 1; i++) {
-                if (actions[i].actionId != action.id && actions[i].actionId != null) {
-                    let matrixAction = matrices.find(matrix => matrix.id == actions[i].matrixId);
-                    let findActionInMatrix = matrixAction.matrix.find(actionFind => actionFind.typeOriginId === action.actionTypeId || actionFind.typeTargetId === action.actionTypeId);
-                    if(!isNullOrUndefined(findActionInMatrix)) {
-                        let previousAction = !isNullOrUndefined(validateWithAfterAction) ? action : actions[i].action;
-                        let actionCheck = !isNullOrUndefined(validateWithAfterAction) ? actions[i].action : action;
-                        // if(!this.validateTrasitionInMatrix(actions[i].action, action, matrixAction.matrix)) {
-                        if(!this.validateTrasitionInMatrix(previousAction, actionCheck, matrixAction.matrix)) {
-                            action.error = true;
-                            action.errorIndex = i;
-                            action.errorType = 1;
-                            action = this.setErrorDataInAction(action);
-                            action.errorData.idActionDB = actions[i].actionId;
-                            return action;
-                        }else {
-                            action.error = false;
-                            action.errorIndex = undefined;
-                            action.errorType = null;
-                            action = this.clearErrorDataInAction(action);
-                        }
+        actions.forEach((actionDb, indexActionDb) => { 
+            if (actionDb.actionId != action.id && actionDb.actionId != null) {
+                let matrixAction = matrices.find(matrix => matrix.id == actionDb.matrixId);
+                let findActionInMatrix = matrixAction.matrix.find(actionFind => actionFind.typeOriginId === action.actionTypeId || actionFind.typeTargetId === action.actionTypeId);
+                if(!isNullOrUndefined(findActionInMatrix)) {
+                    let previousAction = !isNullOrUndefined(validateWithAfterAction) ? action : actionDb.action;
+                    let actionCheck = !isNullOrUndefined(validateWithAfterAction) ? actionDb.action : action;
+                    if(!this.validateTrasitionInMatrix(previousAction, actionCheck, matrixAction.matrix)) {
+                        action.error = true;
+                        action.errorIndex = indexActionDb;
+                        action.errorType = 1;
+                        action = this.setErrorDataInAction(action);
+                        action.errorData.idActionDB = actionDb.actionId;
+                        return action;
+                    }else {
+                        action.error = false;
+                        action.errorIndex = undefined;
+                        action.errorType = null;
+                        action = this.clearErrorDataInAction(action);
                     }
                 }
-                else
-                    return action;
             }
-            return action;
+            else
+                return action;
+        });
+        return action;
     }
 
     changeScheduleStartDateOtherActions(actions: Array<ActionsModel>, action: ActionsModel) {

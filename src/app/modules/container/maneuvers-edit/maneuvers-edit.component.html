@@ -96,8 +96,8 @@
         (priorAuthorizationWasClickedIndex)="priorAuthorizationActionSelected($event)" (changeActions)="valueChangeActions($event)"
         (sendActionsTimeToEdit)="receiveActionsTimeInEdit($event)" (disabledButtonSave)="disabledButtonSave($event)"
         (sendDisabledButtonSaveAddCreate)="receiveDisabledButtonSaveAdd($event)" (onChangeEndDate)="changeEndDate($event)"
-        (elementsPersistInDb)="elementsPersistInDb($event)"
-        (changeFieldsActions)="changeFieldsActions($event)">
+        (elementsPersistInDb)="elementsPersistInDb($event)" (changeFieldsActions)="changeFieldsActions($event)"
+        (updateCneZone)="updateCneZoneEvent()" (allElementsInDb)="allElementsInDbEvent($event)">
       </draggable-edit>
     </div>
   </div>
@@ -142,3 +142,4 @@
 </div>
 
 <clone-maneuver [consignmentId]="consignmentId" [dateFilter]="dateFilter" [eventId]="flow.eventId" [validated]="validated"></clone-maneuver>
+<modal-actions-operatives (newActionsOperatives) ="createActionsOperatives($event)"></modal-actions-operatives>

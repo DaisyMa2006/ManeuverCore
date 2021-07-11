@@ -34,14 +34,15 @@ import { TypeValuesService } from 'src/app/api/services/sio/type-values.service'
 import { ActivatedRoute, convertToParamMap, Router} from '@angular/router';
 import { of } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { elementsIndexDbMock, elementsMock, elementsMockClass } from '@mocks/elementsMock';
+import { elementsIndexDbMock, elementsMock, elementsMockClass, elementsOfCneZone, subSystemsMock } from '@mocks/elementsMock';
 import { EventsService } from 'src/app/api/services/sio/events.service';
 import { ElementsService } from 'src/app/api/services/sio/elements.service';
 import { statusMock } from '@mocks/statusMock';
-import { actionsMock, ErrorInDbActionsMock } from '@mocks/actionsMock';
+import { actionsMock, actionsOperativeAndNotOperative, actionsToAvailable, ErrorInDbActionsMock } from '@mocks/actionsMock';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { ActionService } from 'src/app/api/services/sio/action.service';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
@@ -61,6 +62,7 @@ describe('ManeuversEditComponent', () => {
   let service: AuthenticationService;
   let sioAlertService: SioAlertService;
   let userLogginMock = new UserMocks();
+  let actionService: ActionService;
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ ManeuversEditComponent, 
@@ -138,8 +140,8 @@ describe('ManeuversEditComponent', () => {
     spyOn(flowTypicalServices, 'getTypicalFlowById').and.returnValue(of(flows.loadFlowTypicalMock()));
     spyOn(flowTypicalServices, 'updateTypical').and.returnValue(Promise.resolve(flows.loadFlowTypicalMock()));
     eventManeuverServiceEvent =  TestBed.get(EventManeuverServiceEvent);
-    spyOn(eventManeuverServiceEvent, 'peticionOpenModalEvent').and.returnValue('test');
-    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree').and.returnValue('');
+    // spyOn(eventManeuverServiceEvent, 'peticionOpenModalEvent').and.returnValue('test');
+    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree').and.returnValue(true);
     const sectionTimesComponent = jasmine.createSpyObj('SectionTimesComponent', ['setStartDatesInEdit','changeValueDescription','consecutive','setChangeEndDate']);
     component.$sectionTimes = sectionTimesComponent;
     const dragComponent = jasmine.createSpyObj('DraggableEditComponent', ['getTransitionsByAction','valueChangeFlowStatus','changeEndDateTemplate','valueChangeScheduledStartDateFlow','valueChangeStartDate','hiddenFilter']);
@@ -347,7 +349,14 @@ describe('ManeuversEditComponent', () => {
     component.elements = elements.loadElements();
     component.flow = flows.loadFlowTypicalMock();
     component.elementId = 'Beq0376';
-    component.actions = flows.loadFlowTypicalMock().actions;
+    component.actions = flows.loadFlowTypicalMock().actions.slice();
+    component.actions = component.actions.map(action => {
+      action.transitions = [{id: '1'}];
+      return action;
+    });
+    const childComponent = jasmine.createSpyObj('$draggableEdit', ['currentElements']);
+    component.$draggableEdit = childComponent;
+    component.$draggableEdit.actions = component.actions;
     component.updateTypicalFlow();
     expect(component.changeFlow).toEqual(true);
   });
@@ -543,11 +552,11 @@ describe('ManeuversEditComponent', () => {
     expect(component.setElementsForFlowOFDb).toHaveBeenCalled();
   });
 
-  it('should call method updateFlow', () => {
+  it('should call method createNewActionsOperativeOrNotOperative', () => {
     component.typePanel = 'events';
-    spyOn(component, 'updateFlow');
+    spyOn(component, 'createNewActionsOperativeOrNotOperative');
     component.updateFlowByPanel();
-    expect(component.updateFlow).toHaveBeenCalled();
+    expect(component.createNewActionsOperativeOrNotOperative).toHaveBeenCalled();
   });
 
   it('should call method updateTypicalFlow', () => {
@@ -573,7 +582,9 @@ describe('ManeuversEditComponent', () => {
   it('should updateFlow when the status of maneuver is approved', () => {
     const childComponent = jasmine.createSpyObj('DraggableEditComponent', ['validateTransitionsWhenUpdateFlow']);
     component.$draggableEdit = childComponent;
-    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => {return Promise.resolve(actionsMock.slice())};
+    let actions = actionsMock.slice();
+    let actionsResolve = actions.map(action => {action.error = false; return action});
+    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => {return Promise.resolve(actionsResolve)};
     let flows = new FlowsMocks();
     component.flow = JSON.parse(JSON.stringify(flows.loadFlowMock()));
     component.flow.statusTypeId  = environment.approved;
@@ -586,7 +597,9 @@ describe('ManeuversEditComponent', () => {
   it('should updateFlow when the status of maneuver is inaction', () => {
     const childComponent = jasmine.createSpyObj('DraggableEditComponent', ['validateTransitionsWhenUpdateFlow']);
     component.$draggableEdit = childComponent;
-    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => {return Promise.resolve(actionsMock.slice())};
+    let actions = actionsMock.slice();
+    let actionsResolve = actions.map(action => {action.error = false; return action});
+    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => {return Promise.resolve(actionsResolve)};
     let flows = new FlowsMocks();
     component.flow = JSON.parse(JSON.stringify(flows.loadFlowMock()));
     component.flow.statusTypeId  = environment.inaction;
@@ -598,7 +611,9 @@ describe('ManeuversEditComponent', () => {
   it('should updateFlow when the status of maneuver is canceled', () => {
     const childComponent = jasmine.createSpyObj('DraggableEditComponent', ['validateTransitionsWhenUpdateFlow']);
     component.$draggableEdit = childComponent;
-    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => {return Promise.resolve(actionsMock.slice())};
+    let actions = actionsMock.slice();
+    let actionsResolve = actions.map(action => {action.error = false; return action});
+    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => {return Promise.resolve(actionsResolve)};
     let flows = new FlowsMocks();
     component.flow = JSON.parse(JSON.stringify(flows.loadFlowMock()));
     component.flow.statusTypeId  = environment.cancelledStatus;
@@ -782,5 +797,129 @@ describe('ManeuversEditComponent', () => {
     spyOn(component.$cloneManeuver, 'show');
     component.cloneManeuver();
     expect(component.$cloneManeuver.show).toHaveBeenCalled();
+  });
+
+  it('should change edit mode', () => {
+    component.flow = {userEditing: '', id: '1'}
+    component.hasPermission = function () {return true}
+    component.isEditing = true;
+    flowServices =  TestBed.get(FlowService);
+    spyOn(flowServices, 'setUserEditing').and.returnValue(Promise.resolve(true));
+    component.changeEditMode();
+    expect(flowServices.setUserEditing).toHaveBeenCalled();
+  });
+
+  it('should not change edit mode when the service return for the catch', () => {
+    component.flow = {userEditing: '', id: '1'}
+    component.hasPermission = function () {return true}
+    component.isEditing = true;
+    flowServices =  TestBed.get(FlowService);
+    spyOn(flowServices, 'setUserEditing').and.returnValue(Promise.reject({status: 500}));
+    component.changeEditMode();
+    expect(flowServices.setUserEditing).toHaveBeenCalled();
+  });
+
+  it('should not change edit mode when the service return for the catch', () => {
+    component.flow = {userEditing: 'Juan', id: '1'}
+    component.isEditing = false;
+    component.changeEditMode();
+    expect(component).toBeTruthy();
+  });
+
+  it('should updateCneZoneEvent for typicalsFlows', () => {
+    spyOn(component, 'updateTypicalFlow');
+    component.updateCneZoneEvent();
+    expect(component.updateTypicalFlow).toHaveBeenCalled();
+  });
+
+  it('should set all elements of DB', () => {
+    component.allElementsInDbEvent([{id:'1'}]);
+    expect(component.allElements.length).toBeGreaterThan(0);
+  });
+
+  it('should create new actions operative', () => {
+    component.actions = actionsToAvailable.slice();
+    const childModalActions = jasmine.createSpyObj('$createActionsOperativesModal', ['showModal']);
+    component.$createActionsOperativesModal = childModalActions;
+    component.allElements = [{
+      "id": "Bah5500",
+      "elementTypeId": "BahiaLinea",
+      "elementName": "BL HIDROMONTAÑITAS A RIOGRANDE 1 110 kV",
+      "elementCompanyName": "CELSIA COLOMBIA S.A. E.S.P.",
+      "elementCompanyShortName": "CELSIA COLOMBIA",
+      "cano": 'zona cano'
+    }];
+    spyOn(component, 'getDataForCreateActions').and.returnValue(Promise.resolve({dataForOperativeAction: [{id:'1'}], dataForNotOperativeAction: []}));
+    component.createNewActionsOperativeOrNotOperative();
+    expect(component.getDataForCreateActions).toHaveBeenCalled();
+  });
+
+  it('should create new actions operative and not operative', () => {
+    component.actions = actionsToAvailable.slice();
+    const childModalActions = jasmine.createSpyObj('$createActionsOperativesModal', ['showModal']);
+    component.$createActionsOperativesModal = childModalActions;
+    component.allElements = [{
+      "id": "Bah5500",
+      "elementTypeId": "BahiaLinea",
+      "elementName": "BL HIDROMONTAÑITAS A RIOGRANDE 1 110 kV",
+      "elementCompanyName": "CELSIA COLOMBIA S.A. E.S.P.",
+      "elementCompanyShortName": "CELSIA COLOMBIA",
+      "cano": 'zona cano'
+    }];
+    spyOn(component, 'getDataForCreateActions').and.returnValue(Promise.resolve({dataForOperativeAction: [], dataForNotOperativeAction: []}));
+    component.createNewActionsOperativeOrNotOperative();
+    expect(component.getDataForCreateActions).toHaveBeenCalled();
+  });
+
+  it('should not create new actions', () => {
+    const chilComponentHistorical = jasmine.createSpyObj('CreateActionHistoricalComponent', ['setDefaultOriginValue', 'setNewActionFromNewActionButton']);
+    component.actions = [];
+    component.createNewActionsOperativeOrNotOperative();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test getDataForCreateActions method when actionsDisponible and actionsIndisponible has actions', () => {
+    actionService =  TestBed.get(ActionService);
+    spyOn(actionService, 'filterActions').and.returnValue(Promise.resolve(actionsOperativeAndNotOperative.slice()));
+    elementsService = TestBed.get(ElementsService);
+    spyOn(elementsService, 'getSubsystems').and.returnValue(Promise.resolve(subSystemsMock.slice()));
+    let actionsInDisponible = [actionsToAvailable.slice()[0]];
+    let actionsDisponible = [actionsToAvailable.slice()[1]];
+    component.getDataForCreateActions(actionsDisponible, actionsInDisponible);
+    expect(actionService.filterActions).toHaveBeenCalled();
+    expect(elementsService.getSubsystems).toHaveBeenCalled();
+  });
+
+  it('should set actions operative', () => {
+    let actionsOperative = actionsOperativeAndNotOperative.slice();
+    actionsOperative[0].elementCausingId = 'Bah1091';
+    component.typePanel = 'event';
+    let actionsOperativeCreate = component.setActionsOperative(actionsOperative, [actionsToAvailable.slice()[1]]);
+    expect(actionsOperativeCreate.length).toBeGreaterThan(0);
+  });
+
+  it('should set actions not operative', () => {
+    component.allElements = elementsOfCneZone.slice();
+    let actionsIndisponible = actionsOperativeAndNotOperative.slice()[0];
+    actionsIndisponible.cano = 'ZONA COPEY';
+    actionsIndisponible.elementId = 'Lin0468';
+    component.typePanel = 'maneuvers'
+    const childComponent = jasmine.createSpyObj('$draggableEdit', ['getTransitionsByAction']);
+    component.$draggableEdit = childComponent;
+    component.$draggableEdit.getTransitionsByAction = function() { return [{id: environment.noOperativo}];}
+    let actionsNotOperative = component.setActionsNotOperative(actionsIndisponible, subSystemsMock);
+    expect(actionsNotOperative.length).toBeGreaterThan(0);
+  });
+
+  it('should create actions operative in flow', () => {
+    let actionsTocreateMock = actionsOperativeAndNotOperative.slice();
+    let actionsOperatives = {dataForOperativeAction: [{actionsToCreate: [actionsTocreateMock[1]], idActionDisponible: '4cc78285-9af0-cd2c-1c86-5b6c25afb044'}], 
+      dataForNotOperativeAction: [{actionsToCreate: [actionsTocreateMock[0]], idActionInDisponible: '513381c7-167d-0064-5e1b-a625798ab87d'}]}
+    component.actions = actionsToAvailable.slice();
+    const childComponent = jasmine.createSpyObj('$draggableEdit', ['getTransitionsByAction']);
+    component.$draggableEdit = childComponent;
+    component.$draggableEdit.elements = elementsMock.slice();
+    component.createActionsOperatives(actionsOperatives);
+    expect(component.saveNewActionsOperative).toBeTruthy();
   });
 });
