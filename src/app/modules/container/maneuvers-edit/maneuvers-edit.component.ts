@@ -467,7 +467,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         if (isNullOrUndefined(this.flow.description))
           this.$sectionTimes.changeValueDescription(this.elementin);
         else
-          this.$sectionTimes.changeValueDescription(this.flow.description);
+          this.$sectionTimes.changeValueDescription(this.elementin);
         let flowAndPanel = { "flow": this.flow, "panelDash": this.panelDash, "typePanel": this.typePanel }
         this.$sectionTimes.consecutive(flowAndPanel);
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
