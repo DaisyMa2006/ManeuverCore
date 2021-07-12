@@ -254,6 +254,7 @@ export class SectionTimesComponent implements OnInit {
 
   changeValueDescription(event) {
     if (!isNullOrUndefined(event)) {
+      this.flowDescription = event;
       //this.descriptionEmit.emit(this.flow.description);
       this.descriptionEmit.emit(!isNullOrUndefined(event.value) ? event.value : event);
       this.flowDescription = !isNullOrUndefined(event.value) ? event.value : event;
