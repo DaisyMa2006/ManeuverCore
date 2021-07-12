@@ -1,0 +1,50 @@
+<div class="modal" id="actionLocked" role="dialog" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Bloquear Acción</h5>
+        <button type="button" class="close" (click)="closeModal()" data-dismiss="modal" #closeLockedModal aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <div class="row align-left">
+            <label class="card-title">Fecha inicial:</label>
+            <datetime #calendarStartDate [readOnlyInput]="true"  id="startDate" (valueChange)="changeStartDate($event)" [date]="dateFromParam" [max]="initialFirstDate"></datetime>
+            &nbsp;
+            &nbsp;
+            <label class="card-title">Fecha final:</label>
+            <div [ngClass]="{'disabled-button':!enableEndDate}">
+              <datetime #calendarEndDate id="endDate" [readOnlyInput]="true"  (valueChange)="changeEndDate($event)" [date]="dateToParam" [min]="dateFromParam" ></datetime>
+            </div>
+            &nbsp;
+            &nbsp;
+            <div [ngClass]="{'disabled-button' : isDisabled}" >
+              <span class="link-primary-action" (click)="searchbyDate()">
+                <ejs-tooltip #tooltip content="Busqueda por fechas">
+                <img [src]="'img/iconos/ic_search.png' | assetUrl" width="10" alt="search" />
+            </ejs-tooltip>
+            </span>
+            </div>
+          </div>
+            <div class="row">
+            <ejs-grid #lockedGrid [allowPaging]="true" [dataSource]='actionsArray' [filterSettings]='filterSettings' [pageSettings]='initialPage'  [allowFiltering]="true" (rowSelecting)='rowSelecting($event)' (rowDataBound)='rowDataBound($event)' (dataBound)='dataBound()' [sortSettings]='sortOptions' [allowSorting]='true' (rowDeselected)="rowDeselected($event)">
+                  <e-columns>
+                    <e-column type='checkbox' width='50'></e-column>
+                      <e-column field='flowConsecutive' headerText='Maniobra' width='100'></e-column>
+                      <e-column field='scheduledStartDate' headerText='Fecha programada' width='100' type="date" [format]="orderDateFormat"></e-column>
+                      <e-column field='actionType.value' headerText='Acción' width='100'></e-column>
+                      <e-column field='elementName' headerText='Elemento' width='100'></e-column>
+                  </e-columns>
+              </ejs-grid>
+          </div>
+        </div>
+      <div class="modal-footer form-buttons text-center">
+        <button type="button" (click)="closeModal()" class="btn sio-btn-secondary" data-dismiss="modal">Cancelar</button>
+        <button *ngIf="!islocked" type="button" (click)="SaveActionLocked()" class="btn sio-btn-primary" data-dismiss="modal" [ngClass]="{'disabled-button': disabledButtonSave}">Bloquear</button>
+        <button *ngIf="islocked" type="button" (click)="SaveActionLocked()" class="btn sio-btn-primary" data-dismiss="modal">Actualizar</button>
+        <button *ngIf="islocked" type="button" (click)="deleteActionLocked()" class="btn sio-btn-primary" data-dismiss="modal" [ngClass]="{'disabled-button': disabledDeleteButton}">Eliminar bloqueo</button>
+      </div>
+    </div>
+  </div>
+</div>

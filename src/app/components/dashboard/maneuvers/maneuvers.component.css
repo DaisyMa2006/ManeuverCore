@@ -1,0 +1,192 @@
+.card {
+    background-color: rgba(242, 242, 242, 1) !important;
+    border-radius: 10px !important;
+    height: 155px;
+    /* width: 140px; */
+}
+
+@media (min-width: 992px){
+    .paddingCard {
+        flex: 0 0 25%;
+        max-width: 18%;
+    }
+
+}
+.card-header {
+    padding: 0px 0px !important;
+}
+
+.card-footer-modify {
+    padding: 0.5rem 0.5rem;
+    background-color: none !important;
+    border-top: 0px solid rgba(0, 0, 0, 0.125);
+}
+
+.circle {
+    border-radius: 100%; 
+    border:1px solid #000000;
+    text-align: center;
+    font-size: 14px;
+    height: 30px;
+    width: 30px;
+    top: 3px;
+    margin: 0 auto;
+}
+
+/* .circle {
+    border-radius: 100%; 
+    border:1px solid #000000;
+    text-align: center;
+    font-size: 16px;
+    height: 25px;
+    width: 25px;
+    top: 3px;
+    margin: 0 auto;
+} */
+
+.circleInGrid {
+    border-radius: 100%; 
+    border:1px solid #000000;
+    text-align: left;
+    font-size: 16px;
+    height: 20px;
+    width: 20px;
+    top: 3px;
+}
+
+.nextToRun {
+    background: #ffffff;
+    color: #000000;
+}
+
+.veryCloseToRunning {
+    background: #ffff00;
+    color: #ffffff;
+}
+
+.inExecution {
+    background: #008000;
+    color: #ffffff;
+}
+
+.delayed {
+    background: #ff0000;
+    color: #ffffff;
+}
+
+.executed {
+    background: #808080;
+    color: #ffffff;
+}
+
+.preAutorization{
+    background: #3471CD;
+    color: #ffffff;
+}
+
+.divCenterText {
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+.table {
+    margin-bottom: 0.5rem;
+}
+
+.table, thead, tbody, tbody tr {
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+#tdStatus {
+    border-left: none !important;
+    border-top: none !important;
+    border-radius: 10px 0px 0px 0px;
+    background-color: rgba(242, 242, 242, 1) !important;
+}
+
+#tdRecele {
+    border-top: none !important;
+    background-color: rgba(242, 242, 242, 1) !important;
+}
+
+#tdPreAutorization {
+    border-right: none !important;
+    border-top: none !important;
+    border-radius: 0px 10px 0px 0px;
+    background-color: rgba(242, 242, 242, 1) !important;
+}
+
+#descriptionManeuver {
+    font-size: 0.6rem;
+}
+
+#dateManeuverTag, #dateManeuver, #linkManeuvers {
+    font-size: 0.7rem;
+}
+
+.pointer{
+    cursor: pointer;
+}
+
+.e-grid .e-rowcell {
+    height:30px;
+ }
+
+.subTitleModal{
+    font-weight: normal;
+    font-size: 14px;
+    margin-top: unset;
+}
+
+.tooltipClass { 
+    background: #3a0573;
+    font-size: 12px;
+    color: #ffffff;
+    box-shadow: 0px 0px 4px 0px rgba(58,5,115,0.8); 
+}
+
+.linkModalConventions {
+    padding: 6px 0px;
+    font-size: 14px;
+}
+
+.colorButtonClose {
+    color: #440099;
+}
+
+.modalHeaderModify {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    /* padding: 1rem 1rem; */
+    padding-top: 1rem;
+    padding-bottom: 0.30rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border-bottom: 0px solid #dee2e6;
+    border-top-left-radius: .3rem;
+    border-top-right-radius: .3rem;
+}
+
+.modalBodyModify {
+    position: relative;
+    flex: 1 1 auto;
+    /* padding: 1rem; */
+    padding-top: 0.30rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.underlineCircle {
+    text-decoration:underline;
+}
+
+.hiddenTr {
+    display: none;
+}
+
+
+

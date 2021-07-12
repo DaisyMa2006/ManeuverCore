@@ -1,0 +1,36 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
+import { EventsManeuversComponent } from './modules/events-maneuvers/events-maneuvers.component';
+import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
+import { APP_BASE_HREF } from '@angular/common';
+import { DashboardComponent } from './modules/dashboard/dashboard.component';
+import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
+import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
+import { EmptyComponent } from './shared/components/empty/empty.component';
+
+
+const routes: Routes = [
+  { path: '', component: EmptyComponent, pathMatch: 'full' },
+  { path: 'maneuvers', component: ManeuversComponent },
+  { path: 'events-maneuvers', component: EventsManeuversComponent },
+  { path: 'maneuvers-edit/:panel/:id', component: ManeuversEditComponent },
+  { path: 'maneuvers-edit/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter/:company', component: ManeuversEditComponent },
+  { path: 'maneuvers-edit/:panel/:dashboard/:id', component: ManeuversEditComponent },
+  { path: 'maneuvers-edit/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: 'maneuvers-edit/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
+  { path: 'typical-flows', component: TypicalFlowsComponent }, //borrar
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'maneuvers', component: ManeuversComponent, data: { breadcrumb: 'maniobras' } },
+  { path: 'consignment-report', component: ConsignmentReportComponent },
+  { path: '**', redirectTo: '' }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes, { useHash: false })],
+  exports: [RouterModule],
+  providers: [
+    { provide: APP_BASE_HREF, useValue: '/' },
+  ], 
+})
+export class AppRoutingModule { }

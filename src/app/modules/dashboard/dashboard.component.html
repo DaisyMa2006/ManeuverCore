@@ -1,0 +1,59 @@
+<div class="sio-container">
+  <div class="row">
+    <div class="col-lg-5 pr-2">
+      <div class="card sio-card">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('recele')" data-toggle="collapse" href="#recele">
+            <h3 class="title my-2">
+              <span>Recele</span>
+              <span class="float-right">
+                <em [ngClass]="(receleCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'" aria-hidden="false"></em>
+              </span>
+            </h3>
+        </div>
+        <div class="card-body sio-card-body collapse show pt-0" id="recele">
+          <recele-dashboard (dataFlowsForDay)="dataFlowsForDay($event)"></recele-dashboard>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7 pl-2">
+      <div class="row">
+        <div class="col">
+          <div class="card sio-card">
+            <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('maneuvers')" data-toggle="collapse" href="#maneuvers">
+              <h3 class="title my-2">
+                <span>Maniobras</span>
+                <span class="float-right">
+                  <em [ngClass]="(maneuversCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'" aria-hidden="false"></em>
+                </span>
+              </h3>
+            </div>
+            <div class="card-body sio-card-body collapse show py-0" id="maneuvers">
+              <maneuvers-dashboard (dataFlowsForDay)="dataFlowsForDay($event)" [flowsForDayView]="flowsForDayView" [startPage]="startPage"></maneuvers-dashboard>
+            </div>
+            <div class="card-footer-modify" *ngIf="!maneuversCollapsed">
+              <ejs-pager #pager id="pager" class="pagerClass" [pageSize]= "pageSize" [totalRecordsCount]='flowsForDay.length' [currentPage]="currentPage" 
+              [pageCount]="pageCount" (dropDownChanged)='firstAndEndPageChanged($event)' (click)="click($event)"></ejs-pager>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="card sio-card">
+            <div class="card-header sio-card-header py-0 px-2" (click)="collapseBody('actions')" data-toggle="collapse" href="#actions">
+                <h3 class="title my-2">
+                  <span>Acciones</span>
+                  <span class="float-right">
+                    <em [ngClass]="(actionCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'" aria-hidden="false"></em>
+                  </span>
+                </h3>
+            </div>
+            <div class="card-body sio-card-body collapse show pt-0" id="actions">
+              <actions-dashboard></actions-dashboard>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

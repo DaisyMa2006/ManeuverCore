@@ -1,0 +1,7 @@
+.float-right {
+    float: right;
+    position: relative;
+}
+.user-online {
+    color: rgba(23, 202, 113, 0.918);
+}

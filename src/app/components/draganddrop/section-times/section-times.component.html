@@ -1,0 +1,171 @@
+<div class="card sio-card">
+  <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardFilter()" data-toggle="collapse" role="button"
+    href="#cardDates">
+    <h3 class="title my-1">
+      Información de maniobras
+      <span class="float-right">
+        <em [ngClass]="(cardFiltersCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'" aria-hidden="false"></em>
+      </span>
+    </h3>
+  </div>
+  <div class="card-body sio-card-body collapse show" id="cardDates">
+    <div class="row">
+      <!-- Fecha Inicial -->
+      <div class="col-md-2 col-sm-6">
+        <div class="d-flex bd-highlight">
+          <div class="px-0 py-3 bd-highlight">
+            <div class="divFlag" (mouseover)="mouseOverCalendarStartRealDate()" [ngClass]="((validated.MANEUVER_MODIFICAR_FECHA_INICIAL) || (validated.MANEUVER_MODIFICAR_FECHA_INICIAL_AGENTE && (statusvalidate == statusByOperator))) ? '':'disabledAll'">
+              <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="realStartDateIsOk">
+                <span class="pointer" data-toggle="modal" data-target="#startRealDateModal"
+                  (click)="openCalendarStartRealDate()">
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorStart == '' ?
+                     'ico-tiempo-outline':
+                     'color-'+flagDateColorStart +' ico-tiempo-lighter'">
+              </em>
+                </span>
+              </ejs-tooltip>
+              <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="!realStartDateIsOk">
+                <span>
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorStart == '' ?
+                   'ico-tiempo-outline':
+                   'color-'+flagDateColorStart +' ico-tiempo-lighter'">
+                </em>
+                </span>
+              </ejs-tooltip>
+            </div>
+          </div>
+          <div class="flex-shrink-1 bd-highlight div-date w-100">
+            <label class="title">Fecha inicial <span class="sio-required">*</span></label>
+            <datetime [date]='startDateManeuver' (valueChange)="changeStartDateManeuver($event)"
+              [enabled]="(validated.MANEUVER_MODIFICAR_FECHA_INICIAL ? true : (validated.MANEUVER_MODIFICAR_FECHA_INICIAL_AGENTE && (statusvalidate == statusByOperator)))">
+            </datetime>
+          </div>
+        </div>
+      </div>
+      <!-- Fecha Final -->
+      <div class="col-md-2 col-sm-6">
+        <div class="d-flex bd-highlight">
+          <div class="px-0 py-3 bd-highlight">
+            <div class="divFlag" (mouseover)="mouseOverCalendarEndRealDate()" [ngClass]="((validated.MANEUVER_MODIFICAR_FECHA_FINAL) || (validated.MANEUVER_MODIFICAR_FECHA_FINAL_AGENTE && (statusvalidate == statusByOperator))) ? '':'disabledAll'">
+              <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="realEndDateIsOk">
+                <span class="pointer" data-toggle="modal" data-target="#endRealDateModal"
+                  (click)="openCalendarEndRealDate()">
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorEnd == '' ?
+                    'ico-tiempo-outline':
+                    'color-'+flagDateColorEnd +' ico-tiempo-lighter'">
+              </em>
+                </span>
+              </ejs-tooltip>
+              <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="!realEndDateIsOk">
+                <span>
+                  <em class="sio-icon mr-1" [ngClass]="flagDateColorEnd == '' ?
+                    'ico-tiempo-outline':
+                    'color-'+flagDateColorEnd +' ico-tiempo-lighter'">
+                </em>
+                </span>
+              </ejs-tooltip>
+            </div>
+          </div>
+          <div class="flex-shrink-1 bd-highlight div-date w-100">
+            <label class="title">Fecha final <span class="sio-required">*</span></label>
+            <datetime [alert]="alertDate" [date]='endDateManeuver' (valueChange)="changeEndDateManeuver($event)"
+              [min]="startDateManeuver"
+              [enabled]="(validated.MANEUVER_MODIFICAR_FECHA_FINAL ? true : (validated.MANEUVER_MODIFICAR_FECHA_FINAL_AGENTE && (statusvalidate == statusByOperator)))">
+            </datetime>
+            <div class="divFlag" (mouseover)="mouseOverCalendarEndRealDate()">
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Descripción -->
+      <div class="col-md-4 col-sm-12">
+        <label class="title">Descripción</label>
+        <ejs-textbox [value]="flowDescription" [multiline]="true" maxlength='50' name="description"
+          (change)='changeValueDescription($event)' placeholder="Digite la descripción" rows="1"
+          [enabled]='((validated.MANEUVER_INGRESAR_DESCRIPCION) ? true : (validated.MANEUVER_INGRESAR_DESCRIPCION_AGENTE && (statusvalidate == statusByOperator)))'>
+        </ejs-textbox>
+      </div>
+      <!-- Estado -->
+      <div class="col-md-2 col-sm-6">
+        <label class="title">Estado</label>
+        <dropdownlist [data]="maneuverStatus" [text]="'Seleccione el estado'"
+            (valueChange)="onChangeTemplateStatus($event)" [value]="'id'" [description]="'value'"
+            [defaultValue]="actualstatus" [enableClear]="false"
+            [enabled]='(validated.MANEUVER_MODIFICAR_ESTADO ? true : (validated.MANEUVER_MODIFICAR_ESTADO_AGENTE && (statusvalidate == statusByOperator)))'></dropdownlist>
+      </div>
+      <!-- ID -->
+      <div class="col-md-2 col-sm-3 ">
+        <label class="title">ID</label>
+        <label class="title-id">{{flow.consecutive}}</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="startRealDateModal" role="dialog" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Fecha real inicio</h5>
+        <button id="realStartDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close"
+          (click)="clearRealStartDate()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-sm-12">
+            <span class="label">Fecha</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <datetime #dateRealStart [date]='realStartDateManeuver' (valueChange)="changeRealStartDateManeuver($event)">
+            </datetime>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" (click)="updateRealStartDate()" class="btn sio-btn-primary">Guardar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="clearRealStartDate()"
+          data-dismiss="modal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="endRealDateModal" role="dialog" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered" data-backdrop="false" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Fecha real fin</h5>
+        <button id="realEndDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close"
+          (click)="clearRealEndDate()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="card">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-sm-12">
+                <span class="label">Fecha</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-12">
+                <datetime #dateRealEnd [date]='realEndDateManeuver' (valueChange)="changeRealEndDateManeuver($event)">
+                </datetime>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" (click)="updateRealEndDate()" class="btn sio-btn-primary">Guardar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="clearRealEndDate()"
+          data-dismiss="modal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

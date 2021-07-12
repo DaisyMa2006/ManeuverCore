@@ -1,0 +1,36 @@
+<div class="control-section">
+    <ejs-dialog #modalManeuvers allowDragging='true' [width]='widthModalCopyConsigment'
+        [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
+        [position]='position' [visible]='false' [isModal]='true'>
+        <ng-template #header>
+            <div class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-1">
+                    <div class="col-md-12 col-sm-12">
+                        <label class="title">Fecha / Hora<span class="sio-required">*</span></label>
+                        <datetime #dateInit [date]='startDateEvent' (valueChange)="changeStartDateEvent($event)">
+                        </datetime>
+                        <span class="m-1 sio-message-error"
+                            *ngIf="dateStartMessageValueError != ''">{{dateStartMessageValueError}}</span>
+                    </div>
+                </div>
+                <div class="row m-1">
+                    <div class="col-md-12 col-sm-12">
+                        <label class="title">Descripción</label>
+                        <textarea id="Description" [value]="valueDescription" (change)="updateDescription($event)"
+                            class="form-control form-control-sm sio-textarea" rows="4" maxlength="300"></textarea>
+                        <span class="m-1 sio-message-error" *ngIf="descriptionMessageError != ''">
+                            {{descriptionMessageError}} </span>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary" (click)="closeModal()"
+                data-dismiss="modal">Cancelar</button>
+            <button type="button" (click)="validateForm()" class="btn sio-btn-primary">Guardar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

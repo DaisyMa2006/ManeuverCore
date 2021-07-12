@@ -1,0 +1,55 @@
+<div class="modal fade" id="timeActionModal" role="dialog" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Tiempos de la Acción</h5>
+      </div>
+      <div class="modal-body">
+        <div class="row justify-content-center">
+          <div class="col-md-4">
+            <span>Instrucción</span>
+            <datetime #instructionTimeDateTime class="time" [defaultTab]="'time'" [date]="action.instructionTime" [format]="'HH:mm'"            
+               (valueChange)="valueChangeInstructionTime($event)">
+            </datetime>
+            <div *ngIf="showAlert">
+              <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                La hora de instrucción debe ser menor o igual a la de ocurrencia.
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4" [ngClass] = "action.occurrenceTime != null && action.occurrenceTime != undefined ? '' : 'disable-time'">
+            <span>Ocurrencia</span>
+            <datetime #ocurrenceTimeDateTime class="time" [defaultTab]="'time'" [date]="action.occurrenceTime" [format]="'HH:mm'"
+              (valueChange)="valueChangeOcurrenceTime($event)">
+            </datetime>
+            <div *ngIf="showAlert1">
+                <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                    La hora de ocurrencia debe ser mayor o igual a la de instrucción.
+                </div>
+              </div>
+              <div *ngIf="showAlert2">
+                <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                  La hora de ocurrencia debe ser menor o igual a la de Confirmación.
+                </div>
+            </div>
+          </div>
+          <div class="col-md-4" [ngClass] = "action.confirmationTime != null && action.confirmationTime != undefined ? '' : 'disable-time'">
+            <span>Confirmación</span>
+            <datetime #confirmationTimeDateTime class="time" [defaultTab]="'time'" [date]="action.confirmationTime" [format]="'HH:mm'"
+              (valueChange)="valueChangeConfirmationTime($event)">
+            </datetime>
+            <div *ngIf="showAlert3">
+              <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                La hora de Confirmación debe ser mayor o igual a la de ocurrencia.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>      
+      <div class="modal-footer">
+        <button type="button" class="btn sio-btn-primary" [disabled]="disableButtonSave !== true" (click)="saveTimeAction()">Guardar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="clearForm()" data-dismiss="modal">Cancelar</button>        
+    </div>
+    </div>
+  </div>
+</div>

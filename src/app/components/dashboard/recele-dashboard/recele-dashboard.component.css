@@ -1,0 +1,93 @@
+.colorGrayDark{
+    -webkit-text-fill-color: #949494;
+    -webkit-text-stroke-width: 1px;
+}
+
+.colorGrayClear{
+    -webkit-text-fill-color: #C9C9C9;
+    -webkit-text-stroke-width: 1px;
+}
+
+.colorWhite{
+    -webkit-text-fill-color: #ffffff;
+    -webkit-text-stroke-width: 1px;
+}
+
+.circleRed {
+    background: #ff0000;
+    border-radius: 100%; 
+    border:1px solid #000000;
+    text-align: center;
+    font-size: 14px;
+    height: 30px;
+    width: 30px;
+    top: 3px;
+    margin: 0 auto;
+}
+
+.circleWhite {
+    background: #ffffff;
+    border-radius: 100%; 
+    border:1px solid #000000;
+    text-align: center;
+    font-size: 14px;
+    height: 30px;
+    width: 30px;
+    top: 3px;
+    margin: 0 auto;
+}
+
+.linkModalConventions {
+    padding: 6px 0px;
+    font-size: 14px;
+}
+
+.colorButtonClose {
+    color: #440099;
+}
+
+.modalHeaderModify {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    /* padding: 1rem 1rem; */
+    padding-top: 1rem;
+    padding-bottom: 0.30rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border-bottom: 0px solid #dee2e6;
+    border-top-left-radius: .3rem;
+    border-top-right-radius: .3rem;
+}
+
+.modalBodyModify {
+    position: relative;
+    flex: 1 1 auto;
+    /* padding: 1rem; */
+    padding-top: 0.30rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.divCenterText {
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+.e-grid .e-rowcell {
+    height:40px;
+ }
+
+ .divCircle{
+    text-align: center;
+ }
+
+ .ponter{
+    cursor: pointer;
+}
+.a-color {
+    color: black;
+    text-decoration: none;
+    background-color: transparent;
+  }

@@ -1,0 +1,6 @@
+<div *ngIf="data.visibility" [ngClass]="data.class" class="alert alert-dismissible" role="alert">
+    <button type="button" class="close" aria-label="close" (click)="closeAlert()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <span>{{ data.message }}</span>
+</div>

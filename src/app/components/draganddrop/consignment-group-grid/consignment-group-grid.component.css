@@ -1,0 +1,36 @@
+/*card-header*/
+.card-maneuver-action{
+    background-color: rgba(255, 255, 255, 0.03);
+    border-bottom: 0px;
+    padding: 0px 6px;
+    /* background: #f1f3f5; */
+    border-radius: 0.25rem;
+}
+/*card-tittle*/
+.card-title-maneuver-action {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+    font-size: 12px;
+    font-weight: bold;
+   /*  font-family: 'Nunito', sans-serif; */
+    cursor: pointer;
+}
+.circle {
+    position: relative;
+    height: 23px;
+    width: 23px;
+    text-align: center;
+    border-radius: 100%;
+    border:2px solid #440099;
+    background: #fff !important;
+    color: #440099;
+  }
+
+.padding-center{  
+    padding-top: 10px;
+}
+
+.padding-left{
+    padding-left: 5px;
+}
+  

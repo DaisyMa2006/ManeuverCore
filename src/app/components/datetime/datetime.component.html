@@ -1,0 +1,15 @@
+<kendo-datetimepicker id="datetiem-kendo"
+    #calendar
+    [format]="format"
+    [value]="dateValue"
+    [placeholder]="format"
+    [format]="format"
+    [min]="minDate"
+    [max]="maxDate"
+    [readonly]="!enableEdit"
+    [disabled]="!enabled"
+    [defaultTab]="defaultTab"
+    (valueChange)="change($event)"
+    (focus)="focus($event)" 
+    [readOnlyInput]="readOnlyInput">
+</kendo-datetimepicker>

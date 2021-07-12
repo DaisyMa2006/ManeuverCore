@@ -1,0 +1,36 @@
+<div class="mt-2 f-10" id="{{element.id}}" class="card" (click)="selected(element.id)"
+  [ngClass]="[element.selected ? 'card-selected' : '', (statusCompare ? (validated.MANEUVER_EDITAR_FLUJOS_DE_MANIOBRA ? '' : 'disable-element') : '')]">
+  <div class="card-body pl-2 pr-3 py-2">
+    <div class="d-flex flex-row">
+      <div>
+        <span>{{element.description}}</span>
+      </div>
+      <div class="d-flex flex-row options">
+        <div (click)="showHistorical()" class="pointer">
+          <ejs-tooltip content="Maniobras históricas">
+            <span class="f-16"><strong><u>H</u></strong></span>
+          </ejs-tooltip>
+        </div>
+        <div (click)="showTypical()" class="pointer">
+          <ejs-tooltip content="Maniobras típicas">
+            <span class="f-16"><strong><u>T</u></strong></span>
+          </ejs-tooltip>
+        </div>
+        <div (click)="showSubsystems()" class="pointer">
+          <ejs-tooltip content="Subsistemas">
+            <span class="f-16"><strong><u>S</u></strong></span>
+          </ejs-tooltip>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<historical #historical [consignment]="consignment" [element]="element" [elementsIndexDb]="elementsIndexDb"
+  (addHistoricalsElement)="receiveHistoricalsElements($event)"
+  (sendActionsHistoricals)="receiveActionsHistoricalsIndex($event)"
+  (disabledButtonSaveAddIndex)="disabledButtonSaveAddIndex($event)"></historical>
+<typical #typical [consignment]="consignment" [element]="element" [elementsIndexDb]="elementsIndexDb"
+ (addTypicalElement)="receiveTypicalsElements($event)" (sendActionTypicals)="receiveActionsTypicalsIndex($event)"
+  (disabledButtonSaveAddIndex)="disabledButtonSaveAddIndex($event)"></typical>
+<subsystem #subsystem [element]="element" (addSubsystemElement)="receiveSubsystemsElements($event)"></subsystem>

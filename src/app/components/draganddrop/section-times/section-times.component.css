@@ -1,0 +1,43 @@
+/*card-header*/
+.card-maneuver-action{
+    background-color: rgba(255, 255, 255, 0.03);
+    border-bottom: 0px;
+    padding: 0px 6px;
+    /* background: #f1f3f5; */
+    border-radius: 0.25rem;
+}
+/*card-tittle*/
+.card-title-maneuver-action {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+    font-size: 12px;
+    font-weight: bold;
+   /*  font-family: 'Nunito', sans-serif; */
+    cursor: pointer;
+}
+.divFlag{
+    margin-top: 3px;
+}
+.disabledAll{
+    pointer-events: none;
+    opacity: 0.4;
+}
+.labelSectionTime {
+    font-weight: normal;
+    padding: 6px 0px 0px 8px;
+}
+
+.title-id {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.color-red {
+    color: #FF6A13;    
+}
+.color-gray {
+    color:#999999;
+}
+.color-blue {
+    color: #598BBF; 
+}

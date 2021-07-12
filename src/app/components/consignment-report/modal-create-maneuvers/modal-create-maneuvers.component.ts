@@ -1,0 +1,121 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { FlowService } from 'src/app/api/services/sio/flow.service';
+import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { FlowModel } from 'src/app/model/Flow.model';
+import utils from 'src/app/utils/utils';
+import { environment } from 'src/environments/environment';
+import { isNullOrUndefined } from 'util';
+declare var require: any
+var $ = require('jquery');
+
+@Component({
+  selector: 'modal-create-maneuvers',
+  templateUrl: './modal-create-maneuvers.component.html',
+  styleUrls: ['./modal-create-maneuvers.component.scss']
+})
+export class ModalCreateManeuversComponent implements OnInit {
+  /**Define propiedades en modal */
+  @ViewChild('modalManeuvers', { static: false }) public modalManeuvers: DialogComponent;
+  public widthModalCopyConsigment = '35%';
+  public animationSettingsCopyConsigments = { effect: 'None' };
+  public showCloseIconCopyConsigment = true;
+  public position: object = { X: 'center', Y: 'top' };
+  public isModalCopyConsigment: boolean = true;
+  public titleModal = 'Crear Maniobra';
+  /**Global */
+  @Input() validated;
+  @Input() user;
+  startDateEvent: Date;
+  valueDescription: any = '';
+  descriptionMessageError: string = '';
+  dateStartMessageValueError: string = '';
+  flow = new FlowModel();
+  flowEmit: any;
+  dataConsignment: any;
+  utils = new utils();
+  @Output() newFlowEmit = new EventEmitter();
+  // utilities = new Utilities();
+
+    
+    constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,) { }
+
+  ngOnInit() {
+  }
+
+  showModal(dataConsignment){
+    this.dataConsignment = dataConsignment;
+    this.position = { X: 'center', Y: 'top' };
+    this.clearForm();
+    this.modalManeuvers.show();
+  }
+  
+  changeStartDateEvent(event) {
+    this.startDateEvent = event;
+  }
+
+  updateDescription(event) {
+    this.valueDescription = event.target.value;
+    this.descriptionMessageError = (!isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
+  }
+
+  validateForm(){
+    this.descriptionMessageError = (!isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
+    this.dateStartMessageValueError = (!isNullOrUndefined(this.startDateEvent)) ? '' : 'El campo Fecha/Hora es obligatorio.';
+
+    if(this.descriptionMessageError == '' && this.dateStartMessageValueError == ''){
+      this.createManeuver();
+    }
+  }
+
+  createManeuver(){
+    this.loadingScreenService.startLoading();
+    this.flow.consignmentId = this.dataConsignment.id;
+    this.flow.startDate = this.utils.convertDate(this.startDateEvent);
+    this.flow.description = this.valueDescription;
+    this.flow.endDate = this.flow.startDate;
+    this.flow.flowTypeId = environment.FlowType.operativa;
+    this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
+    this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
+    this.flow.realStartDate = null;
+    this.flow.realEndDate = null;
+    this.flow.actions = [];
+
+    this.flowService.saveFlow(this.flow)
+      .then((resp) => {
+        this.flowEmit= {
+          'consecutive': resp.consecutive,
+          'description': resp.flow.description,
+          'endDate': resp.flow.endDate,
+          'flowId': resp.flow.id,
+          'flowStatusId':resp.flow.statusTypeId,
+          'flowStatusName': resp.flow.statusType.description,
+          'realEndDate': resp.flow.realEndDate,
+          'realStartDate': resp.flow.realStartDate,
+          'startDate': resp.flow.startDate,
+          'statusType':resp.flow.statusType,
+          'consignmentId': resp.flow.consignmentId
+        }
+        this.newFlowEmit.emit(this.flowEmit);
+        this.closeModal();
+        this.loadingScreenService.stopLoading();
+      })
+      .catch((error) => {
+        this.closeModal();
+        this.loadingScreenService.stopLoading();
+        // this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+  clearForm(){
+    this.startDateEvent = new Date();
+    this.valueDescription = '';
+    this.descriptionMessageError = '';
+    this.dateStartMessageValueError = '';
+  }
+
+  closeModal(){
+    this.modalManeuvers.hide();
+  }
+
+}

@@ -1,0 +1,74 @@
+<div class="modal fade bd-example-modal-xl" id="additionalFieldsSettled" 
+    role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modalHeaderModify">
+                <h1 class="title">Agregar Radicado</h1>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span class="colorButtonClose" aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card sio-card">
+                    <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardFilter()" data-toggle="collapse"
+                        role="button" href="#cardFiltersSearch">
+                        <h3 class="title my-1">
+                            Filtros de consulta
+                            <span class="float-right">
+                                <em [ngClass]="(cardFiltersCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'"
+                                    aria-hidden="false"></em>
+                            </span>
+                        </h3>
+                    </div>
+                    <div class="card-body sio-card-body collapse show div-container-filter" id="cardFiltersSearch">
+                        <div class="row m-0">
+                            <div class="col-md-3">
+                                <label class="title m-0">Fecha Inicial</label>
+                                <date [date]="startDateFilter" [format]="'dd/MM/yyyy'" (valueChange)="valueChangeStartDate($event)"></date>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="title m-0">Fecha Final</label>
+                                <date [date]="endDateFilter" [format]="'dd/MM/yyyy'" (valueChange)="valueChangeEndDate($event)" [min]="startDateFilter"></date>
+                            </div>
+                            <div class="col-md-3 alignButton">
+                                <button type="submit" id="searchSettled" class="btn sio-btn-primary pointer"
+                                [ngClass]="disabledButtonSearch ? 'disabledAll' : ''"
+                                (click)="searchSettledByDates()">Buscar</button>
+                            </div>
+                        </div>
+                        <div class="row mx-1" *ngIf="messageError != null">
+                            <span *ngIf="messageError != null" style="color:red;">{{ messageError }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-3 mx-1">
+                    <ejs-grid #gridSettled [dataSource]='settledNumbers' [allowPaging]="true" [enableHover]="false"
+                        [allowSelection]="true" (actionBegin)=begin($event) [filterSettings]='filterSettings' 
+                        [allowFiltering]="true" [selectionSettings]='selectionSettings' [pageSettings]="pageSettings">
+                        <e-columns>
+                            <e-column field=''  headerText='' width='30' textAlign='Center'  [allowFiltering]='false'>
+                                <ng-template #template let-settledNumber>
+                                        <ejs-checkbox 
+                                        [checked]="settledNumber.propertieCheck" 
+                                        (change)="onchangeCheckSettledNumber(settledNumber)"></ejs-checkbox>
+                                </ng-template>
+                            </e-column>
+                            <e-column field='date' headerText='Fecha' width='70'>
+                            </e-column>
+                            <e-column field='number' headerText='NRad' width='70'></e-column>
+                            <e-column field='companyName' headerText='Agente' width='200'></e-column>
+                            <e-column field='subject' headerText='Asunto' width='200'></e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </div>
+            </div>
+            <div class="modalFooterModify">
+                <button type="button" class="btn sio-btn-secondary" data-dismiss="modal">Cancelar</button>
+                <button type="button" (click)="addSettledNumber()" class="btn sio-btn-primary" 
+                        [ngClass]="dataSelected != undefined && dataSelected != null ? '' : 'disabledAll'" 
+                        data-dismiss="modal">Insertar</button>
+            </div>
+        </div>
+    </div>
+</div>

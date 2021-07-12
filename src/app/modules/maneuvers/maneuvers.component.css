@@ -1,0 +1,142 @@
+
+.backward{
+    display: inline
+}
+
+.backward span{
+    padding-right: 0.5em;
+}
+
+.ponter{
+    cursor: pointer;
+}
+
+.edit-inline{
+    top:0;
+    float: left;
+    margin: 0 0;
+    padding-right: 0px;
+
+}
+.context{
+    cursor: context-menu;
+}
+
+.margin{
+   margin-bottom: 5px; 
+}
+
+.right{
+    position: absolute;
+    float: right;
+    right: 2em;
+  }
+
+  hr {
+    clear: both;
+    visibility: hidden;
+}
+
+.circle {
+    position: relative;
+    height: 23px;
+    width: 23px;
+    border-radius: 100%;
+    text-align: center;
+    border:2px solid #440099;
+    background: #fff !important;
+    color: #440099;
+  }
+
+ .circleRed {
+  position: relative;
+  height: 23px;
+  width: 23px;
+  border-radius: 100%;
+  text-align: center;
+  border:2px solid black;
+  background: rgb(250, 0, 0) !important;
+  color: white;
+ }
+
+.modal-xl{
+    min-width: 900px;
+    max-width: 1500px;
+}
+
+.modal{
+    padding-left: 17px;
+}
+
+.colorLetter{
+    color: #fff
+}
+
+.toolbarContainer {
+    height: 80px;
+    width: 250px;
+    overflow: hidden;
+ }
+
+  .column1 {
+    width: 77%;
+    margin-left: 6px;
+  }
+
+  .column2 {
+    width: 21%;
+  }
+
+  .margin-left {
+    width: 20%;
+    padding-left: 20px;
+  }
+
+  .margin-middle {
+    width: 74%;
+    padding-left: 6px;
+  }
+
+  .margin-right {
+    width: 2%;
+  }
+
+  .leftCode {
+    width: 75%;
+    padding-left: 20px;
+  }
+  
+  .rightCode {
+    width: 20%;
+    padding-left: 10px;
+  }
+  .disabled{
+    pointer-events: none;
+    opacity: 0.4;
+}
+.status{
+  width: 820px;
+}
+
+.item-toolbar {
+  font-size: 14px!important;
+}
+.sio-icon-searchs {
+  font-size: 1.3rem;
+}
+
+.a-color {
+  color: #440099;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+a-circleRed {
+  color: #ffffff !important;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+.e-grid .e-spinner-pane { 
+  display:none;
+}

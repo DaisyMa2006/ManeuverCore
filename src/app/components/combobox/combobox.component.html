@@ -1,0 +1,14 @@
+<ejs-combobox #combobox 
+    ngControlDefault
+    [dataSource]='data'
+    [fields]=fields 
+    placeholder={{text}} 
+    [enabled]=enabled 
+    [value]='defaultValue'
+    (change)="change()"
+    [showClearButton]="enableClear"
+    (actionComplete)="actionCompleteEvent($event)"
+    (mouseleave)="mouseleave()"
+    (mouseenter)="mouseenter()"
+    (close)="close()">
+</ejs-combobox>

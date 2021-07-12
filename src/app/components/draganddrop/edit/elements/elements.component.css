@@ -1,0 +1,52 @@
+.card{
+  border-radius: 23px 23px 23px 23px;
+  -moz-border-radius: 23px 23px 23px 23px;
+  -webkit-border-radius: 23px 23px 23px 23px;
+  width: 100%;
+
+}
+
+.card-body{
+width: 22em;
+}
+
+
+.options{
+position: absolute;
+right: 0.5em;
+}
+
+.options span{
+font-size: 1.4em;
+padding-left:0.5em;
+color: #440099 !important;
+}
+.checkbox{
+width: 1rem;
+height: 1rem;
+padding-right: 0.5em;
+}
+
+.card-selected{
+background-color:#927fc6!important;
+color: #fff!important;
+}
+
+.pointer{
+cursor: pointer;
+}
+
+.disable-element{
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@media screen and (min-width: 1520px) {
+  .card{
+    width: 100%;
+  }
+}
+
+.f-16 {
+  font-size: 16px!important;
+}

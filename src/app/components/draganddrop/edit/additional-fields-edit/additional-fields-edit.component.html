@@ -1,0 +1,66 @@
+
+<div *ngIf="actionList != undefined">
+    <div class="row">
+        <div *ngFor="let item of actionList[3]; trackBy: trackListData" class="col-md-3" id="{{item[1] | replace:' ':'' | removeAccent}}{{action.position}}div">
+            <label (click)="disabledCauseOperational(true)" id="listFields{{action.position}}" for="field1">{{item[1]}}:</label>
+            <div class="row">
+                <div class="col-md-10 padding-right">
+                    <dropdownlist #combobox id="{{item[1] | replace:' ':'' | removeAccent}}{{action.position}}"
+                        [data]="item[0][0]" [text]="'Seleccione una opción'" (valueChange)="valueChangeList($event, item[1])"
+                        [value]="'value'" [description]="'description'" [defaultValue]="item[0][1]" [enableClear]="false">
+                    </dropdownlist>
+                </div>
+                <div class="col-md-2 padding-search-button pointer" *ngIf="item[1]=='Consignación' || item[1]=='Elemento Indisponible'"
+                    [ngClass]="item[1]=='Elemento Indisponible' && typePanel=='typicalsFlows' ? 'disabledAll' : ''" (click)="openModalsAdditionalFields(item[1], action)">
+                    <ejs-tooltip #tooltip content="Buscar">
+                        <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
+                    </ejs-tooltip>
+                </div>
+            </div>
+        </div>
+        <div *ngFor="let item of actionList[0]; trackBy: trackListData" class="col-md-3">
+            <label id="dateField{{action.position}}" for="field1"
+                class="fieldHeading hide-div">{{item.description}}:</label>
+            <date id="dateField{{action.position}}" (valueChange)="valueChangeDate($event, item.description)"></date>
+        </div>
+
+        <div *ngFor="let item of actionList[2]; trackBy: trackTextData" class="col-md-3">
+            <label id="textField{{action.position}}" for="textField"
+                class="fieldHeading hide-div">{{item[0].label}}:</label>
+            <div class="row">
+                <div class="col-md-10 padding-right" *ngIf="item[0].label!='Zona CNE'">
+                    <input class="e-input" type="text" maxlength="20"
+                        id="{{item[0].description | replace:' ':'' | removeAccent}}{{action.position}}"
+                        value="{{item[1]}}" (change)="valueChangeText($event, item[0])" maxlength="500"/>
+                </div>
+                <div class="col-md-3 padding-right disabledTextField" *ngIf="item[0].label=='Zona CNE'">
+                    <input class="e-input" type="text" maxlength="20"
+                        id="{{item[0].description | replace:' ':'' | removeAccent}}{{action.position}}"
+                        value="{{item[1]}}" (change)="valueChangeText($event, item[0])" maxlength="500"/>
+                </div>
+                <div class="col-md-2 padding-search-button pointer" *ngIf="item[0].label == 'Radicado'" (click)="openModalsAdditionalFields('settled', action)">
+                    <ejs-tooltip #tooltip content="Buscar">
+                        <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
+                    </ejs-tooltip>
+                </div>
+                <div class="col-md-2 padding-search-button pointer" *ngIf="item[0].label == 'Zona CNE'" (click)="updateCneZoneEvent()"
+                [ngClass]="action.isNew ? 'disabledAll' : ''">
+                    <ejs-tooltip #tooltip content="Actualizar">
+                        <em class="sio-icon ico-actualizar" style="font-size: 1.6rem;"></em>
+                    </ejs-tooltip>
+                </div>
+            </div>
+        </div>
+
+        <div *ngFor="let item of actionList[1]; trackBy: trackNumberData" class="col-md-3">
+            <label id="numberField{{action.position}}" for="field1"
+                class="fieldHeading hide-div">{{item[0].label}}:</label>
+            <ejs-numerictextbox #numericTextBox
+                id="{{item[0].label | ReplaceCharacteres: '[%]':'' | replace :' ':'' |  removeAccent}}{{action.position}}"
+                [showSpinButton]='false' validateDecimalOnType='true' value='{{item[1]}}'
+                [decimals]='numberFieldProperties.decimals' strictMode="numberFieldProperties.strictMode"
+                [max]="numberFieldProperties.max" [min]="numberFieldProperties.min"
+                (blur)='valueChangeNumber($event, item[0])'></ejs-numerictextbox>
+        </div>
+    </div>
+</div>

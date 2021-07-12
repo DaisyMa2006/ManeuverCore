@@ -1,0 +1,969 @@
+<div class="sio-container">
+    <h1 class="title">Tablero de control de ejecuciones</h1>
+    <message [data]="dataMessage"></message>
+    <div class="card sio-card">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardFilter()" data-toggle="collapse"
+            role="button" href="#cardFiltersSearch">
+            <h3 class="title my-1">
+                Filtros de consulta
+                <span class="float-right">
+                    <em [ngClass]="(cardFiltersCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'"
+                        aria-hidden="false"></em>
+                </span>
+            </h3>
+        </div>
+        <div class="card-body sio-card-body collapse show div-container-filter" id="cardFiltersSearch">
+            <div class="row m-0">
+                <div class="col-md-8 py-0 px-1 pr-3">
+                    <div class="card sio-card-header sio-card-dark py-2 m-0">
+                        <div class="row m-0">
+                            <div class="col-md-3">
+                                <label class="title m-0">Fecha</label>
+                                <div class="div-date d-block mt-1">
+                                    <date id="filterDate" [date]="date" [format]="'dd/MM/yyyy'"
+                                        (valueChange)="searchByDate($event)" [enabled]="validated.BUSCAR_POR_FECHA">
+                                    </date>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="title m-0">Estado</label>
+                                <div class="d-block">
+                                    <div class="d-flex bd-highlight">
+                                        <div class="w-100">
+                                            <ejs-multiselect #multiselect [value]='defaultMultiselect'
+                                                [dataSource]='states' [mode]='box' (change)="changeState($event)"
+                                                [fields]='fields' [enabled]='validated.MODIFICAR_ESTADOS_CONSULTA'
+                                                [showDropDownIcon]='true'>
+                                            </ejs-multiselect>
+                                        </div>
+                                        <div class="flex-shrink-1 m-auto">
+                                            <ejs-tooltip content="Buscar en base de datos">
+                                                <span class="pointer" (click)="searchConsignments()"
+                                                    [ngClass]="{'disabled': !validated.BUSCAR_CONSIGNACION_BD}">
+                                                    <em class="sio-icon ico-buscar sio-icon-searchs"></em>
+                                                </span>
+                                            </ejs-tooltip>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 py-0 px-1">
+                    <div class="card sio-card-header sio-card-dark py-2 m-0">
+                        <div class="row m-0">
+                            <div class="col-md-12">
+                                <label class="title m-0">Código</label>
+                                <div class="d-block">
+                                    <div class="d-flex bd-highlight">
+                                        <div class="w-100">
+                                            <ejs-textbox cssClass="e-input e-small" placeholder="Buscar"
+                                                (ngModelChange)="filterConsignments($event)" [(ngModel)]="search.text"
+                                                [enabled]='validated.MODIFICAR_CODIGO_CONSULTA'>
+                                            </ejs-textbox>
+                                        </div>
+                                        <div class="flex-shrink-1 m-auto">
+                                            <ejs-tooltip #tooltip
+                                                content="Buscar el código de la consignación en base de datos">
+                                                <span class="ponter" (click)="searchByConsecutive()"
+                                                    [ngClass]="{'disabled': (search.text.length <= 5 && !validated.BUSCAR_CONSIGNACION_BD)}">
+                                                    <em class="sio-icon ico-buscar sio-icon-searchs"></em>
+                                                </span>
+                                            </ejs-tooltip>
+                                        </div>
+                                        <div class="flex-shrink-1 m-auto">
+                                            <ejs-tooltip #tooltip content="Limpiar campo código">
+                                                <span class="ponter" (click)="cleanFilter()">
+                                                    <em class="sio-icon ico-limpiar sio-icon-searchs"></em>
+                                                </span>
+                                            </ejs-tooltip>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="control-section">
+        <div class="row col-md-12" hidden='true'>
+            <input #file type="file" accept=".xls,.xlsx,.xlsm" (change)="onSuccess($event.target.files)">
+        </div>
+        <div *ngIf="validated.VER_GRID" class="mt-3">
+            <div class="row my-3">
+                <div class="col-md-4">
+                    <h2 class="subtitle mb-0">Lista de ejecuciones / <strong>{{results}}</strong> registros</h2>
+                </div>
+                <div class="col-md-8 text-right">
+                    <a #upload (click)="classifyOperationalImpact()" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.CARGAR_IMPACTO_OPERATIVO">
+                        <img [src]="'img/iconos/ic_ImpactoOperativo.png' | assetUrl" width="20" alt="" />
+                        Impacto operativo
+                    </a>
+                    &nbsp;
+                    <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.AGRUPAR_CONSIGNACIONES">
+                        <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
+                        Agrupar consignaciones
+                    </a>
+                    &nbsp;
+                    <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
+                        *ngIf="validated.CARGAR_ARCHIVO_RECELE">
+                        <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
+                        Recele
+                    </a>
+                    &nbsp;
+                    <a (click)="changeAfectationOcult()" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.OCULTAR_AFECTACIONES">
+                        <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
+                        Ocultar afectaciones
+                    </a>
+                    &nbsp;
+                    <a (click)="exportQueryToExcel()" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.EXPORTAR_EXCEL">
+                        <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
+                        Exportar excel
+                    </a>
+                </div>
+            </div>
+            <div class="sio-grid-12">
+                <ejs-grid #grid 
+                    [sortSettings]='sortOptions' 
+                    [childGrid]='childGrid' 
+                    [allowPaging]="true"
+                    [allowGrouping]="false" 
+                    [allowSorting]="true" 
+                    [pageSettings]="pageSettings"
+                    [searchSettings]="searchSettings" 
+                    [allowFiltering]="true" [allowExcelExport]='true'
+                    [filterSettings]='filterSettings'
+                    [selectionSettings]='selectionSettings' 
+                    [allowTextWrap]='true'
+                    [height]='height.consignaciones'
+                    [dataSource]='data'
+                    (toolbarClick)='toolbarClick($event)' 
+                    (detailDataBound)="getElementsByConsignmentId($event)"
+                    (actionBegin)="actionBegin($event)">                    
+                    <e-columns>
+                        <e-column field='id' headerText='Id' [visible]="false"></e-column>
+                        <e-column field='consecutive' headerText='Código' [filter]='filter' width='75'>
+                            <ng-template #template let-data>
+                                <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
+                                    <div class="sio-a-primary" (click)="openconsignmentReportModal(data)">
+                                        {{data.consecutive}}
+                                    </div>
+                                </div>
+                                <ng-template #showDetail>
+                                    <div class="context">
+                                        {{data.consecutive}}
+                                    </div>
+                                </ng-template>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='element.subareaName' headerText='Sub área' [filter]='filter' width='78'>
+                        </e-column>
+                        <e-column field='element.typeId' headerText='Tipo' [filter]='filter' width='53'
+                            textAlign='Center'>
+                            <ng-template #template let-data>
+                                <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.typeId'
+                                    target=".icono-in-grid">
+                                    <div *ngIf='data.element.typeId != "ND"' class="icono-in-grid">
+                                        <span [class]="'f-25 mr-2 sio-icon ico-'+data.element.typeId"> </span>
+                                    </div>
+                                    <div *ngIf='data.element.typeId == "ND"'>
+                                        <span>ND</span>
+                                    </div>
+                                </ejs-tooltip>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'></e-column>
+                        <e-column field='element.companyShortName' headerText='Agente' width="80">
+                            <ng-template #template let-data>
+                                <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
+                                    <div>
+                                        <span class="f-12">{{data.element.companyShortName}}</span>
+                                    </div>
+                                </ejs-tooltip>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='scheduledStartDate' headerText='Fecha inicio' width='130'>
+                            <ng-template #template let-data>
+                                <div (mouseover)="realStartDateConsignationValidation(data)">
+                                    <div
+                                        *ngIf="(((realStartDateConsignmentIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realStartDateConsignmentIsOk && validated.REGISTRAR_FECHAS_REALES)); else ModalstartDateElement">
+                                        <div class="ponter" (click)="openCalendarStartRealDate(data)"
+                                            data-toggle="modal" data-target="#startRealDateModal">
+                                            <span>
+                                                <em _ngcontent-bdm-c18=""
+                                                    class="sio-icon ico-tiempo-lighter"
+                                                    [ngClass]="'color-'+data.flag.flagStartColorId"></em>
+                                                {{data.scheduledStartDate | ddMMyyyy}}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <ng-template #ModalstartDateElement>
+                                        <div class="context">
+                                            <span>
+                                                <em _ngcontent-bdm-c18=""
+                                                    class="sio-icon ico-tiempo-lighter"
+                                                    [ngClass]="'color-'+data.flag.flagStartColorId"></em>
+                                                {{data.scheduledStartDate | ddMMyyyy}}
+                                            </span>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='scheduledEndDate' headerText='Fecha fin' width='130'>
+                            <ng-template #template let-data>
+                                <div (mouseover)="realEndDateConsignationValidation(data)">
+                                    <div
+                                        *ngIf="(((realEndDateConsignmentIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realEndDateConsignmentIsOk && validated.REGISTRAR_FECHAS_REALES)); else showModalEndDate">
+                                        <div class="ponter" (click)="openCalendarEndRealDate(data)" data-toggle="modal"
+                                            data-target="#endRealDateModal">
+                                            <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                                [ngClass]="'color-'+data.flag.flagEndColorId"></em>
+                                            {{data.scheduledEndDate | ddMMyyyy}}
+                                        </div>
+                                    </div>
+                                    <ng-template #showModalEndDate>
+                                        <div class="context">
+                                            <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                                [ngClass]="'color-'+data.flag.flagEndColorId"></em>
+                                            {{data.scheduledEndDate | ddMMyyyy}}
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='consignmentImpact.hasAuthorization' headerText='Autorización'
+                            [filter]='filter' width='98' textAlign="center">
+                            <ng-template #template let-data>
+                                <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
+                                    class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1)">
+                                    <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
+                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                </span>
+                                <ng-template #notLockedAuthorization>
+                                    <span>
+                                        <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
+                                            class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                    </span>
+                                </ng-template>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='consignmentImpact.hasOperativeImpact' headerText='Impacto operativo'
+                            [filter]='filter' width='85' textAlign="center">
+                            <ng-template #template let-data>
+                                <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
+                                    <div class="ponter" (click)="changeAutorizationOrLevelImpact(data, 2)">
+                                        <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                            class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                    </div>
+                                </div>
+                                <ng-template #dontShowModalrol>
+                                    <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
+                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                </ng-template>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='consignmentImpact.receleConsecutiveByDate' headerText='Recele' width='65' 
+                                [filter]='filter'
+                                [sortComparer]="sortComparer"
+                                textAlign="center">
+                            <ng-template #template let-data>
+                                <div class="circle ponter m-auto" *ngIf="data.consignmentImpact.recele; else templateNameOne" [ngClass]="data.receleError ? 'circleRed' : ''">
+                                    <a [ngClass]="data.receleError ? 'a-circleRed' : 'a-color'"
+                                    href="/recele/recele-reports/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{date | replace:'/':'-'}}/{{'null'}}"
+                                        target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
+                                </div>
+                                <ng-template #templateNameOne>
+                                    <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10" alt="" />
+                                </ng-template>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='flowConsignmentGroup.groupNumber' headerText='Grupo' [filter]='filter'
+                            [sortComparer]="sortComparer"
+                            width='70' textAlign="center">
+                            <ng-template #template let-data>
+                                <div *ngIf="validated.ASIGNAR_GRUPO; then withPermissions else notPermissions">
+                                </div>
+                                <ng-template #withPermissions>
+                                    <div class="ponter" (click)="openAsociationGroup(data)">
+                                        <div
+                                            *ngIf="(data.actualStatus.description === 'Aprobada' || data.actualStatus.description === 'EnEjecucion') && (data.flowConsignmentGroup.groupNumber != 0); else templateNameThree">
+                                            <div class="d-inline-flex p-2">
+                                                <div class="circle">
+                                                    <span><strong>{{data.flowConsignmentGroup.groupNumber}}</strong></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <ng-template #templateNameThree>
+                                            ...
+                                        </ng-template>
+                                    </div>
+                                </ng-template>
+                                <ng-template #notPermissions>
+                                    <div>
+                                        <div
+                                            *ngIf="(data.actualStatus.description === 'Aprobada' || data.actualStatus.description === 'EnEjecucion') &&  (data.flowConsignmentGroup.groupNumber != 0); else templateNameThree">
+                                            <div class="d-inline-flex p-2">
+                                                <div class="circle">
+                                                    <span><strong>{{data.flowConsignmentGroup.groupNumber}}</strong></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <ng-template #templateNameThree>
+                                            ...
+                                        </ng-template>
+                                    </div>
+                                </ng-template>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='actualStatus.description' headerText='Estado' [filter]='filter'
+                            clipMode='EllipsisWithTooltip' width='90'>
+                            <ng-template #template let-dataStatus>
+                                <div *ngIf="(validated.MODIFICAR_ESTADO_CONSIGNACION); else columnDataStatus">
+                                    <div class="ponter" (click)="openActualStatus(dataStatus)" data-toggle="modal"
+                                        data-target="#actualStatusModal">
+                                        {{dataStatus.actualStatus.description}}
+                                    </div>
+                                </div>
+                                <ng-template #columnDataStatus>
+                                    {{dataStatus.actualStatus.description}}
+                                </ng-template>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='param' headerText='Secuencia' [filter]='filter' width='160'>
+                            <ng-template #template let-data>
+                                <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">
+                                    <div class="row col-md-12 p-0 m-0">
+                                        <div class="div-secuencias d-inline-flex sio-mt-10">
+                                            <div *ngFor="let flow of data.flows; let i = index">
+                                                <ejs-tooltip *ngIf="i < 4">
+                                                    <ng-template #content>
+                                                        <div id="contentTooltip" class="toolbarContainer">
+                                                            <p class="colorLetter">
+                                                                {{data.flows[i].consecutive}}
+                                                                ({{data.flows[i].flowStatusName}})<br>
+                                                                Fecha programada :
+                                                                {{data.flows[i].startDate | ddMMyyyy}}<br>
+                                                                {{data.flows[i].description}}
+                                                            </p>
+                                                        </div>
+                                                    </ng-template>
+                                                    <div class="pointer"
+                                                        [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
+                                                        routerLink="/maneuvers-edit/{{'maneuvers'}}/{{data.id}}/{{flow.flowId}}/{{data.flowConsignmentGroup.groupNumber}}/{{data.actualStatus.id}}/{{date | replace:'/':'-'}}/{{data.element.name}}">
+                                                        <span>M{{i+1}}</span>
+                                                    </div>
+                                                </ejs-tooltip>
+                                            </div>
+                                        </div>
+
+                                        <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
+                                            <div class="create-container-div">
+                                                <div class="my-2 mx-1 pointer">
+                                                    <span class="maneuver-flow bg-sio-white-gray create-maneuvers"
+                                                        (click)="modalFlows(data.flows, data, data.consecutive, data.flowConsignmentGroup.groupNumber)"
+                                                        data-toggle="modal" data-target="#modalFlows"> ... </span>
+                                                </div>
+                                            </div>
+                                        </ejs-tooltip>
+                                        <ejs-tooltip content="Crear Maniobra"
+                                            *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
+                                            <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
+                                                <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
+                                            </div>
+                                        </ejs-tooltip>
+                                    </div>
+                                </div>
+                                <ng-template #notEditManeuvers>
+                                    <div class="row col-md-12 p-0 m-0">
+                                        <div class="col-auto" *ngFor="let flow of data.flows; let i = index">
+                                            <ejs-tooltip>
+                                                <ng-template #content>
+                                                    <div id="contentTooltip" class="toolbarContainer">
+                                                        <p class="colorLetter">
+                                                            {{data.flows[i].consecutive}}
+                                                            ({{data.flows[i].flowStatusName}})<br>
+                                                            Fecha programada :
+                                                            {{data.flows[i].startDate | ddMMyyyy}}<br>
+                                                            {{data.flows[i].description}}
+                                                        </p>
+                                                    </div>
+                                                </ng-template>
+                                                <a>
+                                                    <span class="{{data.flows[i].classColor}}">M{{i+1}} </span>
+                                                </a>
+                                            </ejs-tooltip>
+                                        </div>
+                                        <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
+                                            <div class="create-container-div">
+                                                <div class="my-2 mx-1 pointer">
+                                                    <span class="maneuver-flow bg-sio-white-gray create-maneuvers"
+                                                        (click)="modalFlows(data.flows, data, data.consecutive, data.flowConsignmentGroup.groupNumber)"
+                                                        data-toggle="modal" data-target="#modalFlows"> ... </span>
+                                                </div>
+                                            </div>
+                                        </ejs-tooltip>
+                                        <div class="col-auto ml-auto"
+                                            *ngIf="(data.actualStatus.value != 'Cancelada' && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
+                                            <ejs-tooltip content="Crear Maniobra">
+                                                <a class="text-right" (click)="saveManeuver(data)">
+                                                    <img [src]="'img/iconos/ic_plus.png' | assetUrl" width="12" alt="">
+                                                </a>
+                                            </ejs-tooltip>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='entryType.description' headerText='Ingreso' [visible]='false'></e-column>
+                    </e-columns>
+                </ejs-grid>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #childtemplateStartDate let-data>
+    <div (mouseover)="realStartDateAffectationValidation(data)">
+        <div
+            *ngIf="(((realStartDateElementIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realStartDateElementIsOk && validated.REGISTRAR_FECHAS_REALES)); else ModalstartDateElement">
+            <div class="ponter" (click)="openCalendarStartRealDateElement(data)" data-toggle="modal"
+                data-target="#startRealDateElementModal">
+                {{data.scheduledStartDate | ddMMyyyy}}
+            </div>
+        </div>
+        <ng-template #ModalstartDateElement>
+            <div class="context">
+                {{data.scheduledStartDate | ddMMyyyy}}
+            </div>
+        </ng-template>
+    </div>
+</ng-template>
+<ng-template #childtemplateFlag let-data>
+    <div>
+        <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+            [ngClass]="'color-'+data.flag.flagStartColorId"></em>
+    </div>
+</ng-template>
+<ng-template #childtemplateFlagEnd let-data>
+    <div>
+        <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+            [ngClass]="'color-'+data.flag.flagEndColorId"></em>
+    </div>
+</ng-template>
+<ng-template #childtemplateEndDate let-data>
+    <div (mouseover)="realEndDateAffectationValidation(data)">
+        <div
+            *ngIf="(((realEndDateElementIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realEndDateElementIsOk && validated.REGISTRAR_FECHAS_REALES)); else ModalendDateElement">
+            <div class="ponter" (click)="openCalendarEndRealDateElement(data)" data-toggle="modal"
+                data-target="#endRealDateElementModal">
+                <span>{{data.scheduledEndDate | ddMMyyyy}}</span>
+            </div>
+        </div>
+        <ng-template #ModalendDateElement>
+            <div class="context">
+                <span>{{data.scheduledEndDate | ddMMyyyy}}</span>
+            </div>
+        </ng-template>
+    </div>
+</ng-template>
+
+<!-- Modal de fecha inicial de consignaciones -->
+<div class="modal" id="startRealDateModal" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-sm" role="document" *ngIf="realStartDateConsignmentValue">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cambio de horario</h5>
+                <button id="realStartDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close"
+                    (click)="closeModalsDates()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 p-2">
+                        <label class="title mb-1">
+                            Fecha de inicio
+                            <span class="sio-required">*</span>
+                        </label>
+                        <div class="d-block">
+                            <div class="d-flex bd-highlight">
+                                <div class="px-0 bd-highlight" *ngIf='flagColor != undefined'>
+                                    <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                        [ngClass]="'color-'+flagColor"></em>
+                                </div>
+                                <div class="flex-shrink-1 w-100">
+                                    <datetime #calendar id="realStartDate" (valueChange)='changeStartRealDate($event)'
+                                        [date]='realStartDateConsignmentValue'>
+                                    </datetime>
+
+                                </div>
+                                <div class="flex-shrink-1 m-auto" *ngIf="cleanDate">
+                                    <em class="sio-icon ico-limpiar pointer" (click)="deleteRealStartDate()"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div *ngIf="showAlertdelete">
+                            <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
+                                La fecha de inicio real será eliminada.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlertdelete1">
+                            <div class="alert alert-danger" role="alert" ng-value="realStartDateConsignmentValue">
+                                No se puede eliminar la fecha real inicial.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlertdelete2">
+                            <div class="alert alert-danger" role="alert" ng-value="realStartDateConsignmentValue">
+                                La fecha real inicial ya está en null.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert">
+                            <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                                La fecha ingresada debe ser mayor o igual a la fecha inicial programada
+                                de la consignación.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert1">
+                            <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                                La fecha ingresada debe ser menor o igual a la fecha final programada
+                                de la consignación.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert2">
+                            <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                                La fecha ingresada debe ser menor o igual a la fecha final real
+                                de la consignación.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert3">
+                            <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                                La fecha ingresada debe ser menor o igual a la fecha inicial real
+                                de la afectación.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
+                    data-dismiss="modal">Cerrar</button>
+                <button type="button" (click)="updateRealStartDate()" class="btn sio-btn-primary"
+                    [disabled]="disabledButtonSaveModalDates || model.CauseRealStartDateChangeId == ''">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de fecha inicial de afectaciones -->
+<div class="modal" id="startRealDateElementModal" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" data-backdrop="false" role="document" *ngIf="realStartDateElementValue">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cambio de horario</h5>
+                <button id="realStartDateElementModal" type="button" class="close" data-dismiss="modal"
+                    aria-label="Close" (click)="closeModalsDates()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-5 pr-0">
+                        <label class="title mb-1">
+                            Fecha de inicio
+                            <span class="sio-required">*</span>
+                        </label>
+                        <div class="d-block">
+                            <div class="d-flex bd-highlight">
+                                <div class="px-0 bd-highlight" *ngIf='flagColor != undefined'>
+                                    <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                        [ngClass]="'color-'+flagColor"></em>
+                                </div>
+                                <div class="flex-shrink-1 w-100">
+                                    <datetime #calendar id="realStartDate"
+                                        (valueChange)='changeStartRealDateElement($event)'
+                                        [date]='realStartDateElementValue'>
+                                    </datetime>
+                                </div>
+                                <div class="flex-shrink-1 m-auto" *ngIf="cleanDate">
+                                    <em class="sio-icon ico-limpiar pointer"
+                                        (click)="deleteRealStartDateElement()"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-7">
+                        <label class="title">
+                            Causa
+                            <span class="sio-required">*</span>
+                        </label>
+                        <dropdownlist [data]="dateCause" [text]="'Seleccione el estado actual'"
+                            (valueChange)="changeStartDateStatusElement($event)" [enableClear]='false'
+                            [defaultValue]='affectations.CauseRealStartDateChangeId' required>
+                        </dropdownlist>
+                        <div *ngIf="affectations.CauseRealStartDateChangeId == ''">
+                            <span class="a sio-message-error">
+                                El campo Causa es obligatorio
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div *ngIf="showAlert4">
+                            <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
+                                Los campos con <span class="a sio-message-error">*</span> son obligatorios
+                            </div>
+                        </div>
+                        <div *ngIf="showAlertdelete">
+                            <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
+                                La fecha de inicio real del elemento será eliminada.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlertdelete1">
+                            <div class="alert alert-danger" role="alert" ng-value="realStartDateConsignmentValue">
+                                No se puede eliminar la fecha real inicial del elemento.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert">
+                            <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                                La fecha ingresada debe ser mayor o igual a la programada de la afectación.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert1">
+                            <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                                La fecha ingresada debe ser mayor o igual a la fecha inicial real de la
+                                consignacion.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert2">
+                            <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                                La fecha ingresada debe ser menor o igual a la fecha final Programada de la
+                                afectacion.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert3">
+                            <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                                La fecha ingresada debe ser menor o igual a la fecha real final de la
+                                afectación.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
+                    data-dismiss="modal">Cerrar</button>
+                <button type="button" (click)="updateChangeAffectation()" class="btn sio-btn-primary"
+                    [disabled]="disabledButtonSaveModalDates || affectations.CauseRealStartDateChangeId == ''">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de fecha final de consignaciones -->
+<div class="modal" id="endRealDateModal" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-sm" data-backdrop="false" role="document" *ngIf="realEndDateConsignmentValue">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cambio de horario</h5>
+                <button id="realEndDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" (click)="closeModalsDates()">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 p-2">
+                        <label class="title mb-1">
+                            Fecha de fin
+                            <span class="sio-required">*</span>
+                        </label>
+                        <div class="d-block">
+                            <div class="d-flex bd-highlight">
+                                <div class="px-0 bd-highlight" *ngIf='flagColor != undefined'>
+                                    <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                        [ngClass]="'color-'+flagColor"></em>
+                                </div>
+                                <div class="flex-shrink-1 w-100">
+                                    <datetime id="realEndDate" (valueChange)='changeEndRealDate($event)'
+                                        [date]='realEndDateConsignmentValue'>
+                                    </datetime>
+                                </div>
+                                <div class="flex-shrink-1 m-auto" *ngIf="cleanDate">
+                                    <em class="sio-icon ico-limpiar pointer" (click)="deleteRealEndDate()"
+                                        *ngIf="cleanDate"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div *ngIf="showAlertdelete">
+                            <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
+                                La fecha final real será eliminada.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlertdelete1">
+                            <div class="alert alert-danger" role="alert" ng-value="realStartDateConsignmentValue">
+                                La fecha real final ya está en null.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert">
+                            <div class="alert alert-danger" ng-value="realEndDateConsignmentValue">
+                                La fecha ingresada debe ser mayor o igual a la fecha de inicio real de
+                                la consignación.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert1">
+                            <div class="alert alert-danger" ng-value="realEndDateConsignmentValue">
+                                La fecha ingresada debe ser mayor o igual a la fecha final real de
+                                la afectación.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
+                    data-dismiss="modal">Cerrar</button>
+                <button type="button" (click)="updateRealEndDate()" class="btn sio-btn-primary"
+                    [disabled]="disabledButtonSaveModalDates || model.CauseRealEndDateChangeId == ''">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de fecha final de afectaciones -->
+<div class="modal" id="endRealDateElementModal" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" data-backdrop="false" role="document" *ngIf="realEndDateElementValue">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cambio de horario</h5>
+                <button id="realEndDateElementModal" type="button" class="close" data-dismiss="modal"
+                    aria-label="Close">
+                    <span aria-hidden="true" (click)="closeModalsDates()">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-5 pr-0">
+                        <label class="title mb-1">
+                            Fecha de fin
+                            <span class="sio-required">*</span>
+                        </label>
+                        <div class="d-block">
+                            <div class="d-flex bd-highlight">
+                                <div class="px-0 bd-highlight" *ngIf='flagColor != undefined'>
+                                    <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                        [ngClass]="'color-'+flagColor"></em>
+                                </div>
+                                <div class="flex-shrink-1 w-100">
+                                    <datetime id="realEndDate" (valueChange)='changeEndRealDateElement($event)'
+                                        [date]='realEndDateElementValue'>
+                                    </datetime>
+                                </div>
+                                <div class="flex-shrink-1 m-auto" *ngIf="cleanDate">
+                                    <em class="sio-icon ico-limpiar pointer" (click)="deleteRealEndDateElement()"
+                                        *ngIf="cleanDate"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-7">
+                        <label class="title">
+                            Causa
+                            <span class="sio-required">*</span>
+                        </label>
+                        <dropdownlist [data]="dateCause" [text]="'Seleccione el estado actual'"
+                            (valueChange)="changeEndDateStatusElement($event)" [enableClear]='false'
+                            [defaultValue]='affectations.CauseRealEndDateChangeId'>
+                        </dropdownlist>
+                        <div *ngIf="affectations.CauseRealEndDateChangeId == ''">
+                            <span class="a sio-message-error">
+                                La causa es obligatoria
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div *ngIf="showAlert3">
+                            <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
+                                Los campos con <span class="a sio-message-error">*</span> son obligatorios
+                            </div>
+                        </div>
+                        <div *ngIf="showAlertdelete">
+                            <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
+                                La fecha final real del elemento será eliminada.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlertdelete1">
+                            <div class="alert alert-danger" role="alert" ng-value="realStartDateConsignmentValue">
+                                No se puede eliminar la fecha real final del elemento.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert">
+                            <div class="alert alert-danger" ng-value="realEndDateElementValue">
+                                La fecha ingresada debe ser mayor o igual a la fecha inicial real de la
+                                afectación.
+                            </div>
+                        </div>
+                        <div *ngIf="showAlert1">
+                            <div class="alert alert-danger" ng-value="realEndDateElementValue">
+                                La fecha ingresada debe ser menor o igual a la fecha final real de la
+                                consignación.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
+                    data-dismiss="modal">Cerrar</button>
+                <button type="button" (click)="updateEndChangeAffectation()" class="btn sio-btn-primary"
+                    [disabled]="disabledButtonSaveModalDates || affectations.CauseRealEndDateChangeId == ''">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" tabindex="0" id="levelImpactModal" tabindex="-1" role="dialog" data-backdrop="static"
+    data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nivel de impacto</h5>
+                <button id="impactLevelModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span class="label">Nivel de impacto</span>
+                                <combobox [data]="levelImpact" [text]="'Seleccione nivel de impacto'"
+                                    (valueChange)="changeLevelImpact($event)" [defaultValue]="levelImpactValue">
+                                </combobox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" (click)="updateLevelImpact()" class="btn sio-btn-primary">Guardar</button>
+                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+                    data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal de asignación de grupo-->
+<consignment-group #selectGroup [dateConsult]="date"></consignment-group>
+
+<!-- Modal cambio de estado -->
+<div class="modal" id="actualStatusModal" role="dialog" data-backdrop="static" data-keyboard="false">
+    <form [formGroup]="formModalCauseStatus" novalidate class="form-create-consignment" disable>
+        <div class="modal-dialog modal-lg" data-backdrop="false" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalle de estado</h5>
+                    <button id="actualStatusModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-12">
+                            <label class="title">
+                                Estado
+                                <span class="sio-required">*</span>
+                            </label>
+                            <dropdownlist [data]="stateNow" [text]="'Seleccione el estado actual'"
+                                (valueChange)="changeActualStatus($event)" [defaultValue]="model.NewStatusId"
+                                [enableClear]="false">
+                            </dropdownlist>
+                        </div>
+                        <div class="col-md-4 col-sm-12">
+                            <label class="title">
+                                Causa
+                                <span class="sio-required">*</span>
+                            </label>
+                            <dropdownlist [data]="statusCauses" [text]="'Seleccione el estado actual'"
+                                (valueChange)="changeCause($event)" [value]="'id'" [description]="'value'"
+                                [defaultValue]="statusCauseValue" [enableClear]="false"></dropdownlist>
+                        </div>
+                        <div class="col-md-4 col-sm-12">
+                            <label class="title">
+                                Fecha de cambio <span class="sio-required">*</span>
+                            </label>
+                            <div class="flex-shrink-1 w-100">
+                                <datetime id="dateChange" (valueChange)='changeDate($event)'[date]='dateChangeValue'>
+                                </datetime>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-sm-12">
+                            <label class="title">Observación</label>
+                            <textarea formControlName="observation" name="observation"
+                                class="form-control form-control-sm sio-textarea" rows="4" maxlength="250">
+                            </textarea>
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="alert alert-danger mt-3 col-sm-12" role="alert" *ngIf="messageError">
+                            La fecha de cambio ingresada debe ser mayor o igual a la ultima fecha cambio registrada.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <ng-template #tieneFecha></ng-template>
+                    <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+                        data-dismiss="modal">Cancelar </button>
+                    <button type="submit" [disabled]="statusChange === true || messageError" class="btn sio-btn-primary"
+                        (click)="updateActualStatus()">Guardar </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal" id="modalFlows" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detalle de secuencias para: {{tittleConsecutive}}</h5>
+                <button id="realEndDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <modal-flows #modalFlow></modal-flows>
+                <div class="form-buttons text-center">
+                    <button type="button" class="btn sio-btn-primary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Notificaciones -->
+<div class="control-section">
+    <ejs-dialog #modalNotification [buttons]='aceptButtons' [header]='tittleNotification' [height]='heightModal'
+        [width]='widthModal' [animationSettings]='animationSettings' [showCloseIcon]='showCloseIcon' [visible]='false'
+        [content]='messageNotification' [isModal]='isModal'> </ejs-dialog>
+</div>
+<consignment-report #consignmentReport></consignment-report>

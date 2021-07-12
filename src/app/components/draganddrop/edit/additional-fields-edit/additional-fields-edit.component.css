@@ -1,0 +1,21 @@
+.disabledAll{
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.disabledTextField{
+    pointer-events: none;
+    opacity: 0.6;
+}
+.padding-right{    
+    padding-right: 0px;
+}
+
+.padding-search-button{
+    padding-left: 10px;
+    padding-right: 0px;
+}
+
+.pointer{
+    cursor: pointer;
+}

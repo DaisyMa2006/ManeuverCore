@@ -1,0 +1,82 @@
+.disabled-class{
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+.tablero-regreso {
+  border-right: 2px solid #8080804f;
+}
+
+.chipModify{
+  background-color:#ffffff;
+  Color:  #440099;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(134, 134, 134, 1);
+  font-size: 12px;
+  font-weight: bolder;
+  border-radius: 50px;
+  float: left;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 3px;
+  padding-right: 4px;
+  margin-top: 3px;
+  margin-bottom: 3px;
+  margin-left: 0px;
+  margin-right: 10px;
+  /* padding: 5px;
+  margin: 5px; */
+}
+
+.list-group-item{
+  padding:0px;
+  background-color: #ffffff;
+  border: 0px;
+  text-align: left;
+  border-color: #440099;
+  cursor: pointer;
+}
+  
+.chipModify.active{
+  background-color: #440099;
+  border-color: #440099;
+}
+  
+.list-group-item.active{
+  color:white;
+  background-color: #440099;
+  border-color: #440099;
+}
+
+.list-group-horizontal-lg .list-group-item:last-child {
+  margin-right: 10px;
+  margin-left: 10px;
+  border-top-right-radius: .25rem;
+  border-bottom-right-radius: .25rem;
+  border-bottom-left-radius: 0;
+}
+
+.e-checkbox-wrapper .e-label {
+  cursor: pointer;
+    display: inline-block;
+    font-family: "Roboto", "Segoe UI", "GeezaPro", "DejaVu Serif", "sans-serif", "-apple-system", "BlinkMacSystemFont";
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 18px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+.colSm2 {
+  flex: 0 0 16.666667%;
+  max-width: 10.666667%;
+}
+
+.traslateDivs{
+  transform: translateX(280px);
+}

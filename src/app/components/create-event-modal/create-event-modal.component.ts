@@ -1,0 +1,325 @@
+import { Component, Input, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import utils from '../../utils/utils'
+import { EventsModel } from 'src/app/model/events.model';
+import { TypeValueModel } from 'src/app/model/TypeValue';
+import { ComboboxComponent } from '../combobox/combobox.component';
+import Utilities from 'src/app/utils/utilities';
+import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+import { TypeValuesModel } from 'src/app/model/type-values.model';
+import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
+import { EventsService } from 'src/app/api/services/sio/events.service';
+import { EventManeuverServiceEvent } from '../../events/events-maneuver.service.Event';
+import { DatetimeComponent } from '../datetime/datetime.component';
+import { CheckBoxComponent } from '@syncfusion/ej2-angular-buttons';
+import { isNullOrUndefined } from 'util';
+import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+require('jquery-ui-dist/jquery-ui');
+const $ = require('jquery');
+@Component({
+  selector: 'create-event-modal',
+  templateUrl: './create-event-modal.component.html',
+  styleUrls: ['./create-event-modal.component.scss']
+})
+export class CreateEventModalComponent implements OnInit {
+
+  private sioAlert: any
+
+  @Input() statusEvent: Array<TypeValueModel> = [];
+  @Input() allElements: Array<any> = [];
+  @Input() eventCategories: Array<any> = [];
+  @Input() detailedCauses: Array<any> = [];
+  @Input() classificationList: Array<TypeValuesModel> = [];
+
+  @Output() modalClosed = new EventEmitter();
+  @Output() refreshGrid = new EventEmitter();
+
+  @ViewChild('elementsCombo', {static: false}) elementsCombo: ComboboxComponent;
+  @ViewChild('classificationCombo', {static: false}) classificationCombo: ComboboxComponent;
+  @ViewChild('causeCombo', {static: false}) causeCombo: ComboboxComponent;
+  @ViewChild('typeCombo', {static: false}) typeCombo: ComboboxComponent;
+  @ViewChild('canoCombo', {static: false}) canoCombo: ComboboxComponent;
+  @ViewChild('categoryCombo', {static: false}) categoryCombo: ComboboxComponent;
+  @ViewChild('detailedCauseCombo', {static: false}) detailedCauseCombo: ComboboxComponent;
+  @ViewChild('descriptionTexBox', {static: false}) descriptionTexBox: TextBoxComponent;
+  @ViewChild('dateTime', {static: false}) dateTime: DatetimeComponent;
+  @ViewChild('DNACheckbox', {static: false}) DNAcombobox: CheckBoxComponent;
+  @ViewChild('frequencyCheckbox', {static: false}) frequencyCheckbox: CheckBoxComponent;
+  @ViewChild('voltageCheckbox', {static: false}) voltageCheckbox: CheckBoxComponent;
+
+  elementsAsociated = []
+  typesList: Array<any> = [];
+  detailedCausesByCategory: Array<any> = []
+  dataAnalysis: string = ''
+  dataCANO: Array<any> = ['']
+  event: EventsModel = new EventsModel()
+  eventStatusDescription: TypeValueModel = new TypeValueModel()
+  utils = new utils();
+  utilities = new Utilities();
+  date = this.utils.convertDate(new Date());
+  messageError: string = '';
+  title: string;
+  createEventMode: boolean = false;
+  elementCano: any;
+  blockButtonSave: boolean = false;
+
+  constructor(private sioAlertService: SioAlertService,
+    private loadingScreenService: LoadingScreenService,
+    private eventManerversControllerService: EventsService,
+    private eventManeuverServiceEvent: EventManeuverServiceEvent) {
+    this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.event.date = this.date;
+    this.typesList = environment.typesEvent;
+    this.event.hasVoltageEvents = this.event.hasFrecuencyEvents = this.event.hasDNA = false;
+  }
+
+  ngOnInit() {
+    $('#modalNewEvents').draggable({ handle: '.modal-header' });
+    $('#elementsModal').draggable({ handle: '.modal-header' });
+    this.dataCANO = environment.yesNotList;
+  }
+
+  clearForm() {
+    this.event = new EventsModel();
+    this.messageError = null
+    this.descriptionTexBox.value = null;
+    this.DNAcombobox.checked = false;
+    this.frequencyCheckbox.checked = false;
+    this.voltageCheckbox.checked = false;
+    this.dataAnalysis = '';
+    this.resetCombobox()
+  }
+
+  /* istanbul ignore next */
+  resetCombobox() {
+    this.elementsCombo.combobox.value = null;
+    this.classificationCombo.combobox.value = null;
+    this.causeCombo.combobox.value = null;
+    this.typeCombo.combobox.value = null;
+    this.canoCombo.combobox.value = null;
+    this.categoryCombo.combobox.value = null;
+    this.detailedCauseCombo.combobox.value = null;
+  }
+
+  showModal(modalId: string, createEvent: boolean, eventToEdit?: EventsModel) {
+    if (modalId == 'modalNewEvents') {
+      this.createEventMode = createEvent;
+      const idStatus = isNullOrUndefined(eventToEdit) ? null : eventToEdit.statusType.id;
+      this.dateTime.date = createEvent ? this.utils.convertDate(new Date()) : eventToEdit.date;
+      this.event.date = this.dateTime.date;
+      this.dateTime.ngOnInit()
+      if (!isNullOrUndefined(eventToEdit)) {
+        this.event = JSON.parse(JSON.stringify(eventToEdit));
+      }
+      this.setStatus(idStatus);
+    }
+    $(`#${modalId}`).modal('show');
+  }
+
+  /* istanbul ignore next */
+  closeModal() {
+    this.modalClosed.emit(true);
+  }
+
+  setStatus(id: string) {
+    const idStatus = isNullOrUndefined(id) ? environment.creado : id;
+    const index = this.statusEvent.findIndex(item => item.id === idStatus);
+    if (index != -1) {
+      this.eventStatusDescription = this.statusEvent[index]
+      this.event.statusTypeId = this.eventStatusDescription.id;
+    }
+  }
+
+  setAllCombobox(event: EventsModel) {
+    const classification = this.classificationList.find(item => item.id === event.cndClassificationId);
+
+    this.typeCombo.defaultValue = event.eventType.value;
+    this.elementsCombo.defaultValue = event.elementName;
+    this.canoCombo.defaultValue = event.cano ? 'Si' : 'No';
+    this.classificationCombo.defaultValue = isNullOrUndefined(classification) ? null : classification.value;
+    let description = isNullOrUndefined(classification) ? null : classification.description;
+    this.dataAnalysis = this.extractRequireAnalysis(description);
+    this.detailedCauses.forEach(cause => {
+      if (cause.data.some(data => data.id === event.causeTypeId)) {
+        this.categoryCombo.defaultValue = cause.description;
+        const detailedCause = cause.data.find(d => d.id === event.causeTypeId);
+        this.detailedCauseCombo.defaultValue = isNullOrUndefined(detailedCause) ? null : detailedCause.description;
+      }
+    })
+    this.setComboPrivateProperty();
+  }
+
+  /* istanbul ignore next */
+  setComboPrivateProperty() {
+    this.elementsCombo.combobox.value = this.elementsCombo.defaultValue;
+    this.typeCombo.combobox.value = this.typeCombo.defaultValue;
+    this.classificationCombo.combobox.value = this.classificationCombo.defaultValue;
+    this.categoryCombo.combobox.value = this.categoryCombo.defaultValue;
+    this.causeCombo.combobox.value = this.causeCombo.defaultValue;
+    this.canoCombo.combobox.value = this.canoCombo.defaultValue;
+  }
+
+  loadDetailedCauseByCategory(category: object) {
+    let categorySelected = this.detailedCauses.find(item => item.description === category)
+    if(isNullOrUndefined(categorySelected)) return ['']
+    return categorySelected.data.length == 0 ? [''] : categorySelected.data
+  }
+
+  extractRequireAnalysis(description: string) {
+    if(description == null) return ''
+    const requireAnalysis = description.slice(-3);
+    return requireAnalysis == '[1]' ? 'Si' : 'No'
+  }
+
+  onChangeClassification(event) {
+    if (!event.isInteracted) { return }
+    if (event.itemData == null) {
+      this.event.cndClassificationId = null;
+      this.dataAnalysis = '';
+      return;
+    }
+    this.event.cndClassificationId = event.itemData.id;
+    this.dataAnalysis = this.extractRequireAnalysis(event.itemData.description);
+  }
+
+  onChangeType(event) {
+    if (!event.isInteracted) { return }
+    if (event.itemData != null) { 
+      this.event.eventTypeId = event.itemData.id;
+      const type = environment.typesEvent.find(item => item.id == event.itemData.id);
+      if(this.event.eventType == undefined) this.event.eventType = new TypeValuesModel(); 
+      this.event.eventType.description = type.description; 
+      this.event.eventType.value = type.value;
+      this.event.eventType.id = type.id;  
+    }
+    else { this.event.eventTypeId = null }
+  }
+
+  onElementSelected(event) {
+    this.elementsCombo.defaultValue = event[0].value;
+    this.elementsAsociated = []
+  }
+
+  onChangeCause(event) {
+    if (!event.isInteracted) { return }
+    if (event.itemData == null) { this.event.causeTypeId = null }
+    else { 
+      this.event.causeTypeId = event.itemData.id;
+      this.event.causeType.id = event.itemData.id;
+      this.event.causeType.description = event.itemData.description;
+      this.event.causeType.disabled = event.itemData.disabled;
+      this.event.causeType.order = event.itemData.order;
+      this.event.causeType.type = event.itemData.type;
+      this.event.causeType.typeId = event.itemData.typeId;
+      this.event.causeType.value = event.itemData.value;
+    }
+  }
+
+  onChangeElement(event) {
+    let element = event.itemData;
+    if (element == null) {
+      this.event.cano = this.event.elementId = this.event.elementName = this.event.elementSubareaName = null;
+      this.elementCano = '';
+      return;
+    }
+    if (!event.isInteracted) {
+      element = this.allElements.find(item => item.name == element.name);
+    }
+    if (element != null) {
+      this.event.elementId = element.id;
+      this.event.elementName = element.name;
+      this.event.elementSubareaName = element.subareaName;
+      this.event.cano = !isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
+      this.elementCano = this.event.cano ? 'si':'no';
+    }
+  }
+
+  onChangeDate(event) {
+    if (event != null) { this.event.date = this.utils.convertDate(event) }
+    else { this.event.date = null }
+  }
+
+  onChangeCategory(event) {
+    if(event.isInteracted) this.causeCombo.clean();
+    this.event.causeTypeId = null;
+    if (event.itemData == null)  { 
+      this.detailedCausesByCategory = JSON.parse(JSON.stringify(['']));
+      return 
+    }
+    this.detailedCausesByCategory = this.loadDetailedCauseByCategory(event.itemData);
+  }
+
+  checkboxEvent(event: any, type: string) {
+    const checked = event.checked;
+    switch (type) {
+      case 'DNA':
+        this.event.hasDNA = checked;
+        break;
+
+      case 'frequency':
+        this.event.hasFrecuencyEvents = checked;
+        break;
+
+      case 'voltage':
+        this.event.hasVoltageEvents = checked;
+        break;
+    }
+  }
+
+  descriptionHandler(event) {
+    this.event.description = event.value;
+    this.event['infoAditional']= { description:event.value }
+  }
+
+  validateEvent() {
+    this.messageError = ''
+    if (this.event.date == null || this.event.date == "aN/aN/NaN aN:aN") {
+      this.messageError = 'El campo Fecha / Hora es obligatorio';
+    }
+    else if (this.event.eventTypeId == null) {
+      this.messageError = 'El campo Tipo es obligatorio';
+    }
+    else {
+      this.saveEvent(this.event);
+    }
+  }
+
+  callAfterThen() {
+    this.clearForm();
+    this.modalClosed.emit(true);
+    this.blockButtonSave = false;
+    $('#modalNewEvents').modal('hide');
+    this.loadingScreenService.stopLoading();
+  }
+
+  callAfterCatch(error) {
+    this.clearForm();
+    this.modalClosed.emit(true);
+    this.blockButtonSave = false;
+    this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    this.loadingScreenService.stopLoading();
+  }
+
+  saveEvent(event) {
+    this.loadingScreenService.startLoading();
+    this.blockButtonSave = true;
+    if (this.createEventMode) {
+      this.eventManerversControllerService.createEvent(event)
+        .then(() => {
+          this.callAfterThen();
+          /* istanbul ignore next */
+          this.eventManeuverServiceEvent.addEvent(true);
+        })
+        .catch(error => this.callAfterCatch(error));
+    }
+    else {
+      this.eventManerversControllerService.updateEvent(event)
+        .then(() => {
+          this.refreshGrid.emit(event);
+          this.callAfterThen()
+        })
+        .catch(error => this.callAfterCatch(error));
+    }
+  }
+}
