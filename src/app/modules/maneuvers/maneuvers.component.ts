@@ -1447,11 +1447,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.removeRealStartDate = undefined;
   }
 
-  /* istanbul ignore next */
-  exportExcel() {
-    this.grid.excelExport();
-  }
-
   exportQueryToExcel() {
 
     this.getDataToExcelExport(this.data)
@@ -1474,26 +1469,24 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       let dataToExport: Array<any> = [];
       let colsLength: Array<any> = [];
       let colsWidth = {
-        'Código': { width: 0, type: null },
-        'Sub Área': { width: 0, type: null },
-        'Tipo': { width: 0, type: null },
-        'Elemento': { width: 0, type: null },
-        'Agente': { width: 0, type: null },
-        'Fecha Inicio': { width: 0, type: 'd' },
-        'Fecha Fin': { width: 0, type: 'd' },
-        'Fecha Inicio Real': { width: 0, type: 'd' },
-        'Fecha Fin Real': { width: 0, type: 'd' },
-        'Autorización': { width: 0, type: null },
-        'Impacto Operativo': { width: 0, type: null },
-        'Recele': { width: 0, type: null },
-        'Grupo': { width: 0, type: null },
-        'Estado': { width: 0, type: null },
-        'Secuencia': { width: 0, type: null },
+        'Código': { width: 0 },
+        'Sub Área': { width: 0 },
+        'Tipo': { width: 0 },
+        'Elemento': { width: 0 },
+        'Agente': { width: 0 },
+        'Fecha Inicio': { width: 0 },
+        'Fecha Fin': { width: 0 },
+        'Fecha Inicio Real': { width: 0 },
+        'Fecha Fin Real': { width: 0 },
+        'Autorización': { width: 0 },
+        'Impacto Operativo': { width: 0 },
+        'Recele': { width: 0 },
+        'Grupo': { width: 0 },
+        'Estado': { width: 0 },
+        'Secuencia': { width: 0 },
       };
 
       dataExportSort.forEach((maneuver: any, index: number) => {
-        console.log(maneuver);
-        console.log(maneuver.actualStatusId);
         dataToExport.push({
           'Código': this.setColumnWidth(colsWidth, 'Código', maneuver.consecutive),
           'Sub Área': this.setColumnWidth(colsWidth, 'Sub Área', maneuver.element.subareaName),
@@ -1508,7 +1501,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           'Impacto Operativo': this.setColumnWidth(colsWidth, 'Impacto Operativo', maneuver.consignmentImpact.hasOperativeImpact),
           'Recele': this.setColumnWidth(colsWidth, 'Recele', maneuver.consignmentImpact.receleConsecutiveByDate),
           'Grupo': this.setColumnWidth(colsWidth, 'Grupo', maneuver.flowConsignmentGroup.groupNumber),
-          'Estado': this.setColumnWidth(colsWidth, 'Estado', maneuver.actualStatusId),
+          'Estado': this.setColumnWidth(colsWidth, 'Estado', maneuver.actualStatus.description),
           'Secuencia': this.setColumnWidth(colsWidth, 'Secuencia', maneuver.param)
         });
       });
