@@ -358,7 +358,7 @@
                                                     </ng-template>
                                                     <div class="pointer"
                                                         [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
-                                                        routerLink="/maneuvers-edit/{{'maneuvers'}}/{{data.id}}/{{flow.flowId}}/{{data.flowConsignmentGroup.groupNumber}}/{{data.actualStatus.id}}/{{date | replace:'/':'-'}}/{{data.element.name}}">
+                                                        routerLink="/maneuvers-edit/{{'maneuvers'}}/{{data.id}}/{{flow.flowId}}/{{data.flowConsignmentGroup.groupNumber}}/{{data.actualStatus.id}}/{{date | replace:'/':'-'}}">
                                                         <span>M{{i+1}}</span>
                                                     </div>
                                                 </ejs-tooltip>
