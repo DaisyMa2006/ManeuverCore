@@ -159,7 +159,7 @@
                                                 *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
                                                 class="pointer"
                                                 (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment, dateConsult)">
-                                                <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
+                                                <em [ngClass]="!data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
                                                     class="sio-icon ico-autorizacion"></em>
                                             </span>
                                             <ng-template #notLockedAuthorization>
