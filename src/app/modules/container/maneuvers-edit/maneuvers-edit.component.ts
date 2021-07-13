@@ -36,7 +36,6 @@ import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import additionalFieldsUtils from 'src/app/utils/template/additionalFieldsUtils';
 import { CloneManeuverComponent } from 'src/app/components/clone-maneuver/clone-maneuver.component';
-import { ElementModel } from 'src/app/model/element.model';
 import { ModalActionsOperativesComponent } from 'src/app/components/modal-actions-operatives/modal-actions-operatives.component';
 import { Subscription } from 'rxjs';
 import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
@@ -72,6 +71,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   consignmentGroupData: any;
   utils: any;
   utilities: any;
+  elementin:any
   user = {
     name: '',
     company: '',
@@ -261,6 +261,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.flowId = this.route.snapshot.paramMap.get('flow');
       this.dateFilter = this.route.snapshot.paramMap.get('dateFilter');
       this.actualStatusConsignment = this.route.snapshot.paramMap.get('actualStatus');
+      this.elementin = this.route.snapshot.paramMap.get('company');
       this.consignmentGroupData = {
         "consignmentId": this.consignmentId,
         "dateFilter": this.dateFilter,
@@ -464,9 +465,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         }
         this.receiveInitialDatesEmit(startDateAndEndDate);
         if (isNullOrUndefined(this.flow.description))
-          this.$sectionTimes.changeValueDescription('');
+          this.$sectionTimes.changeValueDescription(this.elementin);
         else
-          this.$sectionTimes.changeValueDescription(this.flow.description);
+          this.$sectionTimes.changeValueDescription(this.elementin);
         let flowAndPanel = { "flow": this.flow, "panelDash": this.panelDash, "typePanel": this.typePanel }
         this.$sectionTimes.consecutive(flowAndPanel);
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
@@ -1545,7 +1546,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       for(let i = 0; i < subSystems.length; i++) {
         elementExistInSubSystem = subSystems[i].elements.find(itemSubSystemElement => itemSubSystemElement.id == element.id);
         if(!isNullOrUndefined(elementExistInSubSystem)) {break;}
-      };
+      }
       if(isNullOrUndefined(elementExistInSubSystem)) {
         let elementInfo = {
           elementId: element.id,

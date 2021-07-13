@@ -15,7 +15,7 @@ const routes: Routes = [
   { path: 'maneuvers', component: ManeuversComponent },
   { path: 'events-maneuvers', component: EventsManeuversComponent },
   { path: 'maneuvers-edit/:panel/:id', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: 'maneuvers-edit/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter/:company', component: ManeuversEditComponent },
   { path: 'maneuvers-edit/:panel/:dashboard/:id', component: ManeuversEditComponent },
   { path: 'maneuvers-edit/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
   { path: 'maneuvers-edit/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
@@ -31,6 +31,6 @@ const routes: Routes = [
   exports: [RouterModule],
   providers: [
     { provide: APP_BASE_HREF, useValue: '/' },
-  ],
+  ], 
 })
 export class AppRoutingModule { }
