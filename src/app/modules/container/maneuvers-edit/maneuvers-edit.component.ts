@@ -261,7 +261,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.flowId = this.route.snapshot.paramMap.get('flow');
       this.dateFilter = this.route.snapshot.paramMap.get('dateFilter');
       this.actualStatusConsignment = this.route.snapshot.paramMap.get('actualStatus');
-      this.elementin = this.route.snapshot.paramMap.get('company');
       this.consignmentGroupData = {
         "consignmentId": this.consignmentId,
         "dateFilter": this.dateFilter,
@@ -467,7 +466,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         if (isNullOrUndefined(this.flow.description))
           this.$sectionTimes.changeValueDescription(this.elementin);
         else
-          this.$sectionTimes.changeValueDescription(this.elementin);
+          this.$sectionTimes.changeValueDescription(this.flow.description);
         let flowAndPanel = { "flow": this.flow, "panelDash": this.panelDash, "typePanel": this.typePanel }
         this.$sectionTimes.consecutive(flowAndPanel);
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
