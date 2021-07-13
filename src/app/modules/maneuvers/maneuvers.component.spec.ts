@@ -16,7 +16,7 @@ import { DragManeuverServiceEvent } from 'src/app/events/drag-maneuver.service.E
 import { SessionStorageService } from 'src/app/api/services/session-storage.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { SignalRService } from 'src/app/events/signalr.service';
-import { dataWithValueMockEditListener, dataWithValueMockEditListenerTwo, maneuversMocksService } from '@mocks/maneuversMocks';
+import { dataWithValueMockEditListener, maneuversMocksService } from '@mocks/maneuversMocks';
 import 'jquery-ui-dist/jquery-ui';
 import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
@@ -50,7 +50,7 @@ class DateTimeServiceEventHub {
   }
 }
 
-describe('ManeuversComponent', () => {
+fdescribe('ManeuversComponent', () => {
   let component: ManeuversComponent;
   let fixture: ComponentFixture<ManeuversComponent>;
   let dataConsignamet = new maneuversMocksService();
@@ -390,23 +390,9 @@ describe('ManeuversComponent', () => {
     expect(component.filterByConsigments.Consecutive).toEqual('123456')
   })
 
-  it('Should call toolbarClick', () => {
-    let args;
-    args = {
-      item: {
-        id: 'excelexport'
-      }
-    }
-    args.item.id = 'excelexport'
-    const childComponent = jasmine.createSpyObj('GridComponent', ['excelExport']);
-    component.grid = childComponent;
-    component.toolbarClick(args);
-    expect(component.grid.excelExport).toHaveBeenCalled()
-  })
-
   it('Should export excel file', () => {
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    spyOn(component, 'getDataToExcelExport').and.returnValue(Promise.resolve([]))
+    spyOn(component, 'getDataToExcelExport').and.returnValue(Promise.resolve({ "dataToExport": {}, "colsLength": [] }))
 
     component.exportQueryToExcel();
 
@@ -415,9 +401,9 @@ describe('ManeuversComponent', () => {
 
   it('Should get data to export', () => {
     component.getDataToExcelExport(dataConsignamet.loadConsignamentMock().slice())
-    .then((data) => {
-      expect(data).toBeDefined();
-    });
+      .then((data) => {
+        expect(data).toBeDefined();
+      });
   })
 
   it('Should set cardFilterCollapsed', () => {

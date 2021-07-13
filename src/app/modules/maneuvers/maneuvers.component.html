@@ -358,7 +358,7 @@
                                                     </ng-template>
                                                     <div class="pointer"
                                                         [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
-                                                        routerLink="/maneuvers-edit/{{'maneuvers'}}/{{data.id}}/{{flow.flowId}}/{{data.flowConsignmentGroup.groupNumber}}/{{data.actualStatus.id}}/{{date | replace:'/':'-'}}/{{data.element.name}}">
+                                                        routerLink="/maneuvers-edit/{{'maneuvers'}}/{{data.id}}/{{flow.flowId}}/{{data.flowConsignmentGroup.groupNumber}}/{{data.actualStatus.id}}/{{date | replace:'/':'-'}}">
                                                         <span>M{{i+1}}</span>
                                                     </div>
                                                 </ejs-tooltip>
@@ -375,7 +375,7 @@
                                             </div>
                                         </ejs-tooltip>
                                         <ejs-tooltip content="Crear Maniobra"
-                                            *ngIf="(data.actualStatus.value != 'Cancelada' && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
+                                            *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
                                             <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
                                                 <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
                                             </div>
