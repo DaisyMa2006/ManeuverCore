@@ -1787,6 +1787,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
+    this.flow.description = data.element.name;
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 
