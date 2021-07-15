@@ -474,6 +474,14 @@
         </ng-template>
     </div>
 </ng-template>
+<ng-template #childtemplateTypeElement let-data>
+    <div *ngIf='data.urlTypeElement != "ND"' class="icono-in-grid">
+        <span [class]="'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"> </span>
+    </div>
+    <div *ngIf='data.urlTypeElement == "ND"'>
+        <span>ND</span>
+    </div>
+</ng-template>
 
 <!-- Modal de fecha inicial de consignaciones -->
 <div class="modal" id="startRealDateModal" role="dialog" data-backdrop="static" data-keyboard="false">

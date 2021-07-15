@@ -66,6 +66,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('childtemplateEndDate', {static: true}) public childtemplateEndDate: any;
   @ViewChild('childtemplateFlag', {static: true}) public childtemplateFlag: any;
   @ViewChild('childtemplateFlagEnd', {static: true}) public childtemplateFlagEnd: any;
+  @ViewChild('childtemplateTypeElement', {static: true}) public childtemplateTypeElement: any;
   @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
   @ViewChild('multiselect', { static: false })
@@ -251,10 +252,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.childtemplateEndDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
     this.childtemplateFlag.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
     this.childtemplateFlagEnd.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
+    this.childtemplateTypeElement.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
     this.childtemplateStartDate.elementRef.nativeElement.propName = 'template';
     this.childtemplateEndDate.elementRef.nativeElement.propName = 'template';
     this.childtemplateFlag.elementRef.nativeElement.propName = 'template';
     this.childtemplateFlagEnd.elementRef.nativeElement.propName = 'template';
+    this.childtemplateTypeElement.elementRef.nativeElement.propName = 'template';
 
     // Tiempo real para obtener la fecha real de la actualización
     this.signalRService.broadCastListener('PanelExecutionDate_' + this.dateRealTime, this.dateModeListener, this);
@@ -383,7 +386,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       },
       columns: [
         { field: 'shorName', headerText: 'Agente', width: 80 },
-        { field: 'urlTypeElement', headerText: 'Tipo elemento', width: 80, textAlign: 'Center' },
+        { field: 'urlTypeElement', headerText: 'Tipo elemento', width: 80, textAlign: 'Center', template: this.childtemplateTypeElement },
         { field: 'name', headerText: 'Elemento', width: 140 },
         { field: 'substation', headerText: 'Subárea', width: 100 },
         { field: 'flagStartColor', headerText: '', width: 40, textAlign: 'Right', template: this.childtemplateFlag },
@@ -1372,7 +1375,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if (affectation.element.typeId === 'ND') {
           affe.urlTypeElement = 'ND';
         } else {
-          affe.urlTypeElement = '<span class="f-25 mr-2 sio-icon ico-' + affectation.element.typeId + '"></span>';
+          affe.urlTypeElement = affectation.element.typeId;
         }
         affe.flag = affectation.flag;
 
@@ -1407,18 +1410,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       }
     });
   }
-
-  // getFlowsByIdConsignment(id: any) {
-  //   return new Promise((resolve) => {
-  //     this.flowService.getFlowByIdConsignment(id)
-  //       .then((data) => {
-  //         resolve(data);
-  //       })
-  //       .catch((error) => {
-  //         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-  //       });
-  //   });
-  // }
 
   clearForm() {
     this.statusCauseValue
@@ -1519,7 +1510,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     columns = isNullOrUndefined(columns) ? {} : columns;
 
-    if (!(columns[columnId].width > 0)) {
+    if (columns[columnId].width <= 0) {
       columns[columnId].width = columnId.length;
     }
 

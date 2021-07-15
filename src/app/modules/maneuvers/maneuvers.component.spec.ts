@@ -50,7 +50,7 @@ class DateTimeServiceEventHub {
   }
 }
 
-fdescribe('ManeuversComponent', () => {
+describe('ManeuversComponent', () => {
   let component: ManeuversComponent;
   let fixture: ComponentFixture<ManeuversComponent>;
   let dataConsignamet = new maneuversMocksService();
