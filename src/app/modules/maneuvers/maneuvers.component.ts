@@ -1376,7 +1376,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           affe.urlTypeElement = 'ND';
         } else {
           affe.urlTypeElement = affectation.element.typeId;
-          // affe.urlTypeElement = '<span class="f-25 mr-2 sio-icon ico-' + affectation.element.typeId + '"></span>';
         }
         affe.flag = affectation.flag;
 
@@ -1411,18 +1410,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       }
     });
   }
-
-  // getFlowsByIdConsignment(id: any) {
-  //   return new Promise((resolve) => {
-  //     this.flowService.getFlowByIdConsignment(id)
-  //       .then((data) => {
-  //         resolve(data);
-  //       })
-  //       .catch((error) => {
-  //         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-  //       });
-  //   });
-  // }
 
   clearForm() {
     this.statusCauseValue
@@ -1523,7 +1510,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     columns = isNullOrUndefined(columns) ? {} : columns;
 
-    if (!(columns[columnId].width > 0)) {
+    if (columns[columnId].width <= 0) {
       columns[columnId].width = columnId.length;
     }
 

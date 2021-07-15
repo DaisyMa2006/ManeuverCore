@@ -475,15 +475,12 @@
     </div>
 </ng-template>
 <ng-template #childtemplateTypeElement let-data>
-    <!-- <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.urlTypeElement'
-        target=".icono-in-grid"> -->
-        <div *ngIf='data.urlTypeElement != "ND"' class="icono-in-grid">
-            <span [class]="'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"> </span>
-        </div>
-        <div *ngIf='data.urlTypeElement == "ND"'>
-            <span>ND</span>
-        </div>
-    <!-- </ejs-tooltip> -->
+    <div *ngIf='data.urlTypeElement != "ND"' class="icono-in-grid">
+        <span [class]="'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"> </span>
+    </div>
+    <div *ngIf='data.urlTypeElement == "ND"'>
+        <span>ND</span>
+    </div>
 </ng-template>
 
 <!-- Modal de fecha inicial de consignaciones -->
