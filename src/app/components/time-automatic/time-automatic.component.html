@@ -64,7 +64,7 @@
               <div class="card-body">
                 <div *ngIf="actionIndexSelected !== null">
                   <message [data]="dataMessageActions"></message>
-                  <ul class="list-group" *ngFor="let dat of arrayActionsReverse.reverse()">
+                  <ul class="list-group" *ngFor="let dat of arrayActionsReverse">
                     <li class="list-group-action" [ngClass]="{'active' : dat === actionIndexSelected}"
                       (click)="getActionsAssociated(dat)">
                       <div class="row">
