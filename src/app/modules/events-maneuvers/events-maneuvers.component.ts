@@ -686,6 +686,7 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
+    this.flow.description = (!isNullOrUndefined(data.element)) ? data.element.name : '';
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
         this.router.navigate(['/maneuvers-edit/event/' + flow.id]);
