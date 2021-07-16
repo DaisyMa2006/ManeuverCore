@@ -245,7 +245,7 @@
                             <ng-template #template let-data>
                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
                                     class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1)">
-                                    <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
+                                    <em [ngClass]="!data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
                                         class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                 </span>
                                 <ng-template #notLockedAuthorization>
@@ -358,7 +358,7 @@
                                                     </ng-template>
                                                     <div class="pointer"
                                                         [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
-                                                        routerLink="/maneuvers-edit/{{'maneuvers'}}/{{data.id}}/{{flow.flowId}}/{{data.flowConsignmentGroup.groupNumber}}/{{data.actualStatus.id}}/{{date | replace:'/':'-'}}/{{data.element.name}}">
+                                                        routerLink="/maneuvers-edit/{{'maneuvers'}}/{{data.id}}/{{flow.flowId}}/{{data.flowConsignmentGroup.groupNumber}}/{{data.actualStatus.id}}/{{date | replace:'/':'-'}}">
                                                         <span>M{{i+1}}</span>
                                                     </div>
                                                 </ejs-tooltip>
@@ -472,6 +472,14 @@
                 <span>{{data.scheduledEndDate | ddMMyyyy}}</span>
             </div>
         </ng-template>
+    </div>
+</ng-template>
+<ng-template #childtemplateTypeElement let-data>
+    <div *ngIf='data.urlTypeElement != "ND"' class="icono-in-grid">
+        <span [class]="'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"> </span>
+    </div>
+    <div *ngIf='data.urlTypeElement == "ND"'>
+        <span>ND</span>
     </div>
 </ng-template>
 

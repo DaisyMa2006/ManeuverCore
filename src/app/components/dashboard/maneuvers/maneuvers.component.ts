@@ -111,9 +111,9 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
 
   getFlowsForDay() {
     this.flowService.getFlowsForDashboard()
-      .then((data) => {
+      .then((data) => {        
         data = this.sortingByMinorDate(data);
-        this.flowsForDay = this.setStatesToFlows(data);
+        this.flowsForDay = this.setStatesToFlows(data);        
         this.dataFlowsForDay.emit(this.flowsForDay);
       })
       .catch((error) => {
