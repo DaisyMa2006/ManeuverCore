@@ -54,6 +54,7 @@ import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/addi
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
+import { FiltersZoneModel } from 'src/app/model/filters-zone.model';
 
 declare var require: any;
 var $ = require('jquery');
@@ -1871,15 +1872,17 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   updateCneZoneEvent(action: ActionsModel) {
     let date = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime: action.scheduledStartDate;
-    this.cneZoneService.getCneZoneByElementAndDate(action.elementId, date)
+    let filtersExcludedZones: FiltersZoneModel = new FiltersZoneModel();
+    filtersExcludedZones.dateFrom = moment(date).format('YYYY/MM/DD HH:mm');
+    filtersExcludedZones.dateTo = moment(date).format('YYYY/MM/DD HH:mm');
+    filtersExcludedZones.elementId = action.elementId;
+    this.cneZoneService.filterZones(filtersExcludedZones)
       .then((data) => {
-        /*En el sprint que viene se debe recibir del servicio si el elemento pertenece o no a una zona cne y se debe actualizar el campo
-        cneZone de la accion para mandarlo a guardar*/
         if(this.typePanel != "typicalsFlows") {
-          // action.cneZone = !action.cneZone; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
+          // action.cneZone = data.length > 0; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
           this.updateFieldsService(action, false);
         }else {
-          // action.cneZone = !action.cneZone; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
+          // action.cneZone = data.length > 0; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
           let actionIndex = this.actions.findIndex(itemAction => itemAction.id == action.id);
           this.actions[actionIndex] = action;
           this.changeActions.emit(this.actions);
