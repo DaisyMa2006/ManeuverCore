@@ -101,7 +101,7 @@ export class HistoricalComponent implements OnInit {
         }
         else {
           this.actionsHistoricals = null;
-          this.historicals = this.allElementsForConsecutive(data);
+          this.historicals = this.allElementsForConsecutive(data);          
           this.dataMessage.visibility = false;
         }
         this.loadingScreenService.stopLoading();

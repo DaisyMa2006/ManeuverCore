@@ -20,7 +20,7 @@
                                 <div class="chip w-100" *ngFor="let historical of historicals"
                                     [ngClass]="{'active' : historical === selectedHistorical, 'borderColor': historical.elementNotCurrent === true }"
                                     (click)="listActionsFlowsHistorical(historical)">
-                                    <span>{{historical.consecutive}} </span>|
+                                    <span>{{historical.consignmentId}} </span>|
                                     <span>{{historical.description}} </span>|
                                     <span>{{historical.statusType.description}} </span>|
                                     <span>{{historical.startDate | date: 'dd-MM-yyyy HH:mm:ss'}} </span>
