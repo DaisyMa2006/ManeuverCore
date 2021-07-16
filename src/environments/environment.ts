@@ -736,4 +736,5 @@ export const environment = {
 
   systemSTR: "Str",
   subSystemField: 'Subsistema',
+  recomendationMaintenceValue: "MANTENIMIENTOS"
 };

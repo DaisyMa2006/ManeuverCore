@@ -70,26 +70,29 @@ export class ReceleDashboardComponent implements OnInit {
   transformDataReceleForCurrentDay() {
     this.dataGrid = [];
     let period = (parseInt((this.utils.convertDateToNumberWithHour(new Date())).slice(8, 10))) + 1;
-    this.recommendationsForDay.forEach((itemRecele, index) => {
+    this.recommendationsForDay.forEach((itemRecele, index) => {      
       let origin: string = itemRecele.asociation;
+      
       let cuts = { 'circle': '', 'recommendations': '' };
       let generation = { 'circle': '', 'recommendations': '' };
       let tension = { 'circle': '', 'recommendations': '' };
       let topology = { 'circle': '', 'recommendations': '' };
       let consignmentConsecutives: Array<any> = [];
       let consignments: string = '';
+      let elementNAme: string = '';
 
       let showNextPeriodValues = itemRecele.showNextPeriodValues;
 
       this.errorFlagPI = false;
       itemRecele.categories.forEach(category => {
-        for (let i = 0; i < category.values.length; i++) {
+        elementNAme = category.values[0].elementNameByFirtsConsigment == null ? elementNAme : category.values[0].elementNameByFirtsConsigment;
+        for (let i = 0; i < category.values.length; i++) {         
           for (let j = 0; j < category.values[i].consignmentConsecutives.length; j++) {
             if ((showNextPeriodValues && category.values[i].period != period) || (category.values[i].period == period)) {
               if (!isNullOrUndefined(consignmentConsecutives) && consignmentConsecutives.length > 0) {
                 if (isNullOrUndefined(consignmentConsecutives.find(item => item == category.values[i].consignmentConsecutives[j]))) {
                   consignments = consignments + ' - ' + category.values[i].consignmentConsecutives[j];
-                  consignmentConsecutives.push(category.values[i].consignmentConsecutives[j]);
+                  consignmentConsecutives.push(category.values[i].consignmentConsecutives[j]);                  
                 }
               }
               else {
@@ -120,8 +123,9 @@ export class ReceleDashboardComponent implements OnInit {
             break;
         }
       });
-
-      origin = origin + ' (' + consignments + ')';
+      
+      
+      origin = origin == environment.recomendationMaintenceValue ? '(' + consignments + ') ' + elementNAme + '...' : origin + ' (' + consignments + ')';
 
       this.dataGrid.push({
         'number': itemRecele.consecutiveByDate,
@@ -134,6 +138,7 @@ export class ReceleDashboardComponent implements OnInit {
       });
     });
     this.dataGrid = JSON.parse(JSON.stringify(this.dataGrid));
+    
   }
 
   setErrorPi(recomendation: any) {
