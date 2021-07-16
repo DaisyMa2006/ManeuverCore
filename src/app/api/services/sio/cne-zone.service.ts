@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Http, Response } from "@angular/http";
+import { FiltersZoneModel } from "src/app/model/filters-zone.model";
 
 @Injectable({
     providedIn: 'root'
@@ -9,20 +10,18 @@ export class CneZoneService {
     constructor(private http: Http) {
     }
 
-    getCneZoneByElementAndDate(elementId, date): Promise<any> {
+    filterZones(filters: FiltersZoneModel): Promise<any> {
         return this.http
-        .get(`cneZone/getCneZoneByElementAndDate/${elementId}/${date}`)
+        .post('cneZone/filterZones',filters)
         .toPromise()
-        .then(this.extractDataResponse)
+        .then(this.extractArrayData)
+        // .then(this.extractDataCreate)
         .catch(this.handleError);
     }
 
-    private extractDataResponse(res: Response) {
-        if (res.text() === 'true') {
-          return {};
-        }
+    private extractArrayData(res: Response) {
         let body = res.json();
-        return body || {};
+        return body || [];
     }
 
     private handleError(error: any): Promise<any> {
