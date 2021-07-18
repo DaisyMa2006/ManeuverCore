@@ -91,7 +91,7 @@ export class ModalCreateManeuversComponent implements OnInit {
           'endDate': resp.flow.endDate,
           'flowId': resp.flow.id,
           'flowStatusId':resp.flow.statusTypeId,
-          'flowStatusName': resp.flow.statusType.description,
+          'flowStatusName': isNullOrUndefined(resp.flow.statusType) ? resp.flow.statusTypeId == environment.approved ? 'Aprobada' : 'Creada' : resp.flow.statusType.description,
           'realEndDate': resp.flow.realEndDate,
           'realStartDate': resp.flow.realStartDate,
           'startDate': resp.flow.startDate,
@@ -103,9 +103,7 @@ export class ModalCreateManeuversComponent implements OnInit {
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
-        this.closeModal();
         this.loadingScreenService.stopLoading();
-        // this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
 
