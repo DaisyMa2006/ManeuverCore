@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import * as moment from 'moment';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { FlowModel } from 'src/app/model/Flow.model';
@@ -73,7 +74,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.flow.consignmentId = this.dataConsignment.id;
     this.flow.startDate = this.utils.convertDate(this.startDateEvent);
     this.flow.description = this.valueDescription;
-    this.flow.endDate = this.flow.startDate;
+    this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
     this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
