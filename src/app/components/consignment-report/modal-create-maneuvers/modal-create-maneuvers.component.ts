@@ -46,6 +46,7 @@ export class ModalCreateManeuversComponent implements OnInit {
 
   showModal(dataConsignment){
     this.dataConsignment = dataConsignment;
+    this.valueDescription = dataConsignment.element.name;
     this.position = { X: 'center', Y: 'top' };
     this.clearForm();
     this.modalManeuvers.show();
@@ -110,7 +111,6 @@ export class ModalCreateManeuversComponent implements OnInit {
 
   clearForm(){
     this.startDateEvent = new Date();
-    this.valueDescription = '';
     this.descriptionMessageError = '';
     this.dateStartMessageValueError = '';
   }
