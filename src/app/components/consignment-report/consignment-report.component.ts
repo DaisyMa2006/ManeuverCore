@@ -291,7 +291,7 @@ export class ConsignmentReportComponent implements OnInit {
   }
 
   modalCreateManeuver(dataConsignment){
-    this.createManeuver.showModal(dataConsignment);
+    this.createManeuver.showModal(dataConsignment,  this.dateConsult);
   }
 
   newFlowEmit(event){

@@ -1249,7 +1249,7 @@ describe('ManeuversComponent', () => {
     component.grid = childComponent;
     component.grid['searchSettings'] = { key: '' };
     component.TempFilter = () => { }
-    component.maneuverSecuence = () => { }
+    component.utilsSecuences.maneuverSecuence = () => { }
     component.utilsSecuences = new UtilsSecuences();
     component.utilsSecuences.listSecuences = () => true
     component.utilsSecuences.asignationStructFlag = () => { }
@@ -1266,7 +1266,7 @@ describe('ManeuversComponent', () => {
     const filterByState = false;
     const promise = Promise.reject('error')
     component.TempFilter = () => { }
-    component.maneuverSecuence = () => { }
+    component.utilsSecuences.maneuverSecuence = () => { }
     component.searchConsignments(filterByState)
     spyOn(maneuversService, 'get').and.returnValue(Promise.resolve(() => {
       expect(component.sioAlert.userMessages).toHaveBeenCalled();
@@ -1337,10 +1337,10 @@ describe('ManeuversComponent', () => {
   it('Should test saveManeuver', () => {
     const navigateSpy = spyOn(router, 'navigate');
     const promise = Promise.resolve({ flow: { id: '1' } })
-    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, };
-    component.data = [{ flowConsignmentGroup: { groupNumber: '1' } }];
+    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: {name: 'test'}};
+    component.data = [{ flowConsignmentGroup: { groupNumber: '1' }, element: {name: 'test'} }];
     component.validated = (objectPermissions.loadPermissions()).slice();
-    component.getLowerDate = () => { '01/01/2020' }
+    component.utilsSecuences.getLowerDate = () => { '01/01/2020' }
     component.saveManeuver(data)
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(() => {
       expect(navigateSpy).toHaveBeenCalled();
@@ -1351,31 +1351,17 @@ describe('ManeuversComponent', () => {
   it('Should test saveManeuver when the maneuver will create with approbed state', () => {
     const navigateSpy = spyOn(router, 'navigate');
     const promise = Promise.resolve({ flow: { id: '1' } })
-    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, };
+    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: {name: 'test'} };
     component.data = [{ flowConsignmentGroup: { groupNumber: '1' } }];
     component.validated = (objectPermissions.loadPermissions()).slice();
     component.validated['CREAR_MANIOBRA_APROBADA'] = true;
     component.user = userLogginMock.loadUserLogginMock();
-    component.getLowerDate = () => { '01/01/2020' }
+    component.utilsSecuences.getLowerDate = () => { '01/01/2020' }
     component.saveManeuver(data)
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(() => {
       expect(navigateSpy).toHaveBeenCalled();
       expect(flowService.saveFlow).toHaveBeenCalled();
     }));
-  })
-
-  it('Should test getLowerDate', () => {
-    const data = [{ affectations: [{ id: '1', scheduledStartDate: '01/01/2020' }, { id: '2', scheduledStartDate: '02/01/2020' }, { id: '3', scheduledStartDate: '03/01/2020' }], scheduledStartDate: '01/01/2020' }];
-    component.date = '01/01/2020';
-    const result = component.getLowerDate(data);
-    expect(result).not.toBeNull();
-  })
-
-  it('Should test getLowerDate affectation null', () => {
-    const data = [{ affectations: [{ id: '1' }], scheduledStartDate: '01/01/2020' }];
-    component.date = '01/01/2010';
-    const result = component.getLowerDate(data);
-    expect(result).toEqual('01/01/2010');
   })
 
   it('Should test modalFlows', () => {

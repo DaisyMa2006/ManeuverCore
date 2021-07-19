@@ -20,7 +20,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label class="title">Descripción</label>
                         <textarea id="Description" [value]="valueDescription" (change)="updateDescription($event)"
-                            class="form-control form-control-sm sio-textarea" rows="4" maxlength="300"></textarea>
+                            class="form-control form-control-sm sio-textarea" rows="4" maxlength="50"></textarea>
                         <span class="m-1 sio-message-error" *ngIf="descriptionMessageError != ''">
                             {{descriptionMessageError}} </span>
                     </div>
