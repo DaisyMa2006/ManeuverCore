@@ -2,8 +2,45 @@ export class ConsignamentsMocks {
    loadConsignamentMock(){
       return consignmentsMocks;
    }
+   loadConsignamentMockReport(){
+      return consignmentsMocksReport;
+   }
 }
 
+const consignmentsMocksReport = {
+   "id": "517ab029-1e05-433a-ba63-08d9498a043d",
+   "consecutive": "M0004254",
+   "flow": {
+      "id": "517ab029-1e05-433a-ba63-08d9498a043d",
+      "flowTypeId": "6b09a971-3403-4e85-a131-74ebff7b6ba9",
+      "consignmentId": "C0191306",
+      "consecutive": "M0004254",
+      "startDate": "2021-07-19T00:00:00",
+      "endDate": "2021-07-19T00:05:00",
+      "statusTypeId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+      "userEditing": "SIO-Pruebas01",
+      "description": "MORATO - USAQUEN 1 115 kV",
+      "realStartDate": null,
+      "realEndDate": null,
+      "flowType": null,
+      "statusType": {
+         "id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+         "type": null,
+         "typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+         "value": "Aprobada",
+         "description": "Aprobada",
+         "order": 2,
+         "disabled": false
+      },
+      "eventId": null,
+      "event": null,
+      "actions": null,
+      "removeTimeValidation": false,
+      "consignmentImpact": null,
+      "consignmentGroup": null,
+      "creationTime": "2021-07-19T12:17:40.4327493"
+   }
+}
 const consignmentsMocks: Array<any> = [
    {
       "id": "C0097843",
