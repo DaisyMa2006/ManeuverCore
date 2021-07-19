@@ -1767,10 +1767,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   //se guarda la maniobra en la tabla flow
   saveManeuver(data) {
     this.loadingScreenService.startLoading();
-    let consignmentGroup = data.flowConsignmentGroup.groupNumber != 0 ? this.data.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
-
     this.flow.consignmentId = data.id;
-    this.flow.startDate = this.getLowerDate(consignmentGroup);
+    this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date);
     this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
@@ -1791,27 +1789,27 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       });
   }
 
-  getLowerDate(dataConsigment) {
-    let dataAfectations = [];
-    let utilsForFunction = this.utils;
-    let lowerDate = null;
-    dataConsigment.forEach(consignment => {
-      if (!isNullOrUndefined(consignment.affectations)) {
-        let dateConsignment = this.utils.convertDate(this.date);
-        const filterAffectations = consignment.affectations.filter(item => utilsForFunction.convertDateToNumberWithHour(item.scheduledStartDate) >= utilsForFunction.convertDateToNumberWithHour(dateConsignment));
-        dataAfectations = dataAfectations.concat(filterAffectations);
-      }
-    });
-    if (!isNullOrUndefined(dataAfectations) && dataAfectations.length != 0) {
-      dataAfectations.sort(function (a, b) {
-        a = utilsForFunction.convertDateToNumberWithHour(a.scheduledStartDate);
-        b = utilsForFunction.convertDateToNumberWithHour(b.scheduledStartDate);
-        return a - b;
-      });
-      lowerDate = dataAfectations[0].scheduledStartDate;
-    }
-    return lowerDate != null ? lowerDate : this.utils.convertDate(this.date).slice(0, 10);
-  }
+  // getLowerDate(dataConsigment) {
+  //   let dataAfectations = [];
+  //   let utilsForFunction = this.utils;
+  //   let lowerDate = null;
+  //   dataConsigment.forEach(consignment => {
+  //     if (!isNullOrUndefined(consignment.affectations)) {
+  //       let dateConsignment = this.utils.convertDate(this.date);
+  //       const filterAffectations = consignment.affectations.filter(item => utilsForFunction.convertDateToNumberWithHour(item.scheduledStartDate) >= utilsForFunction.convertDateToNumberWithHour(dateConsignment));
+  //       dataAfectations = dataAfectations.concat(filterAffectations);
+  //     }
+  //   });
+  //   if (!isNullOrUndefined(dataAfectations) && dataAfectations.length != 0) {
+  //     dataAfectations.sort(function (a, b) {
+  //       a = utilsForFunction.convertDateToNumberWithHour(a.scheduledStartDate);
+  //       b = utilsForFunction.convertDateToNumberWithHour(b.scheduledStartDate);
+  //       return a - b;
+  //     });
+  //     lowerDate = dataAfectations[0].scheduledStartDate;
+  //   }
+  //   return lowerDate != null ? lowerDate : this.utils.convertDate(this.date).slice(0, 10);
+  // }
 
   /**
 * collapsa el card de filtros de busqueda

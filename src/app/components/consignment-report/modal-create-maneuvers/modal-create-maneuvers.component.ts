@@ -5,6 +5,7 @@ import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { FlowModel } from 'src/app/model/Flow.model';
 import utils from 'src/app/utils/utils';
+import UtilsSecuences from 'src/app/utils/utilsSecuences';
 import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
 declare var require: any
@@ -27,7 +28,7 @@ export class ModalCreateManeuversComponent implements OnInit {
   /**Global */
   @Input() validated;
   @Input() user;
-  startDateEvent: Date;
+  startDateEvent: any;
   valueDescription: any = '';
   descriptionMessageError: string = '';
   dateStartMessageValueError: string = '';
@@ -36,7 +37,8 @@ export class ModalCreateManeuversComponent implements OnInit {
   dataConsignment: any;
   utils = new utils();
   @Output() newFlowEmit = new EventEmitter();
-  // utilities = new Utilities();
+  utilsSecuences = new UtilsSecuences();
+  date: any;
 
     
     constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,) { }
@@ -44,11 +46,13 @@ export class ModalCreateManeuversComponent implements OnInit {
   ngOnInit() {
   }
 
-  showModal(dataConsignment){
-    this.dataConsignment = dataConsignment;
-    this.valueDescription = dataConsignment.element.name;
-    this.position = { X: 'center', Y: 'top' };
+  showModal(dataConsignment, date){
     this.clearForm();
+    this.date = date;
+    this.dataConsignment = dataConsignment;
+    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date);
+    this.valueDescription = dataConsignment.element.name.length > 50 ? dataConsignment.element.name.slice(0,50) :  dataConsignment.element.name;
+    this.position = { X: 'center', Y: 'top' };
     this.modalManeuvers.show();
   }
   
