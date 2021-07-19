@@ -1661,26 +1661,26 @@ describe('DraggableEditComponent', () => {
 
   it('should update cne zone when panel is typicalsFlows', () => {
     let action = actionsMock.slice()[0];
-    spyOn(cneZoneService, 'getCneZoneByElementAndDate').and.returnValue(Promise.resolve(true));
+    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.resolve(true));
     component.typePanel = 'events'
     component.updateCneZoneEvent(action);
-    expect(cneZoneService.getCneZoneByElementAndDate).toHaveBeenCalled();
+    expect(cneZoneService.filterZones).toHaveBeenCalled();
   });
 
   it('should update cne zone when panel is different to typicalsFlows', () => {
     let actions = actionsMock.slice();
-    spyOn(cneZoneService, 'getCneZoneByElementAndDate').and.returnValue(Promise.resolve(true));
+    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.resolve(true));
     component.typePanel = 'typicalsFlows';
     component.actions = actions
     component.updateCneZoneEvent(actions[0]);
-    expect(cneZoneService.getCneZoneByElementAndDate).toHaveBeenCalled();
+    expect(cneZoneService.filterZones).toHaveBeenCalled();
   });
 
   it('should not update cne zone', () => {
     let action = actionsMock.slice()[0];
-    spyOn(cneZoneService, 'getCneZoneByElementAndDate').and.returnValue(Promise.reject({status: 500}));
+    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.reject({status: 500}));
     component.updateCneZoneEvent(action);
-    expect(cneZoneService.getCneZoneByElementAndDate).toHaveBeenCalled();
+    expect(cneZoneService.filterZones).toHaveBeenCalled();
   });
 });
 
