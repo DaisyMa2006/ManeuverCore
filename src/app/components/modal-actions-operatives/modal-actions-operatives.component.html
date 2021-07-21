@@ -14,9 +14,13 @@
                         <div class="mb-2">
                             <span>{{messageInfo}}</span>
                         </div>
-                        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='actionsGrid'
-                            [allowTextWrap]='true' [allowFiltering]="true"  [filterSettings]='filterSettings' height='400'>
+                        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='actionsGrid' [allowSelection]="true"
+                            [allowTextWrap]='true' [allowFiltering]="true"  [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
+                            height='400' (rowSelected)='rowSelected($event)' (rowDeselected)='rowDeselected($event)'>
                             <e-columns>
+                                <e-column type='checkbox' width='40'></e-column>
+                                <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true'>
+                                </e-column>
                                 <e-column field='scheduledStartDate' headerText='Fecha Promagramada' width='80' [filter]='filter'></e-column>
                                 <e-column field='actionName' headerText='Acción' width='80' [filter]='filter'></e-column>
                                 <e-column field='elementName' headerText='Elemento' width='80' [filter]='filter'></e-column>
@@ -28,7 +32,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn sio-btn-secondary" (click)="createActionsOperatives('cancel')"
                     data-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn sio-btn-primary"
+                <button type="button" class="btn sio-btn-primary" [disabled]="selectActions.length == 0"
                     (click)="createActionsOperatives('save')" data-dismiss="modal">Guardar</button>
             </div>
         </div>
