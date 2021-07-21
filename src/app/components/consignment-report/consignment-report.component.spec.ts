@@ -42,7 +42,7 @@ describe('ConsignmentReportComponent', () => {
         ManeuversService,
         AuthenticationService,
         DatePipe,
-        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -67,9 +67,10 @@ describe('ConsignmentReportComponent', () => {
   });
 
   it('should test ngOninit', () => {
-    component.dataUrlConstructor = {extras: {
-        state:{ 
-          panel: 'maneuvers', 
+    component.dataUrlConstructor = {
+      extras: {
+        state: {
+          panel: 'maneuvers',
           consignmentId: 'C0097843',
           data: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock()[0])),
           dataGridReport: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock())),
@@ -138,33 +139,68 @@ describe('ConsignmentReportComponent', () => {
 
   it('Should defined consignmentImpact QuestionOne', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
-    spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
+    spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock, '06/03/2021 07:43');
+    component.changeAutorizationOrLevelImpact(consignmentMock[0], 1, consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
   it('Should defined consignmentImpact QuestionThree', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
-    spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
+    spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0],3,consignmentMock, '06/03/2021 07:43');
+    component.changeAutorizationOrLevelImpact(consignmentMock[0], 3, consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
   it('Should updataDataGride', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     component.dataGridReport = consignmentMock;
-    component.updataDataGrid(consignmentMock[0]); 
+    component.updataDataGrid(consignmentMock[0]);
     expect(component.dataGridReport).toEqual(consignmentMock);
   });
 
   it('Should defined consignmentImpact error service', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
-    spyOn(maneuversService,'updateConsignmentImpact').and.returnValue(Promise.reject('false'));
+    spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.reject('false'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0],1,consignmentMock, '06/03/2021 07:43');
+    component.changeAutorizationOrLevelImpact(consignmentMock[0], 1, consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
+
+  it('Should open modal', () => {
+    component.modalCreateManeuver({});
+
+    expect(component.modalCreateManeuver).toHaveBeenCalled();
+  });
+
+  it('Should open modal associate group', () => {
+    component.openAsociationGroup({});
+
+    expect(component.openAsociationGroup).toHaveBeenCalled();
+  });
+
+  it('Should emit new flow', () => {
+
+    component.dataGridReport = [{ consignmentId: 5, flows: [] }]
+    component.newFlowEmit({ consignmentId: 5 });
+
+    expect(component.newFlowEmit).toHaveBeenCalled();
+  });
+
+  it('Should redirect', () => {
+
+    component.redirectTo({ id: 5, flowConsignmentGroup: { groupNumber: 50 }, actualStatus: { id: 1 } }, { flowId: 25 });
+
+    expect(component.redirectTo).toHaveBeenCalled();
+  });
+
+  it('Should call action', () => {
+
+    component.actionBegin({ requestType: 'sorting', direction: 'direction' });
+
+    expect(component.actionBegin).toHaveBeenCalled();
+  });
+
 
 });
