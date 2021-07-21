@@ -292,9 +292,9 @@ describe('Test in EventsManeuversComponent: ', () => {
     const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
     component.grid = childComponent;
     component.hasPermission = function (arg){return false}
-    const araryEmpty = []
+    const araryEmpty = [{statusTypeId: '1'}]
     component.validateDeleteSelection(araryEmpty)
-    expect(component.grid.editSettings.allowDeleting).toBeTruthy()
+    expect(component.grid.editSettings.allowDeleting).toBeFalsy()
   })
 
   it('Should validate 1 row selected with permission', () => {
