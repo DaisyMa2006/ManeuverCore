@@ -1,9 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import * as moment from 'moment';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { FlowModel } from 'src/app/model/Flow.model';
 import utils from 'src/app/utils/utils';
+import UtilsSecuences from 'src/app/utils/utilsSecuences';
 import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
 declare var require: any
@@ -26,7 +28,7 @@ export class ModalCreateManeuversComponent implements OnInit {
   /**Global */
   @Input() validated;
   @Input() user;
-  startDateEvent: Date;
+  startDateEvent: any;
   valueDescription: any = '';
   descriptionMessageError: string = '';
   dateStartMessageValueError: string = '';
@@ -35,7 +37,8 @@ export class ModalCreateManeuversComponent implements OnInit {
   dataConsignment: any;
   utils = new utils();
   @Output() newFlowEmit = new EventEmitter();
-  // utilities = new Utilities();
+  utilsSecuences = new UtilsSecuences();
+  date: any;
 
     
     constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,) { }
@@ -43,10 +46,13 @@ export class ModalCreateManeuversComponent implements OnInit {
   ngOnInit() {
   }
 
-  showModal(dataConsignment){
-    this.dataConsignment = dataConsignment;
-    this.position = { X: 'center', Y: 'top' };
+  showModal(dataConsignment, date){
     this.clearForm();
+    this.date = date;
+    this.dataConsignment = dataConsignment;
+    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date);
+    this.valueDescription = dataConsignment.element.name.length > 50 ? dataConsignment.element.name.slice(0,50) :  dataConsignment.element.name;
+    this.position = { X: 'center', Y: 'top' };
     this.modalManeuvers.show();
   }
   
@@ -73,7 +79,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.flow.consignmentId = this.dataConsignment.id;
     this.flow.startDate = this.utils.convertDate(this.startDateEvent);
     this.flow.description = this.valueDescription;
-    this.flow.endDate = this.flow.startDate;
+    this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
     this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
@@ -89,7 +95,7 @@ export class ModalCreateManeuversComponent implements OnInit {
           'endDate': resp.flow.endDate,
           'flowId': resp.flow.id,
           'flowStatusId':resp.flow.statusTypeId,
-          'flowStatusName': resp.flow.statusType.description,
+          'flowStatusName': isNullOrUndefined(resp.flow.statusType) ? resp.flow.statusTypeId == environment.approved ? 'Aprobada' : 'Creada' : resp.flow.statusType.description,
           'realEndDate': resp.flow.realEndDate,
           'realStartDate': resp.flow.realStartDate,
           'startDate': resp.flow.startDate,
@@ -101,15 +107,12 @@ export class ModalCreateManeuversComponent implements OnInit {
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
-        this.closeModal();
         this.loadingScreenService.stopLoading();
-        // this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
 
   clearForm(){
     this.startDateEvent = new Date();
-    this.valueDescription = '';
     this.descriptionMessageError = '';
     this.dateStartMessageValueError = '';
   }

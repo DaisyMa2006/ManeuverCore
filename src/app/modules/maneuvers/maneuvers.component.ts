@@ -1732,45 +1732,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     return data;
   }
 
-  maneuverSecuence(data: any) {
-    const datePipe = this.datePipe;
-    const min = environment.timeManeuverSecuence * 60 * 1000;
-    const timeServer = datePipe.transform(new Date(), 'yyyy-MM-dd HH:mm:ss');
-    const timeDay = timeServer.substring(11, 19);
-    let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
-    const dateConsult = datePipe.transform((dateCurrent + ' ' + timeDay).toString(), 'yyyy-MM-dd HH:mm:ss');
-    data.forEach(flowmaneuver => {
-      flowmaneuver.param = '';
-      flowmaneuver.receleError = false;
-      if (flowmaneuver.flows !== undefined && flowmaneuver.flows.length !== 0) {
-        flowmaneuver.param = 'SI';
-        flowmaneuver.flows.forEach(secuenceManeuver => {
-          const dateProgIni = datePipe.transform(new Date(secuenceManeuver.startDate).getTime() - (min), 'yyyy-MM-dd HH:mm:ss');
-          if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
-            secuenceManeuver['classColor'] = 'maneuver-late';
-          } else {
-            secuenceManeuver['classColor'] = secuenceManeuver.flowStatusName === 'Creada' ? 'maneuver-create' :
-              secuenceManeuver.flowStatusName === 'Aprobada' ? 'maneuver-approved' :
-                secuenceManeuver.flowStatusName === 'Solicitada' ? 'maneuver-solicitada' :
-                  secuenceManeuver.flowStatusName === 'En Ejecución' ? 'maneuver-inaction' :
-                    secuenceManeuver.flowStatusName === 'Cancelada' ? 'maneuver-canceled' :
-                      secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
-          }
-        });
-      } else {
-        flowmaneuver.param = 'NO';
-      }
-      this.utilsSecuences.listSecuences(data);
-    });
-  }
-
   //se guarda la maniobra en la tabla flow
   saveManeuver(data) {
     this.loadingScreenService.startLoading();
-    let consignmentGroup = data.flowConsignmentGroup.groupNumber != 0 ? this.data.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
-
     this.flow.consignmentId = data.id;
-    this.flow.startDate = this.getLowerDate(consignmentGroup);
+    this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date);
     this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
@@ -1789,28 +1755,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-  }
-
-  getLowerDate(dataConsigment) {
-    let dataAfectations = [];
-    let utilsForFunction = this.utils;
-    let lowerDate = null;
-    dataConsigment.forEach(consignment => {
-      if (!isNullOrUndefined(consignment.affectations)) {
-        let dateConsignment = this.utils.convertDate(this.date);
-        const filterAffectations = consignment.affectations.filter(item => utilsForFunction.convertDateToNumberWithHour(item.scheduledStartDate) >= utilsForFunction.convertDateToNumberWithHour(dateConsignment));
-        dataAfectations = dataAfectations.concat(filterAffectations);
-      }
-    });
-    if (!isNullOrUndefined(dataAfectations) && dataAfectations.length != 0) {
-      dataAfectations.sort(function (a, b) {
-        a = utilsForFunction.convertDateToNumberWithHour(a.scheduledStartDate);
-        b = utilsForFunction.convertDateToNumberWithHour(b.scheduledStartDate);
-        return a - b;
-      });
-      lowerDate = dataAfectations[0].scheduledStartDate;
-    }
-    return lowerDate != null ? lowerDate : this.utils.convertDate(this.date).slice(0, 10);
   }
 
   /**
