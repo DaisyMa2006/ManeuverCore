@@ -169,38 +169,32 @@ describe('ConsignmentReportComponent', () => {
   });
 
   it('Should open modal', () => {
+    const childComponent = jasmine.createSpyObj('createManeuver', ['showModal']);
+    component.createManeuver = childComponent;
     component.modalCreateManeuver({});
-
-    expect(component.modalCreateManeuver).toHaveBeenCalled();
+    expect(component.createManeuver.showModal).toHaveBeenCalled();
   });
 
   it('Should open modal associate group', () => {
+    const childComponent = jasmine.createSpyObj('$selectGroup', ['showModal']);
+    component.$selectGroup = childComponent;
     component.openAsociationGroup({});
-
-    expect(component.openAsociationGroup).toHaveBeenCalled();
+    expect(component.$selectGroup.showModal).toHaveBeenCalled();
   });
 
   it('Should emit new flow', () => {
-
-    component.dataGridReport = [{ consignmentId: 5, flows: [] }]
+    component.dataGridReport = [{ id: 5, flows: [] }]
     component.newFlowEmit({ consignmentId: 5 });
-
-    expect(component.newFlowEmit).toHaveBeenCalled();
+    expect(component.dataGridReport.length).toBeGreaterThan(0);
   });
 
   it('Should redirect', () => {
-
     component.redirectTo({ id: 5, flowConsignmentGroup: { groupNumber: 50 }, actualStatus: { id: 1 } }, { flowId: 25 });
-
-    expect(component.redirectTo).toHaveBeenCalled();
+    expect(component).toBeTruthy();
   });
 
   it('Should call action', () => {
-
     component.actionBegin({ requestType: 'sorting', direction: 'direction' });
-
-    expect(component.actionBegin).toHaveBeenCalled();
+    expect(component.actionOrderDirection).toEqual('direction');
   });
-
-
 });

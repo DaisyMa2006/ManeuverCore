@@ -446,8 +446,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeFlowStatus(flowStatusTypeId) {
-    this.flowStatus = flowStatusTypeId;
-    this.getLastActionsByElements("changeStatus");
+    if(this.flowStatus != flowStatusTypeId) {
+      this.flowStatus = flowStatusTypeId;
+      this.getLastActionsByElements("changeStatus");
+    }
   }
 
   valueChangeScheduledStartDateFlow(ScheduledStartDate) {
@@ -1764,16 +1766,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     let elementsForDateConsult = [];
     if ((!isNullOrUndefined(this.actions) && this.actions.length > 0) && (!isNullOrUndefined(this.elements) && this.elements.length > 0)) {
       let elements: Array<any> = this.elements;
-      let firstActionsByElement = this.actions.filter(action => this.createUtils.checkIsFirstElementOfAction(this.actions, action.index));
-      firstActionsByElement.forEach(action => {
-        const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.utils.convertDate(action.scheduledStartDate));
-        elements = elements.filter(element => element.elementId != action.elementId);
-        if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
-          elementsForDateConsult[elementForDateConsult].elements.push(action.elementId)
-        } else {
-          elementsForDateConsult.push({ 'elements': [action.elementId], 'dateForConsult': this.utils.convertDate(action.scheduledStartDate) });
+      this.actions.forEach(actionItem => {
+        if(!isNullOrUndefined(actionItem.elementId)) {
+          const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.utils.convertDate(actionItem.scheduledStartDate));
+          elements = elements.filter(element => element.elementId != actionItem.elementId);
+          if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
+            if(isNullOrUndefined(elementsForDateConsult[elementForDateConsult].elements.find(itemElement => itemElement == actionItem.elementId))) {
+              elementsForDateConsult[elementForDateConsult].elements.push(actionItem.elementId);
+            }
+          } else {
+            elementsForDateConsult.push({ 'elements': [actionItem.elementId], 'dateForConsult': this.utils.convertDate(actionItem.scheduledStartDate) });
+          }
         }
       });
+      
       if (!isNullOrUndefined(elements) && elements.length > 0) {
         elements.forEach(element => {
           const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.date);

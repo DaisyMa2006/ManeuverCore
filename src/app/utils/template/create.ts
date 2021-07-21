@@ -136,26 +136,24 @@ export default class CreateUtil {
     }
 
     checkTransitionModify(matrices, actions, actionCheck, actionsDb) {
-        // return new Promise((resolve) => { 
-            let fatherError = null
-            this.actionsDataDB = [];
-            for(let i = 0; i <= matrices.length - 1; i++){
-                let findAction = matrices[i].matrix.find(action => action.typeOriginId === actionCheck.actionTypeId || action.typeTargetId === actionCheck.actionTypeId);
-                if(matrices[i].matrix.length != 0 && !isNullOrUndefined(findAction)) {
-                    fatherError = this.validateActionInMatrices(actionCheck, actions, matrices[i].matrix, actionsDb,  matrices[i].id);
-                    if(!isNullOrUndefined(fatherError)) {
-                        break;
-                    }
+        let fatherError = null
+        this.actionsDataDB = [];
+        for(let i = 0; i <= matrices.length - 1; i++){
+            let findAction = matrices[i].matrix.find(action => action.typeOriginId === actionCheck.actionTypeId || action.typeTargetId === actionCheck.actionTypeId);
+            if(matrices[i].matrix.length != 0 && !isNullOrUndefined(findAction)) {
+                fatherError = this.validateActionInMatrices(actionCheck, actions, matrices[i].matrix, actionsDb,  matrices[i].id);
+                if(!isNullOrUndefined(fatherError)) {
+                    break;
                 }
             }
-            actionCheck.error = !isNullOrUndefined(fatherError);
-            actionCheck.errorIndex = !isNullOrUndefined(fatherError) ? fatherError.index : actionCheck.errorIndex;
-            actionCheck.errorType = !isNullOrUndefined(fatherError) ? 1 : null;
-            actionCheck = !isNullOrUndefined(fatherError) ? this.setErrorDataInAction(actionCheck) : this.clearErrorDataInAction(actionCheck);
-            actionCheck.errorData.errorInDB = (!isNullOrUndefined(fatherError) && !isNullOrUndefined(fatherError.matrixId)) ? true : false;
-            let actionAnalised = {'actionCheck': actionCheck, 'actionErrorInDb':  actionCheck.errorData.errorInDB ? [fatherError] : null};
-            return actionAnalised;
-        // });
+        }
+        actionCheck.error = !isNullOrUndefined(fatherError);
+        actionCheck.errorIndex = !isNullOrUndefined(fatherError) ? fatherError.index : actionCheck.errorIndex;
+        actionCheck.errorType = !isNullOrUndefined(fatherError) ? 1 : null;
+        actionCheck = !isNullOrUndefined(fatherError) ? this.setErrorDataInAction(actionCheck) : this.clearErrorDataInAction(actionCheck);
+        actionCheck.errorData.errorInDB = (!isNullOrUndefined(fatherError) && !isNullOrUndefined(fatherError.matrixId)) ? true : false;
+        let actionAnalised = {'actionCheck': actionCheck, 'actionErrorInDb':  actionCheck.errorData.errorInDB ? [fatherError] : null};
+        return actionAnalised;
     }
 
     validateActionInMatrices(actionCheck, actions, matrix, actionsDb, idMatrix) {
@@ -168,7 +166,9 @@ export default class CreateUtil {
             }else {
                 let actionValidOfDb = actionsDb[actionValidOfDbindex];
                 actionValidOfDb['index'] = actionValidOfDbindex;
-                let transitionIsValid = this.validateTrasitionInMatrix(actionValidOfDb, actionCheck, matrix);
+                let timePreviousAction = !isNullOrUndefined(flowPreviousActions[flowPreviousActions.length - 1].occurrenceTime) ? this.utils.convertDateFormatServer(flowPreviousActions[flowPreviousActions.length - 1].occurrenceTime): this.utils.convertDateFormatServer(flowPreviousActions[flowPreviousActions.length - 1].scheduledStartDate);
+                let timeActionDb = !isNullOrUndefined(actionValidOfDb.action.occurrenceTime) ? this.utils.convertDateFormatServer(actionValidOfDb.action.occurrenceTime) : this.utils.convertDateFormatServer(actionValidOfDb.action.scheduledStartDate);
+                let transitionIsValid = timeActionDb >= timePreviousAction ? this.validateTrasitionInMatrix(actionValidOfDb, actionCheck, matrix) : true;
                 return transitionIsValid ? null : actionValidOfDb;
             }
         }else {
