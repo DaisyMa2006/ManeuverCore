@@ -20,7 +20,7 @@ export class ModalActionsOperativesComponent implements OnInit {
   selectionSettings: SelectionSettingsModel;
   filter: any;
   actionsGrid: Array<any> = [];
-  actionsOperatives: Array<any> = [];
+  actionsOperatives;
   messageInfo = '';
   selectActions: Array<any> = [];
   actionsToSave = {dataForOperativeAction: [], dataForNotOperativeAction: []};
