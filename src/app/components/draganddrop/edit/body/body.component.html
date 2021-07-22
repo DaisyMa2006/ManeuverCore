@@ -75,12 +75,12 @@
             </div>
             <div
                 [ngClass]="((action.instructionTime==null && action.blockTime==false) || (action.instructionTime!=null && action.instructionTimeChecked==false && action.withPriorAuthorization==false && action.blockTime==false) || (checkValidationTime==true && action.instructionTimeChecked==false && action.instructionTime==null))?'':'disable-time'">
-                <div class="pointer"
+                <div
                     [ngClass]="((action.blockTime==false && action.withPriorAuthorization==false) || (checkValidationTime && action.instructionTimeChecked==false))?'':'disable-time'">
-                    <em class="sio-icon ico-enviado" style="font-size: 14px;" *ngIf="action.instructionTime==null"
+                    <em class="sio-icon ico-enviado pointer" style="font-size: 14px;" *ngIf="action.instructionTime==null"
                         (click)="instructionTimeEvent()"
                         [ngClass]="(validated.MANEUVER_TIEMPO_INSTRUCCION) ?  '' : 'disable-time'"></em>
-                    <em class="sio-icon ico-recibido-leido" style="font-size: 16px;" *ngIf="action.instructionTime!=null"
+                    <em class="sio-icon ico-recibido-leido pointer" style="font-size: 16px;" *ngIf="action.instructionTime!=null"
                         (click)="instructionTimeChecked()"
                         [ngStyle]="{'color':  action.instructionTimeChecked == true ? instructionColor : confirmationColor}"
                         [ngClass]="((validated.MANEUVER_CONFIRMAR_INSTRUCCION) || (validated.MANEUVER_CONFIRMAR_INSTRUCCION_AGENTE) && action.validationCompany) ?  '' : 'disable-time'"></em>
@@ -103,10 +103,10 @@
             <div [ngClass]="((action.occurrenceTime==null && action.instructionTimeChecked==true && action.blockTime==false) || (action.occurrenceTime!=null && action.occurrenceTimeChecked==false) || (action.occurrenceTime==null && action.instructionTimeChecked==true && action.actionTypeId==verification_action && action.blockTime==false) || (action.withPriorAuthorization==true && action.occurrenceTime==null && action.blockTime==false) ||
                              (checkValidationTime==true && action.occurrenceTimeChecked==false) || (action.occurrenceTimeChecked==false && action.blockTime==false && action.disabledInstructionTime))  && ((validated.MANEUVER_TIEMPO_OCURRENCIA) || ((validated.MANEUVER_TIEMPO_OCURRENCIA_AGENTE) && action.validationCompany)) ?'':'disable-time'"
                 (click)="ocurrenceTimeChecked()">
-                <div class="pointer"
+                <div
                     [ngClass]="((action.blockTime==false) || (checkValidationTime==true && action.occurrenceTimeChecked==false))?'':'disable-time'">
-                    <em class="sio-icon ico-enviado" style="font-size: 14px;" *ngIf="action.occurrenceTime==null"></em>
-                    <em class="sio-icon ico-recibido-leido" style="font-size: 16px;" *ngIf="action.occurrenceTime!=null"
+                    <em class="sio-icon ico-enviado pointer" style="font-size: 14px;" *ngIf="action.occurrenceTime==null"></em>
+                    <em class="sio-icon ico-recibido-leido pointer" style="font-size: 16px;" *ngIf="action.occurrenceTime!=null"
                         [ngStyle]="{'color':  action.occurrenceTimeChecked == true ? instructionColor : confirmationColor}"></em>
                 </div>
             </div>
