@@ -246,7 +246,7 @@
                                                 </ejs-tooltip>
                                                 &nbsp;
                                                 <ejs-tooltip content="Crear Maniobra"
-                                                    *ngIf="(dataConsignment.actualStatus.value != 'Cancelada' && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
+                                                    *ngIf="(!['Ejecutada', 'Cancelada'].includes(dataConsignment.actualStatus.value) && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
                                                     <div class="text-right sio-mt-8 pointer"
                                                         (click)="modalCreateManeuver(dataConsignment)">
                                                         <em
