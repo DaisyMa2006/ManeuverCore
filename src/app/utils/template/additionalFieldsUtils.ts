@@ -237,7 +237,8 @@ export default class additionalFieldsUtils {
       actions.forEach(action => {
         let actionFromActions = this.utils.convertDateToNumber(action.scheduledStartDate);
         scheduledDateActualAction = !isNullOrUndefined(action.typicalFlowId) ? actionFromActions : scheduledDateActualAction;
-        if(!isNullOrUndefined(action.typicalFlowId) && isNullOrUndefined(action.newAvailability)) action.newAvailability = 0
+        if(isNullOrUndefined(action.newAvailability)) action.newAvailability = 0
+        // if(typePanel == 'typicalsFlows' && isNullOrUndefined(action.newAvailability)) action.newAvailability = 0
         if ((action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) && action.newAvailability == 0 && (scheduledDateActualAction >= actionFromActions) && action.index != -1) {
           let found = equiposCausantes.find(item => item.id == action.elementId);
           if (isNullOrUndefined(found)) {
