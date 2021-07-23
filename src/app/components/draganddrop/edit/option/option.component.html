@@ -26,7 +26,7 @@
         </ejs-tooltip>
       </div>
       <div class="col-xs"
-        [ngClass]="(validated.MANEUVER_ELIMINAR_ACCION || (validated.MANEUVER_ELIMINAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && action.validationCompany)) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'">
+        [ngClass]="(validated.MANEUVER_ELIMINAR_ACCION || (validated.MANEUVER_ELIMINAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && (action.validationCompany || action.isNew))) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'">
         <ejs-tooltip #tooltip content="Eliminar Acción" class="pointer">
           <em class="sio-icon ico-eliminar" style="font-size: 1.2rem;" aria-hidden="true" (click)="deleteAction()"></em>
         </ejs-tooltip>
