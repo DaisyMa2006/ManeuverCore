@@ -18,6 +18,8 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { Guid } from 'guid-typescript';
+import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
+import { Subscription } from 'rxjs';
 
 declare var require: any
 var $ = require('jquery');
@@ -89,13 +91,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
     decimals: 0
   }
   subsystemsNoOperative = { elementId: '', subSystems: [] };
+  loadSubsystemsSuscription: Subscription;
 
   constructor(private aditionalFieldControllerService: AditionalFieldControllerService,
     private typeValuesService: TypeValuesService,
     private elementsService: ElementsService,
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
-    private route: ActivatedRoute) {
+    private route: ActivatedRoute,
+    private actionsServiceEvent: ActionsServiceEvent) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.utils = new Utils();
     this.additionalFieldsUtils = new additionalFieldsUtils();
@@ -106,7 +110,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.loadSuplementarySchemes(this.action.elementId);
     this.valuesWereSetted = false;
     this.actionList = [];
-    if (this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR) { this.getSubsystemsByElementOfSTR(this.action.elementId) }
+    if (this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR) {
+      this.getSubsystemsByElementOfSTR(this.action.elementId, 'ngOnInit');
+    }
     if (this.typePanel != "typicalsFlows") {
       this.GroupConsignmentList = [];
       this.panel = this.route.snapshot.paramMap.get("panel");
@@ -127,10 +133,24 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.actionList = this.additionalFieldsArray;
     if (!isNullOrUndefined(this.allElements)) {
       if (this.allElements.length > 0) {
-        if (this.action.isNew) { this.loadAditionalFields(this.action) }
-        else {
-          this.setAdditionalFields(this.action);
-          this.valuesWereSetted = true;
+        this.loadSubsystemsSuscription = this.actionsServiceEvent.onLoadSubSystems.subscribe({
+          next: (data: any) => {
+            if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
+              this.loadSubsystemsSuscription.unsubscribe();
+            }
+
+            if (this.action.isNew) { 
+              this.loadAditionalFields(this.action) 
+            }
+            else {
+              this.setAdditionalFields(this.action);
+              this.valuesWereSetted = true;
+            }
+          }
+        });
+        if((this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) || 
+          (this.action.actionTypeId == environment.noOperativo && this.action.system != environment.systemSTR) || (this.action.actionTypeId != environment.noOperativo)) {
+            this.actionsServiceEvent.loadSubSystems(true);
         }
       }
     }
@@ -1079,7 +1099,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.getSubsystemsByElementId(elementId)
           .then((subsystems: Array<any>) => {
             this.subsystemsNoOperative.subSystems = subsystems;
-            if (callMethod == 'update') { this.loadingScreenService.stopLoading(); }
+            if (callMethod == 'update') { 
+              this.loadingScreenService.stopLoading(); 
+            }else if(callMethod == 'ngOnInit') {
+              this.actionsServiceEvent.loadSubSystems(true);
+            }
             resolve(true);
           });
       } else {
@@ -1157,6 +1181,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
   updateCneZoneField() {
     let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
     let defaultValueText = '';
+    if(!isNullOrUndefined(this.actionList[2])) {this.actionList[2] = []}
+    this.actionList[2]
     let textFieldIndex = this.actionList[2].findIndex(itemField => itemField[0].label == environment.type_values.cneZone.description);
     defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
     this.setValueText(defaultValueText, environment.type_values.cneZone.description);
