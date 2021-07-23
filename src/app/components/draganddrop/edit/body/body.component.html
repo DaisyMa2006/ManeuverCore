@@ -3,7 +3,7 @@
         <draggable-error-edit [action]="action" [typePanel]="typePanel"></draggable-error-edit>
     </div>
     <div class="col-md-1"
-        [ngClass]="[(!blockComponent && typePanel  != 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', (isCreatedStatus && typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disable-div')), ((((validated.MANEUVER_EDITAR_TIEMPO_INICIO_ACCION) || (validated.MANEUVER_EDITAR_TIEMPO_INICIO_ACCION_AGENTE) && isCreatedStatus) && typePanel != 'typicalsFlows' )? '' : 'disable-div')]">
+        [ngClass]="[(!blockComponent && typePanel  != 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', (isCreatedStatus && typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disable-div')), ((((validated.MANEUVER_EDITAR_TIEMPO_INICIO_ACCION) || (validated.MANEUVER_EDITAR_TIEMPO_INICIO_ACCION_AGENTE) && isCreatedStatus && action.validationCompany) && typePanel != 'typicalsFlows' )? '' : 'disable-div')]">
         <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeStartDate($event)" [format]="'HH:mm'"
             [date]="action.scheduledStartDate"></datetime>
     </div>
@@ -11,7 +11,7 @@
         <span>+{{action.daysBetween}}D</span>
     </div>
     <div class="col-md-2-special" id="transition" *ngIf="action.actionTypeId != verification_action"
-        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || ((validated.MANEUVER_EDITAR_ACCION_AGENTE) && isCreatedStatus)) || typePanel == 'typicalsFlows') ? '' : 'disable-div')]">
+        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || ((validated.MANEUVER_EDITAR_ACCION_AGENTE) && isCreatedStatus && action.validationCompany)) || typePanel == 'typicalsFlows') ? '' : 'disable-div')]">
         <combobox #transitions [data]="action.transitions" [text]="'Seleccione acción'" *ngIf="activateComboAction"
             (closeEvent)='activateComboActions()' [defaultValue]="action.actionTypeId"
             (valueChange)="valueChangeTransition($event)" [value]="'id'" [description]="'value'" [enableClear]="false">
@@ -21,7 +21,7 @@
         </div>
     </div>
     <div class="col-md-2-extra" id="element" *ngIf="action.actionTypeId != verification_action"
-        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_EQUIPO) || ((validated.MANEUVER_EDITAR_EQUIPO_AGENTE) && isCreatedStatus)) || typePanel == 'typicalsFlows') ? '' :'disable-div'), ((elements!=undefined && elements!= '') && action.actionTypeId!=verification_action) ? '':'hidden-element']">
+        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_EQUIPO) || ((validated.MANEUVER_EDITAR_EQUIPO_AGENTE) && isCreatedStatus && action.validationCompany)) || typePanel == 'typicalsFlows') ? '' :'disable-div'), ((elements!=undefined && elements!= '') && action.actionTypeId!=verification_action) ? '':'hidden-element']">
         <combobox [data]="elements" [text]="'Seleccione elemento'" [defaultValue]="action.elementId"
             *ngIf="activateComboElement" (closeEvent)='activateComboElements()'
             (valueChange)="valueChangeElement($event)" [value]="'id'" [description]="'value'" [enableClear]="false"
@@ -52,7 +52,7 @@
     </div>
     <!-- button verification note -->
     <div class="col-md-1-special"
-        [ngClass]="[action.deleted ? 'deleted' : '',(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disabled-class'))]">
+        [ngClass]="[action.deleted ? 'deleted' : '',(typePanel == 'typicalsFlows' ? '' : (((isEditing || blockComponent || checkValidationTime) && (validated.MANEUVER_EDITAR_NOTA_VERIFICACION || (validated.MANEUVER_EDITAR_NOTA_VERIFICACION_AGENTE && action.validationCompany && isCreatedStatus))) ? '' : 'disabled-class'))]">
         <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'">
             <div class="right-button" (click)="openModalVerificationNote()">
                 <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"></em>
@@ -141,7 +141,6 @@
     </div>
     <div  class="col-md-0-special" id="propertiesButton{{action.index}}">
         <span (click)="collapseAction(action.index)" class="pointer" data-toggle="collapse"
-            [ngClass]="(validated.MANEUVER_EDITAR_DETALLE_ACCION) ? '' : (validated.MANEUVER_EDITAR_DETALLE_ACCION_AGENTE) ? '' : 'disabled-class'"
             [attr.data-target]="collapseBody(action.index)" *ngIf="action.deleted != true">
             <em id="angle{{action.index}}" class="fa fa-angle-down fa-2x" aria-hidden="true"></em>
         </span>
@@ -168,7 +167,7 @@
                 (disableInstructionTimeByCause)="disableInstructionTimeByCause($event)"
                 (changeAvailability)="onChangeAvailability()"
                 (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
-                (updateCneZone)="updateCneZoneEvent($event)">
+                (updateCneZone)="updateCneZoneEvent($event)" [ngClass]="(validated.MANEUVER_EDITAR_DETALLE_ACCION || (validated.MANEUVER_EDITAR_DETALLE_ACCION_AGENTE && action.validationCompany && isCreatedStatus)) ? '' :  'disabled-class'">
             </additional-fields-edit>
         </div>
     </div>
