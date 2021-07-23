@@ -16,7 +16,7 @@
                         </div>
                         <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='actionsGrid' [allowSelection]="true"
                             [allowTextWrap]='true' [allowFiltering]="true"  [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
-                            height='400' (rowSelected)='rowSelected($event)' (rowDeselected)='rowDeselected($event)'>
+                            height='400' (rowSelected)='rowSelected()' (rowDeselected)='rowDeselected()'>
                             <e-columns>
                                 <e-column type='checkbox' width='40'></e-column>
                                 <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true'>

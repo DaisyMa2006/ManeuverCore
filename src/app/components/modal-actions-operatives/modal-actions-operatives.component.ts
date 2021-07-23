@@ -1,6 +1,5 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import { GridComponent } from '@syncfusion/ej2-angular-grids';
-import { SelectionSettingsModel } from '@syncfusion/ej2-grids';
+import { GridComponent, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import * as moment from 'moment';
 import { isNullOrUndefined } from 'util';
 
@@ -100,11 +99,11 @@ export class ModalActionsOperativesComponent implements OnInit {
     }
   }
 
-  rowSelected(event) {
+  rowSelected() {
     this.selectActions = this.grid.getSelectedRecords();
   }
 
-  rowDeselected(event) {
+  rowDeselected() {
     this.selectActions = this.grid.getSelectedRecords();
   }
 

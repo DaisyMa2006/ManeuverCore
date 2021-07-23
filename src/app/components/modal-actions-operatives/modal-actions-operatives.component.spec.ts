@@ -84,7 +84,7 @@ describe('ModalActionsOperativesComponent', () => {
     const gridComponentMock = jasmine.createSpyObj('grid', ['getSelectedRecords']);
     component.grid = gridComponentMock;
     component.grid.getSelectedRecords = () => {return [{id:'1'}]}
-    component.rowSelected({});
+    component.rowSelected();
     expect(component.selectActions.length).toBeGreaterThan(0);
   });
 
@@ -92,7 +92,7 @@ describe('ModalActionsOperativesComponent', () => {
     const gridComponentMock = jasmine.createSpyObj('grid', ['getSelectedRecords']);
     component.grid = gridComponentMock;
     component.grid.getSelectedRecords = () => {return []}
-    component.rowDeselected({});
+    component.rowDeselected();
     expect(component.selectActions.length).toEqual(0);
   });
 
