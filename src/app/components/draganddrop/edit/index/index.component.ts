@@ -631,6 +631,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       $(`#withPriorAuthorization${actionItem.index}`).prop('checked', actionItem.withPriorAuthorization);
     });
     this.removeErrors();
+    if(isNullOrUndefined(this.updateAdditionalFields) && !isNullOrUndefined(this.indexAction)) {
+      this.setElementCausingByAction();
+    }
+    
     if (this.endValidateTransitions)
       this.validateTransitionsNewActions();
 
