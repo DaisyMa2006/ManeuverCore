@@ -288,7 +288,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.grid.editSettings.allowAdding).toBeFalsy()
   })
 
-  it('Should test hasPermissino with permission false', () => {
+  xit('Should test hasPermissino with permission false', () => {
     const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
     component.grid = childComponent;
     component.hasPermission = function (arg){return false}
