@@ -1736,7 +1736,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveManeuver(data) {
     this.loadingScreenService.startLoading();
     this.flow.consignmentId = data.id;
-    this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date);
+    this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date, this.data);
     this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
