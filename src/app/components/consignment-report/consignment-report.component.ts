@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, AfterViewInit } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import {
   PageSettingsModel,
@@ -22,17 +22,21 @@ import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.mo
 import { Router } from '@angular/router';
 import { ModalCreateManeuversComponent } from './modal-create-maneuvers/modal-create-maneuvers.component';
 import { DatePipe } from '@angular/common';
+import { SignalRService } from 'src/app/events/signalr.service';
+import { ManiobrasModel } from 'src/app/model/maniobras.model';
+import * as moment from 'moment';
+import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
+import { ReceleService } from 'src/app/api/services/sio/recele.service';
 
 @Component({
   selector: 'consignment-report',
   templateUrl: './consignment-report.component.html',
   styleUrls: ['./consignment-report.component.css']
 })
-export class ConsignmentReportComponent implements OnInit {
+export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   model: ConsignacionesModel;
   consignmentImpact: any;
   saveLevelImpact: boolean;
-  saveAuthorization: boolean;
   dateResult: Date;
   pageSettings: PageSettingsModel;
   searchSettings: SearchSettingsModel;
@@ -66,11 +70,12 @@ export class ConsignmentReportComponent implements OnInit {
   @Input() dataGridReport;
   @Input() consigmentsFilter;
   @Input() dataConsignment;
-  @ViewChild('gridReportConsignment', {static: false}) public gridReportConsignment: GridComponent;
-  @ViewChild('gridDataAffectation', {static: false}) public gridDataAffectation: GridComponent;
-  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
-  @ViewChild('selectGroup', {static: false}) public $selectGroup: ConsignmentGroupComponent;
-  @ViewChild('createManeuver', {static: false}) public createManeuver: ModalCreateManeuversComponent;
+  @ViewChild('gridReportConsignment', { static: false }) public gridReportConsignment: GridComponent;
+  @ViewChild('gridDataAffectation', { static: false }) public gridDataAffectation: GridComponent;
+  @ViewChild('gridDataConsignment', { static: false }) public gridDataConsignment: GridComponent;
+  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
+  @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('createManeuver', { static: false }) public createManeuver: ModalCreateManeuversComponent;
   typePanel: string;
   consignmentId: string;
   consignmentsfilter: any = [];
@@ -87,13 +92,20 @@ export class ConsignmentReportComponent implements OnInit {
   dataUrlConstructor: any
   user: object;
   public actionOrderDirection = '';
+  realTimeResult: any;
+  dateRealTime: any;
+  consignmentConsecutive: any;
+  dataGrid: any[];
+  saveAuthorization: boolean;
 
 
   constructor(private router: Router,
     private maneuversService: ManeuversService,
     private loadingScreenService: LoadingScreenService,
     private auth: AuthenticationService,
-    private datePipe: DatePipe,
+    private signalRService: SignalRService,
+    private signalrRecelePI: SignalrRecelePI,
+    private receleService: ReceleService,
     private readonly sioAlertService: SioAlertService) {
     this.dataUrlConstructor = this.router.getCurrentNavigation();
     this.sioAlert = new sioAlertMessage(sioAlertService);
@@ -104,7 +116,7 @@ export class ConsignmentReportComponent implements OnInit {
   ngOnInit() {
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    if(!isNullOrUndefined(this.dataUrlConstructor)) {
+    if (!isNullOrUndefined(this.dataUrlConstructor)) {
       if (!isNullOrUndefined(this.dataUrlConstructor.extras.state)) {
         this.dataUrl = this.dataUrlConstructor.extras.state;
         this.pageSettings = { pageSizes: true, pageSize: 10 };
@@ -114,11 +126,12 @@ export class ConsignmentReportComponent implements OnInit {
         this.selectionSettings = { mode: 'Both' };
         this.typePanel = this.dataUrl.panel;
         this.consignmentId = this.dataUrl.consignmentId;
-        this.dateConsult = this.dataUrl.dateConsult;
+        this.dateConsult = this.dataUrl.dateConsult.ScheduledStartDate;
+        this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
         this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
         if (isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
         this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
-  
+
         if (this.data != null) {
           const dataConsignment: Array<any> = [this.data];
           const dataConsignmentEdit: Array<any> = [this.data[0]];
@@ -132,11 +145,128 @@ export class ConsignmentReportComponent implements OnInit {
           const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
           if (isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
           this.dataAfectations = dataFilter[0].affectations;
-          this.dataGridReport = this.dataGridReportN;
+          this.dataGridReport = [...this.dataGridReportN];
           this.consecutiveConsignment = this.consignmentId;
           this.functionGrid(this.dataGridReport);
         }
       }
+    }
+  }
+
+  /* istanbul ignore next */
+  ngAfterViewInit() {
+    setTimeout(() => {
+      // Tiempo real para obtener la fecha real de la actualización
+      this.signalRService.broadCastListener('PanelExecutionDateReport_' + this.dateRealTime, this.dateModeListener, this);
+      // Tiempo real de las consignaciones
+      this.signalRService.broadCastListener('PanelExecutionEditConsignmentReport', this.editConsigmentListener, this);
+      // Tiempo real de las afectaciones
+      this.signalRService.broadCastListener('PanelEditAffectationReport', this.editAffectationListener, this);
+      // Tiempo real para consignaciones dependiendo de la fecha seleccionada
+      this.signalRService.broadCastListener('PanelExecutionEditGroupConsignmentReport_' + this.dateRealTime, this.editConsigmentModeListener, this);
+      // Tiempo real para cambios de estados de las maniobras y eliminación
+      this.signalRService.broadCastListener('ConsignmentFlowUpdatedReport', this.editedFromFlow, this);
+    }, 3000);
+
+    this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
+
+    this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
+  }
+
+  updateDataFlowConsignment(consignmentPosition, flows) {
+    let updateFlows = this.dataGridReport[consignmentPosition].flows.map(flowItem => {
+      let findFlow = flows.find(item => item.flowId == flowItem.flowId);
+      if (!isNullOrUndefined(findFlow)) {
+        flowItem = findFlow;
+      }
+      return flowItem;
+    });
+    return updateFlows;
+  }
+
+  /**
+* Obtiene la fecha del realtime accionado
+* @param sDate
+*/
+  dateModeListener(sDate) {
+    this.realTimeResult = sDate;
+  }
+
+  /**
+   * trigger event real time in update for affectation
+   * @param consignmentSend
+   */
+  editAffectationListener(editAffectationListener) {
+    this.utilsSecuences.editAffectationListener(this.dataGridReport, editAffectationListener);
+    this.dataGridReport = [...this.dataGridReport];
+  }
+
+  /**
+   * trigger event real time in update
+   * @param consignmentSend
+   */
+  editConsigmentModeListener(consignmentSend) {
+    this.utilsSecuences.editConsigmentModeListener(this.dataGridReport, this.realTimeResult, this.dateRealTime, consignmentSend);
+    this.dataGridReport = [...this.dataGridReport];
+  }
+
+  
+  /**
+   * Se actualiza data desde los flujos de maniobra
+   * @param consignmentSend 
+   */
+  editedFromFlow(consignmentSend) {
+    this.utilsSecuences.editedFromFlow(this.dataGridReport, consignmentSend);
+    this.dataGridReport = [...this.dataGridReport];
+  }
+  /**
+   * trigger event real time in update
+   * @param consignmentSend
+   */
+  editConsigmentListener(consignmentSend) {
+    this.utilsSecuences.editConsigmentListener(this.dataGridReport, consignmentSend);
+    this.dataGridReport = [...this.dataGridReport];
+  }
+
+  callManeuverSecuence(timeSecuence: any) {
+    const seconds = new Date(timeSecuence).getSeconds();
+    const minutes = new Date(timeSecuence).getMinutes();
+    if (seconds === 0) {
+      this.utilsSecuences.maneuverSecuence(this.dataGridReport);
+    }
+    if (minutes === 0 && seconds === 0) {
+      this.getReceleConsignmet();
+    }
+  }
+
+  getReceleConsignmet() {
+    let consignamentConsecutive: Array<any>;
+    if (!isNullOrUndefined(this.dataGridReport)) {
+      consignamentConsecutive = this.dataGridReport.map(item => item.consecutive);
+      const today = moment().format('YYYY-MM-DD');
+      let period = new Date().getHours() + 1;
+      this.receleService.getRecommendationsByConsignmentByDate(consignamentConsecutive, today, period)
+        .then((consignmentData) => {
+          this.consignmentConsecutive = consignmentData;
+        })
+        .catch((error) => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
+  }
+
+
+  recomendationsPiModeListener(recommendations) {
+    let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
+
+    if (recommendationsError.length > 0) {
+      this.dataGridReport.forEach((consignment, index) => {
+        if (!isNullOrUndefined(consignment.consignmentImpact)) {
+          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x => x == consignment.consignmentImpact.consignmentId));
+          consignment.receleError = flowWithError || consignment.receleError;
+        }
+      }
+      );
     }
   }
 
@@ -157,19 +287,19 @@ export class ConsignmentReportComponent implements OnInit {
   }
 
   rowSelected(args: any) {
-    let dataSelect = isNullOrUndefined(args.data.flag) ?  args.data[0] : args.data;
-    const dataFilter =  this.dataConsultConsignment.filter(item => item.consecutive == dataSelect['consecutive']);
-    this.dataConsignment =  [dataSelect];
+    let dataSelect = isNullOrUndefined(args.data.flag) ? args.data[0] : args.data;
+    const dataFilter = this.dataConsultConsignment.filter(item => item.consecutive == dataSelect['consecutive']);
+    this.dataConsignment = [dataSelect];
     this.dataAfectations = dataFilter[0].affectations;
-    this.consecutiveConsignment =  dataSelect['consecutive'];
-    this.agent =  dataSelect['element'].companyShortName;
-    this.entryType =  dataSelect['entryTypeId'];
-    this.origin =  dataSelect['maintenanceOrigin'];
-    this.descriptionWork =  dataSelect['descriptionWork'];
-    this.observations =  dataSelect['observations'];
-    this.observationCnd =  dataSelect['observationCnd'];
-    this.conditionEmergency =  dataSelect['conditionEmergency'];
-    this.observationEmergency =  dataSelect['observationEmergency'];
+    this.consecutiveConsignment = dataSelect['consecutive'];
+    this.agent = dataSelect['element'].companyShortName;
+    this.entryType = dataSelect['entryTypeId'];
+    this.origin = dataSelect['maintenanceOrigin'];
+    this.descriptionWork = dataSelect['descriptionWork'];
+    this.observations = dataSelect['observations'];
+    this.observationCnd = dataSelect['observationCnd'];
+    this.conditionEmergency = dataSelect['conditionEmergency'];
+    this.observationEmergency = dataSelect['observationEmergency'];
   }
 
   functionOrder(data: Array<any>) {
@@ -204,11 +334,10 @@ export class ConsignmentReportComponent implements OnInit {
 
   updateGroupEvent(event) {
     let indexConsignment = this.dataGridReport.findIndex((item) => item.id == event.consignmentId);
-    if(indexConsignment != - 1) {
+    if (indexConsignment != - 1) {
       this.dataGridReport[indexConsignment].flowConsignmentGroup.groupNumber = event.groupNumber;
     }
   }
-
 
   changeAutorizationOrLevelImpact(data: any, type: any, dataGrid: any, calendarDate) {
     this.dateResult = calendarDate;
@@ -257,7 +386,6 @@ export class ConsignmentReportComponent implements OnInit {
     updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
     updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
-      // this.dateResult = new Date();
       updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }
     this.UpdateImpactOperativeLevel(updatedData);
@@ -265,44 +393,43 @@ export class ConsignmentReportComponent implements OnInit {
 
   // Ejecución del servicio
   UpdateImpactOperativeLevel(updatedData: any) {
-      this.maneuversService.updateConsignmentImpact(updatedData).then((data) => {
-          this.loadingScreenService.stopLoading();
-          this.saveAuthorization = false;
-          let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
-          let typeMessage = 'success';
-          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          if (!isNullOrUndefined(this.dataUrl)) 
-          { this.updataDataGrid(data.consignments[data.consignments.findIndex(item => item.id == updatedData.consignmentId)]); }
-        })
-        .catch((error) => {
-          const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
-          const message = "Se ha producido un error al guardar " + authorizationOrLevelImpact + " de la consignación " + updatedData.consignmentId;
-          const typeMessage = 'error';
-          this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-        });
+    this.maneuversService.updateConsignmentImpact(updatedData).then((data) => {
+      this.loadingScreenService.stopLoading();
+      this.saveAuthorization = false;
+      let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
+      let typeMessage = 'success';
+      this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+      if (!isNullOrUndefined(this.dataUrl)) { this.updataDataGrid(data.consignments[data.consignments.findIndex(item => item.id == updatedData.consignmentId)]); }
+    })
+      .catch((error) => {
+        const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
+        const message = "Se ha producido un error al guardar " + authorizationOrLevelImpact + " de la consignación " + updatedData.consignmentId;
+        const typeMessage = 'error';
+        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+        setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+      });
   }
 
-  updataDataGrid(data){
+  updataDataGrid(data) {
     let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == data.id);
-    this.dataGridReport[dataUpdateIndex].consignmentImpact = {...data.consignmentImpact};
-    this.dataGridReport[dataUpdateIndex].flowConsignmentGroup = {...data.flowConsignmentGroup};
+    this.dataGridReport[dataUpdateIndex].consignmentImpact = { ...data.consignmentImpact };
+    this.dataGridReport[dataUpdateIndex].flowConsignmentGroup = { ...data.flowConsignmentGroup };
     this.dataGridReport = [...this.dataGridReport];
   }
 
-  modalCreateManeuver(dataConsignment){
-    this.createManeuver.showModal(dataConsignment,  this.dateConsult);
+  modalCreateManeuver(dataConsignment) {
+    this.createManeuver.showModal(this.dataGridReport, dataConsignment, this.dateConsult);
   }
 
-  newFlowEmit(event){
+  newFlowEmit(event) {
     let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == event.consignmentId);
-    this.dataGridReport[dataUpdateIndex].flows =[...this.dataGridReport[dataUpdateIndex].flows, event];
+    this.dataGridReport[dataUpdateIndex].flows = [...this.dataGridReport[dataUpdateIndex].flows, event];
     this.utilsSecuences.maneuverSecuence([this.dataGridReport[dataUpdateIndex]]);
     this.dataGridReport = [...this.dataGridReport];
   }
 
-  redirectTo(dataConsignment,flow){
-    const openLink = "/maneuverCore/maneuvers-edit/maneuvers/"+dataConsignment.id+"/"+flow.flowId+"/"+dataConsignment.flowConsignmentGroup.groupNumber+"/"+dataConsignment.actualStatus.id+"/"+this.utils.convertDateMMddAAAATwo(this.dateConsult);
+  redirectTo(dataConsignment, flow) {
+    const openLink = "/maneuverCore/maneuvers-edit/maneuvers/" + dataConsignment.id + "/" + flow.flowId + "/" + dataConsignment.flowConsignmentGroup.groupNumber + "/" + dataConsignment.actualStatus.id + "/" + this.utils.convertDateMMddAAAATwo(this.dateConsult);
     window.open(openLink, '_blank');
   }
 

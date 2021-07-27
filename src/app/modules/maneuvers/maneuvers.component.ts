@@ -58,16 +58,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
   }
-  @ViewChild('modalNotification', {static: false}) public modalNotification: DialogComponent;
-  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
-  @ViewChild('file', {static: false}) file: ElementRef;
-  @ViewChild('grid', {static: false}) public grid: GridComponent;
-  @ViewChild('childtemplateStartDate', {static: true}) public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate', {static: true}) public childtemplateEndDate: any;
-  @ViewChild('childtemplateFlag', {static: true}) public childtemplateFlag: any;
-  @ViewChild('childtemplateFlagEnd', {static: true}) public childtemplateFlagEnd: any;
-  @ViewChild('childtemplateTypeElement', {static: true}) public childtemplateTypeElement: any;
-  @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
+  @ViewChild('modalNotification', { static: false }) public modalNotification: DialogComponent;
+  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
+  @ViewChild('file', { static: false }) file: ElementRef;
+  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('childtemplateStartDate', { static: true }) public childtemplateStartDate: any;
+  @ViewChild('childtemplateEndDate', { static: true }) public childtemplateEndDate: any;
+  @ViewChild('childtemplateFlag', { static: true }) public childtemplateFlag: any;
+  @ViewChild('childtemplateFlagEnd', { static: true }) public childtemplateFlagEnd: any;
+  @ViewChild('childtemplateTypeElement', { static: true }) public childtemplateTypeElement: any;
+  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
   @ViewChild('multiselect', { static: false })
   @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
@@ -112,7 +112,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   typeValue: any;
   rol: any;
   dateActual: Date;// = Date.now();
-  dateResult: Date;
+  dateResult: any;
   realTimeResult;
   dateString: string;
   finishDateBefore: any;
@@ -219,6 +219,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   dateChangeValue: number;
   messageError: boolean = false;
   updateDateService: any;
+  saveAuthorization: boolean;
 
   constructor(
     private formBuider: FormBuilder,
@@ -270,9 +271,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     // Tiempo real para cambios de estados de las maniobras y eliminación
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
 
-    this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
+    // this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
-    this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
+    // this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
 
     if (this.route.snapshot.queryParams['updateSuccess']) {
       let message = 'Plantilla actualizada con éxito';
@@ -337,7 +338,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.toolbarOptions = ['ExcelExport'];
     this.filterSettings = { type: 'Excel' };
     this.dragModal();
-    // this.consignmentReport.consigmentsFilter = this.consigmentsFilter;
     this.validated = this.auth.objectPermissions();
     this.showGrid = this.auth.hasUserPermissions(environment.permissions.VER_GRID);//Valida si debe o no mostrar la grid y consulta de inicio
     if (this.showGrid) { this.searchConsignments(); }
@@ -373,7 +373,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     $('#levelImpactOperativeModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#selectGrupo').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#actualStatusModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
-    $('#consignmentReportModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#modalFlows').draggable({ handle: '.modal-header' }); // Acciona drag a modal
   }
   // Grid de afectaciones
@@ -418,177 +417,38 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   /**
-   * Obtiene la fecha del realtime accionado
-   * @param sDate
-   */
+* Obtiene la fecha del realtime accionado
+* @param sDate
+*/
   dateModeListener(sDate) {
     this.realTimeResult = sDate;
   }
+
+  editAffectationListener(editAffectationListener) {
+    this.utilsSecuences.editAffectationListener(this.data, editAffectationListener);
+  }
+
   /**
    * trigger event real time in update
    * @param consignmentSend
    */
   editConsigmentModeListener(consignmentSend) {
-    if (this.realTimeResult === this.dateRealTime) {
-      if (isNullOrUndefined(consignmentSend.value)) {
-        consignmentSend.forEach((dataConsignment, indexConsignmentSend) => {
-          const index = this.data.findIndex(item => item.consecutive === dataConsignment.consecutive);
-          if (index !== -1) {
-            const data = consignmentSend.map((dataConsignmentItem: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignmentItem))[indexConsignmentSend];
-            this.setDataRealtime(index, data);
-          }
-        });
-      } else {
-        consignmentSend.value.forEach((dataConsignment, indexConsignmentSend) => {
-          const index = this.data.findIndex(item => item.consecutive === dataConsignment.consecutive);
-          if (index !== -1) {
-            const data = consignmentSend.value.map((consignmentSendItem: ManiobrasModel) => new ManiobrasModel().deserialize(consignmentSendItem))[indexConsignmentSend];
-            this.setDataRealtime(index, data);
-          }
-        });
-      }
-    }
+    this.utilsSecuences.editConsigmentModeListener(this.data, this.realTimeResult, this.dateRealTime, consignmentSend);
   }
-  setDataRealtime(index: number, data: any) {
-    this.data[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
-    this.data[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
-    this.data[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
-    this.data[index].consignmentImpact.hasAuthorization = data.consignmentImpact.hasAuthorization;
-    this.data[index].consignmentImpact.recele = data.consignmentImpact.recele;
-    this.data[index].consignmentImpact.hasRECELE = data.consignmentImpact.hasRECELE;
-    this.data[index].flowConsignmentGroup.id = data.flowConsignmentGroup.id;
-    this.data[index].flowConsignmentGroup.consignmentId = data.flowConsignmentGroup.consignmentId;
-    this.data[index].flowConsignmentGroup.date = data.flowConsignmentGroup.date;
-    this.data[index].flowConsignmentGroup.groupNumber = data.flowConsignmentGroup.groupNumber;
-    this.data[index].flowConsignmentGroup.flowGroupConsecutive = data.flowConsignmentGroup.flowGroupConsecutive;
-    //Agrega nuevas maniobras en tiempo real
-    if (this.data[index].flows.length < data.flows.length) {
-      let flowsNew = Math.max(this.data[index].flows.length, data.flows.length);
-      for (let item = 0; item < flowsNew; item++) {
-        this.data[index].flows[item] = data.flows[item];
-      }
-    }
-    this.utilsSecuences.maneuverSecuence(this.data);
-    this.data = [...this.data];
-  }
+
   /**
    * Se actualiza data desde los flujos de maniobra
    * @param consignmentSend 
    */
   editedFromFlow(consignmentSend) {
-    consignmentSend.forEach((dataConsignment, indexConsignmentSend) => {
-      const index = this.data.findIndex(item => item.consecutive === dataConsignment.consecutive);
-      if (index !== -1) {
-        const data = consignmentSend.map((dataConsignmentItem: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignmentItem))[indexConsignmentSend];
-        this.setDataRealtime(index, data);
-        //Elimina maniobras en tiempo real
-        if (this.data[index].flows.length > data.flows.length) {
-          let itemLess = 0;
-          const flowsLength = this.data[index].flows.length;
-          for (let item = 0; item < flowsLength; item++) {
-            if (!isNullOrUndefined(data.flows[item])) {
-              this.data[index].flows[item] = data.flows[item];
-            }
-            else {
-              this.data[index].flows.splice(item - itemLess, 1);
-              itemLess++;
-            }
-          }
-        }
-        //Valida los cambios de estado en tiempo real
-        if (this.data[index].flows.length > 0 && data.flows.length > 0) {
-          this.data[index].flows.forEach(dataGrid => {
-            data.flows.forEach(dataFlows => {
-              if (dataGrid.flowId === dataFlows.flowId) {
-                dataGrid.flowId = dataFlows.flowId;
-                dataGrid.flowStatusId = dataFlows.flowStatusId;
-                dataGrid.flowStatusName = dataFlows.flowStatusName;
-                dataGrid.startDate = dataFlows.startDate;
-                dataGrid.endDate = dataFlows.endDate;
-              }
-            });
-          });
-        }
-        this.utilsSecuences.maneuverSecuence(this.data);
-        this.data = this.data = [...this.data];
-      }
-    });
+    this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
   }
   /**
    * trigger event real time in update
    * @param consignmentSend
    */
   editConsigmentListener(consignmentSend) {
-    const index = this.data.findIndex(item => item.consecutive === consignmentSend[0].consecutive);
-    if (index !== -1) {
-      const data = consignmentSend.map((dataConsignment: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignment))[0];
-      this.data[index].realStartDate = data.realStartDate;
-      this.data[index].realEndDate = data.realEndDate;
-      this.data[index].flagStartColor = data.flagStartColor;
-      this.data[index].flagEndColor = data.flagEndColor;
-      this.data[index].flag.flagStartColor = data.flagStartColor;
-      this.data[index].flag.flagStartColorId = data.flagStartColor;
-      this.data[index].flag.flagEndColor = data.flagEndColor;
-      this.data[index].flag.flagEndColorId = data.flagEndColor;
-      this.data[index].actualStatusId = data.actualStatusId;
-      this.data[index].actualStatus.id = data.actualStatus.id;
-      this.data[index].actualStatus.value = data.actualStatus.value;
-      this.data[index].actualStatus.description = data.actualStatus.description;
-      this.data[index].causeStatusChangeId = data.causeStatusChangeId;
-      this.data[index].causeStatusChange.id = data.causeStatusChange.id;
-      this.data[index].causeStatusChange.value = data.causeStatusChange.value;
-      this.data[index].causeStatusChange.description = data.causeStatusChange.description;
-      this.data[index].updateDate = data.updateDate;
-      this.data[index].updateRealDate = data.updateRealDate;
-      this.data[index].statusChangeObservation = data.statusChangeObservation;
-      this.data[index].flows = this.updateDataFlowConsignment(index, data.flows);
-      this.utilsSecuences.maneuverSecuence(this.data);
-      this.data = this.data = [...this.data];
-    }
-  }
-
-  updateDataFlowConsignment(consignmentPosition, flows) {
-    let updateFlows = this.data[consignmentPosition].flows.map(flowItem => {
-      let findFlow = flows.find(item => item.flowId == flowItem.flowId);
-      if (!isNullOrUndefined(findFlow)) {
-        flowItem = findFlow;
-      }
-      return flowItem;
-    });
-    return updateFlows;
-  }
-
-  /**
-   * trigger event real time in update for affectation
-   * @param consignmentSend
-   */
-  editAffectationListener(consignmentSend) {
-    const index = this.data.findIndex(item => item.consecutive === consignmentSend.value[0].consecutive);
-    if (index !== -1) {
-      const affecttionsData = consignmentSend.value.map((dataConsignment: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignment))[0].affectations;
-      for (let item = 0; item < this.data[index].affectations.length; item++) {
-        for (let send = 0; send < affecttionsData.length; send++) {
-          if (this.data[index].affectations[item].id == affecttionsData[send].id) {
-            this.data[index].affectations[item].realStartDate = affecttionsData[send].realStartDate;
-            this.data[index].affectations[item].realEndDate = affecttionsData[send].realEndDate;
-            this.data[index].affectations[item].causeRealStartDateChangeId = affecttionsData[send].causeRealStartDateChangeId;
-            this.data[index].affectations[item].causeRealStartDateChange.id = affecttionsData[send].causeRealStartDateChange.id;
-            this.data[index].affectations[item].causeRealStartDateChange.value = affecttionsData[send].causeRealStartDateChange.value;
-            this.data[index].affectations[item].causeRealStartDateChange.description = affecttionsData[send].causeRealStartDateChange.description;
-            this.data[index].affectations[item].causeRealEndDateChangeId = affecttionsData[send].causeRealEndDateChangeId;
-            this.data[index].affectations[item].causeRealEndDateChange.id = affecttionsData[send].causeRealEndDateChange.id;
-            this.data[index].affectations[item].causeRealEndDateChange.value = affecttionsData[send].causeRealEndDateChange.value;
-            this.data[index].affectations[item].causeRealEndDateChange.description = affecttionsData[send].causeRealEndDateChange.description;
-            this.data[index].affectations[item].flagStartColor = affecttionsData[send].flagStartColor;
-            this.data[index].affectations[item].flagEndColor = affecttionsData[send].flagEndColor;
-            this.data[index].affectations[item].flag.flagStartColor = affecttionsData[send].flagStartColor;
-            this.data[index].affectations[item].flag.flagStartColorId = affecttionsData[send].flagStartColor;
-            this.data[index].affectations[item].flag.flagEndColor = affecttionsData[send].flagEndColor;
-            this.data[index].affectations[item].flag.flagEndColorId = affecttionsData[send].flagEndColor;
-          }
-        }
-      }
-    }
+    this.utilsSecuences.editConsigmentListener(this.data, consignmentSend);
   }
 
   callManeuverSecuence(timeSecuence: any) {
@@ -599,22 +459,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     if (minutes === 0 && seconds === 0) {
       this.getReceleConsignmet();
-    }
-  }
-
-
-  recomendationsPiModeListener(recommendations) {
-
-    let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
-
-    if (recommendationsError.length > 0) {
-      this.data.forEach((consignment, index) => {
-        if (!isNullOrUndefined(consignment.consignmentImpact)) {
-          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x => x == consignment.consignmentImpact.consignmentId));
-          consignment.receleError = flowWithError || consignment.receleError;
-        }
-      }
-      );
     }
   }
 
@@ -633,7 +477,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         });
     }
   }
-
   /**
    * Busqueda de condignaciones por codigo o consecutivo
    */
@@ -664,7 +507,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   async openconsignmentReportModal(data) {
-    let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dateConsult: this.date };
+    let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dateConsult: this.consigmentsFilter };
     this.router.navigateByUrl("/consignment-report", { state: getObjectData });
   }
 
@@ -802,10 +645,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   changeEndDateCause(event: any) {
     if (event.itemData != undefined && event.itemData != null) this.model.CauseRealEndDateChangeId = event.itemData.id;
     else this.model.CauseRealEndDateChangeId = "";
-  }
-
-  changeAutorizationOrLevelImpact(data: any, type: any) {
-    this.consignmentReport.changeAutorizationOrLevelImpact(data, type, this.data, this.date);
   }
 
   openAsociationGroup(consignmentSelected) {
@@ -1232,7 +1071,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       .then((data) => {
         data = this.utilsSecuences.listSecuences(data);
         this.dataGridReport = data;
-        this.data = this.changeData === true ? this.afectationOcult(data) : data;
+        this.data = this.changeData === true ? this.utilsSecuences.afectationOcult(data, this.date) : data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         if (!isNullOrUndefined(this.grid)) {
@@ -1356,6 +1195,76 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.realEndDateElementIsOk = false;
     }
     this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+  }
+
+  changeAutorizationOrLevelImpact(data: any, type: any) {
+    this.dateResult = this.date;
+    this.loadingScreenService.startLoading();
+    this.openLockedAuthorization(data, this.data);
+    type == 1 ? this.QuestionThree() : this.QuestionOne();
+    this.updateOperativeLevelImpact();
+  }
+
+  openLockedAuthorization(data: any, dataGrid: any) {
+    const consignmentSelected = dataGrid.filter((item) => item.id === data.id)[0];
+    this.model.Id = data.id;
+    this.model.Consecutive = data.consecutive;
+    this.consignmentImpact.consignmentId = consignmentSelected.consecutive;
+    this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
+    this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
+    this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
+    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
+    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
+  }
+
+  // Manejo de radiobutton de Impacto Operativo
+  QuestionOne() {
+    this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
+    this.consignmentImpact.operativeImpact ? this.consignmentImpact.operativeImpactManually = true : this.consignmentImpact.operativeImpactManually = false;
+  }
+
+  QuestionThree() {
+    this.saveAuthorization = true;
+    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
+    this.consignmentImpact.lockedAuthorization ? this.consignmentImpact.lockedAuthorizationManually = true : this.consignmentImpact.lockedAuthorizationManually = false;
+  }
+
+  // Manejo button Guardar de operativeImpact
+  updateOperativeLevelImpact() {
+    this.changeReceleOrOperativeImpact();
+  }
+
+  changeReceleOrOperativeImpact() {
+    const updatedData = new OperativeImpactLevelModel();
+    updatedData.date = this.consignmentImpact.date;
+    updatedData.recele = this.consignmentImpact.recele;
+    updatedData.consignmentId = this.consignmentImpact.consignmentId;
+    updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
+    updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
+    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
+    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
+    if (updatedData.date === undefined) {
+      updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
+    }
+    this.UpdateImpactOperativeLevel(updatedData);
+  }
+
+  // Ejecución del servicio
+  UpdateImpactOperativeLevel(updatedData: any) {
+    this.maneuversService.updateConsignmentImpact(updatedData).then((data) => {
+      this.loadingScreenService.stopLoading();
+      this.saveAuthorization = false;
+      let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
+      let typeMessage = 'success';
+      this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+    })
+      .catch((error) => {
+        const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
+        const message = "Se ha producido un error al guardar " + authorizationOrLevelImpact + " de la consignación " + updatedData.consignmentId;
+        const typeMessage = 'error';
+        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+        setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+      });
   }
 
   // Carga de data para el template ChildrenGrid en grid maestro detalle de consignaciones
@@ -1707,36 +1616,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.searchConsignments();
   }
 
-  /*** Oculta afectaciones de las consignaciones */
-  afectationOcult(data) {
-    const dateConvert = this.datePipe.transform(this.date, 'yyyy-MM-dd');
-    let affectationArray = [];
-    data.forEach(consigmentAfectation => {
-      affectationArray = [];
-      consigmentAfectation.affectations.forEach(affectation => {
-        const scheduledStartDate = this.datePipe.transform(affectation.scheduledStartDate, 'yyyy-MM-dd');
-        const scheduledEndDate = this.datePipe.transform(affectation.scheduledEndDate, 'yyyy-MM-dd');
-        const realStartDate = affectation.realStartDate !== null ?
-          this.datePipe.transform(affectation.realStartDate, 'yyyy-MM-dd') : affectation.realStartDate;
-        const realEndDate = affectation.realEndDate !== null ?
-          this.datePipe.transform(affectation.realEndDate, 'yyyy-MM-dd') : affectation.realEndDate;
-        // if ((scheduledStartDate) < (dateConvert) && !(((scheduledEndDate) < (dateConvert)) && ((realStartDate) == null)) &&
-        //   !(((realEndDate) !== null) && ((realEndDate) < (dateConvert)))) {
-        if ((scheduledStartDate) <= (dateConvert) && !(((scheduledEndDate) < (dateConvert)) && ((realStartDate) == null)) &&
-          !(((realEndDate) !== null) && ((realEndDate) < (dateConvert)))) {
-          affectationArray.push(affectation);
-        }
-      });
-      consigmentAfectation.affectations = affectationArray;
-    });
-    return data;
-  }
-
   //se guarda la maniobra en la tabla flow
   saveManeuver(data) {
     this.loadingScreenService.startLoading();
     this.flow.consignmentId = data.id;
-    this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date);
+    this.flow.startDate = this.utilsSecuences.getLowerDate(this.data, data, this.date);
     this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
@@ -1744,7 +1628,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0,50) :  data.element.name;
+    this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0, 50) : data.element.name;
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 

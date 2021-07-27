@@ -46,11 +46,11 @@ export class ModalCreateManeuversComponent implements OnInit {
   ngOnInit() {
   }
 
-  showModal(dataConsignment, date){
+  showModal(dataGrid, dataConsignment, date){
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;
-    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date);
+    this.startDateEvent = this.utilsSecuences.getLowerDate(dataGrid, this.dataConsignment, this.date);
     this.valueDescription = dataConsignment.element.name.length > 50 ? dataConsignment.element.name.slice(0,50) :  dataConsignment.element.name;
     this.position = { X: 'center', Y: 'top' };
     this.modalManeuvers.show();
