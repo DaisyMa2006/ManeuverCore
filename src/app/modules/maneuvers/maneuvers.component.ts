@@ -691,7 +691,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // fecha inicial programada
   changeStartRealDate(event: any) {
     this.disabledButtonSaveModalDates = false
-    this.model.RealStartDate = this.utils.convertDateFormatServer(event);
+    this.model.RealStartDate = moment(event).format('MM/DD/YYYY HH:mm');
     //conversion de fechas a milisegundos
     const fIniRealConsig = this.utils.convertStringDateToEpochTime(this.model.RealStartDate);
     const fFinRealConsig = isNullOrUndefined(this.model.RealEndDate) ? this.model.RealEndDate : this.utils.convertStringDateToEpochTime(this.model.RealEndDate);
@@ -728,7 +728,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // la fecha inicial programada de la afectación
   changeStartRealDateElement(event: any) {
     this.disabledButtonSaveModalDates = false;
-    this.affectations.RealStartDate = this.utils.convertDateFormatServer(event);
+    this.affectations.RealStartDate = moment(event).format('MM/DD/YYYY HH:mm');
     //conversion de fechas a milisegundos
     const fIniRealAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.RealStartDate);
     const fFinRealAfectacion = isNullOrUndefined(this.affectations.RealEndDate) ? this.affectations.RealEndDate : this.utils.convertStringDateToEpochTime(this.affectations.RealEndDate);
@@ -765,7 +765,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // la fecha inicial programada y si es mayor a la fecha inicial real de la consignación.
   changeEndRealDate(event: any) {
     this.disabledButtonSaveModalDates = false;
-    this.model.RealEndDate = this.utils.convertDateFormatServer(event);
+    this.model.RealEndDate = moment(event).format('MM/DD/YYYY HH:mm');
     //conversion de fechas a milisegundos
     const fFinRealConsig = this.utils.convertStringDateToEpochTime(this.model.RealEndDate);
     const fIniRealConsig = this.utils.convertStringDateToEpochTime(this.model.RealStartDate);
@@ -792,7 +792,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   changeEndRealDateElement(event: any) {
     this.disabledButtonSaveModalDates = false;
-    this.affectations.RealEndDate = this.utils.convertDateFormatServer(event);
+    this.affectations.RealEndDate = moment(event).format('MM/DD/YYYY HH:mm');
     //conversion de fechas a milisegundos
     const fFinRealAfect = this.utils.convertStringDateToEpochTime(this.affectations.RealEndDate);
     const fIniRealAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.RealStartDate);
