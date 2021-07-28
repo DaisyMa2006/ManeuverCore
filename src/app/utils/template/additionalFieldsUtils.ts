@@ -247,7 +247,8 @@ export default class additionalFieldsUtils {
               id: data[0].id,
               description: data[0].description,
               value: data[0].description,
-              idAction: action.id
+              idAction: action.id,
+              loadByModal: false
             });
           }
         }
