@@ -28,6 +28,7 @@ export class ModalCreateManeuversComponent implements OnInit {
   /**Global */
   @Input() validated;
   @Input() user;
+  @Input() dataGridReport;
   startDateEvent: any;
   valueDescription: any = '';
   descriptionMessageError: string = '';
@@ -50,7 +51,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;
-    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date);
+    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date, this.dataGridReport);
     this.valueDescription = dataConsignment.element.name.length > 50 ? dataConsignment.element.name.slice(0,50) :  dataConsignment.element.name;
     this.position = { X: 'center', Y: 'top' };
     this.modalManeuvers.show();
