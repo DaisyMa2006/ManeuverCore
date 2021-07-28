@@ -1128,6 +1128,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
         idAction: this.action.unavailableActionId,
         loadByModal: false
       }
+      newEquipoCausante.loadByModal = isNullOrUndefined(this.actions.find(itemAction => itemAction.id == newEquipoCausante.idAction));
+      if(newEquipoCausante.loadByModal) {this.equiposCausantesForModal.push(newEquipoCausante)}
       if (!isNullOrUndefined(this.action.equiposCausantes)) {
         if (isNullOrUndefined(this.action.equiposCausantes.find(itemElement => itemElement.id == newEquipoCausante.id))) {
           this.action.equiposCausantes.push(newEquipoCausante);
@@ -1188,8 +1190,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   updateCneZoneField() {
     let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
     let defaultValueText = '';
-    if(!isNullOrUndefined(this.actionList[2])) {this.actionList[2] = []}
-    this.actionList[2]
+    if(isNullOrUndefined(this.actionList[2])) {this.actionList[2] = []}
     let textFieldIndex = this.actionList[2].findIndex(itemField => itemField[0].label == environment.type_values.cneZone.description);
     defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
     this.setValueText(defaultValueText, environment.type_values.cneZone.description);

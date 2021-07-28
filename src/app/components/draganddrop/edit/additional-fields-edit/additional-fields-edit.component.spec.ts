@@ -24,7 +24,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
-describe('AdditionalFieldsEditComponent', () => {
+fdescribe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
   let fixture: ComponentFixture<AdditionalFieldsEditComponent>;
   let additionalFieldService: AditionalFieldControllerService;
