@@ -135,21 +135,24 @@ export class AdditionalFieldsEditComponent implements OnInit {
     if (!isNullOrUndefined(this.allElements)) {
       if (this.allElements.length > 0) {
         this.loadSubsystemsSuscription = this.actionsServiceEvent.onLoadSubSystems.subscribe({
-          next: (data: any) => {
-            if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
-              this.loadSubsystemsSuscription.unsubscribe();
-            }
-
-            if (this.action.isNew) { 
-              this.loadAditionalFields(this.action) 
-            }
-            else {
-              console.log("entro a llamar setAdditionalFields con accion", this.action.actionTypeId);
-              console.log("con los subsistemas", this.subsystemsNoOperative);
-              debugger;
-              this.setAdditionalFields(this.action);
-              this.valuesWereSetted = true;
-            }
+          next: (subsystems: any) => {
+            setTimeout(() => {
+              this.subsystemsNoOperative.subSystems = subsystems;
+              if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
+                this.loadSubsystemsSuscription.unsubscribe();
+              }
+  
+              if (this.action.isNew) { 
+                this.loadAditionalFields(this.action) 
+              }
+              else {
+                console.log("entro a llamar setAdditionalFields con accion", this.action.actionTypeId);
+                console.log("con los subsistemas", this.subsystemsNoOperative);
+                debugger;
+                this.setAdditionalFields(this.action);
+                this.valuesWereSetted = true;
+              }
+            }, 1000);
           }
         });
         if((this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) || 
@@ -1120,7 +1123,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             if (callMethod == 'update') { 
               this.loadingScreenService.stopLoading(); 
             }else if(callMethod == 'ngOnInit') {
-              this.actionsServiceEvent.loadSubSystems(true);
+              this.actionsServiceEvent.loadSubSystems(subsystems);
             }
             resolve(true);
           });
