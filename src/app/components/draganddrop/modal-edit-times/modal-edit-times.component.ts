@@ -1,6 +1,7 @@
 import { Component, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
 import { ActionsModel } from 'src/app/model/Actions.model';
 import Utils from 'src/app/utils/utils';
+import { environment } from 'src/environments/environment';
 import { DatetimeComponent } from '../../datetime/datetime.component';
 declare var require: any;
 const $ = require('jquery');
@@ -50,6 +51,12 @@ export class ModalEditTimesComponent implements OnInit {
   ocurrenceTime = null;
   confirmationTime = null;
 
+  //Tipos de acciones 
+  ce = environment.ce;
+  c = environment.c;
+  ms = environment.ms;
+  verificacionAction = environment.verification_action;
+
   constructor() {
     this.utils = new Utils();
   }
@@ -61,7 +68,7 @@ export class ModalEditTimesComponent implements OnInit {
 
   ngAfterViewInit() {}
 
-  showModal(action: any) {
+  showModal(action: any) {   
     this.clonedAction =  Object.assign({}, action);
     this.formatOptions = {type: 'date', format: 'HH:mm'};
     this.action = action;
@@ -100,16 +107,18 @@ export class ModalEditTimesComponent implements OnInit {
   }
 
   valueChangeOcurrenceTime(event: any) {
+
     this.disableButtonSave = true;
     this.ocurrenceTflag = true;
     this.showAlert1 = false;
     this.showAlert2 = false;
     this.ocurrenceTime = this.utils.convertDate(event);
+    this.setDisabledTimeValues();
     this.ocurrenceTchange = this.utils.convertStringDateToEpochTime(this.ocurrenceTime);
     this.instructionT = this.action.instructionTime === undefined || this.action.instructionTime === null ?
       null : this.utils.convertStringDateToEpochTime(this.action.instructionTime);
     this.confirmationT = this.action.confirmationTime === undefined || this.action.confirmationTime === null ?
-      null : this.utils.convertStringDateToEpochTime(this.action.confirmationTime);
+      null : this.utils.convertStringDateToEpochTime(this.action.confirmationTime);   
 
     if (this.instructionTflag === true) {
       if (this.instructionTchange === null || this.instructionTchange === undefined) {
@@ -243,6 +252,30 @@ export class ModalEditTimesComponent implements OnInit {
     = this.confirmationT
     = undefined;
 
+  }
+
+  setDisabledTimeValues(){
+    if (this.instructionTimeIsDisable()){
+      this.instructionTflag = true;
+      this.action.instructionTime = this.ocurrenceTime;
+      this.instructionTime = this.ocurrenceTime;
+    }
+
+    if(this.confimationTimeIsDisable()){
+      this.confirmationTflag = true;
+      this.action.confirmationTime = this.ocurrenceTime;
+      this.confirmationTime = this.ocurrenceTime;
+    }
+  }
+
+  instructionTimeIsDisable(){
+    return this.action.disabledInstructionTime || this.action.withPriorAuthorization 
+        || ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c) 
+        || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificacionAction))}
+
+  confimationTimeIsDisable(){
+    return ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c) 
+    || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificacionAction))
   }
 }
 
