@@ -144,6 +144,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.loadAditionalFields(this.action) 
             }
             else {
+              console.log("entro a llamar setAdditionalFields con accion", this.action.actionTypeId);
+              console.log("con los subsistemas", this.subsystemsNoOperative);
+              debugger;
               this.setAdditionalFields(this.action);
               this.valuesWereSetted = true;
             }
@@ -274,6 +277,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
           this.searchAndSetEquiposCausantes(ValueList)
           let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
           let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
+          console.log("llego al metodo para elementos indisponibles", this.action.equiposCausantes);
+          debugger;
           this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
           // this.equiposCausantes = this.action.equiposCausantes;
           this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
@@ -1149,6 +1154,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   //filtra elementos indisponibles cuando la accion es no operativo y el elemento de la accion pertenece al sistema STR
   setUnavailableElements(equiposCausantes) {
+    console.log("llego al metodo para calcular elementos indisponibles", this.action.equiposCausantes);
+    console.log("con los subsistemas", this.subsystemsNoOperative);
+    debugger;
     if (this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) {
       this.subsystemsNoOperative.subSystems.forEach(subSystem => {
         subSystem.elements.forEach(elementSubSystem => {
