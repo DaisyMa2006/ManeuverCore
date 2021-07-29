@@ -1155,7 +1155,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
   //filtra elementos indisponibles cuando la accion es no operativo y el elemento de la accion pertenece al sistema STR
   setUnavailableElements(equiposCausantes) {
     console.log("llego al metodo para calcular elementos indisponibles", this.action.equiposCausantes);
-    console.log("con los subsistemas", this.subsystemsNoOperative);
+    console.log("con el objeto subsistemas", this.subsystemsNoOperative);
+    console.log("con los subsistemas", this.subsystemsNoOperative.subSystems);
+    console.log("con los subsistemas.length", this.subsystemsNoOperative.subSystems.length);
     debugger;
     if (this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) {
       this.subsystemsNoOperative.subSystems.forEach(subSystem => {
