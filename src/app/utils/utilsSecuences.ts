@@ -118,29 +118,6 @@ export default class UtilsSecuences {
     });
   }
 
-  getLowerDate(dataGrid, data, date) {
-    let dataConsigment = data.flowConsignmentGroup.groupNumber != 0 ? dataGrid.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
-    let dataAfectations = [];
-    let utilsForFunction = this.utils;
-    let lowerDate = null;
-    dataConsigment.forEach(consignment => {
-      if (!isNullOrUndefined(consignment.affectations)) {
-        let dateConsignment = this.utils.convertDate(date);
-        const filterAffectations = consignment.affectations.filter(item => utilsForFunction.convertDateToNumberWithHour(item.scheduledStartDate) >= utilsForFunction.convertDateToNumberWithHour(dateConsignment));
-        dataAfectations = dataAfectations.concat(filterAffectations);
-      }
-    });
-    if (!isNullOrUndefined(dataAfectations) && dataAfectations.length != 0) {
-      dataAfectations.sort(function (a, b) {
-        a = utilsForFunction.convertDateToNumberWithHour(a.scheduledStartDate);
-        b = utilsForFunction.convertDateToNumberWithHour(b.scheduledStartDate);
-        return a - b;
-      });
-      lowerDate = dataAfectations[0].scheduledStartDate;
-    }
-    return lowerDate != null ? lowerDate : this.utils.convertDate(date).slice(0, 10);
-  }
-
   /*** Oculta afectaciones de las consignaciones */
   afectationOcult(data, date) {
     const dateConvert = moment(date).format('YYYY-MM-DD');
@@ -338,9 +315,30 @@ export default class UtilsSecuences {
           let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x => x == consignment.consignmentImpact.consignmentId));
           consignment.receleError = flowWithError || consignment.receleError;
         }
-      }
-      );
+      });
     }
   }
 
+  getLowerDate(data, date, dataGrid) {
+    let dataConsigment = data.flowConsignmentGroup.groupNumber != 0 ? dataGrid.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
+    let dataAfectations = [];
+    let utilsForFunction = this.utils;
+    let lowerDate = null;
+    dataConsigment.forEach(consignment => {
+      if (!isNullOrUndefined(consignment.affectations)) {
+        let dateConsignment = this.utils.convertDate(date);
+        const filterAffectations = consignment.affectations.filter(item => utilsForFunction.convertDateToNumberWithHour(item.scheduledStartDate) >= utilsForFunction.convertDateToNumberWithHour(dateConsignment));
+        dataAfectations = dataAfectations.concat(filterAffectations);
+      }
+    });
+    if (!isNullOrUndefined(dataAfectations) && dataAfectations.length != 0) {
+      dataAfectations.sort(function (a, b) {
+        a = utilsForFunction.convertDateToNumberWithHour(a.scheduledStartDate);
+        b = utilsForFunction.convertDateToNumberWithHour(b.scheduledStartDate);
+        return a - b;
+      });
+      lowerDate = dataAfectations[0].scheduledStartDate;
+    }
+    return lowerDate != null ? lowerDate : this.utils.convertDate(date).slice(0, 10);
+  }
 }
