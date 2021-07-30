@@ -67,7 +67,6 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   };
   public sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] }
 
-  @Input() dataGridReport;
   @Input() consigmentsFilter;
   @Input() dataConsignment;
   @ViewChild('gridReportConsignment', { static: false }) public gridReportConsignment: GridComponent;
@@ -76,6 +75,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
   @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('createManeuver', { static: false }) public createManeuver: ModalCreateManeuversComponent;
+  dataGridReport;
   typePanel: string;
   consignmentId: string;
   consignmentsfilter: any = [];
