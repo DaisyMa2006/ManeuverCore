@@ -55,7 +55,7 @@ export class ModalEditTimesComponent implements OnInit {
   ce = environment.ce;
   c = environment.c;
   ms = environment.ms;
-  verificacionAction = environment.verification_action;
+  verificationAction = environment.verification_action;
 
   constructor() {
     this.utils = new Utils();
@@ -271,11 +271,11 @@ export class ModalEditTimesComponent implements OnInit {
   instructionTimeIsDisable(){
     return this.action.disabledInstructionTime || this.action.withPriorAuthorization 
         || ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c) 
-        || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificacionAction))}
+        || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificationAction))}
 
   confimationTimeIsDisable(){
     return ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c) 
-    || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificacionAction))
+    || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificationAction))
   }
 }
 
