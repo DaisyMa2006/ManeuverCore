@@ -848,8 +848,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.$draggableEdit.saveFlagFlow = false;
         if (actionError != undefined) {
           this.loadingScreenService.stopLoading();
-          $(`#modalSave`).modal('show');
-          $(`#modalSave`).draggable({ handle: ".modal-header" });
+          const alertModel = new SioAlertModel(
+            {
+              type: "error",
+              title: "",
+              text: 'Maniobra guardada de forma exitosa.'
+            }
+          );
+          this.sioAlertService.alert(alertModel);
+          // $(`#modalSave`).modal('show');
+          // $(`#modalSave`).draggable({ handle: ".modal-header" });
         } else {
           const actionsCompleted = this.createUtils.checkActionsCompleted(this.actions);
           this.actions = this.createUtils.onlyCompletedActions(actionsCompleted);
@@ -944,12 +952,20 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   // this.flowServiceEvent.changeStatusTypeId(this.flow.statusTypeId);
                   this.getTransitions();
                   this.enableDisableDeleteButton(data.statusType.description);
-                  this.dataMessageUpdate.visibility = true;
+                  // this.dataMessageUpdate.visibility = true;
                   this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
                   this.loadingScreenService.stopLoading();
                   this.saveNewActionsOperative = false;
-                  this.dataMessageUpdate.message = 'Actualización correcta';
-                  this.dataMessageUpdate.class = 'alert alert-success';
+                  const alertModel = new SioAlertModel(
+                    {
+                      type: "success",
+                      title: "",
+                      text: 'Maniobra guardada de forma exitosa.'
+                    }
+                  );
+                  this.sioAlertService.alert(alertModel);
+                  // this.dataMessageUpdate.message = 'Actualización correcta';
+                  // this.dataMessageUpdate.class = 'alert alert-success';
                 })
                 .catch((err) => {
                   this.loadingScreenService.stopLoading();
@@ -1008,9 +1024,17 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             });
             this.loadingScreenService.stopLoading();
             this.actions = this.flow.actions;
-            this.dataMessageUpdate.visibility = true;
-            this.dataMessageUpdate.message = 'Actualización correcta';
-            this.dataMessageUpdate.class = 'alert alert-success';
+            // this.dataMessageUpdate.visibility = true;
+            const alertModel = new SioAlertModel(
+              {
+                type: "success",
+                title: "",
+                text: 'Maniobra guardada de forma exitosa.'
+              }
+            );
+            this.sioAlertService.alert(alertModel);
+            // this.dataMessageUpdate.message = 'Actualización correcta';
+            // this.dataMessageUpdate.class = 'alert alert-success';
           })
           .catch((err) => {
             this.loadingScreenService.stopLoading();

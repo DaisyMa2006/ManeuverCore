@@ -7,13 +7,15 @@
       <div class="modal-body">
         <div class="row justify-content-center">
           <div class="col-md-4">
-            <span>Instrucción</span>
-            <datetime #instructionTimeDateTime class="time" [defaultTab]="'time'" [date]="action.instructionTime" [format]="'HH:mm'"            
-               (valueChange)="valueChangeInstructionTime($event)">
-            </datetime>
-            <div *ngIf="showAlert">
-              <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
-                La hora de instrucción debe ser menor o igual a la de ocurrencia.
+            <div *ngIf="!action.disabledInstructionTime && !action.withPriorAuthorization && !((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))">
+              <span>Instrucción</span>
+              <datetime #instructionTimeDateTime class="time" [defaultTab]="'time'" [date]="action.instructionTime" [format]="'HH:mm'"            
+                (valueChange)="valueChangeInstructionTime($event)">
+              </datetime>
+              <div *ngIf="showAlert">
+                <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                  La hora de instrucción debe ser menor o igual a la de ocurrencia.
+                </div>
               </div>
             </div>
           </div>
@@ -34,13 +36,15 @@
             </div>
           </div>
           <div class="col-md-4" [ngClass] = "action.confirmationTime != null && action.confirmationTime != undefined ? '' : 'disable-time'">
-            <span>Confirmación</span>
-            <datetime #confirmationTimeDateTime class="time" [defaultTab]="'time'" [date]="action.confirmationTime" [format]="'HH:mm'"
-              (valueChange)="valueChangeConfirmationTime($event)">
-            </datetime>
-            <div *ngIf="showAlert3">
-              <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
-                La hora de Confirmación debe ser mayor o igual a la de ocurrencia.
+            <div *ngIf="!((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))">
+              <span>Confirmación</span>
+              <datetime #confirmationTimeDateTime class="time" [defaultTab]="'time'" [date]="action.confirmationTime" [format]="'HH:mm'"
+                (valueChange)="valueChangeConfirmationTime($event)">
+              </datetime>
+              <div *ngIf="showAlert3">
+                <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
+                  La hora de Confirmación debe ser mayor o igual a la de ocurrencia.
+                </div>
               </div>
             </div>
           </div>

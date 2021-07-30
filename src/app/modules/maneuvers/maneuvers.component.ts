@@ -40,6 +40,7 @@ import { ReceleService } from 'src/app/api/services/sio/recele.service';
 import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/consignment-group.component';
 import Utils from '../../utils/utils';
 import * as moment from 'moment';
+import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 
 declare var require: any;
 const $ = require('jquery');
@@ -1623,24 +1624,57 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             then((result) => {
               if (!isNullOrUndefined(result)) {
+                let datemessage = moment(date).format('DD/MM/YYYY');
+                const alertModel = new SioAlertModel(
+                  {
+                    type: "success",
+                    title: "",
+                    text: 'El RECELE para el ' + datemessage +' fue cargado de forma exitosa.'
+                  }
+                );
+                this.sioAlertService.alert(alertModel);
                 this.searchConsignments();
                 this.onFileRemove();
               }
             }).catch(error => {
               this.onFileRemove();
               this.loadingScreenService.stopLoading();
-              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              const alertModel = new SioAlertModel(
+                {
+                  type: "error",
+                  title: "",
+                  text: 'El archivo seleccionado no cumple con la estructura definida para RECELE'
+                }
+              );
+              this.sioAlertService.alert(alertModel);
+              // this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
             });
         } else {
           this.loadingScreenService.stopLoading();
-          this.modalNotification.show();
-          this.messageNotification = 'Se produjo un error en la lectura del archivo.';
+          // this.modalNotification.show();
+          const alertModel = new SioAlertModel(
+            {
+              type: "error",
+              title: "",
+              text: 'Se produjo un error en la lectura del archivo.'
+            }
+          );
+          this.sioAlertService.alert(alertModel);
+          // this.messageNotification = 'Se produjo un error en la lectura del archivo.';
           this.onFileRemove();
         }
       } else {
         this.loadingScreenService.stopLoading();
-        this.modalNotification.show();
-        this.messageNotification = 'El archivo seleccionado no corresponde a la semana actual o al día actual.';
+        // this.modalNotification.show();
+        const alertModel = new SioAlertModel(
+          {
+            type: "error",
+            title: "",
+            text: 'El archivo seleccionado no corresponde a la semana actual o al día actual.'
+          }
+        );
+        this.sioAlertService.alert(alertModel);
+        // this.messageNotification = 'El archivo seleccionado no corresponde a la semana actual o al día actual.';
         this.onFileRemove();
       }
     }
@@ -1736,7 +1770,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveManeuver(data) {
     this.loadingScreenService.startLoading();
     this.flow.consignmentId = data.id;
-    this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date);
+    this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date, this.data);
     this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
     this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
