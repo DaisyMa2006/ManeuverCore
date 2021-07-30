@@ -852,7 +852,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             {
               type: "error",
               title: "",
-              text: 'Maniobra guardada de forma exitosa.'
+              text: 'Se ha producido un error de validación de transiciones. Soluciónelos e intente de nuevo.'
             }
           );
           this.sioAlertService.alert(alertModel);
