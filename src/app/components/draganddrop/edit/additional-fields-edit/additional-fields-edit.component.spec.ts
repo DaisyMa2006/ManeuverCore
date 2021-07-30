@@ -23,6 +23,7 @@ import { NumericTextBox } from '@syncfusion/ej2-inputs';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
@@ -51,6 +52,7 @@ describe('AdditionalFieldsEditComponent', () => {
         AditionalFieldControllerService,
         TypeValuesService,
         ElementsService,
+        ActionsServiceEvent,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
