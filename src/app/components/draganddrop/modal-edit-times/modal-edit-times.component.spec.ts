@@ -48,6 +48,7 @@ describe('ModalEditTimesComponent', () => {
   });
   
   it('test change value in ocurrence time', () => {
+    component.action = actionsMock[0];
     component.valueChangeOcurrenceTime(new Date());
     expect(component).toBeTruthy();
   });

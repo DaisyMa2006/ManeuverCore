@@ -47,7 +47,7 @@ describe('ModalCreateManeuversComponent', () => {
     const childComponent = jasmine.createSpyObj('DialogComponent', ['show']);
     component.modalManeuvers = childComponent;
     component.utilsSecuences.getLowerDate = () => {'01/01/2021'};
-    component.showModal(consignmentsMocks.loadConsignamentMock()[0], '01/01/2021');
+    component.showModal(consignmentsMocks.loadConsignamentMock(), consignmentsMocks.loadConsignamentMock()[0], '01/01/2021');
     expect(component.modalManeuvers.show).toHaveBeenCalled();
   });
 
