@@ -116,8 +116,8 @@ export default class UtilsSecuences {
       });
     }
 
-    getLowerDate(data, date) {
-      let dataConsigment = data.flowConsignmentGroup.groupNumber != 0 ? data.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
+    getLowerDate(data, date, allConsignments) {
+      let dataConsigment = data.flowConsignmentGroup.groupNumber != 0 ? allConsignments.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
       let dataAfectations = [];
       let utilsForFunction = this.utils;
       let lowerDate = null;
