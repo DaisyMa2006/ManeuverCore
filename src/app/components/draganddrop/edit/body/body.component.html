@@ -65,7 +65,7 @@
     <div class="col-md-1"
         [ngClass]="(blockComponent || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
         <div class="row"
-            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action && !(action.causeOperationalId == showInstructionTime && typePanel == 'event')">
+            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action && !(action.causeOperationalId == showInstructionTime && typePanel == 'event') && !(action.withPriorAuthorization)">
             <div
                 [ngClass]="((action.instructionTime==null && action.blockTime==false && action.withPriorAuthorization==false) || (checkValidationTime && action.instructionTimeChecked==false && action.instructionTime==null))?'':'disable-time'">
                 <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeInstructionTime($event)"
