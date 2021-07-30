@@ -41,6 +41,7 @@ import { ReceleService } from 'src/app/api/services/sio/recele.service';
 import { receleDashboardMock } from '@mocks/receleDashboardMock';
 import { DashboardMocks } from '@mocks/dashboardMock';
 import { isNullOrUndefined } from 'util';
+import * as moment from 'moment';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -490,7 +491,7 @@ describe('ManeuversComponent', () => {
     const data = [{ flows: [{ flowId: '1' }, { flowId: '2' }] }]
     const flows = [{ flowId: '1' }]
     component.data = data;
-    const result = component.utilsSecuences.updateDataFlowConsignment(dataConsignamet.loadConsignamentMock().slice(),0, flows);
+    const result = component.utilsSecuences.updateDataFlowConsignment(data, 0, flows);
     expect(result.length).toEqual(2)
   })
 
@@ -1503,7 +1504,7 @@ describe('ManeuversComponent', () => {
 
   it('should ocult affectations', () => {
     let data = dataConsignamet.loadConsignamentMock().slice();
-    let affectations = component.utilsSecuences.afectationOcult = () => data;
+    let affectations = component.utilsSecuences.afectationOcult(data, moment().toDate());
     expect(affectations.length).toBeGreaterThan(0);
   });
 
