@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
+  base_host: 'http://localhost:55504/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/', 
   type_values: {
     stateNow: 'Estado Actual',
