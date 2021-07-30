@@ -470,15 +470,15 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should call editFromFlow', () => {
-    spyOn(component, 'setDataRealtime');
+    spyOn(component.utilsSecuences, 'setDataRealtime');
     component.data = [{ consecutive: '123', flows: [] }, { consecutive: '987', flows: [] }]
     const consignmentSend = [{ consecutive: '123', flows: [] }, { consecutive: '321', flows: [] }]
     component.editedFromFlow(consignmentSend);
-    expect(component.setDataRealtime).toHaveBeenCalled();
+    expect(component.utilsSecuences.setDataRealtime).toHaveBeenCalled();
   })
 
   it('Should call editFromFlow', () => {
-    spyOn(component, 'setDataRealtime');
+    spyOn(component.utilsSecuences, 'setDataRealtime');
     component.data = [{ consecutive: '123', flows: [{ id: '1' }, { id: '2' }] }, { consecutive: '987', flows: [{ id: '3' }, { id: '4' }] }]
     const consignmentSend = [{ consecutive: '123', flows: [{ id: '11' }] }, { consecutive: '321', flows: [{ id: '33' }] }]
     component.editedFromFlow(consignmentSend);
@@ -490,7 +490,7 @@ describe('ManeuversComponent', () => {
     const data = [{ flows: [{ flowId: '1' }, { flowId: '2' }] }]
     const flows = [{ flowId: '1' }]
     component.data = data;
-    const result = component.updateDataFlowConsignment(0, flows);
+    const result = component.utilsSecuences.updateDataFlowConsignment(dataConsignamet.loadConsignamentMock().slice(),0, flows);
     expect(result.length).toEqual(2)
   })
 
@@ -1253,7 +1253,7 @@ describe('ManeuversComponent', () => {
     component.utilsSecuences = new UtilsSecuences();
     component.utilsSecuences.listSecuences = () => true
     component.utilsSecuences.asignationStructFlag = () => { }
-    component.afectationOcult = () => []
+    component.utilsSecuences.afectationOcult = () => []
     component.getReceleConsignmet = () => { }
     component.grid.refresh = () => { }
     component.grid.clearFiltering = () => { }
@@ -1503,7 +1503,7 @@ describe('ManeuversComponent', () => {
 
   it('should ocult affectations', () => {
     let data = dataConsignamet.loadConsignamentMock().slice();
-    let affectations = component.afectationOcult(data);
+    let affectations = component.utilsSecuences.afectationOcult = () => data;
     expect(affectations.length).toBeGreaterThan(0);
   });
 

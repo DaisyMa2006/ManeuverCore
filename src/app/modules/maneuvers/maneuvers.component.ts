@@ -271,9 +271,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     // Tiempo real para cambios de estados de las maniobras y eliminación
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
 
-    // this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
+    this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
-    // this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
+    this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
 
     if (this.route.snapshot.queryParams['updateSuccess']) {
       let message = 'Plantilla actualizada con éxito';
@@ -476,6 +476,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         });
     }
+  }
+
+  recomendationsPiModeListener(recommendations) {
+    this.utilsSecuences.recomendationsPiModeListener(this.data,recommendations);
   }
   /**
    * Busqueda de condignaciones por codigo o consecutivo
