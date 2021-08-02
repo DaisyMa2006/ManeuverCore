@@ -450,6 +450,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
   setDataRealtime(index: number, data: any) {
+    console.log('consignments old: ', this.data[index]);
     this.data[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
     this.data[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
     this.data[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
@@ -470,6 +471,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     this.utilsSecuences.maneuverSecuence(this.data);
     this.data = [...this.data];
+    console.log('consignments new: ', this.data[index]);
   }
   /**
    * Se actualiza data desde los flujos de maniobra
