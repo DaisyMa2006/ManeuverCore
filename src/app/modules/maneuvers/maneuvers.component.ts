@@ -1625,8 +1625,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             subscribe((result) => {
               if (!isNullOrUndefined(result)) {
+                console.log('consignments old: ', this.data);
+
                 this.searchConsignments();
                 this.onFileRemove();
+                console.log('consignments new: ', this.data);
+
               }
             },
               error => {
