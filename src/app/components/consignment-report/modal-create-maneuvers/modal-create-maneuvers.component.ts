@@ -47,7 +47,7 @@ export class ModalCreateManeuversComponent implements OnInit {
   ngOnInit() {
   }
 
-  showModal(dataConsignment, date){
+  showModal(dataGrid, dataConsignment, date){
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;

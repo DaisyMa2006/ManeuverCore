@@ -84,7 +84,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
     this.changeAssociatedTime.emit(this.index);
   }
 
-  editAction() {
+  editAction() {    
     if (this.validateCompany() || this.hasPermission(environment.permissions.MANEUVER_EDITAR_TIEMPOS)) { this.onEditAction.emit(this.index); }
   }
 

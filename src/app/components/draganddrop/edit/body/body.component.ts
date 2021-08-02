@@ -308,12 +308,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   collapseAction(index) {
-    if (this.validateCompany() || this.hasPermission(environment.permissions.MANEUVER_EDITAR_DETALLE_ACCION) || this.typePanel == "typicalsFlows") {
       $(`#collapse-body${index}`).toggleClass("hidden-collpase-body");
       $(`#angle${index}`).toggleClass("rotate");
       this.actions[index].aditionalFieldIsVisible = isNullOrUndefined(this.actions[index].aditionalFieldIsVisible) ? true : !this.actions[index].aditionalFieldIsVisible;
       this.$additionalFieldsEdit.actionList = JSON.parse(JSON.stringify(this.$additionalFieldsEdit.actionList));
-    }
   }
 
   collapseBody(index) {

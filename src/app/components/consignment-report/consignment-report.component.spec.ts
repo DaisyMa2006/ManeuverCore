@@ -16,6 +16,8 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { DatePipe } from '@angular/common';
+import { SignalRService } from 'src/app/events/signalr.service';
+import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -42,6 +44,8 @@ describe('ConsignmentReportComponent', () => {
         ManeuversService,
         AuthenticationService,
         DatePipe,
+        SignalRService,
+        SignalrRecelePI,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
       ],
       schemas: [
@@ -58,7 +62,15 @@ describe('ConsignmentReportComponent', () => {
     maneuversService = TestBed.get(ManeuversService);
     component = fixture.componentInstance;
     component.utilsSecuences = new UtilsSecuences();
-    component.utilsSecuences.asignationStructFlag = () => true
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback('foo');
+    }
+    const signalrRecelePI: SignalrRecelePI = TestBed.get(SignalrRecelePI);
+    signalrRecelePI.broadCastListener = function (any, callback, component) {
+      callback({data:[{isOk:true}]});
+    }
+    component.utilsSecuences.asignationStructFlag = () => true;
     fixture.detectChanges();
   });
 

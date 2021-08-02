@@ -848,8 +848,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.$draggableEdit.saveFlagFlow = false;
         if (actionError != undefined) {
           this.loadingScreenService.stopLoading();
-          $(`#modalSave`).modal('show');
-          $(`#modalSave`).draggable({ handle: ".modal-header" });
+          const alertModel = new SioAlertModel(
+            {
+              type: "error",
+              title: "",
+              text: 'Se ha producido un error de validación de transiciones. Soluciónelos e intente de nuevo.'
+            }
+          );
+          this.sioAlertService.alert(alertModel);
+          // $(`#modalSave`).modal('show');
+          // $(`#modalSave`).draggable({ handle: ".modal-header" });
         } else {
           const actionsCompleted = this.createUtils.checkActionsCompleted(this.actions);
           this.actions = this.createUtils.onlyCompletedActions(actionsCompleted);
@@ -944,12 +952,20 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   // this.flowServiceEvent.changeStatusTypeId(this.flow.statusTypeId);
                   this.getTransitions();
                   this.enableDisableDeleteButton(data.statusType.description);
-                  this.dataMessageUpdate.visibility = true;
+                  // this.dataMessageUpdate.visibility = true;
                   this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
                   this.loadingScreenService.stopLoading();
                   this.saveNewActionsOperative = false;
-                  this.dataMessageUpdate.message = 'Actualización correcta';
-                  this.dataMessageUpdate.class = 'alert alert-success';
+                  const alertModel = new SioAlertModel(
+                    {
+                      type: "success",
+                      title: "",
+                      text: 'Maniobra guardada de forma exitosa.'
+                    }
+                  );
+                  this.sioAlertService.alert(alertModel);
+                  // this.dataMessageUpdate.message = 'Actualización correcta';
+                  // this.dataMessageUpdate.class = 'alert alert-success';
                 })
                 .catch((err) => {
                   this.loadingScreenService.stopLoading();
@@ -1008,9 +1024,17 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             });
             this.loadingScreenService.stopLoading();
             this.actions = this.flow.actions;
-            this.dataMessageUpdate.visibility = true;
-            this.dataMessageUpdate.message = 'Actualización correcta';
-            this.dataMessageUpdate.class = 'alert alert-success';
+            // this.dataMessageUpdate.visibility = true;
+            const alertModel = new SioAlertModel(
+              {
+                type: "success",
+                title: "",
+                text: 'Maniobra guardada de forma exitosa.'
+              }
+            );
+            this.sioAlertService.alert(alertModel);
+            // this.dataMessageUpdate.message = 'Actualización correcta';
+            // this.dataMessageUpdate.class = 'alert alert-success';
           })
           .catch((err) => {
             this.loadingScreenService.stopLoading();
@@ -1523,10 +1547,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             let dateFilter = !isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
             let actionOperativeFind = operativeActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == actionNotOperative.elementId);
             if(isNullOrUndefined(actionOperativeFind)) {
-              actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo, transitionsByAction));
+              actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
             }
           }else {
-            actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible.scheduledStartDate, environment.operativo, transitionsByAction));
+            actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
           }
         });
         if(!isNullOrUndefined(actionsOperative) && actionsOperative.length > 0) {
@@ -1558,14 +1582,14 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         };
         let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
         if(!isNullOrUndefined(transitionsByAction) && transitionsByAction.length > 0) {
-          actionsNotOperative.push(this.createNewActionModel(elementInfo, actionInDisponible.scheduledStartDate, environment.noOperativo, transitionsByAction));
+          actionsNotOperative.push(this.createNewActionModel(elementInfo, actionInDisponible, environment.noOperativo, transitionsByAction));
         }
       }
     });
     return actionsNotOperative;
   }
 
-  createNewActionModel(element, scheduledStartDate, actionTypeId, transitions) {
+  createNewActionModel(element, actionGenerate, actionTypeId, transitions) {
     const actionsParams =  new CreateActionsParams();
     actionsParams.elementId = element.elementId;
     actionsParams.elementName = element.elementName;
@@ -1579,7 +1603,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     actionsParams.actionTypeId = actionTypeId;
     actionsParams.consignmentId = undefined;
     actionsParams.isNew = true;
-    actionsParams.date = scheduledStartDate;
+    actionsParams.date = actionGenerate.scheduledStartDate;
     if (this.typePanel == 'event')
       actionsParams.originPanelId = environment.actionOriginPanelIdEvents;
     else if (this.typePanel == 'maneuvers')
@@ -1589,7 +1613,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     action.hidden = true;
     action.transitions = transitions;
     action.statusTypeId = environment.type_values.statusCreateAction;
-    action.cneZone = element.cano != '';
+    action.causeOperationalId = actionGenerate.causeOperationalId;
+    action.elementCausingId = actionTypeId == environment.noOperativo ? actionGenerate.elementId : undefined;
+    action.unavailableActionId = actionTypeId == environment.noOperativo ? actionGenerate.id : undefined;
+    // action.subSystemUnavailableAction = 'subsistema del elemento indisponible';
+    action.cneZone = actionTypeId == environment.noOperativo ? element.cano != '' : undefined;
     action.causeOperationalId = this.typePanel == 'maneuvers' ? environment.maneuver : environment.event;
     return action;
   }

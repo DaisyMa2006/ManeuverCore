@@ -124,8 +124,8 @@ export class ReceleDashboardComponent implements OnInit {
         }
       });
       
-      
-      origin = origin == environment.recomendationMaintenceValue ? '(' + consignments + ') ' + elementNAme + '...' : origin + ' (' + consignments + ')';
+      var originSufix = itemRecele.categories[0].values[0].consignmentConsecutives.length > 1 ? '...' : ''
+      origin = origin == environment.recomendationMaintenceValue ? '(' + consignments + ') ' + elementNAme + originSufix : origin + ' (' + consignments + ')';
 
       this.dataGrid.push({
         'number': itemRecele.consecutiveByDate,
