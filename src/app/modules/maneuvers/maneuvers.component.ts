@@ -58,16 +58,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
   }
-  @ViewChild('modalNotification', {static: false}) public modalNotification: DialogComponent;
-  @ViewChild('modalFlow', {static: false}) public modalFlow: ModalFlowsComponent;
-  @ViewChild('file', {static: false}) file: ElementRef;
-  @ViewChild('grid', {static: false}) public grid: GridComponent;
-  @ViewChild('childtemplateStartDate', {static: true}) public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate', {static: true}) public childtemplateEndDate: any;
-  @ViewChild('childtemplateFlag', {static: true}) public childtemplateFlag: any;
-  @ViewChild('childtemplateFlagEnd', {static: true}) public childtemplateFlagEnd: any;
-  @ViewChild('childtemplateTypeElement', {static: true}) public childtemplateTypeElement: any;
-  @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
+  @ViewChild('modalNotification', { static: false }) public modalNotification: DialogComponent;
+  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
+  @ViewChild('file', { static: false }) file: ElementRef;
+  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('childtemplateStartDate', { static: true }) public childtemplateStartDate: any;
+  @ViewChild('childtemplateEndDate', { static: true }) public childtemplateEndDate: any;
+  @ViewChild('childtemplateFlag', { static: true }) public childtemplateFlag: any;
+  @ViewChild('childtemplateFlagEnd', { static: true }) public childtemplateFlagEnd: any;
+  @ViewChild('childtemplateTypeElement', { static: true }) public childtemplateTypeElement: any;
+  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
   @ViewChild('multiselect', { static: false })
   @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
@@ -1621,16 +1621,17 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         fileSelect = JSON.stringify(XLSX.utils.sheet_to_json(workbook.Sheets[day], { blankrows: false }));
         if (!isNullOrUndefined(fileSelect)) {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
-            then((result) => {
+            subscribe((result) => {
               if (!isNullOrUndefined(result)) {
                 this.searchConsignments();
                 this.onFileRemove();
               }
-            }).catch(error => {
-              this.onFileRemove();
-              this.loadingScreenService.stopLoading();
-              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-            });
+            },
+              error => {
+                this.onFileRemove();
+                this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              });
         } else {
           this.loadingScreenService.stopLoading();
           this.modalNotification.show();
@@ -1744,7 +1745,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0,50) :  data.element.name;
+    this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0, 50) : data.element.name;
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 
