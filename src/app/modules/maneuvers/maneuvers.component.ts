@@ -480,7 +480,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   recomendationsPiModeListener(recommendations) {
-    this.utilsSecuences.recomendationsPiModeListener(this.data,recommendations);
+    this.utilsSecuences.recomendationsPiModeListener(this.data, recommendations);
   }
   /**
    * Busqueda de condignaciones por codigo o consecutivo
@@ -1535,36 +1535,36 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         fileSelect = JSON.stringify(XLSX.utils.sheet_to_json(workbook.Sheets[day], { blankrows: false }));
         if (!isNullOrUndefined(fileSelect)) {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
-            then((result) => {
+            subscribe((result) => {
               if (!isNullOrUndefined(result)) {
                 let datemessage = moment(date).format('DD/MM/YYYY');
                 const alertModel = new SioAlertModel(
                   {
                     type: "success",
                     title: "",
-                    text: 'El RECELE para el ' + datemessage +' fue cargado de forma exitosa.'
+                    text: 'El RECELE para el ' + datemessage + ' fue cargado de forma exitosa.'
                   }
                 );
                 this.sioAlertService.alert(alertModel);
                 this.searchConsignments();
                 this.onFileRemove();
               }
-            }).catch(error => {
-              this.onFileRemove();
-              this.loadingScreenService.stopLoading();
-              const alertModel = new SioAlertModel(
-                {
-                  type: "error",
-                  title: "",
-                  text: 'El archivo seleccionado no cumple con la estructura definida para RECELE'
-                }
-              );
-              this.sioAlertService.alert(alertModel);
-              // this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-            });
-        } else {
+            },
+              error => {
+                this.onFileRemove();
+                this.loadingScreenService.stopLoading();
+                const alertModel = new SioAlertModel(
+                  {
+                    type: "error",
+                    title: "",
+                    text: 'El archivo seleccionado no cumple con la estructura definida para RECELE'
+                  }
+                );
+                this.sioAlertService.alert(alertModel);
+              });
+        }
+        else {
           this.loadingScreenService.stopLoading();
-          // this.modalNotification.show();
           const alertModel = new SioAlertModel(
             {
               type: "error",
@@ -1573,12 +1573,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
             }
           );
           this.sioAlertService.alert(alertModel);
-          // this.messageNotification = 'Se produjo un error en la lectura del archivo.';
           this.onFileRemove();
         }
       } else {
         this.loadingScreenService.stopLoading();
-        // this.modalNotification.show();
         const alertModel = new SioAlertModel(
           {
             type: "error",
