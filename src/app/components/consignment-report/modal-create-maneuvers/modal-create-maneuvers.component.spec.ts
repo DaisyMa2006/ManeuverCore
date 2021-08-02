@@ -2,6 +2,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
+import { RouterTestingModule } from '@angular/router/testing';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 
@@ -19,6 +20,7 @@ describe('ModalCreateManeuversComponent', () => {
       ],
       imports: [
         HttpModule,
+        RouterTestingModule,
         HttpClientTestingModule
       ],
       providers: [

@@ -47,13 +47,13 @@ describe('AdditionalFieldsEditComponent', () => {
         HttpClientTestingModule
       ],
       providers: [
-        {provide: DbService, useClass:DbServiceMock},
-        {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         AditionalFieldControllerService,
         TypeValuesService,
         ElementsService,
         ActionsServiceEvent,
-        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        {provide: ElementControllerService, useClass: ElementControllerServiceMock},
+        {provide: DbService, useClass:DbServiceMock},
+        {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -937,6 +937,7 @@ describe('AdditionalFieldsEditComponent', () => {
   });
 
   it('should set equipos causante for the action when the equiposCausantes.length > 0', () => {
+    component.actions = actionsMock.slice();
     component.allElementsInDb = elementsIndexDbMock.slice();
     component.action = actionsOperativeAndNotOperative.slice()[0];
     component.action.unavailableActionId = 'cfgd7f0f0g';
@@ -946,6 +947,7 @@ describe('AdditionalFieldsEditComponent', () => {
   });
 
   it('should set equipos causante for the action when the equiposCausantes.length is undefined', () => {
+    component.actions = actionsMock.slice();
     component.allElementsInDb = elementsIndexDbMock.slice();
     component.action = actionsOperativeAndNotOperative.slice()[0];
     component.action.unavailableActionId = 'cfgd7f0f0g';
