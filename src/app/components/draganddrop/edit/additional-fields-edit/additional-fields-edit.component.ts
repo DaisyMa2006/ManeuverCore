@@ -134,9 +134,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.actionList = this.additionalFieldsArray;
     if (!isNullOrUndefined(this.allElements)) {
       if (this.allElements.length > 0) {
-        this.loadSubsystemsSuscription = this.actionsServiceEvent.onLoadSubSystems.subscribe({
-          next: (subsystems: any) => {
-            setTimeout(() => {
+        if (isNullOrUndefined(this.loadSubsystemsSuscription)) {
+          this.loadSubsystemsSuscription = this.actionsServiceEvent.onLoadSubSystems.subscribe({
+            next: (subsystems: any) => {
               this.subsystemsNoOperative.subSystems = subsystems;
               if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
                 this.loadSubsystemsSuscription.unsubscribe();
@@ -149,12 +149,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 this.setAdditionalFields(this.action);
                 this.valuesWereSetted = true;
               }
-            }, 1000);
-          }
-        });
+            }
+          });
+        }
         if((this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) || 
           (this.action.actionTypeId == environment.noOperativo && this.action.system != environment.systemSTR) || (this.action.actionTypeId != environment.noOperativo)) {
-            this.actionsServiceEvent.loadSubSystems(true);
+            this.actionsServiceEvent.loadSubSystems([]);
         }
       }
     }
@@ -1118,7 +1118,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
             if (callMethod == 'update') { 
               this.loadingScreenService.stopLoading(); 
             }else if(callMethod == 'ngOnInit') {
-              this.actionsServiceEvent.loadSubSystems(subsystems);
+              setTimeout(() => {
+                this.actionsServiceEvent.loadSubSystems(subsystems);
+              }, 1000);
             }
             resolve(true);
           });

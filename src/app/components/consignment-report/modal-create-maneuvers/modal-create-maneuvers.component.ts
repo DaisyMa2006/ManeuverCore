@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import * as moment from 'moment';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
@@ -42,12 +43,12 @@ export class ModalCreateManeuversComponent implements OnInit {
   date: any;
 
     
-    constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,) { }
+    constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,private router: Router) { }
 
   ngOnInit() {
   }
 
-  showModal(dataConsignment, date){
+  showModal(dataGrid, dataConsignment, date){
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;
@@ -105,6 +106,9 @@ export class ModalCreateManeuversComponent implements OnInit {
         }
         this.newFlowEmit.emit(this.flowEmit);
         this.closeModal();
+        debugger
+        const url = '/maneuverCore/maneuvers-edit/maneuvers/' + this.dataConsignment.id + '/' + resp.id + '/' + this.dataConsignment.flowConsignmentGroup.groupNumber + '/' + this.dataConsignment.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
+        window.open(url); 
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
