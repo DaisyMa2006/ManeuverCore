@@ -683,7 +683,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     return data;
   }
 
-  changeAditionalElements(event: any) {
+  changeAditionalElements(event: any) {    
     if (this.typePanel != "typicalsFlows") {
       let elementsForPersistInDB = this.elementsForPersistInDB;
       let elements = this.elementsPartners;
@@ -1828,15 +1828,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.numberActionSelected = undefined;
   }
 
-  hideShowCardElements(hideShowElements) {
-    if (!isNullOrUndefined(this.selectedElements) && this.selectedElements.length > 0 && hideShowElements) {
-      this.elements.forEach(element => {
-        if (!isNullOrUndefined(this.selectedElements.find(elementsSelected => elementsSelected == element.id))) {
-          element.selected = true;
-        }
-      });
-    } else if (hideShowElements) {
+  hideShowCardElements(hideShowElements) {    
+    if (!hideShowElements) {
       this.elements = this.elements.map(element => { element.selected = false; return element });
+      if (this.selectedElements !== null && this.selectedElements.length > 0) {
+        this.selectedElements.length = 0;
+      }
     }
     this.openElements = hideShowElements;
   }

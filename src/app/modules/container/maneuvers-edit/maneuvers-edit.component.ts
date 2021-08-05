@@ -1069,7 +1069,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   //Fin actualización Maniobra
 
   //limpiar formulario
-  clearForm() {
+  clearForm() {   
     if (this.typePanel != 'typicalsFlows')
       this.statusTypeId == environment.initialStatusTemplate || !this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA) ? this.typePanel == "maneuvers" ? this.setTemplateValues() : this.setTemplateValuesEvent() : this.changeEditMode();
     else
@@ -1097,10 +1097,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.consignmentList = event;
   }
 
-  changeEditMode() {
+  changeEditMode() {    
     this.loadingScreenService.startLoading();
     this.isEditing = !this.isEditing;
     this.hiddenButtonEditCancel = !this.hiddenButtonEditCancel;
+    if(!this.hiddenButtonEditCancel){
+      this.$draggableEdit.hideShowCardElements(false);
+    }
     if ((isNullOrUndefined(this.flow.userEditing) || this.flow.userEditing == '' || this.flow.userEditing == this.user.name) &&
       (this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA))) {
       let userEditingFlow = { "flowId": this.flow.id, "userEditing": this.isEditing ? this.user.name : '' };
