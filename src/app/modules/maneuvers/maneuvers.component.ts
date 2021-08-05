@@ -1672,11 +1672,22 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
-        this.router.navigate(['/maneuvers-edit/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date]);
+        const url = '/maneuverCore/maneuvers-edit/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
+        window.open(url); 
+        this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
+  }
+/**
+ * redirecciona a flujos de maniobras en nueva pestaña
+ * @param data 
+ */
+  redirectLinkManeuvers(data,flow){
+    let url='/maneuverCore/maneuvers-edit/maneuvers/'+data.id+'/'+flow.flowId+'/'+data.flowConsignmentGroup.groupNumber+'/'+data.actualStatus.id+'/'+this.utils.convertDateMMddAAAATwo(this.date);
+    window.open(url, '_blank');
   }
 
   /**
