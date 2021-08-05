@@ -27,12 +27,8 @@ export class ReceleService {
       .catch(this.handleError);
   }
 
-  uploadRecele(file: any, date): Promise<any> {
-    return this.http
-      .post(`RECELE/SetImpact/${date}`, file)
-      .toPromise()
-      .then(this.extractData)
-      .catch(this.handleError);
+  uploadRecele(file: any, date): Observable<any> {
+    return this.http.post(`RECELE/SetImpact/${date}`, file);
   }
 
   createPiFormulas(): Promise<any> {
