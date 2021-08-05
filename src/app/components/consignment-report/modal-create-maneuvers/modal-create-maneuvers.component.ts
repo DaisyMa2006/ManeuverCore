@@ -106,7 +106,6 @@ export class ModalCreateManeuversComponent implements OnInit {
         }
         this.newFlowEmit.emit(this.flowEmit);
         this.closeModal();
-        debugger
         const url = '/maneuverCore/maneuvers-edit/maneuvers/' + this.dataConsignment.id + '/' + resp.id + '/' + this.dataConsignment.flowConsignmentGroup.groupNumber + '/' + this.dataConsignment.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
         window.open(url); 
         this.loadingScreenService.stopLoading();
