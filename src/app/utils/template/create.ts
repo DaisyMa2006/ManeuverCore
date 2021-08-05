@@ -166,9 +166,7 @@ export default class CreateUtil {
             }else {
                 let actionValidOfDb = actionsDb[actionValidOfDbindex];
                 actionValidOfDb['index'] = actionValidOfDbindex;
-                let timePreviousAction = !isNullOrUndefined(flowPreviousActions[flowPreviousActions.length - 1].occurrenceTime) ? this.utils.convertDateFormatServer(flowPreviousActions[flowPreviousActions.length - 1].occurrenceTime): this.utils.convertDateFormatServer(flowPreviousActions[flowPreviousActions.length - 1].scheduledStartDate);
-                let timeActionDb = !isNullOrUndefined(actionValidOfDb.action.occurrenceTime) ? this.utils.convertDateFormatServer(actionValidOfDb.action.occurrenceTime) : this.utils.convertDateFormatServer(actionValidOfDb.action.scheduledStartDate);
-                let transitionIsValid = timeActionDb >= timePreviousAction ? this.validateTrasitionInMatrix(actionValidOfDb, actionCheck, matrix) : true;
+                let transitionIsValid = this.validateTrasitionInMatrix(actionValidOfDb, actionCheck, matrix);
                 return transitionIsValid ? null : actionValidOfDb;
             }
         }else {
