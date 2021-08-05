@@ -48,7 +48,7 @@ export class ElementsComponent implements OnInit {
     private elementControllerService: ElementControllerService
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { 
     this.pageSettings = { pageCount: 10 };
     this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
     $("#elementsModal").draggable({ handle: ".modal-header" }); //Acciona drag a modal
@@ -67,9 +67,10 @@ export class ElementsComponent implements OnInit {
     }
   }
 
-  closeModal() {
+  closeModal() {    
     this.grid.pageSettings.currentPage = 1;
     this.grid.clearSelection();
+    this.grid.clearFiltering();
   }
 
   getElement(element: ElementModel): void {
