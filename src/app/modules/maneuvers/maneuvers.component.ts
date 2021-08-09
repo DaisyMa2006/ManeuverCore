@@ -24,7 +24,6 @@ import { MultiSelectComponent, ComboBoxComponent } from '@syncfusion/ej2-angular
 import * as XLSX from 'xlsx';
 import { DatePipe } from '@angular/common';
 import { SignalRService } from 'src/app/events/signalr.service';
-import { ManiobrasModel } from 'src/app/model/maniobras.model';
 import { isNullOrUndefined } from 'util';
 import { ClockService } from 'src/app/api/services/sio/clock.service';
 import { AuthenticationService } from './../../auth/authentication.service';
