@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import * as moment from 'moment';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
@@ -28,6 +29,7 @@ export class ModalCreateManeuversComponent implements OnInit {
   /**Global */
   @Input() validated;
   @Input() user;
+  @Input() dataGridReport;
   startDateEvent: any;
   valueDescription: any = '';
   descriptionMessageError: string = '';
@@ -41,16 +43,16 @@ export class ModalCreateManeuversComponent implements OnInit {
   date: any;
 
     
-    constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,) { }
+    constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,private router: Router) { }
 
   ngOnInit() {
   }
 
-  showModal(dataConsignment, date){
+  showModal(dataGrid, dataConsignment, date){
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;
-    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date);
+    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date, this.dataGridReport);
     this.valueDescription = dataConsignment.element.name.length > 50 ? dataConsignment.element.name.slice(0,50) :  dataConsignment.element.name;
     this.position = { X: 'center', Y: 'top' };
     this.modalManeuvers.show();
@@ -104,6 +106,8 @@ export class ModalCreateManeuversComponent implements OnInit {
         }
         this.newFlowEmit.emit(this.flowEmit);
         this.closeModal();
+        const url = '/maneuverCore/maneuvers-edit/maneuvers/' + this.dataConsignment.id + '/' + resp.id + '/' + this.dataConsignment.flowConsignmentGroup.groupNumber + '/' + this.dataConsignment.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
+        window.open(url); 
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {

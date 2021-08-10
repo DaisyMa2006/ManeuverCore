@@ -1,10 +1,12 @@
 import * as moment from 'moment'
 import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
+import { ManiobrasModel } from '../model/maniobras.model';
 import utils from '../utils/utils';
 
 export default class UtilsSecuences {
   utils = new utils();
+  realTimeResult: any;
   //obtiene arrays segun el estado del flow
   listSecuences(data) {
     let flowOrderOne = new Array<any>();
@@ -64,78 +66,279 @@ export default class UtilsSecuences {
     return array;
   }
 
-    //Asignación de url para icono bandera en consignaciones
-    asignationStructFlag(data) {
-      data.forEach(item => {
-        item.flag = {
-          'flagStartColor': item.flagStartColor,
-          'flagStartColorId': item.flagStartColor,
-          'flagEndColor': item.flagEndColor,
-          'flagEndColorId': item.flagEndColor,
-        };
-  
-        item.affectations.forEach(element => {
-          element.flag = {
-            'flagStartColor': element.flagStartColor,
-            'flagStartColorId': element.flagStartColor,
-            'flagEndColor': element.flagEndColor,
-            'flagEndColorId': element.flagEndColor,
+  //Asignación de url para icono bandera en consignaciones
+  asignationStructFlag(data) {
+    data.forEach(item => {
+      item.flag = {
+        'flagStartColor': item.flagStartColor,
+        'flagStartColorId': item.flagStartColor,
+        'flagEndColor': item.flagEndColor,
+        'flagEndColorId': item.flagEndColor,
+      };
+
+      item.affectations.forEach(element => {
+        element.flag = {
+          'flagStartColor': element.flagStartColor,
+          'flagStartColorId': element.flagStartColor,
+          'flagEndColor': element.flagEndColor,
+          'flagEndColorId': element.flagEndColor,
+        }
+      });
+    });
+  }
+
+  maneuverSecuence(data: any) {
+    const min = environment.timeManeuverSecuence * 60 * 1000;
+    const timeServer = moment().format('YYYY/MM/DD HH:mm:ss');
+    const timeDay = timeServer.substring(11, 19);
+    let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
+    const dateConsult = moment((dateCurrent + ' ' + timeDay).toString()).format('YYYY/MM/DD HH:mm:ss');
+    data.forEach(flowmaneuver => {
+      flowmaneuver.param = '';
+      flowmaneuver.receleError = false;
+      if (flowmaneuver.flows !== undefined && flowmaneuver.flows.length !== 0) {
+        flowmaneuver.param = 'SI';
+        flowmaneuver.flows.forEach(secuenceManeuver => {
+          const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
+          if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
+            secuenceManeuver['classColor'] = 'maneuver-late';
+          } else {
+            secuenceManeuver['classColor'] = secuenceManeuver.flowStatusName === 'Creada' ? 'maneuver-create' :
+              secuenceManeuver.flowStatusName === 'Aprobada' ? 'maneuver-approved' :
+                secuenceManeuver.flowStatusName === 'Solicitada' ? 'maneuver-solicitada' :
+                  secuenceManeuver.flowStatusName === 'En Ejecución' ? 'maneuver-inaction' :
+                    secuenceManeuver.flowStatusName === 'Cancelada' ? 'maneuver-canceled' :
+                      secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
           }
         });
-      });
-    }
-
-    maneuverSecuence(data: any) {
-      const min = environment.timeManeuverSecuence * 60 * 1000;
-      const timeServer = moment().format('YYYY/MM/DD HH:mm:ss');
-      const timeDay = timeServer.substring(11, 19);
-      let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
-      const dateConsult = moment((dateCurrent + ' ' + timeDay).toString()).format('YYYY/MM/DD HH:mm:ss');
-      data.forEach(flowmaneuver => {
-        flowmaneuver.param = '';
-        flowmaneuver.receleError = false;
-        if (flowmaneuver.flows !== undefined && flowmaneuver.flows.length !== 0) {
-          flowmaneuver.param = 'SI';
-          flowmaneuver.flows.forEach(secuenceManeuver => {
-            const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
-            if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
-              secuenceManeuver['classColor'] = 'maneuver-late';
-            } else {
-              secuenceManeuver['classColor'] = secuenceManeuver.flowStatusName === 'Creada' ? 'maneuver-create' :
-                secuenceManeuver.flowStatusName === 'Aprobada' ? 'maneuver-approved' :
-                  secuenceManeuver.flowStatusName === 'Solicitada' ? 'maneuver-solicitada' :
-                    secuenceManeuver.flowStatusName === 'En Ejecución' ? 'maneuver-inaction' :
-                      secuenceManeuver.flowStatusName === 'Cancelada' ? 'maneuver-canceled' :
-                        secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
-            }
-          });
-        } else {
-          flowmaneuver.param = 'NO';
-        }
-        this.listSecuences(data);
-      });
-    }
-
-    getLowerDate(data, date) {
-      let dataConsigment = data.flowConsignmentGroup.groupNumber != 0 ? data.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
-      let dataAfectations = [];
-      let utilsForFunction = this.utils;
-      let lowerDate = null;
-      dataConsigment.forEach(consignment => {
-        if (!isNullOrUndefined(consignment.affectations)) {
-          let dateConsignment = this.utils.convertDate(date);
-          const filterAffectations = consignment.affectations.filter(item => utilsForFunction.convertDateToNumberWithHour(item.scheduledStartDate) >= utilsForFunction.convertDateToNumberWithHour(dateConsignment));
-          dataAfectations = dataAfectations.concat(filterAffectations);
-        }
-      });
-      if (!isNullOrUndefined(dataAfectations) && dataAfectations.length != 0) {
-        dataAfectations.sort(function (a, b) {
-          a = utilsForFunction.convertDateToNumberWithHour(a.scheduledStartDate);
-          b = utilsForFunction.convertDateToNumberWithHour(b.scheduledStartDate);
-          return a - b;
-        });
-        lowerDate = dataAfectations[0].scheduledStartDate;
+      } else {
+        flowmaneuver.param = 'NO';
       }
-      return lowerDate != null ? lowerDate : this.utils.convertDate(date).slice(0, 10);
+      this.listSecuences(data);
+    });
+  }
+
+  /*** Oculta afectaciones de las consignaciones */
+  afectationOcult(data, date) {
+    const dateConvert = moment(date).format('YYYY-MM-DD');
+    let affectationArray = [];
+    data.forEach(consigmentAfectation => {
+      affectationArray = [];
+      consigmentAfectation.affectations.forEach(affectation => {
+        const scheduledStartDate = moment(affectation.scheduledStartDate).format('YYYY-MM-DD');
+        const scheduledEndDate = moment(affectation.scheduledEndDate).format('YYYY-MM-DD');
+        const realStartDate = affectation.realStartDate !== null ? moment(affectation.realStartDate).format('YYYY-MM-DD') : affectation.realStartDate;
+        const realEndDate = affectation.realEndDate !== null ? moment(affectation.realEndDate).format('YYYY-MM-DD') : affectation.realEndDate;
+        if ((scheduledStartDate) <= (dateConvert) && !(((scheduledEndDate) < (dateConvert)) && ((realStartDate) == null)) &&
+          !(((realEndDate) !== null) && ((realEndDate) < (dateConvert)))) {
+          affectationArray.push(affectation);
+        }
+      });
+      consigmentAfectation.affectations = affectationArray;
+    });
+    return data;
+  }
+
+  /**
+   * trigger event real time in update
+   * @param consignmentSend
+   */
+  editConsigmentModeListener(dataGrid, realTimeResult, dateRealTime, consignmentSend) {
+    if (realTimeResult === dateRealTime) {
+      if (isNullOrUndefined(consignmentSend.value)) {
+        consignmentSend.forEach((dataConsignment, indexConsignmentSend) => {
+          const index = dataGrid.findIndex(item => item.consecutive === dataConsignment.consecutive);
+          if (index !== -1) {
+            const data = consignmentSend.map((dataConsignmentItem: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignmentItem))[indexConsignmentSend];
+            this.setDataRealtime(dataGrid, index, data);
+          }
+        });
+      } else {
+        consignmentSend.value.forEach((dataConsignment, indexConsignmentSend) => {
+          const index = dataGrid.findIndex(item => item.consecutive === dataConsignment.consecutive);
+          if (index !== -1) {
+            const data = consignmentSend.value.map((consignmentSendItem: ManiobrasModel) => new ManiobrasModel().deserialize(consignmentSendItem))[indexConsignmentSend];
+            this.setDataRealtime(dataGrid, index, data);
+          }
+        });
+      }
     }
+  }
+
+  setDataRealtime(dataGrid, index: number, data: any) {
+    dataGrid[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
+    dataGrid[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
+    dataGrid[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
+    dataGrid[index].consignmentImpact.hasAuthorization = data.consignmentImpact.hasAuthorization;
+    dataGrid[index].consignmentImpact.recele = data.consignmentImpact.recele;
+    dataGrid[index].consignmentImpact.hasRECELE = data.consignmentImpact.hasRECELE;
+    dataGrid[index].flowConsignmentGroup.id = data.flowConsignmentGroup.id;
+    dataGrid[index].flowConsignmentGroup.consignmentId = data.flowConsignmentGroup.consignmentId;
+    dataGrid[index].flowConsignmentGroup.date = data.flowConsignmentGroup.date;
+    dataGrid[index].flowConsignmentGroup.groupNumber = data.flowConsignmentGroup.groupNumber;
+    dataGrid[index].flowConsignmentGroup.flowGroupConsecutive = data.flowConsignmentGroup.flowGroupConsecutive;
+    //Agrega nuevas maniobras en tiempo real
+    if (dataGrid[index].flows.length < data.flows.length) {
+      let flowsNew = Math.max(dataGrid[index].flows.length, data.flows.length);
+      for (let item = 0; item < flowsNew; item++) {
+        dataGrid[index].flows[item] = data.flows[item];
+      }
+    }
+    this.maneuverSecuence(dataGrid);
+    dataGrid = [...dataGrid];
+  }
+  /**
+   * Se actualiza data desde los flujos de maniobra
+   * @param consignmentSend 
+   */
+  editedFromFlow(dataGrid, consignmentSend) {
+    consignmentSend.forEach((dataConsignment, indexConsignmentSend) => {
+      const index = dataGrid.findIndex(item => item.consecutive === dataConsignment.consecutive);
+      if (index !== -1) {
+        const data = consignmentSend.map((dataConsignmentItem: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignmentItem))[indexConsignmentSend];
+        this.setDataRealtime(dataGrid, index, data);
+        //Elimina maniobras en tiempo real
+        if (dataGrid[index].flows.length > data.flows.length) {
+          let itemLess = 0;
+          const flowsLength = dataGrid[index].flows.length;
+          for (let item = 0; item < flowsLength; item++) {
+            if (!isNullOrUndefined(data.flows[item])) {
+              dataGrid[index].flows[item] = data.flows[item];
+            }
+            else {
+              dataGrid[index].flows.splice(item - itemLess, 1);
+              itemLess++;
+            }
+          }
+        }
+        //Valida los cambios de estado en tiempo real
+        if (dataGrid[index].flows.length > 0 && data.flows.length > 0) {
+          dataGrid[index].flows.forEach(dataGrid => {
+            data.flows.forEach(dataFlows => {
+              if (dataGrid.flowId === dataFlows.flowId) {
+                dataGrid.flowId = dataFlows.flowId;
+                dataGrid.flowStatusId = dataFlows.flowStatusId;
+                dataGrid.flowStatusName = dataFlows.flowStatusName;
+                dataGrid.startDate = dataFlows.startDate;
+                dataGrid.endDate = dataFlows.endDate;
+              }
+            });
+          });
+        }
+        this.maneuverSecuence(dataGrid);
+        dataGrid = [...dataGrid];
+      }
+    });
+  }
+  /**
+   * trigger event real time in update
+   * @param consignmentSend
+   */
+  editConsigmentListener(dataGrid, consignmentSend) {
+    const index = dataGrid.findIndex(item => item.consecutive === consignmentSend[0].consecutive);
+    if (index !== -1) {
+      const data = consignmentSend.map((dataConsignment: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignment))[0];
+      dataGrid[index].realStartDate = data.realStartDate;
+      dataGrid[index].realEndDate = data.realEndDate;
+      dataGrid[index].flagStartColor = data.flagStartColor;
+      dataGrid[index].flagEndColor = data.flagEndColor;
+      dataGrid[index].flag.flagStartColor = data.flagStartColor;
+      dataGrid[index].flag.flagStartColorId = data.flagStartColor;
+      dataGrid[index].flag.flagEndColor = data.flagEndColor;
+      dataGrid[index].flag.flagEndColorId = data.flagEndColor;
+      dataGrid[index].actualStatusId = data.actualStatusId;
+      dataGrid[index].actualStatus.id = data.actualStatus.id;
+      dataGrid[index].actualStatus.value = data.actualStatus.value;
+      dataGrid[index].actualStatus.description = data.actualStatus.description;
+      dataGrid[index].causeStatusChangeId = data.causeStatusChangeId;
+      dataGrid[index].causeStatusChange.id = data.causeStatusChange.id;
+      dataGrid[index].causeStatusChange.value = data.causeStatusChange.value;
+      dataGrid[index].causeStatusChange.description = data.causeStatusChange.description;
+      dataGrid[index].updateDate = data.updateDate;
+      dataGrid[index].updateRealDate = data.updateRealDate;
+      dataGrid[index].statusChangeObservation = data.statusChangeObservation;
+      dataGrid[index].flows = this.updateDataFlowConsignment(dataGrid, index, data.flows);
+      this.maneuverSecuence(dataGrid);
+      dataGrid = [...dataGrid];
+    }
+  }
+
+  updateDataFlowConsignment(dataGrid, consignmentPosition, flows) {
+    let updateFlows = dataGrid[consignmentPosition].flows.map(flowItem => {
+      let findFlow = flows.find(item => item.flowId == flowItem.flowId);
+      if (!isNullOrUndefined(findFlow)) {
+        flowItem = findFlow;
+      }
+      return flowItem;
+    });
+    return updateFlows;
+  }
+
+  /**
+   * trigger event real time in update for affectation
+   * @param consignmentSend
+   */
+  editAffectationListener(dataGrid, consignmentSend) {
+    const index = dataGrid.findIndex(item => item.consecutive === consignmentSend.value[0].consecutive);
+    if (index !== -1) {
+      const affecttionsData = consignmentSend.value.map((dataConsignment: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignment))[0].affectations;
+      for (let item = 0; item < dataGrid[index].affectations.length; item++) {
+        for (let send = 0; send < affecttionsData.length; send++) {
+          if (dataGrid[index].affectations[item].id == affecttionsData[send].id) {
+            dataGrid[index].affectations[item].realStartDate = affecttionsData[send].realStartDate;
+            dataGrid[index].affectations[item].realEndDate = affecttionsData[send].realEndDate;
+            dataGrid[index].affectations[item].causeRealStartDateChangeId = affecttionsData[send].causeRealStartDateChangeId;
+            dataGrid[index].affectations[item].causeRealStartDateChange.id = affecttionsData[send].causeRealStartDateChange.id;
+            dataGrid[index].affectations[item].causeRealStartDateChange.value = affecttionsData[send].causeRealStartDateChange.value;
+            dataGrid[index].affectations[item].causeRealStartDateChange.description = affecttionsData[send].causeRealStartDateChange.description;
+            dataGrid[index].affectations[item].causeRealEndDateChangeId = affecttionsData[send].causeRealEndDateChangeId;
+            dataGrid[index].affectations[item].causeRealEndDateChange.id = affecttionsData[send].causeRealEndDateChange.id;
+            dataGrid[index].affectations[item].causeRealEndDateChange.value = affecttionsData[send].causeRealEndDateChange.value;
+            dataGrid[index].affectations[item].causeRealEndDateChange.description = affecttionsData[send].causeRealEndDateChange.description;
+            dataGrid[index].affectations[item].flagStartColor = affecttionsData[send].flagStartColor;
+            dataGrid[index].affectations[item].flagEndColor = affecttionsData[send].flagEndColor;
+            dataGrid[index].affectations[item].flag.flagStartColor = affecttionsData[send].flagStartColor;
+            dataGrid[index].affectations[item].flag.flagStartColorId = affecttionsData[send].flagStartColor;
+            dataGrid[index].affectations[item].flag.flagEndColor = affecttionsData[send].flagEndColor;
+            dataGrid[index].affectations[item].flag.flagEndColorId = affecttionsData[send].flagEndColor;
+          }
+        }
+      }
+    }
+  }
+
+  recomendationsPiModeListener(dataGrid, recommendations) {
+    let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
+    if (recommendationsError.length > 0) {
+      dataGrid.forEach((consignment, index) => {
+        if (!isNullOrUndefined(consignment.consignmentImpact)) {
+          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x => x == consignment.consignmentImpact.consignmentId));
+          consignment.receleError = flowWithError || consignment.receleError;
+        }
+      });
+    }
+  }
+
+  getLowerDate(data, date, dataGrid) {
+    let dataConsigment = data.flowConsignmentGroup.groupNumber != 0 ? dataGrid.filter(consignment => consignment.flowConsignmentGroup.groupNumber == data.flowConsignmentGroup.groupNumber) : [data];
+    let dataAfectations = [];
+    let utilsForFunction = this.utils;
+    let lowerDate = null;
+    dataConsigment.forEach(consignment => {
+      if (!isNullOrUndefined(consignment.affectations)) {
+        let dateConsignment = this.utils.convertDate(date);
+        const filterAffectations = consignment.affectations.filter(item => utilsForFunction.convertDateToNumberWithHour(item.scheduledStartDate) >= utilsForFunction.convertDateToNumberWithHour(dateConsignment));
+        dataAfectations = dataAfectations.concat(filterAffectations);
+      }
+    });
+    if (!isNullOrUndefined(dataAfectations) && dataAfectations.length != 0) {
+      dataAfectations.sort(function (a, b) {
+        a = utilsForFunction.convertDateToNumberWithHour(a.scheduledStartDate);
+        b = utilsForFunction.convertDateToNumberWithHour(b.scheduledStartDate);
+        return a - b;
+      });
+      lowerDate = dataAfectations[0].scheduledStartDate;
+    }
+    return lowerDate != null ? lowerDate : this.utils.convertDate(date).slice(0, 10);
+  }
 }

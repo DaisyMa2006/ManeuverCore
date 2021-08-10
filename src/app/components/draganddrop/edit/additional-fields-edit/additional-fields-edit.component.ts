@@ -92,6 +92,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
   subsystemsNoOperative = { elementId: '', subSystems: [] };
   loadSubsystemsSuscription: Subscription;
+  equiposCausantesForModal = [];
 
   constructor(private aditionalFieldControllerService: AditionalFieldControllerService,
     private typeValuesService: TypeValuesService,
@@ -133,24 +134,27 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.actionList = this.additionalFieldsArray;
     if (!isNullOrUndefined(this.allElements)) {
       if (this.allElements.length > 0) {
-        this.loadSubsystemsSuscription = this.actionsServiceEvent.onLoadSubSystems.subscribe({
-          next: (data: any) => {
-            if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
-              this.loadSubsystemsSuscription.unsubscribe();
+        if (isNullOrUndefined(this.loadSubsystemsSuscription)) {
+          this.loadSubsystemsSuscription = this.actionsServiceEvent.onLoadSubSystems.subscribe({
+            next: (subsystems: any) => {
+              this.subsystemsNoOperative.subSystems = subsystems;
+              if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
+                this.loadSubsystemsSuscription.unsubscribe();
+              }
+  
+              if (this.action.isNew) { 
+                this.loadAditionalFields(this.action) 
+              }
+              else {
+                this.setAdditionalFields(this.action);
+                this.valuesWereSetted = true;
+              }
             }
-
-            if (this.action.isNew) { 
-              this.loadAditionalFields(this.action) 
-            }
-            else {
-              this.setAdditionalFields(this.action);
-              this.valuesWereSetted = true;
-            }
-          }
-        });
+          });
+        }
         if((this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) || 
           (this.action.actionTypeId == environment.noOperativo && this.action.system != environment.systemSTR) || (this.action.actionTypeId != environment.noOperativo)) {
-            this.actionsServiceEvent.loadSubSystems(true);
+            this.actionsServiceEvent.loadSubSystems([]);
         }
       }
     }
@@ -401,7 +405,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   trackTextData(index, item) {
     if (!item) return null
-    return item[0].description;
+    return !isNullOrUndefined(item[0]) ? item[0].description : null;
   }
 
   initilizingVariables() {
@@ -642,7 +646,13 @@ export class AdditionalFieldsEditComponent implements OnInit {
         if (index != -1) {
           this.getSubsystemsByElementOfSTR(this.action.elementId, 'update')
             .then(() => {
-              this.actionList[3][index][0][0] = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : [''];
+              let listElementCausingFilter = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : [''];
+              this.equiposCausantesForModal.forEach(elementField => {
+                if(isNullOrUndefined(listElementCausingFilter.find(itemListElement => itemListElement.id == elementField.id))){
+                  listElementCausingFilter.push(elementField);
+                }
+              });
+              this.actionList[3][index][0][0] = listElementCausingFilter;
               let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
               if (indexField != -1) {
                 if (isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1]))) { this.actionList[3].splice(indexField, 1); }
@@ -780,6 +790,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
                   .then((subSystemField: Array<any>) => {
                     this.loadingScreenService.stopLoading();
                     if (subSystemField.length > 0) {
+                      let indexEquiposCausantes = this.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label)
+                      this.actionList[3][indexEquiposCausantes][0][1] = event.itemData.description;
                       let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
                       indexField != -1 ? this.actionList[3][indexField] = subSystemField : this.actionList[3].push(subSystemField);
                       this.actionList[3] = JSON.parse(JSON.stringify(this.actionList[3]));
@@ -804,29 +816,31 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   compareValuesToReplace(additionalFields) {
-    let positionFiled;
-    additionalFields[1].forEach((item) => {
-      positionFiled = this.copyActionList[1].findIndex(field => field[0].description == item[0].description)
-      if (positionFiled == -1) {
-        this.copyActionList[1].push(item);
-      }
-    });
-
-    additionalFields[3].forEach((item) => {
-      positionFiled = this.copyActionList[3].findIndex(field => field[1] == item[1])
-      if (positionFiled == -1) {
-        this.copyActionList[3].push(item);
-      }
-    });
-    this.copyActionList[3] = this.additionalFieldsUtils.changePositionCauseField(this.copyActionList[3])
-
-    additionalFields[2].forEach(item => {
-      positionFiled = this.copyActionList[2].findIndex(field => field[0].description == item[0].description)
-      if (positionFiled == -1) {
-        item[1] = null;
-        this.copyActionList[2].push(item);
-      }
-    });
+    if(!isNullOrUndefined(additionalFields) && additionalFields.length > 0) {
+      let positionFiled;
+      additionalFields[1].forEach((item) => {
+        positionFiled = this.copyActionList[1].findIndex(field => field[0].description == item[0].description)
+        if (positionFiled == -1) {
+          this.copyActionList[1].push(item);
+        }
+      });
+  
+      additionalFields[3].forEach((item) => {
+        positionFiled = this.copyActionList[3].findIndex(field => field[1] == item[1])
+        if (positionFiled == -1) {
+          this.copyActionList[3].push(item);
+        }
+      });
+      this.copyActionList[3] = this.additionalFieldsUtils.changePositionCauseField(this.copyActionList[3])
+  
+      additionalFields[2].forEach(item => {
+        positionFiled = this.copyActionList[2].findIndex(field => field[0].description == item[0].description)
+        if (positionFiled == -1) {
+          item[1] = null;
+          this.copyActionList[2].push(item);
+        }
+      });
+    }
   }
 
   getDefaultValue(description) {
@@ -1067,13 +1081,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
       id: actionUnavailable.elementId,
       description: actionUnavailable.elementName,
       value: actionUnavailable.elementName,
-      idAction: actionUnavailable.id
+      idAction: actionUnavailable.id,
+      loadByModal: true
     }
     let index = this.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label)
     if (index != -1) {
       let equiposCausante = this.actionList[3][index][0][0];
       if (isNullOrUndefined(equiposCausante.find(item => item.id == element.id))) { equiposCausante.push(element); }
       equiposCausante = this.setUnavailableElements(equiposCausante);
+      this.equiposCausantesForModal = equiposCausante.filter(itemElementCausing => itemElementCausing.loadByModal);
       this.actionList[3][index][0][0] = JSON.parse(JSON.stringify(equiposCausante));
     }
   }
@@ -1102,7 +1118,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
             if (callMethod == 'update') { 
               this.loadingScreenService.stopLoading(); 
             }else if(callMethod == 'ngOnInit') {
-              this.actionsServiceEvent.loadSubSystems(true);
+              setTimeout(() => {
+                this.actionsServiceEvent.loadSubSystems(subsystems);
+              }, 1000);
             }
             resolve(true);
           });
@@ -1119,8 +1137,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
         id: element.id,
         description: element.name,
         value: element.name,
-        idAction: this.action.unavailableActionId
+        idAction: this.action.unavailableActionId,
+        loadByModal: false
       }
+      newEquipoCausante.loadByModal = isNullOrUndefined(this.actions.find(itemAction => itemAction.id == newEquipoCausante.idAction));
+      if(newEquipoCausante.loadByModal) {this.equiposCausantesForModal.push(newEquipoCausante)}
       if (!isNullOrUndefined(this.action.equiposCausantes)) {
         if (isNullOrUndefined(this.action.equiposCausantes.find(itemElement => itemElement.id == newEquipoCausante.id))) {
           this.action.equiposCausantes.push(newEquipoCausante);
@@ -1179,22 +1200,22 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   updateCneZoneField() {
-    let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
-    let defaultValueText = '';
-    if(!isNullOrUndefined(this.actionList[2])) {this.actionList[2] = []}
-    this.actionList[2]
-    let textFieldIndex = this.actionList[2].findIndex(itemField => itemField[0].label == environment.type_values.cneZone.description);
-    defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
-    this.setValueText(defaultValueText, environment.type_values.cneZone.description);
-    if (textFieldIndex != -1) {
-      this.actionList[2][textFieldIndex][1] = defaultValueText;     
-      this.actionList[2][textFieldIndex][1] = JSON.parse(JSON.stringify(this.actionList[2][textFieldIndex][1]));
-    } else {
-      let itemText = this.text.find(itemTextField => itemTextField.description == environment.type_values.cneZone.description);
-      this.actionList[2].push([itemText, defaultValueText]);
+    if(this.actionList.length > 0) {
+      let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
+      let defaultValueText = '';
+      let textFieldIndex = !isNullOrUndefined(this.actionList[2]) ? this.actionList[2].findIndex(itemField => itemField[0].label == environment.type_values.cneZone.description) : -1;
+      defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
+      this.setValueText(defaultValueText, environment.type_values.cneZone.description);
+      if (textFieldIndex != -1) {
+        this.actionList[2][textFieldIndex][1] = defaultValueText;     
+        this.actionList[2][textFieldIndex][1] = JSON.parse(JSON.stringify(this.actionList[2][textFieldIndex][1]));
+      } else {
+        let itemText = this.text.find(itemTextField => itemTextField.description == environment.type_values.cneZone.description);
+        this.actionList[2].push([itemText, defaultValueText]);
+      }
+      this.copyActionList = JSON.parse(JSON.stringify(this.actionList));
+      this.compareValuesToReplace(this.originalActionList);
     }
-    this.copyActionList = JSON.parse(JSON.stringify(this.actionList));
-    this.compareValuesToReplace(this.originalActionList);
   }
 
   updateCneZoneEvent() {

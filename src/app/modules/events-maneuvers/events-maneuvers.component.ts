@@ -183,7 +183,7 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 'Delete'];
+    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' },{ text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
     this.typeValuesService.getbytype(environment.type_values.statusEvent).
       then((data) => {
         this.statusEvent = data;
@@ -452,6 +452,57 @@ export class EventsManeuversComponent implements OnInit {
         }
         else { this.messageSio() }
         break;
+        case 'btnDeleteEvents':
+          const alertquestion = new SioAlertModel(
+            {
+              type: "question",
+              title: "",
+              text: '¿Seguro que quieres eliminar el registro?',
+              showConfirmButton: true
+            }
+          );
+          this.sioAlertService.alert(alertquestion).then(result => {
+            if(result.value) {
+              let notification: boolean = false;
+              let eventsNotDelete: string = '';
+              let message: string = '';
+              let validateDelete: any = null;
+              this.deleteFlag = true;
+              this.selectedEvents = this.grid.getSelectedRecords();
+              this.selectedEvents.forEach(event => {
+                validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
+                if (validateDelete.length == 0) {
+                  this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
+                    this.grid.clearSelection();
+                  })
+                    .catch((error) => {
+                      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                    });
+                } else {
+                  eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
+                  message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
+                  notification = true;
+                  args.cancel = true;
+                }
+              });
+              if (notification) {
+                const eventalerterror = new SioAlertModel(
+                  {
+                    type: "error",
+                    title: "Notificación por eliminación de eventos",
+                    text: message,
+                    showCloseButton: false,
+                    showCancelButton: false,
+                    showConfirmButton: true
+                  }
+                );
+                var lastChar = message.substr(message.length - 1);
+                message = lastChar == ',' ? message.slice(0, -1) : message;
+                this.sioAlertService.alert(eventalerterror).then();
+              }
+            }
+          });
+          break;
     }
   }
 
@@ -460,7 +511,6 @@ export class EventsManeuversComponent implements OnInit {
     const alertModel = new SioAlertModel(
       {
         type: "info",
-        title: "",
         text: texto
       }
     );
@@ -507,7 +557,7 @@ export class EventsManeuversComponent implements OnInit {
         }
       });
       if (notification) {
-        const alertModel = new SioAlertModel(
+        const Notificationalert = new SioAlertModel(
           {
             type: "error",
             title: "Notificación por eliminación de eventos",
@@ -519,7 +569,7 @@ export class EventsManeuversComponent implements OnInit {
         );
         var lastChar = message.substr(message.length - 1);
         message = lastChar == ',' ? message.slice(0, -1) : message;
-        this.sioAlertService.alert(alertModel).then();
+        this.sioAlertService.alert(Notificationalert).then();
       }
 
     }

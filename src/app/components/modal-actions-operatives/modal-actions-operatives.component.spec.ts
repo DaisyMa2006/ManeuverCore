@@ -58,7 +58,7 @@ describe('ModalActionsOperativesComponent', () => {
       dataForOperativeAction: [{actionsToCreate: [{scheduledStartDate: new Date(), actionName: 'Finaliza No Operativo', elementName: 'Bl Bahia 1'}]}], 
       dataForNotOperativeAction: [{actionsToCreate: actionsOperativeAndNotOperative.slice()}]
     };
-    component.setDataActions(dataActionsOperative);
+    component.setDataActions(dataActionsOperative, 'showModal');
     expect(component.actionsGrid.length).toBeGreaterThan(0);
   });
 
@@ -80,7 +80,28 @@ describe('ModalActionsOperativesComponent', () => {
     expect(component.messageInfo).toContain('Está modificando la disponibilidad de un elemento asociado a una zona CNE ¿Desea ingresar las siguientes acciones?');
   });
 
+  it('should test rowSelected method', () => {
+    const gridComponentMock = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = gridComponentMock;
+    component.grid.getSelectedRecords = () => {return [{id:'1'}]}
+    component.rowSelected();
+    expect(component.selectActions.length).toBeGreaterThan(0);
+  });
+
+  it('should test rowSelected method', () => {
+    const gridComponentMock = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = gridComponentMock;
+    component.grid.getSelectedRecords = () => {return []}
+    component.rowDeselected();
+    expect(component.selectActions.length).toEqual(0);
+  });
+
   it('should test createActionsOperatives method when event = save', () => {
+    component.actionsOperatives = {
+      dataForOperativeAction: [{actionsToCreate: [{id: '1', scheduledStartDate: new Date(), actionName: 'Finaliza No Operativo', elementName: 'Bl Bahia 1'}]}], 
+      dataForNotOperativeAction: [{actionsToCreate:[{id: '2', scheduledStartDate: new Date(), actionName: 'No Operativo', elementName: 'Bl Bahia 2'}]}]
+    };
+    component.selectActions = [{id: '1'}, {id: '2'}]
     spyOn(component.newActionsOperatives, 'emit');
     component.createActionsOperatives('save');
     expect(component.newActionsOperatives.emit).toHaveBeenCalled();

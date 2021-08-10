@@ -23,6 +23,7 @@ import { NumericTextBox } from '@syncfusion/ej2-inputs';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
@@ -46,12 +47,13 @@ describe('AdditionalFieldsEditComponent', () => {
         HttpClientTestingModule
       ],
       providers: [
-        {provide: DbService, useClass:DbServiceMock},
-        {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         AditionalFieldControllerService,
         TypeValuesService,
         ElementsService,
-        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        ActionsServiceEvent,
+        {provide: ElementControllerService, useClass: ElementControllerServiceMock},
+        {provide: DbService, useClass:DbServiceMock},
+        {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -935,6 +937,7 @@ describe('AdditionalFieldsEditComponent', () => {
   });
 
   it('should set equipos causante for the action when the equiposCausantes.length > 0', () => {
+    component.actions = actionsMock.slice();
     component.allElementsInDb = elementsIndexDbMock.slice();
     component.action = actionsOperativeAndNotOperative.slice()[0];
     component.action.unavailableActionId = 'cfgd7f0f0g';
@@ -944,6 +947,7 @@ describe('AdditionalFieldsEditComponent', () => {
   });
 
   it('should set equipos causante for the action when the equiposCausantes.length is undefined', () => {
+    component.actions = actionsMock.slice();
     component.allElementsInDb = elementsIndexDbMock.slice();
     component.action = actionsOperativeAndNotOperative.slice()[0];
     component.action.unavailableActionId = 'cfgd7f0f0g';

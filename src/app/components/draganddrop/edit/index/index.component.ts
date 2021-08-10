@@ -683,7 +683,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     return data;
   }
 
-  changeAditionalElements(event: any) {
+  changeAditionalElements(event: any) {    
     if (this.typePanel != "typicalsFlows") {
       let elementsForPersistInDB = this.elementsForPersistInDB;
       let elements = this.elementsPartners;
@@ -739,7 +739,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         });
         // this.setElementCausingByAction(index);
         if(isNullOrUndefined(this.updateAdditionalFields)) {
-          this.setElementCausingByAction(index);
+          this.setElementCausingByAction();
         }
       })
       .catch((error) => {
@@ -1266,7 +1266,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
-      if(event.action.causeOperationalId == environment.event && this.typePanel == 'event') {
+      if(event.action.causeOperationalId == environment.event && this.typePanel == 'event' && (event.action.actionType.typeId == environment.co || event.action.actionType.typeId == environment.pvq ||
+        event.action.actionType.typeId == environment.cop || event.action.actionType.typeId == environment.ms)) {
         event.action.instructionTime = event.action.occurrenceTime;
         event.action.instructionTimeChecked = true;
         event.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
@@ -1828,15 +1829,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.numberActionSelected = undefined;
   }
 
-  hideShowCardElements(hideShowElements) {
-    if (!isNullOrUndefined(this.selectedElements) && this.selectedElements.length > 0 && hideShowElements) {
-      this.elements.forEach(element => {
-        if (!isNullOrUndefined(this.selectedElements.find(elementsSelected => elementsSelected == element.id))) {
-          element.selected = true;
-        }
-      });
-    } else if (hideShowElements) {
+  hideShowCardElements(hideShowElements) {    
+    if (!hideShowElements) {
       this.elements = this.elements.map(element => { element.selected = false; return element });
+      if (this.selectedElements !== null && this.selectedElements.length > 0) {
+        this.selectedElements.length = 0;
+      }
     }
     this.openElements = hideShowElements;
   }
