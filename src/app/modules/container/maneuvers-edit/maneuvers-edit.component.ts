@@ -848,14 +848,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.$draggableEdit.saveFlagFlow = false;
         if (actionError != undefined) {
           this.loadingScreenService.stopLoading();
-          const alertModel = new SioAlertModel(
+          const transitionalert = new SioAlertModel(
             {
               type: "error",
-              title: "",
               text: 'Se ha producido un error de validación de transiciones. Soluciónelos e intente de nuevo.'
             }
           );
-          this.sioAlertService.alert(alertModel);
+          this.sioAlertService.alert(transitionalert);
           // $(`#modalSave`).modal('show');
           // $(`#modalSave`).draggable({ handle: ".modal-header" });
         } else {
@@ -914,14 +913,14 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
               }
             }
             if (validate) {
-              const alertModel = new SioAlertModel(
+              const alertModelerror = new SioAlertModel(
                 {
                   type: "error",
                   title: "Secuencia de maniobra",
                   text: message
                 }
               );
-              this.sioAlertService.alert(alertModel);
+              this.sioAlertService.alert(alertModelerror);
               this.loadingScreenService.stopLoading();
               return false;
             } else {
@@ -956,14 +955,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
                   this.loadingScreenService.stopLoading();
                   this.saveNewActionsOperative = false;
-                  const alertModel = new SioAlertModel(
+                  const successalert = new SioAlertModel(
                     {
                       type: "success",
-                      title: "",
                       text: 'Maniobra guardada de forma exitosa.'
                     }
                   );
-                  this.sioAlertService.alert(alertModel);
+                  this.sioAlertService.alert(successalert);
                   // this.dataMessageUpdate.message = 'Actualización correcta';
                   // this.dataMessageUpdate.class = 'alert alert-success';
                 })
@@ -1025,14 +1023,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             this.loadingScreenService.stopLoading();
             this.actions = this.flow.actions;
             // this.dataMessageUpdate.visibility = true;
-            const alertModel = new SioAlertModel(
+            const successalert = new SioAlertModel(
               {
                 type: "success",
-                title: "",
                 text: 'Maniobra guardada de forma exitosa.'
               }
             );
-            this.sioAlertService.alert(alertModel);
+            this.sioAlertService.alert(successalert);
             // this.dataMessageUpdate.message = 'Actualización correcta';
             // this.dataMessageUpdate.class = 'alert alert-success';
           })
@@ -1182,15 +1179,15 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   buttonReturnBoardControl(stateButton, url) {
     if (this.compareChangesForm(stateButton)) {
       const texto = 'La secuencia de maniobra se ha modificado y los cambios no han sido guardados, usted puede continuar y perder los datos, o cancelar y retornar a la secuencia para finalizar la edición.';
-      const alertModel = new SioAlertModel(
+      const alertquestion = new SioAlertModel(
         {
           type: "question",
           title: "Secuencia de maniobra",
+          showConfirmButton: true,
           text: texto,
-          showConfirmButton: true
         }
       );
-      this.sioAlertService.alert(alertModel).then(result => {
+      this.sioAlertService.alert(alertquestion).then(result => {
         if (result.value) {
           if (!isNullOrUndefined(url)) {
             this.router.navigateByUrl("/consignment-report", { state: url });
@@ -1321,7 +1318,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   deleteFlow() {
     const texto = '¿Desea eliminar esta maniobra?';
-    const alertModel = new SioAlertModel(
+    const deletealert = new SioAlertModel(
       {
         type: "question",
         title: "Eliminar maniobra",
@@ -1329,7 +1326,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         showConfirmButton: true
       }
     );
-    this.sioAlertService.alert(alertModel).then(result => {
+    this.sioAlertService.alert(deletealert).then(result => {
       if (result.value) {
         this.deleteFlowAlert();
       } else {
@@ -1354,14 +1351,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.redirectLink();
         else {
           const texto = 'Se ha producido un error al eliminar. ' + err.statusText;
-          const alertModel = new SioAlertModel(
+          const alerterrorModel = new SioAlertModel(
             {
               type: "error",
-              title: "",
               text: texto
             }
           );
-          this.sioAlertService.alert(alertModel).then();
+          this.sioAlertService.alert(alerterrorModel).then();
         }
         this.loadingScreenService.stopLoading();
       });

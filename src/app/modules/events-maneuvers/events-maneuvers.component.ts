@@ -453,7 +453,7 @@ export class EventsManeuversComponent implements OnInit {
         else { this.messageSio() }
         break;
         case 'btnDeleteEvents':
-          const alertModel = new SioAlertModel(
+          const alertquestion = new SioAlertModel(
             {
               type: "question",
               title: "",
@@ -461,7 +461,7 @@ export class EventsManeuversComponent implements OnInit {
               showConfirmButton: true
             }
           );
-          this.sioAlertService.alert(alertModel).then(result => {
+          this.sioAlertService.alert(alertquestion).then(result => {
             if(result.value) {
               let notification: boolean = false;
               let eventsNotDelete: string = '';
@@ -486,7 +486,7 @@ export class EventsManeuversComponent implements OnInit {
                 }
               });
               if (notification) {
-                const alertModel = new SioAlertModel(
+                const eventalerterror = new SioAlertModel(
                   {
                     type: "error",
                     title: "Notificación por eliminación de eventos",
@@ -498,7 +498,7 @@ export class EventsManeuversComponent implements OnInit {
                 );
                 var lastChar = message.substr(message.length - 1);
                 message = lastChar == ',' ? message.slice(0, -1) : message;
-                this.sioAlertService.alert(alertModel).then();
+                this.sioAlertService.alert(eventalerterror).then();
               }
             }
           });
@@ -511,7 +511,6 @@ export class EventsManeuversComponent implements OnInit {
     const alertModel = new SioAlertModel(
       {
         type: "info",
-        title: "",
         text: texto
       }
     );
@@ -558,7 +557,7 @@ export class EventsManeuversComponent implements OnInit {
         }
       });
       if (notification) {
-        const alertModel = new SioAlertModel(
+        const Notificationalert = new SioAlertModel(
           {
             type: "error",
             title: "Notificación por eliminación de eventos",
@@ -570,7 +569,7 @@ export class EventsManeuversComponent implements OnInit {
         );
         var lastChar = message.substr(message.length - 1);
         message = lastChar == ',' ? message.slice(0, -1) : message;
-        this.sioAlertService.alert(alertModel).then();
+        this.sioAlertService.alert(Notificationalert).then();
       }
 
     }

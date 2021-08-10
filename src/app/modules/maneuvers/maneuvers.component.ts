@@ -1537,14 +1537,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
             subscribe((result) => {
               if (!isNullOrUndefined(result)) {
                 let datemessage = moment(date).format('DD/MM/YYYY');
-                const alertModel = new SioAlertModel(
+                const successalertModel = new SioAlertModel(
                   {
                     type: "success",
                     title: "",
                     text: 'El RECELE para el ' + datemessage + ' fue cargado de forma exitosa.'
                   }
                 );
-                this.sioAlertService.alert(alertModel);
+                this.sioAlertService.alert(successalertModel);
                 this.searchConsignments();
                 this.onFileRemove();
 
@@ -1553,38 +1553,38 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
               error => {
                 this.onFileRemove();
                 this.loadingScreenService.stopLoading();
-                const alertModel = new SioAlertModel(
+                const erroralertModel = new SioAlertModel(
                   {
                     type: "error",
                     title: "",
                     text: 'El archivo seleccionado no cumple con la estructura definida para RECELE'
                   }
                 );
-                this.sioAlertService.alert(alertModel);
+                this.sioAlertService.alert(erroralertModel);
               });
         }
         else {
           this.loadingScreenService.stopLoading();
-          const alertModel = new SioAlertModel(
+          const receleerroralertModel = new SioAlertModel(
             {
               type: "error",
               title: "",
               text: 'Se produjo un error en la lectura del archivo.'
             }
           );
-          this.sioAlertService.alert(alertModel);
+          this.sioAlertService.alert(receleerroralertModel);
           this.onFileRemove();
         }
       } else {
         this.loadingScreenService.stopLoading();
-        const alertModel = new SioAlertModel(
+        const weekdatealertModel = new SioAlertModel(
           {
             type: "error",
             title: "",
             text: 'El archivo seleccionado no corresponde a la semana actual o al día actual.'
           }
         );
-        this.sioAlertService.alert(alertModel);
+        this.sioAlertService.alert(weekdatealertModel);
         // this.messageNotification = 'El archivo seleccionado no corresponde a la semana actual o al día actual.';
         this.onFileRemove();
       }
