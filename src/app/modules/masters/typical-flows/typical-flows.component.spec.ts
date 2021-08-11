@@ -18,6 +18,7 @@ import { RouterModule } from '@angular/router';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
 
 describe('TypicalFlowsComponent', () => {
   let component: TypicalFlowsComponent;
@@ -43,7 +44,7 @@ describe('TypicalFlowsComponent', () => {
         { provide: DbService, useClass: DbServiceMock },
         SioAlertService,
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
-
+        AuthenticationService
 
       ],
       schemas: [
