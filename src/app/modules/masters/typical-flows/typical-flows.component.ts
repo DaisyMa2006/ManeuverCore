@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
 @Component({
   selector: 'app-typical-flow',
   templateUrl: './typical-flows.component.html',
@@ -44,19 +45,18 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   public sortOptionsTypicalFlowTypes = { columns: [{ field: 'order', direction: 'Ascending' }] };
 
   @ViewChild("tooltip", {static: false}) public tooltip: TooltipComponent;
+  validated: any[];
 
   constructor(private typeValuesService: TypeValuesService,
     public typicalFlowService: TypicalFlowService,
     private sioAlertService: SioAlertService,
+    private auth: AuthenticationService,
     private router: Router
   ) { }
 
   ngOnInit() {
     //filter settings grid elements
     this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
-
-    // Get All Elements
-
     // Get Master of Types Typical Flows
     this.typeValuesService.getbytype('Tipos de Maniobras típicas').
       then((data) => {
@@ -65,6 +65,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+      this.validated = this.auth.objectPermissions();
   }
 
   ngAfterViewInit() {

@@ -89,7 +89,7 @@ describe('ElementsComponent', () => {
   })
 
   it('Should test closeModal', () => {
-    const childComponent = jasmine.createSpyObj('GridComponent', ['pageSettings','clearSelection']);
+    const childComponent = jasmine.createSpyObj('GridComponent', ['pageSettings','clearSelection','clearFiltering']);
     component.grid = childComponent;
     component.closeModal();
     expect(component.grid.clearSelection).toHaveBeenCalled();
@@ -159,7 +159,7 @@ describe('ElementsComponent', () => {
   })
 
   it('Should test addElement', () => {
-    const childComponent = jasmine.createSpyObj('GridComponent', ['pageSettings','clearSelection ']);
+    const childComponent = jasmine.createSpyObj('GridComponent', ['pageSettings','clearSelection','clearFiltering']);
     component.grid = childComponent;
     component.grid.clearSelection = () => {}
     component.grid.pageSettings.pageSize = 3;

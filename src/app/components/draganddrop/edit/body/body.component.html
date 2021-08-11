@@ -11,7 +11,8 @@
         <span>+{{action.daysBetween}}D</span>
     </div>
     <div class="col-md-2-special" id="transition" *ngIf="action.actionTypeId != verification_action"
-        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || ((validated.MANEUVER_EDITAR_ACCION_AGENTE) && isCreatedStatus && action.validationCompany)) || typePanel == 'typicalsFlows') ? '' : 'disable-div')]">
+        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', 
+        (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || (validated.MANEUVER_EDITAR_ACCION_AGENTE && isCreatedStatus && action.validationCompany && typePanel !='typicalsFlows')) || (typePanel =='typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) ? '' : 'disable-div')]">
         <combobox #transitions [data]="action.transitions" [text]="'Seleccione acción'" *ngIf="activateComboAction"
             (closeEvent)='activateComboActions()' [defaultValue]="action.actionTypeId"
             (valueChange)="valueChangeTransition($event)" [value]="'id'" [description]="'value'" [enableClear]="false">
@@ -21,7 +22,9 @@
         </div>
     </div>
     <div class="col-md-2-extra" id="element" *ngIf="action.actionTypeId != verification_action"
-        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_EQUIPO) || ((validated.MANEUVER_EDITAR_EQUIPO_AGENTE) && isCreatedStatus && action.validationCompany)) || typePanel == 'typicalsFlows') ? '' :'disable-div'), ((elements!=undefined && elements!= '') && action.actionTypeId!=verification_action) ? '':'hidden-element']">
+        [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-time', action.deleted ? 'deleted' : '', 
+        (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_EQUIPO) || (validated.MANEUVER_EDITAR_EQUIPO_AGENTE && isCreatedStatus && action.validationCompany && typePanel !='typicalsFlows')) || (typePanel =='typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) 
+        ? '' :'disable-div'), ((elements!=undefined && elements!= '') && action.actionTypeId!=verification_action) ? '':'hidden-element']">
         <combobox [data]="elements" [text]="'Seleccione elemento'" [defaultValue]="action.elementId"
             *ngIf="activateComboElement" (closeEvent)='activateComboElements()'
             (valueChange)="valueChangeElement($event)" [value]="'id'" [description]="'value'" [enableClear]="false"
@@ -148,7 +151,8 @@
     <div  class="col-md-0-special m-1" id="propertiesButton{{action.index}}">
         <ejs-tooltip content="{{action.deleted== true?'Restaurar acción':'Panel de configuración'}}">
             <a class="col-md-0-special-color float-right p-0 m-1 f-12" data-toggle="collapse" href="#footer{{action.index}}"
-                aria-expanded="false" (click)="restoreAction(action.deleted)" id="optionIcon{{action.index}}">
+                aria-expanded="false" (click)="restoreAction(action.deleted)" id="optionIcon{{action.index}}"
+                [ngClass]="typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA ? 'disabled-class': ''">
                 <em id="options{{action.index}}" class="{{action.deleted== true?'fa fa-reply':'fa fa-cog'}}"
                     aria-hidden="true" style="font-size: 12px;"></em>
             </a>
