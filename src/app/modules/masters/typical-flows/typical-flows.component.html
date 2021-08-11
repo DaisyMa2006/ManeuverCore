@@ -99,10 +99,12 @@
                                             </div>
                                             <div *ngIf="!data.associated" class="col-auto">
                                                 <ejs-tooltip content="Crear Secuencia de Maniobra">
-                                                    <a class="text-right" (click)="saveManeuver(data)">
-                                                        <img [src]="'img/iconos/ic_plus.png' | assetUrl" width="12"
-                                                            alt="search">
-                                                    </a>
+                                                    <div [ngClass]="{disabled: !validated.CREAR_MANIOBRA_TIPICA}">
+                                                        <a class="text-right" (click)="saveManeuver(data)">
+                                                            <img [src]="'img/iconos/ic_plus.png' | assetUrl" width="12"
+                                                                alt="search">
+                                                        </a>
+                                                    </div>
                                                 </ejs-tooltip>
                                             </div>
                                         </div>

@@ -15,7 +15,7 @@
         Volver al tablero de control
       </button>
       <button class="btn sio-icon ico-guardar p-0 ico-tablero"
-        [ngClass]="(validated.MANEUVER_GUARDAR || (isCreatedStatus && validated.MANEUVER_GUARDAR_AGENTE) || typePanel == 'typicalsFlows') && !disableSaveTemplate ? '' : 'disabled-class' "
+        [ngClass]="(validated.MANEUVER_GUARDAR || (isCreatedStatus && validated.MANEUVER_GUARDAR_AGENTE) || (typePanel == 'typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) && !disableSaveTemplate ? '' : 'disabled-class' "
         (click)="updateFlowByPanel()" title="Guardar"></button>
       <button class="btn sio-icon ico-cancelado p-0 ico-tablero" *ngIf="!hiddenButtonEditCancel || isCreatedStatus"
         (click)="clearForm()"
@@ -31,7 +31,7 @@
         title="Clonar">
       </button>
       <button class="btn sio-icon ico-eliminar p-1 ico-tablero" (click)="deleteFlow()"
-        [ngClass]="(validated.MANEUVER_ELIMINAR || (isCreatedStatus && validated.MANEUVER_ELIMINAR_AGENTE) || typePanel == 'typicalsFlows') && enabledDelete ? '' : 'disabled-class' "
+        [ngClass]="(validated.MANEUVER_ELIMINAR || (isCreatedStatus && validated.MANEUVER_ELIMINAR_AGENTE) || (typePanel == 'typicalsFlows' && validated.ELIMINAR_MANIOBRA_TIPICA)) && enabledDelete ? '' : 'disabled-class' "
         title="Eliminar">
       </button>
     </div>
@@ -55,7 +55,7 @@
   <div class="row flex-grow-1">
     <div class="col-md-12">
       <div class="row" *ngIf="(isCreatedStatus != null && isCreatedStatus != undefined && hiddenButtonEditCancel != null && hiddenButtonEditCancel != undefined) || (typePanel == 'typicalsFlows')">
-        <div class="col-md-7">
+        <div class="col-md-7" [ngClass]="((((validated.MANEUVER_AGREGAR_ACCIONES || (typePanel != 'typicalsFlows' && validated.MANEUVER_AGREGAR_ACCIONES_AGENTE))) || (typePanel == 'typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA))) ? '' : 'disabled-class'">
           <h2 *ngIf="isCreatedStatus == false && hiddenButtonEditCancel" class="subtitle">Secuencia de acciones</h2> 
           <ul *ngIf="!hiddenButtonEditCancel || isCreatedStatus" class="list-group list-group-horizontal-lg">
             <div class="chipModify" *ngFor="let actionGrop of actionsGroup; let posicion=index" [ngClass]="{'active' : posicion === numberActionSelected}">
@@ -79,7 +79,7 @@
             [checked]="PriorAuthorizationIsOn" (change)="isPriorAuthorization($event)"> </ejs-checkbox>
         </div>
         <div class="col-xl page-option" *ngIf="!hiddenButtonEditCancel || isCreatedStatus"
-          [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : (!isEditing && !validated.MANEUVER_MANIPULAR_ELEMENTOS_ASOCIADOS ? 'disabled-class': '')">
+          [ngClass]="isCreatedStatus ? '' : (!isEditing && !validated.MANEUVER_MANIPULAR_ELEMENTOS_ASOCIADOS || (typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA) ? 'disabled-class': '')">
           <span (click)="hideShowElements()" class="text-right float-right f-12 d-flex">
             <span><em class="sio-icon ico-documento" style="font-size: 19px;"></em></span>
             <span class="sio-a-primary">Ver elementos</span>
