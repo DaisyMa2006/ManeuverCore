@@ -429,6 +429,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       elementType: item.typeId,
       company: item.companyShortName,
       companyName: item.companyName,
+      companyId: item.companyId,
       system: item.system,
     };
   }

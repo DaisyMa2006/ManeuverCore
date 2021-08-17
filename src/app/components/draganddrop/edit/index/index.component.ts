@@ -637,7 +637,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     
     if (this.endValidateTransitions)
       this.validateTransitionsNewActions();
-
+    //Valida compañia al crear nuevas acciones
+    this.validateCompanyInit(actionsParams.order);
     this.changeActions.emit(this.actions);
   }
 

@@ -140,6 +140,7 @@ export class ElementsComponent implements OnInit {
             description: this.allElementsInDB[realPosition].name,
             company: this.allElementsInDB[realPosition].companyShortName,
             companyName: this.allElementsInDB[realPosition].companyName,
+            companyId: this.allElementsInDB[realPosition].companyId,
             system: this.allElementsInDB[realPosition].system,
             id: this.allElementsInDB[realPosition].id,
             disabled: 'false'
