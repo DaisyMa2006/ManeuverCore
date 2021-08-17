@@ -1233,6 +1233,7 @@ describe('DraggableEditComponent', () => {
     component.endValidateTransitions = true;
     component.actionsByGroupAction = [{typeId:'type', actions:actionsLockedMock.slice()}];
     component.indexAction = null;
+    component.validateCompanyInit = () => {};
     component.createAction('type', 'actionTypeId', 'consignmentId','Beq0801');
     expect(component.validateTransitionsNewActions).toHaveBeenCalled();
   })
