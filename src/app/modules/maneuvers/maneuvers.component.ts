@@ -1536,6 +1536,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             subscribe((result) => {
               if (!isNullOrUndefined(result)) {
+               
+                this.searchConsignments();
+                this.onFileRemove();
                 let datemessage = moment(date).format('DD/MM/YYYY');
                 const successalertModel = new SioAlertModel(
                   {
@@ -1545,9 +1548,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
                   }
                 );
                 this.sioAlertService.alert(successalertModel);
-                this.searchConsignments();
-                this.onFileRemove();
-
               }
             },
               error => {
