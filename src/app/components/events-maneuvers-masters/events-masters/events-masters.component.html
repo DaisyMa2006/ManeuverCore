@@ -1,0 +1,109 @@
+<div class="control-section">
+    <div class="card sio-card">
+        <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardFilter()" data-toggle="collapse"
+            role="button" href="#cardFiltersSearch">
+            <h3 class="title my-1">
+                Filtros de consulta
+                <span class="float-right">
+                    <em [ngClass]="(cardFiltersCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'"
+                        aria-hidden="false"></em>
+                </span>
+            </h3>
+        </div>
+        <div class="card-body sio-card-body collapse show div-container-filter" id="cardFiltersSearch">
+            <div class="row m-0">
+                <div class="col-md-2">
+                    <label class="title m-0">Fecha inicial</label>
+                    <div class="div-date d-block mt-1">
+                        <date 
+                            id="startDateFilter" 
+                            [date]="dateStartFilter"
+                            [format]="'dd/MM/yyyy'"
+                            (valueChange)="changeStartDateFilter($event)">
+                        </date>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="title m-0">Fecha final</label>
+                    <div class="div-date d-block mt-1">
+                        <date id="EndDateFilter" 
+                        [date]="dateEndFilter" 
+                        [min]="dateStartFilter"
+                        [format]="'dd/MM/yyyy'"
+                        (valueChange)="changeEndDateFilter($event)">
+                        </date>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-12">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-12">
+                            <div class="row mx-1">
+                                <label class="title m-0">Agente</label>
+                                <div class="w-100">
+                                    <ejs-multiselect #multiselectOperador 
+                                        [value]='operadorValue'
+                                        [dataSource]='operadorList' [mode]='"Box"' [fields]='fields'
+                                        [showDropDownIcon]='true'>
+                                    </ejs-multiselect>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5 col-sm-12">
+                            <div class="row mx-1">
+                                <label class="title m-0">Clasificación</label>
+                                <div class="w-100">
+                                    <ejs-multiselect #multiselectClassification 
+                                        [value]='classificationValue'
+                                        [dataSource]='classificationList' [mode]='"Box"' [fields]='fields'
+                                        [showDropDownIcon]='true'>
+                                    </ejs-multiselect>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-12">
+                            <div class="row justify-content-end">
+                                <span class="align-self-end mx-1 f-16">|</span>
+                                <div class="align-self-end">
+                                    <span class="pointer" (click)="clearSearch()">
+                                        <em class="sio-icon ico-limpiar text-decoration-none"></em>
+                                    </span>
+                                </div>
+                                <div class="mx-2 mt-3">
+                                    <button class="btn sio-btn-primary w-100" [disabled]="dateStartFilter == null" (click)="searchEventsMasters()">Consultar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sio-grid-12">
+        <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true" [allowFiltering]="true"
+            [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
+            [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsMaters'
+            [toolbar]="toolbarOptions" [height]='height.gridHeight'
+            (toolbarClick)='toolbarClick($event)' (rowSelecting)='rowSelecting($event)' (rowDeselected)='rowSelecting($event)'
+            (detailDataBound)="getElementsByExcludedArea($event)">
+            <e-columns>
+                <e-column type='checkbox' width='40'></e-column>
+                <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
+                <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='65'></e-column>
+                <e-column field='startDate' headerText='Fecha inicio / hora' width='80' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                </e-column>
+                <e-column field='endDate' headerText='Fecha fin / hora' width='80' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                </e-column>
+                <e-column field='status' headerText='Estado' [filter]='filter' width='50'>
+                </e-column>
+                <e-column field='classificatión' headerText='Clasificación' [filter]='filter' width='70'>
+                </e-column>
+                <e-column field='agent' headerText='Agente' [filter]='filter' width='40'>
+                </e-column>
+                <e-column field='description' headerText='Descripción' [filter]='filter' width='65' textAlign='left'>
+                </e-column>
+                <e-column field='ensValue' headerText='Valor ENS' [filter]='filter' width='70'>
+                </e-column>
+            </e-columns>
+        </ejs-grid>
+    </div>
+</div>

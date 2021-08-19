@@ -125,7 +125,7 @@ import { ModalFlowsComponent } from './components/modal-flows/modal-flows.compon
 import { AdditionalFieldsConsignmentComponent } from './components/additional-fields-consignment/additional-fields-consignment.component';
 import { AdditionalFieldsSettledComponent } from './components/additional-fields-settled/additional-fields-settled.component';
 import { ModalEditTimesComponent } from './components/draganddrop/modal-edit-times/modal-edit-times.component';
-import { CreateEventModalComponent } from './components/create-event-modal/create-event-modal.component';
+import { CreateEventModalComponent } from './components/events-maneuvers-masters/create-event-modal/create-event-modal.component';
 import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuver.component';
 import { ConsignmentGroupComponent } from './components/consignment-group/consignment-group.component';
 import { ModalCreateManeuversComponent } from './components/consignment-report/modal-create-maneuvers/modal-create-maneuvers.component';
@@ -133,6 +133,7 @@ import { AdditionalFieldsUnavailabilityComponent } from './components/additional
 import { ModalActionsOperativesComponent } from './components/modal-actions-operatives/modal-actions-operatives.component';
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
+import { EventsMastersComponent } from './components/events-maneuvers-masters/events-masters/events-masters.component';
 
 @NgModule({
   declarations: [
@@ -200,6 +201,7 @@ import { EventsPanelComponent } from './modules/events-panel/events-panel.compon
     AdditionalFieldsUnavailabilityComponent,
     ModalActionsOperativesComponent,
     EventsPanelComponent,
+    EventsMastersComponent,
   ],
   entryComponents: [
     MessageComponent

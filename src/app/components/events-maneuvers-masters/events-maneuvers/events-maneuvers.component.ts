@@ -30,7 +30,7 @@ import UtilsSecuences from '../../../utils/utilsSecuences';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { ClickEventArgs, ItemModel } from '@syncfusion/ej2-angular-navigations';
-import { CreateEventModalComponent } from 'src/app/components/create-event-modal/create-event-modal.component';
+import { CreateEventModalComponent } from 'src/app/components/events-maneuvers-masters/create-event-modal/create-event-modal.component';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
