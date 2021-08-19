@@ -92,7 +92,7 @@ import { CheckBoxModule } from '@syncfusion/ej2-angular-buttons';
 import { SidebarModule } from '@syncfusion/ej2-angular-navigations';
 import { DialogModule } from '@syncfusion/ej2-angular-popups';
 import { DatetimeComponent } from './components/datetime/datetime.component';
-import { EventsManeuversComponent } from './modules/events-maneuvers/events-maneuvers.component';
+import { EventsManeuversComponent } from './components/events-maneuvers-masters/events-maneuvers/events-maneuvers.component';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
 import { ConnecteduserComponent } from './components/connecteduser/connecteduser.component';
 import { DraggableEditComponent } from './components/draganddrop/edit/index/index.component';
@@ -132,6 +132,7 @@ import { ModalCreateManeuversComponent } from './components/consignment-report/m
 import { AdditionalFieldsUnavailabilityComponent } from './components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { ModalActionsOperativesComponent } from './components/modal-actions-operatives/modal-actions-operatives.component';
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
+import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
 
 @NgModule({
   declarations: [
@@ -198,6 +199,7 @@ import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
     ModalCreateManeuversComponent,
     AdditionalFieldsUnavailabilityComponent,
     ModalActionsOperativesComponent,
+    EventsPanelComponent,
   ],
   entryComponents: [
     MessageComponent

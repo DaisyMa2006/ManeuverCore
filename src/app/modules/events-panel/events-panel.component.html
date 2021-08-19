@@ -1,0 +1,29 @@
+<div class="sio-container">
+    <h1 class="title">Eventos</h1>
+    <div class="card sio-card round-border">
+        <div class="col-md-12 py-3">
+            <ejs-tab class="e-fill" id="tab_default" (selected)='clickTab($event)' #actionCause>
+                <e-tabitems>
+                    <e-tabitem>
+                        <ng-template #headerText>
+                            <div>Eventos y maniobras</div>
+                        </ng-template>
+                        <ng-template #content>
+                            <br>
+                            <events-maneuvers></events-maneuvers>
+                        </ng-template>
+                    </e-tabitem>
+                    <e-tabitem>
+                        <ng-template #headerText>
+                            <div>Eventos maestros</div>
+                        </ng-template>
+                        <ng-template #content>
+                            <br>
+                            <!-- <cause-panel-matrix (updateColumns)="updateColumnsEvent()"></cause-panel-matrix> -->
+                        </ng-template>
+                    </e-tabitem>
+                </e-tabitems>
+            </ejs-tab>
+        </div>
+    </div>
+</div>

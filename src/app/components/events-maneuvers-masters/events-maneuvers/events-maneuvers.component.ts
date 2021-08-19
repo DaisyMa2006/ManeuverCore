@@ -4,29 +4,29 @@ import {
   SelectionSettingsModel, EditService, ToolbarItems,
   ToolbarService, SaveEventArgs, SelectionService
 } from '@syncfusion/ej2-angular-grids';
-import { ElementModel } from '../../model/element.model';
-import utils from '../../utils/utils'
-import { TypeValuesService } from '../../api/services/sio/type-values.service'
-import { environment } from '../../../environments/environment'
-import { TypeValuesModel } from '../../model/type-values.model'
-import { EventsService } from '../../api/services/sio/events.service'
+import { ElementModel } from '../../../model/element.model';
+import utils from '../../../utils/utils'
+import { TypeValuesService } from '../../../api/services/sio/type-values.service'
+import { environment } from '../../../../environments/environment'
+import { TypeValuesModel } from '../../../model/type-values.model'
+import { EventsService } from '../../../api/services/sio/events.service'
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { EmitType } from '@syncfusion/ej2-base';
 import { DatePipe } from '@angular/common';
 //Services
 import { SignalRService } from 'src/app/events/signalr.service';
-import { ElementControllerService } from '../../db/controller/element.controller.service';
+import { ElementControllerService } from '../../../db/controller/element.controller.service';
 import { EventsModel } from 'src/app/model/events.model';
 //Events
-import { EventManeuverServiceEvent } from '../../events/events-maneuver.service.Event';
+import { EventManeuverServiceEvent } from '../../../events/events-maneuver.service.Event';
 import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import { FlowModel } from 'src/app/model/Flow.model';
-import { FlowService } from '../../api/services/sio/flow.service';
+import { FlowService } from '../../../api/services/sio/flow.service';
 import { Router } from '@angular/router';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ModalFlowsComponent } from 'src/app/components/modal-flows/modal-flows.component';
-import UtilsSecuences from '../../utils/utilsSecuences';
+import UtilsSecuences from '../../../utils/utilsSecuences';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { ClickEventArgs, ItemModel } from '@syncfusion/ej2-angular-navigations';

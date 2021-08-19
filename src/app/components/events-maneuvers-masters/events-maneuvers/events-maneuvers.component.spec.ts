@@ -26,7 +26,7 @@ import { ModalFlowsComponent } from 'src/app/components/modal-flows/modal-flows.
 import { FlowModel } from 'src/app/model/Flow.model';
 import { environment } from 'src/environments/environment';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
-import UtilsSecuences from '../../utils/utilsSecuences';
+import UtilsSecuences from '../../../utils/utilsSecuences';
 import { objectPermissionsMock } from '@mocks/authMock';
 import { UserMocks } from '@mocks/userLogginMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
