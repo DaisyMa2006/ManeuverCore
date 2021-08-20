@@ -15,6 +15,7 @@ import { DatetimeComponent } from '../datetime/datetime.component';
 import { CheckBoxComponent } from '@syncfusion/ej2-angular-buttons';
 import { isNullOrUndefined } from 'util';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 @Component({
@@ -31,6 +32,7 @@ export class CreateEventModalComponent implements OnInit {
   @Input() eventCategories: Array<any> = [];
   @Input() detailedCauses: Array<any> = [];
   @Input() classificationList: Array<TypeValuesModel> = [];
+  @Input() user: any;
 
   @Output() modalClosed = new EventEmitter();
   @Output() refreshGrid = new EventEmitter();
@@ -67,10 +69,11 @@ export class CreateEventModalComponent implements OnInit {
   constructor(private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
     private eventManerversControllerService: EventsService,
-    private eventManeuverServiceEvent: EventManeuverServiceEvent) {
+    private eventManeuverServiceEvent: EventManeuverServiceEvent,
+    private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.event.date = this.date;
-    this.typesList = environment.typesEvent;
+    this.typesList = environment.typesNewEvent;
     this.event.hasVoltageEvents = this.event.hasFrecuencyEvents = this.event.hasDNA = false;
   }
 
@@ -78,6 +81,20 @@ export class CreateEventModalComponent implements OnInit {
     $('#modalNewEvents').draggable({ handle: '.modal-header' });
     $('#elementsModal').draggable({ handle: '.modal-header' });
     this.dataCANO = environment.yesNotList;
+  }
+
+  redirectLinkManeuvers(){
+    let idurl = '0';
+    if(this.event.hasDNA){
+      idurl = '1';
+    } else if (this.event.hasFrecuencyEvents){
+      idurl = '2';
+    }else if (this.event.hasVoltageEvents){
+      idurl = '3';
+    }
+    let newRelativeUrl = environment.base_hostweb;
+    let ocurrenceUrl = 'sucesos/app-sucesos/' + idurl;
+    window.open(newRelativeUrl + ocurrenceUrl, '_blank');
   }
 
   clearForm() {
@@ -113,6 +130,8 @@ export class CreateEventModalComponent implements OnInit {
         this.event = JSON.parse(JSON.stringify(eventToEdit));
       }
       this.setStatus(idStatus);
+      this.typeCombo.defaultValue = 'Evento red de transporte'
+      this.user = this.auth.user();
     }
     $(`#${modalId}`).modal('show');
   }
@@ -255,14 +274,20 @@ export class CreateEventModalComponent implements OnInit {
     switch (type) {
       case 'DNA':
         this.event.hasDNA = checked;
+        this.event.hasFrecuencyEvents = false;
+        this.event.hasVoltageEvents = false;
         break;
 
       case 'frequency':
         this.event.hasFrecuencyEvents = checked;
+        this.event.hasDNA = false;
+        this.event.hasVoltageEvents = false;
         break;
 
       case 'voltage':
         this.event.hasVoltageEvents = checked;
+        this.event.hasDNA = false;
+        this.event.hasFrecuencyEvents = false;
         break;
     }
   }
