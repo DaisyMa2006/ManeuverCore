@@ -153,6 +153,7 @@ export default class CreateUtil {
         actionCheck = !isNullOrUndefined(fatherError) ? this.setErrorDataInAction(actionCheck) : this.clearErrorDataInAction(actionCheck);
         actionCheck.errorData.errorInDB = (!isNullOrUndefined(fatherError) && !isNullOrUndefined(fatherError.matrixId)) ? true : false;
         let actionAnalised = {'actionCheck': actionCheck, 'actionErrorInDb':  actionCheck.errorData.errorInDB ? [fatherError] : null};
+        console.log("va a retornar del metodo checkTransitionModify");
         return actionAnalised;
     }
 
@@ -171,6 +172,7 @@ export default class CreateUtil {
             }
         }else {
             let transitionIsValid = this.validateTrasitionInMatrix(previousAction, actionCheck, matrix);
+            console.log("va a retornar del metodo validateActionInMatrices");
             return transitionIsValid ? null : previousAction;
         }
     }

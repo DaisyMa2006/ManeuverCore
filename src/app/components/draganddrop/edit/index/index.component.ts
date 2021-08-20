@@ -883,6 +883,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }
     });
 
+    console.log("entro a validar transiciones en deleteAction");
     this.actions.forEach((action, index) => {
       action.position = index.toString();
       this.validateTransitions(action, action.index, index);
@@ -1579,6 +1580,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (action.error) {
       if (this.typePanel != "typicalsFlows") {
         let actionErrorDB = actionsTypeFirstActions.find(actionDB => actionDB.actionId == action.errorData.idActionDB);
+        console.log("va a entrar al metodo validationErrorTooltip desde validateTransitionsByFirstActions");
         this.validationErrorTooltip(position, [actionErrorDB], index);
       }
     }
@@ -1602,6 +1604,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     let errorInDbOrInTransitions = this.typePanel != "typicalsFlows" ? newAction.actionErrorInDb : newAction.actionErrorInTransitions;
     if (errorInDbOrInTransitions !== null) {
       if (this.typePanel != "typicalsFlows") {
+        console.log("va a entrar al metodo validationErrorTooltip desde validateTransitionByOtherActions");
         this.validationErrorTooltip(position, newAction.actionErrorInDb, index);
       }
     }
@@ -1623,6 +1626,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.actions[index].errorData.status = statusValue.value
     }
 
+    console.log("entro a mapear error en metodo validationErrorTooltip", matrixValidationInDB)
     this.actions[position].errorData.errorInDB = true;
     this.actions[position].errorData.scheduledDate = matrixValidationInDB[0].action.scheduledStartDate;
     this.actions[position].errorData.instruction = matrixValidationInDB[0].action.instructionTime;
