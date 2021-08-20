@@ -101,13 +101,14 @@
                             [allowGrouping]="false"[allowSelection]="true" [allowFiltering]="false" [pageSettings]="pageSettings" 
                             [toolbar]='toolbar' (toolbarClick)='clickHandler($event)' (dataBound)='dataBound($event)'>
                             <e-columns>
-                                <e-column field='element' headerText='Elemento' width='70'></e-column>
-                                <e-column field='subAreaName' headerText='Subarea' width='40'></e-column>
+                                <e-column field='element' headerText='Fecha Ocurrencia' width='40'></e-column>
+                                <e-column field='subAreaName' headerText='Agente' width='30'></e-column>
+                                <e-column field='subAreaName' headerText='Acción' width='40'></e-column>
+                                <e-column field='subAreaName' headerText='Detalle' width='40'></e-column>
                                 <e-column field='elementId' headerText='Acciones' width='20'>
                                     <ng-template #template let-elementOfZone>
                                         <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
-                                            (click)="deleteElementOfZone(elementOfZone)"
-                                            [disabled]="(defaultStatus != createdStatus) && (!validated.EZ_EDITAR_ZONA_EXCLUIDA_TEMPORAL || !enabledFields)"></button>
+                                            (click)="deleteElementOfZone(elementOfZone)"></button>
                                     </ng-template>
                                 </e-column>
                             </e-columns>
@@ -120,8 +121,7 @@
         <ng-template #footerTemplate>
             <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
             data-dismiss="modal">Cancelar</button>
-            <button type="button" (click)="createOrEditEventMaster()" class="btn sio-btn-primary m-1"
-            [disabled]="defaultStatus != createdStatus && !validated.EZ_EDITAR_ZONA_EXCLUIDA_TEMPORAL">Guardar</button>
+            <button type="button" (click)="createOrEditEventMaster()" class="btn sio-btn-primary m-1">Guardar</button>
         </ng-template>
     </ejs-dialog>
 </div>
