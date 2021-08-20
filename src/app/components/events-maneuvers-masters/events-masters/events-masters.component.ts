@@ -9,6 +9,7 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import Utilities from 'src/app/utils/utilities';
 import { environment } from 'src/environments/environment';
+import { CreateEventMasterComponent } from '../create-event-master/create-event-master.component';
 
 @Component({
   selector: 'events-masters',
@@ -43,6 +44,7 @@ export class EventsMastersComponent implements OnInit {
   };
 
   /**Variables globales */
+  @ViewChild(CreateEventMasterComponent, { static: false }) public modalCreateOrEditEventsMaster: CreateEventMasterComponent;
   cardFiltersCollapsed: boolean = false;
   utilities = new Utilities();
   eventsMaters: Array<any> = [];
@@ -79,7 +81,7 @@ export class EventsMastersComponent implements OnInit {
     this.pageSettings = { pageSizes: true, pageSize: 20 };
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filterSettings = { type: 'Menu' };
-    let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport'];
+    let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport'];
     this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
     this.toolbarOptions = this.setToolbarGrid(buttons);
   }
@@ -125,8 +127,22 @@ export class EventsMastersComponent implements OnInit {
 
   toolbarClick(args: any): void {
     if (args.item.id.includes('btnNewEventsMasters')) {
-      //mostrar modal para creacion.
+      this.modalCreateOrEditEventsMaster.showModal();
     }
+  }
+
+  rowSelecting(args: any) {
+    setTimeout(() => { this.validateButtonsGrid(); }, 500);
+  }
+
+  validateButtonsGrid() {
+    if(this.grid.getSelectedRecords().length > 1){
+      let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
+      this.toolbarOptions = this.setToolbarGrid(buttons);
+     }else{
+      let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
+      this.toolbarOptions = this.setToolbarGrid(buttons);
+     }
   }
 
   clearSearch() {

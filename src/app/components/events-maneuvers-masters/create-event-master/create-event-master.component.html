@@ -1,0 +1,127 @@
+<div class="control-section">
+    <ejs-dialog #modalEventsMaster
+        [width]='widthModalEventsMaster'
+        [animationSettings]='animationSettingsEventsMaster'
+        [showCloseIcon]='showCloseIconEventsMaster'
+        [position]='position'
+        [visible]='false'
+        [isModal]='true'
+        allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-0">
+                    <div class="col-md-3">
+                        <label class="title">Fecha / Hora inicio <span class="sio-required">*</span></label>
+                        <datetime #startDateCreateZone [date]='startDateZone' (valueChange)="onChangeStartDate($event)"></datetime>
+                        <span class="m-1 sio-message-error" *ngIf="startDateMessage != ''">{{ startDateMessage }}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="title">Fecha / Hora fin <span class="sio-required">*</span></label>
+                        <datetime #endDateCreateZone [date]='endDateZone' (valueChange)="onChangeEndDate($event)" [min]="startDateZone"></datetime>
+                        <span class="m-1 sio-message-error" *ngIf="endDateMessage != ''">{{ endDateMessage }}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="title">Agente <span class="sio-required">*</span></label>
+                        <dropdownlist [data]="agentList" [text]="'Seleccione agente.'"
+                            (valueChange)="onChangeAgent($event)" [value]="'id'" [description]="'value'"
+                            [defaultValue]="defaultAgent" [enableClear]="false"></dropdownlist>
+                        <span class="m-1 sio-message-error" *ngIf="agentMessage != ''">{{ agentMessage }}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="title">Estado <span class="sio-required">*</span></label>
+                        <dropdownlist [data]="statusZonesFilter" [text]="'Seleccione estado.'"
+                            (valueChange)="onChangeStatus($event)" [value]="'id'" [description]="'value'"
+                            [defaultValue]="defaultStatus" [enableClear]="false"></dropdownlist>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-12 col-sm-12">
+                        <label class="title">Descripción <span class="sio-required">*</span></label>
+                        <textarea id="recommendation" placeholder="Ingrese descripción." [value]="valueDescription"
+                            (change)="onChangeDescription($event)" class="mb-2 form-control form-control-sm sio-textarea"
+                            rows="2" maxlength="300"></textarea>
+                        <span class="m-1 sio-message-error" *ngIf="descriptionMessage != ''">{{ descriptionMessage }}</span>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-4 col-sm-12">
+                        <label class="title">Causa <span class="sio-required">*</span></label>
+                        <dropdownlist [data]="causeList" [text]="'Seleccione causa.'"
+                            (valueChange)="onChangeCause($event)" [value]="'id'" [description]="'value'"
+                            [defaultValue]="defaultCause" [enableClear]="false"></dropdownlist>
+                        <span class="m-1 sio-message-error" *ngIf="causeMessage != ''">{{ causeMessage }}</span>
+                    </div>
+                    <div class="col-md-8 col-sm-12">
+                        <label class="title">Clasificación CND <span class="sio-required">*</span></label>
+                        <dropdownlist [data]="classificationList" [text]="'Seleccione clasificación.'"
+                            (valueChange)="onChangeCause($event)" [value]="'id'" [description]="'value'"
+                            [defaultValue]="defaultClassification" [enableClear]="false"></dropdownlist>
+                        <span class="m-1 sio-message-error" *ngIf="classificationMessage != ''">{{ classificationMessage }}</span>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-4">
+                        <div class="form-row align-items-center">
+                            <div class="col-md-6">
+                                <label class="col-form-label col-form-label-sm ">DNA</label>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                            <ejs-checkbox #DNACheckbox (change)='onChangeDNA($event)'></ejs-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-row align-items-center">
+                            <div class="col-md-6">
+                                <label class="col-form-label col-form-label-sm ">CNO</label>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                            <ejs-checkbox #CNOCheckbox (change)='onChangeCNO($event)'></ejs-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-row align-items-center">
+                            <div class="col-md-6">
+                                <label class="col-form-label col-form-label-sm ">ENS</label>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                            <ejs-checkbox #ENSCheckbox (change)='onChangeENS($event)'></ejs-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row m-0">
+                    <div class="col-md-12 col-sm-12">
+                        <ejs-grid #grid [dataSource]='actionsEvent' [allowPaging]="true" [enableHover]="false" [allowTextWrap]='true'
+                            [allowGrouping]="false"[allowSelection]="true" [allowFiltering]="false" [pageSettings]="pageSettings" 
+                            [toolbar]='toolbar' (toolbarClick)='clickHandler($event)' (dataBound)='dataBound($event)'>
+                            <e-columns>
+                                <e-column field='element' headerText='Elemento' width='70'></e-column>
+                                <e-column field='subAreaName' headerText='Subarea' width='40'></e-column>
+                                <e-column field='elementId' headerText='Acciones' width='20'>
+                                    <ng-template #template let-elementOfZone>
+                                        <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
+                                            (click)="deleteElementOfZone(elementOfZone)"
+                                            [disabled]="(defaultStatus != createdStatus) && (!validated.EZ_EDITAR_ZONA_EXCLUIDA_TEMPORAL || !enabledFields)"></button>
+                                    </ng-template>
+                                </e-column>
+                            </e-columns>
+                        </ejs-grid>
+                        <span class="m-1 sio-message-error" *ngIf="elementsMessage != ''">{{ elementsMessage }}</span>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
+            data-dismiss="modal">Cancelar</button>
+            <button type="button" (click)="createOrEditEventMaster()" class="btn sio-btn-primary m-1"
+            [disabled]="defaultStatus != createdStatus && !validated.EZ_EDITAR_ZONA_EXCLUIDA_TEMPORAL">Guardar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

@@ -134,6 +134,7 @@ import { ModalActionsOperativesComponent } from './components/modal-actions-oper
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
 import { EventsMastersComponent } from './components/events-maneuvers-masters/events-masters/events-masters.component';
+import { CreateEventMasterComponent } from './components/events-maneuvers-masters/create-event-master/create-event-master.component';
 
 @NgModule({
   declarations: [
@@ -202,6 +203,7 @@ import { EventsMastersComponent } from './components/events-maneuvers-masters/ev
     ModalActionsOperativesComponent,
     EventsPanelComponent,
     EventsMastersComponent,
+    CreateEventMasterComponent,
   ],
   entryComponents: [
     MessageComponent
