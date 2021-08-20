@@ -1539,6 +1539,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
                
                 this.searchConsignments();
                 this.onFileRemove();
+                this.loadingScreenService.stopLoading();
                 let datemessage = moment(date).format('DD/MM/YYYY');
                 const successalertModel = new SioAlertModel(
                   {
