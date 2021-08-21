@@ -1219,7 +1219,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   setNullActionValueToCompare() {
-    console.log("entro al metodo setNullActionValueToCompare", this.initialActions);
     this.initialActions.forEach(item => {
       this.dataToCompareCommonAction(item);
       if (this.typePanel != "typicalsFlows")
@@ -1228,7 +1227,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.dataToCompareTypicalAction(item);
     });
 
-    console.log("entro al metodo setNullActionValueToCompare", this.lastActions);
     this.lastActions.forEach(item => {
       this.dataToCompareCommonAction(item);
       if (this.typePanel != "typicalsFlows")
@@ -1264,7 +1262,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   dataToCompareManeuverAction(item) {
-    console.log("entro al metodo dataToCompareManeuverAction", item);
     item.statusType = null;
     item.validationCompany = false;
     item.flowConsecutive = null;

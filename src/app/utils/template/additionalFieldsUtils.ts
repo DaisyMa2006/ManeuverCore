@@ -415,7 +415,6 @@ export default class additionalFieldsUtils {
         if(!validation) invalidActions.push({action: item, msg:'El tiempo de instrucción no puede ser nulo'});
         return validation
     })
-    console.log('entro a metodo filterActionsWithoutDatesen campos adicionales utils', validActions);
     validActions = validActions.filter(item => {
       validation = (item.occurrenceTime != null) && !(actionsType.every(a => a != item.actionType.typeId) && item.confirmationTime == null)
       if(!validation) invalidActions.push({action: item, msg:'Los tiempos no pueden ser nulos'});
