@@ -12,6 +12,8 @@ import { ItemModel } from '@syncfusion/ej2-angular-navigations';
 })
 export class CreateEventMasterComponent implements OnInit {
   @Input() agentList;
+  @Input() classifications;
+  @Input() statusEvent;
   
   /**Define propiedades en modal */
   @ViewChild('modalEventsMaster', { static: false }) public modalEventsMaster: DialogComponent;
@@ -115,7 +117,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   clearForm() {
-
+    this.statusZonesFilter = this.statusEvent.map(itemStatus => {let status = {id: itemStatus.id, value: itemStatus.value}; return status});
   }
 
   closeModal() {

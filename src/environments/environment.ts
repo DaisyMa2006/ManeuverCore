@@ -741,5 +741,23 @@ export const environment = {
 
   systemSTR: "Str",
   subSystemField: 'Subsistema',
-  recomendationMaintenceValue: "MANTENIMIENTOS"
+  recomendationMaintenceValue: "MANTENIMIENTOS",
+
+  excludedClassificationForMaster: 'fbdf91e5-723a-497f-9d88-73c90401b83d',
+  classificationsForSTNEvent: [
+    "cba2db6b-e8e5-48b8-b8de-5017533609aa", "088d265a-b6db-4a0b-aec3-4c9305bfc3b4",
+    "b233e378-9a53-49cd-beb4-bedec8b26548", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+    "d0141075-89da-4c4e-a8d1-3db948ad20df", "ce972fc6-c075-4c34-aef1-afaee46908a2",
+    "bfd8329a-115f-4a3f-9c31-9380f6cea1ad", "17513abb-c58e-4004-a8f3-eb46b966b6bd",
+    "e60b93c1-dd16-41bc-884f-183561e0d7f7", "a6c41ee4-666c-42a5-b687-66903ca26f13"
+  ],
+  classificationsForSTREvent: [
+    "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
+    "1a23203f-8b7e-48da-b06a-b8d4ae9299de", "bc8cc560-8961-4554-9219-c0b881f98303",
+    "ca25eaf8-bed6-455e-90a9-e4ff96bd379d", "fa22e224-6ea3-4669-b668-5e1204d04b2c"
+  ],
+  classificationsForSDLAndOthers: [
+    "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
+    "e8ae4b30-bf67-424e-9e06-231e212ec40c", "d0141075-89da-4c4e-a8d1-3db948ad20df"
+  ]
 };

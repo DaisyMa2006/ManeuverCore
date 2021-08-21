@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { GridComponent, PageSettingsModel, SearchSettingsModel, ToolbarItems } from '@syncfusion/ej2-angular-grids';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
@@ -10,6 +10,7 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import Utilities from 'src/app/utils/utilities';
 import { environment } from 'src/environments/environment';
 import { CreateEventMasterComponent } from '../create-event-master/create-event-master.component';
+import * as moment from 'moment';
 
 @Component({
   selector: 'events-masters',
@@ -17,13 +18,16 @@ import { CreateEventMasterComponent } from '../create-event-master/create-event-
   styleUrls: ['./events-masters.component.scss']
 })
 export class EventsMastersComponent implements OnInit {
+  @Input() statusEvent;
+  
   /**Filtros de consulta */
-  public dateStartFilter: Date = new Date();
-  public dateEndFilter: Date = new Date();
+  public dateStartFilter: string = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
+  public dateEndFilter: string = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
   @ViewChild('multiselectOperador', { static: false }) public multiselectOperador: MultiSelectComponent;
   @ViewChild('multiselectClassification', { static: false }) public multiselectClassification: MultiSelectComponent;
   public operadorList: Array<any> = [];
   public classificationList: Array<TypeValuesModel> = []
+  public classifications: Array<TypeValuesModel> = []
 
   public operadorValue = [];
   public classificationValue = [];
@@ -60,6 +64,7 @@ export class EventsMastersComponent implements OnInit {
     this.setGridConf();
     this.getAgents();
     this.getClassificationList();
+    this.searchEventsMasters();
   }
 
   setToolbarGrid(arg:Array<string>){
@@ -107,22 +112,42 @@ export class EventsMastersComponent implements OnInit {
 
   getClassificationList() {
     this.typeValuesService.getbytype(environment.type_values.classificationEvent)
-      .then((res) => {
-        this.classificationList = res
+      .then((classificationList) => {
+        this.classifications = classificationList.filter(itemClassification => itemClassification.id != environment.excludedClassificationForMaster);
+        let classificationListSplit = this.classifications.map(classification => {
+          let valueClassification = classification.value.split(" - ");
+          let classificationObj ={id: classification.id, description: valueClassification[0]};
+          return classificationObj;
+        });
+        this.classificationList = this.Orderalphabetically(classificationListSplit, 'description');
       })
       .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
   }
 
-  changeStartDateFilter(event) {
+  Orderalphabetically(array: Array<any>, parameter) {
+    array.sort(function (a, b) {
+        if (a[parameter] > b[parameter]) {
+            return 1;
+        }
+        if (a[parameter] > b[parameter]) {
+            return -1;
+        }
+        // a must be equal to b
+        return 0;
+    });
+    return array;
+  }
 
+  changeStartDateFilter(event) {
+    this.dateStartFilter = moment(event).format('MM/DD/YYYY');
   }
 
   changeEndDateFilter(event) {
-
+    this.dateEndFilter = moment(event).format('MM/DD/YYYY');
   }
 
   searchEventsMasters() {
-
+    //implementar servicio para consulta de eventos maestros.
   }
 
   toolbarClick(args: any): void {
@@ -146,8 +171,8 @@ export class EventsMastersComponent implements OnInit {
   }
 
   clearSearch() {
-    this.dateStartFilter = new Date();
-    this.dateEndFilter = new Date();
+    this.dateStartFilter = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
+    this.dateEndFilter = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
     this.operadorValue = [];
     this.classificationValue = [];
   }

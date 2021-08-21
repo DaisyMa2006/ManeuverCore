@@ -2,7 +2,7 @@
     <h1 class="title">Eventos</h1>
     <div class="card sio-card round-border">
         <div class="col-md-12 py-3">
-            <ejs-tab class="e-fill" id="tab_default" (selected)='clickTab($event)' #actionCause>
+            <ejs-tab class="e-fill" id="tab_default" #actionCause>
                 <e-tabitems>
                     <e-tabitem>
                         <ng-template #headerText>
@@ -10,7 +10,7 @@
                         </ng-template>
                         <ng-template #content>
                             <br>
-                            <events-maneuvers></events-maneuvers>
+                            <events-maneuvers [statusEvent]="statusEvent"></events-maneuvers>
                         </ng-template>
                     </e-tabitem>
                     <e-tabitem>
@@ -19,7 +19,7 @@
                         </ng-template>
                         <ng-template #content>
                             <br>
-                            <events-masters></events-masters>
+                            <events-masters [statusEvent]="statusEvent"></events-masters>
                         </ng-template>
                     </e-tabitem>
                 </e-tabitems>

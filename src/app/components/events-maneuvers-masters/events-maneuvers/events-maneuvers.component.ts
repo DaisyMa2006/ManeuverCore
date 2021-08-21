@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -45,6 +45,7 @@ const $ = require('jquery');
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
 export class EventsManeuversComponent implements OnInit {
+  @Input() statusEvent;
   utils = new utils();
   /**
    * Elementos del modal de eventos
@@ -113,7 +114,6 @@ export class EventsManeuversComponent implements OnInit {
   stateDateError;
   stateCauseError;
   data: Array<any> = []
-  statusEvent
   date = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
   filterSettings
   model: EventsModel;
@@ -184,13 +184,6 @@ export class EventsManeuversComponent implements OnInit {
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
     { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' },{ text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
-    this.typeValuesService.getbytype(environment.type_values.statusEvent).
-      then((data) => {
-        this.statusEvent = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
     this.typeValuesService.getbytype(environment.type_values.causeType).
       then((data) => {
         this.causeType = data;
