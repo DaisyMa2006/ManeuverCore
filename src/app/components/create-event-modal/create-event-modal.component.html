@@ -17,10 +17,12 @@
             <combobox #typeCombo [data]="typesList" [text]="'Seleccione el Tipo'"  [value]="'id'" [description]="'value'"
               (valueChange)="onChangeType($event)"></combobox>
           </div>
-          <div class="col-md-4"  style="margin-top: 4%;text-align: center;">
+          <div class="col-md-4" >
             <label class="col-form-label col-form-label-sm ">Estado:</label>
             <!-- <h2 class="subtitle mt-2">{{ eventStatusDescription.value }}</h2> -->
-            <label class="col-form-label col-form-label-sm " style="margin-left: 9px;">{{ eventStatusDescription.value }}</label>
+            <!-- <label class="col-form-label col-form-label-sm " style="margin-left: 9px;">{{ eventStatusDescription.value }}</label> -->
+            <combobox #stateCombo [data]="statusEvent" [text]="'Seleccione estado'"  [value]="'id'" [description]="'value'"
+            (valueChange)="onChangeType($event)"></combobox>
           </div>
         </div>
         <br/>
@@ -38,13 +40,14 @@
             <combobox #elementsCombo [data]="allElements" [text]="'Seleccione'" [value]="'id'" [description]="'name'"
               (valueChange)="onChangeElement($event)"></combobox>
           </div>
-          <div class="col-md-4 d-flex justify-content-center">
+          <div class="col-md-3 d-flex justify-content-center">
             <button type="button" class="btn sio-btn-tertiary" data-target="#allElementsModal"
               (click)="showModal('allElementsModal',false)">Seleccionar elemento</button>
           </div>
-          <div class="col-1">
-            <label class="col-form-label col-form-label-sm ">ZCNE</label>
-            <combobox #canoCombo [data]="dataCANO" [value]="'id'" [description]="'value'" [defaultValue]="elementCano" [enabled]="false"></combobox>
+          <div class="col-2">
+            <label class="col-form-label col-form-label-sm " style="margin-left: 15px;">ZCNE: {{ elementCanoText }}</label>
+            <!-- <combobox #canoCombo [data]="dataCANO" [value]="'id'" [description]="'value'" [defaultValue]="elementCano" [enabled]="false"></combobox> -->
+              <!-- <label class="col-form-label col-form-label-sm " >{{ elementCanoText }}</label> -->
           </div>
         </div>
         <br/>

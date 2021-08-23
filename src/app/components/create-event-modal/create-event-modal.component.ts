@@ -41,7 +41,7 @@ export class CreateEventModalComponent implements OnInit {
   @ViewChild('classificationCombo', {static: false}) classificationCombo: ComboboxComponent;
   @ViewChild('causeCombo', {static: false}) causeCombo: ComboboxComponent;
   @ViewChild('typeCombo', {static: false}) typeCombo: ComboboxComponent;
-  @ViewChild('canoCombo', {static: false}) canoCombo: ComboboxComponent;
+  // @ViewChild('canoCombo', {static: false}) canoCombo: ComboboxComponent;
   @ViewChild('categoryCombo', {static: false}) categoryCombo: ComboboxComponent;
   @ViewChild('detailedCauseCombo', {static: false}) detailedCauseCombo: ComboboxComponent;
   @ViewChild('descriptionTexBox', {static: false}) descriptionTexBox: TextBoxComponent;
@@ -49,6 +49,7 @@ export class CreateEventModalComponent implements OnInit {
   @ViewChild('DNACheckbox', {static: false}) DNAcombobox: CheckBoxComponent;
   @ViewChild('frequencyCheckbox', {static: false}) frequencyCheckbox: CheckBoxComponent;
   @ViewChild('voltageCheckbox', {static: false}) voltageCheckbox: CheckBoxComponent;
+  @ViewChild('stateCombo', {static: false}) stateCombo: ComboboxComponent;
 
   elementsAsociated = []
   typesList: Array<any> = [];
@@ -65,6 +66,9 @@ export class CreateEventModalComponent implements OnInit {
   createEventMode: boolean = false;
   elementCano: any;
   blockButtonSave: boolean = false;
+  stateList: Array<any> = [];
+  rolesList: Array<any> = [];
+  elementCanoText: any;
 
   constructor(private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
@@ -114,9 +118,10 @@ export class CreateEventModalComponent implements OnInit {
     this.classificationCombo.combobox.value = null;
     this.causeCombo.combobox.value = null;
     this.typeCombo.combobox.value = null;
-    this.canoCombo.combobox.value = null;
+    // this.canoCombo.combobox.value = null;
     this.categoryCombo.combobox.value = null;
     this.detailedCauseCombo.combobox.value = null;
+    this.elementCanoText = '';
   }
 
   showModal(modalId: string, createEvent: boolean, eventToEdit?: EventsModel) {
@@ -131,7 +136,7 @@ export class CreateEventModalComponent implements OnInit {
       }
       this.setStatus(idStatus);
       this.typeCombo.defaultValue = 'Evento red de transporte'
-      this.user = this.auth.user();
+     
     }
     $(`#${modalId}`).modal('show');
   }
@@ -147,6 +152,20 @@ export class CreateEventModalComponent implements OnInit {
     if (index != -1) {
       this.eventStatusDescription = this.statusEvent[index]
       this.event.statusTypeId = this.eventStatusDescription.id;
+      this.stateCombo.defaultValue = this.eventStatusDescription.value;
+      this.user = this.auth.user();
+      this.rolesList = this.user.roles;
+      let rol = this.rolesList.filter(o => o == "SIO_Administrador_XM" || o == "SIO_Analista_XM");
+      if(rol.length > 0 ){
+        if(idStatus == environment.creado){
+          this.stateCombo.enabled = false;
+        }else{
+          this.stateCombo.enabled = true;
+        }
+      }else{
+        this.stateCombo.enabled = true;
+      }
+      // 
     }
   }
 
@@ -155,7 +174,8 @@ export class CreateEventModalComponent implements OnInit {
 
     this.typeCombo.defaultValue = event.eventType.value;
     this.elementsCombo.defaultValue = event.elementName;
-    this.canoCombo.defaultValue = event.cano ? 'Si' : 'No';
+    // this.canoCombo.defaultValue = event.cano ? 'Si' : 'No';
+    this.elementCanoText = event.cano ? 'Si' : 'No';
     this.classificationCombo.defaultValue = isNullOrUndefined(classification) ? null : classification.value;
     let description = isNullOrUndefined(classification) ? null : classification.description;
     this.dataAnalysis = this.extractRequireAnalysis(description);
@@ -176,7 +196,8 @@ export class CreateEventModalComponent implements OnInit {
     this.classificationCombo.combobox.value = this.classificationCombo.defaultValue;
     this.categoryCombo.combobox.value = this.categoryCombo.defaultValue;
     this.causeCombo.combobox.value = this.causeCombo.defaultValue;
-    this.canoCombo.combobox.value = this.canoCombo.defaultValue;
+    // this.canoCombo.combobox.value = this.canoCombo.defaultValue;
+    // this.elementCanoText =  this.canoCombo.defaultValue;
   }
 
   loadDetailedCauseByCategory(category: object) {
@@ -240,6 +261,7 @@ export class CreateEventModalComponent implements OnInit {
     if (element == null) {
       this.event.cano = this.event.elementId = this.event.elementName = this.event.elementSubareaName = null;
       this.elementCano = '';
+      this.elementCanoText = '';
       return;
     }
     if (!event.isInteracted) {
@@ -251,6 +273,7 @@ export class CreateEventModalComponent implements OnInit {
       this.event.elementSubareaName = element.subareaName;
       this.event.cano = !isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
       this.elementCano = this.event.cano ? 'si':'no';
+      this.elementCanoText = this.event.cano ? 'Si':'No';
     }
   }
 
