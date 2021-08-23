@@ -15,26 +15,30 @@
                 <div class="row m-0">
                     <div class="col-md-3">
                         <label class="title">Fecha / Hora inicio <span class="sio-required">*</span></label>
-                        <datetime #startDateCreateZone [date]='startDateZone' (valueChange)="onChangeStartDate($event)"></datetime>
+                        <datetime #startDateCreateZone [date]='startDateEvent' (valueChange)="onChangeStartDate($event)"
+                            [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></datetime>
                         <span class="m-1 sio-message-error" *ngIf="startDateMessage != ''">{{ startDateMessage }}</span>
                     </div>
                     <div class="col-md-3">
                         <label class="title">Fecha / Hora fin <span class="sio-required">*</span></label>
-                        <datetime #endDateCreateZone [date]='endDateZone' (valueChange)="onChangeEndDate($event)" [min]="startDateZone"></datetime>
+                        <datetime #endDateCreateZone [date]='endDateEvent' (valueChange)="onChangeEndDate($event)" [min]="startDateEvent"
+                            [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></datetime>
                         <span class="m-1 sio-message-error" *ngIf="endDateMessage != ''">{{ endDateMessage }}</span>
                     </div>
                     <div class="col-md-3">
                         <label class="title">Agente <span class="sio-required">*</span></label>
                         <dropdownlist [data]="agentList" [text]="'Seleccione agente.'"
                             (valueChange)="onChangeAgent($event)" [value]="'id'" [description]="'description'"
-                            [defaultValue]="defaultAgent" [enableClear]="false"></dropdownlist>
+                            [defaultValue]="defaultAgent" [enableClear]="false"
+                            [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></dropdownlist>
                         <span class="m-1 sio-message-error" *ngIf="agentMessage != ''">{{ agentMessage }}</span>
                     </div>
                     <div class="col-md-3">
                         <label class="title">Estado <span class="sio-required">*</span></label>
-                        <dropdownlist [data]="statusZonesFilter" [text]="'Seleccione estado.'"
+                        <dropdownlist [data]="statusEvent" [text]="'Seleccione estado.'"
                             (valueChange)="onChangeStatus($event)" [value]="'id'" [description]="'value'"
-                            [defaultValue]="defaultStatus" [enableClear]="false"></dropdownlist>
+                            [defaultValue]="defaultStatus" [enableClear]="false"
+                            [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></dropdownlist>
                     </div>
                 </div>
                 <div class="row m-0">
@@ -42,7 +46,7 @@
                         <label class="title">Descripción <span class="sio-required">*</span></label>
                         <textarea id="recommendation" placeholder="Ingrese descripción." [value]="valueDescription"
                             (change)="onChangeDescription($event)" class="mb-2 form-control form-control-sm sio-textarea"
-                            rows="2" maxlength="300"></textarea>
+                            rows="2" maxlength="300" [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO"></textarea>
                         <span class="m-1 sio-message-error" *ngIf="descriptionMessage != ''">{{ descriptionMessage }}</span>
                     </div>
                 </div>
@@ -51,14 +55,16 @@
                         <label class="title">Causa <span class="sio-required">*</span></label>
                         <dropdownlist [data]="causeList" [text]="'Seleccione causa.'"
                             (valueChange)="onChangeCause($event)" [value]="'id'" [description]="'value'"
-                            [defaultValue]="defaultCause" [enableClear]="false"></dropdownlist>
+                            [defaultValue]="defaultCause" [enableClear]="false"
+                            [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></dropdownlist>
                         <span class="m-1 sio-message-error" *ngIf="causeMessage != ''">{{ causeMessage }}</span>
                     </div>
                     <div class="col-md-8 col-sm-12">
                         <label class="title">Clasificación CND <span class="sio-required">*</span></label>
                         <dropdownlist [data]="classificationList" [text]="'Seleccione clasificación.'"
-                            (valueChange)="onChangeCause($event)" [value]="'id'" [description]="'value'"
-                            [defaultValue]="defaultClassification" [enableClear]="false"></dropdownlist>
+                            (valueChange)="onChangeClassification($event)" [value]="'id'" [description]="'value'"
+                            [defaultValue]="defaultClassification" [enableClear]="false"
+                            [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></dropdownlist>
                         <span class="m-1 sio-message-error" *ngIf="classificationMessage != ''">{{ classificationMessage }}</span>
                     </div>
                 </div>
@@ -69,17 +75,8 @@
                                 <label class="col-form-label col-form-label-sm ">DNA</label>
                             </div>
                             <div class="col-md-6 d-flex align-items-center">
-                            <ejs-checkbox #DNACheckbox (change)='onChangeDNA($event)'></ejs-checkbox>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="form-row align-items-center">
-                            <div class="col-md-6">
-                                <label class="col-form-label col-form-label-sm ">CNO</label>
-                            </div>
-                            <div class="col-md-6 d-flex align-items-center">
-                            <ejs-checkbox #CNOCheckbox (change)='onChangeCNO($event)'></ejs-checkbox>
+                                <ejs-checkbox #DNACheckbox (change)='onChangeDNA($event)' [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO"
+                                    [checked]="checkDNA"></ejs-checkbox>
                             </div>
                         </div>
                     </div>
@@ -89,17 +86,30 @@
                                 <label class="col-form-label col-form-label-sm ">ENS</label>
                             </div>
                             <div class="col-md-6 d-flex align-items-center">
-                            <ejs-checkbox #ENSCheckbox (change)='onChangeENS($event)'></ejs-checkbox>
+                                <ejs-checkbox #ENSCheckbox (change)='onChangeENS($event)' [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO"
+                                    [checked]="checkENS"></ejs-checkbox>
                             </div>
                         </div>
                     </div>
+                    <div class="col-md-4">
+                        <div class="form-row align-items-center">
+                            <div class="col-md-6">
+                                <label class="col-form-label col-form-label-sm ">CNO</label>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <ejs-checkbox #CNOCheckbox (change)='onChangeCNO($event)' [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO"
+                                    [checked]="checkCNO"></ejs-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="ml-3 sio-message-error" *ngIf="checksMessage != ''">{{ checksMessage }}</span>
                 </div>
                 <br>
                 <div class="row m-0">
                     <div class="col-md-12 col-sm-12">
                         <ejs-grid #grid [dataSource]='actionsEvent' [allowPaging]="true" [enableHover]="false" [allowTextWrap]='true'
                             [allowGrouping]="false"[allowSelection]="true" [allowFiltering]="false" [pageSettings]="pageSettings" 
-                            [toolbar]='toolbar' (toolbarClick)='clickHandler($event)' (dataBound)='dataBound($event)'>
+                            [toolbar]='toolbar' (toolbarClick)='clickHandler($event)' (dataBound)='dataBound()'>
                             <e-columns>
                                 <e-column field='element' headerText='Fecha Ocurrencia' width='40'></e-column>
                                 <e-column field='subAreaName' headerText='Agente' width='30'></e-column>
@@ -121,7 +131,8 @@
         <ng-template #footerTemplate>
             <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
             data-dismiss="modal">Cancelar</button>
-            <button type="button" (click)="createOrEditEventMaster()" class="btn sio-btn-primary m-1">Guardar</button>
+            <button type="button" (click)="createOrEditEventMaster()" class="btn sio-btn-primary m-1"
+                [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO">Guardar</button>
         </ng-template>
     </ejs-dialog>
 </div>

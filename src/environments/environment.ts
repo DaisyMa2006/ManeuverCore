@@ -13,6 +13,7 @@ export const environment = {
     causeType: 'Causa Evento',
     eventType: 'Tipo de Evento',
     classificationEvent: "Clasificación CND de Eventos",
+    causesEventMasters: 'Tipo de causa',
     system: 'Sistemas',
     cause: 'Causa',
     event: 'Evento',
@@ -711,6 +712,7 @@ export const environment = {
     "CREAR_MANIOBRA_TIPICA": "CREAR MANIOBRA TIPICA",
     "EDITAR_MANIOBRA_TIPICA": "EDITAR MANIOBRA TIPICA",
     "ELIMINAR_MANIOBRA_TIPICA": "ELIMINAR MANIOBRA TIPICA",
+    "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO"
   },
   colors:{
     confirmationColor: '#440099',
@@ -744,6 +746,13 @@ export const environment = {
   recomendationMaintenceValue: "MANTENIMIENTOS",
 
   excludedClassificationForMaster: 'fbdf91e5-723a-497f-9d88-73c90401b83d',
+  statusForEventMaster: {created: '47c1e6db-6432-4f07-a415-933094b8fb25', validated: 'edfb190f-c84e-4dd0-b42e-0d0d32cd6a8f'},
+  causeTypeElementMaster: {
+    eventInStn: "bcafd0ba-0795-4df3-aec1-6d7c1c19586f", 
+    eventInStr: "8c0c3a72-bdbd-486e-9df8-8d357876221a",
+    eventInSdl: "f5de6a6f-19c8-4a37-856c-299848acb490",
+    others: "98c506df-6703-4a49-9e56-5519ba868c68"
+  },
   classificationsForSTNEvent: [
     "cba2db6b-e8e5-48b8-b8de-5017533609aa", "088d265a-b6db-4a0b-aec3-4c9305bfc3b4",
     "b233e378-9a53-49cd-beb4-bedec8b26548", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
@@ -759,5 +768,12 @@ export const environment = {
   classificationsForSDLAndOthers: [
     "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
     "e8ae4b30-bf67-424e-9e06-231e212ec40c", "d0141075-89da-4c4e-a8d1-3db948ad20df"
+  ],
+  classificationsForActiveCheckCNO: [
+    "17513abb-c58e-4004-a8f3-eb46b966b6bd", "e60b93c1-dd16-41bc-884f-183561e0d7f7",
+    "bfd8329a-115f-4a3f-9c31-9380f6cea1ad", "088d265a-b6db-4a0b-aec3-4c9305bfc3b4",
+    "cba2db6b-e8e5-48b8-b8de-5017533609aa", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+    "d0141075-89da-4c4e-a8d1-3db948ad20df", "bc8cc560-8961-4554-9219-c0b881f98303",
+    "cafa3cc9-d128-467b-a95f-323c9966d452"
   ]
 };

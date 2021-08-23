@@ -82,8 +82,8 @@
         <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true" [allowFiltering]="true"
             [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
             [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsMaters'
-            [toolbar]="toolbarOptions" [height]='height.gridHeight'
-            (toolbarClick)='toolbarClick($event)' (rowSelecting)='rowSelecting($event)' (rowDeselected)='rowSelecting($event)'>
+            [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)' 
+            (rowSelecting)='rowSelecting($event)' (rowDeselected)='rowSelecting($event)' (dataBound)='dataBound()'>
             <e-columns>
                 <e-column type='checkbox' width='40'></e-column>
                 <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
@@ -107,4 +107,5 @@
     </div>
 </div>
 
-<create-event-master [agentList]="operadorList" [classifications]="classifications" [statusEvent]="statusEvent"></create-event-master>
+<create-event-master [agentList]="operadorList" [classifications]="classifications" [statusEvent]="statusEvent" [causeList]="causes"
+    [validated] ="validated" [loginAgent]="loginAgent"></create-event-master>

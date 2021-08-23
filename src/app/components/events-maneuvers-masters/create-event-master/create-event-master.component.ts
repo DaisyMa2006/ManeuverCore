@@ -4,6 +4,8 @@ import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
 import { GridComponent, PageSettingsModel, ToolbarItems } from '@syncfusion/ej2-angular-grids';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
+import { isNullOrUndefined } from 'util';
+import { DatetimeComponent } from '../../datetime/datetime.component';
 
 @Component({
   selector: 'create-event-master',
@@ -14,6 +16,9 @@ export class CreateEventMasterComponent implements OnInit {
   @Input() agentList;
   @Input() classifications;
   @Input() statusEvent;
+  @Input() causeList;
+  @Input() validated;
+  @Input() loginAgent;
   
   /**Define propiedades en modal */
   @ViewChild('modalEventsMaster', { static: false }) public modalEventsMaster: DialogComponent;
@@ -25,22 +30,23 @@ export class CreateEventMasterComponent implements OnInit {
   public titleModal = 'Evento Maestro';
 
   /**viewChilds y Configuración grid de elementos */
+  @ViewChild('endDateCreateZone', { static: false }) public endDateCreateZone: DatetimeComponent;
   @ViewChild('grid', { static: false }) public grid: GridComponent;
   pageSettings: PageSettingsModel;
   public toolbar: (ToolbarItems | ItemModel)[];
 
   /**variables globales */
-  startDateZone: string;
-  endDateZone: string ;
+  startDateEvent: string;
+  endDateEvent: string ;
   defaultAgent: string = '';
-  statusZonesFilter: { id: string; value: string; }[];
   defaultStatus: string = '';
-  // defaultStatus: string = environment.excludedAreaStatusApprobed;
   valueDescription: string = '';
-  causeList: { id:string; value: string; }[];
   defaultCause: string = '';
   classificationList: { id:string; value: string; }[];
   defaultClassification: string = '';
+  checkDNA:boolean = false;
+  checkENS:boolean = true;
+  checkCNO:boolean = false;
   actionsEvent: Array<any> = [];
   startDateMessage: string = '';
   endDateMessage: string = '';
@@ -48,6 +54,7 @@ export class CreateEventMasterComponent implements OnInit {
   descriptionMessage: string = '';
   causeMessage: string = '';
   classificationMessage: string = '';
+  checksMessage: string = '';
   
   constructor() { }
 
@@ -62,26 +69,47 @@ export class CreateEventMasterComponent implements OnInit {
     this.modalEventsMaster.show();
   }
 
-  dataBound(event) {
-
+  dataBound() {
+    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
+      this.grid.toolbarModule.enableItems(['btnNewActions'], false); 
+    }else {
+      this.grid.toolbarModule.enableItems(['btnNewActions'], true);
+    }
   }
 
   onChangeStartDate(event) {
-    this.startDateZone = moment(event).format('YYYY/MM/DD HH:mm');
-    this.startDateMessage = '';
+    if(!isNullOrUndefined(event)) {
+      this.startDateEvent = moment(event).format('MM/DD/YYYY HH:mm');
+      this.endDateEvent = this.startDateEvent > this.endDateEvent ? this.startDateEvent : this.endDateEvent;
+      this.startDateMessage = '';
+    }else {
+      this.startDateEvent = undefined;
+    }
   }
 
   onChangeEndDate(event) {
-    this.endDateZone = moment(event).format('YYYY/MM/DD HH:mm');
-    this.endDateMessage = '';
+    if(!isNullOrUndefined(event)) {
+      let endDate = moment(event).format('MM/DD/YYYY HH:mm');
+      this.endDateMessage = '';
+      if(this.startDateEvent > endDate) {
+        this.endDateCreateZone.dateValue = new Date(this.startDateEvent);
+        this.endDateEvent = this.startDateEvent
+      }else {
+        this.endDateEvent =  endDate;
+      }
+    }else {
+      this.endDateEvent = undefined;
+    }
   }
 
   onChangeAgent(event) {
-
+    if(!isNullOrUndefined(event.itemData)) {
+      this.defaultAgent = event.itemData.id;
+    }
   }
 
   onChangeStatus(event) {
-
+    this.defaultStatus = event.itemData.id;
   }
 
   onChangeDescription(event) {
@@ -90,19 +118,52 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   onChangeCause(event) {
+    if(!isNullOrUndefined(event.itemData)) {
+      this.defaultCause = event.itemData.id;
+      switch (event.itemData.id) {
+        case environment.causeTypeElementMaster.eventInStn:
+          this.setClassificationList(environment.classificationsForSTNEvent);
+          break;
+        case environment.causeTypeElementMaster.eventInStr:
+          this.setClassificationList(environment.classificationsForSTREvent);
+          break;
+        default:
+          if(event.itemData.id == environment.causeTypeElementMaster.eventInSdl || event.itemData.id == environment.causeTypeElementMaster.others) {
+            this.setClassificationList(environment.classificationsForSDLAndOthers);
+          }
+          break;
+      }
+    }
+  }
 
+  setClassificationList(classificationsIds:Array<any>) {
+    this.classificationList = classificationsIds.map(classificationItem => {
+      let classificationFind = this.classifications.find(itemClassification => itemClassification.id == classificationItem);
+      let classification = {id: classificationFind.id, value: classificationFind.value};
+      return classification;
+    });
+  }
+
+  onChangeClassification(event) {
+    if(!isNullOrUndefined(event.itemData)) {
+      this.defaultClassification = event.itemData.id;
+      this.checkCNO = !isNullOrUndefined(environment.classificationsForActiveCheckCNO.find(itemClassification => itemClassification == event.itemData.id));
+      this.checkENS = !this.checkCNO;
+    }
   }
 
   onChangeDNA(event) {
-
-  }
-
-  onChangeCNO(event) {
-
+    this.checkDNA = event.checked;
   }
 
   onChangeENS(event) {
+    this.checkENS = event.checked;
+    this.checkCNO = this.checkENS ? !this.checkENS : this.checkCNO;
+  }
 
+  onChangeCNO(event) {
+    this.checkCNO = event.checked;
+    this.checkENS = !this.checkCNO;
   }
 
   clickHandler(args: any): void {
@@ -112,12 +173,48 @@ export class CreateEventMasterComponent implements OnInit {
     }
   }
 
-  createOrEditEventMaster() {
+  validateForm() {
+    this.startDateMessage = (isNullOrUndefined(this.startDateEvent)) ? 'La Fecha/Hora inicio es obligatoria.' : '';
+    this.endDateMessage = (isNullOrUndefined(this.endDateEvent)) ? 'La Fecha/Hora fin es obligatoria.' : this.endDateMessage != '' ? this.endDateMessage : '';
+    this.agentMessage = (isNullOrUndefined(this.defaultAgent) || this.defaultAgent == '') ? 'El campo Agente es obligatorio.' : '';
+    this.descriptionMessage = (isNullOrUndefined(this.valueDescription) || this.valueDescription == '') ? 'El campo Descripción es obligatorio.' : '';
+    this.causeMessage = (isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
+    this.classificationMessage = (isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
+    this.checksMessage = !this.checkDNA && !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
     
+    if (this.startDateMessage != '' || this.endDateMessage != '' || this.agentMessage != '' || this.descriptionMessage != '' ||
+        this.causeMessage != '' || this.classificationMessage != '' || this.checksMessage != '') {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  createOrEditEventMaster() {
+    if(this.validateForm()) {
+      console.log("implementar metodo para mapear data y consumir servicio de guardado");
+    }
   }
 
   clearForm() {
-    this.statusZonesFilter = this.statusEvent.map(itemStatus => {let status = {id: itemStatus.id, value: itemStatus.value}; return status});
+    this.startDateEvent = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY HH:mm');
+    this.endDateEvent = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY HH:mm');
+    this.defaultAgent = this.loginAgent;
+    this.defaultStatus = environment.statusForEventMaster.created;
+    this.valueDescription = '';
+    this.defaultCause = '';
+    this.classificationList = [];
+    this.defaultClassification = '';
+    this.checkDNA = false;
+    this.checkENS = true;
+    this.checkCNO = false;
+    this.startDateMessage = '';
+    this.endDateMessage = '';
+    this.agentMessage = '';
+    this.descriptionMessage = '';
+    this.causeMessage = '';
+    this.classificationMessage = '';
+    this.checksMessage = '';
   }
 
   closeModal() {

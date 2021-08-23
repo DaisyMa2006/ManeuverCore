@@ -11,6 +11,8 @@ import Utilities from 'src/app/utils/utilities';
 import { environment } from 'src/environments/environment';
 import { CreateEventMasterComponent } from '../create-event-master/create-event-master.component';
 import * as moment from 'moment';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { isNullOrUndefined } from 'util';
 
 @Component({
   selector: 'events-masters',
@@ -35,7 +37,7 @@ export class EventsMastersComponent implements OnInit {
 
   /** Grid's configuration */
   @ViewChild('grid', {static: false}) public grid: GridComponent;
-  public sortOptions = { columns: [{ field: 'consecutive', direction: 'Ascending' }] };
+  public sortOptions = { columns: [{ field: 'startDate', direction: 'Ascending' }] };
   public pageSettings: PageSettingsModel;
   public searchSettings: SearchSettingsModel;
   public filter: any;
@@ -52,11 +54,16 @@ export class EventsMastersComponent implements OnInit {
   cardFiltersCollapsed: boolean = false;
   utilities = new Utilities();
   eventsMaters: Array<any> = [];
+  causes: { id:string; value: string; }[];
+  validated: any;
+  loginAgent: string = '';
+  user: any;
   private sioAlert: any
 
   constructor(private actionService: ActionService,
     private typeValuesService: TypeValuesService,
-    private sioAlertService: SioAlertService,) { 
+    private sioAlertService: SioAlertService,
+    private auth: AuthenticationService,) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
@@ -64,7 +71,10 @@ export class EventsMastersComponent implements OnInit {
     this.setGridConf();
     this.getAgents();
     this.getClassificationList();
+    this.getCauses();
     this.searchEventsMasters();
+    this.validated = this.auth.objectPermissions();
+    this.user = this.auth.user();
   }
 
   setToolbarGrid(arg:Array<string>){
@@ -72,10 +82,10 @@ export class EventsMastersComponent implements OnInit {
     toolbar = [{ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-desplazar1', id: 'btnGenerate', align: 'Right' },
       { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-actualizar', id: 'btnLoadEns', align: 'Right' },
       { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
-      { text: 'Añadir Evento Maestro', tooltipText: 'Añadir zona excluida', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left' },
+      { text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left' },
+      { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left' },
+      { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEventsMasters', align: 'Left' },
       { text: 'Validar seleccionados', tooltipText: 'Validar seleccionados', prefixIcon: 'sio-icon ico-enviado', id: 'btnValidateSelected', align: 'Left' },
-      { text: 'Editar Evento Maestro', tooltipText: 'Editar Evento Maestro', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left' },
-      { text: 'Eliminar Evento Maestro', tooltipText: 'Eliminar Evento Maestro', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEventsMasters', align: 'Left' },
     ];
     return toolbar.filter(item => arg.some(a => a === item['id']))
   }
@@ -91,18 +101,28 @@ export class EventsMastersComponent implements OnInit {
     this.toolbarOptions = this.setToolbarGrid(buttons);
   }
 
+  dataBound() {
+    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
+      this.grid.toolbarModule.enableItems(['btnNewEventsMasters'], false); 
+    }else {
+      this.grid.toolbarModule.enableItems(['btnNewEventsMasters'], true);
+    }
+  }
+
   getAgents() {
     this.actionService.getFilterOptions()
       .then((data) => {
-        this.operadorList = data.companies.map(companie => {
-          if(companie.companyShortName != '') {
+        this.operadorList = data.companies.map(company => {
+          if(company.companyShortName != '') {
             let companieFormat = {
-              id: companie.companyId,
-              description: companie.companyShortName
+              id: company.companyId,
+              description: company.companyShortName
             }
             return companieFormat;
           }
         })
+        let loginAgent = data.companies.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
+        this.loginAgent = !isNullOrUndefined(loginAgent) ? loginAgent : '';
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -124,12 +144,23 @@ export class EventsMastersComponent implements OnInit {
       .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
   }
 
+  getCauses() {
+    this.typeValuesService.getbytype(environment.type_values.causesEventMasters)
+      .then((causes) => {
+        this.causes = causes.map(cause => {
+          let causeMap = {id: cause.id, value: cause.value};
+          return causeMap;
+        });
+      })
+      .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+  }
+
   Orderalphabetically(array: Array<any>, parameter) {
     array.sort(function (a, b) {
         if (a[parameter] > b[parameter]) {
             return 1;
         }
-        if (a[parameter] > b[parameter]) {
+        if (a[parameter] < b[parameter]) {
             return -1;
         }
         // a must be equal to b

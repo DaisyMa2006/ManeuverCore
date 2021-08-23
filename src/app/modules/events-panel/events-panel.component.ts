@@ -11,7 +11,8 @@ import Utilities from 'src/app/utils/utilities';
   styleUrls: ['./events-panel.component.scss']
 })
 export class EventsPanelComponent implements OnInit {
-  statusEvent;
+  statusEventMasters: Array<any> = [];
+  statusEventManeuvers: Array<any> = [];
   utilities = new Utilities();
   private sioAlert: any
   constructor(private typeValuesService: TypeValuesService,
@@ -26,7 +27,16 @@ export class EventsPanelComponent implements OnInit {
   getStatusEvent() {
     this.typeValuesService.getbytype(environment.type_values.statusEvent).
       then((data) => {
-        this.statusEvent = data;
+        data.forEach(itemStatus => {
+          if(itemStatus.id == environment.statusForEventMaster.created) {
+            this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
+            this.statusEventManeuvers.push(itemStatus);
+          }else if(itemStatus.id != environment.statusForEventMaster.validated) {
+            this.statusEventManeuvers.push(itemStatus);
+          }else {
+            this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
+          }
+        });
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
