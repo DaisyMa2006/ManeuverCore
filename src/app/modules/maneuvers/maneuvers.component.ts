@@ -58,20 +58,20 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
   }
-  @ViewChild('modalNotification', { static: false }) public modalNotification: DialogComponent;
-  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
-  @ViewChild('file', { static: false }) file: ElementRef;
-  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('modalNotification') public modalNotification: DialogComponent;
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  @ViewChild('file') file: ElementRef;
+  @ViewChild('grid') public grid: GridComponent;
   @ViewChild('childtemplateStartDate', { static: true }) public childtemplateStartDate: any;
   @ViewChild('childtemplateEndDate', { static: true }) public childtemplateEndDate: any;
   @ViewChild('childtemplateFlag', { static: true }) public childtemplateFlag: any;
   @ViewChild('childtemplateFlagEnd', { static: true }) public childtemplateFlagEnd: any;
   @ViewChild('childtemplateTypeElement', { static: true }) public childtemplateTypeElement: any;
-  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
+  @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
-  @ViewChild('multiselect', { static: false })
-  @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
-  @ViewChild('consignmentReport', { static: false }) consignmentReport: ConsignmentReportComponent;
+  @ViewChild('multiselect')
+  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';

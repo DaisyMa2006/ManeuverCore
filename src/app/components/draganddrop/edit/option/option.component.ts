@@ -27,7 +27,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   @Output() cloneAction = new EventEmitter();
   showButtonHiddenAction: boolean = true;
 
-  @ViewChild('tooltip', {static: false})
+  @ViewChild('tooltip')
   public tooltip: TooltipComponent;
   user: object;
   permissionCopany: boolean = true;

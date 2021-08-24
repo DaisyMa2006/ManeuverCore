@@ -114,10 +114,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   lastActions: Array<any> = [];
   idsLockedActions: Array<any> = [];
   sendDataStatusInEdit: { typeStatus: any[]; statusTypeId: string; };
-  @ViewChild(SectionTimesComponent, {static: false}) $sectionTimes: SectionTimesComponent;
-  @ViewChild(DraggableEditComponent, {static: false}) $draggableEdit: DraggableEditComponent;
-  @ViewChild(CloneManeuverComponent, {static: false}) $cloneManeuver: CloneManeuverComponent;
-  @ViewChild(ModalActionsOperativesComponent, {static: false}) $createActionsOperativesModal: ModalActionsOperativesComponent;
+  @ViewChild(SectionTimesComponent) $sectionTimes: SectionTimesComponent;
+  @ViewChild(DraggableEditComponent) $draggableEdit: DraggableEditComponent;
+  @ViewChild(CloneManeuverComponent) $cloneManeuver: CloneManeuverComponent;
+  @ViewChild(ModalActionsOperativesComponent) $createActionsOperativesModal: ModalActionsOperativesComponent;
   eventSubscription: any;
 
   typicalFlowId: string;

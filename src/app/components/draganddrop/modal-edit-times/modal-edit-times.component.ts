@@ -14,9 +14,9 @@ const $ = require('jquery');
 export class ModalEditTimesComponent implements OnInit {
 
   @Output() changeTimeAction = new EventEmitter();
-  @ViewChild('instructionTimeDateTime', {static: false}) public instructionTimeDateTime: DatetimeComponent;
-  @ViewChild('ocurrenceTimeDateTime', {static: false}) public ocurrenceTimeDateTime: DatetimeComponent;
-  @ViewChild('confirmationTimeDateTime', {static: false}) public confirmationTimeDateTime: DatetimeComponent;
+  @ViewChild('instructionTimeDateTime') public instructionTimeDateTime: DatetimeComponent;
+  @ViewChild('ocurrenceTimeDateTime') public ocurrenceTimeDateTime: DatetimeComponent;
+  @ViewChild('confirmationTimeDateTime') public confirmationTimeDateTime: DatetimeComponent;
 
   public utils: any;
   public action: ActionsModel = new ActionsModel();

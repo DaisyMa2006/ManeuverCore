@@ -28,9 +28,9 @@ export class DraggableElementsEditComponent implements AfterViewInit {
   @Output() sendActionTypicalsIndex = new EventEmitter();
   @Output() sendDisabledButtonSaveAddIndex = new EventEmitter();
   @Input() elementsIndexDb: Array<ElementModel>;
-  @ViewChild('historical', {static: false}) $historical: HistoricalComponent;
-  @ViewChild('typical', {static: false}) $typical: TypicalComponent;
-  @ViewChild('subsystem', {static: false}) $subsystem: SubsystemComponent;
+  @ViewChild('historical') $historical: HistoricalComponent;
+  @ViewChild('typical') $typical: TypicalComponent;
+  @ViewChild('subsystem') $subsystem: SubsystemComponent;
   statusCompare: any;
   public dataMessage = {
     "message": '',

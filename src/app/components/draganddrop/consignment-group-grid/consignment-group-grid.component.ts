@@ -66,10 +66,10 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   @Output() consignmentList = new EventEmitter();
   @Output() initialDates = new EventEmitter();
   @Output() dataInitialForManeuversEmit = new EventEmitter();
-  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
-  @ViewChild('childtemplateStartDate', { static: false })
+  @ViewChild('tooltip') public tooltip: TooltipComponent;
+  @ViewChild('childtemplateStartDate')
   public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate', { static: false })
+  @ViewChild('childtemplateEndDate')
   public childtemplateEndDate: any;
   public dataMessage = {
     message: '',

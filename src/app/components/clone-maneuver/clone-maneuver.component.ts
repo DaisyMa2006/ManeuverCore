@@ -38,8 +38,8 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   @Input() eventId: string;
   @Input() validated: any;
 
-  @ViewChild('gridClone', {static: false}) public grid: GridComponent;
-  @ViewChild('calendar', {static: false}) public calendar: DateInputComponent;
+  @ViewChild('gridClone') public grid: GridComponent;
+  @ViewChild('calendar') public calendar: DateInputComponent;
 
   modalShow = false;
   min: Date;

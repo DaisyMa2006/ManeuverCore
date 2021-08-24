@@ -26,7 +26,7 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
   @Input() private startPage;
   @Output() dataFlowsForDay = new EventEmitter();
 
-  @ViewChild('gridManageType', {static: false})
+  @ViewChild('gridManageType')
   public grid: GridComponent;
   utilities = new Utilities();
   flowsForDay: Array<FlowModel> = [];

@@ -46,7 +46,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Output() openModalAdditionalFieldsSettled = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
   @ViewChildren('combobox') private $combobox: QueryList<ComboboxComponent>;
-  @ViewChild("numericTextBox", { static: false }) $numericTextBox: NumericTextBox;
+  @ViewChild("numericTextBox") $numericTextBox: NumericTextBox;
 
   actionList: Array<any[4]> = [];
   private sioAlert: any

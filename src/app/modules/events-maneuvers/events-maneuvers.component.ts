@@ -60,7 +60,7 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Formulario de registro de eventos
    */
-  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
   utilsSecuences = new UtilsSecuences();
   utilities = new Utilities();
   eventManeuvers: any;
@@ -92,7 +92,7 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Carga datos grid
    */
-  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('grid') public grid: GridComponent;
   pageSettings: PageSettingsModel
   searchSettings: SearchSettingsModel;
   toolbarOptions: ToolbarItems[];
@@ -142,8 +142,8 @@ export class EventsManeuversComponent implements OnInit {
   }
   @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
   //Propiedades del modal de notificación
-  @ViewChild('modalNotification', { static: false })
-  @ViewChild('createEvent', { static: false }) $createEventModal: CreateEventModalComponent;
+  @ViewChild('modalNotification')
+  @ViewChild('createEvent') $createEventModal: CreateEventModalComponent;
   public modalNotification: DialogComponent;
   public isModal: boolean = true;
   public showCloseIcon = true;

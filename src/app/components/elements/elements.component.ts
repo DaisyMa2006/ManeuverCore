@@ -39,9 +39,9 @@ export class ElementsComponent implements OnInit {
   @Output() addingElements = new EventEmitter();
   @Output() a = new EventEmitter();
   @Output() messageElements = new EventEmitter();
-  @ViewChild("tooltip", {static: false}) public tooltip: TooltipComponent;
-  @ViewChild('gridElements', {static: false}) public grid: GridComponent;
-  @ViewChild("elementscreate", {static: false}) private $sortableElements: ElementRef
+  @ViewChild("tooltip") public tooltip: TooltipComponent;
+  @ViewChild('gridElements') public grid: GridComponent;
+  @ViewChild("elementscreate") private $sortableElements: ElementRef
 
   constructor(
     private sioAlertService: SioAlertService,

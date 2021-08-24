@@ -129,18 +129,18 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Output() private onChangeEndDate = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
   @Output() allElementsInDb = new EventEmitter();
-  @ViewChild('liactions', {static: false}) $liactions: ElementRef;
-  @ViewChild('associatedTimes', {static: false}) $associatedTimes: TimeAutomaticComponent;
+  @ViewChild('liactions') $liactions: ElementRef;
+  @ViewChild('associatedTimes') $associatedTimes: TimeAutomaticComponent;
   // @ViewChild(ModalActionTimeComponent) $timeActionModal: ModalActionTimeComponent;
-  @ViewChild(ModalEditTimesComponent, {static: false}) $timeActionModal: ModalEditTimesComponent;
-  @ViewChild('actionLocked', {static: false}) $actionLocked: LockedEditComponent;
-  @ViewChild(AdditionalFieldsConsignmentComponent, {static: false}) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
-  @ViewChild(AdditionalFieldsSettledComponent, {static: false}) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
-  @ViewChild(AdditionalFieldsUnavailabilityComponent, {static: false}) $additionalFieldsUnavailability: AdditionalFieldsUnavailabilityComponent;
-  @ViewChild(DraggableContentEditComponent, {static: false}) $contentEditFuntions: DraggableContentEditComponent;
+  @ViewChild(ModalEditTimesComponent) $timeActionModal: ModalEditTimesComponent;
+  @ViewChild('actionLocked') $actionLocked: LockedEditComponent;
+  @ViewChild(AdditionalFieldsConsignmentComponent) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
+  @ViewChild(AdditionalFieldsSettledComponent) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
+  @ViewChild(AdditionalFieldsUnavailabilityComponent) $additionalFieldsUnavailability: AdditionalFieldsUnavailabilityComponent;
+  @ViewChild(DraggableContentEditComponent) $contentEditFuntions: DraggableContentEditComponent;
   @ViewChildren(DraggableContentEditComponent) public $content: QueryList<DraggableContentEditComponent>;
   @ViewChildren(DraggableElementsEditComponent) private $elements: QueryList<DraggableElementsEditComponent>;
-  @ViewChild('sidebar', {static: false}) sidebar: SidebarComponent;
+  @ViewChild('sidebar') sidebar: SidebarComponent;
 
   private utils: any;
   createUtils: any;

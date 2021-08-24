@@ -67,12 +67,12 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
 
   @Input() consigmentsFilter;
   @Input() dataConsignment;
-  @ViewChild('gridReportConsignment', { static: false }) public gridReportConsignment: GridComponent;
-  @ViewChild('gridDataAffectation', { static: false }) public gridDataAffectation: GridComponent;
-  @ViewChild('gridDataConsignment', { static: false }) public gridDataConsignment: GridComponent;
-  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
-  @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
-  @ViewChild('createManeuver', { static: false }) public createManeuver: ModalCreateManeuversComponent;
+  @ViewChild('gridReportConsignment') public gridReportConsignment: GridComponent;
+  @ViewChild('gridDataAffectation') public gridDataAffectation: GridComponent;
+  @ViewChild('gridDataConsignment') public gridDataConsignment: GridComponent;
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('createManeuver') public createManeuver: ModalCreateManeuversComponent;
   dataGridReport;
   typePanel: string;
   consignmentId: string;

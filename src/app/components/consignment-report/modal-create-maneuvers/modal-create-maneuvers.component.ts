@@ -19,7 +19,7 @@ var $ = require('jquery');
 })
 export class ModalCreateManeuversComponent implements OnInit {
   /**Define propiedades en modal */
-  @ViewChild('modalManeuvers', { static: false }) public modalManeuvers: DialogComponent;
+  @ViewChild('modalManeuvers') public modalManeuvers: DialogComponent;
   public widthModalCopyConsigment = '35%';
   public animationSettingsCopyConsigments = { effect: 'None' };
   public showCloseIconCopyConsigment = true;
