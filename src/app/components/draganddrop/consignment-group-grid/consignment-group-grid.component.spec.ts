@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ConsignmentGroupGridComponent } from './consignment-group-grid.component';
 import { ConvertDateFormatPipe } from '../../../pipe/consignments.pipe';
@@ -31,7 +31,7 @@ describe('ConsignmentGroupGridComponent', () => {
   let flowsMock = new FlowsMocks;
   let service: AuthenticationService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ConsignmentGroupGridComponent,ConvertDateFormatPipe,  AssetUrlPipe ],
       schemas: [
@@ -49,7 +49,7 @@ describe('ConsignmentGroupGridComponent', () => {
                  { provide: DbService, useClass: DbServiceMock },
                  { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
               ],
-      imports:[HttpModule, HttpClientModule, RouterModule.forRoot([]),]
+      imports:[HttpModule, HttpClientModule, RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),]
     })
     .compileComponents();
   }));

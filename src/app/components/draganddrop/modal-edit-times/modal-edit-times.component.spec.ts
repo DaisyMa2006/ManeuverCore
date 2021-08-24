@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ModalEditTimesComponent } from './modal-edit-times.component';
 import { actionsMock } from '@mocks/actionsMock';
@@ -9,7 +9,7 @@ describe('ModalEditTimesComponent', () => {
   let component: ModalEditTimesComponent;
   let fixture: ComponentFixture<ModalEditTimesComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ModalEditTimesComponent ],
       schemas: [

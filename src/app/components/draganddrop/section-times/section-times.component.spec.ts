@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { SectionTimesComponent } from './section-times.component';
 import { FormBuilder } from '@angular/forms';
@@ -19,7 +19,7 @@ describe('SectionTimesComponent', () => {
   let fixture: ComponentFixture<SectionTimesComponent>;
   let service: AuthenticationService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ SectionTimesComponent ],
       schemas: [

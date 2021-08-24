@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { TypicalFlowsComponent } from './typical-flows.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, ComponentFactoryResolver } from '@angular/core';
@@ -26,7 +26,7 @@ describe('TypicalFlowsComponent', () => {
   let typicalFlowService: TypicalFlowService;
   let typeValuesService: TypeValuesService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         TypicalFlowsComponent,
@@ -36,7 +36,7 @@ describe('TypicalFlowsComponent', () => {
         RouterTestingModule,
         HttpModule,
         HttpClientTestingModule,
-        RouterModule.forRoot([]),
+        RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),
       ],
       providers: [
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },

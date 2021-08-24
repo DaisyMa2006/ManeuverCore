@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import  {ReplacePipe} from '../../../../pipe/consignments.pipe'
 import  {removeAccentPipe} from '../../../../pipe/consignments.pipe'
 import  {ReplaceCharacteresPipe} from '../../../../pipe/consignments.pipe'
@@ -32,7 +32,7 @@ describe('AdditionalFieldsEditComponent', () => {
   let typeValuesService: TypeValuesService;
   let elementsService: ElementsService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         AdditionalFieldsEditComponent,

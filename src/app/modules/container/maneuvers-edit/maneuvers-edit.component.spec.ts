@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ManeuversEditComponent } from './maneuvers-edit.component';
 import { ReplacePipe } from 'src/app/pipe/consignments.pipe';
@@ -63,7 +63,7 @@ describe('ManeuversEditComponent', () => {
   let sioAlertService: SioAlertService;
   let userLogginMock = new UserMocks();
   let actionService: ActionService;
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ManeuversEditComponent, 
         ReplacePipe,

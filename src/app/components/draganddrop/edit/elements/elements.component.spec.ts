@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { DraggableElementsEditComponent } from 'src/app/components/draganddrop/edit/elements/elements.component';
 import { RouterTestingModule } from '@angular/router/testing';
 import { HttpModule } from '@angular/http';
@@ -15,7 +15,7 @@ describe('ElementsComponent', () => {
   let elementsMock = new elementsMockClass();
   let service: AuthenticationService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DraggableElementsEditComponent 
