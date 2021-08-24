@@ -83,22 +83,22 @@
             [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
             [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsMaters'
             [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)' 
-            (rowSelecting)='rowSelecting($event)' (rowDeselected)='rowSelecting($event)' (dataBound)='dataBound()'>
+            (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
             <e-columns>
                 <e-column type='checkbox' width='40'></e-column>
                 <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
-                <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='65'></e-column>
-                <e-column field='startDate' headerText='Fecha inicio / hora' width='80' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='50'></e-column>
+                <e-column field='date' headerText='Fecha inicio / hora' width='70' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
                 </e-column>
-                <e-column field='endDate' headerText='Fecha fin / hora' width='80' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                <e-column field='masterEventAditionalInfo.endDate' headerText='Fecha fin / hora' width='60' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
                 </e-column>
-                <e-column field='status' headerText='Estado' [filter]='filter' width='50'>
+                <e-column field='statusType.value' headerText='Estado' [filter]='filter' width='40'>
                 </e-column>
-                <e-column field='classificatión' headerText='Clasificación' [filter]='filter' width='70'>
+                <e-column field='cndClassification.value' headerText='Clasificación' [filter]='filter' width='100'>
                 </e-column>
-                <e-column field='agent' headerText='Agente' [filter]='filter' width='40'>
+                <e-column field='masterEventAditionalInfo.companyShortName' headerText='Agente' [filter]='filter' width='40'>
                 </e-column>
-                <e-column field='description' headerText='Descripción' [filter]='filter' width='65' textAlign='left'>
+                <e-column field='description' headerText='Descripción' [filter]='filter' width='130' textAlign='left'>
                 </e-column>
                 <e-column field='ensValue' headerText='Valor ENS' [filter]='filter' width='70'>
                 </e-column>
@@ -107,5 +107,5 @@
     </div>
 </div>
 
-<create-event-master [agentList]="operadorList" [classifications]="classifications" [statusEvent]="statusEvent" [causeList]="causes"
-    [validated] ="validated" [loginAgent]="loginAgent"></create-event-master>
+<create-event-master [agentList]="agents" [classifications]="classifications" [statusEvent]="statusEvent" [causeList]="causes"
+    [validated] ="validated" [loginAgent]="loginAgent" (createOrEditEvent)="createOrEditEvent()"></create-event-master>

@@ -13,6 +13,10 @@ import { CreateEventMasterComponent } from '../create-event-master/create-event-
 import * as moment from 'moment';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { isNullOrUndefined } from 'util';
+import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
+import { FiltersEventsMasters } from 'src/app/model/filtersEventsMaster.model';
+import { EventsMastersModel } from 'src/app/model/event-master.model';
+import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 
 @Component({
   selector: 'events-masters',
@@ -37,7 +41,7 @@ export class EventsMastersComponent implements OnInit {
 
   /** Grid's configuration */
   @ViewChild('grid', {static: false}) public grid: GridComponent;
-  public sortOptions = { columns: [{ field: 'startDate', direction: 'Ascending' }] };
+  public sortOptions = { columns: [{ field: 'date', direction: 'Ascending' }] };
   public pageSettings: PageSettingsModel;
   public searchSettings: SearchSettingsModel;
   public filter: any;
@@ -53,17 +57,20 @@ export class EventsMastersComponent implements OnInit {
   @ViewChild(CreateEventMasterComponent, { static: false }) public modalCreateOrEditEventsMaster: CreateEventMasterComponent;
   cardFiltersCollapsed: boolean = false;
   utilities = new Utilities();
-  eventsMaters: Array<any> = [];
+  eventsMaters: Array<EventsMastersModel> = [];
   causes: { id:string; value: string; }[];
   validated: any;
   loginAgent: string = '';
   user: any;
+  agents: Array<any> = [];
   private sioAlert: any
 
   constructor(private actionService: ActionService,
     private typeValuesService: TypeValuesService,
     private sioAlertService: SioAlertService,
-    private auth: AuthenticationService,) { 
+    private auth: AuthenticationService,
+    private eventsMastersService: EventsMastersService,
+    private loadingScreenService: LoadingScreenService) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
@@ -101,8 +108,12 @@ export class EventsMastersComponent implements OnInit {
     this.toolbarOptions = this.setToolbarGrid(buttons);
   }
 
-  dataBound() {
-    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
+  dataBound(event) {
+    this.enableOrDisableButtons();
+  }
+
+  enableOrDisableButtons() {
+    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) {
       this.grid.toolbarModule.enableItems(['btnNewEventsMasters'], false); 
     }else {
       this.grid.toolbarModule.enableItems(['btnNewEventsMasters'], true);
@@ -112,15 +123,12 @@ export class EventsMastersComponent implements OnInit {
   getAgents() {
     this.actionService.getFilterOptions()
       .then((data) => {
-        this.operadorList = data.companies.map(company => {
-          if(company.companyShortName != '') {
-            let companieFormat = {
-              id: company.companyId,
-              description: company.companyShortName
-            }
-            return companieFormat;
+        data.companies.forEach(companyItem => {
+          if(companyItem.companyShortName != '') {
+            this.operadorList.push(companyItem.companyShortName);
+            this.agents.push({id: companyItem.companyId, value: companyItem.companyShortName});
           }
-        })
+        });
         let loginAgent = data.companies.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
         this.loginAgent = !isNullOrUndefined(loginAgent) ? loginAgent : '';
       })
@@ -171,6 +179,7 @@ export class EventsMastersComponent implements OnInit {
 
   changeStartDateFilter(event) {
     this.dateStartFilter = moment(event).format('MM/DD/YYYY');
+    this.dateEndFilter = this.dateStartFilter > this.dateEndFilter ? this.dateStartFilter :this.dateEndFilter;
   }
 
   changeEndDateFilter(event) {
@@ -178,7 +187,22 @@ export class EventsMastersComponent implements OnInit {
   }
 
   searchEventsMasters() {
-    //implementar servicio para consulta de eventos maestros.
+    this.loadingScreenService.startLoading();
+    let filtersEventsMasters: FiltersEventsMasters = new FiltersEventsMasters();
+    filtersEventsMasters.dateFrom = this.dateStartFilter + " 00:00";
+    filtersEventsMasters.dateTo = this.dateEndFilter + " 23:59";
+    filtersEventsMasters.companyShortNames = !isNullOrUndefined(this.multiselectOperador) ? this.multiselectOperador.value : [];
+    filtersEventsMasters.cndClasifications = !isNullOrUndefined(this.multiselectClassification) ? this.multiselectClassification.value : [];
+    this.eventsMastersService.getEventsMastersByFilters(filtersEventsMasters)
+      .then((dataEventsMasters) => {
+        this.loadingScreenService.stopLoading();
+        console.log('eventos maestros', dataEventsMasters);
+        this.eventsMaters = dataEventsMasters;
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
   }
 
   toolbarClick(args: any): void {
@@ -187,18 +211,24 @@ export class EventsMastersComponent implements OnInit {
     }
   }
 
-  rowSelecting(args: any) {
-    setTimeout(() => { this.validateButtonsGrid(); }, 500);
+  rowSelectOrDeselect(args: any) {
+    this.validateButtonsGrid();
   }
 
   validateButtonsGrid() {
-    if(this.grid.getSelectedRecords().length > 1){
+    if(this.grid.getSelectedRecords().length == 1){
+      let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
+      this.toolbarOptions = this.setToolbarGrid(buttons);
+      setTimeout(() => { this.enableOrDisableButtons(); }, 40);
+    }else if(this.grid.getSelectedRecords().length > 1){
       let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
       this.toolbarOptions = this.setToolbarGrid(buttons);
-     }else{
+      setTimeout(() => { this.enableOrDisableButtons(); }, 40);
+    }else{
       let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
       this.toolbarOptions = this.setToolbarGrid(buttons);
-     }
+      setTimeout(() => { this.enableOrDisableButtons(); }, 40);
+    }
   }
 
   clearSearch() {
@@ -210,6 +240,10 @@ export class EventsMastersComponent implements OnInit {
 
   collapseCardFilter(): void {
     this.cardFiltersCollapsed = !this.cardFiltersCollapsed;
+  }
+
+  createOrEditEvent() {
+    this.searchEventsMasters();
   }
 
 }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
@@ -6,6 +6,14 @@ import { GridComponent, PageSettingsModel, ToolbarItems } from '@syncfusion/ej2-
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
 import { isNullOrUndefined } from 'util';
 import { DatetimeComponent } from '../../datetime/datetime.component';
+import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
+import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+import Utilities from 'src/app/utils/utilities';
+import { EventsMastersModel } from 'src/app/model/event-master.model';
+import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
+import { MasterEventAditionalInfoModel } from 'src/app/model/events-masters-additionalInfo.model';
 
 @Component({
   selector: 'create-event-master',
@@ -19,6 +27,7 @@ export class CreateEventMasterComponent implements OnInit {
   @Input() causeList;
   @Input() validated;
   @Input() loginAgent;
+  @Output() createOrEditEvent = new EventEmitter();
   
   /**Define propiedades en modal */
   @ViewChild('modalEventsMaster', { static: false }) public modalEventsMaster: DialogComponent;
@@ -55,8 +64,16 @@ export class CreateEventMasterComponent implements OnInit {
   causeMessage: string = '';
   classificationMessage: string = '';
   checksMessage: string = '';
+  createOrEdit: boolean = true;
+  utilities = new Utilities();
+  defaultAgentShorName = '';
+  private sioAlert: any
   
-  constructor() { }
+  constructor(private eventsMastersService: EventsMastersService,
+    private loadingScreenService: LoadingScreenService,
+    private sioAlertService: SioAlertService) { 
+      this.sioAlert = new sioAlertMessage(sioAlertService)
+    }
 
   ngOnInit() {
     this.pageSettings = { pageSizes: false, pageSize: 5 }
@@ -105,6 +122,8 @@ export class CreateEventMasterComponent implements OnInit {
   onChangeAgent(event) {
     if(!isNullOrUndefined(event.itemData)) {
       this.defaultAgent = event.itemData.id;
+      this.defaultAgentShorName = event.itemData.value;
+      this.agentMessage = '';
     }
   }
 
@@ -120,6 +139,7 @@ export class CreateEventMasterComponent implements OnInit {
   onChangeCause(event) {
     if(!isNullOrUndefined(event.itemData)) {
       this.defaultCause = event.itemData.id;
+      this.causeMessage = '';
       switch (event.itemData.id) {
         case environment.causeTypeElementMaster.eventInStn:
           this.setClassificationList(environment.classificationsForSTNEvent);
@@ -147,23 +167,28 @@ export class CreateEventMasterComponent implements OnInit {
   onChangeClassification(event) {
     if(!isNullOrUndefined(event.itemData)) {
       this.defaultClassification = event.itemData.id;
+      this.classificationMessage = '';
       this.checkCNO = !isNullOrUndefined(environment.classificationsForActiveCheckCNO.find(itemClassification => itemClassification == event.itemData.id));
       this.checkENS = !this.checkCNO;
+      this.checksMessage = '';
     }
   }
 
   onChangeDNA(event) {
     this.checkDNA = event.checked;
+    this.checksMessage = '';
   }
 
   onChangeENS(event) {
     this.checkENS = event.checked;
     this.checkCNO = this.checkENS ? !this.checkENS : this.checkCNO;
+    this.checksMessage = '';
   }
 
   onChangeCNO(event) {
     this.checkCNO = event.checked;
     this.checkENS = !this.checkCNO;
+    this.checksMessage = '';
   }
 
   clickHandler(args: any): void {
@@ -190,10 +215,70 @@ export class CreateEventMasterComponent implements OnInit {
     }
   }
 
+  createEventMasterModel() {
+    let eventMaster: EventsMastersModel = new EventsMastersModel();
+    eventMaster.date = this.startDateEvent;
+    eventMaster.statusTypeId = this.defaultStatus;
+    eventMaster.description = this.valueDescription;
+    eventMaster.causeTypeId = this.defaultCause;
+    eventMaster.cndClassificationId = this.defaultClassification;
+    eventMaster.masterEventAditionalInfo = new MasterEventAditionalInfoModel();
+    eventMaster.masterEventAditionalInfo.endDate = this.endDateEvent;
+    eventMaster.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
+    eventMaster.masterEventAditionalInfo.hasDNA = this.checkDNA;
+    eventMaster.masterEventAditionalInfo.hasENS = this.checkENS;
+    eventMaster.masterEventAditionalInfo.hasCNO = this.checkCNO;
+    return eventMaster;
+  }
+
   createOrEditEventMaster() {
     if(this.validateForm()) {
-      console.log("implementar metodo para mapear data y consumir servicio de guardado");
+      if(this.createOrEdit) {
+        this.createEventMaster();
+      }else {
+        this.editEventMaster();
+      }
     }
+  }
+
+  createEventMaster() {
+    let eventMaster = this.createEventMasterModel();
+    this.loadingScreenService.startLoading();
+    this.eventsMastersService.createEvent(eventMaster)
+      .then(() => {
+        this.createOrEditThen('create');
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+  editEventMaster() {
+    //implementar ediciion de eventos maestros
+  }
+
+  createOrEditThen(callMethod) {
+    this.loadingScreenService.stopLoading();
+    this.closeModal()
+    let messageNotification = callMethod == 'create' ? "La zona excluida se ha creado de forma exitosa." : "La zona excluida se ha editado de forma exitosa.";
+    this.modalNotificationForZoneTemp(messageNotification, 'success', '', 'text', callMethod);
+  }
+
+  modalNotificationForZoneTemp(message, type, title, ModeMessageAlert, callMethod) {
+    const alertModel = new SioAlertModel(
+      {
+        type: type,
+        title: title,
+        text: ModeMessageAlert == 'text' ? message : undefined,
+        html: ModeMessageAlert == 'html' ? message : undefined
+      }
+    );
+    this.sioAlertService.alert(alertModel).then(() => {
+      if(type == 'success' && (callMethod == 'create' || callMethod == 'edit')) {
+        this.createOrEditEvent.emit();
+      }
+    });
   }
 
   clearForm() {
@@ -215,6 +300,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.causeMessage = '';
     this.classificationMessage = '';
     this.checksMessage = '';
+    this.createOrEdit = true;
   }
 
   closeModal() {

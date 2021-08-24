@@ -28,7 +28,7 @@
                     <div class="col-md-3">
                         <label class="title">Agente <span class="sio-required">*</span></label>
                         <dropdownlist [data]="agentList" [text]="'Seleccione agente.'"
-                            (valueChange)="onChangeAgent($event)" [value]="'id'" [description]="'description'"
+                            (valueChange)="onChangeAgent($event)" [value]="'id'" [description]="'value'"
                             [defaultValue]="defaultAgent" [enableClear]="false"
                             [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></dropdownlist>
                         <span class="m-1 sio-message-error" *ngIf="agentMessage != ''">{{ agentMessage }}</span>
