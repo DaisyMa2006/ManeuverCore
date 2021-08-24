@@ -1,12 +1,14 @@
-
 import { enableProdMode, NgZone } from '@angular/core';
 
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { Router } from '@angular/router';
-import { ɵAnimationEngine as AnimationEngine } from '@angular/animations/browser'; 
+import { Router, NavigationStart } from '@angular/router';
+import { ɵAnimationEngine as AnimationEngine } from '@angular/animations/browser';
+
+import { singleSpaAngular, getSingleSpaExtraProviders } from 'single-spa-angular';
+
+
 import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
-import singleSpaAngular from 'single-spa-angular';
 import { singleSpaPropsSubject } from './single-spa/single-spa-props';
 
 if (environment.production) {
@@ -16,12 +18,13 @@ if (environment.production) {
 const lifecycles = singleSpaAngular({
   bootstrapFunction: singleSpaProps => {
     singleSpaPropsSubject.next(singleSpaProps);
-    return platformBrowserDynamic().bootstrapModule(AppModule);
+    return platformBrowserDynamic(getSingleSpaExtraProviders()).bootstrapModule(AppModule);
   },
   template: '<app-root />',
   Router,
-  NgZone: NgZone,
-  AnimationEngine: AnimationEngine,
+  NavigationStart,
+  NgZone,
+  AnimationEngine,
 });
 
 export const bootstrap = lifecycles.bootstrap;
