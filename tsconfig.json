@@ -2,15 +2,16 @@
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "./",
+    "downlevelIteration": true,
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,
-    "module": "esnext",
     "moduleResolution": "node",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
-    "target": "es5",
+    "target": "es2015",
+    "module": "es2020",
     "typeRoots": [
       "node_modules/@types"
     ],
@@ -19,6 +20,33 @@
       "dom"
     ],
     "paths": {
+      "@environments/*": [
+        "src/environments/*"
+      ],
+      "@utils/*": [
+        "src/app/utils/*"
+      ],
+      "@services/*": [
+        "src/app/api/services/*"
+      ],
+      "@shared/*": [
+        "src/app/shared/*"
+      ],
+      "@models/*": [
+        "src/app/model/*"
+      ],
+      "@components/*": [
+        "src/app/components/*"
+      ],
+      "@modules/*": [
+        "src/app/modules/*"
+      ],
+      "@auth/*": [
+        "src/app/auth/*"
+      ],
+      "@assets/*": [
+        "src/assets/*"
+      ],
       "@mocks/*": [
         "src/app/utils/mocks/*"
       ]

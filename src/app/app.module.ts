@@ -252,7 +252,6 @@ import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
     LoadingScreenComponent
   ],
   providers: [
-    { provide: APP_BASE_HREF, useValue: '/maneuverCore' },
     { provide: RequestOptions, useClass: CustomRequestOptions },
     LocalStorageService,
     AuthenticationService,
@@ -288,11 +287,6 @@ import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
     ClockService,
     IndexedDbServiceEvent,
     TypicalFlowService,
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: LoadingScreenInterceptor,
-      multi: true
-    },
     SessionStorageService,
     FlowSelectableElementService
   ],
