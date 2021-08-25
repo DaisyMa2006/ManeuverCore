@@ -27,7 +27,7 @@ L10n.load(locale_ES);
 declare var $: any;
 
 @Component({
-  selector: 'app-root',
+  selector: 'maneuvers-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
