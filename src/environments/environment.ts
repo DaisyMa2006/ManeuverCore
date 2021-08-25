@@ -1,7 +1,10 @@
 export const environment = {
   production: false,
-  base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
+  // base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
+  base_host: 'http://localhost:55504/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/', 
+  // base_hostweb: 'http://xmsioweb-main-dev.azurewebsites.net/', 
+  base_hostweb: 'http://localhost:4200/', 
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
@@ -561,6 +564,11 @@ export const environment = {
     {id:'856f1c06-97ab-4379-82a0-3548aefc0516', value:'Reporte DNA', description:'Reporte DNA'},
     {id:'d6aaa7ed-948f-4c77-b7ad-142bdbab2e02', value:'Reporte frecuencias', description:'Reporte frecuencias'},
     {id:'e1899840-00b9-43e0-b2b1-4940ceb48a40', value:'Reporte tensión', description:'Reporte tensión'}
+  ],
+
+  typesNewEvent: [
+    {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
+    {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
   ],
 
   yesNotList: [
