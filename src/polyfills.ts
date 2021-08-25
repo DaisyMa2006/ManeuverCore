@@ -55,10 +55,16 @@
 /***************************************************************************************************
  * Zone JS is required by default for Angular itself.
  */
-import './zone-flag';  // Included with Angular CLI.
+//import './zone-flag';  // Included with Angular CLI.
 import 'zone.js/dist/zone';  // Included with Angular CLI.
 
 
 /***************************************************************************************************
  * APPLICATION IMPORTS
  */
+/******************************************************************
+ * Load `$localize` - used if i18n tags appear in Angular templates.
+ */
+
+import '../node_modules/@angular/localize/init';
+import '@angular/localize/init';

@@ -2,11 +2,26 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "typeRoots": [
-      "node_modules/@types"
+      "node_modules/@types",
+      "node_modules/@bold-reports/types"
     ],
     "outDir": "../out-tsc/app",
-    "types": []
+    "types": [
+      "jquery",
+      "node"
+    ]
   },
+  "angularCompilerOptions": {
+    "enableIvy": false
+  },
+  "files": [
+    "main.ts",
+    "polyfills.ts",
+    "main.single-spa.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts"
+  ],
   "exclude": [
     "test.ts",
     "**/*.spec.ts"
