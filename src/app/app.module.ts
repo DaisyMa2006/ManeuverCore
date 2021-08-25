@@ -56,7 +56,6 @@ import { FlowSelectableElementService } from './api/services/sio/flowSelectableE
 /******** Components *************/
 import { MessageComponent } from './components/message/message.component';
 import { ElementsComponent } from './components/elements/elements.component';
-import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 import { DateComponent } from './components/date/date.component';
 import { ComboboxComponent } from './components/combobox/combobox.component';
 import { LoadingScreenInterceptor } from './utils/loading-interceptor';
@@ -84,7 +83,6 @@ import { ReversePipe, FilterVoltageElementPipe, OrderByVoltageDatePipe } from '.
 import { ConvertDatePipe, FilterConsignmentsFlagsPipe, ConvertDateFormatPipe, ReplacePipe, ArrayFlowsPipe, removeAccentPipe,ReplaceCharacteresPipe, ConvertDateToHoursPipe } from './pipe/consignments.pipe'
 import { FilterTransitionPipe } from './pipe/transitions.pipe'
 import { TimesPipe, ClearTimePipe } from './pipe/times.pipe'
-import { DlDateTimeDateModule, DlDateTimePickerModule, DlDateTimeInputModule } from 'angular-bootstrap-datetimepicker';
 
 /******** modules *************/
 import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
@@ -236,13 +234,9 @@ import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
     SwitchModule,
     DateTimePickerModule,
     CalendarModule,
-    NgbDatepickerModule,
     DatePickerModule,
     MaskedTextBoxModule,
     TooltipModule,
-    DlDateTimePickerModule,
-    DlDateTimeDateModule,
-    DlDateTimeInputModule,
     CheckBoxModule,
     SidebarModule,
     DialogModule,

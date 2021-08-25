@@ -29,9 +29,9 @@ export class ActionsModel extends Deserializable {
     teleprotectionId: string;
     finalElement: string;
     percentage: number;
-    instructionTimeChecked = this.actionTypeId === environment.ce ? true : false;
+    instructionTimeChecked = false;
     occurrenceTimeChecked = false;
-    confirmationTimeChecked = this.actionTypeId === environment.ce ? true : false;
+    confirmationTimeChecked = false;
     order: number;
     parentTimeActionId: string;
     parentTypeTimeAssociatedId: string;
@@ -88,6 +88,12 @@ export class ActionsModel extends Deserializable {
     equiposCausantes: Array<any>;
     disabledAction: boolean = false;
     daysBetween: any;
+
+    constructor() {
+        super();
+        this.instructionTimeChecked = this.actionTypeId === environment.ce;
+        this.confirmationTimeChecked = this.actionTypeId === environment.ce;
+    }
 }
 
 export class CreateActionsParams extends Deserializable {
