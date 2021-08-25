@@ -564,6 +564,11 @@ export const environment = {
     {id:'e1899840-00b9-43e0-b2b1-4940ceb48a40', value:'Reporte tensión', description:'Reporte tensión'}
   ],
 
+  typesNewEvent: [
+    {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
+    {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
+  ],
+
   yesNotList: [
     {id:"si", value:"Si", description: true},
     {id:"no", value:"No", description: false}
