@@ -320,6 +320,7 @@ export class CreateEventModalComponent implements OnInit {
     this.event['infoAditional']= { description:event.value }
   }
 
+  
   validateEvent() {
     this.messageError = ''
     if (this.event.date == null || this.event.date == "aN/aN/NaN aN:aN") {
