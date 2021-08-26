@@ -78,27 +78,27 @@
         </div>
         <br/>
         <div class="form-row align-items-center">
-          <div class="col-md-1">
+          <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? 'col-md-1' : expandlabel">
             <label class="col-form-label col-form-label-sm ">DNA</label>
           </div>
           <div class="col-md-2 d-flex align-items-center">
             <ejs-checkbox #DNACheckbox (change)='checkboxEvent($event,"DNA")' [checked]="event.hasDNA"></ejs-checkbox>
           </div>
-          <div class="col-md-1">
+          <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? 'col-md-1' : expandlabel">
             <label class="col-form-label col-form-label-sm ">Frecuencia</label>
           </div>
           <div class="col-md-2 d-flex align-items-center">
             <ejs-checkbox #frequencyCheckbox style="margin-left: 20px" (change)='checkboxEvent($event,"frequency")' [checked]="event.hasFrecuencyEvents"></ejs-checkbox>
           </div>
-          <div class="col-md-1">
+          <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? 'col-md-1' : expandlabel">
             <label class="col-form-label col-form-label-sm ">Tensión</label>
           </div>
           <div class="col-md-2 d-flex align-items-center">
             <ejs-checkbox #voltageCheckbox (change)='checkboxEvent($event, "voltage")' [checked]="event.hasVoltageEvents"></ejs-checkbox>
           </div>
-          <div class="col-md-3 d-flex align-items-center pointer" (click)="redirectLinkManeuvers()">
-            <em class="sio-icon ico-agregar color-purple" style="font-size: 1.6rem;"></em>
-            <label class="col-form-label col-form-label-sm pointer" style="margin-left: 5px;" >Agregar Suceso</label>
+            <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? '' : 'button-display'" class="col-md-3 d-flex align-items-center pointer" (click)="redirectLinkManeuvers()">
+              <em  class="sio-icon ico-agregar color-purple" style="font-size: 1.6rem;"></em>
+              <label  class="col-form-label col-form-label-sm pointer" style="margin-left: 5px;" >Agregar Suceso</label>
           </div>
         </div>
       </div>
