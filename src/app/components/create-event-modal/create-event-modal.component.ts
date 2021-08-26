@@ -69,6 +69,7 @@ export class CreateEventModalComponent implements OnInit {
   stateList: Array<any> = [];
   rolesList: Array<any> = [];
   elementCanoText: any;
+  expandlabel = 'col-md-2';
 
   constructor(private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
@@ -135,14 +136,18 @@ export class CreateEventModalComponent implements OnInit {
         this.event = JSON.parse(JSON.stringify(eventToEdit));
       }
       this.setStatus(idStatus);
-      this.typeCombo.defaultValue = 'Evento red de transporte'
-     
+      if(this.typeCombo.defaultValue == undefined){
+        this.typeCombo.defaultValue = 'Evento red de transporte'
+        this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
+      }
     }
     $(`#${modalId}`).modal('show');
   }
 
   /* istanbul ignore next */
   closeModal() {
+    this.typeCombo.defaultValue = undefined;
+    this.typeCombo.combobox.value = this.event.eventTypeId = "";
     this.modalClosed.emit(true);
   }
 
