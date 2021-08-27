@@ -526,7 +526,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
       case environment.actionOriginPanelIdConsignments:
         if (!isNullOrUndefined(actionError.action.flow)) {
           let consignmentGroupNumber = isNullOrUndefined(this.consignmentError.flowConsignmentGroup) ? '0' : this.consignmentError.flowConsignmentGroup.groupNumber;
-          let route = "/maneuverCore/maneuvers-edit/maneuvers/" + this.consignmentError.consecutive + "/" + actionError.action.flowId + "/" +
+          let route = "/maniobras/edicion/maneuvers/" + this.consignmentError.consecutive + "/" + actionError.action.flowId + "/" +
             consignmentGroupNumber + "/" + this.consignmentError.actualStatusId + "/" +
             this.datePipe.transform(actionError.action.flow.startDate, "MM-dd-yyyy");
           pageRoute = { "route": route, "name": actionError.action.flow.consecutive };
@@ -536,7 +536,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
         break;
       case environment.actionOriginPanelIdEvents:
         if (!isNullOrUndefined(actionError.action.flow)) {
-          pageRoute = { "route": "/maneuverCore/maneuvers-edit/event/" + actionError.action.flowId, "name": actionError.action.flow.consecutive };
+          pageRoute = { "route": "/maniobras/edicion/event/" + actionError.action.flowId, "name": actionError.action.flow.consecutive };
         } else {
           pageRoute = { "route": null, "name": "Histórico" };
         }

@@ -40,7 +40,7 @@ import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/
 import Utils from '../../utils/utils';
 import * as moment from 'moment';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
-
+import 'bootstrap';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -1671,7 +1671,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
-        const url = '/maneuverCore/maneuvers-edit/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
+        const url = '/maniobras/edicion/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
         window.open(url); 
         this.loadingScreenService.stopLoading();
       })
@@ -1685,7 +1685,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
  * @param data 
  */
   redirectLinkManeuvers(data,flow){
-    let url='/maneuverCore/maneuvers-edit/maneuvers/'+data.id+'/'+flow.flowId+'/'+data.flowConsignmentGroup.groupNumber+'/'+data.actualStatus.id+'/'+this.utils.convertDateMMddAAAATwo(this.date);
+    let url='/maniobras/edicion/maneuvers/'+data.id+'/'+flow.flowId+'/'+data.flowConsignmentGroup.groupNumber+'/'+data.actualStatus.id+'/'+this.utils.convertDateMMddAAAATwo(this.date);
     window.open(url, '_blank');
   }
 

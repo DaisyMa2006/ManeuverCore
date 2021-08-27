@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { Router} from '@angular/router';
 import { MatrixControllerService } from './db/controller/matrix.controller.service'
 import { AditionalFieldControllerService } from './db/controller/aditionalfield.controller.service'
@@ -44,7 +43,7 @@ export class AppComponent implements OnInit {
 
   private matrixUtil
 
-  constructor(private translate: TranslateService,
+  constructor(
     private router: Router,
     private matrixControllerService: MatrixControllerService,
     private typeValuesService: TypeValuesService,
@@ -60,8 +59,6 @@ export class AppComponent implements OnInit {
     private signalrRecelePIService: SignalrRecelePI,
     private indexedDbServiceEvent: IndexedDbServiceEvent,
   ) {
-
-    this.translate.setDefaultLang('es');
 
     this.matrixUtil = new matrixUtils();
   }

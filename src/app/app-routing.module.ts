@@ -5,25 +5,24 @@ import { EventsManeuversComponent } from './modules/events-maneuvers/events-mane
 import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
 import { APP_BASE_HREF } from '@angular/common';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
-import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
-import { EmptyComponent } from './shared/components/empty/empty.component';
+import { EmptyRouteComponent } from './empty-route/empty-route.component';
+import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuvers-edit.component';
 
 
 const routes: Routes = [
-  { path: '', component: EmptyComponent, pathMatch: 'full' },
-  { path: 'maneuvers', component: ManeuversComponent },
-  { path: 'events-maneuvers', component: EventsManeuversComponent },
-  { path: 'maneuvers-edit/:panel/:id', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:dashboard/:id', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
-  { path: 'typical-flows', component: TypicalFlowsComponent }, //borrar
+  { path: 'maniobras/tablero-control-ejecuciones', component: ManeuversComponent },
+  { path: 'maniobras/eventos-y-maniobras', component: EventsManeuversComponent },
+  { path: 'maniobras/edicion/:panel/:id', component: ManeuversEditComponent },
+   { path: 'maniobras/edicion/:panel/:id', component: ManeuversEditComponent },
+  { path: 'maniobras/edicion/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: 'maniobras/edicion/:panel/:dashboard/:id', component: ManeuversEditComponent },
+  { path: 'maniobras/edicion/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: 'maniobras/edicion/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
+ /* { path: 'typical-flows', component: TypicalFlowsComponent }, //borrar
   { path: 'dashboard', component: DashboardComponent },
-  { path: 'maneuvers', component: ManeuversComponent, data: { breadcrumb: 'maniobras' } },
-  { path: 'consignment-report', component: ConsignmentReportComponent },
-  { path: '**', redirectTo: '' }
+  { path: 'consignment-report', component: ConsignmentReportComponent },*/
+  { path: '**', component: EmptyRouteComponent }
 ];
 
 @NgModule({

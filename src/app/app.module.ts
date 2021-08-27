@@ -25,8 +25,6 @@ import { TabAllModule } from '@syncfusion/ej2-angular-navigations';
 import { TabModule } from '@syncfusion/ej2-angular-navigations';
 
 // Translation
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 /*********** Services ************/
 import { CustomRequestOptions } from './api/api';
@@ -108,13 +106,10 @@ import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { DateInputsModule } from '@progress/kendo-angular-dateinputs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AssetUrlPipe } from './asset-url.pipe';
-import 'jquery-ui-dist/jquery-ui';
-import 'bootstrap';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
 import {ManeuversDashboardComponent} from './components/dashboard/maneuvers/maneuvers.component';
 import { SectionTimesComponent } from './components/draganddrop/section-times/section-times.component';
 import { ConsignmentGroupGridComponent } from './components/draganddrop/consignment-group-grid/consignment-group-grid.component';
-import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
 import { DropdownlistComponent } from './components/dropdownlist/dropdownlist.component';
 import { ActionsDashboardComponent } from './components/dashboard/actions-dashboard/actions-dashboard.component';
 import {DragDropModule} from '@angular/cdk/drag-drop';
@@ -130,6 +125,7 @@ import { ModalCreateManeuversComponent } from './components/consignment-report/m
 import { AdditionalFieldsUnavailabilityComponent } from './components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { ModalActionsOperativesComponent } from './components/modal-actions-operatives/modal-actions-operatives.component';
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
+import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuvers-edit.component';
 
 @NgModule({
   declarations: [
@@ -216,15 +212,6 @@ import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
     MultiSelectModule,
     NumericTextBoxModule,
     TextBoxModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: (http: HttpClient) => {
-          return new TranslateHttpLoader(http);
-        },
-        deps: [HttpClient]
-      }
-    }),
     GridModule,
     GridAllModule,
     PagerModule, 
@@ -253,6 +240,11 @@ import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
   ],
   providers: [
     { provide: RequestOptions, useClass: CustomRequestOptions },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: LoadingScreenInterceptor,
+      multi: true
+    },
     LocalStorageService,
     AuthenticationService,
     GeneralService,

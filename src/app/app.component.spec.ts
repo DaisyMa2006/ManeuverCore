@@ -5,7 +5,6 @@ import { AppComponent } from './app.component';
 import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AssetUrlPipe } from './asset-url.pipe';
-import { TranslateService } from '@ngx-translate/core';
 import { MatrixControllerService } from './db/controller/matrix.controller.service';
 import { TypeValuesService } from './api/services/sio/type-values.service';
 import { LocalStorageService } from './api/services/local-storage.service';
@@ -46,7 +45,6 @@ describe('AppComponent', () => {
         AssetUrlPipe
       ],
       providers: [
-        {provide: TranslateService,useClass:TranslateServiceHub},
         {provide: MatrixControllerService,useClass:MatrixControllerServiceMock},
         {provide: TypeValuesService,useClass:TypeValuesServiceMock},     
         {provide: LocalStorageService,useClass:LocalStorageServiceMock},     
