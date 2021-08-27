@@ -55,6 +55,7 @@ import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import { FiltersZoneModel } from 'src/app/model/filters-zone.model';
+import { ElementsComponent } from '@components/elements/elements.component';
 
 declare var require: any;
 var $ = require('jquery');
@@ -140,8 +141,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @ViewChild(DraggableContentEditComponent) $contentEditFuntions: DraggableContentEditComponent;
   @ViewChildren(DraggableContentEditComponent) public $content: QueryList<DraggableContentEditComponent>;
   @ViewChildren(DraggableElementsEditComponent) private $elements: QueryList<DraggableElementsEditComponent>;
+  
   @ViewChild('sidebar') sidebar: SidebarComponent;
+  @ViewChild('modalElementos') public modalElementos: ElementsComponent;
 
+  
   private utils: any;
   createUtils: any;
   private editUtils: any;
@@ -1901,5 +1905,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  showModalElementos() {
+    this.modalElementos.showModalElementos();
   }
 }

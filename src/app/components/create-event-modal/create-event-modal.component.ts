@@ -16,6 +16,7 @@ import { CheckBoxComponent } from '@syncfusion/ej2-angular-buttons';
 import { isNullOrUndefined } from 'util';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { ElementsComponent } from '@components/elements/elements.component';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 @Component({
@@ -50,6 +51,7 @@ export class CreateEventModalComponent implements OnInit {
   @ViewChild('frequencyCheckbox') frequencyCheckbox: CheckBoxComponent;
   @ViewChild('voltageCheckbox') voltageCheckbox: CheckBoxComponent;
   @ViewChild('stateCombo') stateCombo: ComboboxComponent;
+  @ViewChild('modalElementos') public modalElementos: ElementsComponent;
 
   elementsAsociated = []
   typesList: Array<any> = [];
@@ -375,5 +377,9 @@ export class CreateEventModalComponent implements OnInit {
         })
         .catch(error => this.callAfterCatch(error));
     }
+  }
+
+  showModalElementos() {
+    this.modalElementos.showModalElementos();
   }
 }
