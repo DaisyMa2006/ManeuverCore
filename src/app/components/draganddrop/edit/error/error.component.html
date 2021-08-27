@@ -15,7 +15,7 @@
             <span *ngIf="action.errorData.errorInDB"><br/>
               <strong>Panel de origen:</strong>(
               <span *ngIf="action.errorData.route != 'Control voltaje' && action.errorData.route != 'Control voltaje' && action.errorData.route != null">
-                <a target="_blank" routerLink="/maneuvers-edit/{{action.errorData.route}}">{{action.errorData.flowConsecutive}}</a>
+                <a target="_blank" routerLink="/maniobras/edicion/{{action.errorData.route}}">{{action.errorData.flowConsecutive}}</a>
               </span>
               <span *ngIf="action.errorData.route == 'Control voltaje'">
                 <a target="_blank" >Voltaje</a>

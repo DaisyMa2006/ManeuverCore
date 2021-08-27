@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef } from '@angular/core';
+import { Component, NgZone, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -172,7 +172,8 @@ export class EventsManeuversComponent implements OnInit {
     private router: Router,
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
-    @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
+    private ngZone: NgZone,
+    @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef){
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
@@ -739,7 +740,10 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0,50) :  data.elementName : '';
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
-        this.router.navigate(['/maneuvers-edit/event/' + flow.id]);
+        debugger
+        this.ngZone.run(() => {
+          this.router.navigateByUrl('/maniobras/edicion/event/' + flow.id);
+        });
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));

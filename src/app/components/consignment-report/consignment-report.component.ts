@@ -427,7 +427,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   }
 
   redirectTo(dataConsignment, flow) {
-    const openLink = "/maneuverCore/maneuvers-edit/maneuvers/" + dataConsignment.id + "/" + flow.flowId + "/" + dataConsignment.flowConsignmentGroup.groupNumber + "/" + dataConsignment.actualStatus.id + "/" + this.utils.convertDateMMddAAAATwo(this.dateConsult);
+    const openLink = "/maniobras/edicion/maneuvers/" + dataConsignment.id + "/" + flow.flowId + "/" + dataConsignment.flowConsignmentGroup.groupNumber + "/" + dataConsignment.actualStatus.id + "/" + this.utils.convertDateMMddAAAATwo(this.dateConsult);
     window.open(openLink, '_blank');
   }
 

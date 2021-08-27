@@ -31,12 +31,12 @@ export class ModalFlowsComponent implements OnInit {
     switch (this.panel) {
       case 'maneuvers':{$("#modalFlows").modal('hide');
                         let date = this.utils.convertDateMMddAAAATwo(this.date);
-                        this.router.navigate(['/maneuvers-edit/maneuvers/' + this.data.id + '/' + data.flowId + '/' + this.data.flowConsignmentGroup.groupNumber + '/' + this.data.actualStatus.id + '/' + date]);
+                        this.router.navigate(['/maniobras/edicion/maneuvers/' + this.data.id + '/' + data.flowId + '/' + this.data.flowConsignmentGroup.groupNumber + '/' + this.data.actualStatus.id + '/' + date]);
                         break;
                       }
       case 'event':{        
                     $("#modalFlows").modal('hide');
-                    this.router.navigate(['/maneuvers-edit/event/' + data.flowId]);
+                    this.router.navigate(['/maniobras/edicion/event/' + data.flowId]);
                     break;
                   }
     

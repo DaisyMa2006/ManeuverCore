@@ -1297,10 +1297,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   redirectLink(url?) {
     if (isNullOrUndefined(url)) {
       if (this.typePanel == 'maneuvers' && this.panelDash == null) {
-        this.router.navigate(['/maneuvers']);
+        this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
       }
       if (this.typePanel == 'event' && this.panelDash == null) {
-        this.router.navigate(['/events-maneuvers']);
+        this.router.navigate(['/maniobras/eventos-y-maniobras']);
       }
       if (this.panelDash == 'dashboard') {
         this.router.navigate(['/dashboard']);

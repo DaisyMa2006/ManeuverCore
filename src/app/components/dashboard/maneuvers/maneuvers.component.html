@@ -54,13 +54,13 @@
         <div class="row m-0">
           <div class="px-2 d-block">
             <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && 
-              (flow.consignmentGroup != null && flow.consignmentGroup != undefined)" class="sio-a-primary" routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+              (flow.consignmentGroup != null && flow.consignmentGroup != undefined)" class="sio-a-primary" routerLink="/maniobras/edicion/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
-            <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && (flow.consignmentGroup == null || flow.consignmentGroup == undefined)" class="sio-a-primary" routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+            <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && (flow.consignmentGroup == null || flow.consignmentGroup == undefined)" class="sio-a-primary" routerLink="/maniobras/edicion/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
-            <a *ngIf="flow.eventId != null && flow.eventId != undefined" class="sio-a-primary" routerLink="/maneuvers-edit/event/dashboard/{{flow.id}}">
+            <a *ngIf="flow.eventId != null && flow.eventId != undefined" class="sio-a-primary" routerLink="/maniobras/edicion/event/dashboard/{{flow.id}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
           </div>
