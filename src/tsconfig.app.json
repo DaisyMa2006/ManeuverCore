@@ -17,10 +17,12 @@
   "files": [
     "main.ts",
     "polyfills.ts",
-    "main.single-spa.ts"
+    "main.single-spa.ts",
+    "../node_modules/@sio/utility-auth/index.ts"
   ],
   "include": [
-    "src/**/*.d.ts"
+    "src/**/*.d.ts",
+    "../node_modules/@sio/**/*.ts",
   ],
   "exclude": [
     "test.ts",

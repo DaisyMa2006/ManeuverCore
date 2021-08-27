@@ -44,7 +44,12 @@
               "node_modules/@syncfusion/ej2-navigations/styles/material.css",
               "node_modules/@syncfusion/ej2-popups/styles/material.css",
               "node_modules/@syncfusion/ej2-splitbuttons/styles/material.css",
-              "node_modules/@syncfusion/ej2-inputs/styles/material.css"
+              "node_modules/@syncfusion/ej2-inputs/styles/material.css",
+              "node_modules/@sio/utility-styleguide/sass/layout/_page.scss",
+              "node_modules/@sio/utility-styleguide/sass/globals/_typography.scss",
+              "node_modules/@sio/utility-styleguide/sass/globals/_colors.scss",
+              "node_modules/@sio/utility-styleguide/sass/sio-components.scss",
+              "node_modules/@sio/utility-styleguide/sass/sio-maneuvers-components.scss"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
@@ -54,10 +59,9 @@
               "node_modules/jquery-ui/ui/widget.js",
               "node_modules/jquery-ui/ui/widgets/mouse.js",
               "node_modules/jquery-ui/ui/widgets/sortable.js",
-              "node_modules/bootstrap/dist/js/bootstrap.js",
+            
               "node_modules/moment/min/moment.min.js"
             ],
-            "es5BrowserSupport": true,
             "customWebpackConfig": {
               "path": "extra-webpack.config.js",
               "libraryName": "Xm-Sio-Web",
@@ -198,8 +202,8 @@
               "node_modules/@syncfusion/ej2-inputs/styles/material.css"
             ],
             "scripts": [
-              "node_modules/jquery/dist/jquery.js",
               "node_modules/hammerjs/hammer.js",
+              "node_modules/jquery/dist/jquery.js",
               "node_modules/jquery-ui-dist/jquery-ui.js",
               "node_modules/popper.js/dist/umd/popper.js",
               "node_modules/jquery-ui/ui/scroll-parent.js",
@@ -207,10 +211,9 @@
               "node_modules/jquery-ui/ui/widget.js",
               "node_modules/jquery-ui/ui/widgets/mouse.js",
               "node_modules/jquery-ui/ui/widgets/sortable.js",
-              "node_modules/bootstrap/dist/js/bootstrap.js",
+             
               "node_modules/moment/min/moment.min.js"
-            ],
-            "es5BrowserSupport": true
+            ]
           },
           "configurations": {
             "production": {
