@@ -1535,8 +1535,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if (!isNullOrUndefined(fileSelect)) {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             subscribe((result) => {
-              if (!isNullOrUndefined(result)) {
-               
+              if (!isNullOrUndefined(result) && result.ok) { 
                 this.searchConsignments();
                 this.onFileRemove();
                 this.loadingScreenService.stopLoading();
@@ -1549,19 +1548,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
                   }
                 );
                 this.sioAlertService.alert(successalertModel);
-              }
+              }else{this.errorFileRecele();}
             },
               error => {
-                this.onFileRemove();
-                this.loadingScreenService.stopLoading();
-                const erroralertModel = new SioAlertModel(
-                  {
-                    type: "error",
-                    title: "",
-                    text: 'El archivo seleccionado no cumple con la estructura definida para RECELE'
-                  }
-                );
-                this.sioAlertService.alert(erroralertModel);
+                this.errorFileRecele();
               });
         }
         else {
@@ -1594,6 +1584,20 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     };
     reader.readAsBinaryString(file);
   }
+  
+  errorFileRecele() {
+    this.onFileRemove();
+    this.loadingScreenService.stopLoading();
+    const erroralertModel = new SioAlertModel(
+      {
+        type: "error",
+        title: "",
+        text: 'El archivo seleccionado no cumple con la estructura definida para RECELE'
+      }
+    );
+    this.sioAlertService.alert(erroralertModel);
+  }
+
   createPiFormulasEvent() {
     this.receleService.createPiFormulas()
       .then((data) => {

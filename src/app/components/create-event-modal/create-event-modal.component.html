@@ -3,7 +3,7 @@
   <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">{{title}}</h5>
+        <h5 class="modal-title">Nuevo Evento</h5>
         <span class="mt-1 sio-message-error">{{ messageError }}</span>
       </div>
       <div class="modal-body">
@@ -14,16 +14,28 @@
           </div>
           <div class="col-md-5">
             <label class="col-form-label col-form-label-sm ">Tipo *</label>
-            <combobox #typeCombo [data]="typesList" [text]="'Seleccione el Tipo'" [value]="'id'" [description]="'value'"
+            <combobox #typeCombo [data]="typesList" [text]="'Seleccione el Tipo'"  [value]="'id'" [description]="'value'"
               (valueChange)="onChangeType($event)"></combobox>
           </div>
           <div class="col-md-4">
-            <label class="col-form-label col-form-label-sm ">Estado</label>
-            <h2 class="subtitle mt-2">{{ eventStatusDescription.value }}</h2>
+            <label class="col-form-label col-form-label-sm ">Estado:</label>
+            <!-- <h2 class="subtitle mt-2">{{ eventStatusDescription.value }}</h2> -->
+            <!-- <label class="col-form-label col-form-label-sm " style="margin-left: 9px;">{{ eventStatusDescription.value }}</label> -->
+            <combobox #stateCombo [data]="statusEvent" [text]="'Seleccione estado'"  [value]="'id'" [description]="'value'"
+            (valueChange)="onChangeType($event)"></combobox>
           </div>
         </div>
+        <br/>
+        <div class="form-row">
+          <div class="col-12">
+            <label class="col-form-label col-form-label-sm ">Descripción</label>
+            <ejs-textbox #descriptionTexBox [multiline]='true' placeholder='Descripción' maxlength='200'
+              (input)='descriptionHandler($event)' [value]='event.description'></ejs-textbox>
+          </div>
+        </div>
+        <br/>
         <div class="form-row align-items-end">
-          <div class="col-md-7">
+          <div class="col-md-6">
             <label class="col-form-label col-form-label-sm ">Elemento</label>
             <combobox #elementsCombo [data]="allElements" [text]="'Seleccione'" [value]="'id'" [description]="'name'"
               (valueChange)="onChangeElement($event)"></combobox>
@@ -33,72 +45,65 @@
               (click)="showModal('allElementsModal',false)">Seleccionar elemento</button>
           </div>
           <div class="col-1">
-            <label class="col-form-label col-form-label-sm ">ZCNE</label>
-            <combobox #canoCombo [data]="dataCANO" [value]="'id'" [description]="'value'" [defaultValue]="elementCano" [enabled]="false"></combobox>
+            <label class="col-form-label col-form-label-sm " style="margin-left: 15px;">ZCNE: </label>
+              <label class="col-form-label col-form-label-sm " style="margin-left: 15px;" >{{ elementCanoText }}</label>
           </div>
         </div>
+        <br/>
         <div class="form-row">
-          <div class="col-7">
+          <div class="col-8">
             <label class="col-form-label col-form-label-sm ">Clasificación CND</label>
             <combobox [data]="classificationList" [text]="'Seleccione la causa'" [value]="'id'" [description]="'value'"
               (valueChange)="onChangeClassification($event)" #classificationCombo>
             </combobox>
           </div>
-          <div class="col-3">
+          <div class="col-2" style="text-align: center;">
             <label class="col-form-label col-form-label-sm ">Requiere analisis</label>
-            <h2 class="subtitle mt-1 ml-1">{{ dataAnalysis }}</h2>
+            <!-- <h2 class="subtitle mt-1 ml-1">{{ dataAnalysis }}</h2> -->
+            <label class="col-form-label col-form-label-sm " style="margin-top: 3%;">{{ dataAnalysis }}</label>
           </div>
         </div>
+        <br/>
         <div class="form-row">
-          <div class="col-md-7">
+          <div class="col-md-6">
             <label class="col-form-label col-form-label-sm ">Categoria</label>
             <combobox #categoryCombo [data]="eventCategories" [text]="'Seleccione el estado actual'"
               (valueChange)="onChangeCategory($event)" [value]="'id'" [description]="'value'"></combobox>
           </div>
-          <div class="col-md-5">
+          <div class="col-md-6">
             <label class="col-form-label col-form-label-sm ">Causa detallada</label>
             <combobox #detailedCauseCombo [data]="detailedCausesByCategory" [text]="'Seleccione el estado actual'" [value]="'id'"
               [description]="'value'" (valueChange)="onChangeCause($event)" #causeCombo></combobox>
           </div>
         </div>
+        <br/>
         <div class="form-row align-items-center">
-          <div class="col-md-2">
+          <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? 'col-md-1' : expandlabel">
             <label class="col-form-label col-form-label-sm ">DNA</label>
           </div>
-          <div class="col-md-9 d-flex align-items-center">
+          <div class="col-md-2 d-flex align-items-center">
             <ejs-checkbox #DNACheckbox (change)='checkboxEvent($event,"DNA")' [checked]="event.hasDNA"></ejs-checkbox>
-            <em class="sio-icon ico-agregar color-purple" style="font-size: 1.6rem;"></em>
-            <label class="col-form-label col-form-label-sm ">Agregar DNA</label>
           </div>
-        </div>
-        <div class="form-row align-items-center">
-          <div class="col-md-2">
+          <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? 'col-md-1' : expandlabel">
             <label class="col-form-label col-form-label-sm ">Frecuencia</label>
           </div>
-          <div class="col-md-9 d-flex align-items-center">
-            <ejs-checkbox #frequencyCheckbox (change)='checkboxEvent($event,"frequency")' [checked]="event.hasFrecuencyEvents"></ejs-checkbox>
-            <em class="sio-icon ico-agregar color-purple" style="font-size: 1.6rem;"></em>
-            <label class="col-form-label col-form-label-sm ">Agregar evento de frecuencia</label>
+          <div class="col-md-2 d-flex align-items-center">
+            <ejs-checkbox #frequencyCheckbox style="margin-left: 20px" (change)='checkboxEvent($event,"frequency")' [checked]="event.hasFrecuencyEvents"></ejs-checkbox>
           </div>
-        </div>
-        <div class="form-row align-items-center">
-          <div class="col-md-2">
-            <label class="col-form-label col-form-label-sm ">Volatje</label>
+          <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? 'col-md-1' : expandlabel">
+            <label class="col-form-label col-form-label-sm ">Tensión</label>
           </div>
-          <div class="col-md-9 d-flex align-items-center">
+          <div class="col-md-2 d-flex align-items-center">
             <ejs-checkbox #voltageCheckbox (change)='checkboxEvent($event, "voltage")' [checked]="event.hasVoltageEvents"></ejs-checkbox>
-            <em class="sio-icon ico-agregar color-purple" style="font-size: 1.6rem;"></em>
-            <label class="col-form-label col-form-label-sm ">Agregar evento de voltaje</label>
           </div>
-        </div>
-        <div class="form-row">
-          <div class="col-12">
-            <label class="col-form-label col-form-label-sm ">Descripción</label>
-            <ejs-textbox #descriptionTexBox [multiline]='true' placeholder='Descripción' maxlength='200'
-              (input)='descriptionHandler($event)' [value]='event.description'></ejs-textbox>
+            <div [ngClass]="event.hasDNA || event.hasFrecuencyEvents || event.hasVoltageEvents ? '' : 'button-display'" class="col-md-3 d-flex align-items-center pointer" (click)="redirectLinkManeuvers()">
+              <em  class="sio-icon ico-agregar color-purple" style="font-size: 1.6rem;"></em>
+              <label  class="col-form-label col-form-label-sm pointer" style="margin-left: 5px;" >Agregar Suceso</label>
           </div>
         </div>
       </div>
+      <br/>
+      <br/>
       <div class="modal-footer">
         <button type="button" class="btn sio-btn-secondary" (click)="closeModal()" data-dismiss="modal">Cancelar</button>
         <button type="button" (click)="validateEvent()" class="btn sio-btn-primary" [disabled]="blockButtonSave">Guardar</button>

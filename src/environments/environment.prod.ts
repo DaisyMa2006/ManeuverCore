@@ -2,6 +2,7 @@ export const environment = {
   production: true,
   base_host: 'https://apps07-sio-back-maneuver-core-prd.azurewebsites.net/',
   base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prd.azurewebsites.net/', 
+  base_hostweb: 'https://apps12-sio-web-login-prd.azurewebsites.net/',
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
@@ -561,6 +562,11 @@ export const environment = {
     {id:'856f1c06-97ab-4379-82a0-3548aefc0516', value:'Reporte DNA', description:'Reporte DNA'},
     {id:'d6aaa7ed-948f-4c77-b7ad-142bdbab2e02', value:'Reporte frecuencias', description:'Reporte frecuencias'},
     {id:'e1899840-00b9-43e0-b2b1-4940ceb48a40', value:'Reporte tensión', description:'Reporte tensión'}
+  ],
+
+  typesNewEvent: [
+    {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
+    {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
   ],
 
   yesNotList: [
