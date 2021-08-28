@@ -65,7 +65,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-      this.validated = this.auth.objectPermissions();
+    this.validated = this.auth.objectPermissions();
   }
 
   ngAfterViewInit() {
@@ -99,7 +99,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
   refreshGridTypicalTypes() {
     this.typicalFlowsByElement = [];
-    if(!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) {this.gridTypicalFlowTypes.refresh()}
+    if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
     // Get Actual Typicals of Element Selected
     this.typicalFlowService.getTypicalFlowByElementId(this.selectedEventsElements[0].id)
       .then((data) => {
@@ -134,7 +134,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
           this.typicalFlowsByElement.push(typicalFlowElement);
         });
-        if(!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) {this.gridTypicalFlowTypes.refresh()}
+        if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -190,7 +190,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
     this.typicalFlowService.saveTypicalFlow(this.typicalFlowSave)
       .then((flow) => {
-        this.router.navigate(['/maniobras/edicion/typicalsFlows/' + data.typicalFlowTypeId + '/' + flow.id + '/' + data.elementId]);
+        this.router.navigate(['/maniobras/typicalsFlows/' + data.typicalFlowTypeId + '/' + flow.id + '/' + data.elementId]);
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
