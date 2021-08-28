@@ -13,15 +13,15 @@ import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuv
 const routes: Routes = [
   { path: 'maniobras/tablero-control-ejecuciones', component: ManeuversComponent },
   { path: 'maniobras/eventos-y-maniobras', component: EventsManeuversComponent },
-  { path: 'maniobras/edicion/:panel/:id', component: ManeuversEditComponent },
-   { path: 'maniobras/edicion/:panel/:id', component: ManeuversEditComponent },
-  { path: 'maniobras/edicion/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maniobras/edicion/:panel/:dashboard/:id', component: ManeuversEditComponent },
-  { path: 'maniobras/edicion/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maniobras/edicion/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
- /* { path: 'typical-flows', component: TypicalFlowsComponent }, //borrar
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'consignment-report', component: ConsignmentReportComponent },*/
+  { path: 'maniobras/:panel/:id', component: ManeuversEditComponent },
+  { path: 'maniobras/:panel/:id', component: ManeuversEditComponent },
+  { path: 'maniobras/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: 'maniobras/:panel/:dashboard/:id', component: ManeuversEditComponent },
+  { path: 'maniobras/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: 'maniobras/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
+  { path: 'maniobras/tipicas', component: TypicalFlowsComponent }, // TODO: Validar por que se debe borrar
+  { path: 'maniobras/dashboard', component: DashboardComponent },
+  { path: 'maniobras/detalle-consignaciones', component: ConsignmentReportComponent },
   { path: '**', component: EmptyRouteComponent }
 ];
 
@@ -30,6 +30,6 @@ const routes: Routes = [
   exports: [RouterModule],
   providers: [
     { provide: APP_BASE_HREF, useValue: '/' },
-  ], 
+  ],
 })
 export class AppRoutingModule { }
