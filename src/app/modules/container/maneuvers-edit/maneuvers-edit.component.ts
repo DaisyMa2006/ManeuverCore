@@ -1303,7 +1303,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.router.navigate(['/maniobras/eventos-y-maniobras']);
       }
       if (this.panelDash == 'dashboard') {
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/maniobras/dashboard']);
       }
       if (this.typePanel == 'typicalsFlows' && this.panelDash == null) {
         this.router.navigate(['/maniobras/tipicas']);
