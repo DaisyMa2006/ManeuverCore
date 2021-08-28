@@ -18,6 +18,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { DatePipe } from '@angular/common';
 import { SignalRService } from 'src/app/events/signalr.service';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -42,7 +43,7 @@ describe('ConsignmentReportComponent', () => {
       ],
       providers: [
         ManeuversService,
-        AuthenticationService,
+        { provide: AuthenticationService, useClass: AuthenticationMock },
         DatePipe,
         SignalRService,
         SignalrRecelePI,
