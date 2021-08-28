@@ -175,10 +175,10 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
       this.consigmentsFilter.ScheduledStartDate = flow.startDate;
       let group = (flow.consignmentGroup != null ? flow.consignmentGroup.groupNumber : 0).toString();
 
-      this.router.navigate(['/maniobras/edicion/maneuvers/dashboard/' + flow.consignmentId + '/' + flow.id + '/' +
+      this.router.navigate(['/maniobras/maneuvers/dashboard/' + flow.consignmentId + '/' + flow.id + '/' +
         group + '/' + 'A' + '/' + this.datePipe.transform(flow.startDate, 'yyyy-MM-dd')]);
     } else {
-      this.router.navigate(['/maniobras/edicion/events/dashboard/' + flow.id]);
+      this.router.navigate(['/maniobras/events/dashboard/' + flow.id]);
     }
   }
 

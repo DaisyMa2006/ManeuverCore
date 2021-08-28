@@ -271,7 +271,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     // Tiempo real para cambios de estados de las maniobras y eliminación
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
 
-    this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
+    //    this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
     this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
 
@@ -1535,7 +1535,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if (!isNullOrUndefined(fileSelect)) {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             subscribe((result) => {
-              if (!isNullOrUndefined(result) && result.ok) { 
+              if (!isNullOrUndefined(result) && result.ok) {
                 this.searchConsignments();
                 this.onFileRemove();
                 this.loadingScreenService.stopLoading();
@@ -1548,7 +1548,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
                   }
                 );
                 this.sioAlertService.alert(successalertModel);
-              }else{this.errorFileRecele();}
+              } else { this.errorFileRecele(); }
             },
               error => {
                 this.errorFileRecele();
@@ -1584,7 +1584,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     };
     reader.readAsBinaryString(file);
   }
-  
+
   errorFileRecele() {
     this.onFileRemove();
     this.loadingScreenService.stopLoading();
@@ -1675,8 +1675,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
-        const url = '/maniobras/edicion/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
-        window.open(url); 
+        const url = '/maniobras/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
+        window.open(url);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1684,12 +1684,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.loadingScreenService.stopLoading();
       });
   }
-/**
- * redirecciona a flujos de maniobras en nueva pestaña
- * @param data 
- */
-  redirectLinkManeuvers(data,flow){
-    let url='/maniobras/edicion/maneuvers/'+data.id+'/'+flow.flowId+'/'+data.flowConsignmentGroup.groupNumber+'/'+data.actualStatus.id+'/'+this.utils.convertDateMMddAAAATwo(this.date);
+  /**
+   * redirecciona a flujos de maniobras en nueva pestaña
+   * @param data 
+   */
+  redirectLinkManeuvers(data, flow) {
+    let url = '/maniobras/maneuvers/' + data.id + '/' + flow.flowId + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
     window.open(url, '_blank');
   }
 

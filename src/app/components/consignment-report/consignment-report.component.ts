@@ -166,9 +166,9 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
       this.signalRService.broadCastListener('ConsignmentFlowUpdatedReport', this.editedFromFlow, this);
     }, 3000);
 
-    this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
+    //this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
-    this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
+    //this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
   }
 
   updateDataFlowConsignment(consignmentPosition, flows) {
@@ -208,7 +208,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.dataGridReport = [...this.dataGridReport];
   }
 
-  
+
   /**
    * Se actualiza data desde los flujos de maniobra
    * @param consignmentSend 
@@ -427,7 +427,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   }
 
   redirectTo(dataConsignment, flow) {
-    const openLink = "/maniobras/edicion/maneuvers/" + dataConsignment.id + "/" + flow.flowId + "/" + dataConsignment.flowConsignmentGroup.groupNumber + "/" + dataConsignment.actualStatus.id + "/" + this.utils.convertDateMMddAAAATwo(this.dateConsult);
+    const openLink = "/maniobras/maneuvers/" + dataConsignment.id + "/" + flow.flowId + "/" + dataConsignment.flowConsignmentGroup.groupNumber + "/" + dataConsignment.actualStatus.id + "/" + this.utils.convertDateMMddAAAATwo(this.dateConsult);
     window.open(openLink, '_blank');
   }
 

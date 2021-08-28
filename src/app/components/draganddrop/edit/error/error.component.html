@@ -3,37 +3,49 @@
     <div [ngSwitch]="typeError">
       <div *ngSwitchCase="'1'">
         <div *ngIf="typePanel == 'typicalsFlows'; else errorManeuvers">
-          <span *ngIf="!action.errorData.errorInDB"><strong>Número acción:</strong>{{action.errorData.numberAction}}<br /></span>
+          <span *ngIf="!action.errorData.errorInDB"><strong>Número
+              acción:</strong>{{action.errorData.numberAction}}<br /></span>
           <strong>{{action.errorData.matrixTransitionName}}: </strong>{{action.errorData.matrixNumber}}
         </div>
         <ng-template #errorManeuvers>
-          <span *ngIf="!action.errorData.errorInDB"><strong>Número acción:</strong>{{action.errorData.numberAction}}<br /></span>
-          <span *ngIf="action.errorData.errorInDB"><strong>P:&nbsp;</strong>{{action.errorData.scheduledDate | date: 'dd/MM/yyyy HH:mm'}}
-            <span *ngIf="action.errorData.instruction != null"><strong>&nbsp;&nbsp;I:&nbsp;</strong>{{action.errorData.instruction  | date: 'dd/MM/yyyy HH:mm'}}</span><span *ngIf="action.errorData.ocurrence != null"><strong>&nbsp;&nbsp;O:&nbsp;</strong>{{action.errorData.ocurrence | date: 'dd/MM/yyyy HH:mm'}}</span><br /></span>
-          <span *ngIf="action.errorData.errorInDB"><strong>Acción:</strong>{{action.errorData.transition}} <br /> </span>
-          <strong>Estado acción:</strong>{{action.errorData.status}} 
-            <span *ngIf="action.errorData.errorInDB"><br/>
-              <strong>Panel de origen:</strong>(
-              <span *ngIf="action.errorData.route != 'Control voltaje' && action.errorData.route != 'Control voltaje' && action.errorData.route != null">
-                <a target="_blank" routerLink="/maniobras/edicion/{{action.errorData.route}}">{{action.errorData.flowConsecutive}}</a>
-              </span>
-              <span *ngIf="action.errorData.route == 'Control voltaje'">
-                <a target="_blank" >Voltaje</a>
-              </span>
-              <span *ngIf="action.errorData.route == 'Histórico'">
-                <a routerLink="/maneuvers-actions/" target="_blank" >Histórico</a>
-              </span>
-              ) 
+          <span *ngIf="!action.errorData.errorInDB"><strong>Número
+              acción:</strong>{{action.errorData.numberAction}}<br /></span>
+          <span *ngIf="action.errorData.errorInDB"><strong>P:&nbsp;</strong>{{action.errorData.scheduledDate | date:
+            'dd/MM/yyyy HH:mm'}}
+            <span
+              *ngIf="action.errorData.instruction != null"><strong>&nbsp;&nbsp;I:&nbsp;</strong>{{action.errorData.instruction
+              | date: 'dd/MM/yyyy HH:mm'}}</span><span
+              *ngIf="action.errorData.ocurrence != null"><strong>&nbsp;&nbsp;O:&nbsp;</strong>{{action.errorData.ocurrence
+              | date: 'dd/MM/yyyy HH:mm'}}</span><br /></span>
+          <span *ngIf="action.errorData.errorInDB"><strong>Acción:</strong>{{action.errorData.transition}} <br />
+          </span>
+          <strong>Estado acción:</strong>{{action.errorData.status}}
+          <span *ngIf="action.errorData.errorInDB"><br />
+            <strong>Panel de origen:</strong>(
+            <span
+              *ngIf="action.errorData.route != 'Control voltaje' && action.errorData.route != 'Control voltaje' && action.errorData.route != null">
+              <a target="_blank"
+                routerLink="/maniobras/{{action.errorData.route}}">{{action.errorData.flowConsecutive}}</a>
             </span>
-            <br /> <strong>{{action.errorData.matrixTransitionName}}: </strong>{{action.errorData.matrixNumber}}
+            <span *ngIf="action.errorData.route == 'Control voltaje'">
+              <a target="_blank">Voltaje</a>
+            </span>
+            <span *ngIf="action.errorData.route == 'Histórico'">
+              <a routerLink="/maneuvers-actions/" target="_blank">Histórico</a>
+            </span>
+            )
+          </span>
+          <br /> <strong>{{action.errorData.matrixTransitionName}}: </strong>{{action.errorData.matrixNumber}}
         </ng-template>
       </div>
       <div *ngSwitchCase="'2'">
         <span>Las fechas fueron cambiadas por el CND</span>
       </div>
       <div *ngSwitchCase="'3'">
-        <span *ngIf="messageIsTrue != null && messageIsTrue != '' && messageIsTrue != undefined">{{messageIsTrue}}</span>
-        <span *ngIf="messageIsTrue == null || messageIsTrue == '' || messageIsTrue == undefined">La acción no está completamente diligenciada</span>
+        <span
+          *ngIf="messageIsTrue != null && messageIsTrue != '' && messageIsTrue != undefined">{{messageIsTrue}}</span>
+        <span *ngIf="messageIsTrue == null || messageIsTrue == '' || messageIsTrue == undefined">La acción no está
+          completamente diligenciada</span>
       </div>
       <div *ngSwitchCase="'4'">
         <span>La hora programada es menor a la hora anterior</span>
@@ -42,7 +54,7 @@
         <span>La secuencia no presenta errores.</span>
       </div>
     </div>
-</ng-template>
+  </ng-template>
   <div class="circle" [ngClass]="circleColor" id="errorCircle{{action.index}}">
     <span *ngIf="action.deleted != true">{{action.index + 1 }}</span>
   </div>
