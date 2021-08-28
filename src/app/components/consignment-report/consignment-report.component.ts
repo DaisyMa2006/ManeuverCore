@@ -311,7 +311,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   }
   redirectLink() {
     if (this.typePanel == 'maneuvers' && isNullOrUndefined(this.purl)) {
-      this.router.navigate(['/maneuvers']);
+      this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
     } else {
       this.router.navigate([this.purl]);
     }

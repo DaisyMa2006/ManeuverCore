@@ -1190,7 +1190,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.sioAlertService.alert(alertquestion).then(result => {
         if (result.value) {
           if (!isNullOrUndefined(url)) {
-            this.router.navigateByUrl("/consignment-report", { state: url });
+            this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
           }
           else
             this.redirectLink(url);
@@ -1198,7 +1198,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       })
     } else {
       if (!isNullOrUndefined(url)) {
-        this.router.navigateByUrl("/consignment-report", { state: url });
+        this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
       }
       else
         this.redirectLink(url);

@@ -457,7 +457,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         purl: encodeURIComponent(this.prevUrl),
         dateConsult: this.dateFilter,
       };
-      this.router.navigateByUrl('/consignment-report', {
+      this.router.navigateByUrl('/maniobras/detalle-consignaciones', {
         state: getObjectData,
       });
     }

@@ -512,7 +512,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   async openconsignmentReportModal(data) {
     let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dateConsult: this.consigmentsFilter };
-    this.router.navigateByUrl("/consignment-report", { state: getObjectData });
+    this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: getObjectData });
   }
 
   openCalendarStartRealDate(data: any) {

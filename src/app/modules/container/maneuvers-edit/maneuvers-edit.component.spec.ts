@@ -379,27 +379,27 @@ describe('ManeuversEditComponent', () => {
     component.typePanel = 'maneuvers';
     component.panelDash = null;
     component.redirectLink(null);
-    expect(router.navigate).toHaveBeenCalledWith(['/maneuvers']);
+    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/tablero-control-ejecucionesobras']);
   });
 
   it('should redirect event to link', () => {
     component.typePanel = 'event';
     component.panelDash = null;
     component.redirectLink(null);
-    expect(router.navigate).toHaveBeenCalledWith(['/events-maneuvers']);
+    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/eventos-y-maniobras']);
   });
 
   it('should redirect dashboard to link', () => {
     component.panelDash = 'dashboard';
     component.redirectLink(null);
-    expect(router.navigate).toHaveBeenCalledWith(['/dashboard']);
+    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/dashboard']);
   });
 
   it('should redirect typicalsFlows to link', () => {
     component.typePanel = 'typicalsFlows';
     component.panelDash = null;
     component.redirectLink(null);
-    expect(router.navigate).toHaveBeenCalledWith(['//maniobras/tipicas']);
+    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/tipicas']);
   });
 
   it('should init userEditingFlow', () => {
@@ -677,7 +677,7 @@ describe('ManeuversEditComponent', () => {
 
   it('should test event of button', () => {
     component.compareChangesForm = () => { return true }
-    let url = ['/consignment-report/maneuvers/', [{ consecutive: '1' }], '', '', ''];
+    let url = ['/maniobras/detalle-consignaciones/maneuvers/', [{ consecutive: '1' }], '', '', ''];
     component.buttonReturnBoardControl(true, url);
     expect(component).toBeTruthy();
   });
