@@ -143,11 +143,11 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         environment.permissions.MANEUVER_VER_CONSIGNACIONES_ASOCIADAS
       )
     ) {
-      this.childtemplateStartDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
-      this.childtemplateEndDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
-      this.childtemplateStartDate.elementRef.nativeElement.propName =
+      if (this.childtemplateStartDate != undefined) this.childtemplateStartDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
+      if (this.childtemplateEndDate != undefined) this.childtemplateEndDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
+      if (this.childtemplateStartDate != undefined) this.childtemplateStartDate.elementRef.nativeElement.propName =
         'template';
-      this.childtemplateEndDate.elementRef.nativeElement.propName = 'template';
+      if (this.childtemplateEndDate != undefined) this.childtemplateEndDate.elementRef.nativeElement.propName = 'template';
     }
   }
   loadGridInCreate() {
