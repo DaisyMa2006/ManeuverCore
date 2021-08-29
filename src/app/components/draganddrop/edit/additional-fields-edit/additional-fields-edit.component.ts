@@ -250,8 +250,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   setTextField(action) {
     let textValue;
-    this.textFields.forEach(item => {
-      let value = this.convertString.lowerCaseFirstLetter(item.fieldName)
+    this.textFields.forEach(item => {      
+      let value = this.convertString.lowerCaseFirstLetter(item.fieldName);
       if (item.label != environment.type_values.numeroRadicado.description) {
         textValue = item.label != environment.type_values.cneZone.description ? action[value] : !action[value] ? 'No' : 'Si';
         this.textFieldsList.push([item, textValue]);
@@ -290,7 +290,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 }));
           }
         })
-
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
         .forEach(itemList => {
           let valueList = this.action['espName'];
@@ -346,7 +345,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     });
   }
 
-  updateDataConsignment(action) {
+  updateDataConsignment(action) {    
     let ConsignmentList = this.GroupConsignmentList.filter(consignment => consignment.element == action.elementId);
     let position = this.actionList[3].findIndex(item => item[1].toLowerCase() == environment.type_values.associateConsignment.description.toLowerCase());
     if (position != -1) {
@@ -487,6 +486,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
     else
       action = this.additionalFieldsUtils.clearFieldsInActionTypicalFlows(action);
+    
     this.actions = this.additionalFieldsUtils.equipoCausante(this.actions, this.allElements)
 
     this.aditionalFieldControllerService.index().
@@ -669,21 +669,23 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
 
     let element = document.getElementById(`${id}${position}`)
-    let comboboxDOM = isNullOrUndefined(element) ? null : element.textContent
-    this.$combobox.forEach(combobox => {
-      if (!isNullOrUndefined(combobox.data)) {
-        let found = combobox.data.findIndex(item => item.description == comboboxDOM);
-        if (combobox.combobox.element.textContent == comboboxDOM && found != -1) {
-          if (!isNullOrUndefined(value)) {
-            let valueToSet = combobox.data.find(item => item.id == value)
-            combobox.combobox.text = valueToSet.description
-          }
-          else {
-            combobox.clean();
+    let comboboxDOM = isNullOrUndefined(element) ? null : element.textContent;
+    if (this.$combobox != undefined) {
+      this.$combobox.forEach(combobox => {
+        if (!isNullOrUndefined(combobox.data)) {
+          let found = combobox.data.findIndex(item => item.description == comboboxDOM);
+          if (combobox.combobox.element.textContent == comboboxDOM && found != -1) {
+            if (!isNullOrUndefined(value)) {
+              let valueToSet = combobox.data.find(item => item.id == value)
+              combobox.combobox.text = valueToSet.description
+            }
+            else {
+              combobox.clean();
+            }
           }
         }
-      }
-    });
+      });
+    }
   }
 
   //se guardan los valores de los campos adicionales en cada acción para ser persistida en base de datos (valueChangeNumber(), valueChangeDate(), valueChangeText(), valueChangeList())
@@ -738,8 +740,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.action = this.additionalFieldsUtils.removeEspInAction(this.action);
     let cause = isNullOrUndefined(event.itemData) ? null : event.itemData
     if (!isNullOrUndefined(cause) && this.typePanel != "typicalsFlows") { this.isForceCause(cause.id); }
-    this.list.filter(item => item.label == label)
-      .forEach(field => {
+    
+    var filterData = this.list.filter(item => item.label == label);
+    if (filterData != undefined) {
+      filterData.forEach(field => {
         switch (label) {
           case environment.type_values.associateConsignment.description:
             let value = !isNullOrUndefined(event.itemData) ? event.itemData.description : null
@@ -809,6 +813,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             break;
         }
       });
+    }
     if (label == environment.subSystemField) {
       this.action.subSystemUnavailableAction = event.itemData.value;
     }
@@ -857,6 +862,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.action = this.typePanel != "typicalsFlows" ? this.additionalFieldsUtils.clearFieldsInAction(this.action, false) : this.additionalFieldsUtils.clearFieldsInActionTypicalFlows(this.action, false);
       this.clearValue(this.action.position, "Causadetallada")
     }
+
     let disabledOriginInput;
     let disabledNewAvailability;
     this.listFields = []

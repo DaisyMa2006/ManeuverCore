@@ -24,6 +24,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
+import additionalFieldsUtils from '@utils/template/additionalFieldsUtils';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
@@ -189,7 +190,7 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.GroupConsignmentList).toEqual(component.GroupConsignmentList)
   })
 
-  it('should set consignmentGroup event panel', () => {
+ it('should set consignmentGroup event panel', () => {
     component.consignmentsList = consignmentListMock;
     component.GroupConsignmentList = [];
     component.panel = 'events';
@@ -285,11 +286,12 @@ describe('AdditionalFieldsEditComponent', () => {
   it('should update data of consignment', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
-    component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Lin0742", maintenanceOrigin: "Normal"}]
-    component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.list = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.additionalFieldsUtils = new additionalFieldsUtils();
+    component.GroupConsignmentList = [{ id: "C0097843", description: "C0097843", value: "C0097843", element: "Lin0742", maintenanceOrigin: "Normal" }]
+    component.dateFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     component.numberFields = [];
     component.setNumberField(component.action);
     component.setTextField(component.action);
@@ -305,10 +307,10 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0742", maintenanceOrigin: "Normal"}]
-    component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.list = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.dateFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     component.numberFields = [];
     component.setNumberField(component.action);
     component.setTextField(component.action);
@@ -504,14 +506,15 @@ describe('AdditionalFieldsEditComponent', () => {
   });
 
   it('should set error when setListField method return catch', () => {
-    additionalFieldService = TestBed.get(AditionalFieldControllerService); 
-    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
-    spyOn(additionalFieldService,'index').and.returnValue(Promise.reject({status: 500}));
+    spyOn((<any>component).sioAlertService, 'alert').and.returnValue(Promise.resolve({
+      value: true
+    }));
+    spyOn((<any>component).aditionalFieldControllerService, 'index').and.callFake(() => Promise.reject({ status: 500 }));
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.actions = JSON.parse(JSON.stringify(actionsMock));
     component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
     component.setAdditionalFields(component.action);
-    expect(additionalFieldService.index).toHaveBeenCalled();
+    expect(component).toBeTruthy();
   });
 
   it('should load additionalFields', () => {
@@ -555,6 +558,9 @@ describe('AdditionalFieldsEditComponent', () => {
   });
 
   it('should set error when additionalFieldService method return catch', () => {
+    spyOn((<any>component).sioAlertService, 'alert').and.returnValue(Promise.resolve({
+      value: true
+    }));
     component.action = JSON.parse(JSON.stringify(actionsMock));
     component.action.actionTypeId = environment.type_values.disponible;
     component.actions = JSON.parse(JSON.stringify(actionsMock));
@@ -581,7 +587,7 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.listFields.length).toBeGreaterThan(0);
   });
 
-  it('should update equiopo causante', () => {
+  it('should update equipo causante', () => {
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
@@ -803,10 +809,10 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.action.consignmentId = 'C0097843';
     component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0376", maintenanceOrigin: "Normal"}]
-    component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.list = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.dateFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields;
     component.numberFields = [];
     component.setNumberField(component.action);
     component.setTextField(component.action);
@@ -956,8 +962,9 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.action.equiposCausantes.length).toBeGreaterThan(0);
   });
 
-  it('should set subsystem', () => {
+  it('should set subsystem', () => {   
     spyOn(component, 'getSubsystemsByElementId').and.returnValue(Promise.resolve([{name: 'subsistema 1'}]));
+    component.action = JSON.parse(JSON.stringify(actionMock));
     component.setFieldSubsystem('Lin0742');
     expect(component.getSubsystemsByElementId).toHaveBeenCalled();
   });

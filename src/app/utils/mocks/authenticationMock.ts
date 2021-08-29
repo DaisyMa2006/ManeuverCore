@@ -6,7 +6,11 @@ import { existPermission, getUser, permissionByUserList } from '@sio/utility-aut
 export class AuthenticationMock {
 
     user(): object {
-        return {};
+        return {
+            roles: [
+                "SIO_Administrador_XM"
+            ]
+        };
     }
 
     hasUserPermissions(permission): boolean {
