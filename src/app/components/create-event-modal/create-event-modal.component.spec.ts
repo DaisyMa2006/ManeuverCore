@@ -14,6 +14,8 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { AuthenticationService } from '@auth/authentication.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -30,8 +32,9 @@ describe('CreateEventModalComponent', () => {
       imports:[HttpModule, 
         HttpClientTestingModule,
         RouterTestingModule],
-      providers:[EventManeuverServiceEvent,
-     { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+      providers: [EventManeuverServiceEvent,
+      { provide: AuthenticationService, useClass: AuthenticationMock },
+      { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
     })
       .compileComponents();
@@ -47,7 +50,7 @@ describe('CreateEventModalComponent', () => {
  it('Should set types from a JSON', () => {
     environment.typesEvent.push({ id: 'test', value: 'test', description: 'test' });
     component.ngOnInit();
-    expect(component.typesList.length).toEqual(6);
+    expect(component.typesList.length).toEqual(2);
   })
 
   it('Should set CANO null', () => {
@@ -79,7 +82,7 @@ describe('CreateEventModalComponent', () => {
     component.setAllCombobox(eventAllDataMock);
     expect(component.typeCombo.defaultValue).toEqual('Reporte DNA')
     expect(component.elementsCombo.defaultValue).toEqual('ABONADO PUNTO A PUNTO XM  EBSA SOGAMOSO')
-    expect(component.canoCombo.defaultValue).toEqual('No');
+   // expect(component.canoCombo.defaultValue).toEqual('No');
     expect(component.classificationCombo.defaultValue).toEqual('FREC - Eventos con variación de frecuencia por fuera de rango')
     expect(component.categoryCombo.defaultValue).toEqual('Equipos, accesorios e instalaciones de potencia')
     expect(component.detailedCauseCombo.defaultValue).toEqual('Falla descargador de sobretensiones')
@@ -111,7 +114,7 @@ describe('CreateEventModalComponent', () => {
       itemData: null,
       isInteracted: true
     }
-    component.canoCombo.clean = () => {}
+    //component.canoCombo.clean = () => {}
     component.onChangeElement(element)
     expect(component.event.elementId).toBeNull();
   });
@@ -422,14 +425,14 @@ describe('CreateEventModalComponent', () => {
     expect(component.event.date).toEqual('2020-12-09T17:53:00')
   })
 
-  it('Should set canoCombo si', () => {
+  /*it('Should set canoCombo si', () => {
     component.setComboPrivateProperty = () => {}
     component.classificationList =  classificationListMock;
     component.detailedCauses = detailedCausesMock;
     eventAllDataMock.cano = true;
     component.setAllCombobox(eventAllDataMock);
     expect(component.canoCombo.defaultValue).toEqual('Si')
-  })
+  })*/
 
   it('Should set classification null', () => {
     component.setComboPrivateProperty = () => {}

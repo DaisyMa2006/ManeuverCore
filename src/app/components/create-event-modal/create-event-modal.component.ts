@@ -117,13 +117,13 @@ export class CreateEventModalComponent implements OnInit {
 
   /* istanbul ignore next */
   resetCombobox() {
-    this.elementsCombo.combobox.value = null;
-    this.classificationCombo.combobox.value = null;
-    this.causeCombo.combobox.value = null;
-    this.typeCombo.combobox.value = null;
+    if (this.elementsCombo.combobox != undefined) this.elementsCombo.combobox.value = null;
+    if (this.classificationCombo.combobox != undefined) this.classificationCombo.combobox.value = null;
+    if (this.causeCombo.combobox != undefined) this.causeCombo.combobox.value = null;
+    if (this.typeCombo.combobox != undefined) this.typeCombo.combobox.value = null;
     // this.canoCombo.combobox.value = null;
-    this.categoryCombo.combobox.value = null;
-    this.detailedCauseCombo.combobox.value = null;
+    if (this.categoryCombo.combobox != undefined) this.categoryCombo.combobox.value = null;
+    if (this.detailedCauseCombo.combobox != undefined) this.detailedCauseCombo.combobox.value = null;
     this.elementCanoText = '';
   }
 
@@ -138,9 +138,9 @@ export class CreateEventModalComponent implements OnInit {
         this.event = JSON.parse(JSON.stringify(eventToEdit));
       }
       this.setStatus(idStatus);
-      if(this.typeCombo.defaultValue == undefined){
+      if (this.typeCombo.defaultValue == undefined) {
         this.typeCombo.defaultValue = 'Evento red de transporte'
-        this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
+        if (this.typeCombo.combobox!=undefined) this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
       }
     }
     $(`#${modalId}`).modal('show');
@@ -148,9 +148,11 @@ export class CreateEventModalComponent implements OnInit {
 
   /* istanbul ignore next */
   closeModal() {
-    this.typeCombo.defaultValue = undefined;
-    this.typeCombo.combobox.value = this.event.eventTypeId = "";
-    this.modalClosed.emit(true);
+    if (this.typeCombo!= undefined && this.typeCombo.combobox != undefined) {
+      this.typeCombo.defaultValue = undefined;
+      this.typeCombo.combobox.value = this.event.eventTypeId = "";
+      this.modalClosed.emit(true);
+    }
   }
 
   setStatus(id: string) {
@@ -163,14 +165,14 @@ export class CreateEventModalComponent implements OnInit {
       this.user = this.auth.user();
       this.rolesList = this.user.roles;
       let rol = this.rolesList.filter(o => o == "SIO_Administrador_XM" || o == "SIO_Analista_XM");
-      if(rol.length > 0 ){
+      if (rol.length > 0) {
         if(idStatus == environment.creado){
           this.stateCombo.enabled = false;
         }else{
           this.stateCombo.enabled = true;
         }
-      }else{
-        this.stateCombo.enabled = true;
+      } else {
+        this.stateCombo.enabled = true;        
       }
       // 
     }
