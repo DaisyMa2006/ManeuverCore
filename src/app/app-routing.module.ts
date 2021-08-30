@@ -1,19 +1,20 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
-import { EventsManeuversComponent } from './modules/events-maneuvers/events-maneuvers.component';
+import { EventsManeuversComponent } from './components/events-maneuvers-masters/events-maneuvers/events-maneuvers.component';
 import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
 import { APP_BASE_HREF } from '@angular/common';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
 import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
 import { EmptyComponent } from './shared/components/empty/empty.component';
+import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
 
 
 const routes: Routes = [
   { path: '', component: EmptyComponent, pathMatch: 'full' },
   { path: 'maneuvers', component: ManeuversComponent },
-  { path: 'events-maneuvers', component: EventsManeuversComponent },
+  { path: 'events-panel', component: EventsPanelComponent },
   { path: 'maneuvers-edit/:panel/:id', component: ManeuversEditComponent },
   { path: 'maneuvers-edit/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
   { path: 'maneuvers-edit/:panel/:dashboard/:id', component: ManeuversEditComponent },
