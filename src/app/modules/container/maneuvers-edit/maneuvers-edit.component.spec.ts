@@ -382,7 +382,7 @@ describe('ManeuversEditComponent', () => {
     component.typePanel = 'event';
     component.panelDash = null;
     component.redirectLink(null);
-    expect(router.navigate).toHaveBeenCalledWith(['/events-maneuvers']);
+    expect(router.navigate).toHaveBeenCalledWith(['/events-panel']);
   });
 
   it('should redirect dashboard to link', () => {
