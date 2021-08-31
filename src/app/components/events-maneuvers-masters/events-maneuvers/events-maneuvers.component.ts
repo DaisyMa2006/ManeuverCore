@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
