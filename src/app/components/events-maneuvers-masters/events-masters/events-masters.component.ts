@@ -130,7 +130,7 @@ export class EventsMastersComponent implements OnInit {
           }
         });
         let loginAgent = data.companies.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
-        this.loginAgent = !isNullOrUndefined(loginAgent) ? loginAgent : '';
+        this.loginAgent = !isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
