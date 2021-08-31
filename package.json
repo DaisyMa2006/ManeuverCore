@@ -17,7 +17,7 @@
     "test:ci": "ng test --no-watch --code-coverage --no-progress --browsers ChromeHeadlessCI",
     "e2e:ci": "ng e2e --protractor-config=e2e/protractor-ci.conf.js",
     "build:single-spa:Xm-Sio-Web": "ng build Xm-Sio-Web --prod --deploy-url http://localhost:4504/",
-    "serve:single-spa:Xm-Sio-Web": "ng s --project Xm-Sio-Web --disable-host-check --port 4504 --deploy-url http://localhost:4504/ --live-reload false"
+    "serve:single-spa:Xm-Sio-Web": "ng s --project Xm-Sio-Web --disable-host-check --port 4505 --deploy-url http://localhost:4505/ --live-reload false"
   },
   "private": true,
   "dependencies": {
@@ -42,7 +42,7 @@
     "@progress/kendo-angular-intl": "^2.0.0",
     "@progress/kendo-angular-l10n": "^2.0.0",
     "@progress/kendo-angular-popup": "^3.0.0",
-    "@progress/kendo-theme-default": "^4.36.0",
+    "@progress/kendo-theme-default": "^4.6.0",
     "@sio/utility-auth": "file:../../../../Devs/single-spa-login/xmsioweb-login-mf-v2/xmsioweb-utility-auth/sio-utility-auth-0.0.4.tgz",
     "@sio/utility-styleguide": "file:../../../../Devs/single-spa-login/xmsioweb-login-mf-v2/xmsioweb-utility-styleguide/sio-utility-styleguide-0.0.1.tgz",
     "@syncfusion/ej2": "^19.2.49",

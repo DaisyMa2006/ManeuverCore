@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DatePipe } from '@angular/common';
+import { DatePipe, registerLocaleData } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HttpModule, JsonpModule, RequestOptions } from '@angular/http';
@@ -127,6 +127,15 @@ import { ModalActionsOperativesComponent } from './components/modal-actions-oper
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuvers-edit.component';
 
+// Idioma español componente Kendo
+import { IntlModule } from '@progress/kendo-angular-intl';
+import '@progress/kendo-angular-intl/locales/de/all';
+import '@progress/kendo-angular-intl/locales/es/all';
+
+// registrar los locales con el nombre que quieras utilizar a la hora de proveer
+import localeEsCo from '@angular/common/locales/es-CO';
+registerLocaleData(localeEsCo, 'es');
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -197,6 +206,7 @@ import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuv
     MessageComponent
   ],
   imports: [
+    IntlModule,
     SharedModule,
     UploaderModule,
     BrowserModule,
@@ -240,11 +250,7 @@ import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuv
   ],
   providers: [
     { provide: RequestOptions, useClass: CustomRequestOptions },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: LoadingScreenInterceptor,
-      multi: true
-    },
+
     LocalStorageService,
     AuthenticationService,
     GeneralService,
@@ -280,7 +286,15 @@ import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuv
     IndexedDbServiceEvent,
     TypicalFlowService,
     SessionStorageService,
-    FlowSelectableElementService
+    FlowSelectableElementService,
+    { provide: APP_BASE_HREF, useValue: '/' },
+
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: LoadingScreenInterceptor,
+      multi: true
+    },
+    { provide: LOCALE_ID, useValue: 'es-ES' },
   ],
   bootstrap: [AppComponent],
 })
