@@ -14,7 +14,9 @@ export class AuthenticationService {
     }
 
     hasUserRoles(role): boolean {
-        return true;
+        const user = this.user() as any;
+        const index = user != null ? user.roles.indexOf(role) : -1;
+        return (index === -1) ? false : true;
     }
 
     objectPermissions(): any[] {
