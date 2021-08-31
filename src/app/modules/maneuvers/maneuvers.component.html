@@ -365,7 +365,7 @@
                                             <div class="my-auto"  *ngIf="data.flows.length > 4">    
                                                 <ejs-tooltip content="Detalle maniobras">
                                                     <div class="create-container-div">
-                                                        <div class="my-2 mx-1 pointer" data-toggle="modal" data-target="#modalFlows"  
+                                                        <div class="my-2 ml-1 pointer" data-toggle="modal" data-target="#modalFlows"  
                                                             (click)="modalFlows(data.flows, data, data.consecutive, data.flowConsignmentGroup.groupNumber)">
                                                             <span class="bg-sio-white-gray p-1 rounded text-light" > ... </span>
                                                         </div>
@@ -376,7 +376,7 @@
                                                 <ejs-tooltip content="Crear Maniobra"
                                                     *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
                                                     <div class="create-container-div">
-                                                        <div class="pointer" (click)="saveManeuver(data)">
+                                                        <div class=" ml-1 pointer" (click)="saveManeuver(data)">
                                                             <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
                                                         </div>
                                                     </div>
