@@ -1,36 +1,36 @@
-import { Component, NgZone, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
   ToolbarService, SaveEventArgs, SelectionService
 } from '@syncfusion/ej2-angular-grids';
-import { ElementModel } from '../../model/element.model';
-import utils from '../../utils/utils'
-import { TypeValuesService } from '../../api/services/sio/type-values.service'
-import { environment } from '../../../environments/environment'
-import { TypeValuesModel } from '../../model/type-values.model'
-import { EventsService } from '../../api/services/sio/events.service'
+import { ElementModel } from '../../../model/element.model';
+import utils from '../../../utils/utils'
+import { TypeValuesService } from '../../../api/services/sio/type-values.service'
+import { environment } from '../../../../environments/environment'
+import { TypeValuesModel } from '../../../model/type-values.model'
+import { EventsService } from '../../../api/services/sio/events.service'
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { EmitType } from '@syncfusion/ej2-base';
 import { DatePipe } from '@angular/common';
 //Services
 import { SignalRService } from 'src/app/events/signalr.service';
-import { ElementControllerService } from '../../db/controller/element.controller.service';
+import { ElementControllerService } from '../../../db/controller/element.controller.service';
 import { EventsModel } from 'src/app/model/events.model';
 //Events
-import { EventManeuverServiceEvent } from '../../events/events-maneuver.service.Event';
+import { EventManeuverServiceEvent } from '../../../events/events-maneuver.service.Event';
 import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import { FlowModel } from 'src/app/model/Flow.model';
-import { FlowService } from '../../api/services/sio/flow.service';
+import { FlowService } from '../../../api/services/sio/flow.service';
 import { Router } from '@angular/router';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ModalFlowsComponent } from 'src/app/components/modal-flows/modal-flows.component';
-import UtilsSecuences from '../../utils/utilsSecuences';
+import UtilsSecuences from '../../../utils/utilsSecuences';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { ClickEventArgs, ItemModel } from '@syncfusion/ej2-angular-navigations';
-import { CreateEventModalComponent } from 'src/app/components/create-event-modal/create-event-modal.component';
+import { CreateEventModalComponent } from 'src/app/components/events-maneuvers-masters/create-event-modal/create-event-modal.component';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
@@ -45,6 +45,7 @@ const $ = require('jquery');
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
 export class EventsManeuversComponent implements OnInit {
+  @Input() statusEvent;
   utils = new utils();
   /**
    * Elementos del modal de eventos
@@ -113,7 +114,6 @@ export class EventsManeuversComponent implements OnInit {
   stateDateError;
   stateCauseError;
   data: Array<any> = []
-  statusEvent
   date = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
   filterSettings
   model: EventsModel;
@@ -184,14 +184,7 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
-    this.typeValuesService.getbytype(environment.type_values.statusEvent).
-      then((data) => {
-        this.statusEvent = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' },{ text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
     this.typeValuesService.getbytype(environment.type_values.causeType).
       then((data) => {
         this.causeType = data;

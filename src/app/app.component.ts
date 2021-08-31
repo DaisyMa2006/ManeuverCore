@@ -37,7 +37,7 @@ export class AppComponent implements OnInit {
     "/maneuvers",
     "/create-templates",
     "/edit",
-    "/events-maneuvers",
+    "/events-panel",
     "voltage"
   ]
 

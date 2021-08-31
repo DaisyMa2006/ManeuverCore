@@ -1,17 +1,17 @@
 import { Component, Input, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import utils from '../../utils/utils'
+import utils from '../../../utils/utils'
 import { EventsModel } from 'src/app/model/events.model';
 import { TypeValueModel } from 'src/app/model/TypeValue';
-import { ComboboxComponent } from '../combobox/combobox.component';
+import { ComboboxComponent } from '../../combobox/combobox.component';
 import Utilities from 'src/app/utils/utilities';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
 import { EventsService } from 'src/app/api/services/sio/events.service';
-import { EventManeuverServiceEvent } from '../../events/events-maneuver.service.Event';
-import { DatetimeComponent } from '../datetime/datetime.component';
+import { EventManeuverServiceEvent } from '../../../events/events-maneuver.service.Event';
+import { DatetimeComponent } from '../../datetime/datetime.component';
 import { CheckBoxComponent } from '@syncfusion/ej2-angular-buttons';
 import { isNullOrUndefined } from 'util';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';

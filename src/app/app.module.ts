@@ -88,7 +88,7 @@ import { CheckBoxModule } from '@syncfusion/ej2-angular-buttons';
 import { SidebarModule } from '@syncfusion/ej2-angular-navigations';
 import { DialogModule } from '@syncfusion/ej2-angular-popups';
 import { DatetimeComponent } from './components/datetime/datetime.component';
-import { EventsManeuversComponent } from './modules/events-maneuvers/events-maneuvers.component';
+import { EventsManeuversComponent } from './components/events-maneuvers-masters/events-maneuvers/events-maneuvers.component';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
 import { ConnecteduserComponent } from './components/connecteduser/connecteduser.component';
 import { DraggableEditComponent } from './components/draganddrop/edit/index/index.component';
@@ -118,7 +118,7 @@ import { ModalFlowsComponent } from './components/modal-flows/modal-flows.compon
 import { AdditionalFieldsConsignmentComponent } from './components/additional-fields-consignment/additional-fields-consignment.component';
 import { AdditionalFieldsSettledComponent } from './components/additional-fields-settled/additional-fields-settled.component';
 import { ModalEditTimesComponent } from './components/draganddrop/modal-edit-times/modal-edit-times.component';
-import { CreateEventModalComponent } from './components/create-event-modal/create-event-modal.component';
+import { CreateEventModalComponent } from './components/events-maneuvers-masters/create-event-modal/create-event-modal.component';
 import { CloneManeuverComponent } from './components/clone-maneuver/clone-maneuver.component';
 import { ConsignmentGroupComponent } from './components/consignment-group/consignment-group.component';
 import { ModalCreateManeuversComponent } from './components/consignment-report/modal-create-maneuvers/modal-create-maneuvers.component';
@@ -135,6 +135,10 @@ import '@progress/kendo-angular-intl/locales/es/all';
 // registrar los locales con el nombre que quieras utilizar a la hora de proveer
 import localeEsCo from '@angular/common/locales/es-CO';
 registerLocaleData(localeEsCo, 'es');
+
+import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
+import { EventsMastersComponent } from './components/events-maneuvers-masters/events-masters/events-masters.component';
+import { CreateEventMasterComponent } from './components/events-maneuvers-masters/create-event-master/create-event-master.component';
 
 @NgModule({
   declarations: [
@@ -201,6 +205,9 @@ registerLocaleData(localeEsCo, 'es');
     ModalCreateManeuversComponent,
     AdditionalFieldsUnavailabilityComponent,
     ModalActionsOperativesComponent,
+    EventsPanelComponent,
+    EventsMastersComponent,
+    CreateEventMasterComponent,
   ],
   entryComponents: [
     MessageComponent
