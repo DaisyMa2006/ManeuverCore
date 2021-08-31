@@ -224,35 +224,47 @@
                                     <e-column headerText='SEC' width='150'>
                                         <ng-template #template let-dataConsignment>
                                             <div class="row col-md-12">
-                                                <div *ngFor="let flow of dataConsignment.flows; let i = index">
-                                                    <ejs-tooltip #tooltip
-                                                        content="{{dataConsignment.flows[i].flowStatusName}}">
-                                                        <div *ngIf="i < 4" class="pointer"
-                                                            [ngClass]="[dataConsignment.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
-                                                            (click)="redirectTo(dataConsignment,flow)"
-                                                            target="_blank">
+                                                 <div class="my-auto" *ngFor="let flow of dataConsignment.flows; let i = index">
+                                                    <ejs-tooltip *ngIf="i < 4">
+                                                        <ng-template #content>
+                                                            <div id="contentTooltip" class="toolbarContainer">
+                                                                <p class="colorLetter">
+                                                                    {{data.flows[i].consecutive}}
+                                                                    ({{data.flows[i].flowStatusName}})<br>
+                                                                    Fecha programada :
+                                                                    {{data.flows[i].startDate | ddMMyyyy}}<br>
+                                                                    {{data.flows[i].description}}
+                                                                </p>
+                                                            </div>
+                                                        </ng-template>
+                                                        <div class="pointer"
+                                                            target="_blank"
+                                                            [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']" 
+                                                            (click)="redirectTo(dataConsignment,flow)">
                                                             <span>M{{i+1}}</span>
                                                         </div>
                                                     </ejs-tooltip>
                                                 </div>
-                                                <ejs-tooltip content="Detalle maniobras"
-                                                    *ngIf="dataConsignment.flows.length > 4">
-                                                    <div class="my-1 mx-1 pointer">
-                                                        <span class="maneuver-flow bg-sio-white-gray create-maneuvers"
-                                                            (click)="modalFlows(dataConsignment.flows, dataConsignment, dataConsignment.consecutive, dataConsignment.flowConsignmentGroup.groupNumber)"
-                                                            data-toggle="modal" data-target="#modalFlows"> ...
-                                                        </span>
-                                                    </div>
-                                                </ejs-tooltip>
-                                                &nbsp;
-                                                <ejs-tooltip content="Crear Maniobra"
-                                                    *ngIf="(!['Ejecutada', 'Cancelada'].includes(dataConsignment.actualStatus.value) && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
-                                                    <div class="text-right sio-mt-8 pointer"
-                                                        (click)="modalCreateManeuver(dataConsignment)">
-                                                        <em
-                                                            class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
-                                                    </div>
-                                                </ejs-tooltip>
+                                                 <div class="my-auto">
+                                                    <ejs-tooltip content="Detalle maniobras" *ngIf="dataConsignment.flows.length > 4">
+                                                        <div class="create-container-div">
+                                                            <div class="my-2 ml-1 pointer">
+                                                                <span class="bg-sio-white-gray p-1 rounded text-light"
+                                                                    (click)="modalFlows(dataConsignment.flows, dataConsignment, dataConsignment.consecutive, dataConsignment.flowConsignmentGroup.groupNumber)"
+                                                                    data-toggle="modal" data-target="#modalFlows"> ... </span>
+                                                            </div>
+                                                        </div>
+                                                    </ejs-tooltip>
+                                                </div>
+                                                 <div class="my-auto">
+                                                    <ejs-tooltip content="Crear Maniobra"
+                                                        *ngIf="(!['Ejecutada', 'Cancelada'].includes(dataConsignment.actualStatus.value) && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
+                                                        <div class="text-right sio-mt-8 ml-1 pointer"
+                                                            (click)="modalCreateManeuver(dataConsignment)">
+                                                            <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
+                                                        </div>
+                                                    </ejs-tooltip>
+                                                </div>
                                             </div>
                                         </ng-template>
                                     </e-column>

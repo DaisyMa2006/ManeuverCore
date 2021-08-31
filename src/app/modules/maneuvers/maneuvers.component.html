@@ -343,7 +343,7 @@
                                 <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">
                                     <div class="row col-md-12 p-0 m-0">
                                         <div class="div-secuencias d-inline-flex sio-mt-10">
-                                            <div *ngFor="let flow of data.flows; let i = index">
+                                            <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
                                                 <ejs-tooltip *ngIf="i < 4">
                                                     <ng-template #content>
                                                         <div id="contentTooltip" class="toolbarContainer">
@@ -362,23 +362,27 @@
                                                     </div>
                                                 </ejs-tooltip>
                                             </div>
+                                            <div class="my-auto"  *ngIf="data.flows.length > 4">    
+                                                <ejs-tooltip content="Detalle maniobras">
+                                                    <div class="create-container-div">
+                                                        <div class="my-2 mx-1 pointer" data-toggle="modal" data-target="#modalFlows"  
+                                                            (click)="modalFlows(data.flows, data, data.consecutive, data.flowConsignmentGroup.groupNumber)">
+                                                            <span class="bg-sio-white-gray p-1 rounded text-light" > ... </span>
+                                                        </div>
+                                                    </div>
+                                                </ejs-tooltip>
+                                            </div>
+                                            <div class="my-auto">
+                                                <ejs-tooltip content="Crear Maniobra"
+                                                    *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
+                                                    <div class="create-container-div">
+                                                        <div class="pointer" (click)="saveManeuver(data)">
+                                                            <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
+                                                        </div>
+                                                    </div>
+                                                </ejs-tooltip>
+                                            </div>
                                         </div>
-
-                                        <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
-                                            <div class="create-container-div">
-                                                <div class="my-2 mx-1 pointer">
-                                                    <span class="maneuver-flow bg-sio-white-gray create-maneuvers"
-                                                        (click)="modalFlows(data.flows, data, data.consecutive, data.flowConsignmentGroup.groupNumber)"
-                                                        data-toggle="modal" data-target="#modalFlows"> ... </span>
-                                                </div>
-                                            </div>
-                                        </ejs-tooltip>
-                                        <ejs-tooltip content="Crear Maniobra"
-                                            *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
-                                            <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
-                                                <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
-                                            </div>
-                                        </ejs-tooltip>
                                     </div>
                                 </div>
                                 <ng-template #notEditManeuvers>
@@ -404,7 +408,7 @@
                                         <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
                                             <div class="create-container-div">
                                                 <div class="my-2 mx-1 pointer">
-                                                    <span class="maneuver-flow bg-sio-white-gray create-maneuvers"
+                                                    <span class="bg-sio-white-gray p-1 rounded text-light"
                                                         (click)="modalFlows(data.flows, data, data.consecutive, data.flowConsignmentGroup.groupNumber)"
                                                         data-toggle="modal" data-target="#modalFlows"> ... </span>
                                                 </div>
