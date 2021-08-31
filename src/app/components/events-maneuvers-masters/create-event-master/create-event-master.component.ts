@@ -261,7 +261,7 @@ export class CreateEventMasterComponent implements OnInit {
   createOrEditThen(callMethod) {
     this.loadingScreenService.stopLoading();
     this.closeModal()
-    let messageNotification = callMethod == 'create' ? "La zona excluida se ha creado de forma exitosa." : "La zona excluida se ha editado de forma exitosa.";
+    let messageNotification = callMethod == 'create' ? "El evento maestro se ha creado de forma exitosa." : "El evento maestro se ha editado de forma exitosa.";
     this.modalNotificationForZoneTemp(messageNotification, 'success', '', 'text', callMethod);
   }
 
