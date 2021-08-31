@@ -86,8 +86,8 @@ export class EventsMastersComponent implements OnInit {
 
   setToolbarGrid(arg:Array<string>){
     let toolbar:(ToolbarItems | ItemModel)[];
-    toolbar = [{ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-desplazar1', id: 'btnGenerate', align: 'Right' },
-      { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-actualizar', id: 'btnLoadEns', align: 'Right' },
+    toolbar = [{ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' },
+      { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' },
       { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
       { text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left' },
       { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left' },
