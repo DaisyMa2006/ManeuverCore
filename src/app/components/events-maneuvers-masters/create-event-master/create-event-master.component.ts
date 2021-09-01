@@ -86,6 +86,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.modalEventsMaster.show();
   }
 
+  /* istanbul ignore next */
   dataBound() {
     if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
       this.grid.toolbarModule.enableItems(['btnNewActions'], false); 

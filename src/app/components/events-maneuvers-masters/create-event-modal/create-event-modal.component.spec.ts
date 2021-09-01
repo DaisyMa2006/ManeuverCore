@@ -79,7 +79,7 @@ describe('CreateEventModalComponent', () => {
     component.setAllCombobox(eventAllDataMock);
     expect(component.typeCombo.defaultValue).toEqual('Reporte DNA')
     expect(component.elementsCombo.defaultValue).toEqual('ABONADO PUNTO A PUNTO XM  EBSA SOGAMOSO')
-    expect(component.canoCombo.defaultValue).toEqual('No');
+    // expect(component.canoCombo.defaultValue).toEqual('No');
     expect(component.classificationCombo.defaultValue).toEqual('FREC - Eventos con variación de frecuencia por fuera de rango')
     expect(component.categoryCombo.defaultValue).toEqual('Equipos, accesorios e instalaciones de potencia')
     expect(component.detailedCauseCombo.defaultValue).toEqual('Falla descargador de sobretensiones')
@@ -111,7 +111,7 @@ describe('CreateEventModalComponent', () => {
       itemData: null,
       isInteracted: true
     }
-    component.canoCombo.clean = () => {}
+    // component.canoCombo.clean = () => {}
     component.onChangeElement(element)
     expect(component.event.elementId).toBeNull();
   });
@@ -422,14 +422,14 @@ describe('CreateEventModalComponent', () => {
     expect(component.event.date).toEqual('2020-12-09T17:53:00')
   })
 
-  it('Should set canoCombo si', () => {
-    component.setComboPrivateProperty = () => {}
-    component.classificationList =  classificationListMock;
-    component.detailedCauses = detailedCausesMock;
-    eventAllDataMock.cano = true;
-    component.setAllCombobox(eventAllDataMock);
-    expect(component.canoCombo.defaultValue).toEqual('Si')
-  })
+  // it('Should set canoCombo si', () => {
+  //   component.setComboPrivateProperty = () => {}
+  //   component.classificationList =  classificationListMock;
+  //   component.detailedCauses = detailedCausesMock;
+  //   eventAllDataMock.cano = true;
+  //   component.setAllCombobox(eventAllDataMock);
+  //   expect(component.canoCombo.defaultValue).toEqual('Si')
+  // })
 
   it('Should set classification null', () => {
     component.setComboPrivateProperty = () => {}

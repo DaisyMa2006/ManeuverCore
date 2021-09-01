@@ -46,6 +46,15 @@ export const statusEventMock: Array<any> = JSON.parse(`[
          "description":"Evento Finalizado",
          "order":3,
          "disabled":false
+      },
+      {
+        "id": "edfb190f-c84e-4dd0-b42e-0d0d32cd6a8f",
+        "type": null,
+        "typeId": "02d4ba49-8c1d-43ed-ac47-69cfbaf42bc1",
+        "value": "Validado",
+        "description": "Evento Validado",
+        "order": 4,
+        "disabled": false
       }
    ]`)
 
