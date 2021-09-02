@@ -19,8 +19,6 @@
           </div>
           <div class="col-md-4">
             <label class="col-form-label col-form-label-sm ">Estado:</label>
-            <!-- <h2 class="subtitle mt-2">{{ eventStatusDescription.value }}</h2> -->
-            <!-- <label class="col-form-label col-form-label-sm " style="margin-left: 9px;">{{ eventStatusDescription.value }}</label> -->
             <combobox #stateCombo [data]="statusEvent" [text]="'Seleccione estado'"  [value]="'id'" [description]="'value'"
             (valueChange)="onChangeType($event)"></combobox>
           </div>
@@ -59,7 +57,6 @@
           </div>
           <div class="col-2" style="text-align: center;">
             <label class="col-form-label col-form-label-sm ">Requiere analisis</label>
-            <!-- <h2 class="subtitle mt-1 ml-1">{{ dataAnalysis }}</h2> -->
             <label class="col-form-label col-form-label-sm " style="margin-top: 3%;">{{ dataAnalysis }}</label>
           </div>
         </div>
