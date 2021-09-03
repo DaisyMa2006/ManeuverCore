@@ -1249,7 +1249,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.setTimesActions(positionActionInArray, event, 'instructionTime');
       }else {
         let error = this.setMessageErrorForTimes("instrucción", actionIndexError);
-        // let error = { text: 'El tiempo de instrucción de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
@@ -1265,7 +1264,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.setTimesActions(positionActionInArray, event, 'occurrenceTime');
       }else {
         let error = this.setMessageErrorForTimes("ocurrencia", actionIndexError);
-        // let error = { text: 'El tiempo de ocurrencia de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
@@ -1287,7 +1285,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.setTimesActions(positionActionInArray, event, 'confirmationTime');
       }else {
         let error = this.setMessageErrorForTimes("confirmación", actionIndexError);
-        // let error = { text: 'El tiempo de confirmación de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
@@ -1299,7 +1296,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     let positionErrorAction = undefined;
     for(let i = 0; i < positionActionInArray; i++) {
       if(this.utils.convertDateFormatServer(this.actions[i].instructionTime) > dateSelected) {
-      // if(this.utils.convertDateFormatServer(this.actions[i].instructionTime) > dateSelected || this.utils.convertDateFormatServer(this.actions[i].occurrenceTime) > dateSelected || this.utils.convertDateFormatServer(this.actions[i].confirmationTime) > dateSelected) {
         positionErrorAction = i + 1
         break;
       }

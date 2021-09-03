@@ -127,10 +127,11 @@ describe('BodyComponent', () => {
   }); 
 
   it('should test activateComboElements activateComboElement false', () => {
-    component.activateComboElement = false;
+    component.activateComboElement = true;
+    component.$comboboxTransitions = jasmine.createSpyObj('$comboboxTransitions', ['changeData','clean']);
     component.activateComboElements()
     expect(component.activateComboAction).toBeFalsy();
-    expect(component.activateComboElement).toBeTruthy();
+    expect(component.activateComboElement).toBeFalsy();
   }); 
 
   it('shoul set detailed causes from matrix', () => {
@@ -286,7 +287,7 @@ describe('BodyComponent', () => {
     component.action.index = 0;
     component.actions = actionsMock;
     component.ocurrenceTimeChecked();
-    expect(component.confirmationTime).toEqual('0')
+    expect(component.instructionTimeActionBefore).toEqual('0')
   })
 
   it('Should test occurrenceTimeChecked occurrenceTime =! null', () => {
@@ -310,11 +311,12 @@ describe('BodyComponent', () => {
   it('Should test action.instructionTimeChecked false', () => {
     component.action.index = 1;
     component.occurrenceTime = '01/01/2021 12:00';
-    component.confirmationTime = '01/01/2021 13:00';
+    component.instructionTimeActionBefore = '01/01/2021 13:00';
     component.action.instructionTime = null;
     component.action.instructionTimeChecked = false;
     component.actions = actionsMock;
     component.actions[0].confirmationTime = '01/01/2021 11:00'
+    component.actions[0].instructionTime = '01/01/2021 11:00'
     component.ocurrenceTimeChecked();
     expect(component.action.instructionTimeChecked).toBeTruthy();
   })
@@ -403,24 +405,18 @@ describe('BodyComponent', () => {
     component.actions = actionsMock.slice();
     component.action.index = 1;
     component.actions[0].confirmationTime = '01/01/2021 11:00';
+    component.actions[0].instructionTime = '01/01/2021 11:00';
     component.instructionTimeEvent();
-    expect(component.confirmationTime).toEqual('2021-01-01T11:00')
-  }) 
-
-  it('Shold test instructionTimeEvent', () => {
-    component.actions = actionsMock.slice();
-    component.action.index = 1;
-    component.actions[0].confirmationTime = '01/01/2021 11:00';
-    component.instructionTimeEvent();
-    expect(component.confirmationTime).toEqual('2021-01-01T11:00')
-  }) 
+    expect(component.instructionTimeActionBefore).toEqual('2021-01-01T11:00')
+  })
 
   it('Shold test instructionTimeEvent confirmationTime = 0', () => {
     component.actions = actionsMock.slice();
     component.action.index = 1;
     component.actions[0].confirmationTime = null;
+    component.actions[0].instructionTime = null;
     component.instructionTimeEvent();
-    expect(component.confirmationTime).toEqual('0')
+    expect(component.instructionTimeActionBefore).toEqual('0')
   }) 
 
   it('Shold test instructionTimeEvent an set instructionTime = action.instructionTime', () => {
@@ -438,6 +434,7 @@ describe('BodyComponent', () => {
     component.action.index = 1;
     component.instructionTime = '01/01/2021 11:00';
     component.actions[0].confirmationTime = '01/01/2021 12:00';
+    component.actions[0].instructionTime = '01/01/2021 12:00';
     spyOn(component.changeErrorTime, 'emit');
     component.instructionTimeEvent();
     expect(component.changeErrorTime.emit).toHaveBeenCalled();
@@ -649,5 +646,54 @@ describe('BodyComponent', () => {
     expect(component).toBeTruthy();
   });
 
- 
+  // it('should validate position in scroll when the flow has not a action with status ejecutada', () => {
+  //   let flow = flowMocks.loadFlowMock();
+  //   flow.actions[0].statusTypeId = environment.type_values.statusEnEjecucionAction;
+  //   component.validatePositionScroll(flow);
+  //   expect(component).toBeTruthy();
+  // });
+
+  // it('should validate position in scroll when the flow has a action with status ejecutada', () => {
+  //   let flow = flowMocks.loadFlowMock();
+  //   flow.actions[0].statusTypeId = environment.type_values.statusEjecutadaAction;
+  //   component.validatePositionScroll(flow);
+  //   expect(component).toBeTruthy();
+  // });
+
+  it('should complete action when the combobox change', () => {
+    let action = actionsMock.slice()[0];
+    let event = {result: [{id: '1', disabled: "false", description: 'Prueba unitaria'}]};
+    component.actionCompleteChangeCombobox(event, action);
+    expect(component).toBeTruthy();
+  });
+
+  it('should test actionCompleteChangeCombobox method', () => {
+    let action = actionsMock.slice()[0];
+    let event = {result: [{id: action.elementId, disabled: "true", description: 'Prueba unitaria 1'}, {id: '2', disabled: "true", description: 'Prueba unitaria 2'}]};
+    component.actionCompleteChangeCombobox(event, action);
+    expect(component).toBeTruthy();
+  });
+
+  it('should open tooltip', () => {
+    let event = {cancel: false};
+    component.agent = '';
+    component.openTooltip(event);
+    expect(component).toBeTruthy();
+  });
+
+  it('should search actionTypeId', () => {
+    component.actions = actionsMock.slice();
+    component.action = actionsMock.slice()[0];
+    component.action.actionTypeId = '1';
+    component.$comboboxTransitions  = jasmine.createSpyObj('$comboboxTransitions', ['changeData', 'clean']);
+    component.searchActionTypeId();
+    expect(component.comboboxTransitions.value).toBeNull();
+  });
+
+  it('should emit cneZone', () => {
+    let action = actionsMock.slice()[0];
+    spyOn(component.updateCneZone, 'emit');
+    component.updateCneZoneEvent(action);
+    expect(component.updateCneZone.emit).toHaveBeenCalled();
+  });
 });   

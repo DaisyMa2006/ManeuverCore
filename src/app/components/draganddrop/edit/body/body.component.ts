@@ -422,17 +422,13 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     if(!this.checkValidationTime) {
       if (this.actions[this.action.index - 1] != undefined)
         this.instructionTimeActionBefore = this.actions[this.action.index - 1].instructionTime != null ? this.actions[this.action.index - 1].instructionTime : '0';
-        // this.confirmationTime = this.actions[this.action.index - 1].confirmationTime != null ? this.actions[this.action.index - 1].confirmationTime : '0';
       else
         this.instructionTimeActionBefore = '0';
-        // this.confirmationTime = '0';
   
       this.instructionTimeActionBefore = this.instructionTimeActionBefore != '0' ? this.utils.convertDateFormatServer(this.instructionTimeActionBefore) : this.instructionTimeActionBefore;
-      // this.confirmationTime = this.confirmationTime != '0' ? this.utils.convertDateFormatServer(this.confirmationTime) : this.confirmationTime;
   
       if (this.instructionTime != undefined || this.hasPermission(environment.permissions.MANEUVER_TIEMPO_INSTRUCCION)) {
         if (Date.parse(this.instructionTime) >= Date.parse(this.instructionTimeActionBefore)) {
-        // if (Date.parse(this.instructionTime) >= Date.parse(this.confirmationTime)) {
           this.action.instructionTime = this.instructionTime;
           if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
@@ -447,7 +443,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
             this.actions[this.action.index - 1].actionType.typeId == environment.co ||
             this.actions[this.action.index - 1].actionType.typeId == environment.verification_action ? 'ocurrencia' : 'instrucción';
           this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción anterior.', type: 3 })
-          // this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser mayor o igual a la de confirmación de la acción anterior.', type: 3 })
         }
       }
     }else {
@@ -474,15 +469,11 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
 
         if (this.actions[this.action.index - 1] != undefined)
           this.instructionTimeActionBefore = this.actions[this.action.index - 1].instructionTime != null ? this.actions[this.action.index - 1].instructionTime : this.utils.convertDate(new Date());
-          // this.confirmationTime = this.actions[this.action.index - 1].confirmationTime != null ? this.actions[this.action.index - 1].confirmationTime : this.utils.convertDate(new Date());
         else
           this.instructionTimeActionBefore = '0';
-          // this.confirmationTime = '0';
     
         this.instructionTimeActionBefore = this.instructionTimeActionBefore != '0' ? this.utils.convertDateFormatServer(this.instructionTimeActionBefore) : this.instructionTimeActionBefore;
-        // this.confirmationTime = this.confirmationTime != '0' ? this.utils.convertDateFormatServer(this.confirmationTime) : this.confirmationTime;
         if (Date.parse(this.occurrenceTime) >= Date.parse(this.instructionTimeActionBefore)) {
-        // if (Date.parse(this.occurrenceTime) >= Date.parse(this.confirmationTime)) {
           this.action.occurrenceTimeChecked = true;
           this.action.occurrenceTime = this.occurrenceTime;
           this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
@@ -506,7 +497,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
             this.actions[this.action.index - 1].actionType.typeId == environment.co ||
             this.actions[this.action.index - 1].actionType.typeId == environment.verification_action ? 'ocurrencia' : 'instrucción';
           this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción anterior.', type: 3 })
-          // this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor o igual a la de confirmación de la acción anterior.', type: 3 })
         }
       }else {
           this.changeOccurrenceTime.emit({action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false});
