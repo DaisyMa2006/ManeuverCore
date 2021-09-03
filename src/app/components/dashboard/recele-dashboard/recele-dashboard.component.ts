@@ -52,6 +52,7 @@ export class ReceleDashboardComponent implements OnInit {
   }
 
   recomendationsPiModeListener(recomendations) {
+    console.log('realtime PI: ',recomendations);
     this.recommendationsRecelePi = recomendations.data;
     this.transformDataReceleForCurrentDay();
   }
