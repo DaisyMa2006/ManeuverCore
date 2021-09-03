@@ -3598,6 +3598,158 @@ export const eventsArrayMock = JSON.parse(`
    }
 ]
 `)
+
+export const causesEventMasters = JSON.parse(`[
+   {
+      "id": "bcafd0ba-0795-4df3-aec1-6d7c1c19586f",
+      "type": null,
+      "typeId": "d547ecb0-13e1-4a78-a8b3-8e24dc322c5d",
+      "value": "Evento en el STN",
+      "description": "Evento en el STN",
+      "order": 1,
+      "disabled": false
+    },
+    {
+      "id": "8c0c3a72-bdbd-486e-9df8-8d357876221a",
+      "type": null,
+      "typeId": "d547ecb0-13e1-4a78-a8b3-8e24dc322c5d",
+      "value": "Evento en el STR",
+      "description": "Evento en el STR",
+      "order": 2,
+      "disabled": false
+    },
+    {
+      "id": "f5de6a6f-19c8-4a37-856c-299848acb490",
+      "type": null,
+      "typeId": "d547ecb0-13e1-4a78-a8b3-8e24dc322c5d",
+      "value": "Evento en el SDL",
+      "description": "Evento en el SDL",
+      "order": 3,
+      "disabled": false
+    },
+    {
+      "id": "98c506df-6703-4a49-9e56-5519ba868c68",
+      "type": null,
+      "typeId": "d547ecb0-13e1-4a78-a8b3-8e24dc322c5d",
+      "value": "Otros",
+      "description": "Otros",
+      "order": 4,
+      "disabled": false
+    }
+]`)
+
+export const eventMasters = JSON.parse(`[
+   {
+      "id": "3bff9f45-78ad-44a8-7d07-08d96c80321f",
+      "eventTypeId": "d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3",
+      "consecutive": "M0000014",
+      "date": "2021-08-28T08:06:00",
+      "statusTypeId": "47c1e6db-6432-4f07-a415-933094b8fb25",
+      "causeTypeId": "f5de6a6f-19c8-4a37-856c-299848acb490",
+      "description": "prueba de mensajes",
+      "eventType": {
+        "id": "d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3",
+        "type": null,
+        "typeId": "37914056-0109-40ea-961e-98bfdb2bc4bc",
+        "value": "Evento Maestro",
+        "description": "Evento Maestro",
+        "order": 6,
+        "disabled": false
+      },
+      "statusType": {
+        "id": "47c1e6db-6432-4f07-a415-933094b8fb25",
+        "type": null,
+        "typeId": "02d4ba49-8c1d-43ed-ac47-69cfbaf42bc1",
+        "value": "Creado",
+        "description": "Evento Creado",
+        "order": 1,
+        "disabled": false
+      },
+      "causeType": {
+        "id": "f5de6a6f-19c8-4a37-856c-299848acb490",
+        "type": null,
+        "typeId": "d547ecb0-13e1-4a78-a8b3-8e24dc322c5d",
+        "value": "Evento en el SDL",
+        "description": "Evento en el SDL",
+        "order": 3,
+        "disabled": false
+      },
+      "cndClassificationId": "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+      "cndClassification": {
+        "id": "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+        "type": null,
+        "typeId": "0ac5afc6-5496-4e71-b669-851d5b65e72c",
+        "value": "SOL AGNT - Eventos con solicitud de análisis del Agente",
+        "description": "SOL AGNT - Eventos con solicitud de análisis del Agente[1]",
+        "order": 11,
+        "disabled": false
+      },
+      "masterEventAditionalInfo": {
+        "id": "a81209e1-f44a-45a5-f0cf-08d96c803245",
+        "eventId": "3bff9f45-78ad-44a8-7d07-08d96c80321f",
+        "companyShortName": "AURES BAJO",
+        "endDate": "2021-08-28T08:06:00",
+        "hasDNA": false,
+        "hasCNO": true,
+        "hasENS": false
+      }
+    },
+    {
+      "id": "1f72bd7e-75b2-4258-7d08-08d96c80321f",
+      "eventTypeId": "d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3",
+      "consecutive": "M0000015",
+      "date": "2021-08-28T14:57:00",
+      "statusTypeId": "47c1e6db-6432-4f07-a415-933094b8fb25",
+      "causeTypeId": "f5de6a6f-19c8-4a37-856c-299848acb490",
+      "description": "prueba de creacion con agente seleccionado",
+      "eventType": {
+        "id": "d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3",
+        "type": null,
+        "typeId": "37914056-0109-40ea-961e-98bfdb2bc4bc",
+        "value": "Evento Maestro",
+        "description": "Evento Maestro",
+        "order": 6,
+        "disabled": false
+      },
+      "statusType": {
+        "id": "47c1e6db-6432-4f07-a415-933094b8fb25",
+        "type": null,
+        "typeId": "02d4ba49-8c1d-43ed-ac47-69cfbaf42bc1",
+        "value": "Creado",
+        "description": "Evento Creado",
+        "order": 1,
+        "disabled": false
+      },
+      "causeType": {
+        "id": "f5de6a6f-19c8-4a37-856c-299848acb490",
+        "type": null,
+        "typeId": "d547ecb0-13e1-4a78-a8b3-8e24dc322c5d",
+        "value": "Evento en el SDL",
+        "description": "Evento en el SDL",
+        "order": 3,
+        "disabled": false
+      },
+      "cndClassificationId": "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+      "cndClassification": {
+        "id": "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+        "type": null,
+        "typeId": "0ac5afc6-5496-4e71-b669-851d5b65e72c",
+        "value": "SOL AGNT - Eventos con solicitud de análisis del Agente",
+        "description": "SOL AGNT - Eventos con solicitud de análisis del Agente[1]",
+        "order": 11,
+        "disabled": false
+      },
+      "masterEventAditionalInfo": {
+        "id": "265b0b44-57e1-4ea1-f0d0-08d96c803245",
+        "eventId": "1f72bd7e-75b2-4258-7d08-08d96c80321f",
+        "companyShortName": "XM",
+        "endDate": "2021-08-28T14:57:00",
+        "hasDNA": false,
+        "hasCNO": true,
+        "hasENS": false
+      }
+    }
+]`)
 export class mocksEventsService {
    addMock() {
       return addEvent;

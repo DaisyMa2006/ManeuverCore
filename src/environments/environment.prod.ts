@@ -2,6 +2,7 @@ export const environment = {
   production: true,
   base_host: 'https://apps07-sio-back-maneuver-core-prd.azurewebsites.net/',
   base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prd.azurewebsites.net/', 
+  base_hostweb: 'https://apps12-sio-web-login-prd.azurewebsites.net/',
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
@@ -13,6 +14,7 @@ export const environment = {
     causeType: 'Causa Evento',
     eventType: 'Tipo de Evento',
     classificationEvent: "Clasificación CND de Eventos",
+    causesEventMasters: 'Tipo de causa',
     system: 'Sistemas',
     cause: 'Causa',
     event: 'Evento',
@@ -563,6 +565,11 @@ export const environment = {
     {id:'e1899840-00b9-43e0-b2b1-4940ceb48a40', value:'Reporte tensión', description:'Reporte tensión'}
   ],
 
+  typesNewEvent: [
+    {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
+    {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
+  ],
+
   yesNotList: [
     {id:"si", value:"Si", description: true},
     {id:"no", value:"No", description: false}
@@ -711,6 +718,7 @@ export const environment = {
     "CREAR_MANIOBRA_TIPICA": "CREAR MANIOBRA TIPICA",
     "EDITAR_MANIOBRA_TIPICA": "EDITAR MANIOBRA TIPICA",
     "ELIMINAR_MANIOBRA_TIPICA": "ELIMINAR MANIOBRA TIPICA",
+    "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO"
   },
   colors:{
     confirmationColor: '#440099',
@@ -738,8 +746,40 @@ export const environment = {
     inExecution: "EnEjecucion",
     inExecutionSuspended: "Ejecucion_Suspendida"
   },
-  
+
   systemSTR: "Str",
   subSystemField: 'Subsistema',
-  recomendationMaintenceValue: "MANTENIMIENTOS"
+  recomendationMaintenceValue: "MANTENIMIENTOS",
+
+  excludedClassificationForMaster: 'fbdf91e5-723a-497f-9d88-73c90401b83d',
+  statusForEventMaster: {created: '47c1e6db-6432-4f07-a415-933094b8fb25', validated: 'edfb190f-c84e-4dd0-b42e-0d0d32cd6a8f'},
+  causeTypeElementMaster: {
+    eventInStn: "bcafd0ba-0795-4df3-aec1-6d7c1c19586f", 
+    eventInStr: "8c0c3a72-bdbd-486e-9df8-8d357876221a",
+    eventInSdl: "f5de6a6f-19c8-4a37-856c-299848acb490",
+    others: "98c506df-6703-4a49-9e56-5519ba868c68"
+  },
+  classificationsForSTNEvent: [
+    "cba2db6b-e8e5-48b8-b8de-5017533609aa", "088d265a-b6db-4a0b-aec3-4c9305bfc3b4",
+    "b233e378-9a53-49cd-beb4-bedec8b26548", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+    "d0141075-89da-4c4e-a8d1-3db948ad20df", "ce972fc6-c075-4c34-aef1-afaee46908a2",
+    "bfd8329a-115f-4a3f-9c31-9380f6cea1ad", "17513abb-c58e-4004-a8f3-eb46b966b6bd",
+    "e60b93c1-dd16-41bc-884f-183561e0d7f7", "a6c41ee4-666c-42a5-b687-66903ca26f13"
+  ],
+  classificationsForSTREvent: [
+    "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
+    "1a23203f-8b7e-48da-b06a-b8d4ae9299de", "bc8cc560-8961-4554-9219-c0b881f98303",
+    "ca25eaf8-bed6-455e-90a9-e4ff96bd379d", "fa22e224-6ea3-4669-b668-5e1204d04b2c"
+  ],
+  classificationsForSDLAndOthers: [
+    "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
+    "e8ae4b30-bf67-424e-9e06-231e212ec40c", "d0141075-89da-4c4e-a8d1-3db948ad20df"
+  ],
+  classificationsForActiveCheckCNO: [
+    "17513abb-c58e-4004-a8f3-eb46b966b6bd", "e60b93c1-dd16-41bc-884f-183561e0d7f7",
+    "bfd8329a-115f-4a3f-9c31-9380f6cea1ad", "088d265a-b6db-4a0b-aec3-4c9305bfc3b4",
+    "cba2db6b-e8e5-48b8-b8de-5017533609aa", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
+    "d0141075-89da-4c4e-a8d1-3db948ad20df", "bc8cc560-8961-4554-9219-c0b881f98303",
+    "cafa3cc9-d128-467b-a95f-323c9966d452"
+  ]
 };

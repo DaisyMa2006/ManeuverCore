@@ -1,0 +1,70 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpModule } from '@angular/http';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
+import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { statusEventMock } from '@mocks/statusMock';
+import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
+
+import { EventsPanelComponent } from './events-panel.component';
+
+describe('EventsPanelComponent', () => {
+  let component: EventsPanelComponent;
+  let fixture: ComponentFixture<EventsPanelComponent>;
+  let typeValuesService: TypeValuesService;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ 
+        EventsPanelComponent 
+      ],
+      imports: [
+        HttpModule,
+        HttpClientTestingModule,
+        RouterTestingModule
+      ],
+      providers: [
+        TypeValuesService,
+        AuthenticationService,
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        {provide: ActivatedRoute, useValue: { 
+          snapshot: {
+            paramMap: convertToParamMap(
+              {
+                id: 'C0097843', 
+                actualStatus: 'Aprobada', 
+                dateFilter: '2013-09-16T17:00:00', 
+                consignmentGroup: null, 
+                flow: '466882ce-0ac4-4fb9-15f3-08d7f6ac4aee', 
+                panel: 'maneuvers'})
+              }}},
+      ],
+      schemas: [
+        NO_ERRORS_SCHEMA,
+        CUSTOM_ELEMENTS_SCHEMA
+      ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(EventsPanelComponent);
+    typeValuesService = TestBed.get(TypeValuesService);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should test service when this return for the then', () => {
+    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve(statusEventMock.slice()));
+    component.getStatusEvent();
+    expect(typeValuesService.getbytype).toHaveBeenCalled();
+  });
+});

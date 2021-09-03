@@ -60,6 +60,14 @@ export class ActionService {
       .catch(this.handleError);
   }
 
+  getFilterOptions(): Promise<any> {
+    return this.http
+      .get('action/getFilterOptions')
+      .toPromise()
+      .then(this.extractArrayData)
+      .catch(this.handleError);
+  }
+
   private extractData(res: Response) {
     if (res.text() === 'true' ) 
       return {};
