@@ -1248,7 +1248,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       if(isNullOrUndefined(actionIndexError)) {
         this.setTimesActions(positionActionInArray, event, 'instructionTime');
       }else {
-        let error = { text: 'El tiempo de instrucción de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
+        let error = this.setMessageErrorForTimes("instrucción", actionIndexError);
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
@@ -1263,7 +1263,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       if(isNullOrUndefined(actionIndexError)) {
         this.setTimesActions(positionActionInArray, event, 'occurrenceTime');
       }else {
-        let error = { text: 'El tiempo de ocurrencia de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
+        let error = this.setMessageErrorForTimes("ocurrencia", actionIndexError);
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
@@ -1284,7 +1284,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       if(isNullOrUndefined(actionIndexError)) {
         this.setTimesActions(positionActionInArray, event, 'confirmationTime');
       }else {
-        let error = { text: 'El tiempo de confirmación de esta acción, debe ser mayor o igual a los tiempos de instrucción, ocurrencia y confirmación de la acción ' + actionIndexError, type: 3 }
+        let error = this.setMessageErrorForTimes("confirmación", actionIndexError);
         this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
       }
     }else {
@@ -1295,12 +1295,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   searchErrorInSetTimesForManyActions(positionActionInArray, dateSelected) {
     let positionErrorAction = undefined;
     for(let i = 0; i < positionActionInArray; i++) {
-      if(this.utils.convertDateFormatServer(this.actions[i].instructionTime) > dateSelected || this.utils.convertDateFormatServer(this.actions[i].occurrenceTime) > dateSelected || this.utils.convertDateFormatServer(this.actions[i].confirmationTime) > dateSelected) {
+      if(this.utils.convertDateFormatServer(this.actions[i].instructionTime) > dateSelected) {
         positionErrorAction = i + 1
         break;
       }
     }
     return positionErrorAction;
+  }
+
+  setMessageErrorForTimes(timeError, actionIndexError) {
+    let timeMessage = (this.actions[actionIndexError - 1].causeOperationalId == environment.event && this.typePanel == 'event') || 
+      this.actions[actionIndexError - 1].withPriorAuthorization || this.actions[actionIndexError - 1].actionType.typeId == environment.ce ||
+      this.actions[actionIndexError - 1].actionType.typeId == environment.co ||
+      this.actions[actionIndexError - 1].actionType.typeId == environment.verification_action  ? 'ocurrencia' : 'instrucción';
+    return { text: 'El tiempo de ' + timeError + ' de esta acción, debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción ' + actionIndexError, type: 3 }
   }
 
   setTimesActions(positionActionInArray, infoActionToSet, timeSet) {
