@@ -39,6 +39,7 @@ import { CloneManeuverComponent } from 'src/app/components/clone-maneuver/clone-
 import { ModalActionsOperativesComponent } from 'src/app/components/modal-actions-operatives/modal-actions-operatives.component';
 import { Subscription } from 'rxjs';
 import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 declare var require: any;
 const $ = require('jquery');
@@ -617,6 +618,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.actions = this.initialActions;
+        this.$sectionTimes.actions = this.actions;
         this.flowDescription = this.flow.description;
       },
       error => {
@@ -953,6 +955,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.enableDisableDeleteButton(data.statusType.description);
                   // this.dataMessageUpdate.visibility = true;
                   this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
+                  this.actions = this.flow.actions;
                   this.loadingScreenService.stopLoading();
                   this.saveNewActionsOperative = false;
                   const successalert = new SioAlertModel(
