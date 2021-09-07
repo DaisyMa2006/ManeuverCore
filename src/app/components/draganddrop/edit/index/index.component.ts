@@ -796,7 +796,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     }
   }
 
-  setElementCausingByAction(position?) {
+  setElementCausingByAction(position?: string) {
     this.updateAdditionalFields = this.actionsServiceEvent.onChangeAditionalFields.subscribe({
       next: (data: any) => {
         if (isNullOrUndefined(position)) {
@@ -851,6 +851,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     const elementsAdded: SimpleChange = changes.elements;
     if (elementsAdded != null) {
       this.elements = elementsAdded.currentValue;
+    }
+    
+    if (changes['actions'] != undefined) {
+      if (changes['actions'].currentValue) {
+        this.actions = this.actions.map(actionItem => {actionItem.disabledAction = this.disabledDragActions; return actionItem});
+      }
     }
   }
 
@@ -1909,5 +1915,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  updateDragActions(isEditing, actions) {
+    this.disabledDragActions = !((isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP)) || (this.flow.statusTypeId == this.statusCompare));
+    console.log("disableDrag", this.disabledDragActions);
+    if(!isNullOrUndefined(this.actions)) {
+      this.actions = [...actions.map(item => { item.disabledAction = this.disabledDragActions; return item })];
+    }
+    return this.actions;
   }
 }

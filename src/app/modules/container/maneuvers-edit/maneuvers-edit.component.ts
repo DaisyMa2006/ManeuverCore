@@ -471,7 +471,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.$sectionTimes.consecutive(flowAndPanel);
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        this.actions = this.initialActions;
+        // this.actions = this.initialActions;
+        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.initialActions);
         this.flowDescription = this.flow.description;
       },
       error => {
@@ -593,7 +594,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.isCreatedStatus = (this.statusTypeId == environment.initialStatusTemplate);
         this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!isNullOrUndefined(this.userEditing) && this.userEditing != '');
         this.isEditing = !this.hiddenButtonEditCancel;
-  
+        
         this.statusTemplate(this.flow.statusTypeId);
         this.enableAcations = true;
         const index = this.flow.actions.findIndex(item => item.withPriorAuthorization);
@@ -616,7 +617,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.getElementsAsociate();
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        this.actions = this.initialActions;
+        // this.actions = this.initialActions;
+        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.initialActions);
         this.flowDescription = this.flow.description;
       },
       error => {
@@ -1066,7 +1068,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   //Fin actualización Maniobra
 
   //limpiar formulario
-  clearForm() {   
+  clearForm() {
     if (this.typePanel != 'typicalsFlows')
       this.statusTypeId == environment.initialStatusTemplate || !this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA) ? this.typePanel == "maneuvers" ? this.setTemplateValues() : this.setTemplateValuesEvent() : this.changeEditMode();
     else
@@ -1094,7 +1096,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.consignmentList = event;
   }
 
-  changeEditMode() {    
+  changeEditMode() { 
     this.loadingScreenService.startLoading();
     this.isEditing = !this.isEditing;
     this.hiddenButtonEditCancel = !this.hiddenButtonEditCancel;
@@ -1105,7 +1107,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       (this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA))) {
       let userEditingFlow = { "flowId": this.flow.id, "userEditing": this.isEditing ? this.user.name : '' };
       this.flowService.setUserEditing(userEditingFlow)
-        .then(() => { this.loadingScreenService.stopLoading(); })
+        .then(() => { 
+          this.loadingScreenService.stopLoading();
+          this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.actions);
+        })
         .catch((error) => {
           this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         });
@@ -1257,7 +1262,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     item.originPanel = null;
     item.active = true;
     item.blockTime = true;
-    item.disabledAction = false;
+    item.disabledAction = !(this.isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP));
+    // item.disabledAction = false;
     item.daysBetween = null;
   }
 

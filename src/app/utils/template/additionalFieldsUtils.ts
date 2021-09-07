@@ -216,12 +216,14 @@ export default class additionalFieldsUtils {
 
   equipoCausante(actions, elements, positionAction?) {
     if (!isNullOrUndefined(positionAction)) {
-      actions[positionAction].equiposCausantes = this.calculateEquipoCausante(actions, elements, positionAction);
+      actions[positionAction].equiposCausantes = this.calculateEquipoCausante(actions.slice(0, positionAction + 1), elements, positionAction);
+      // actions[positionAction].equiposCausantes = this.calculateEquipoCausante(actions, elements, positionAction);
     }
     else {
       actions.forEach((item, i) => {
         if (item.actionTypeId == environment.noOperativo) {
-          item = this.calculateEquipoCausante(actions, elements, i)
+          item = this.calculateEquipoCausante(actions.slice(0, i + 1), elements, i)
+          // item = this.calculateEquipoCausante(actions, elements, i)
         }
       });
     }
