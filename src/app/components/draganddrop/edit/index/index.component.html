@@ -56,7 +56,6 @@
                         'selectionPositionAction': (action.selected && !action.deleted) === true, 'islocked-class': action.locked }"
                         *ngFor="let action of actions; let i=index" cdkDragLockAxis="y" cdkDrag
                         [cdkDragDisabled]="action.disabledAction">
-                        {{action.disabledAction}}
                         <draggable-content-edit id="{{i}}" (click)="getContentIndex(action.index)"
                             [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
                             [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [action]="action"

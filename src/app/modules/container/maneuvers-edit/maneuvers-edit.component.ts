@@ -471,7 +471,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.$sectionTimes.consecutive(flowAndPanel);
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        // this.actions = this.initialActions;
         this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.initialActions);
         this.flowDescription = this.flow.description;
       },
@@ -617,7 +616,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.getElementsAsociate();
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        // this.actions = this.initialActions;
         this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.initialActions);
         this.flowDescription = this.flow.description;
       },
@@ -964,8 +962,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                     }
                   );
                   this.sioAlertService.alert(successalert);
-                  // this.dataMessageUpdate.message = 'Actualización correcta';
-                  // this.dataMessageUpdate.class = 'alert alert-success';
                 })
                 .catch((err) => {
                   this.loadingScreenService.stopLoading();
@@ -1032,8 +1028,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
               }
             );
             this.sioAlertService.alert(successalert);
-            // this.dataMessageUpdate.message = 'Actualización correcta';
-            // this.dataMessageUpdate.class = 'alert alert-success';
           })
           .catch((err) => {
             this.loadingScreenService.stopLoading();
@@ -1621,7 +1615,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     action.causeOperationalId = actionGenerate.causeOperationalId;
     action.elementCausingId = actionTypeId == environment.noOperativo ? actionGenerate.elementId : undefined;
     action.unavailableActionId = actionTypeId == environment.noOperativo ? actionGenerate.id : undefined;
-    // action.subSystemUnavailableAction = 'subsistema del elemento indisponible';
     action.cneZone = actionTypeId == environment.noOperativo ? element.cano != '' : undefined;
     action.causeOperationalId = this.typePanel == 'maneuvers' ? environment.maneuver : environment.event;
     return action;
