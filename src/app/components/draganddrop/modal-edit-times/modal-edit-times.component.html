@@ -12,6 +12,7 @@
               <datetime #instructionTimeDateTime class="time" [defaultTab]="'time'" [date]="action.instructionTime" [format]="'HH:mm'"            
                 (valueChange)="valueChangeInstructionTime($event)">
               </datetime>
+              <button class="btn sio-icon ico-cancelado p-0 ico-tablero" (click)="clearTimeInstruction()" title="Borrar tiempo"></button>
               <div *ngIf="showAlert">
                 <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
                   La hora de instrucción debe ser menor o igual a la de ocurrencia.
@@ -24,6 +25,7 @@
             <datetime #ocurrenceTimeDateTime class="time" [defaultTab]="'time'" [date]="action.occurrenceTime" [format]="'HH:mm'"
               (valueChange)="valueChangeOcurrenceTime($event)">
             </datetime>
+            <button class="btn sio-icon ico-cancelado p-0 ico-tablero" (click)="clearTimeOccurrence()" title="Borrar tiempo"></button>
             <div *ngIf="showAlert1">
                 <div class="alert alert-danger" ng-value="realStartDateElementValue">
                     La hora de ocurrencia debe ser mayor o igual a la de instrucción.
@@ -41,6 +43,7 @@
               <datetime #confirmationTimeDateTime class="time" [defaultTab]="'time'" [date]="action.confirmationTime" [format]="'HH:mm'"
                 (valueChange)="valueChangeConfirmationTime($event)">
               </datetime>
+              <button class="btn sio-icon ico-cancelado p-0 ico-tablero" (click)="clearTimeConfirmation()" title="Borrar tiempo"></button>
               <div *ngIf="showAlert3">
                 <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
                   La hora de Confirmación debe ser mayor o igual a la de ocurrencia.

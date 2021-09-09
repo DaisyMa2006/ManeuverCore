@@ -277,5 +277,35 @@ export class ModalEditTimesComponent implements OnInit {
     return ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c) 
     || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificationAction))
   }
+
+  clearTimeInstruction() {
+    this.action.instructionTime = null;
+    this.action.instructionTimeChecked = false;
+    this.action.occurrenceTime = null;
+    this.action.occurrenceTimeChecked = false;
+    this.action.confirmationTime = null;
+    this.action.confirmationTimeChecked = false;
+    this.action.statusTypeId = environment.type_values.statusApprovedAction;
+  }
+
+  clearTimeOccurrence() {
+    this.action.occurrenceTime = null;
+    this.action.occurrenceTimeChecked = false;
+    this.action.confirmationTime = null;
+    this.action.confirmationTimeChecked = false;
+    this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+    if(this.action.disabledInstructionTime || this.action.withPriorAuthorization || this.action.actionType.typeId == this.ce ||
+      this.action.actionType.typeId == this.c || this.action.actionTypeId == this.verificationAction) {
+        this.action.instructionTime = null;
+        this.action.instructionTimeChecked = false;
+        this.action.statusTypeId = environment.type_values.statusApprovedAction;
+    }
+  }
+
+  clearTimeConfirmation() {
+    this.action.confirmationTime = null;
+    this.action.confirmationTimeChecked = false;
+    this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+  }
 }
 
