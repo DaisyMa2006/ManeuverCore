@@ -1,0 +1,34 @@
+<div class="control-section">
+    <ejs-dialog #modalValidateLinks [width]='widthModalAddOpening' 
+        [animationSettings]='animationSettingsModalAddOpening' [showCloseIcon]='showCloseIconModalAddOpening'
+        [position]='position' [visible]='false' [isModal]='true' allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="modal-header">
+                <h6 class="modal-title">{{messageModal}}</h6>
+            </div>
+            <div class="dialogContent modal-docs">
+                <div class="row mb-3 mx-1">
+                    <ejs-grid #gridactionsLinks [dataSource]='links' [allowPaging]="true" [enableHover]="false" height='120px'
+                        [allowSelection]="true" [filterSettings]='filterSettings' [allowTextWrap]='true'
+                        [allowFiltering]="true" [selectionSettings]='selectionSettings' [pageSettings]="pageSettings">
+                        <e-columns>
+                            <e-column field='panel' headerText='Panel' width='100'></e-column>
+                            <e-column field='consecutive' headerText='Consecutivo' width='100'></e-column>
+                            <e-column field='type' headerText='Tipo' width='100'></e-column>
+                            <e-column field='startDate' headerText='Fecha inicial' width='100' type='dateTime'
+                                [format]='formatoptions'></e-column>
+                            <e-column field='description' headerText='Descripción' width='100'></e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" data-dismiss="modal"
+                (click)="close()">Aceptar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>
