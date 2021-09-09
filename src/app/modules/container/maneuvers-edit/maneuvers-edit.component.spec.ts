@@ -144,7 +144,7 @@ describe('ManeuversEditComponent', () => {
     spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree').and.returnValue(true);
     const sectionTimesComponent = jasmine.createSpyObj('SectionTimesComponent', ['setStartDatesInEdit','changeValueDescription','consecutive','setChangeEndDate']);
     component.$sectionTimes = sectionTimesComponent;
-    const dragComponent = jasmine.createSpyObj('DraggableEditComponent', ['getTransitionsByAction','valueChangeFlowStatus','changeEndDateTemplate','valueChangeScheduledStartDateFlow','valueChangeStartDate','hiddenFilter']);
+    const dragComponent = jasmine.createSpyObj('DraggableEditComponent', ['getTransitionsByAction','valueChangeFlowStatus','changeEndDateTemplate','valueChangeScheduledStartDateFlow','valueChangeStartDate','hiddenFilter', 'updateDragActions', 'getTransitionsByAction']);
     component.$draggableEdit = dragComponent;
     spyOn(component['createUtils'],'checkCompletedField').and.returnValue(Promise.resolve(true));
     spyOn(component['actionsServiceEvent'],'change');
