@@ -1309,8 +1309,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   setMessageErrorForTimes(timeError, actionIndexError) {
     let timeMessage = (this.actions[actionIndexError - 1].causeOperationalId == environment.event && this.typePanel == 'event') ||
       this.actions[actionIndexError - 1].withPriorAuthorization || this.actions[actionIndexError - 1].actionType.typeId == environment.ce ||
-      this.actions[actionIndexError - 1].actionType.typeId == environment.co ||
-      this.actions[actionIndexError - 1].actionType.typeId == environment.verification_action ? 'ocurrencia' : 'instrucción';
+      this.actions[actionIndexError - 1].actionType.typeId == environment.c ||
+      this.actions[actionIndexError - 1].actionType.typeId == environment.verification_action  ? 'ocurrencia' : 'instrucción';
     return { text: 'El tiempo de ' + timeError + ' de esta acción, debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción ' + actionIndexError, type: 3 }
   }
 

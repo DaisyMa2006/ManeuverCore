@@ -440,7 +440,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
         else{
           let timeMessage = (this.actions[this.action.index - 1].causeOperationalId == this.showInstructionTime && this.typePanel == 'event') || 
             this.actions[this.action.index - 1].withPriorAuthorization || this.actions[this.action.index - 1].actionType.typeId == environment.ce ||
-            this.actions[this.action.index - 1].actionType.typeId == environment.co ||
+            this.actions[this.action.index - 1].actionType.typeId == environment.c ||
             this.actions[this.action.index - 1].actionType.typeId == environment.verification_action ? 'ocurrencia' : 'instrucción';
           this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción anterior.', type: 3 })
         }
