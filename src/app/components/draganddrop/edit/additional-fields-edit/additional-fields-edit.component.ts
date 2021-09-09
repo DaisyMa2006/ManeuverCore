@@ -649,7 +649,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
               let listElementCausingFilter = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : [''];
               this.equiposCausantesForModal.forEach(elementField => {
                 if(isNullOrUndefined(listElementCausingFilter.find(itemListElement => itemListElement.id == elementField.id))){
-                  let itemEmpty = listElementCausingFilter.findIndex(itemEmpty => itemEmpty == '');
+                  let itemEmpty = listElementCausingFilter.findIndex(itemListEmpty => itemListEmpty == '');
                   itemEmpty != -1 ? listElementCausingFilter[itemEmpty] = elementField : listElementCausingFilter.push(elementField);
                 }
               });
