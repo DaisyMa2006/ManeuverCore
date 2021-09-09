@@ -130,15 +130,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Output() private onChangeEndDate = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
   @Output() allElementsInDb = new EventEmitter();
-  @ViewChild('liactions', { static: false }) $liactions: ElementRef;
-  @ViewChild('associatedTimes', { static: false }) $associatedTimes: TimeAutomaticComponent;
-  // @ViewChild(ModalActionTimeComponent) $timeActionModal: ModalActionTimeComponent;
-  @ViewChild(ModalEditTimesComponent, { static: false }) $timeActionModal: ModalEditTimesComponent;
-  @ViewChild('actionLocked', { static: false }) $actionLocked: LockedEditComponent;
-  @ViewChild(AdditionalFieldsConsignmentComponent, { static: false }) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
-  @ViewChild(AdditionalFieldsSettledComponent, { static: false }) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
-  @ViewChild(AdditionalFieldsUnavailabilityComponent, { static: false }) $additionalFieldsUnavailability: AdditionalFieldsUnavailabilityComponent;
-  @ViewChild(DraggableContentEditComponent, { static: false }) $contentEditFuntions: DraggableContentEditComponent;
+  @ViewChild('liactions', {static: false}) $liactions: ElementRef;
+  @ViewChild('associatedTimes', {static: false}) $associatedTimes: TimeAutomaticComponent;
+  @ViewChild(ModalEditTimesComponent, {static: false}) $timeActionModal: ModalEditTimesComponent;
+  @ViewChild('actionLocked', {static: false}) $actionLocked: LockedEditComponent;
+  @ViewChild(AdditionalFieldsConsignmentComponent, {static: false}) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
+  @ViewChild(AdditionalFieldsSettledComponent, {static: false}) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
+  @ViewChild(AdditionalFieldsUnavailabilityComponent, {static: false}) $additionalFieldsUnavailability: AdditionalFieldsUnavailabilityComponent;
+  @ViewChild(DraggableContentEditComponent, {static: false}) $contentEditFuntions: DraggableContentEditComponent;
   @ViewChildren(DraggableContentEditComponent) public $content: QueryList<DraggableContentEditComponent>;
   @ViewChildren(DraggableElementsEditComponent) private $elements: QueryList<DraggableElementsEditComponent>;
   @ViewChild('sidebar', { static: false }) sidebar: SidebarComponent;
@@ -149,7 +148,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   private editUtils: any;
   private elementsResctrictionsUtils: any;
   private multiSortableUtils: any;
-  // private elementSelected: any;
   selectedElements: Array<any> = [];
   private elementsCollapsed = false;
   private loadInit: boolean = false;
@@ -190,7 +188,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   elementsForPersistInDB: Array<any> = [];
   allTransitions: Array<any> = [];
   statusAction;
-  // groupedMatrix;
   lastActionsInDb: Array<any> = [];
   detailedCausesActived: Array<any> = [];
   detailedCauses: Array<TypeValueModel> = [];
@@ -436,14 +433,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             this.actions = actions;
             if (this.actions[event.index - 1] !== undefined) {
               const changedAction = this.actions.find(item => item.id == event.id);
-              const changedUpperAction = [...this.actions].reverse().find(item => item.index < event.index && item.index !== -1);//linea actual
+              const changedUpperAction = [...this.actions].reverse().find(item => item.index < event.index && item.index !== -1);
               this.valueChangeScheduledDateBefore(changedUpperAction, changedAction);
             }
-            // this.setElementCausingByAction(index);
-            if (isNullOrUndefined(this.updateAdditionalFields)) {
-              this.setElementCausingByAction(index);
+            
+            if(isNullOrUndefined(this.updateAdditionalFields)) {
+              this.setElementCausingByAction();
             }
-            this.actionsServiceEvent.aditionalFields(true);
+            this.actionsServiceEvent.aditionalFields(index);
           })
       })
   }
@@ -649,6 +646,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     do {
       this.validateTransitionsActions(this.actions.slice());
     } while (this.actions.find(item => !item.validation));
+    this.validateTimesInFlow();
   }
 
   validateTransitionsActions(actions) {
@@ -721,9 +719,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.actions[index] = event;
     this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i); });
-    // this.setElementCausingByAction(index);
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
-      this.setElementCausingByAction(index);
+    this.validateTimesInFlow();
+    if(isNullOrUndefined(this.updateAdditionalFields)) {
+      this.setElementCausingByAction();
     }
   }
 
@@ -741,8 +739,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             this.actions[index] = this.additionalFiledsUtils.clearFieldsInAction(this.actions[index]);
           }
         });
-        // this.setElementCausingByAction(index);
-        if (isNullOrUndefined(this.updateAdditionalFields)) {
+        this.validateTimesInFlow();
+        if(isNullOrUndefined(this.updateAdditionalFields)) {
           this.setElementCausingByAction();
         }
       })
@@ -752,16 +750,15 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeContentEmit(event) {
-    this.actionsServiceEvent.aditionalFields(true);
+    this.actionsServiceEvent.aditionalFields(undefined);
     this.actionsServiceEvent.showTransitionsErrors(true);
   }
 
   onChangeAvailability() {
-    // this.setElementCausingByAction();
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
+    if(isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
-    this.actionsServiceEvent.aditionalFields(true);
+    this.actionsServiceEvent.aditionalFields(undefined);
   }
 
   openModalAdditionalFieldsConsignmentEvent(dataModal) {
@@ -786,6 +783,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       action.position = i.toString();
       this.validateTransitions(action, action.index, i);
     });
+    this.validateTimesInFlow();
     this.actionsServiceEvent.showTransitionsErrors(true);
     if (this.typePanel == "typicalsFlows")
       this.actions[event.start].locked = false;
@@ -793,15 +791,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       const orderActionLocked = this.editUtils.findLockedActionOrder(this.actions);
       this.actions = this.editUtils.lockActionTimes(this.actions, orderActionLocked);
     }
-    // this.setElementCausingByAction(event.end);
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
-      this.setElementCausingByAction(event.end);
+    if(isNullOrUndefined(this.updateAdditionalFields)) {
+      this.setElementCausingByAction();
     }
   }
 
-  setElementCausingByAction(position?) {
+  setElementCausingByAction() {
     this.updateAdditionalFields = this.actionsServiceEvent.onChangeAditionalFields.subscribe({
-      next: (data: any) => {
+      next: (position: any) => {
         if (isNullOrUndefined(position)) {
           this.actions = this.additionalFiledsUtils.equipoCausante(this.actions, this.elements);
         }
@@ -855,6 +852,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (elementsAdded != null) {
       this.elements = elementsAdded.currentValue;
     }
+    
+    if (changes['actions'] != undefined) {
+      if (changes['actions'].currentValue) {
+        this.actions = this.actions.map(actionItem => {actionItem.disabledAction = this.disabledDragActions; return actionItem});
+      }
+    }
   }
 
   setAllPriorAuthorizationActions(value: any) {
@@ -870,7 +873,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.removeErrors();
     let position = this.actions.findIndex(item => item.id == event.id);
 
-    // this.indexAction = position;
     this.actions[position].active = false;
     this.actions[position].deleted = true;
     this.actions[position].selected = false;
@@ -891,6 +893,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.validateTransitions(action, action.index, index);
     });
     this.actionsServiceEvent.showTransitionsErrors(true);
+    this.validateTimesInFlow();
     this.changeActions.emit(this.actions);
     this.disabledEnabledButtonSave();
 
@@ -1168,16 +1171,16 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           this.actions.forEach((action, i) => {
             this.validateTransitions(action, action.index, i);
           });
+          this.validateTimesInFlow();
           this.loadingScreenService.stopLoading();
         }
       }
     });
 
-    // this.setElementCausingByAction();
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
+    if(isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
-    this.actionsServiceEvent.aditionalFields(true);
+    this.actionsServiceEvent.aditionalFields(undefined);
     this.changeActions.emit(this.actions);
   }
 
@@ -1472,16 +1475,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (this.templateStatusTypeId === environment.approved || this.templateStatusTypeId === environment.inaction || this.templateStatusTypeId === environment.requested) {
       this.blockComponent = true;
       if (!this.hasPermission(environment.permissions.MANEUVER_EDITAR)) {
-        this.disabledDragActions = true;
-        this.actions = !isNullOrUndefined(this.actions) ? this.actions.map(item => { item.disabledAction = true; return item }) : this.actions;
+        this.actions = this.updateDragActions(this.isEditing, this.actions);
         this.blockComponent = true;
       } else {
-        this.disabledDragActions = true;
-        this.actions = !isNullOrUndefined(this.actions) ? this.actions.map(item => { item.disabledAction = true; return item }) : this.actions;
+        this.actions = this.updateDragActions(this.isEditing, this.actions);
       }
     } else {
-      this.disabledDragActions = false;
-      this.actions = !isNullOrUndefined(this.actions) ? this.actions.map(item => { item.disabledAction = false; return item }) : this.actions;
+      this.actions = this.updateDragActions(this.isEditing, this.actions);
       this.blockComponent = false;
     }
   }
@@ -1516,6 +1516,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
     this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i) });
     this.actionsServiceEvent.showTransitionsErrors(true);
+    this.validateTimesInFlow();
     if (this.typePanel != "typicalsFlows") {
       let actionsReverse = this.actions.map(i => i).reverse();
       const changedUpperAction = actionsReverse.find(item => item.index < this.actions[index].index && item.index !== -1);
@@ -1924,5 +1925,31 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  updateDragActions(isEditing, actions) {
+    this.disabledDragActions = !((isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP)) || (this.flow.statusTypeId == this.statusCompare));
+    if(!isNullOrUndefined(this.actions)) {
+      this.actions = [...actions.map(item => { item.disabledAction = this.disabledDragActions; return item })];
+    }
+    return this.actions;
+  }
+
+  validateTimesInFlow() {
+    if(isNullOrUndefined(this.actions.find(actionFind => actionFind.error))) {
+      for(let i = 0; i < this.actions.length; i++) {
+        if(i != 0) {
+          let instructionTime = this.actions[i].instructionTime  < this.actions[i - 1].instructionTime;
+          let occurrenceTime = this.actions[i].occurrenceTime  < this.actions[i - 1].instructionTime;
+          let confirmationTime = this.actions[i].confirmationTime  < this.actions[i - 1].confirmationTime;
+          if(instructionTime || occurrenceTime || confirmationTime) {
+            this.actions[i].error = true;
+            let error = { text: 'Los tiempos de instrucción, ocurrencia y confirmación son menores a los tiempos de la acción anterior.', type: 3 };
+            this.searchErrorComponent(error, undefined, this.actions[i].id);
+            this.disabledEnabledButtonSave();
+          }
+        }
+      }
+    }
   }
 }
