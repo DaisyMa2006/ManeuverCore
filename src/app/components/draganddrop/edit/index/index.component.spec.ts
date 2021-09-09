@@ -49,6 +49,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { environment } from 'src/environments/environment';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
+import { FlowsMocks } from '@mocks/flowMock';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -68,6 +69,7 @@ describe('DraggableEditComponent', () => {
   let maneuverService: ManeuversService;
   let localStorageService: LocalStorageService;
   let cneZoneService: CneZoneService;
+  let flowsMocks = new FlowsMocks();
 
   
   beforeEach(async(() => {
@@ -667,6 +669,8 @@ describe('DraggableEditComponent', () => {
   it('Should test disabledSortable', () => {
     component['templateStatusTypeId'] = '8ffeeb36-49d5-4345-8240-bfa85c70fc78';
     component.actions = actionsMock;
+    component.isEditing = true;
+    component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return false}
     component.disableSortable();
     expect(component.blockComponent).toBeTruthy()
@@ -675,6 +679,8 @@ describe('DraggableEditComponent', () => {
   it('Should test disabledSortable actions null', () => {
     component['templateStatusTypeId'] = '8ffeeb36-49d5-4345-8240-bfa85c70fc78';
     component.actions = null;
+    component.isEditing = true;
+    component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return false}
     component.disableSortable();
     expect(component.blockComponent).toBeTruthy()
@@ -683,6 +689,8 @@ describe('DraggableEditComponent', () => {
   it('Should test disabledSortable disabledDragActions true', () => {
     component['templateStatusTypeId'] = '8ffeeb36-49d5-4345-8240-bfa85c70fc78';
     component.actions = actionsMock;
+    component.isEditing = false;
+    component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return true}
     component.disableSortable();
     expect(component.disabledDragActions).toBeTruthy()
@@ -691,6 +699,8 @@ describe('DraggableEditComponent', () => {
   it('Should test disabledSortable actions null', () => {
     component['templateStatusTypeId'] = '8ffeeb36-49d5-4345-8240-bfa85c70fc78';
     component.actions = null;
+    component.isEditing = true;
+    component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return true}
     component.disableSortable();
     expect(component.blockComponent).toBeTruthy()
@@ -699,6 +709,8 @@ describe('DraggableEditComponent', () => {
   it('Should test disabledSortable disabledDragActions true', () => {
     component['templateStatusTypeId'] = null;
     component.actions = actionsMock;
+    component.isEditing = true;
+    component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return true}
     component.disableSortable();
     expect(component.blockComponent).toBeFalsy()
@@ -707,6 +719,8 @@ describe('DraggableEditComponent', () => {
   it('Should test disabledSortable disabledDragActions true actions null', () => {
     component['templateStatusTypeId'] = null;
     component.actions = null;
+    component.isEditing = true;
+    component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return true}
     component.disableSortable();
     expect(component.blockComponent).toBeFalsy()
@@ -737,8 +751,10 @@ describe('DraggableEditComponent', () => {
     spyOn(component,'validateTransitions');
     spyOn(component,'valueChangeScheduledDateBefore');
     component.removeErrors = () => {}
+    component.searchErrorComponent = () => {}
     component.typePanel = 'typicalFlows';
     const event = {id:'44202014-6ff8-9526-519c-28fa5a56b756'}
+    component.disabledEnabledButtonSave = () => {};
     component.restoredAction(0);
     expect(component.valueChangeScheduledDateBefore).toHaveBeenCalled();
   })
