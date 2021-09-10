@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
-import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { DialogComponent, TooltipComponent } from '@syncfusion/ej2-angular-popups';
 import { SelectionSettingsModel } from '@syncfusion/ej2-grids';
 
 @Component({
@@ -12,18 +12,19 @@ export class ModalValidateActionComponent implements OnInit {
 
   @Input() links: Array<any> = [];
 
+
   filterSettings: any;
   selectionSettings: SelectionSettingsModel;
   pageSettings: any;
   formatoptions: Object;
-  
+
   messageModal = 'No es posible editar o eliminar la(s) accion(es) debido a que se encuentra asociada a las siguientes afectaciones:';
   titleModal = 'Editar o eliminar acción';
   animationSettingsModalAddOpening = { effect: 'None' };
   showCloseIconModalAddOpening = true;
   position: object = { X: 'center', Y: 'center' };
-  widthModalAddOpening = '50%';
-  
+  widthModalAddOpening = '80%';
+
 
   @ViewChild('gridactionsLinks', { static: true }) gridactionsLinks: GridComponent;
   @ViewChild('modalValidateLinks', { static: true }) modalValidateLinks: DialogComponent;
@@ -35,9 +36,10 @@ export class ModalValidateActionComponent implements OnInit {
     this.selectionSettings = { persistSelection: true, type: 'Single', checkboxOnly: false };
     this.pageSettings = { pageSizes: false, pageSize: 3 };
     this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
+    this.gridactionsLinks.autoFitColumns();
   }
 
-  open(){
+  open() {
     this.modalValidateLinks.show();
   }
 

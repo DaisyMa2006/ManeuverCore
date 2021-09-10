@@ -597,7 +597,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.isCreatedStatus = (this.statusTypeId == environment.initialStatusTemplate);
         this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!isNullOrUndefined(this.userEditing) && this.userEditing != '');
         this.isEditing = !this.hiddenButtonEditCancel;
-        
+
         this.statusTemplate(this.flow.statusTypeId);
         this.enableAcations = true;
         const index = this.flow.actions.findIndex(item => item.withPriorAuthorization);
@@ -964,16 +964,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
                     this.links = response.noUpdatesActions;
                     this.modalValidateLinks.open();
+                  } else {
+                    const successalert = new SioAlertModel(
+                      {
+                        type: "success",
+                        text: 'Maniobra guardada de forma exitosa.'
+                      }
+                    );
+
+                    this.sioAlertService.alert(successalert);
                   }
-
-                  const successalert = new SioAlertModel(
-                    {
-                      type: "success",
-                      text: 'Maniobra guardada de forma exitosa.'
-                    }
-                  );
-
-                  this.sioAlertService.alert(successalert);
                 })
                 .catch((err) => {
                   this.loadingScreenService.stopLoading();
@@ -1102,7 +1102,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.consignmentList = event;
   }
 
-  changeEditMode() { 
+  changeEditMode() {
     this.loadingScreenService.startLoading();
     this.isEditing = !this.isEditing;
     this.hiddenButtonEditCancel = !this.hiddenButtonEditCancel;
@@ -1113,7 +1113,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       (this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA))) {
       let userEditingFlow = { "flowId": this.flow.id, "userEditing": this.isEditing ? this.user.name : '' };
       this.flowService.setUserEditing(userEditingFlow)
-        .then(() => { 
+        .then(() => {
           this.loadingScreenService.stopLoading();
           this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.actions);
         })
@@ -1367,6 +1367,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
             this.links = response.noUpdatesActions;
             this.modalValidateLinks.open();
+            this.loadingScreenService.stopLoading();
           } else {
             mostrarError = true;
           }

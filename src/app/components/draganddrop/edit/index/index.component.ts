@@ -1446,6 +1446,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           if (response.data && response.data.length > 0) {
             this.links = response.data;
             this.modalValidateLinks.open();
+            this.loadingScreenService.stopLoading();
           } else {
             this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
           }
