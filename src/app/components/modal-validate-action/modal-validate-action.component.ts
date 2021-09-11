@@ -36,7 +36,6 @@ export class ModalValidateActionComponent implements OnInit {
     this.selectionSettings = { persistSelection: true, type: 'Single', checkboxOnly: false };
     this.pageSettings = { pageSizes: false, pageSize: 3 };
     this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
-    this.gridactionsLinks.autoFitColumns();
   }
 
   open() {
