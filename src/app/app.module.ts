@@ -137,7 +137,6 @@ import { CreateEventMasterComponent } from './components/events-maneuvers-master
 import { ModalValidateActionComponent } from './components/modal-validate-action/modal-validate-action.component';
 import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
 import { SioHttpInterceptor } from './interceptors/http.interceptor';
-import { JwtServices } from './services/jwt.service';
 
 @NgModule({
   declarations: [
@@ -271,7 +270,6 @@ import { JwtServices } from './services/jwt.service';
     { provide: APP_BASE_HREF, useValue: '/maneuverCore' },
     { provide: Http, useClass: SioPromiseInterceptor },
     { provide: HTTP_INTERCEPTORS, useClass: SioHttpInterceptor, multi: true },
-    JwtServices,
     LocalStorageService,
     AuthenticationService,
     GeneralService,

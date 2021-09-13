@@ -21,7 +21,6 @@ import { map } from 'lodash'
 // Translator Syncfusion
 import locale_ES from '../assets/l10n/es'
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
-import { JwtServices } from './services/jwt.service';
 setCulture('es');
 L10n.load(locale_ES);
 
@@ -59,14 +58,12 @@ export class AppComponent implements OnInit {
     private elementControllerService: ElementControllerService,
     private signalRService: SignalRService,
     private signalrRecelePIService: SignalrRecelePI,
-    private indexedDbServiceEvent: IndexedDbServiceEvent,
-    private jwtService: JwtServices
+    private indexedDbServiceEvent: IndexedDbServiceEvent
   ) {
 
     this.translate.setDefaultLang('es');
 
     this.matrixUtil = new matrixUtils();
-    this.jwtService.startRefreshTokenTimer();
   }
 
   ngOnInit() {

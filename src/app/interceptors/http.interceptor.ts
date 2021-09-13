@@ -7,7 +7,6 @@ import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
 import { assetUrl } from "src/single-spa/asset-url";
 import { AuthenticationService } from "../auth/authentication.service";
-import { JwtServices } from "../services/jwt.service";
 
 
 @Injectable()
@@ -19,7 +18,8 @@ export class SioHttpInterceptor implements HttpInterceptor {
    * URLs for which the loading screen should not be enabled
    */
   skippUrls = [
-    '/RefreshToken'
+    '/RefreshToken',
+    '/NotificationHub'
   ];
 
   singleSpaUrls = [
@@ -27,8 +27,7 @@ export class SioHttpInterceptor implements HttpInterceptor {
   ];
 
   constructor(private loadingScreenService: LoadingScreenService,
-    private authenticationService: AuthenticationService,
-    private jwtServices: JwtServices) { }
+    private authenticationService: AuthenticationService  ) { }
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     let displayLoadingScreen = false;
@@ -64,7 +63,7 @@ export class SioHttpInterceptor implements HttpInterceptor {
         }
       }),
       catchError(err => {
-        if ([401].includes(err.status) && this.jwtServices.userValue) {
+        if ([401].includes(err.status)) {
           this.authenticationService.logout();
         }
         const error = (err && err.error && err.error.message) || err.statusText;

@@ -7,6 +7,14 @@ import { environment } from 'src/environments/environment';
 import { AuthenticationService } from '../auth/authentication.service';
 import { throwError } from 'rxjs';
 
+/**
+  * URLs for which the loading screen should not be enabled
+  */
+var skippUrls = [
+    '/RefreshToken',
+    '/NotificationHub'
+];
+
 @Injectable()
 export class SioPromiseInterceptor extends Http {
 
@@ -16,11 +24,14 @@ export class SioPromiseInterceptor extends Http {
         super(backend, defaultOptions);
     }
 
-    request(options: RequestOptionsArgs): Observable<Response> {
+    request(options): Observable<Response> {
         if (this.authenticationService != undefined) {
             const token = this.authenticationService.token();
-            options.url = environment.base_host + "api/" + options.url;
+            const urlRequest = this.getUrlSkip(options.url);
+            options.url = urlRequest.length == 0 ? environment.base_host + "api/" + options.url : urlRequest;
+            options.headers.append('Content-Type', 'application/json; charset=utf-8');
             options.headers.append('Authorization', `Bearer ${token}`);
+            options.body = options._body;
         };
         return super.request(options.url, options)
             .catch((error: Response) => {
@@ -30,5 +41,16 @@ export class SioPromiseInterceptor extends Http {
                 }
                 return throwError(error)
             });
+    }
+
+    private getUrlSkip(requestUrl: string) {
+        let newRequestUrl: string = "";
+        for (const skippUrl of skippUrls) {
+            if (new RegExp(skippUrl).test(requestUrl)) {
+                newRequestUrl = requestUrl;
+                break;
+            }
+        }
+        return newRequestUrl;
     }
 }
