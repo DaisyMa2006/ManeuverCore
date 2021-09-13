@@ -13,7 +13,7 @@
                 (valueChange)="valueChangeInstructionTime($event)">
               </datetime>
               <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete" 
-                [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS || action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
+                [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS && action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
                 <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true" (click)="clearTimeInstruction()"></em>
               </ejs-tooltip>
               <div *ngIf="showAlert">
@@ -29,7 +29,7 @@
               (valueChange)="valueChangeOcurrenceTime($event)">
             </datetime>
             <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete" 
-              [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS || action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
+              [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS && action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
               <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true" (click)="clearTimeOccurrence()"></em>
             </ejs-tooltip>
             <div *ngIf="showAlert1">
@@ -50,7 +50,7 @@
                 (valueChange)="valueChangeConfirmationTime($event)">
               </datetime>
               <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete" 
-                [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS || action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
+                [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS && action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
                 <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true" (click)="clearTimeConfirmation()"></em>
               </ejs-tooltip>
               <div *ngIf="showAlert3">
