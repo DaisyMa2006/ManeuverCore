@@ -166,7 +166,7 @@ export class ModalEditTimesComponent implements OnInit {
   restartOnInitDateTimeComponents() {
     if(!this.instructionTimeIsDisable()) { this.instructionTimeDateTime.ngOnInit(); }
     this.ocurrenceTimeDateTime.ngOnInit();
-    if(!this.confimationTimeIsDisable()){ this.confirmationTimeDateTime.ngOnInit(); }
+    if(!this.confirmationTimeIsDisable()){ this.confirmationTimeDateTime.ngOnInit(); }
   }
 
   clearForm() {
@@ -193,7 +193,7 @@ export class ModalEditTimesComponent implements OnInit {
       this.instructionTime = isNullOrUndefined(this.instructionTime) ? this.ocurrenceTime : this.instructionTime;
     }
 
-    if(this.confimationTimeIsDisable()){
+    if(this.confirmationTimeIsDisable()){
       this.confirmationTime = this.ocurrenceTime;
     }
   }
@@ -203,7 +203,7 @@ export class ModalEditTimesComponent implements OnInit {
         || ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c) 
         || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificationAction))}
 
-  confimationTimeIsDisable(){
+  confirmationTimeIsDisable(){
     return ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c) 
     || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificationAction))
   }
