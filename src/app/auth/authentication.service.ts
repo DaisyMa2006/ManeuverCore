@@ -19,7 +19,7 @@ export class AuthenticationService {
         this.router.navigate(['/']);
     }
 
-    user() : object {
+    user() {
         if (!localStorage.getItem('user')) {
             return null;
         }
@@ -80,5 +80,12 @@ export class AuthenticationService {
 
     login(){
         localStorage.setItem("islogged","true");
+    }
+    token(): string {
+        if (!localStorage.getItem('token')) {
+            return null;
+        }
+        const token = localStorage.getItem('token');
+        return (localStorage.getItem('token')) ? token : null;
     }
 }
