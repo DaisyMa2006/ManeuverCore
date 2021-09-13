@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HttpModule, JsonpModule, RequestOptions } from '@angular/http';
+import { Http, HttpModule, JsonpModule, RequestOptions } from '@angular/http';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
 import { APP_BASE_HREF } from '@angular/common';
@@ -29,7 +29,6 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 /*********** Services ************/
-import { CustomRequestOptions } from './api/api';
 import { LocalStorageService } from './api/services/local-storage.service';
 import { TypeValuesService } from './api/services/sio/type-values.service';
 import { ManeuversService } from './api/services/sio/maneuvers.service';
@@ -136,6 +135,8 @@ import { EventsPanelComponent } from './modules/events-panel/events-panel.compon
 import { EventsMastersComponent } from './components/events-maneuvers-masters/events-masters/events-masters.component';
 import { CreateEventMasterComponent } from './components/events-maneuvers-masters/create-event-master/create-event-master.component';
 import { ModalValidateActionComponent } from './components/modal-validate-action/modal-validate-action.component';
+import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
+import { SioHttpInterceptor } from './interceptors/http.interceptor';
 
 @NgModule({
   declarations: [
@@ -267,7 +268,8 @@ import { ModalValidateActionComponent } from './components/modal-validate-action
   ],
   providers: [
     { provide: APP_BASE_HREF, useValue: '/maneuverCore' },
-    { provide: RequestOptions, useClass: CustomRequestOptions },
+    { provide: Http, useClass: SioPromiseInterceptor },
+    { provide: HTTP_INTERCEPTORS, useClass: SioHttpInterceptor, multi: true },
     LocalStorageService,
     AuthenticationService,
     GeneralService,
@@ -302,11 +304,6 @@ import { ModalValidateActionComponent } from './components/modal-validate-action
     ClockService,
     IndexedDbServiceEvent,
     TypicalFlowService,
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: LoadingScreenInterceptor,
-      multi: true
-    },
     SessionStorageService,
     FlowSelectableElementService
   ],
