@@ -238,12 +238,14 @@ export class SectionTimesComponent implements OnInit {
   }
 
   onChangeTemplateStatus(event) {
-    this.actualstatus = event.itemData.id;
-    if(this.notChangeStatus){
-      this.statusvalidate = this.actualstatus;
-      this.notChangeStatus = false;
+    if (event.itemData != null) {
+      this.actualstatus = event.itemData.id;
+      if(this.notChangeStatus){
+        this.statusvalidate = this.actualstatus;
+        this.notChangeStatus = false;
+      }
+      this.actualstatusEmit.emit(this.actualstatus);
     }
-    this.actualstatusEmit.emit(this.actualstatus);
   }
 
   onChangeTemplateStatusEdit(event) {

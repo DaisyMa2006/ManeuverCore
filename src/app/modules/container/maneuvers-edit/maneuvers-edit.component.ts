@@ -352,7 +352,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   getUser() {
-    const user = this.auth.user() as any;
+    const user = this.auth.user();
     this.user.name = user.name;
     this.user.company = user.companies.length > 0 ? user.companies[0].nombre : 'No registra';
   }
@@ -475,7 +475,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.$sectionTimes.consecutive(flowAndPanel);
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.initialActions);
+        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.initialActions)));
         this.flowDescription = this.flow.description;
       },
         error => {
@@ -552,7 +552,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
         this.initialFlow = JSON.parse(JSON.stringify(data));
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions));
-        this.actions = this.initialActions;
+        this.actions = JSON.parse(JSON.stringify(this.initialActions));
         this.loadingScreenService.stopLoading();
       },
         error => {
@@ -620,7 +620,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.getElementsAsociate();
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.initialActions);
+        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.initialActions)));
         this.flowDescription = this.flow.description;
       },
         error => {
@@ -862,6 +862,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           // $(`#modalSave`).modal('show');
           // $(`#modalSave`).draggable({ handle: ".modal-header" });
         } else {
+          this.actions = isNullOrUndefined(this.actions) ? [] : this.actions;
           const actionsCompleted = this.createUtils.checkActionsCompleted(this.actions);
           this.actions = this.createUtils.onlyCompletedActions(actionsCompleted);
           this.flow.startDate = this.utils.convertDate(this.flow.startDate);
@@ -1116,7 +1117,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.flowService.setUserEditing(userEditingFlow)
         .then(() => {
           this.loadingScreenService.stopLoading();
-          this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.actions);
+          if(!isNullOrUndefined(this.actions)) {
+            this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.actions);
+          }
         })
         .catch((error) => {
           this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -1492,28 +1495,32 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   createNewActionsOperativeOrNotOperative() {
     this.loadingScreenService.startLoading();
-    let actionsDisponible = [];
-    let actionsInDisponible = [];
-    for (let i = 0; i < this.actions.length; i++) {
-      if (this.actions[i].actionTypeId == environment.type_values.disponible && this.actions[i].index != -1 &&
-        isNullOrUndefined(actionsDisponible.find(itemActionDisponible => itemActionDisponible.elementId == this.actions[i].elementId))) {
-        actionsDisponible.push(this.actions[i]);
-      } else if (this.actions[i].actionTypeId == environment.indisponible && isNullOrUndefined(actionsInDisponible.find(itemActionInDisponible => itemActionInDisponible.elementId == this.actions[i].elementId)) &&
-        (this.allElements.find(itemElement => itemElement.id == this.actions[i].elementId)).cano != '' && this.actions[i].index != -1) {
-        actionsInDisponible.push(this.actions[i]);
+    if(!isNullOrUndefined(this.actions)) {
+      let actionsDisponible = [];
+      let actionsInDisponible = [];
+      for (let i = 0; i < this.actions.length; i++) {
+        if (this.actions[i].actionTypeId == environment.type_values.disponible && this.actions[i].index != -1 &&
+          isNullOrUndefined(actionsDisponible.find(itemActionDisponible => itemActionDisponible.elementId == this.actions[i].elementId))) {
+          actionsDisponible.push(this.actions[i]);
+        } else if (this.actions[i].actionTypeId == environment.indisponible && isNullOrUndefined(actionsInDisponible.find(itemActionInDisponible => itemActionInDisponible.elementId == this.actions[i].elementId)) &&
+          (this.allElements.find(itemElement => itemElement.id == this.actions[i].elementId)).cano != '' && this.actions[i].index != -1) {
+          actionsInDisponible.push(this.actions[i]);
+        }
       }
-    }
-
-    if ((actionsDisponible.length > 0 || actionsInDisponible.length > 0) && !this.saveNewActionsOperative) {
-      this.getDataForCreateActions(actionsDisponible, actionsInDisponible)
-        .then((actionsOperatives: any) => {
-          if (actionsOperatives.dataForOperativeAction.length > 0 || actionsOperatives.dataForNotOperativeAction.length > 0) {
-            this.loadingScreenService.stopLoading();
-            this.$createActionsOperativesModal.showModal(actionsOperatives);
-          } else {
-            this.flowServiceEvent.updateFlowWhenLoadActions(true);
-          }
-        });
+  
+      if ((actionsDisponible.length > 0 || actionsInDisponible.length > 0) && !this.saveNewActionsOperative) {
+        this.getDataForCreateActions(actionsDisponible, actionsInDisponible)
+          .then((actionsOperatives: any) => {
+            if (actionsOperatives.dataForOperativeAction.length > 0 || actionsOperatives.dataForNotOperativeAction.length > 0) {
+              this.loadingScreenService.stopLoading();
+              this.$createActionsOperativesModal.showModal(actionsOperatives);
+            } else {
+              this.flowServiceEvent.updateFlowWhenLoadActions(true);
+            }
+          });
+      } else {
+        this.flowServiceEvent.updateFlowWhenLoadActions(true);
+      }
     } else {
       this.flowServiceEvent.updateFlowWhenLoadActions(true);
     }
