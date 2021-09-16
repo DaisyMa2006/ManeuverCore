@@ -1014,15 +1014,17 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actionsServiceEvent.onChangeShowTransitionsErrors.subscribe({
       next: (data: any) => {
         for (let index = 0; index < this.actions.length; index++) {
-          if (this.actions[index].error && !this.actions[index].errorData.errorInDB) {
-            this.actions[index].errorData.errorInDB = false;
-            let statusValue = this.statusAction.find(item => item.id == this.actions[index].statusTypeId);
-            if (statusValue != undefined) {
-              this.actions[index].errorData.status = statusValue.value
+          if(!isNullOrUndefined(this.actions[index].errorData)) {
+            if (this.actions[index].error && !this.actions[index].errorData.errorInDB) {
+              this.actions[index].errorData.errorInDB = false;
+              let statusValue = this.statusAction.find(item => item.id == this.actions[index].statusTypeId);
+              if (statusValue != undefined) {
+                this.actions[index].errorData.status = statusValue.value
+              }
+              this.searchErrorComponent(this.actions[index].errorType, index, this.actions[index].id);
+            } else if (this.actions[index].error && this.actions[index].errorData.errorInDB || this.actions[index].errorType == 3) {
+              this.searchErrorComponent(this.actions[index].errorType, index, this.actions[index].id);
             }
-            this.searchErrorComponent(this.actions[index].errorType, index, this.actions[index].id);
-          } else if (this.actions[index].error && this.actions[index].errorData.errorInDB || this.actions[index].errorType == 3) {
-            this.searchErrorComponent(this.actions[index].errorType, index, this.actions[index].id);
           }
         }
       }
@@ -1450,8 +1452,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           } else {
             this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
           }
-        } catch (error) {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        } catch (errorTry) {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorTry));
         }
         this.loadingScreenService.stopLoading();
 
@@ -1943,14 +1945,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           let instructionTime = this.actions[i].instructionTime  < this.actions[i - 1].instructionTime;
           let occurrenceTime = this.actions[i].occurrenceTime  < this.actions[i - 1].instructionTime;
           let confirmationTime = this.actions[i].confirmationTime  < this.actions[i - 1].confirmationTime;
-          if(instructionTime || occurrenceTime || confirmationTime) {
+          if((instructionTime || occurrenceTime || confirmationTime) && this.actions[i].index != -1) {
             this.actions[i].error = true;
-            let error = { text: 'Los tiempos de instrucción, ocurrencia y confirmación son menores a los tiempos de la acción anterior.', type: 3 };
+            let error = { text: 'Los tiempos de instrucción, ocurrencia ó confirmación son menores a los tiempos de la acción anterior.', type: 3 };
             this.searchErrorComponent(error, undefined, this.actions[i].id);
-            this.disabledEnabledButtonSave();
           }
         }
       }
+      this.disabledEnabledButtonSave();
     }
   }
 }
