@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://apps07-sio-back-maneuver-core-prb.azurewebsites.net/',
   base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prb.azurewebsites.net/', 
   base_hostweb: 'https://apps12-sio-web-login-prb.azurewebsites.net/', 
@@ -620,6 +621,7 @@ export const environment = {
     "VER_GRID": "VER GRID",
     "DETALLE_CONSIGNACIONES": "DETALLE CONSIGNACIONES",
     "EDITAR_MANIOBRA": "EDITAR MANIOBRA",
+    "EDITAR_DRAGANDDROP": "EDITAR DRAGANDDROP",
     "EDITAR_AUTORIZACION_GRID": "EDITAR AUTORIZACION GRID",
     "EDITAR_TIEMPOS_EN_ACCION": "EDITAR TIEMPOS EN ACCION",
     "EDICION_AUTOMATICA_MANIOBRA": "EDICION AUTOMATICA MANIOBRA",
