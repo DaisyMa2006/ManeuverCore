@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent, TooltipComponent } from '@syncfusion/ej2-angular-popups';
 import { SelectionSettingsModel } from '@syncfusion/ej2-grids';
@@ -18,18 +19,17 @@ export class ModalValidateActionComponent implements OnInit {
   pageSettings: any;
   formatoptions: Object;
 
-  messageModal = 'No es posible editar o eliminar la(s) accion(es) debido a que se encuentra asociada a las siguientes afectaciones:';
+  messageModal = 'No es posible editar las siguientes acciones debido a que se encuentran asociadas a afectaciones:';
   titleModal = 'Editar o eliminar acción';
   animationSettingsModalAddOpening = { effect: 'None' };
   showCloseIconModalAddOpening = true;
   position: object = { X: 'center', Y: 'center' };
   widthModalAddOpening = '80%';
 
-
   @ViewChild('gridactionsLinks', { static: true }) gridactionsLinks: GridComponent;
   @ViewChild('modalValidateLinks', { static: true }) modalValidateLinks: DialogComponent;
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit() {
     this.filterSettings = { type: 'Excel' };
@@ -44,6 +44,24 @@ export class ModalValidateActionComponent implements OnInit {
 
   close() {
     this.modalValidateLinks.hide();
+  }
+
+  redirect(data) {
+    let urlTmp = "";
+
+    switch (data.panel) {
+      case 'Zonas Excluidas':
+        urlTmp += '/zonasExcluidas/zonasExcluidas-panel/';
+        break;
+      case 'Sucesos':
+        urlTmp += '/sucesos/app-sucesos/';
+        break;
+    }
+
+    const url = this.router.serializeUrl(this.router.createUrlTree([urlTmp], {
+      queryParams: { consecutive: data.consecutive, date: data.startDate }
+    }));
+    window.open(url, '_blank');
   }
 
 }
