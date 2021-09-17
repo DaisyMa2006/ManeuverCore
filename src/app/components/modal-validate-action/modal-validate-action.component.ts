@@ -1,7 +1,9 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent, TooltipComponent } from '@syncfusion/ej2-angular-popups';
 import { SelectionSettingsModel } from '@syncfusion/ej2-grids';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'modal-validate-action',
@@ -25,11 +27,10 @@ export class ModalValidateActionComponent implements OnInit {
   position: object = { X: 'center', Y: 'center' };
   widthModalAddOpening = '80%';
 
-
   @ViewChild('gridactionsLinks', { static: true }) gridactionsLinks: GridComponent;
   @ViewChild('modalValidateLinks', { static: true }) modalValidateLinks: DialogComponent;
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit() {
     this.filterSettings = { type: 'Excel' };
@@ -44,6 +45,25 @@ export class ModalValidateActionComponent implements OnInit {
 
   close() {
     this.modalValidateLinks.hide();
+  }
+
+  redirect(data) {
+    debugger
+    let urlTmp = "";
+
+    switch (data.panel) {
+      case 'Zonas Excluidas':
+        urlTmp += '/zonasExcluidas/zonasExcluidas-panel/';
+        break;
+      case 'Sucesos':
+        urlTmp += '/sucesos/app-sucesos/';
+        break;
+    }
+    debugger
+    const url = this.router.serializeUrl(this.router.createUrlTree([urlTmp], {
+      queryParams: { consecutive: data.consecutive, date: data.startDate }
+    }));
+    window.open(url, '_blank');
   }
 
 }
