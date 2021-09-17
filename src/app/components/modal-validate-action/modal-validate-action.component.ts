@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent, TooltipComponent } from '@syncfusion/ej2-angular-popups';
 import { SelectionSettingsModel } from '@syncfusion/ej2-grids';
-import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'modal-validate-action',
@@ -20,7 +19,7 @@ export class ModalValidateActionComponent implements OnInit {
   pageSettings: any;
   formatoptions: Object;
 
-  messageModal = 'No es posible editar o eliminar la(s) accion(es) debido a que se encuentra asociada a las siguientes afectaciones:';
+  messageModal = 'No es posible editar las siguientes acciones debido a que se encuentran asociadas a afectaciones:';
   titleModal = 'Editar o eliminar acción';
   animationSettingsModalAddOpening = { effect: 'None' };
   showCloseIconModalAddOpening = true;
