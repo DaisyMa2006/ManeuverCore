@@ -47,7 +47,6 @@ export class ModalValidateActionComponent implements OnInit {
   }
 
   redirect(data) {
-    debugger
     let urlTmp = "";
 
     switch (data.panel) {
@@ -58,7 +57,7 @@ export class ModalValidateActionComponent implements OnInit {
         urlTmp += '/sucesos/app-sucesos/';
         break;
     }
-    debugger
+
     const url = this.router.serializeUrl(this.router.createUrlTree([urlTmp], {
       queryParams: { consecutive: data.consecutive, date: data.startDate }
     }));
