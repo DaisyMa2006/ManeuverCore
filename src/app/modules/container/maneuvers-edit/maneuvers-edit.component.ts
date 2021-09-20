@@ -879,6 +879,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             });
           }
           if (this.flow.statusTypeId === environment.inaction) {
+            this.flow.realEndDate = this.$sectionTimes.lastStatus == environment.finished ? null : this.flow.realEndDate;
             this.flow.actions.forEach(item => {
               item.statusTypeId = item.statusTypeId == environment.type_values.statusCreateAction ? environment.type_values.statusApprovedAction : item.statusTypeId;
             });
