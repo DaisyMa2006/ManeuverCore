@@ -19,10 +19,15 @@
                         [allowFiltering]="true" [selectionSettings]='selectionSettings' [pageSettings]="pageSettings">
                         <e-columns>
                             <e-column field='order' headerText='Orden'></e-column>
-                            <e-column field='actionDescription' headerText='Action'>
+                            <e-column field='actionDescription' headerText='Acción'>
                             </e-column>
                             <e-column field='panel' headerText='Panel'></e-column>
-                            <e-column field='consecutive' headerText='Consecutivo'></e-column>
+
+                            <e-column field='consecutive' headerText='Consecutivo'>
+                                <ng-template #template let-data>
+                                    <a href="javascript:void(0)" (click)="redirect(data)">{{data.consecutive}}</a>
+                                </ng-template>
+                            </e-column>
                             <e-column field='type' headerText='Tipo'></e-column>
                             <e-column field='startDate' headerText='Fecha inicial' type='dateTime'
                                 [format]='formatoptions'></e-column>
