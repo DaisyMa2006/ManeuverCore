@@ -220,6 +220,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   messageError: boolean = false;
   updateDateService: any;
   saveAuthorization: boolean;
+  dateRealConsult: string;
 
   constructor(
     private formBuider: FormBuilder,
@@ -488,7 +489,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     if (this.search.text.length > 5) {
       this.filterByConsigments.Consecutive = this.search.text;
       this.filterByConsigments.ActualStatusIds = [];
-      this.filterByConsigments.ScheduledStartDate = null;
+      this.filterByConsigments.ScheduledStartDate = this.date;
       this.filterByConsigments.ActualStatusIds = null;
       this.searchByConsignment();
       this.grid.clearFiltering();
@@ -1084,6 +1085,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         }
         this.results = this.data.length;
+        this.dateRealConsult = moment(this.date).format("DD/MM/YYYY");
         this.getReceleConsignmet();
         this.loadingScreenService.stopLoading();
       })
@@ -1105,6 +1107,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.grid.searchSettings.key = '';
         this.grid.clearFiltering();
         this.results = this.data.length;
+        this.dateRealConsult = moment(this.date).format("DD/MM/YYYY");
         if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         this.loadingScreenService.stopLoading();
       })
@@ -1793,8 +1796,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   validateDatesInAffectation(dateAffectation) {
-    let dateTransform = moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.date).format("YYYY-MM-DD"));
-    return dateTransform;
+    return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.date).format("YYYY-MM-DD"));
   }
 
 }

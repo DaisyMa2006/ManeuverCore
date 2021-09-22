@@ -53,7 +53,7 @@
                 </em>
                 </div>
                 <div class="col-md-9 padding-center">
-                  {{date.scheduledEndDate | ddMMyyyy}}
+                  <span [ngClass]="validateDatesInAffectation(date.scheduledEndDate) ? 'colorOrangeForDates' : ''">{{date.scheduledEndDate | ddMMyyyy}}</span>
                 </div>
               </div>
             </ng-template>
