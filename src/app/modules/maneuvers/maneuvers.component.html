@@ -463,12 +463,12 @@
             *ngIf="(((realEndDateElementIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realEndDateElementIsOk && validated.REGISTRAR_FECHAS_REALES)); else ModalendDateElement">
             <div class="ponter" (click)="openCalendarEndRealDateElement(data)" data-toggle="modal"
                 data-target="#endRealDateElementModal">
-                <span>{{data.scheduledEndDate | ddMMyyyy}}</span>
+                <span [ngClass]=" validateDatesInAffectation(data.scheduledEndDate) ? 'colorOrangeForDates' : ''">{{data.scheduledEndDate | ddMMyyyy}}</span>
             </div>
         </div>
         <ng-template #ModalendDateElement>
             <div class="context">
-                <span>{{data.scheduledEndDate | ddMMyyyy}}</span>
+                <span [ngClass]=" validateDatesInAffectation(data.scheduledEndDate) ? 'colorOrangeForDates' : ''">{{data.scheduledEndDate | ddMMyyyy}}</span>
             </div>
         </ng-template>
     </div>

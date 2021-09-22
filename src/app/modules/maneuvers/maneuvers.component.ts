@@ -1792,4 +1792,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.hideModals();
   }
 
+  validateDatesInAffectation(dateAffectation) {
+    let dateTransform = moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.date).format("YYYY-MM-DD"));
+    return dateTransform;
+  }
+
 }
