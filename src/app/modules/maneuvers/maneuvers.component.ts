@@ -1796,7 +1796,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   validateDatesInAffectation(dateAffectation) {
-    return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.date).format("YYYY-MM-DD"));
+    return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.dateRealConsult).format("YYYY-MM-DD"));
   }
 
 }
