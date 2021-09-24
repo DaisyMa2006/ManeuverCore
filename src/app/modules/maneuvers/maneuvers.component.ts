@@ -337,7 +337,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.selectionSettings = { persistSelection: true, type: 'Multiple', checkboxOnly: true };
     let pageItems = ['Todos', 5, 10, 12, 20, 50, 100]
     this.pageSettings = { pageSizes: pageItems, pageSize: 100};
-    // this.pageSettings = { pageSizes: pageItems, pageSize: pageItems[4]};
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.toolbarOptions = ['ExcelExport'];
     this.filterSettings = { type: 'Excel' };
