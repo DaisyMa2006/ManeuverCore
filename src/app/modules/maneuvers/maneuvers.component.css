@@ -145,3 +145,7 @@ a-circleRed {
 .e-grid .e-spinner-pane { 
   display:none;
 }
+
+.colorOrangeForDates {
+  color: #ff6a13;
+}

@@ -28,6 +28,7 @@ import { AuthenticationService } from 'src/app/auth/authentication.service';
 import Utilities from 'src/app/utils/utilities';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
+import * as moment from 'moment';
 
 @Component({
   selector: 'consignment-group-grid',
@@ -471,6 +472,11 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       });
     });
   }
+
+  validateDatesInAffectation(dateAffectation) {
+    return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.dateFilter).format("YYYY-MM-DD"));
+  }
+
   //Valida roles, permisos y obtiene los permisos logeados
   get permissions() {
     return environment.permissions;
