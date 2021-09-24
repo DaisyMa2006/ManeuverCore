@@ -209,9 +209,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   recommendationsRecelePi: Array<any> = [];
   onSelectFlows: Array<any> = [];
   tittleConsecutive: any;
-  height = {
-    consignaciones: 350
-  };
+  // height = {
+  //   consignaciones: 700
+  //   // consignaciones: 350
+  // };
   consignmentConsecutive: Array<any>;
   lockValidate: any;
   utilities = new Utilities();
@@ -334,7 +335,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     this.filter = { type: 'Excel' };
     this.selectionSettings = { persistSelection: true, type: 'Multiple', checkboxOnly: true };
-    this.pageSettings = { pageSizes: true, pageSize: 20 };
+    let pageItems = ['Todos', 5, 10, 12, 20, 50, 100]
+    this.pageSettings = { pageSizes: pageItems, pageSize: 100};
+    // this.pageSettings = { pageSizes: pageItems, pageSize: pageItems[4]};
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.toolbarOptions = ['ExcelExport'];
     this.filterSettings = { type: 'Excel' };
@@ -1085,7 +1088,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         }
         this.results = this.data.length;
-        this.dateRealConsult = moment(this.date).format("DD/MM/YYYY");
+        this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
         this.getReceleConsignmet();
         this.loadingScreenService.stopLoading();
       })
@@ -1107,7 +1110,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.grid.searchSettings.key = '';
         this.grid.clearFiltering();
         this.results = this.data.length;
-        this.dateRealConsult = moment(this.date).format("DD/MM/YYYY");
+        this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
         if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         this.loadingScreenService.stopLoading();
       })
@@ -1796,7 +1799,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   validateDatesInAffectation(dateAffectation) {
-    return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.dateRealConsult).format("YYYY-MM-DD"));
+    return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(this.dateRealConsult);
   }
 
 }

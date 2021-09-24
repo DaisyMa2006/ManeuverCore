@@ -2,7 +2,7 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { ManeuversComponent } from './maneuvers.component'
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
-import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
+import { ConvertDateDDMMYYYY, ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { FormBuilder } from '@angular/forms';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { HttpModule } from '@angular/http';
@@ -80,6 +80,7 @@ describe('ManeuversComponent', () => {
         ManeuversComponent,
         AssetUrlPipe,
         ConvertDateFormatPipe,
+        ConvertDateDDMMYYYY,
         ReplacePipe,
       ],
       providers: [
@@ -1512,6 +1513,20 @@ describe('ManeuversComponent', () => {
     component.model.UpdateDate = component.updateDateService = "2021-03-10T06:00:00";
     component.changeDate(new Date());
     expect(component.messageError).toBe(false);
+  });
+
+  it('should call methods clearForm and hideModals', () => {
+    component.clearForm = () => {};
+    component.hideModals = () => {};
+    spyOn(component, 'hideModals');
+    component.closeModalsDates();
+    expect(component.hideModals).toHaveBeenCalled();
+  });
+
+  it('should test validateDatesInAffectation method', () => {
+    component.dateRealConsult = "2021-09-24";
+    let validate = component.validateDatesInAffectation("2021-09-25");
+    expect(validate).toBeTruthy();
   });
 });
 

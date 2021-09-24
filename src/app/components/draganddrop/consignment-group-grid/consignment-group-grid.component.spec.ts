@@ -174,4 +174,10 @@ describe('ConsignmentGroupGridComponent', () => {
     component.hasRole(environment.rolEditFlow);
     expect(service.hasUserRoles).toHaveBeenCalled();
   });
+
+  it('should test validateDatesInAffectation method', () => {
+    component.dateFilter = "2021-09-24";
+    let validate = component.validateDatesInAffectation("2021-09-25");
+    expect(validate).toBeTruthy();
+  });
 });
