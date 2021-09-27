@@ -241,6 +241,20 @@ export class CreateEventModalComponent implements OnInit {
     else { this.event.eventTypeId = null }
   }
 
+  onChangestatus(event) {
+    if (!event.isInteracted) { return }
+    if (event.itemData != null) { 
+      this.event.statusTypeId = event.itemData.id;
+      let state = environment.typesEventManeuvers.find(item => item.id == event.itemData.id);
+      if(this.event.statusType == undefined) this.event.statusType = new TypeValuesModel(); 
+      this.event.statusType.description = state.description; 
+      this.event.statusType.value = state.value;
+      this.event.statusType.id = state.id;  
+    }
+    else { this.event.statusTypeId = null }
+  }
+
+
   onElementSelected(event) {
     this.elementsCombo.defaultValue = event[0].value;
     this.elementsAsociated = []
