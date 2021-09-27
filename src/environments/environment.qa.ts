@@ -558,7 +558,7 @@ export const environment = {
   noOperativo: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
   operativo: '322bd6a7-ac69-46e2-8fdd-720a187af3c6',
 
-  typesEvent: [
+  typesEventManeuvers: [
     {id:'47c1e6db-6432-4f07-a415-933094b8fb25', value:'Creado', description:'Creado'},
     {id:'eca63cb3-0f3d-43b8-a388-8851766ceef6', value:'En ejecución', description:'En ejecución'},
     {id:'b955f523-d83d-476c-a165-a3c31e838f4a', value:'Finalizado', description:'Finalizado'},

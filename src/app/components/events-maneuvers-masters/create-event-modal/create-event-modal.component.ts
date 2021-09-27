@@ -245,7 +245,7 @@ export class CreateEventModalComponent implements OnInit {
     if (!event.isInteracted) { return }
     if (event.itemData != null) { 
       this.event.statusTypeId = event.itemData.id;
-      let state = environment.typesEvent.find(item => item.id == event.itemData.id);
+      let state = environment.typesEventManeuvers.find(item => item.id == event.itemData.id);
       if(this.event.statusType == undefined) this.event.statusType = new TypeValuesModel(); 
       this.event.statusType.description = state.description; 
       this.event.statusType.value = state.value;
