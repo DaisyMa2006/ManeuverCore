@@ -559,6 +559,12 @@ export const environment = {
   operativo: '322bd6a7-ac69-46e2-8fdd-720a187af3c6',
 
   typesEvent: [
+    {id:'47c1e6db-6432-4f07-a415-933094b8fb25', value:'Creado', description:'Creado'},
+    {id:'eca63cb3-0f3d-43b8-a388-8851766ceef6', value:'En ejecución', description:'En ejecución'},
+    {id:'b955f523-d83d-476c-a165-a3c31e838f4a', value:'Finalizado', description:'Finalizado'},
+  ],
+
+  statusEvent: [
     {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
     {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
     {id:'856f1c06-97ab-4379-82a0-3548aefc0516', value:'Reporte DNA', description:'Reporte DNA'},
