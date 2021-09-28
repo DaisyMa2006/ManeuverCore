@@ -5,7 +5,7 @@ import { existPermission, getUser, permissionByUserList } from '@sio/utility-aut
 @Injectable()
 export class AuthenticationService {
 
-    user() : object {
+    user() {
         return getUser();
     }
 
