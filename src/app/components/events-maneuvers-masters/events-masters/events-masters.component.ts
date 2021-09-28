@@ -112,6 +112,7 @@ export class EventsMastersComponent implements OnInit {
     this.enableOrDisableButtons();
   }
 
+  /* istanbul ignore next */
   enableOrDisableButtons() {
     if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) {
       this.grid.toolbarModule.enableItems(['btnNewEventsMasters'], false); 
@@ -130,7 +131,7 @@ export class EventsMastersComponent implements OnInit {
           }
         });
         let loginAgent = data.companies.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
-        this.loginAgent = !isNullOrUndefined(loginAgent) ? loginAgent : '';
+        this.loginAgent = !isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -196,7 +197,6 @@ export class EventsMastersComponent implements OnInit {
     this.eventsMastersService.getEventsMastersByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
-        console.log('eventos maestros', dataEventsMasters);
         this.eventsMaters = dataEventsMasters;
       })
       .catch((error) => {

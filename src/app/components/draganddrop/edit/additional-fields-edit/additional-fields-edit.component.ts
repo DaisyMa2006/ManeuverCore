@@ -649,13 +649,20 @@ export class AdditionalFieldsEditComponent implements OnInit {
               let listElementCausingFilter = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : [''];
               this.equiposCausantesForModal.forEach(elementField => {
                 if(isNullOrUndefined(listElementCausingFilter.find(itemListElement => itemListElement.id == elementField.id))){
-                  listElementCausingFilter.push(elementField);
+                  let itemEmpty = listElementCausingFilter.findIndex(itemListEmpty => itemListEmpty == '');
+                  itemEmpty != -1 ? listElementCausingFilter[itemEmpty] = elementField : listElementCausingFilter.push(elementField);
                 }
               });
-              this.actionList[3][index][0][0] = listElementCausingFilter;
+              this.actionList[3][index][0][0] = listElementCausingFilter.length > 0 ? listElementCausingFilter[0] == '' ? [] : listElementCausingFilter : [];
+              let unavailableActionId = this.actionList[3][index][0][0].find(itemList => itemList.idAction == this.action.unavailableActionId);
+              this.action.unavailableActionId = isNullOrUndefined(unavailableActionId) ? null : unavailableActionId.idAction;
+              this.action.elementCausingId = isNullOrUndefined(this.action.unavailableActionId) ? null : this.action.elementCausingId;
               let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
               if (indexField != -1) {
-                if (isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1]))) { this.actionList[3].splice(indexField, 1); }
+                if (isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1]))) { 
+                  this.actionList[3].splice(indexField, 1);
+                  this.action.subSystemUnavailableAction = undefined; 
+                }
               }
             });
         }

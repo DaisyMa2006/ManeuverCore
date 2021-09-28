@@ -111,7 +111,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   priorAuthorization(event) {
     this.action.withPriorAuthorization = event;
-    this.action.instructionTimeChecked = event;
+    //this.action.instructionTimeChecked = event;
     this.priorAuthorizationWasClickedContent.emit();
   }
 

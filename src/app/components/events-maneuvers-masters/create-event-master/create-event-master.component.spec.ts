@@ -1,25 +1,213 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpModule } from '@angular/http';
+import { RouterTestingModule } from '@angular/router/testing';
+import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { AuthenticationService } from 'src/app/auth/authentication.service';
+import * as moment from 'moment';
 
 import { CreateEventMasterComponent } from './create-event-master.component';
+import { environment } from 'src/environments/environment';
+import { classificationListMock } from '@mocks/eventsMock';
+import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
+import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import { EventsMastersModel } from 'src/app/model/event-master.model';
 
 describe('CreateEventMasterComponent', () => {
   let component: CreateEventMasterComponent;
   let fixture: ComponentFixture<CreateEventMasterComponent>;
+  let eventsMastersService: EventsMastersService;
+  let sioAlertService: SioAlertService
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ CreateEventMasterComponent ]
+      declarations: [ 
+        CreateEventMasterComponent 
+      ],
+      imports: [
+        HttpModule,
+        HttpClientTestingModule,
+        RouterTestingModule
+      ],
+      providers: [
+        AuthenticationService,
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+      ],
+      schemas: [
+        NO_ERRORS_SCHEMA,
+        CUSTOM_ELEMENTS_SCHEMA
+      ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CreateEventMasterComponent);
+    eventsMastersService = TestBed.get(EventsMastersService);
+    sioAlertService = TestBed.get(SioAlertService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show modal', () => {
+    component.modalEventsMaster = jasmine.createSpyObj('modalEventsMaster', ['show']);
+    component.showModal();
+  });
+
+  it('should change startDate when exist date', () => {
+    component.onChangeStartDate(new Date("08/31/2021 15:21"));
+    expect(component.startDateEvent).toEqual(moment(new Date("08/31/2021 15:21")).format('MM/DD/YYYY HH:mm'));
+  });
+
+  it('should not change startDate when exist date', () => {
+    component.onChangeStartDate(undefined);
+    expect(component.startDateEvent).toBeUndefined();
+  });
+
+  it('should change endDate when startDate > endDate', () => {
+    component.startDateEvent = moment(new Date("08/31/2021 15:21")).format('MM/DD/YYYY HH:mm');
+    component.endDateCreateZone = jasmine.createSpyObj('endDateCreateZone', ['ngOnChanges']);
+    component.onChangeEndDate(moment(new Date("08/30/2021 15:21")).format('MM/DD/YYYY HH:mm'));
+    expect(component.endDateEvent).toEqual(component.startDateEvent);
+  });
+
+  it('should change endDate when startDate <= endDate', () => {
+    component.startDateEvent = moment(new Date("08/30/2021 15:21")).format('MM/DD/YYYY HH:mm');
+    component.endDateCreateZone = jasmine.createSpyObj('endDateCreateZone', ['ngOnChanges']);
+    component.onChangeEndDate(moment(new Date("08/31/2021 15:21")).format('MM/DD/YYYY HH:mm'));
+    expect(component.endDateEvent).toEqual(moment(new Date("08/31/2021 15:21")).format('MM/DD/YYYY HH:mm'));
+  });
+
+  it('should not change endDate when event = undefined', () => {
+    component.onChangeEndDate(undefined);
+    expect(component.endDateEvent).toBeUndefined();
+  });
+
+  it('should change agent', () => {
+    let event = {itemData: {id: 'C001542', value: 'XM'}};
+    component.onChangeAgent(event);
+    expect(component.defaultAgent).toEqual(event.itemData.id);
+  });
+
+  it('should change status', () => {
+    let event = {itemData: {id: 'C001542', value: 'XM'}};
+    component.onChangeStatus(event);
+    expect(component.defaultStatus).toEqual(event.itemData.id);
+  });
+
+  it('should change description', () => {
+    let event = {target: {value: 'Prueba descripción'}};
+    component.onChangeDescription(event);
+    expect(component.valueDescription).toEqual(event.target.value);
+  });
+
+  it('should change cause when the cause is environment.causeTypeElementMaster.eventInStn', () => {
+    let event = {itemData: {id: environment.causeTypeElementMaster.eventInStn}};
+    spyOn(component, 'setClassificationList');
+    component.onChangeCause(event);
+    expect(component.setClassificationList).toHaveBeenCalled();
+  });
+
+  it('should change cause when the cause is environment.causeTypeElementMaster.eventInStr', () => {
+    let event = {itemData: {id: environment.causeTypeElementMaster.eventInStr}};
+    spyOn(component, 'setClassificationList');
+    component.onChangeCause(event);
+    expect(component.setClassificationList).toHaveBeenCalled();
+  });
+
+  it('should change cause when the cause is environment.causeTypeElementMaster.eventInSdl', () => {
+    let event = {itemData: {id: environment.causeTypeElementMaster.eventInSdl}};
+    spyOn(component, 'setClassificationList');
+    component.onChangeCause(event);
+    expect(component.setClassificationList).toHaveBeenCalled();
+  });
+
+  it('should set classification list',  () => {
+    component.classifications = classificationListMock.slice();
+    component.setClassificationList(environment.classificationsForSTNEvent);
+    expect(component.classificationList.length).toBeGreaterThan(0);
+  });
+
+  it('should change classification', () => {
+    let event = {itemData: {id: '17513abb-c58e-4004-a8f3-eb46b966b6bd'}};
+    component.onChangeClassification(event);
+    expect(component.defaultClassification).toEqual(event.itemData.id);
+  });
+
+  it('should change DNA', () => {
+    let event = {checked: true};
+    component.onChangeDNA(event);
+    expect(component.checkDNA).toBeTruthy();
+  });
+
+  it('should change ENS', () => {
+    let event = {checked: true};
+    component.onChangeENS(event);
+    expect(component.checkENS).toBeTruthy();
+  });
+
+  it('should change ENS', () => {
+    let event = {checked: true};
+    component.onChangeCNO(event);
+    expect(component.checkCNO).toBeTruthy();
+  });
+
+  it('should test clickHandler method', () => {
+    let args = {item: {id: 'btnNewActions'}};
+    component.clickHandler(args);
+    expect(component).toBeTruthy();
+  });
+
+  it('should return false when all fields are undefined', () => {
+    component.startDateEvent = undefined;
+    component.endDateEvent = undefined;
+    component.defaultAgent = undefined;
+    component.valueDescription = undefined;
+    component.defaultCause = undefined;
+    component.defaultClassification = undefined;
+    component.checkDNA = undefined;
+    component.checkENS = undefined;
+    component.checkCNO = undefined;
+    let validate = component.validateForm();
+    expect(validate).toBeFalsy();
+  });
+
+  it('should return false when all fields are undefined', () => {
+    component.startDateEvent = "08/31/2021 15:21";
+    component.endDateEvent = "08/31/2021 15:21";
+    component.defaultAgent = "XM";
+    component.valueDescription = "Prueba";
+    component.defaultCause = "bcafd0ba-0795-4df3-aec1-6d7c1c19586f";
+    component.defaultClassification = "cba2db6b-e8e5-48b8-b8de-5017533609aa";
+    component.checkDNA = true;
+    component.checkENS = false;
+    component.checkCNO = true;
+    spyOn(eventsMastersService, 'createEvent').and.returnValue(Promise.resolve());
+    component.createOrEdit = true;
+    component.modalEventsMaster = jasmine.createSpyObj('modalEventsMaster', ['hide']);
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve());
+    component.createOrEditEventMaster();
+    expect(eventsMastersService.createEvent).toHaveBeenCalled();
+  });
+
+  it('should call method for edit event', () => {
+    component.createOrEdit = false;
+    spyOn(component, 'editEventMaster');
+    component.validateForm = () => { return true}
+    component.createOrEditEventMaster();
+    expect(component.editEventMaster).toHaveBeenCalled();
+  });
+
+  it('should test service when this retur for the catch', () => {
+    spyOn(eventsMastersService, 'createEvent').and.returnValue(Promise.reject({status: 500}));
+    component.createEventMasterModel = () => {return new EventsMastersModel()}
+    component.createEventMaster();
+    expect(eventsMastersService.createEvent).toHaveBeenCalled();
   });
 });

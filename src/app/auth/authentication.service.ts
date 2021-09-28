@@ -28,4 +28,11 @@ export class AuthenticationService {
         })
         return validated;
     }
+    token(): string {
+        if (!localStorage.getItem('token')) {
+            return null;
+        }
+        const token = localStorage.getItem('token');
+        return (localStorage.getItem('token')) ? token : null;
+    }
 }

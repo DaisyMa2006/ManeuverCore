@@ -57,7 +57,7 @@ export class AppComponent implements OnInit {
     private elementControllerService: ElementControllerService,
     private signalRService: SignalRService,
     private signalrRecelePIService: SignalrRecelePI,
-    private indexedDbServiceEvent: IndexedDbServiceEvent,
+    private indexedDbServiceEvent: IndexedDbServiceEvent
   ) {
 
     this.matrixUtil = new matrixUtils();

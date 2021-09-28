@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe, registerLocaleData } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HttpModule, JsonpModule, RequestOptions } from '@angular/http';
+import { Http, HttpModule, JsonpModule, RequestOptions } from '@angular/http';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
 import { APP_BASE_HREF } from '@angular/common';
@@ -27,7 +27,6 @@ import { TabModule } from '@syncfusion/ej2-angular-navigations';
 // Translation
 
 /*********** Services ************/
-import { CustomRequestOptions } from './api/api';
 import { LocalStorageService } from './api/services/local-storage.service';
 import { TypeValuesService } from './api/services/sio/type-values.service';
 import { ManeuversService } from './api/services/sio/maneuvers.service';
@@ -78,7 +77,7 @@ import { UserServiceEvent } from './events/user.service.Event'
 /******** Pipes *************/
 import { BreadCrumbPipe } from './pipe/breadcrumb.pipe';
 import { ReversePipe, FilterVoltageElementPipe, OrderByVoltageDatePipe } from './pipe/voltage.pipe';
-import { ConvertDatePipe, FilterConsignmentsFlagsPipe, ConvertDateFormatPipe, ReplacePipe, ArrayFlowsPipe, removeAccentPipe,ReplaceCharacteresPipe, ConvertDateToHoursPipe } from './pipe/consignments.pipe'
+import { ConvertDatePipe, FilterConsignmentsFlagsPipe, ConvertDateFormatPipe, ReplacePipe, ArrayFlowsPipe, removeAccentPipe,ReplaceCharacteresPipe, ConvertDateToHoursPipe, ConvertDateDDMMYYYY } from './pipe/consignments.pipe'
 import { FilterTransitionPipe } from './pipe/transitions.pipe'
 import { TimesPipe, ClearTimePipe } from './pipe/times.pipe'
 
@@ -139,6 +138,9 @@ registerLocaleData(localeEsCo, 'es');
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
 import { EventsMastersComponent } from './components/events-maneuvers-masters/events-masters/events-masters.component';
 import { CreateEventMasterComponent } from './components/events-maneuvers-masters/create-event-master/create-event-master.component';
+import { ModalValidateActionComponent } from './components/modal-validate-action/modal-validate-action.component';
+import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
+import { SioHttpInterceptor } from './interceptors/http.interceptor';
 
 @NgModule({
   declarations: [
@@ -161,6 +163,7 @@ import { CreateEventMasterComponent } from './components/events-maneuvers-master
     TimesPipe,
     ClearTimePipe,
     FilterConsignmentsFlagsPipe,
+    ConvertDateDDMMYYYY,
     ConvertDateFormatPipe,
     FilterTransitionPipe,
     ReversePipe,
@@ -208,6 +211,7 @@ import { CreateEventMasterComponent } from './components/events-maneuvers-master
     EventsPanelComponent,
     EventsMastersComponent,
     CreateEventMasterComponent,
+    ModalValidateActionComponent,
   ],
   entryComponents: [
     MessageComponent
@@ -256,8 +260,8 @@ import { CreateEventMasterComponent } from './components/events-maneuvers-master
     LoadingScreenComponent
   ],
   providers: [
-    { provide: RequestOptions, useClass: CustomRequestOptions },
-
+    { provide: Http, useClass: SioPromiseInterceptor },
+    { provide: HTTP_INTERCEPTORS, useClass: SioHttpInterceptor, multi: true },
     LocalStorageService,
     AuthenticationService,
     GeneralService,
@@ -293,15 +297,7 @@ import { CreateEventMasterComponent } from './components/events-maneuvers-master
     IndexedDbServiceEvent,
     TypicalFlowService,
     SessionStorageService,
-    FlowSelectableElementService,
-    { provide: APP_BASE_HREF, useValue: '/' },
-
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: LoadingScreenInterceptor,
-      multi: true
-    },
-    { provide: LOCALE_ID, useValue: 'es-ES' },
+    FlowSelectableElementService
   ],
   bootstrap: [AppComponent],
 })
