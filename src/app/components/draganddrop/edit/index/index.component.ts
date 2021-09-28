@@ -473,6 +473,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           if (data == "changeScheduledStartDate" && isNullOrUndefined(errorAction)) {
             this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i) });
             this.actionsServiceEvent.showTransitionsErrors(true);
+            this.validateTimesInFlow();
           }
         }
       });
@@ -1340,8 +1341,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
               this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
               this.actions[i].confirmationTimeChecked = !isNullOrUndefined(this.actions[i].confirmationTime);
               this.actions[i].instructionTimeChecked = true;
-              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ?
-                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime : this.actions[i].occurrenceTime;
+              this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime;
               this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
@@ -1354,8 +1354,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
               this.actions[i].confirmationTime = infoActionToSet.dateTimeSelected;
               this.actions[i].occurrenceTime = this.actions[i].occurrenceTime == null ? this.actions[i].confirmationTime : this.actions[i].occurrenceTime;
               this.actions[i].occurrenceTimeChecked = this.actions[i].occurrenceTime != null ? true : this.actions[i].occurrenceTimeChecked;
-              this.actions[i].instructionTime = !this.actions[i].disabledInstructionTime ?
-                isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime : null;
+              this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime;
               this.actions[i].instructionTimeChecked = this.actions[i].instructionTime != null ? true : this.actions[i].instructionTimeChecked;
               this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
@@ -1942,9 +1941,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if(isNullOrUndefined(this.actions.find(actionFind => actionFind.error))) {
       for(let i = 0; i < this.actions.length; i++) {
         if(i != 0) {
-          let instructionTime = this.actions[i].instructionTime  < this.actions[i - 1].instructionTime;
-          let occurrenceTime = this.actions[i].occurrenceTime  < this.actions[i - 1].instructionTime;
-          let confirmationTime = this.actions[i].confirmationTime  < this.actions[i - 1].confirmationTime;
+          let instructionTime = !isNullOrUndefined(this.actions[i].instructionTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].instructionTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
+          let occurrenceTime = !isNullOrUndefined(this.actions[i].occurrenceTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].occurrenceTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
+          let confirmationTime = !isNullOrUndefined(this.actions[i].confirmationTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].confirmationTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
           if((instructionTime || occurrenceTime || confirmationTime) && this.actions[i].index != -1) {
             this.actions[i].error = true;
             let error = { text: 'Los tiempos de instrucción, ocurrencia ó confirmación son menores a los tiempos de la acción anterior.', type: 3 };
