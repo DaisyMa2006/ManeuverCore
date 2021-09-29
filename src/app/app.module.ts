@@ -80,7 +80,7 @@ import { UserServiceEvent } from './events/user.service.Event'
 /******** Pipes *************/
 import { BreadCrumbPipe } from './pipe/breadcrumb.pipe';
 import { ReversePipe, FilterVoltageElementPipe, OrderByVoltageDatePipe } from './pipe/voltage.pipe';
-import { ConvertDatePipe, FilterConsignmentsFlagsPipe, ConvertDateFormatPipe, ReplacePipe, ArrayFlowsPipe, removeAccentPipe,ReplaceCharacteresPipe, ConvertDateToHoursPipe } from './pipe/consignments.pipe'
+import { ConvertDatePipe, FilterConsignmentsFlagsPipe, ConvertDateFormatPipe, ReplacePipe, ArrayFlowsPipe, removeAccentPipe,ReplaceCharacteresPipe, ConvertDateToHoursPipe, ConvertDateDDMMYYYY } from './pipe/consignments.pipe'
 import { FilterTransitionPipe } from './pipe/transitions.pipe'
 import { TimesPipe, ClearTimePipe } from './pipe/times.pipe'
 import { DlDateTimeDateModule, DlDateTimePickerModule, DlDateTimeInputModule } from 'angular-bootstrap-datetimepicker';
@@ -159,6 +159,7 @@ import { SioHttpInterceptor } from './interceptors/http.interceptor';
     TimesPipe,
     ClearTimePipe,
     FilterConsignmentsFlagsPipe,
+    ConvertDateDDMMYYYY,
     ConvertDateFormatPipe,
     FilterTransitionPipe,
     ReversePipe,
