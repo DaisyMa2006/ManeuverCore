@@ -21,7 +21,7 @@ import { UserModel } from 'src/app/model/user.model';
 declare var require: any;
 const $ = require('jquery');
 
-fdescribe('CreateEventModalComponent', () => {
+describe('CreateEventModalComponent', () => {
   let component: CreateEventModalComponent;
   let fixture: ComponentFixture<CreateEventModalComponent>;
   let eventsService: EventsService;
