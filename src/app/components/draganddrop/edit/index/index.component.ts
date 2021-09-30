@@ -511,7 +511,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions.forEach((action, i) => {
       if (i > 0) {
         let actionsReverse = this.actions.map(actionItem => actionItem).reverse();
-        const upperActiveAction = actionsReverse.find(item => item.index < this.actions[i].index && item.index !== -1);
+        const upperActiveAction = actionsReverse.find(item => item.index < this.actions[i].index && item.index != -1);
         if (upperActiveAction) {
           this.valueChangeScheduledDateBefore(upperActiveAction, action);
         }
