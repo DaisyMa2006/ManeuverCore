@@ -696,4 +696,10 @@ describe('BodyComponent', () => {
     component.updateCneZoneEvent(action);
     expect(component.updateCneZone.emit).toHaveBeenCalled();
   });
+
+  it('should select one action', () => {
+    spyOn(component.selectedOnAction, 'emit');
+    component.selectOrDeselectAction();
+    expect(component.selectedOnAction.emit);
+  });
 });   
