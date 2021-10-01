@@ -1940,7 +1940,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     return this.actions;
   }
 
-<<<<<<< HEAD
   // validateTimesInFlow() {
   //   if(isNullOrUndefined(this.actions.find(actionFind => actionFind.error))) {
   //     for(let i = 0; i < this.actions.length; i++) {
@@ -1958,24 +1957,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   //     this.disabledEnabledButtonSave();
   //   }
   // }
-=======
-  validateTimesInFlow() {
-    if(isNullOrUndefined(this.actions.find(actionFind => actionFind.error))) {
-      for(let i = 0; i < this.actions.length; i++) {
-        if(i != 0) {
-          let instructionTime = !isNullOrUndefined(this.actions[i].instructionTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].instructionTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
-          let occurrenceTime = !isNullOrUndefined(this.actions[i].occurrenceTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].occurrenceTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
-          let confirmationTime = !isNullOrUndefined(this.actions[i].confirmationTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].confirmationTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
-          if((instructionTime || occurrenceTime || confirmationTime) && this.actions[i].index != -1) {
-            this.actions[i].error = true;
-            let error = { text: 'Los tiempos de instrucción, ocurrencia ó confirmación son menores a los tiempos de la acción anterior.', type: 3 };
-            this.searchErrorComponent(error, undefined, this.actions[i].id);
-          }
-        }
-      }
-      this.disabledEnabledButtonSave();
-    }
-  }
 
   selectOrDeselectAllActions(event) {
     this.actions.forEach(action => {
@@ -1986,5 +1967,4 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   selectedOnActionEvent(action) {
     this.getContentIndex(action.index)
   }
->>>>>>> feature/HU75925
 }
