@@ -171,3 +171,7 @@ div.col{
 .color-blue {
     color: #31ade9; 
 }
+
+.paddingNote {
+    padding-top: 3px;
+}

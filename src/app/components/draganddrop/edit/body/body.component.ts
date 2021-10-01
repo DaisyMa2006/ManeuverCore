@@ -354,7 +354,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   restoreAction(isDeleted) {
-    this.action.selected = isDeleted ? true : !this.action.selected;
     if (isDeleted) {
       this.action.deleted = !this.action.deleted;
       this.restoredAction.emit(this.actions.indexOf(this.action));

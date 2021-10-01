@@ -36,7 +36,9 @@
             </div>
             <div class="col-md-1-special"></div>
             <div class="col-md-1-special paddingCheck">
-                <ejs-checkbox (change)="selectOrDeselectAllActions($event)"></ejs-checkbox>
+                <ejs-tooltip #tooltip content="Seleccionar acciones">
+                    <ejs-checkbox (change)="selectOrDeselectAllActions($event)"></ejs-checkbox>
+                </ejs-tooltip>
             </div>
             <div class="col-md-1">
                 <span><strong>Instrucción</strong> </span><br>
@@ -59,7 +61,7 @@
                         'selectionPositionAction': (action.selected && !action.deleted) === true, 'islocked-class': action.locked }"
                         *ngFor="let action of actions; let i=index" cdkDragLockAxis="y" cdkDrag
                         [cdkDragDisabled]="action.disabledAction">
-                        <draggable-content-edit id="{{i}}" (click)="getContentIndex(action.index)"
+                        <draggable-content-edit id="{{i}}"
                             [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
                             [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [action]="action"
                             [elementsType]="elementsType" [systemsInDb]="systemsInDb" [elements]="elements"
