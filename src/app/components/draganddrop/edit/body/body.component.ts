@@ -67,6 +67,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalVerificationNoteEvent = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
+  @Output() selectedOnAction = new EventEmitter();
 
   @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
   @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
@@ -622,5 +623,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
 
   updateCneZoneEvent(action) {
     this.updateCneZone.emit(action);
+  }
+
+  selectOrDeselectAction() {
+    this.selectedOnAction.emit(this.action);
   }
 }

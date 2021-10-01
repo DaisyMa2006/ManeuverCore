@@ -1122,17 +1122,17 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.loadingScreenService.stopLoading(); //inicia en subsystem.
   }
 
-  getContentIndex(index: any) {
+  getContentIndex(index: any, checkAllActions?) {
     if (index == -1 || isNullOrUndefined(index)) {
       return;
     }
-    let actionSelectedPreview = this.actions.findIndex(indexActionSelected => indexActionSelected.selected);
+    // let actionSelectedPreview = this.actions.findIndex(indexActionSelected => indexActionSelected.selected);
     let positionActionToSelect = this.actions.findIndex(item => item.index == index);
-    if (actionSelectedPreview != - 1 && actionSelectedPreview != positionActionToSelect) {
-      this.actions[actionSelectedPreview].selected = false;
-    }
+    // if (actionSelectedPreview != - 1 && actionSelectedPreview != positionActionToSelect) {
+    //   this.actions[actionSelectedPreview].selected = false;
+    // }
     const value = this.actions[positionActionToSelect].selected;
-    this.actions[positionActionToSelect].selected = !value;
+    this.actions[positionActionToSelect].selected = !isNullOrUndefined(checkAllActions) ? checkAllActions : !value;
     this.indexAction = this.actions[positionActionToSelect].selected ? positionActionToSelect : undefined;
     this.editModeActionAndElementOff(this.actions[positionActionToSelect].id);
   }
@@ -1940,6 +1940,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     return this.actions;
   }
 
+<<<<<<< HEAD
   // validateTimesInFlow() {
   //   if(isNullOrUndefined(this.actions.find(actionFind => actionFind.error))) {
   //     for(let i = 0; i < this.actions.length; i++) {
@@ -1957,4 +1958,33 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   //     this.disabledEnabledButtonSave();
   //   }
   // }
+=======
+  validateTimesInFlow() {
+    if(isNullOrUndefined(this.actions.find(actionFind => actionFind.error))) {
+      for(let i = 0; i < this.actions.length; i++) {
+        if(i != 0) {
+          let instructionTime = !isNullOrUndefined(this.actions[i].instructionTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].instructionTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
+          let occurrenceTime = !isNullOrUndefined(this.actions[i].occurrenceTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].occurrenceTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
+          let confirmationTime = !isNullOrUndefined(this.actions[i].confirmationTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].confirmationTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
+          if((instructionTime || occurrenceTime || confirmationTime) && this.actions[i].index != -1) {
+            this.actions[i].error = true;
+            let error = { text: 'Los tiempos de instrucción, ocurrencia ó confirmación son menores a los tiempos de la acción anterior.', type: 3 };
+            this.searchErrorComponent(error, undefined, this.actions[i].id);
+          }
+        }
+      }
+      this.disabledEnabledButtonSave();
+    }
+  }
+
+  selectOrDeselectAllActions(event) {
+    this.actions.forEach(action => {
+      this.getContentIndex(action.index, event.checked)
+    });
+  }
+
+  selectedOnActionEvent(action) {
+    this.getContentIndex(action.index)
+  }
+>>>>>>> feature/HU75925
 }

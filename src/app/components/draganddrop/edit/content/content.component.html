@@ -14,7 +14,7 @@
       (cleanErrorTime)="valueCleanErrorTime($event)" (restoredAction)="restoredActionDeleted($event)"
       (changeAvailability)="onChangeAvailability()" (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
       (openModalVerificationNoteEvent)="openModalVerificationNote($event)"
-      (updateCneZone)="updateCneZoneEvent($event)">
+      (updateCneZone)="updateCneZoneEvent($event)" (selectedOnAction)="selectedOnActionEvent($event)">
     </draggable-body-edit>
   </div>
   <div class="card-footer collapse" id="footer{{action.index}}" style="height:2em" *ngIf="!action.deleted">

@@ -28,13 +28,16 @@
             <div class="col-md-2-extra">
                 <span><strong>Elemento</strong> </span>
             </div>
-            <div class="col-md-1-special">
+            <!-- <div class="col-md-1-special">
                 <span><strong>Tipo</strong> </span>
-            </div>
+            </div> -->
             <div class="col-md-2-min">
                 <span><strong>Agente</strong></span><br>
             </div>
             <div class="col-md-1-special"></div>
+            <div class="col-md-1-special paddingCheck">
+                <ejs-checkbox (change)="selectOrDeselectAllActions($event)"></ejs-checkbox>
+            </div>
             <div class="col-md-1">
                 <span><strong>Instrucción</strong> </span><br>
             </div>
@@ -81,7 +84,7 @@
                             (changeAvailability)="onChangeAvailability()"
                             (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
                             (openModalVerificationNoteEvent)="openModalVerificationNote($event)"
-                            (updateCneZone)="updateCneZoneEvent($event)">
+                            (updateCneZone)="updateCneZoneEvent($event)" (selectedOnAction)="selectedOnActionEvent($event)">
                         </draggable-content-edit>
                     </div>
                 </div>
