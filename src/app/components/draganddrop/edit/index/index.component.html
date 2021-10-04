@@ -37,7 +37,7 @@
             <div class="col-md-1-special"></div>
             <div class="col-md-1-special paddingCheck">
                 <ejs-tooltip #tooltip content="Seleccionar acciones">
-                    <ejs-checkbox (change)="selectOrDeselectAllActions($event)"></ejs-checkbox>
+                    <ejs-checkbox [checked]="checkedAllActions" (change)="selectOrDeselectAllActions($event)"></ejs-checkbox>
                 </ejs-tooltip>
             </div>
             <div class="col-md-1">

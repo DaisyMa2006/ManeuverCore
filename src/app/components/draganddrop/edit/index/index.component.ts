@@ -208,6 +208,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   verificationNoteValue = '';
   indexActionForVerificationNote;
   verificationAction = environment.verification_action;
+  checkedAllActions: boolean = false;
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -1959,12 +1960,17 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   // }
 
   selectOrDeselectAllActions(event) {
-    this.actions.forEach(action => {
-      this.getContentIndex(action.index, event.checked)
-    });
+    if(!isNullOrUndefined(this.actions)) {
+      this.checkedAllActions = !this.checkedAllActions;
+      this.actions.forEach(action => {
+        this.getContentIndex(action.index, event.checked)
+      });
+    }
   }
 
   selectedOnActionEvent(action) {
     this.getContentIndex(action.index)
+    this.checkedAllActions = this.actions.filter(actionFilter => actionFilter.selected).length == this.actions.length;
+    // this.checkedAllActions = true;
   }
 }
