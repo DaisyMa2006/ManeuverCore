@@ -318,3 +318,7 @@
     width: 400px !important; /* New width for default modal */
     height: 400px!important;
 }
+
+.paddingCheck {
+    padding-left: 5px;
+}
