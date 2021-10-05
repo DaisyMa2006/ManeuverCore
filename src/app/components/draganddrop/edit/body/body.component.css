@@ -175,3 +175,15 @@ div.col{
 .paddingNote {
     padding-top: 3px;
 }
+
+@media screen and (max-width: 1680px) {
+    .paddingCkeckActionShortScreen {
+        padding-left: 11px;
+    }
+}
+
+@media screen and (max-width: 1920px) {
+    .paddingCkeckActionLongScreen {
+        padding-left: 11px;
+    }
+}

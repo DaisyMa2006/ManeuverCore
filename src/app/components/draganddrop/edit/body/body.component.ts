@@ -52,6 +52,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() checkValidationTime: boolean;
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
+  @Input() classCheckAction: string;
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
@@ -104,7 +105,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   confirmationColor: any;
   instructionColor: string;
   agentTooltip: any;
-  sioAlert: any
+  sioAlert: any;
   constructor(
     private flowService: FlowService,
     private auth: AuthenticationService,

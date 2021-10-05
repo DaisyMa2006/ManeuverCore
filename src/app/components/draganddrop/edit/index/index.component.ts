@@ -209,6 +209,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   indexActionForVerificationNote;
   verificationAction = environment.verification_action;
   checkedAllActions: boolean = false;
+  classCheckAction: string = '';
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -754,6 +755,17 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   valueChangeContentEmit(event) {
     this.actionsServiceEvent.aditionalFields(undefined);
     this.actionsServiceEvent.showTransitionsErrors(true);
+    this.setClassForChecksActions();
+  }
+
+  /* istanbul ignore next */
+  setClassForChecksActions() {
+    let rowHeight = 0;
+    for(let i = 0; i < this.actions.length; i++) {
+      rowHeight += $(`#draggablecontentedit${this.actions[i].index}`)[0].offsetHeight;
+      this.classCheckAction =  rowHeight > 395 && rowHeight <= 620 ? 'paddingCkeckActionShortScreen' : rowHeight > 620 ? 'paddingCkeckActionLongScreen' : '';
+      if(rowHeight > 620) { break }
+    }
   }
 
   onChangeAvailability() {

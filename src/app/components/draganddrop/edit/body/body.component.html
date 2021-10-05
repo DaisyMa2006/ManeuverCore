@@ -65,7 +65,7 @@
             </div>
         </ejs-tooltip>
     </div>
-    <div class="col-md-1-special" [ngClass]="action.deleted ? 'deleted' : ''">
+    <div class="col-md-1-special {{classCheckAction}}" [ngClass]="action.deleted ? 'deleted' : ''">
         <ejs-checkbox #selectAction [checked]="action.selected" (change)="selectOrDeselectAction()"></ejs-checkbox>
     </div>
     <div class="col-md-1"
