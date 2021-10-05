@@ -6,7 +6,7 @@
       [consignmentsList]="consignmentsList" [blockComponent]="blockComponent" [causesActivedByPanel]="causesActivedByPanel"
   [checkValidationTime]="checkValidationTime" [typePanel]="typePanel" [matrixActionCause]="matrixActionCause" [matrixDetailedCausesSystems]="matrixDetailedCausesSystems" [allElementsInDb]="allElementsInDb"
       (changeStartDate)="valueChangeStartDate($event)" (changeElement)="valueChangeElement($event)"
-      [validated]="validated" (changeTransition)="valueChangeTransition($event)"
+      [validated]="validated" (changeTransition)="valueChangeTransition($event)" [classCheckAction]="classCheckAction"
       (changeInstructionTime)="valueChangeInstructionTime($event)"
       (changeOccurrenceTime)="valueChangeOccurrenceTime($event)"
       (changeConfirmationTime)="valueChangeConfirmationTime($event)"
@@ -14,7 +14,7 @@
       (cleanErrorTime)="valueCleanErrorTime($event)" (restoredAction)="restoredActionDeleted($event)"
       (changeAvailability)="onChangeAvailability()" (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
       (openModalVerificationNoteEvent)="openModalVerificationNote($event)"
-      (updateCneZone)="updateCneZoneEvent($event)">
+      (updateCneZone)="updateCneZoneEvent($event)" (selectedOnAction)="selectedOnActionEvent($event)">
     </draggable-body-edit>
   </div>
   <div class="card-footer collapse" id="footer{{action.index}}" style="height:2em" *ngIf="!action.deleted">
