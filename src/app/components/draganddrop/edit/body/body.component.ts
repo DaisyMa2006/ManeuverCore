@@ -52,6 +52,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() checkValidationTime: boolean;
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
+  @Input() classCheckAction: string;
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
@@ -104,7 +105,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   confirmationColor: any;
   instructionColor: string;
   agentTooltip: any;
-  sioAlert: any
+  sioAlert: any;
   constructor(
     private flowService: FlowService,
     private auth: AuthenticationService,
@@ -354,7 +355,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   restoreAction(isDeleted) {
-    this.action.selected = isDeleted ? true : !this.action.selected;
     if (isDeleted) {
       this.action.deleted = !this.action.deleted;
       this.restoredAction.emit(this.actions.indexOf(this.action));
@@ -421,15 +421,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.instructionTime = this.instructionTime == undefined ? this.utils.convertDate(new Date()) : this.instructionTime;
     this.instructionTime = this.utils.convertDateFormatServer(this.instructionTime);
     if(!this.checkValidationTime) {
-      // if (this.actions[this.action.index - 1] != undefined)
-      //   this.instructionTimeActionBefore = this.actions[this.action.index - 1].instructionTime != null ? this.actions[this.action.index - 1].instructionTime : '0';
-      // else
-      //   this.instructionTimeActionBefore = '0';
-  
-      // this.instructionTimeActionBefore = this.instructionTimeActionBefore != '0' ? this.utils.convertDateFormatServer(this.instructionTimeActionBefore) : this.instructionTimeActionBefore;
-  
       if (this.instructionTime != undefined || this.hasPermission(environment.permissions.MANEUVER_TIEMPO_INSTRUCCION)) {
-        // if (Date.parse(this.instructionTime) >= Date.parse(this.instructionTimeActionBefore)) {
           this.action.instructionTime = this.instructionTime;
           if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
@@ -437,14 +429,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           }
           this.cleanErrorTime.emit(true);
           this.changeInstructionTime.emit({action: this.action, instructionTimeChecked: false});
-        // }
-        // else{
-        //   let timeMessage = (this.actions[this.action.index - 1].causeOperationalId == this.showInstructionTime && this.typePanel == 'event') || 
-        //     this.actions[this.action.index - 1].withPriorAuthorization || this.actions[this.action.index - 1].actionType.typeId == environment.ce ||
-        //     this.actions[this.action.index - 1].actionType.typeId == environment.c ||
-        //     this.actions[this.action.index - 1].actionType.typeId == environment.verification_action ? 'ocurrencia' : 'instrucción';
-        //   this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción anterior.', type: 3 })
-        // }
       }
     }else {
       this.changeInstructionTime.emit({action: this.action, dateTimeSelected: this.instructionTime, instructionTimeChecked: false});
@@ -467,14 +451,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.occurrenceTime = this.utils.convertDateFormatServer(this.occurrenceTime);
     if (Date.parse(this.occurrenceTime) >= Date.parse(this.instructionTime)) {
       if(!this.checkValidationTime) {
-
-        // if (this.actions[this.action.index - 1] != undefined)
-        //   this.instructionTimeActionBefore = this.actions[this.action.index - 1].instructionTime != null ? this.actions[this.action.index - 1].instructionTime : this.utils.convertDate(new Date());
-        // else
-        //   this.instructionTimeActionBefore = '0';
-    
-        // this.instructionTimeActionBefore = this.instructionTimeActionBefore != '0' ? this.utils.convertDateFormatServer(this.instructionTimeActionBefore) : this.instructionTimeActionBefore;
-        // if (Date.parse(this.occurrenceTime) >= Date.parse(this.instructionTimeActionBefore)) {
           this.action.occurrenceTimeChecked = true;
           this.action.occurrenceTime = this.occurrenceTime;
           this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
@@ -491,14 +467,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
           this.changeOccurrenceTime.emit({action: this.action});
-        // }
-        // else {
-        //   let timeMessage = (this.actions[this.action.index - 1].causeOperationalId == this.showInstructionTime && this.typePanel == 'event') || 
-        //     this.actions[this.action.index - 1].withPriorAuthorization || this.actions[this.action.index - 1].actionType.typeId == environment.ce ||
-        //     this.actions[this.action.index - 1].actionType.typeId == environment.co ||
-        //     this.actions[this.action.index - 1].actionType.typeId == environment.verification_action ? 'ocurrencia' : 'instrucción';
-        //   this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción anterior.', type: 3 })
-        // }
       }else {
           this.changeOccurrenceTime.emit({action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false});
       }
@@ -512,13 +480,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.confirmationTime = this.action.confirmationTime == null ? this.utils.convertDateFormatServer(this.confirmationTime) : this.action.confirmationTime;
     this.instructionTime = this.action.instructionTime == null ? '0' : this.action.instructionTime;
     this.occurrenceTime = this.action.occurrenceTime == null ? '0' : this.action.occurrenceTime;
-    // let confirmationTimeBedore = this.actions[this.action.index - 1] != undefined ? this.actions[this.action.index - 1].confirmationTime != null ? 
-    //   this.actions[this.action.index - 1].confirmationTime : '0' : '0';
-    // confirmationTimeBedore = confirmationTimeBedore != '0' ? this.utils.convertDateFormatServer(confirmationTimeBedore) : confirmationTimeBedore;
-
     if (Date.parse(this.confirmationTime) >= Date.parse(this.occurrenceTime) && Date.parse(this.confirmationTime) >= Date.parse(this.instructionTime)) {
       if(!this.checkValidationTime) {
-        // if(Date.parse(this.confirmationTime) >= Date.parse(confirmationTimeBedore)) {
           this.action.confirmationTimeChecked = true;
           this.action.confirmationTime = this.action.confirmationTime == null ? this.confirmationTime : this.action.confirmationTime;
           this.action.occurrenceTime = this.action.occurrenceTime == null ? this.confirmationTime : this.action.occurrenceTime;
@@ -534,9 +497,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
           this.changeConfirmationTime.emit({action: this.action});
-        // }else {
-        //   this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser mayor o igual a la de confirmación de la acción anterior.', type: 3 })
-        // }
       }else {
         this.changeConfirmationTime.emit({action: this.action, dateTimeSelected: this.confirmationTime, instructionTimeChecked: false});
       }

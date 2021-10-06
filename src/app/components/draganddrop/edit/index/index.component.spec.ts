@@ -1317,6 +1317,7 @@ describe('DraggableEditComponent', () => {
   it('Should test valueChangeContentEmit',() => {
     spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue(true);
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue(true);
+    component.setClassForChecksActions = () => {};
     component.valueChangeContentEmit(true);
     expect(component['actionsServiceEvent'].aditionalFields).toHaveBeenCalled();
   })
