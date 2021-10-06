@@ -523,8 +523,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   editModeListenerAction(actions: any) {
     this.actionsServiceEvent.changeTime(true);
     actions.forEach(action => {
+      let selectedAction = this.actions[action.order].selected;
       this.actions[action.order] = action;
       this.actions[action.order].daysBetween = this.utils.betweenTwoDates(this.flow.startDate, action.scheduledStartDate);
+      this.actions[action.order].selected = selectedAction;
       this.unlockedAction(action);
       this.validateCompanyInit(action.order);
       this.actions[action.order].statusType = this.statusTypeValues.filter(item => item.id == action.statusTypeId)[0];//No borrar funcionalidad de estados en acciones
