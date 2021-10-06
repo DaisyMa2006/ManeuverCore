@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, OnDestroy, Output } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { isNullOrUndefined } from 'util';
@@ -40,6 +40,7 @@ import { ModalActionsOperativesComponent } from 'src/app/components/modal-action
 import { Subscription } from 'rxjs';
 import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
 import { ModalValidateActionComponent } from 'src/app/components/modal-validate-action/modal-validate-action.component';
+import { ConsignmentSummaryComponent } from 'src/app/components/draganddrop/consignment-summary/consignment-summary.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -52,6 +53,7 @@ const equal = require('deep-equal');
 })
 export class ManeuversEditComponent implements OnInit, OnDestroy {
   @Output() validated: any;
+  @Output() consignmentListEvent = new EventEmitter();
   disableSaveTemplate;
   typePanel: string;
   consignmentId: string;
@@ -121,6 +123,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   @ViewChild(CloneManeuverComponent, { static: false }) $cloneManeuver: CloneManeuverComponent;
   @ViewChild(ModalActionsOperativesComponent, { static: false }) $createActionsOperativesModal: ModalActionsOperativesComponent;
   @ViewChild(ModalValidateActionComponent, { static: false }) modalValidateLinks: ModalValidateActionComponent;
+  @ViewChild(ConsignmentSummaryComponent, { static: false }) $consignmentSummary: ConsignmentSummaryComponent;
 
   eventSubscription: any;
 
@@ -1105,6 +1108,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   consignmentListEmit(event) {
     this.consignmentList = event;
+    this.$consignmentSummary.consigmentDatesForAffectation(this.consignmentList);
   }
 
   changeEditMode() {

@@ -7,8 +7,10 @@ export class OperativeImpactLevelModel extends Deserializable {
     operativeImpact: boolean;
     operativeImpactManually: boolean;
     recele: boolean;
-
     lockedAuthorization: boolean;
     lockedAuthorizationManually: boolean;
     receleConsecutiveByDate: boolean;
+    suspencion: boolean;
+    npc: boolean;
+    dna: boolean;
 }
