@@ -1,11 +1,13 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
+import { Observable } from 'rxjs';
 import { ManiobrasModel } from '../../../model/maniobras.model';
 
 @Injectable()
 export class ManeuversService {
 
-  constructor(private http: Http) { }
+  constructor(private http: Http, private httpClient: HttpClient) { }
 
   get(data: any): Promise<any> {
     return this.http
@@ -33,7 +35,6 @@ export class ManeuversService {
 
   updateAffectation(data): Promise<any> {
     return this.http
-      // .post(`maneuverconsignment/updateaffectation/${data.id}/${date}`, data)
       .post(`maneuverconsignment/updateaffectation/${data.id}`, data)
       .toPromise()
       .then(this.extractData)
@@ -46,6 +47,10 @@ export class ManeuversService {
       .toPromise()
       .then(this.extractDataResponse)
       .catch(this.handleError);
+  }
+
+  updateFlags(data: any): Observable<any> {
+    return this.httpClient.post('maneuverconsignment/updateflags',data)
   }
 
   updateGroupConsignment(data: any): Promise<any> {

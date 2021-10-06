@@ -1,0 +1,88 @@
+<div class="card sio-card">
+    <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardConsignments()" data-toggle="collapse" role="button"
+      href="#cardSummaryGrid">
+      <h3 class="title my-1">
+        Consignaciones
+        <span class="float-right">
+          <em [ngClass]="(cardConsignmentsCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'" aria-hidden="false"></em>
+        </span>
+      </h3>
+    </div>
+    <div class="card-body sio-card-body collapse py-1" id="cardSummaryGrid">
+      <div class="row m-0">
+        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='dataListConsigment' [allowTextWrap]='true' [allowFiltering]="true" 
+        [toolbar]='toolbarOptions' [filterSettings]='filterSettings' [showColumnChooser]= 'true'>
+          <e-columns>
+            <e-column field='id' headerText='Id'  width='100' [filter]='filter'></e-column>
+            <e-column field='element.companyShortName' headerText='Agente' width='100' [filter]='filter'>
+                <ng-template #template let-data>
+                  <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
+                    <div>
+                      <span class="f-12">{{data.element.companyShortName}}</span>
+                    </div>
+                  </ejs-tooltip>
+                </ng-template>
+              </e-column>
+            <e-column field='dateMin' headerText='Fecha inicio' width='80' [filter]='filter'>
+              <ng-template #template let-date>
+                <div class="context row">
+                  <div class="col-md-3">
+                    <em class="sio-icon"
+                      [ngClass]="date.flagStartColor == '' ? 'ico-tiempo-outline': 'color-'+ date.flagStartColor +' ico-tiempo-lighter'"></em>
+                  </div>
+                  <div class="col-md-9 padding-center">
+                    {{date.dateMin | ddMMyyyy}}
+                  </div>
+                </div>
+              </ng-template>
+            </e-column>
+            <e-column field='dateMax' headerText='Fecha fin' width='80' [filter]='filter'>
+              <ng-template #template let-date>
+                <div class="context row">
+                  <div class="col-md-3">
+                    <em class="sio-icon" [ngClass]="date.flagEndColor == '' ?
+                              'ico-tiempo-outline':
+                              'color-'+ date.flagEndColor +' ico-tiempo-lighter'">
+                  </em>
+                  </div>
+                  <div class="col-md-9 padding-center">
+                    <span>{{date.dateMax | ddMMyyyy}}</span>
+                  </div>
+                </div>
+              </ng-template>
+            </e-column>
+            <e-column field='actualStatusId' headerText='Estado' width='100' [filter]='filter'></e-column>
+            <e-column field='entryTypeId' headerText='Tipo de ingreso' width='120' [filter]='filter'></e-column>
+            <e-column field='maintenanceOrigin' headerText='Origen' width='100' [filter]='filter'></e-column>
+            <e-column field='consignmentImpact.dna' headerText='DNA' width='100' [filter]='filter' [visible]='false' >
+              <ng-template #template let-data>
+                <span  *ngIf="data.consignmentImpact.dna == null" class="ponter" (click)="changeConsignmentFlags(data, 1)">
+                  <em class="sio-icon ico-indisponible color-purple"></em>
+                </span>
+                <span  *ngIf="data.consignmentImpact.dna != null" class="ponter" (click)="changeConsignmentFlags(data, 1)">
+                    <em [ngClass]="data.consignmentImpact.dna ? 'color-purple' : 'color-gray'"
+                        class="sio-icon ico-autorizacion"></em>
+                </span>
+            </ng-template>
+            </e-column>
+            <e-column field='consignmentImpact.hasSuspencion' headerText='Suspendida' width='120' [filter]='filter' [visible]='false' >
+              <ng-template #template let-data>
+                <span  class="ponter" (click)="changeConsignmentFlags(data, 2)">
+                    <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
+                        class="sio-icon ico-autorizacion"></em>
+                </span>
+            </ng-template>
+            </e-column>
+            <e-column field='consignmentImpact.hasNPC' headerText='NPC' width='100' [filter]='filter' [visible]='false' >
+              <ng-template #template let-data>
+                <span  class="ponter" (click)="changeConsignmentFlags(data, 3)">
+                    <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
+                        class="sio-icon ico-autorizacion"></em>
+                </span>
+            </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    </div>
+  </div>

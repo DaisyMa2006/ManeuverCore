@@ -46,6 +46,8 @@
     (realEndDateManeuverEmit)="receiveRealEndDateManeuver($event)" (descriptionEmit)="receiveDescription($event)">
   </section-times>
 
+  <consignment-summary *ngIf="typePanel == 'maneuvers'" [validated]="validated" [dateFilter]="dateFilter" [flow]="flow"></consignment-summary>
+
   <consignment-group-grid *ngIf="typePanel == 'maneuvers'" [consignmentGroupGrid]="consignmentGroupData"
     [validated]="validated" (initialDates)="receiveInitialDatesEmit($event)"
     (dataSendDataElementsEmit)="receiveDataElementsEmit($event)" (consignmentList)="consignmentListEmit($event)"
