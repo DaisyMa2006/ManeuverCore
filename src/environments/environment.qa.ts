@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://apps07-sio-back-maneuver-core-prb.azurewebsites.net/',
   base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prb.azurewebsites.net/', 
   base_hostweb: 'https://apps12-sio-web-login-prb.azurewebsites.net/', 
@@ -557,6 +558,12 @@ export const environment = {
   noOperativo: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
   operativo: '322bd6a7-ac69-46e2-8fdd-720a187af3c6',
 
+  typesEventManeuvers: [
+    {id:'47c1e6db-6432-4f07-a415-933094b8fb25', value:'Creado', description:'Creado'},
+    {id:'eca63cb3-0f3d-43b8-a388-8851766ceef6', value:'En ejecución', description:'En ejecución'},
+    {id:'b955f523-d83d-476c-a165-a3c31e838f4a', value:'Finalizado', description:'Finalizado'},
+  ],
+
   typesEvent: [
     {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
     {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
@@ -620,6 +627,7 @@ export const environment = {
     "VER_GRID": "VER GRID",
     "DETALLE_CONSIGNACIONES": "DETALLE CONSIGNACIONES",
     "EDITAR_MANIOBRA": "EDITAR MANIOBRA",
+    "EDITAR_DRAGANDDROP": "EDITAR DRAGANDDROP",
     "EDITAR_AUTORIZACION_GRID": "EDITAR AUTORIZACION GRID",
     "EDITAR_TIEMPOS_EN_ACCION": "EDITAR TIEMPOS EN ACCION",
     "EDICION_AUTOMATICA_MANIOBRA": "EDICION AUTOMATICA MANIOBRA",

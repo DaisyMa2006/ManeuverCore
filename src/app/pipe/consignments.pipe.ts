@@ -1,4 +1,5 @@
 import {Pipe, PipeTransform} from '@angular/core';
+import * as moment from 'moment';
 import Utils from '../utils/utils'
 
 @Pipe({
@@ -74,6 +75,17 @@ export class removeAccentPipe implements PipeTransform {
     }
   }
   
+
+  @Pipe({
+    name: 'DDMMYYYY',
+    pure: false
+  })
+  export class ConvertDateDDMMYYYY implements PipeTransform {
+    transform(item: any): any {
+      if (!item) {return item;}
+      return moment(item).format("DD/MM/YYYY")
+    }
+  }
 
   @Pipe({
     name: 'ddMMyyyy',

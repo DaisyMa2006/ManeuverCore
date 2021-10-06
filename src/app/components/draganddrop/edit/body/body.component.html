@@ -39,13 +39,6 @@
         <input type="text" class="e-control e-input e-lib" id="name" [(ngModel)]="action.description" name="description"
             #description="ngModel" maxlength="50" placeholder="Descripción...">
     </div>
-    <div class="col-md-1-special" [ngClass]="action.deleted ? 'deleted' : ''" *ngIf="action.actionTypeId != verification_action">
-        <ejs-tooltip content="{{action.elementType}}">
-            <span
-                [ngClass]="action.elementType == undefined ? 'hidden-element':'f-25 mr-2 sio-icon ico-'+ action.elementType"
-                id="icon-element"></span>
-        </ejs-tooltip>
-    </div>
     <div class="col-md-2-min" *ngIf="action.actionTypeId != verification_action"
         [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus == true?'':((isEditing == true || blockComponent == true || checkValidationTime == true)?'':'disable-div')), agent ? '':'hidden-element']">
         <ejs-tooltip [content]="agentTooltip" [cssClass]="type" (beforeOpen)="openTooltip($event)">
@@ -57,7 +50,7 @@
     <div class="col-md-1-special"
         [ngClass]="[action.deleted ? 'deleted' : '',(typePanel == 'typicalsFlows' ? '' : (((isEditing || blockComponent || checkValidationTime) && (validated.MANEUVER_EDITAR_NOTA_VERIFICACION || (validated.MANEUVER_EDITAR_NOTA_VERIFICACION_AGENTE && action.validationCompany && isCreatedStatus))) ? '' : 'disabled-class'))]">
         <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'">
-            <div class="right-button" (click)="openModalVerificationNote()">
+            <div class="right-button paddingNote" (click)="openModalVerificationNote()">
                 <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"></em>
                 <ng-template #noteActive>
                     <em class="sio-icon ico-con-nota-verificacion color-blue" style="font-size: 1.7rem;"></em>
@@ -65,10 +58,13 @@
             </div>
         </ejs-tooltip>
     </div>
+    <div class="col-md-1-special {{classCheckAction}}" [ngClass]="action.deleted ? 'deleted' : ''">
+        <ejs-checkbox #selectAction [checked]="action.selected" (change)="selectOrDeselectAction()"></ejs-checkbox>
+    </div>
     <div class="col-md-1"
         [ngClass]="(blockComponent || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
         <div class="row"
-            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action && !(action.causeOperationalId == showInstructionTime && typePanel == 'event') && !(action.withPriorAuthorization)">
+            *ngIf="!action.deleted && (action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action && !(action.causeOperationalId == showInstructionTime && typePanel == 'event') && !(action.withPriorAuthorization)">
             <div
                 [ngClass]="((action.instructionTime==null && action.blockTime==false && action.withPriorAuthorization==false) || (checkValidationTime && action.instructionTimeChecked==false && action.instructionTime==null))?'':'disable-time'">
                 <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeInstructionTime($event)"
@@ -93,7 +89,7 @@
     </div>
     <div class="col-md-1"
         [ngClass]="((blockComponent) || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
-        <div class="row" id="occurrenceTime{{action.index}}">
+        <div class="row" *ngIf="!action.deleted" id="occurrenceTime{{action.index}}">
             <div
                 [ngClass]="((action.occurrenceTime==null && action.instructionTimeChecked==true && action.withPriorAuthorization==false && action.blockTime==false) ||
                             (action.occurrenceTime==null && (action.actionType.typeId==ce || action.actionType.typeId==c || action.actionTypeId==verification_action) && action.blockTime==false) || (action.withPriorAuthorization==true && action.occurrenceTime==null && action.blockTime==false) ||
@@ -118,7 +114,7 @@
     <div class="col-md-1"
         [ngClass]="((blockComponent) || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
         <div class="row"
-            *ngIf="(action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action">
+            *ngIf="!action.deleted && (action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action">
             <div
                 [ngClass]="(action.confirmationTime==null && action.instructionTimeChecked==true && action.blockTime==false) || (action.withPriorAuthorization==true && action.confirmationTime==null && action.blockTime==false) || (checkValidationTime && action.confirmationTimeChecked==false)?'':'disable-time'">
                 <datetime class="time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event)"

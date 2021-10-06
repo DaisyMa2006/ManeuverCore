@@ -217,6 +217,19 @@ describe('CreateEventModalComponent', () => {
     expect(component.event.eventTypeId).toBeNull();
   })
 
+  it('Should set type event in event', () => {
+    const type = {itemData: {id:'eca63cb3-0f3d-43b8-a388-8851766ceef6', value:'Creado', description:'Creado'},
+                  isInteracted:true};
+    component.onChangestatus(type);
+    expect(component.event.statusTypeId).toEqual('eca63cb3-0f3d-43b8-a388-8851766ceef6');
+  })
+
+ it('Should set type event null', () => {
+    const type = {itemData: null, isInteracted:true}
+    component.onChangestatus(type);
+    expect(component.event.statusTypeId).toBeNull();
+  })
+
  it('Should validate obligatory fields', () => {
     component.event = new EventsModel() 
     component.event.eventTypeId = "123"

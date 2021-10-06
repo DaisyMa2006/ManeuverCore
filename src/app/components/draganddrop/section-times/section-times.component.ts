@@ -58,6 +58,7 @@ export class SectionTimesComponent implements OnInit {
   @ViewChild('dateRealEnd', {static: false}) public dateRealEnd: DatetimeComponent;
   statusByOperator: string;
   statusvalidate: string;
+  lastStatus: string;
   notChangeStatus: boolean = true;
 
   constructor(private formBuider: FormBuilder,
@@ -238,17 +239,20 @@ export class SectionTimesComponent implements OnInit {
   }
 
   onChangeTemplateStatus(event) {
-    this.actualstatus = event.itemData.id;
-    if(this.notChangeStatus){
-      this.statusvalidate = this.actualstatus;
-      this.notChangeStatus = false;
+    if (event.itemData != null) {
+      this.actualstatus = event.itemData.id;
+      if(this.notChangeStatus){
+        this.statusvalidate = this.actualstatus;
+        this.notChangeStatus = false;
+      }
+      this.actualstatusEmit.emit(this.actualstatus);
     }
-    this.actualstatusEmit.emit(this.actualstatus);
   }
 
   onChangeTemplateStatusEdit(event) {
     this.maneuverStatus = event.typeStatus;
     this.statusvalidate = this.actualstatus = event.statusTypeId;
+    this.lastStatus = this.actualstatus;
     this.actualstatusEmit.emit(this.actualstatus);
   }
 

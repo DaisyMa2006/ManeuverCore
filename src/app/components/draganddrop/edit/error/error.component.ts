@@ -36,10 +36,12 @@ export class DraggableFooterErrorsEditComponent implements OnInit {
   }
 
   onError(data) {
-    this.typeError = !isNullOrUndefined(data.type) ? data.type : data;
-    this.show = true;
-    this.messageIsTrue = !isNullOrUndefined(data.text) ? data.text : undefined;
-    !isNullOrUndefined(data.type) ? this.typeClass(data.type) : this.typeClass(data);
+    if(!isNullOrUndefined(data)) {
+      this.typeError = !isNullOrUndefined(data.type) ? data.type : data;
+      this.show = true;
+      this.messageIsTrue = !isNullOrUndefined(data.text) ? data.text : undefined;
+      !isNullOrUndefined(data.type) ? this.typeClass(data.type) : this.typeClass(data);
+    }
   }
 
   typeClass(type) {
