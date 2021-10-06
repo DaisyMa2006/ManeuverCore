@@ -80,6 +80,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   public messageNotification: string;
   public aceptButtons = [{ click: this.aceptBtnClick.bind(this), buttonModel: { content: 'Aceptar', isPrimary: true } }];
   public sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] };
+  public toolbar: string[];
   id: number;
   title = 'Maniobras';
   isDirty = false;
@@ -290,6 +291,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.customAttri = { 'class': 'customcss' };
     this.dateRealTime = this.datepipe.transform(this.date, 'yyyyMMdd');
+    this.toolbar =  ['ColumnChooser'];
     this.formModalCauseStatus = this.formBuider.group({
       observation: [''],
     });
