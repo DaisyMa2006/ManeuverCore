@@ -966,6 +966,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.actions = this.flow.actions;
                   this.loadingScreenService.stopLoading();
                   this.saveNewActionsOperative = false;
+                  this.$draggableEdit.checkedAllActions = false;
 
                   if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
                     this.links = response.noUpdatesActions;
@@ -1038,6 +1039,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             });
             this.loadingScreenService.stopLoading();
             this.actions = this.flow.actions;
+            this.$draggableEdit.checkedAllActions = false;
             // this.dataMessageUpdate.visibility = true;
             const successalert = new SioAlertModel(
               {
