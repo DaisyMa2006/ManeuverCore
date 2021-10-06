@@ -144,11 +144,13 @@
                     [selectionSettings]='selectionSettings' 
                     [allowTextWrap]='true'
                     [dataSource]='data'
+                    [toolbar] = 'toolbar'
+                    [showColumnChooser] = "true"
                     (toolbarClick)='toolbarClick($event)' 
                     (detailDataBound)="getElementsByConsignmentId($event)"
                     (actionBegin)="actionBegin($event)">                    
                     <e-columns>
-                        <e-column field='id' headerText='Id' [visible]="false"></e-column>
+                        <e-column field='id' headerText='Id' [visible]="false" [showInColumnChooser]="false"></e-column>
                         <e-column field='consecutive' headerText='Código' [filter]='filter' width='75'>
                             <ng-template #template let-data>
                                 <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
@@ -163,9 +165,9 @@
                                 </ng-template>
                             </ng-template>
                         </e-column>
-                        <e-column field='element.subareaName' headerText='Sub área' [filter]='filter' width='78'>
+                        <e-column field='element.subareaName' [visible]="false" headerText='Sub área' [filter]='filter' width='78'>
                         </e-column>
-                        <e-column field='element.typeId' headerText='Tipo' [filter]='filter' width='53'
+                        <e-column field='element.typeId'  [visible]="false" headerText='Tipo' [filter]='filter' width='53'
                             textAlign='Center'>
                             <ng-template #template let-data>
                                 <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.typeId'
@@ -239,8 +241,7 @@
                                 </div>
                             </ng-template>
                         </e-column>
-                        <e-column field='consignmentImpact.hasAuthorization' headerText='Autorización'
-                            [filter]='filter' width='98' textAlign="center">
+                        <e-column field='consignmentImpact.hasAuthorization' headerText='Autorización' [filter]='filter' [visible]="false" width='98' textAlign="center">
                             <ng-template #template let-data>
                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
                                     class="ponter" (click)="changeAutorizationOrLevelImpact(data, 1)">
@@ -323,6 +324,30 @@
                                 </ng-template>
                             </ng-template>
                         </e-column>
+                        <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter' width='85' textAlign="center">
+                            <ng-template #template let-data>   
+                                    <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
+                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                            </ng-template>
+                        </e-column>
+                        <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter' width='85' textAlign="center">
+                            <ng-template #template let-data>   
+                                <div *ngIf="data.consignmentImpact.dna == null">                                    
+                                    <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10" alt="" />                                   
+                                </div>
+                                <ng-template #showNormalDNA>
+                                    <em [ngClass]="data.consignmentImpact.dna ? 'color-purple' : 'color-gray'"
+                                    class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                </ng-template>                                    
+                            </ng-template>
+                        </e-column>
+                        <e-column field='consignmentImpact.hasNPC' [visible]="false" headerText='NPC' [filter]='filter' width='85' textAlign="center">
+                            <ng-template #template let-data>   
+                                    <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
+                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                            </ng-template>
+                        </e-column>
+
                         <e-column field='actualStatus.description' headerText='Estado' [filter]='filter'
                             clipMode='EllipsisWithTooltip' width='90'>
                             <ng-template #template let-dataStatus>
@@ -421,7 +446,7 @@
                                 </ng-template>
                             </ng-template>
                         </e-column>
-                        <e-column field='entryType.description' headerText='Ingreso' [visible]='false'></e-column>
+                        <e-column field='entryType.description' headerText='Ingreso' [visible]='false' [showInColumnChooser]="false"></e-column>
                     </e-columns>
                 </ejs-grid>
             </div>

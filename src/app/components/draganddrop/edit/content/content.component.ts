@@ -144,7 +144,6 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   valueChangeInstructionTime(event) {
     this.changeInstructionTime.emit(event);
-    // this.changeOccurrenceTime.emit(event);
   }
 
   valueChangeOccurrenceTime(event) {
@@ -153,7 +152,6 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   valueChangeConfirmationTime(event) {
     this.changeConfirmationTime.emit(event);
-    // this.changeOccurrenceTime.emit(event);
   }
 
   /* istanbul ignore next */
