@@ -39,13 +39,6 @@
         <input type="text" class="e-control e-input e-lib" id="name" [(ngModel)]="action.description" name="description"
             #description="ngModel" maxlength="50" placeholder="Descripción...">
     </div>
-    <!-- <div class="col-md-1-special" [ngClass]="action.deleted ? 'deleted' : ''" *ngIf="action.actionTypeId != verification_action">
-        <ejs-tooltip content="{{action.elementType}}">
-            <span
-                [ngClass]="action.elementType == undefined ? 'hidden-element':'f-25 mr-2 sio-icon ico-'+ action.elementType"
-                id="icon-element"></span>
-        </ejs-tooltip>
-    </div> -->
     <div class="col-md-2-min" *ngIf="action.actionTypeId != verification_action"
         [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus == true?'':((isEditing == true || blockComponent == true || checkValidationTime == true)?'':'disable-div')), agent ? '':'hidden-element']">
         <ejs-tooltip [content]="agentTooltip" [cssClass]="type" (beforeOpen)="openTooltip($event)">
