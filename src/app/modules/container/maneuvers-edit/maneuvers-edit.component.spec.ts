@@ -649,6 +649,8 @@ describe('ManeuversEditComponent', () => {
   });
 
   it('should test event consignmentListEmit', () => {
+    component.$consignmentSummary = jasmine.createSpyObj('ConsignmentSummaryComponent', ['consigmentDatesForAffectation']);;
+    component.$consignmentSummary.consigmentDatesForAffectation = () => {};
     component.consignmentListEmit(true);
     expect(component.consignmentList).toBeTruthy();
   });

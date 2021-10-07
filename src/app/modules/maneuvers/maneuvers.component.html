@@ -332,7 +332,7 @@
                         </e-column>
                         <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter' width='85' textAlign="center">
                             <ng-template #template let-data>   
-                                <div *ngIf="data.consignmentImpact.dna == null">                                    
+                                <div *ngIf="data.consignmentImpact.dna == null else showNormalDNA">                                    
                                     <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10" alt="" />                                   
                                 </div>
                                 <ng-template #showNormalDNA>
