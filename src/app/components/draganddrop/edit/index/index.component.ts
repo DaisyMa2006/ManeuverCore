@@ -563,7 +563,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   clone(event: any) {
     let indexAction = this.actions.findIndex(actionIndex => actionIndex.index == event);
     if (indexAction != - 1) {
+      debugger;
       let actionToClone = Object.assign({}, this.actions[indexAction]);
+      actionToClone.occurrenceTime = null;
+      actionToClone.occurrenceTimeChecked = false;
+      actionToClone.instructionTime = null; 
+      actionToClone.instructionTimeChecked = false;
+      actionToClone.confirmationTime = null; 
+      actionToClone.confirmationTimeChecked = false;    
       this.actions.splice((indexAction + 1), 0, actionToClone);
       this.actions[indexAction + 1].id = Guid.create().toString();
       this.actions[indexAction + 1].isNew = true;
