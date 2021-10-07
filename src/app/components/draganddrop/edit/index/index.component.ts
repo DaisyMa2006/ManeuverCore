@@ -116,7 +116,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Input() matrixDetailedCausesSystems;
   @Input() systemsInDb;
   @Input() actionsByGroupAction;
-
+  @Output() onValidateAction = new EventEmitter();
   @Output() originalActions = new EventEmitter();
   @Output() sendActionsTimeToEdit = new EventEmitter();
   @Output() private changeStartDateEvent = new EventEmitter();
@@ -918,7 +918,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   validateAction(event){
-    alert('Llego la acción...');
+    this.onValidateAction.emit(event);
   }
 
   searchActionWithPriorAuthorization(actions: any) {
