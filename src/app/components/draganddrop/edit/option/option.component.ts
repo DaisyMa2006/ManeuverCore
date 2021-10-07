@@ -21,6 +21,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   @Input() typePanel;
   @Output() actionLockedModal = new EventEmitter();
   @Output() onDeleteAction = new EventEmitter();
+  @Output() onValidateAction = new EventEmitter();
   @Output() changeAssociatedTime = new EventEmitter();
   @Output() priorAuthorizationWasClicked = new EventEmitter<boolean>();
   @Output() cloneAction = new EventEmitter();
@@ -31,6 +32,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   user: object;
   permissionCopany: boolean = true;
   statusFlowCompare: string;
+  statusActionCompareStatus:string = environment.type_values.statusEjecutadaAction;
 
   constructor(private auth: AuthenticationService) { }
 
@@ -69,6 +71,11 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   deleteAction() {
     this.tooltip.close();
     this.onDeleteAction.emit(this.action);
+  }
+
+  validateAction(){
+    this.tooltip.close();
+    this.onValidateAction.emit(this.action);
   }
 
   showModalAssociationTimes() {

@@ -11,7 +11,7 @@
     <span class="label"><strong>Pre-autorizada</strong></span>
     <input type="checkbox" (click)="priorAuthorization()" id="withPriorAuthorization{{index}}">
   </div>
-  <div class="col-md-2">
+  <div class="col-md-3">
     <div class="row justify-content-around">
       <div class="col-xs">
         <ejs-tooltip content="Llamar" class="pointer">
@@ -29,6 +29,11 @@
         [ngClass]="(validated.MANEUVER_ELIMINAR_ACCION || (validated.MANEUVER_ELIMINAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && (action.validationCompany || action.isNew))) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'">
         <ejs-tooltip #tooltip content="Eliminar Acción" class="pointer">
           <em class="sio-icon ico-eliminar" style="font-size: 1.2rem;" aria-hidden="true" (click)="deleteAction()"></em>
+        </ejs-tooltip>
+      </div>
+      <div class="col-xs" [ngClass]="(statusActionCompareStatus == action.statusTypeId && typePanel != 'typicalsFlows') ? '' : 'disabledAll'">
+        <ejs-tooltip #tooltip content="Validar Acción" class="pointer">
+          <em class="sio-icon ico-notificacion-valida color-purple" style="font-size: 1.2rem;" aria-hidden="true" (click)="validateAction()"></em>
         </ejs-tooltip>
       </div>
       <div class="col-xs"

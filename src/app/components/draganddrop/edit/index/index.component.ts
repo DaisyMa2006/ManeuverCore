@@ -208,6 +208,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   verificationNoteValue = '';
   indexActionForVerificationNote;
   verificationAction = environment.verification_action;
+  statusActionCompareStatus: string = environment.type_values.statusValidatedAction;
   checkedAllActions: boolean = false;
   classCheckAction: string = '';
 
@@ -914,6 +915,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.additionalFiledsUtils.clearEquipoCausante(this.actions[position], this.actions, true);
     if (this.typePanel != "typicalsFlows")
       this.actions = this.editUtils.lockActionTimes(this.actions);
+  }
+
+  validateAction(event){
+    alert('Llego la acción...');
   }
 
   searchActionWithPriorAuthorization(actions: any) {
