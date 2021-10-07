@@ -874,7 +874,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.flow.realEndDate = this.flow.realEndDate != null ? this.utils.convertDate(this.flow.realEndDate) : null;
           this.flow.userEditing = '';
           this.flow.description = this.flowDescription;
-          let lastChar;
           this.flow.actions = this.deleteActionNoActive();
           if (this.flow.statusTypeId === environment.approved) {
             this.flow.actions.forEach(item => {
@@ -893,52 +892,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             });
           }
           if (this.flow.statusTypeId === environment.validated) {
-            let respValidate = this.additionalFieldsUtils.validateActions(this.flow.actions);
-            //Valida si cumple o no reglas de campos adicionales
-            let messageStatus = '';
-            let messageField = '';
-            let message = '';
-            let validate = false;
-
-            respValidate.invalidActions.forEach(invalidAction => {
-              validate = invalidAction.length != 0 ? true : validate;
-              invalidAction.forEach(error => {
-                if (error.msg == 'Estado invalido') {
-                  messageStatus = messageStatus + (parseInt(error.action.index) + 1) + ',';
-                } else {
-                  messageField = messageField + (parseInt(error.action.index) + 1) + ',';
-                }
-              });
-            });
-            if (messageStatus != '') {
-              lastChar = messageStatus.substr(messageStatus.length - 1);
-              messageStatus = lastChar == ',' ? messageStatus.slice(0, -1) : messageStatus;
-              message = 'Verificar el estado de las acciones ' + messageStatus + ' dado que no es posible validar la secuencia';
-            } else {
-              if (messageField != '') {
-                lastChar = messageField.substr(messageField.length - 1);
-                messageField = lastChar == ',' ? messageField.slice(0, -1) : messageField;
-                message = 'Verificar los campos adicionales de las acciones ' + messageField + ' dado que no es posible validar la secuencia';
-              }
-            }
-            if (validate) {
-              const alertModelerror = new SioAlertModel(
-                {
-                  type: "error",
-                  title: "Secuencia de maniobra",
-                  text: message
-                }
-              );
-              this.sioAlertService.alert(alertModelerror);
-              this.loadingScreenService.stopLoading();
+            if(!this.statusValidateInActionsBeforeSave(this.flow.actions))
               return false;
-            } else {
-              this.flow.actions = respValidate.validActions;
-            }
-            if (this.$draggableEdit.indexActionForChangeCnd != -1) {
-              this.flow.statusTypeId = environment.finished;
-              this.flow.actions[this.$draggableEdit.indexActionForChangeCnd].statusTypeId = environment.type_values.statusEditAction;
-            }
           }
           this.createUtils.checkCompletedField(this.actions)
             .then(() => {
@@ -1002,6 +957,65 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       .catch((error) => {
         this.loadingScreenService.stopLoading();
       });
+  }
+
+  validateAction(event){
+    if(this.statusValidateInActionsBeforeSave([event])){
+      event.statusTypeId = environment.type_values.statusValidatedAction;
+      this.$draggableEdit.updateFieldsService(event, false);
+    }
+  }
+
+  statusValidateInActionsBeforeSave(actions: Array<any>){
+    let lastChar;
+    let respValidate = this.additionalFieldsUtils.validateActions(actions);
+    //Valida si cumple o no reglas de campos adicionales
+    let messageStatus = '';
+    let messageField = '';
+    let message = '';
+    let validate = false;
+
+    respValidate.invalidActions.forEach(invalidAction => {
+      validate = invalidAction.length != 0 ? true : validate;
+      invalidAction.forEach(error => {
+        if (error.msg == 'Estado invalido') {
+          messageStatus = messageStatus + (parseInt(error.action.index) + 1) + ',';
+        } else {
+          messageField = messageField + (parseInt(error.action.index) + 1) + ',';
+        }
+      });
+    });
+    if (messageStatus != '') {
+      lastChar = messageStatus.substr(messageStatus.length - 1);
+      messageStatus = lastChar == ',' ? messageStatus.slice(0, -1) : messageStatus;
+      message = 'Verificar el estado de las acciones ' + messageStatus + ' dado que no es posible validar la secuencia';
+    } else {
+      if (messageField != '') {
+        lastChar = messageField.substr(messageField.length - 1);
+        messageField = lastChar == ',' ? messageField.slice(0, -1) : messageField;
+        message = 'Verificar los campos adicionales de las acciones ' + messageField + ' dado que no es posible validar la secuencia';
+      }
+    }
+    if (validate) {
+      const alertModelerror = new SioAlertModel(
+        {
+          type: "error",
+          title: "Secuencia de maniobra",
+          text: message
+        }
+      );
+      this.sioAlertService.alert(alertModelerror);
+      this.loadingScreenService.stopLoading();
+      return false;
+    } else {
+      if(actions.length > 1)
+        this.flow.actions = respValidate.validActions;
+    }
+    if (this.$draggableEdit.indexActionForChangeCnd != -1) {
+      this.flow.statusTypeId = environment.finished;
+      this.flow.actions[this.$draggableEdit.indexActionForChangeCnd].statusTypeId = environment.type_values.statusEditAction;
+    }
+    return true;
   }
 
   updateTypicalFlow() {

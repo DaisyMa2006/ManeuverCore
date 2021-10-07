@@ -73,9 +73,15 @@
     border-radius: 15px !important;
     box-shadow: 0 0px 10px rgba(117, 120, 123, 0.20), 0 0 10px rgba(117, 120, 123, 0.20) !important;
     margin-bottom: 10px;
-}
+    }
+    .isValidated-class {        
+    border: 2px solid black !important;
+    border-radius: 18px !important;
+    box-shadow: 0 0px 10px rgb(117 120 123 / 20%), 0 0 10px rgb(117 120 123 / 20%) !important;
+    margin-bottom: 1px;   
+    }
     
-      .disabledAll{
+    .disabledAll{
         pointer-events: none;
         opacity: 0.8; 
     }

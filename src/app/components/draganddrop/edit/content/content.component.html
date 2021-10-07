@@ -22,7 +22,7 @@
       <div class="col">
         <draggable-option-edit [index]="action.index" [action]="action" [flowStatus]="flowStatus"
           [agent]="agent(action.elementId)" [validated]="validated" [elements]="elements" [typePanel]="typePanel"
-          (onDeleteAction)="deleteAction($event)"
+          (onDeleteAction)="deleteAction($event)" (onValidateAction)="validateAction($event)"
           (visibilityActions)="visibilityActions($event)" (changeAssociatedTime)="valueChangeAssociatedTime($event)"
           (actionLockedModal)="actionLockedModal($event)" (cloneAction)="cloneActionDrag($event)"
           (priorAuthorizationWasClicked)="priorAuthorization($event)">
