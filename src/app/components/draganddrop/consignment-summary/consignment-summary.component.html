@@ -13,7 +13,7 @@
         <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='dataListConsigment' [allowTextWrap]='true' [allowFiltering]="true" 
         [toolbar]='toolbarOptions' [filterSettings]='filterSettings' [showColumnChooser]= 'true'>
           <e-columns>
-            <e-column field='id' headerText='Id'  width='100'></e-column>
+            <e-column field='id' headerText='Código'  width='80'></e-column>
             <e-column field='element.companyShortName' headerText='Agente' width='100'>
                 <ng-template #template let-data>
                   <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
@@ -23,7 +23,7 @@
                   </ejs-tooltip>
                 </ng-template>
               </e-column>
-            <e-column field='dateMin' headerText='Fecha inicio' width='80'>
+            <e-column field='dateMin' headerText='Fecha inicio' width='120'>
               <ng-template #template let-date>
                 <div class="context row">
                   <div class="col-md-3">
@@ -36,7 +36,7 @@
                 </div>
               </ng-template>
             </e-column>
-            <e-column field='dateMax' headerText='Fecha fin' width='80'>
+            <e-column field='dateMax' headerText='Fecha fin' width='120'>
               <ng-template #template let-date>
                 <div class="context row">
                   <div class="col-md-3">
@@ -53,8 +53,8 @@
             </e-column>
             <e-column field='actualStatusId' headerText='Estado' width='100'></e-column>
             <e-column field='entryTypeId' headerText='Tipo de ingreso' width='120'></e-column>
-            <e-column field='maintenanceOrigin' headerText='Origen' width='100'></e-column>
-            <e-column field='consignmentImpact.dna' headerText='DNA' width='100' [visible]='false' >
+            <e-column field='maintenanceOrigin' headerText='Origen' width='90'></e-column>
+            <e-column field='consignmentImpact.dna' headerText='DNA' width='70' [visible]='false'>
               <ng-template #template let-data>
                 <span  *ngIf="data.consignmentImpact.dna == null" class="ponter" (click)="changeConsignmentFlags(data, 1)">
                   <em class="sio-icon ico-indisponible color-purple"></em>
@@ -65,7 +65,7 @@
                 </span>
             </ng-template>
             </e-column>
-            <e-column field='consignmentImpact.hasSuspencion' headerText='Suspendida' width='120' [visible]='false' >
+            <e-column field='consignmentImpact.hasSuspencion' headerText='Suspendida' width='100' [visible]='false'>
               <ng-template #template let-data>
                 <span  class="ponter" (click)="changeConsignmentFlags(data, 2)">
                     <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
@@ -73,7 +73,7 @@
                 </span>
             </ng-template>
             </e-column>
-            <e-column field='consignmentImpact.hasNPC' headerText='NPC' width='100' [visible]='false' >
+            <e-column field='consignmentImpact.hasNPC' headerText='NPC' width='70'  [visible]='false'>
               <ng-template #template let-data>
                 <span  class="ponter" (click)="changeConsignmentFlags(data, 3)">
                     <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
