@@ -39,6 +39,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
   @Output() onDeleteAction = new EventEmitter();
+  @Output() onValidateAction = new EventEmitter();
   @Output() onEditAction = new EventEmitter();
   @Output() priorAuthorizationWasClickedContent = new EventEmitter();
   @Output() changeAssociatedTime = new EventEmitter();
@@ -127,6 +128,10 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   deleteAction(event) {
     this.onDeleteAction.emit(event);
+  }
+
+  validateAction(event) {
+    this.onValidateAction.emit(event);
   }
 
   editAction(event) {

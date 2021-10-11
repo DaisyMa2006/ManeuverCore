@@ -53,6 +53,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
   @Input() classCheckAction: string;
+  @Input() index: number;
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
@@ -69,7 +70,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() openModalVerificationNoteEvent = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
   @Output() selectedOnAction = new EventEmitter();
-
+  @Output() onEditAction = new EventEmitter();
   @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
   @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
   @ViewChild('transitions', {static: false}) $comboboxTransitions: ComboboxComponent;
@@ -106,6 +107,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   instructionColor: string;
   agentTooltip: any;
   sioAlert: any;
+  statusActionCompare: { inaction: string; ejecutada: string; created: string; approved: string; cancelado: string; };
+
   constructor(
     private flowService: FlowService,
     private auth: AuthenticationService,
@@ -128,6 +131,13 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       this.action.actionTypeId = '';
     }
     this.setSubscribers();
+    this.statusActionCompare = { 
+      'inaction': environment.type_values.statusEnEjecucionAction,
+      'ejecutada': environment.type_values.statusEjecutadaAction,
+      'created': environment.type_values.statusCreateAction,
+      'approved': environment.type_values.statusApprovedAction,
+      'cancelado': environment.type_values.statusCanceladoAction
+    };
     this.user = this.auth.user();//obtiene la información de loggin del usuario
    
   }
@@ -587,5 +597,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
 
   selectOrDeselectAction() {
     this.selectedOnAction.emit(this.action);
+  }
+
+  editAction() {    
+    if (this.validateCompany() || this.validated.MANEUVER_EDITAR_TIEMPOS) 
+      this.onEditAction.emit(this.index); 
   }
 }

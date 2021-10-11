@@ -93,7 +93,7 @@
         [validated]="validated" [consignmentListData]="consignmentList" [endDate]="flow.endDate" [flowId]="flowId" [systemsInDb]="systems"
         [actions]="flow.actions" [elementsPartners]="partnersElements" [switchWasClicked]="switchWasClicked"
         [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [openActionsByGroup]="openActionsByGroup" 
-        [actionGroupSelected]="actionGroupSelected" [typePanel]="typePanel" 
+        [actionGroupSelected]="actionGroupSelected" [typePanel]="typePanel" (onValidateAction)="validateAction($event)"
         [causesActivedByPanel]="causesActivedByPanel" [actionsByGroupAction]="actionsByGroupAction"
         (priorAuthorizationWasClickedIndex)="priorAuthorizationActionSelected($event)" (changeActions)="valueChangeActions($event)"
         (sendActionsTimeToEdit)="receiveActionsTimeInEdit($event)" (disabledButtonSave)="disabledButtonSave($event)"

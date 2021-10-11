@@ -116,7 +116,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Input() matrixDetailedCausesSystems;
   @Input() systemsInDb;
   @Input() actionsByGroupAction;
-
+  @Output() onValidateAction = new EventEmitter();
   @Output() originalActions = new EventEmitter();
   @Output() sendActionsTimeToEdit = new EventEmitter();
   @Output() private changeStartDateEvent = new EventEmitter();
@@ -208,6 +208,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   verificationNoteValue = '';
   indexActionForVerificationNote;
   verificationAction = environment.verification_action;
+  statusActionCompareStatus: string = environment.type_values.statusValidatedAction;
   checkedAllActions: boolean = false;
   classCheckAction: string = '';
 
@@ -564,8 +565,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   clone(event: any) {
     let indexAction = this.actions.findIndex(actionIndex => actionIndex.index == event);
-    if (indexAction != - 1) {
+    if (indexAction != - 1) {      
       let actionToClone = Object.assign({}, this.actions[indexAction]);
+      actionToClone.occurrenceTime = null;
+      actionToClone.occurrenceTimeChecked = false;
+      actionToClone.instructionTime = null; 
+      actionToClone.instructionTimeChecked = false;
+      actionToClone.confirmationTime = null; 
+      actionToClone.confirmationTimeChecked = false;    
       this.actions.splice((indexAction + 1), 0, actionToClone);
       this.actions[indexAction + 1].id = Guid.create().toString();
       this.actions[indexAction + 1].isNew = true;
@@ -910,6 +917,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.additionalFiledsUtils.clearEquipoCausante(this.actions[position], this.actions, true);
     if (this.typePanel != "typicalsFlows")
       this.actions = this.editUtils.lockActionTimes(this.actions);
+  }
+
+  validateAction(event){
+    this.onValidateAction.emit(event);
   }
 
   searchActionWithPriorAuthorization(actions: any) {
