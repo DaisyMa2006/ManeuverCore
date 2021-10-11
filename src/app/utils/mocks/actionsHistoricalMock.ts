@@ -95,7 +95,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "50549d48-1f92-43cb-d1b3-08d87b7b79e9",
@@ -189,7 +190,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "f58d6029-a2a0-cc51-dd09-36860b50e645",
@@ -275,7 +277,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "c4ed04aa-9bbf-32fb-20ba-a1cc95ca4d85",
@@ -361,7 +364,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "7395f3a3-ea23-5ed2-42e3-40a7f2baecbc",
@@ -447,7 +451,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "07a3c01f-f6c7-42a4-1633-08d874636ca5",
@@ -533,7 +538,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "f40853e9-1697-41f9-1634-08d874636ca5",
@@ -627,7 +633,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "4fa303b4-d37a-4c70-1635-08d874636ca5",
@@ -713,7 +720,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    },
    {
      "id": "2117b00b-a2c1-4bfd-94a4-08d871f0dbfb",
@@ -807,7 +815,8 @@ export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`
      "additionalFieldsValue": null,
      "dashboardOrderingDate": null,
      "espId": null,
-     "espName": null
+     "espName": null,
+     "selected": false
    }
  ]
 `)

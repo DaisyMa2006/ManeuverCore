@@ -524,8 +524,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   editModeListenerAction(actions: any) {
     this.actionsServiceEvent.changeTime(true);
     actions.forEach(action => {
+      let selectedAction = this.actions[action.order].selected;
       this.actions[action.order] = action;
       this.actions[action.order].daysBetween = this.utils.betweenTwoDates(this.flow.startDate, action.scheduledStartDate);
+      this.actions[action.order].selected = selectedAction;
       this.unlockedAction(action);
       this.validateCompanyInit(action.order);
       this.actions[action.order].statusType = this.statusTypeValues.filter(item => item.id == action.statusTypeId)[0];//No borrar funcionalidad de estados en acciones
@@ -1296,54 +1298,102 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   setTimesActions(positionActionInArray, infoActionToSet, timeSet) {
-    for (let i = 0; i <= positionActionInArray; i++) {
+    let actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
+    actionsToSetTime.push(infoActionToSet.action);
+    actionsToSetTime.forEach(actionToSetTime => {
       if (infoActionToSet.instructionTimeChecked) {
-        this.actions[i].instructionTimeChecked = true;
+        actionToSetTime.instructionTimeChecked = true;
       } else {
-        this.cleanErrorInActions(i);
+        this.cleanErrorInActions(actionToSetTime.id);
         switch (timeSet) {
           case 'instructionTime':
-            if ((!this.actions[i].disabledInstructionTime || (this.actions[i].disabledInstructionTime && this.actions[i].causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(this.actions[i].instructionTime)) {
-              this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
-              this.updateFieldsService(this.actions[i], false);
+            if ((!actionToSetTime.disabledInstructionTime || (actionToSetTime.disabledInstructionTime && actionToSetTime.causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(actionToSetTime.instructionTime)) {
+              actionToSetTime.instructionTime = infoActionToSet.dateTimeSelected;
+              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
+              this.updateFieldsService(actionToSetTime, false);
             }
             break;
           case 'occurrenceTime':
-            if (isNullOrUndefined(this.actions[i].occurrenceTime)) {
-              this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
-              this.actions[i].occurrenceTimeChecked = true;
-              this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
-              this.actions[i].confirmationTimeChecked = !isNullOrUndefined(this.actions[i].confirmationTime);
-              this.actions[i].instructionTimeChecked = true;
-              this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+            if (isNullOrUndefined(actionToSetTime.occurrenceTime)) {
+              actionToSetTime.occurrenceTime = infoActionToSet.dateTimeSelected;
+              actionToSetTime.occurrenceTimeChecked = true;
+              actionToSetTime.confirmationTime = actionToSetTime.actionType.typeId == environment.ce || actionToSetTime.actionType.typeId == environment.c || actionToSetTime.actionTypeId == environment.verification_action ? actionToSetTime.occurrenceTime : null;
+              actionToSetTime.confirmationTimeChecked = !isNullOrUndefined(actionToSetTime.confirmationTime);
+              actionToSetTime.instructionTimeChecked = true;
+              actionToSetTime.instructionTime = isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.occurrenceTime : actionToSetTime.instructionTime;
+              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-              this.updateFieldsService(this.actions[i], false);
+              this.updateFieldsService(actionToSetTime, false);
             }
             break;
           case 'confirmationTime':
-            if (isNullOrUndefined(this.actions[i].confirmationTime)) {
-              this.actions[i].confirmationTimeChecked = true;
-              this.actions[i].confirmationTime = infoActionToSet.dateTimeSelected;
-              this.actions[i].occurrenceTime = this.actions[i].occurrenceTime == null ? this.actions[i].confirmationTime : this.actions[i].occurrenceTime;
-              this.actions[i].occurrenceTimeChecked = this.actions[i].occurrenceTime != null ? true : this.actions[i].occurrenceTimeChecked;
-              this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime;
-              this.actions[i].instructionTimeChecked = this.actions[i].instructionTime != null ? true : this.actions[i].instructionTimeChecked;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+            if (isNullOrUndefined(actionToSetTime.confirmationTime)) {
+              actionToSetTime.confirmationTimeChecked = true;
+              actionToSetTime.confirmationTime = infoActionToSet.dateTimeSelected;
+              actionToSetTime.occurrenceTime = actionToSetTime.occurrenceTime == null ? actionToSetTime.confirmationTime : actionToSetTime.occurrenceTime;
+              actionToSetTime.occurrenceTimeChecked = actionToSetTime.occurrenceTime != null ? true : actionToSetTime.occurrenceTimeChecked;
+              actionToSetTime.instructionTime = isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.confirmationTime : actionToSetTime.instructionTime;
+              actionToSetTime.instructionTimeChecked = actionToSetTime.instructionTime != null ? true : actionToSetTime.instructionTimeChecked;
+              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-              this.updateFieldsService(this.actions[i], false);
+              this.updateFieldsService(actionToSetTime, false);
             }
             break;
         }
       }
-    }
+    });
+    
+
+    // for (let i = 0; i <= positionActionInArray; i++) {
+    //   if (infoActionToSet.instructionTimeChecked) {
+    //     this.actions[i].instructionTimeChecked = true;
+    //   } else {
+    //     this.cleanErrorInActions(i);
+    //     switch (timeSet) {
+    //       case 'instructionTime':
+    //         if ((!this.actions[i].disabledInstructionTime || (this.actions[i].disabledInstructionTime && this.actions[i].causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(this.actions[i].instructionTime)) {
+    //           this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
+    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+    //           this.updateFieldsService(this.actions[i], false);
+    //         }
+    //         break;
+    //       case 'occurrenceTime':
+    //         if (isNullOrUndefined(this.actions[i].occurrenceTime)) {
+    //           this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
+    //           this.actions[i].occurrenceTimeChecked = true;
+    //           this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
+    //           this.actions[i].confirmationTimeChecked = !isNullOrUndefined(this.actions[i].confirmationTime);
+    //           this.actions[i].instructionTimeChecked = true;
+    //           this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime;
+    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+    //           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
+    //           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+    //           this.updateFieldsService(this.actions[i], false);
+    //         }
+    //         break;
+    //       case 'confirmationTime':
+    //         if (isNullOrUndefined(this.actions[i].confirmationTime)) {
+    //           this.actions[i].confirmationTimeChecked = true;
+    //           this.actions[i].confirmationTime = infoActionToSet.dateTimeSelected;
+    //           this.actions[i].occurrenceTime = this.actions[i].occurrenceTime == null ? this.actions[i].confirmationTime : this.actions[i].occurrenceTime;
+    //           this.actions[i].occurrenceTimeChecked = this.actions[i].occurrenceTime != null ? true : this.actions[i].occurrenceTimeChecked;
+    //           this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime;
+    //           this.actions[i].instructionTimeChecked = this.actions[i].instructionTime != null ? true : this.actions[i].instructionTimeChecked;
+    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+    //           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+    //           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+    //           this.updateFieldsService(this.actions[i], false);
+    //         }
+    //         break;
+    //     }
+    //   }
+    // }
   }
 
-  cleanErrorInActions(positionActionArray) {
-    const actionContent = this.$content.find(content => content.action.id == this.actions[positionActionArray].id);
+  cleanErrorInActions(idAction) {
+    const actionContent = this.$content.find(content => content.action.id == idAction);
     actionContent.$body.$error.clean();
   }
 
