@@ -584,42 +584,42 @@ describe('DraggableEditComponent', () => {
   });
 
   it('should test setTimesActions method when instructionTimeChecked is true', () => {
-    let action = {instructionTimeChecked: true, dateTimeSelected: '2021-01-19T15:05:00'}
     component.actions = actionsMock.slice();
+    let action = {instructionTimeChecked: true, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
     component.setTimesActions(0, action, 'instructionTime');
     expect(component.actions[0].instructionTimeChecked).toBeTruthy();
   });
 
   it('should set times in actions when timeSet is instructionTime', () => {
-    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00'}
     component.cleanErrorInActions = () => {}
     component.actions = actionsMock.slice();
     component.actions[0].disabledInstructionTime = false;
     component.actions[0].instructionTime = undefined;
+    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
     spyOn(component, 'updateFieldsService');
     component.setTimesActions(0, action, 'instructionTime');
     expect(component.updateFieldsService).toHaveBeenCalled();
   });
 
   it('should set times in actions when timeSet is occurrenceTime', () => {
-    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00'}
     component.cleanErrorInActions = () => {}
     component.actions = actionsMock.slice();
     component.actions[0].disabledInstructionTime = false;
     component.actions[0].occurrenceTime = undefined;
     component.actions[0].actionType.typeId = environment.ce;
+    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
     spyOn(component, 'updateFieldsService');
     component.setTimesActions(0, action, 'occurrenceTime');
     expect(component.updateFieldsService).toHaveBeenCalled();
   });
 
   it('should set times in actions when timeSet is confirmationTime', () => {
-    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00'}
     component.cleanErrorInActions = () => {}
     component.actions = actionsMock.slice();
     component.actions[0].disabledInstructionTime = false;
     component.actions[0].confirmationTime = undefined;
     component.actions[0].actionType.typeId = environment.co;
+    let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
     spyOn(component, 'updateFieldsService');
     component.setTimesActions(0, action, 'confirmationTime');
     expect(component.updateFieldsService).toHaveBeenCalled();
@@ -1157,9 +1157,9 @@ describe('DraggableEditComponent', () => {
     component.flow = new FlowModel();
     component.flow.startDate = '03/01/2021 : 00:00'
     component.statusTypeValues = [{id:'c706edba-da80-4e40-ba77-977e47143e4a'}]
-    component.actions = actionsLockedMock.slice();
+    component.actions = actionsHistoricals.slice();
     component.actions.forEach((item,i) => item.order = i);
-    let actions = actionsHistoricals.slice();
+    let actions = actionsLockedMock.slice();
     actions.forEach((item,i) => item.order = i);
     component.editModeListenerAction(actions)
     expect(component.actions[0].transition).not.toBeNull()
