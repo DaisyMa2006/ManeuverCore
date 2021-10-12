@@ -141,6 +141,7 @@ import { CreateEventMasterComponent } from './components/events-maneuvers-master
 import { ModalValidateActionComponent } from './components/modal-validate-action/modal-validate-action.component';
 import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
 import { SioHttpInterceptor } from './interceptors/http.interceptor';
+import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor';
 
 @NgModule({
   declarations: [
@@ -262,6 +263,7 @@ import { SioHttpInterceptor } from './interceptors/http.interceptor';
   providers: [
     { provide: Http, useClass: SioPromiseInterceptor },
     { provide: HTTP_INTERCEPTORS, useClass: SioHttpInterceptor, multi: true },
+    NoAuthorizeInterceptor,
     LocalStorageService,
     AuthenticationService,
     GeneralService,

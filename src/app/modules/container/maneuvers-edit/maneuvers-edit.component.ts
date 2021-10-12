@@ -352,7 +352,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   getUser() {
-    const user = this.auth.user();
+    const user = this.auth.user() as any;
     this.user.name = user.name;
     this.user.company = user.companies.length > 0 ? user.companies[0].nombre : 'No registra';
   }
