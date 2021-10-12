@@ -702,4 +702,19 @@ describe('BodyComponent', () => {
     component.selectOrDeselectAction();
     expect(component.selectedOnAction.emit);
   });
+
+  it('should emit data when edit action with company', () => {
+    spyOn(component.onEditAction, 'emit');
+    component.validateCompany = function() { return true; };
+    component.editAction();
+    expect(component.onEditAction.emit).toHaveBeenCalledWith(component.index);
+  });
+
+  it('should emit data when edit action with permision', () => {
+    spyOn(component.onEditAction, 'emit');
+    component.validateCompany = function() { return false; };
+    component.validated = {'MANEUVER_EDITAR_TIEMPOS': true};
+    component.editAction();
+    expect(component.onEditAction.emit).toHaveBeenCalledWith(component.index);
+  });
 });   

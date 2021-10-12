@@ -38,7 +38,7 @@ import { elementsIndexDbMock, elementsMock, elementsMockClass, elementsOfCneZone
 import { EventsService } from 'src/app/api/services/sio/events.service';
 import { ElementsService } from 'src/app/api/services/sio/elements.service';
 import { statusMock } from '@mocks/statusMock';
-import { actionsMock, actionsOperativeAndNotOperative, actionsToAvailable, ErrorInDbActionsMock } from '@mocks/actionsMock';
+import { actionsMock, actionsOperativeAndNotOperative, actionsToAvailable, actionValidate, ErrorInDbActionsMock } from '@mocks/actionsMock';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
@@ -923,5 +923,20 @@ describe('ManeuversEditComponent', () => {
     component.$draggableEdit.elements = elementsMock.slice();
     component.createActionsOperatives(actionsOperatives);
     expect(component.saveNewActionsOperative).toBeTruthy();
+  });
+
+  it('validate Action single', () => {
+    let actionEvent = actionsMock.slice();
+    component.$draggableEdit = jasmine.createSpyObj('$draggableEdit', ['updateFieldsService']);
+    component.$draggableEdit.indexActionForChangeCnd = -1;
+    component.validateAction(actionEvent[0]);
+    expect(component.$draggableEdit.updateFieldsService).not.toHaveBeenCalled();
+  });
+
+  it('Not validate Action single', () => {
+    component.$draggableEdit = jasmine.createSpyObj('$draggableEdit', ['updateFieldsService']);
+    component.$draggableEdit.indexActionForChangeCnd = -1;
+    component.validateAction(actionValidate);
+    expect(component.$draggableEdit.updateFieldsService).toHaveBeenCalled();
   });
 });
