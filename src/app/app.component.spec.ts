@@ -1,8 +1,6 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
-// import { LoadingScreenComponent } from './components/loading-screen/loading-screen.component';
-import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AssetUrlPipe } from './asset-url.pipe';
 import { MatrixControllerService } from './db/controller/matrix.controller.service';
@@ -41,7 +39,6 @@ describe('AppComponent', () => {
       ],
       declarations: [
         AppComponent,
-        LoadingScreenComponent,
         AssetUrlPipe
       ],
       providers: [

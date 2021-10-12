@@ -9,8 +9,6 @@ import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedModule } from './shared/shared.module';
-import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
-
 
 // External Modules
 import { GridModule, GridAllModule, PagerModule, PagerAllModule } from '@syncfusion/ej2-angular-grids';
@@ -202,7 +200,6 @@ import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor'
     AdditionalFieldsConsignmentComponent,
     AdditionalFieldsSettledComponent,
     ModalEditTimesComponent,
-    LoadingScreenComponent,
     CreateEventModalComponent,
     CloneManeuverComponent,
     ConsignmentGroupComponent,
@@ -257,8 +254,8 @@ import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor'
   ],
   exports: [
     SwitchComponent,
-    DragDropModule,
-    LoadingScreenComponent
+    DragDropModule
+    
   ],
   providers: [
     { provide: Http, useClass: SioPromiseInterceptor },
