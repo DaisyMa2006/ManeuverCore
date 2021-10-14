@@ -564,26 +564,63 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   clone(event: any) {
-    let indexAction = this.actions.findIndex(actionIndex => actionIndex.index == event);
-    if (indexAction != - 1) {      
+    let lastIndexActions = this.actions.length - 1;
+    let actionsIndexArray = this.getIndexManyActions(this.actions.findIndex(actionIndex => actionIndex.index == event));
+    actionsIndexArray.forEach(indexAction => {
       let actionToClone = Object.assign({}, this.actions[indexAction]);
       actionToClone.occurrenceTime = null;
       actionToClone.occurrenceTimeChecked = false;
-      actionToClone.instructionTime = null; 
+      actionToClone.instructionTime = null;
       actionToClone.instructionTimeChecked = false;
-      actionToClone.confirmationTime = null; 
-      actionToClone.confirmationTimeChecked = false;    
-      this.actions.splice((indexAction + 1), 0, actionToClone);
-      this.actions[indexAction + 1].id = Guid.create().toString();
-      this.actions[indexAction + 1].isNew = true;
-      this.actions[indexAction + 1].selected = false;
-      this.changeActionIndex(indexAction);
-    }
+      actionToClone.confirmationTime = null;
+      actionToClone.confirmationTimeChecked = false;
+      actionToClone.id = Guid.create().toString();
+      actionToClone.isNew = true;
+      actionToClone.selected = false;
+      actionToClone.error = false
+      actionToClone.errorData = undefined;
+      actionToClone.errorIndex = undefined;
+      actionToClone.errorType = null;
+      this.actions.push(actionToClone);
+    });
+    this.changeActionIndex(lastIndexActions);
+    this.actions.forEach((action, index) => {
+      action.position = index.toString();
+      this.validateTransitions(action, action.index, index);
+    });
+
+    // let indexAction = this.actions.findIndex(actionIndex => actionIndex.index == event);
+    // if (indexAction != - 1) {
+    //   let actionToClone = Object.assign({}, this.actions[indexAction]);
+    //   actionToClone.occurrenceTime = null;
+    //   actionToClone.occurrenceTimeChecked = false;
+    //   actionToClone.instructionTime = null;
+    //   actionToClone.instructionTimeChecked = false;
+    //   actionToClone.confirmationTime = null;
+    //   actionToClone.confirmationTimeChecked = false;
+    //   this.actions.splice((indexAction + 1), 0, actionToClone);
+    //   this.actions[indexAction + 1].id = Guid.create().toString();
+    //   this.actions[indexAction + 1].isNew = true;
+    //   this.actions[indexAction + 1].selected = false;
+    //   this.changeActionIndex(indexAction);
+    // }
+  }
+
+  getIndexManyActions(indexInit) {
+    let actionsIndex = [];
+    actionsIndex.push(indexInit);
+    this.actions.forEach((action, i) => {
+      if(action.selected && isNullOrUndefined(actionsIndex.find(actionIndex => actionIndex == i))) {
+        actionsIndex.push(i);
+      }
+    });
+    actionsIndex.sort(function(a, b) { return a - b; });
+    return actionsIndex
   }
 
   changeActionIndex(position: any) {
     for (let i = position + 1; i < this.actions.length; i++) {
-      this.actions[i].index = this.actions[i].index + 1;
+      this.actions[i].index = i;
       this.actions[i].order = this.actions[i].index;
     }
   }
