@@ -84,8 +84,10 @@ export class ModalEditTimesComponent implements OnInit {
         this.instructionTime <= this.ocurrenceTime ? this.showAlert1 = false : this.showAlert = true;
       }
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
+    }else if(this.action.statusTypeId != environment.type_values.statusValidatedAction){
+      this.clearTimeOccurrence();
     }else {
-      this.clearTimeInstruction();
+      this.restartOnInitDateTimeComponents();
     }
   }
 
@@ -108,8 +110,10 @@ export class ModalEditTimesComponent implements OnInit {
         this.showAlert3 = false;
       }
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
-    }else {
+    }else if(this.action.statusTypeId != environment.type_values.statusValidatedAction){
       this.clearTimeOccurrence();
+    }else {
+      this.restartOnInitDateTimeComponents();
     }
   }
 
@@ -124,8 +128,10 @@ export class ModalEditTimesComponent implements OnInit {
         this.showAlert = this.ocurrenceTime < this.instructionTime;
       }
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
+    }else if(this.action.statusTypeId != environment.type_values.statusValidatedAction){
+      this.clearTimeOccurrence();
     }else {
-      this.clearTimeConfirmation();
+      this.restartOnInitDateTimeComponents();
     }
   }
 
