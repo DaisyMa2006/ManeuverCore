@@ -925,36 +925,73 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   deleteAction(event) {
     this.removeErrors();
-    let position = this.actions.findIndex(item => item.id == event.id);
+    let actionsIndexArray = this.getIndexManyActions(this.actions.findIndex(item => item.id == event.id));
+    actionsIndexArray.forEach(position => {
+      this.actions[position].active = false;
+      this.actions[position].deleted = true;
+      this.actions[position].selected = false;
+      this.actions[position].locked = false;
+    });
 
-    this.actions[position].active = false;
-    this.actions[position].deleted = true;
-    this.actions[position].selected = false;
-    this.actions[position].locked = false;
-
-    const actionDeleted = this.actions.filter(item => item.deleted && item.id == event.id)[0];
+    const actionsDeleted = this.actions.filter(item => item.deleted);
     this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.searchActionWithPriorAuthorization(this.actions);
-    this.actions.forEach(action => {
-      if (!isNullOrUndefined(action.parentTimeActionId) && action.parentTimeActionId === actionDeleted.id) {
+    this.actions.forEach((action, index) => {
+      if (!isNullOrUndefined(action.parentTimeActionId) && !isNullOrUndefined(actionsDeleted.find(actionDeleted => actionDeleted.id == action.parentTimeActionId))) {
         this.deleteAssociatedTimeInActions(action);
       }
-    });
-
-    this.actions.forEach((action, index) => {
       action.position = index.toString();
       this.validateTransitions(action, action.index, index);
     });
+
+    // this.actions.forEach((action, index) => {
+    //   action.position = index.toString();
+    //   this.validateTransitions(action, action.index, index);
+    // });
     this.actionsServiceEvent.showTransitionsErrors(true);
     this.changeActions.emit(this.actions);
     this.disabledEnabledButtonSave();
 
     this.actions = this.additionalFiledsUtils.equipoCausante(this.actions, this.elements);
-    this.actions = this.additionalFiledsUtils.clearEquipoCausante(this.actions[position], this.actions, true);
+    this.clearEquipoCausante(actionsDeleted);
+    // this.actions = this.clearEquipoCausante(actionsDeleted);
     if (this.typePanel != "typicalsFlows")
       this.actions = this.editUtils.lockActionTimes(this.actions);
   }
+  
+  // deleteAction(event) {
+  //   this.removeErrors();
+  //   let position = this.actions.findIndex(item => item.id == event.id);
+
+  //   this.actions[position].active = false;
+  //   this.actions[position].deleted = true;
+  //   this.actions[position].selected = false;
+  //   this.actions[position].locked = false;
+
+  //   const actionDeleted = this.actions.filter(item => item.deleted && item.id == event.id)[0];
+  //   this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
+  //   this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
+  //   this.searchActionWithPriorAuthorization(this.actions);
+  //   this.actions.forEach(action => {
+  //     if (!isNullOrUndefined(action.parentTimeActionId) && action.parentTimeActionId === actionDeleted.id) {
+  //       this.deleteAssociatedTimeInActions(action);
+  //     }
+  //   });
+
+  //   this.actions.forEach((action, index) => {
+  //     action.position = index.toString();
+  //     this.validateTransitions(action, action.index, index);
+  //   });
+  //   this.actionsServiceEvent.showTransitionsErrors(true);
+  //   this.changeActions.emit(this.actions);
+  //   this.disabledEnabledButtonSave();
+
+  //   this.actions = this.additionalFiledsUtils.equipoCausante(this.actions, this.elements);
+  //   this.actions = this.additionalFiledsUtils.clearEquipoCausante(this.actions[position], this.actions, true);
+  //   if (this.typePanel != "typicalsFlows")
+  //     this.actions = this.editUtils.lockActionTimes(this.actions);
+  // }
 
   validateAction(event){
     this.onValidateAction.emit(event);
@@ -970,6 +1007,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   deleteAssociatedTimeInActions(action: any) {
     action.order = action.parentTimeActionId = action.parentTypeTimeAssociatedId = action.typeTimeAssociatedId = undefined;
     this.colorButtonAssociatedTime();
+  }
+
+  clearEquipoCausante(actionsDelete) {
+    actionsDelete.forEach(actionDelete => {
+      this.actions = this.additionalFiledsUtils.clearEquipoCausante(actionDelete, this.actions, true);
+    });
   }
 
   hiddenFilter() {
