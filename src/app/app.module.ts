@@ -140,6 +140,7 @@ import { ModalValidateActionComponent } from './components/modal-validate-action
 import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
 import { SioHttpInterceptor } from './interceptors/http.interceptor';
 import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor';
+import { ConsignmentSummaryComponent } from './components/draganddrop/consignment-summary/consignment-summary.component';
 
 @NgModule({
   declarations: [
@@ -210,6 +211,7 @@ import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor'
     EventsMastersComponent,
     CreateEventMasterComponent,
     ModalValidateActionComponent,
+    ConsignmentSummaryComponent,
   ],
   entryComponents: [
     MessageComponent

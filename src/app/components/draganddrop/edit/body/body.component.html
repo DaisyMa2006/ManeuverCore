@@ -39,13 +39,6 @@
         <input type="text" class="e-control e-input e-lib" id="name" [(ngModel)]="action.description" name="description"
             #description="ngModel" maxlength="50" placeholder="Descripción...">
     </div>
-    <div class="col-md-1-special" [ngClass]="action.deleted ? 'deleted' : ''" *ngIf="action.actionTypeId != verification_action">
-        <ejs-tooltip content="{{action.elementType}}">
-            <span
-                [ngClass]="action.elementType == undefined ? 'hidden-element':'f-25 mr-2 sio-icon ico-'+ action.elementType"
-                id="icon-element"></span>
-        </ejs-tooltip>
-    </div>
     <div class="col-md-2-min" *ngIf="action.actionTypeId != verification_action"
         [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus == true?'':((isEditing == true || blockComponent == true || checkValidationTime == true)?'':'disable-div')), agent ? '':'hidden-element']">
         <ejs-tooltip [content]="agentTooltip" [cssClass]="type" (beforeOpen)="openTooltip($event)">
@@ -57,13 +50,16 @@
     <div class="col-md-1-special"
         [ngClass]="[action.deleted ? 'deleted' : '',(typePanel == 'typicalsFlows' ? '' : (((isEditing || blockComponent || checkValidationTime) && (validated.MANEUVER_EDITAR_NOTA_VERIFICACION || (validated.MANEUVER_EDITAR_NOTA_VERIFICACION_AGENTE && action.validationCompany && isCreatedStatus))) ? '' : 'disabled-class'))]">
         <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'">
-            <div class="right-button" (click)="openModalVerificationNote()">
+            <div class="right-button paddingNote" (click)="openModalVerificationNote()">
                 <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"></em>
                 <ng-template #noteActive>
                     <em class="sio-icon ico-con-nota-verificacion color-blue" style="font-size: 1.7rem;"></em>
                 </ng-template>
             </div>
         </ejs-tooltip>
+    </div>
+    <div class="col-md-1-special {{classCheckAction}}" [ngClass]="action.deleted ? 'deleted' : ''">
+        <ejs-checkbox #selectAction [checked]="action.selected" (change)="selectOrDeselectAction()"></ejs-checkbox>
     </div>
     <div class="col-md-1"
         [ngClass]="(blockComponent || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
@@ -148,16 +144,26 @@
             <em id="angle{{action.index}}" class="fa fa-angle-down fa-2x" aria-hidden="true"></em>
         </span>
     </div>
-    <div  class="col-md-0-special m-1" id="propertiesButton{{action.index}}">
+    <div  class="col-md-0-special ml-2 mr-1" id="propertiesButton{{action.index}}">
         <ejs-tooltip content="{{action.deleted== true?'Restaurar acción':'Panel de configuración'}}">
             <a class="col-md-0-special-color float-right p-0 m-1 f-12" data-toggle="collapse" href="#footer{{action.index}}"
                 aria-expanded="false" (click)="restoreAction(action.deleted)" id="optionIcon{{action.index}}"
                 [ngClass]="typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA ? 'disabled-class': ''">
                 <em id="options{{action.index}}" class="{{action.deleted== true?'fa fa-reply':'fa fa-cog'}}"
-                    aria-hidden="true" style="font-size: 12px;"></em>
+                    aria-hidden="true" style="font-size: 0.7rem;"></em>
             </a>
         </ejs-tooltip>
     </div>
+    <div class="col-md-0-special ml-1" *ngIf="typePanel != 'typicalsFlows'"
+    [ngClass]="(validated.MANEUVER_EDITAR_TIEMPOS || ((validated.MANEUVER_EDITAR_TIEMPOS_AGENTE && action.validationCompany) && (statusActionCompare.inaction == action.statusTypeId || statusActionCompare.ejecutada == action.statusTypeId))) && (typePanel != 'typicalsFlows') &&
+     (action.statusTypeId != statusActionCompare.created && action.statusTypeId != statusActionCompare.approved && action.statusTypeId != statusActionCompare.cancelado) ? '' : 'disabledAll'">
+    <ejs-tooltip content="Editar Tiempos de la Acción" class="pointer">
+      <span class="col-xs" (click)="editAction()" class="pointer">
+        <em class="sio-icon ico-editar-date" style="font-size: 0.7rem;" aria-hidden="true"></em>
+      </span>
+    </ejs-tooltip>
+  </div>
+
 </div>
 <div id="collapse-body{{action.index}}" class="hidden-collpase-body"
     [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disabled-class'))]">

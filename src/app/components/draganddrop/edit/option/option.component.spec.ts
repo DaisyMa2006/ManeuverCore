@@ -92,21 +92,6 @@ describe('OptionComponent', () => {
     expect(component.changeAssociatedTime.emit).toHaveBeenCalledWith(component.index);
   });
 
-  it('should emit data when edit action', () => {
-    spyOn(component.onEditAction, 'emit');
-    component.validateCompany = function() { return true; };
-    component.editAction();
-    expect(component.onEditAction.emit).toHaveBeenCalledWith(component.index);
-  });
-
-  it('should emit data when edit action', () => {
-    spyOn(component.onEditAction, 'emit');
-    component.validateCompany = function() { return false; };
-    component.hasPermission = function() { return true; };
-    component.editAction();
-    expect(component.onEditAction.emit).toHaveBeenCalledWith(component.index);
-  });
-
   it('should emit data when clone action', () => {
     spyOn(component.cloneAction, 'emit');
     component.clone();

@@ -21,7 +21,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   @Input() typePanel;
   @Output() actionLockedModal = new EventEmitter();
   @Output() onDeleteAction = new EventEmitter();
-  @Output() onEditAction = new EventEmitter();
+  @Output() onValidateAction = new EventEmitter();
   @Output() changeAssociatedTime = new EventEmitter();
   @Output() priorAuthorizationWasClicked = new EventEmitter<boolean>();
   @Output() cloneAction = new EventEmitter();
@@ -32,19 +32,12 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   user: object;
   permissionCopany: boolean = true;
   statusFlowCompare: string;
-  statusActionCompare: { inaction: string; ejecutada: string; created: string; approved: string; cancelado: string; };
+  statusActionCompareStatus:string = environment.type_values.statusEjecutadaAction;
 
   constructor(private auth: AuthenticationService) { }
 
   ngOnInit() {
     this.statusFlowCompare = environment.created;
-    this.statusActionCompare = { 
-      'inaction': environment.type_values.statusEnEjecucionAction,
-      'ejecutada': environment.type_values.statusEjecutadaAction,
-      'created': environment.type_values.statusCreateAction,
-      'approved': environment.type_values.statusApprovedAction,
-      'cancelado': environment.type_values.statusCanceladoAction
-      };
     this.user = this.auth.user();//obtiene la información de loggin del usuario
   }
 
@@ -80,12 +73,13 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
     this.onDeleteAction.emit(this.action);
   }
 
-  showModalAssociationTimes() {
-    this.changeAssociatedTime.emit(this.index);
+  validateAction(){
+    this.tooltip.close();
+    this.onValidateAction.emit(this.action);
   }
 
-  editAction() {    
-    if (this.validateCompany() || this.hasPermission(environment.permissions.MANEUVER_EDITAR_TIEMPOS)) { this.onEditAction.emit(this.index); }
+  showModalAssociationTimes() {
+    this.changeAssociatedTime.emit(this.index);
   }
 
   clone() {

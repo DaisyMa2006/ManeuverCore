@@ -275,4 +275,928 @@ const consignmentsMocks: Array<any> = [
       }
    }
 ]
-
+export const consignmentsGroupListMocks: Array<any> = [
+   {
+      "id": "C0180057",
+      "consecutive": "C0180057",
+      "consignmentGroup": null,
+      "scheduledStartDate": "2021-03-10T00:00:00",
+      "scheduledEndDate": "2021-04-08T23:59:00",
+      "realStartDate": "2021-03-10T00:00:00",
+      "realEndDate": null,
+      "colorId": "Amarilla",
+      "color": {
+         "id": "Amarilla",
+         "value": "Amarilla",
+         "description": "Amarilla"
+      },
+      "levelImpactId": "Niv0005",
+      "levelImpact": {
+         "id": "Niv0005",
+         "value": "Niv0005",
+         "description": "Niv0005"
+      },
+      "entryTypeId": "Plan",
+      "entryType": {
+         "id": "Plan",
+         "value": "Plan",
+         "description": "Plan"
+      },
+      "actualStatusId": "EnEjecucion",
+      "actualStatus": {
+         "id": "EnEjecucion",
+         "value": "EnEjecucion",
+         "description": "EnEjecucion"
+      },
+      "causeStatusChangeId": "RelAgente",
+      "statusChangeDate": "2021-03-10T00:36:00",
+      "updateDate": "2021-03-10T00:36:00",
+      "updateRealDate": null,
+      "statusChangeObservation": null,
+      "causeStatusChange": {
+         "id": "RelAgente",
+         "value": "RelAgente",
+         "description": "RelAgente"
+      },
+      "affectations": [
+         {
+            "id": "A0277256",
+            "affectationTypeId": "(AP) - DesenergizadaParcial",
+            "affectationType": {
+               "id": "affId",
+               "value": "(AP) - DesenergizadaParcial",
+               "description": "(AP) - DesenergizadaParcial"
+            },
+            "consignmentId": "C0180057",
+            "elementId": "Lin0409",
+            "element": {
+               "id": "Lin0409",
+               "code": null,
+               "name": "SAN FACON - SAN JOSE (BOGOTA) 1 57.5 kV",
+               "system": "ND",
+               "typeId": "Linea",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-10T00:00:00",
+            "scheduledEndDate": "2021-04-08T23:59:00",
+            "realStartDate": "2021-03-10T00:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "Línea57_5KV_Provisional_CONCORD-SANFACON"
+         }
+      ],
+      "elementId": "Lin0409",
+      "element": {
+         "id": "Lin0409",
+         "code": null,
+         "name": "SAN FACON - SAN JOSE (BOGOTA) 1 57.5 kV",
+         "system": "ND",
+         "typeId": "Linea",
+         "subareaId": "Are0017",
+         "subareaName": "Bogota",
+         "substations": "ND",
+         "substationList": [],
+         "companyId": "Cia0056",
+         "companyName": "CODENSA S.A. E.S.P.",
+         "companyShortName": "CODENSA",
+         "cano": "ND",
+         "maneuverTime": null,
+         "voltageLevel": null,
+         "consignable": "ND",
+         "encapsulated": false,
+         "penalized": false,
+         "qualityScheme": null,
+         "aditionalInfoList": {
+            "effectiveCapacity": null,
+            "investorNumber": null,
+            "group": null
+         }
+      },
+      "flagStartColor": "gray",
+      "flagEndColor": "blue",
+      "flows": [
+         {
+            "flowId": "2e89cd9c-298e-40a6-b443-08d97796d77a",
+            "flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+            "flowStatusName": "Aprobada",
+            "startDate": "2021-09-14T03:00:00",
+            "endDate": "2021-09-14T03:00:00",
+            "realStartDate": null,
+            "realEndDate": null,
+            "consecutive": "M0004396",
+            "description": "MORATO - USAQUEN 1 115 kV",
+            "statusType": {
+               "id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+               "type": null,
+               "typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+               "value": "Aprobada",
+               "description": "Aprobada",
+               "order": 2,
+               "disabled": false
+            }
+         },
+         {
+            "flowId": "6799c6a8-03e5-475c-39d9-08d9873c011d",
+            "flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+            "flowStatusName": "Aprobada",
+            "startDate": "2021-10-04T00:00:00",
+            "endDate": "2021-10-04T00:05:00",
+            "realStartDate": null,
+            "realEndDate": null,
+            "consecutive": "M0004445",
+            "description": "SAN FACON - SAN JOSE (BOGOTA) 1 57.5 kV",
+            "statusType": {
+               "id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+               "type": null,
+               "typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+               "value": "Aprobada",
+               "description": "Aprobada",
+               "order": 2,
+               "disabled": false
+            }
+         }
+      ],
+      "consignmentImpact": {
+         "id": "ade8bf23-682c-4b9c-d203-08d988d92fac",
+         "consignmentId": "C0180057",
+         "date": "2021-10-06T00:00:00",
+         "operativeImpact": true,
+         "hasOperativeImpact": "Si",
+         "operativeImpactManually": false,
+         "lockedAuthorization": true,
+         "hasAuthorization": "No",
+         "lockedAuthorizationManually": false,
+         "recele": false,
+         "hasRECELE": "No",
+         "receleConsecutiveByDate": 0,
+         "suspencion": true,
+         "hasSuspencion": "Si",
+         "npc": true,
+         "hasNPC": "Si",
+         "dna": true
+      },
+      "flowConsignmentGroup": {
+         "id": "d8a02883-5002-43b3-6f97-08d988e04cde",
+         "consignmentId": "C0180057",
+         "date": "2021-10-06T00:00:00",
+         "groupNumber": 1,
+         "flowGroupConsecutive": "GF0000506"
+      },
+      "maintenanceOrigin": "Expansion",
+      "descriptionWork": "Trabajos asociados al origen de mantenimiento de la consignación",
+      "observations": "Bajo esta consignación no se energizan nuevos activos\nProyecto de expansión asociado: GENP-449_Cambio de Nivel de Tension San jose\nNinguna",
+      "observationCnd": "CODENSA S.A. E.S.P. debe informar a los agentes involucrados o afectados por esta intervención.\nNo trabajar en periodos de máxima demanda P19, P20 y P21",
+      "conditionEmergency": null,
+      "observationEmergency": null
+   },
+   {
+      "id": "C0191306",
+      "consecutive": "C0191306",
+      "consignmentGroup": null,
+      "scheduledStartDate": "2021-03-06T05:00:00",
+      "scheduledEndDate": "2021-03-22T23:59:00",
+      "realStartDate": "2021-03-06T05:00:00",
+      "realEndDate": null,
+      "colorId": "Amarilla",
+      "color": {
+         "id": "Amarilla",
+         "value": "Amarilla",
+         "description": "Amarilla"
+      },
+      "levelImpactId": "Niv0005",
+      "levelImpact": {
+         "id": "Niv0005",
+         "value": "Niv0005",
+         "description": "Niv0005"
+      },
+      "entryTypeId": "FueraPSM",
+      "entryType": {
+         "id": "FueraPSM",
+         "value": "FueraPSM",
+         "description": "FueraPSM"
+      },
+      "actualStatusId": "EnEjecucion",
+      "actualStatus": {
+         "id": "EnEjecucion",
+         "value": "EnEjecucion",
+         "description": "EnEjecucion"
+      },
+      "causeStatusChangeId": "RelAgente",
+      "statusChangeDate": "2021-03-06T00:10:00",
+      "updateDate": "2021-03-06T00:10:00",
+      "updateRealDate": null,
+      "statusChangeObservation": null,
+      "causeStatusChange": {
+         "id": "RelAgente",
+         "value": "RelAgente",
+         "description": "RelAgente"
+      },
+      "affectations": [
+         {
+            "id": "T0016107",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0009",
+            "element": {
+               "id": "Beq0009",
+               "code": null,
+               "name": "ARANJUE1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 2 MW"
+         },
+         {
+            "id": "T0016103",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0011",
+            "element": {
+               "id": "Beq0011",
+               "code": null,
+               "name": "AUTOPIS1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 8 MW"
+         },
+         {
+            "id": "T0016104",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0023",
+            "element": {
+               "id": "Beq0023",
+               "code": null,
+               "name": "BOLIVIA1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 3 MW"
+         },
+         {
+            "id": "T0016102",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0040",
+            "element": {
+               "id": "Beq0040",
+               "code": null,
+               "name": "CASTELL1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 10 MW"
+         },
+         {
+            "id": "T0016109",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0350",
+            "element": {
+               "id": "Beq0350",
+               "code": null,
+               "name": "FLORCOD1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 3 MW"
+         },
+         {
+            "id": "A0299108",
+            "affectationTypeId": "(AP) - DesenergizadaAterrizada",
+            "affectationType": {
+               "id": "affId",
+               "value": "(AP) - DesenergizadaAterrizada",
+               "description": "(AP) - DesenergizadaAterrizada"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Lin0306",
+            "element": {
+               "id": "Lin0306",
+               "code": null,
+               "name": "MORATO - USAQUEN 1 115 kV",
+               "system": "ND",
+               "typeId": "Linea",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": null
+         },
+         {
+            "id": "T0016105",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0180",
+            "element": {
+               "id": "Beq0180",
+               "code": null,
+               "name": "SALITRE1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 10 MW"
+         },
+         {
+            "id": "T0016108",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0203",
+            "element": {
+               "id": "Beq0203",
+               "code": null,
+               "name": "SUBA___1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 1 MW"
+         },
+         {
+            "id": "T0016106",
+            "affectationTypeId": "(TDC) - Traslado de Carga",
+            "affectationType": {
+               "id": "affId",
+               "value": "(TDC) - Traslado de Carga",
+               "description": "(TDC) - Traslado de Carga"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Beq0208",
+            "element": {
+               "id": "Beq0208",
+               "code": null,
+               "name": "TIBABUY1",
+               "system": "ND",
+               "typeId": "Demanda",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-06T05:00:00",
+            "scheduledEndDate": "2021-03-09T17:29:00",
+            "realStartDate": "2021-03-06T05:00:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "MORATO_1 : 1 MW"
+         },
+         {
+            "id": "A0299109",
+            "affectationTypeId": "(AP) - DesenergizadaParcial",
+            "affectationType": {
+               "id": "affId",
+               "value": "(AP) - DesenergizadaParcial",
+               "description": "(AP) - DesenergizadaParcial"
+            },
+            "consignmentId": "C0191306",
+            "elementId": "Lin0306",
+            "element": {
+               "id": "Lin0306",
+               "code": null,
+               "name": "MORATO - USAQUEN 1 115 kV",
+               "system": "ND",
+               "typeId": "Linea",
+               "subareaId": "Are0017",
+               "subareaName": "Bogota",
+               "substations": "ND",
+               "substationList": [],
+               "companyId": "Cia0056",
+               "companyName": "CODENSA S.A. E.S.P.",
+               "companyShortName": "CODENSA",
+               "cano": "ND",
+               "maneuverTime": null,
+               "voltageLevel": null,
+               "consignable": "ND",
+               "encapsulated": false,
+               "penalized": false,
+               "qualityScheme": null,
+               "aditionalInfoList": {
+                  "effectiveCapacity": null,
+                  "investorNumber": null,
+                  "group": null
+               }
+            },
+            "scheduledStartDate": "2021-03-09T17:30:00",
+            "scheduledEndDate": "2021-03-22T23:59:00",
+            "realStartDate": "2021-03-09T17:30:00",
+            "realEndDate": null,
+            "causeRealStartDateChangeId": "",
+            "causeRealStartDateChange": {
+               "id": "",
+               "value": "",
+               "description": ""
+            },
+            "causeRealEndDateChangeId": null,
+            "causeRealEndDateChange": {
+               "id": null,
+               "value": null,
+               "description": null
+            },
+            "affectationDetail": null,
+            "flagStartColor": "gray",
+            "flagEndColor": "blue",
+            "aditionalInfo": "EnergizaLineaSALITREUSAQUENTMORATO115kV"
+         }
+      ],
+      "elementId": "Lin0306",
+      "element": {
+         "id": "Lin0306",
+         "code": null,
+         "name": "MORATO - USAQUEN 1 115 kV",
+         "system": "ND",
+         "typeId": "Linea",
+         "subareaId": "Are0017",
+         "subareaName": "Bogota",
+         "substations": "ND",
+         "substationList": [],
+         "companyId": "Cia0056",
+         "companyName": "CODENSA S.A. E.S.P.",
+         "companyShortName": "CODENSA",
+         "cano": "ND",
+         "maneuverTime": null,
+         "voltageLevel": null,
+         "consignable": "ND",
+         "encapsulated": false,
+         "penalized": false,
+         "qualityScheme": null,
+         "aditionalInfoList": {
+            "effectiveCapacity": null,
+            "investorNumber": null,
+            "group": null
+         }
+      },
+      "flagStartColor": "gray",
+      "flagEndColor": "blue",
+      "flows": [
+         {
+            "flowId": "2e89cd9c-298e-40a6-b443-08d97796d77a",
+            "flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+            "flowStatusName": "Aprobada",
+            "startDate": "2021-09-14T03:00:00",
+            "endDate": "2021-09-14T03:00:00",
+            "realStartDate": null,
+            "realEndDate": null,
+            "consecutive": "M0004396",
+            "description": "MORATO - USAQUEN 1 115 kV",
+            "statusType": {
+               "id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+               "type": null,
+               "typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+               "value": "Aprobada",
+               "description": "Aprobada",
+               "order": 2,
+               "disabled": false
+            }
+         },
+         {
+            "flowId": "6799c6a8-03e5-475c-39d9-08d9873c011d",
+            "flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+            "flowStatusName": "Aprobada",
+            "startDate": "2021-10-04T00:00:00",
+            "endDate": "2021-10-04T00:05:00",
+            "realStartDate": null,
+            "realEndDate": null,
+            "consecutive": "M0004445",
+            "description": "SAN FACON - SAN JOSE (BOGOTA) 1 57.5 kV",
+            "statusType": {
+               "id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+               "type": null,
+               "typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+               "value": "Aprobada",
+               "description": "Aprobada",
+               "order": 2,
+               "disabled": false
+            }
+         }
+      ],
+      "consignmentImpact": {
+         "id": "5304f85a-c36c-4573-d1f8-08d988d92fac",
+         "consignmentId": "C0191306",
+         "date": "2021-10-06T00:00:00",
+         "operativeImpact": true,
+         "hasOperativeImpact": "Si",
+         "operativeImpactManually": false,
+         "lockedAuthorization": true,
+         "hasAuthorization": "No",
+         "lockedAuthorizationManually": false,
+         "recele": false,
+         "hasRECELE": "No",
+         "receleConsecutiveByDate": 0,
+         "suspencion": true,
+         "hasSuspencion": "Si",
+         "npc": false,
+         "hasNPC": "No",
+         "dna": true
+      },
+      "flowConsignmentGroup": {
+         "id": "5741856a-0d08-4e4e-6f96-08d988e04cde",
+         "consignmentId": "C0191306",
+         "date": "2021-10-06T00:00:00",
+         "groupNumber": 1,
+         "flowGroupConsecutive": "GF0000506"
+      },
+      "maintenanceOrigin": "Normal",
+      "descriptionWork": "Trabajos asociados al origen de mantenimiento de la consignación",
+      "observations": "Reconfiguración en la red eléctrica",
+      "observationCnd": "CODENSA S.A. E.S.P. debe informar a los agentes involucrados o afectados por esta intervención.\nNo trabajar en periodos de máxima demanda P19, P20 y P21",
+      "conditionEmergency": null,
+      "observationEmergency": null
+   }
+]
