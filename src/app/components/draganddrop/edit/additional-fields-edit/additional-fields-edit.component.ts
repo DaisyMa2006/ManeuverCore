@@ -293,6 +293,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
         .forEach(itemList => {
+          debugger
           let valueList = this.action['espName'];
           this.listFields.push([[this.suplementarySchemes, valueList], itemList.label]);
         })
@@ -462,6 +463,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
               this.loadAdditionalFieldByCause(cause, false);
               if (this.action.causeOrigin == environment.type_values.esp) {
+                debugger
                 this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList)
               }
             }
@@ -544,12 +546,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
       .then(data => {
         data.forEach(itemEsp => {
           let exist = this.suplementarySchemes.findIndex(itemArray => itemArray.id == itemEsp.id);
+          debugger
           if (exist == -1) {
             this.suplementarySchemes.push({
               id: itemEsp.id,
               value: itemEsp.name,
-              description: itemEsp.name
-            })
+              description: itemEsp.name,
+              protectedElementId: itemEsp.protectedElementId
+            });
           }
         })
         // if(setInAdditionalField){
@@ -755,8 +759,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
             break;
 
           case environment.type_values.esquemaSuplementario.description:
+            debugger
             this.action['espId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.id;
             this.action['espName'] = isNullOrUndefined(event.itemData) ? null : event.itemData.description;
+            this.action['espElementId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.protectedElementId;
+            
             break;
 
           case environment.type_values.detailedCause.label:
@@ -770,6 +777,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
             }
             if (cause.description == environment.type_values.esp) {
+              debugger
               this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList);
               this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes);
             }

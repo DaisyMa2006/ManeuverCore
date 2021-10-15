@@ -9,6 +9,7 @@ export class ActionsModel extends Deserializable {
     id: string;
     espId: string;
     espName: string;
+    espElementId: string;
     actionTypeId: string;
     flowId: string;
     scheduledStartDate: string;

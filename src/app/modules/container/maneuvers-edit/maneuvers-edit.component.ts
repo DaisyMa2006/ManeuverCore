@@ -836,6 +836,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   updateFlowByPanel() {
+    debugger
     if (this.typePanel != "typicalsFlows") {
       this.createNewActionsOperativeOrNotOperative();
     }
