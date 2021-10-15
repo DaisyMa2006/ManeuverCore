@@ -1939,6 +1939,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     return this.actions;
   }
 
+  /* istanbul ignore next */
   selectOrDeselectAllActions(event) {
     event.preventDefault();
     if(!isNullOrUndefined(this.actions)) {

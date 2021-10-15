@@ -594,6 +594,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.updateCneZone.emit(action);
   }
 
+  /* istanbul ignore next */
   selectOrDeselectAction(e) {
     e.preventDefault();
     this.selectedOnAction.emit(this.action);
