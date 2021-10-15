@@ -59,7 +59,7 @@
         </ejs-tooltip>
     </div>
     <div class="col-md-1-special {{classCheckAction}}" [ngClass]="action.deleted ? 'deleted' : ''">
-        <ejs-checkbox #selectAction [checked]="action.selected" (change)="selectOrDeselectAction()"></ejs-checkbox>
+        <ejs-checkbox #selectAction [checked]="action.selected" (change)="selectOrDeselectAction($event)"></ejs-checkbox>
     </div>
     <div class="col-md-1"
         [ngClass]="(blockComponent || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">

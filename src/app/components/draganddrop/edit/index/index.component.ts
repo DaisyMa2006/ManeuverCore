@@ -1962,6 +1962,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   selectOrDeselectAllActions(event) {
+    event.event.preventDefault();
     if(!isNullOrUndefined(this.actions)) {
       this.checkedAllActions = !this.checkedAllActions;
       this.actions.forEach(action => {
