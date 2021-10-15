@@ -32,9 +32,10 @@
                 <span><strong>Agente</strong></span><br>
             </div>
             <div class="col-md-1-special"></div>
-            <div class="col-md-1-special paddingCheck">
+            <div class="col-md-1-special">
                 <ejs-tooltip #tooltip content="Seleccionar acciones">
-                    <ejs-checkbox [checked]="checkedAllActions" (change)="selectOrDeselectAllActions($event)"></ejs-checkbox>
+                    <span class="fontSizeButton" (click)="selectOrDeselectAllActions($event)" 
+                        [ngClass]="checkedAllActions ? 'fa color-purple fa-check-square-o' : 'fa color-purple fa-square-o'"></span>
                 </ejs-tooltip>
             </div>
             <div class="col-md-1">
@@ -68,7 +69,6 @@
                             [additionalFieldsArray]="additionalField" [blockComponent]="blockComponent"
                             [hiddenActionFilter]="hiddenActionFilter" [checkValidationTime]="checkValidationTime"
                             [validated]="validated" [typePanel]="typePanel" [allElementsInDb]="allElements"
-                            [classCheckAction]="classCheckAction"
                             (changeStartDate)="valueChangeStartDate($event,i)"
                             (changeElement)="valueChangeElement($event,i)" (onValidateAction)="validateAction($event)"
                             (changeTransition)="valueChangeTransition($event,i)" (onDeleteAction)="deleteAction($event)"

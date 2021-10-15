@@ -697,12 +697,6 @@ describe('BodyComponent', () => {
     expect(component.updateCneZone.emit).toHaveBeenCalled();
   });
 
-  it('should select one action', () => {
-    spyOn(component.selectedOnAction, 'emit');
-    component.selectOrDeselectAction();
-    expect(component.selectedOnAction.emit);
-  });
-
   it('should emit data when edit action with company', () => {
     spyOn(component.onEditAction, 'emit');
     component.validateCompany = function() { return true; };
