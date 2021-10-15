@@ -836,10 +836,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   updateFlowByPanel() {
-    debugger
-
-    this.links = [{actionId: 'da'}]
-    this.modalValidateLinks.open();
     if (this.typePanel != "typicalsFlows") {
       this.createNewActionsOperativeOrNotOperative();
     }
