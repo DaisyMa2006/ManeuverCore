@@ -193,5 +193,6 @@ div.col{
 }
 
 .paddingCheck {
+    cursor: pointer;
     padding-left: 6px;
 }

@@ -818,6 +818,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangePosition(event: any) {
+    this.changePositionActionsSelected(event.start, event.end);
     this.removeErrors();
     this.changeTimeAssociatedPosition();
     this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
@@ -836,6 +837,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if(isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
+  }
+
+  changePositionActionsSelected(startIndex, endIndex) {
+    let selectedActions = this.actions.filter(actionSelected => actionSelected.selected || actionSelected.id == this.actions[endIndex].id);
+    selectedActions.sort(function(a, b) { return a.index - b.index; });
   }
 
   setElementCausingByAction() {
@@ -1499,7 +1505,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   editAction(index: any) {
-    this.$timeActionModal.showModal(this.actions[index]);
+    let selectedActions = this.actions.filter(actionSelected => actionSelected.selected && actionSelected.id != this.actions[index].id);
+    this.$timeActionModal.showModal(this.actions[index], selectedActions);
   }
 
   valueChangeTimeAction(action: any) {

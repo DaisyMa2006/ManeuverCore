@@ -59,7 +59,7 @@
         </ejs-tooltip>
     </div>
     <div class="col-md-1-special paddingCheck" [ngClass]="action.deleted ? 'deleted' : ''">
-        <span (click)="selectOrDeselectAction($event)" class="fontSizeButton"
+        <span class="fontSizeButton" (click)="selectOrDeselectAction($event)"
             [ngClass]="action.selected ? 'fa color-purple fa-check-square-o' : 'fa color-purple fa-square-o'"></span>
     </div>
     <div class="col-md-1"
