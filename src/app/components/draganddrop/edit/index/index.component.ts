@@ -842,6 +842,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   changePositionActionsSelected(startIndex, endIndex) {
     let selectedActions = this.actions.filter(actionSelected => actionSelected.selected || actionSelected.id == this.actions[endIndex].id);
     selectedActions.sort(function(a, b) { return a.index - b.index; });
+    if(selectedActions.length > 1 && startIndex != endIndex) {
+      let actionsPrevious = this.actions.slice(0, endIndex);
+      actionsPrevious = actionsPrevious.filter(actionPrevious => !actionPrevious.selected);
+      let actionsNext = this.actions.slice(endIndex + 1);
+      actionsNext = actionsNext.filter(actionNext => !actionNext.selected);
+      this.actions = actionsPrevious.concat(selectedActions.concat(actionsNext));
+    }
   }
 
   setElementCausingByAction() {
