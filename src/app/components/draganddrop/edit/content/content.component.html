@@ -1,7 +1,7 @@
 <div class="card" id="draggablecontentedit{{action.index}}"
   [ngClass]="{'hide-div':hideAction, 'opacity-card':actionOpacity}">
   <div class="card-body" [ngClass]="action.isNew?'color-background':''">
-    <draggable-body-edit [action]="action" [additionalFieldsArray]="additionalFieldsArray" [actions]="actions" [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
+    <draggable-body-edit [index]="action.index"  [action]="action" [additionalFieldsArray]="additionalFieldsArray" [actions]="actions" [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
       [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [elements]="elements" [elementsType]="elementsType" [systemsInDb]="systemsInDb"
       [consignmentsList]="consignmentsList" [blockComponent]="blockComponent" [causesActivedByPanel]="causesActivedByPanel"
   [checkValidationTime]="checkValidationTime" [typePanel]="typePanel" [matrixActionCause]="matrixActionCause" [matrixDetailedCausesSystems]="matrixDetailedCausesSystems" [allElementsInDb]="allElementsInDb"
@@ -13,8 +13,8 @@
       (additionalFieldsDataEmit)="additionalFieldsDataEmit($event)" (changeErrorTime)="valueChangeErrorTime($event)"
       (cleanErrorTime)="valueCleanErrorTime($event)" (restoredAction)="restoredActionDeleted($event)"
       (changeAvailability)="onChangeAvailability()" (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
-      (openModalVerificationNoteEvent)="openModalVerificationNote($event)"
-      (updateCneZone)="updateCneZoneEvent($event)">
+      (openModalVerificationNoteEvent)="openModalVerificationNote($event)" (onEditAction)="editAction($event)"
+      (updateCneZone)="updateCneZoneEvent($event)" (selectedOnAction)="selectedOnActionEvent($event)">
     </draggable-body-edit>
   </div>
   <div class="card-footer collapse" id="footer{{action.index}}" style="height:2em" *ngIf="!action.deleted">
@@ -22,7 +22,7 @@
       <div class="col">
         <draggable-option-edit [index]="action.index" [action]="action" [flowStatus]="flowStatus"
           [agent]="agent(action.elementId)" [validated]="validated" [elements]="elements" [typePanel]="typePanel"
-          (onDeleteAction)="deleteAction($event)" (onEditAction)="editAction($event)"
+          (onDeleteAction)="deleteAction($event)" (onValidateAction)="validateAction($event)"
           (visibilityActions)="visibilityActions($event)" (changeAssociatedTime)="valueChangeAssociatedTime($event)"
           (actionLockedModal)="actionLockedModal($event)" (cloneAction)="cloneActionDrag($event)"
           (priorAuthorizationWasClicked)="priorAuthorization($event)">

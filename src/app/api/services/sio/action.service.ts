@@ -15,7 +15,7 @@ export class ActionService {
     return this.http
       .post(`action/updatefields/${id}`, actions)
       .toPromise()
-      .then(this.extractData)
+      .then(this.extracDataAny)
       .catch(this.handleError);
   }
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, OnDestroy, Output } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { isNullOrUndefined } from 'util';
@@ -40,6 +40,7 @@ import { ModalActionsOperativesComponent } from 'src/app/components/modal-action
 import { Subscription } from 'rxjs';
 import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
 import { ModalValidateActionComponent } from 'src/app/components/modal-validate-action/modal-validate-action.component';
+import { ConsignmentSummaryComponent } from 'src/app/components/draganddrop/consignment-summary/consignment-summary.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -52,6 +53,7 @@ const equal = require('deep-equal');
 })
 export class ManeuversEditComponent implements OnInit, OnDestroy {
   @Output() validated: any;
+  @Output() consignmentListEvent = new EventEmitter();
   disableSaveTemplate;
   typePanel: string;
   consignmentId: string;
@@ -121,6 +123,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   @ViewChild(CloneManeuverComponent, { static: false }) $cloneManeuver: CloneManeuverComponent;
   @ViewChild(ModalActionsOperativesComponent, { static: false }) $createActionsOperativesModal: ModalActionsOperativesComponent;
   @ViewChild(ModalValidateActionComponent, { static: false }) modalValidateLinks: ModalValidateActionComponent;
+  @ViewChild(ConsignmentSummaryComponent, { static: false }) $consignmentSummary: ConsignmentSummaryComponent;
 
   eventSubscription: any;
 
@@ -871,7 +874,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.flow.realEndDate = this.flow.realEndDate != null ? this.utils.convertDate(this.flow.realEndDate) : null;
           this.flow.userEditing = '';
           this.flow.description = this.flowDescription;
-          let lastChar;
           this.flow.actions = this.deleteActionNoActive();
           if (this.flow.statusTypeId === environment.approved) {
             this.flow.actions.forEach(item => {
@@ -890,52 +892,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             });
           }
           if (this.flow.statusTypeId === environment.validated) {
-            let respValidate = this.additionalFieldsUtils.validateActions(this.flow.actions);
-            //Valida si cumple o no reglas de campos adicionales
-            let messageStatus = '';
-            let messageField = '';
-            let message = '';
-            let validate = false;
-
-            respValidate.invalidActions.forEach(invalidAction => {
-              validate = invalidAction.length != 0 ? true : validate;
-              invalidAction.forEach(error => {
-                if (error.msg == 'Estado invalido') {
-                  messageStatus = messageStatus + (parseInt(error.action.index) + 1) + ',';
-                } else {
-                  messageField = messageField + (parseInt(error.action.index) + 1) + ',';
-                }
-              });
-            });
-            if (messageStatus != '') {
-              lastChar = messageStatus.substr(messageStatus.length - 1);
-              messageStatus = lastChar == ',' ? messageStatus.slice(0, -1) : messageStatus;
-              message = 'Verificar el estado de las acciones ' + messageStatus + ' dado que no es posible validar la secuencia';
-            } else {
-              if (messageField != '') {
-                lastChar = messageField.substr(messageField.length - 1);
-                messageField = lastChar == ',' ? messageField.slice(0, -1) : messageField;
-                message = 'Verificar los campos adicionales de las acciones ' + messageField + ' dado que no es posible validar la secuencia';
-              }
-            }
-            if (validate) {
-              const alertModelerror = new SioAlertModel(
-                {
-                  type: "error",
-                  title: "Secuencia de maniobra",
-                  text: message
-                }
-              );
-              this.sioAlertService.alert(alertModelerror);
-              this.loadingScreenService.stopLoading();
+            if(!this.statusValidateInActionsBeforeSave(this.flow.actions))
               return false;
-            } else {
-              this.flow.actions = respValidate.validActions;
-            }
-            if (this.$draggableEdit.indexActionForChangeCnd != -1) {
-              this.flow.statusTypeId = environment.finished;
-              this.flow.actions[this.$draggableEdit.indexActionForChangeCnd].statusTypeId = environment.type_values.statusEditAction;
-            }
           }
           this.createUtils.checkCompletedField(this.actions)
             .then(() => {
@@ -963,6 +921,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.actions = this.flow.actions;
                   this.loadingScreenService.stopLoading();
                   this.saveNewActionsOperative = false;
+                  this.$draggableEdit.checkedAllActions = false;
 
                   if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
                     this.links = response.noUpdatesActions;
@@ -1000,6 +959,65 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       });
   }
 
+  validateAction(event){
+    if(this.statusValidateInActionsBeforeSave([event])){
+      event.statusTypeId = environment.type_values.statusValidatedAction;
+      this.$draggableEdit.updateFieldsService(event, false);
+    }
+  }
+
+  statusValidateInActionsBeforeSave(actions: Array<any>){
+    let lastChar;
+    let respValidate = this.additionalFieldsUtils.validateActions(actions);
+    //Valida si cumple o no reglas de campos adicionales
+    let messageStatus = '';
+    let messageField = '';
+    let message = '';
+    let validate = false;
+
+    respValidate.invalidActions.forEach(invalidAction => {
+      validate = invalidAction.length != 0 ? true : validate;
+      invalidAction.forEach(error => {
+        if (error.msg == 'Estado invalido') {
+          messageStatus = messageStatus + (parseInt(error.action.index) + 1) + ',';
+        } else {
+          messageField = messageField + (parseInt(error.action.index) + 1) + ',';
+        }
+      });
+    });
+    if (messageStatus != '') {
+      lastChar = messageStatus.substr(messageStatus.length - 1);
+      messageStatus = lastChar == ',' ? messageStatus.slice(0, -1) : messageStatus;
+      message = 'Verificar el estado de las acciones ' + messageStatus + ' dado que no es posible validar la secuencia';
+    } else {
+      if (messageField != '') {
+        lastChar = messageField.substr(messageField.length - 1);
+        messageField = lastChar == ',' ? messageField.slice(0, -1) : messageField;
+        message = 'Verificar los campos adicionales de las acciones ' + messageField + ' dado que no es posible validar la secuencia';
+      }
+    }
+    if (validate) {
+      const alertModelerror = new SioAlertModel(
+        {
+          type: "error",
+          title: "Secuencia de maniobra",
+          text: message
+        }
+      );
+      this.sioAlertService.alert(alertModelerror);
+      this.loadingScreenService.stopLoading();
+      return false;
+    } else {
+      if(actions.length > 1)
+        this.flow.actions = respValidate.validActions;
+    }
+    if (this.$draggableEdit.indexActionForChangeCnd != -1) {
+      this.flow.statusTypeId = environment.finished;
+      this.flow.actions[this.$draggableEdit.indexActionForChangeCnd].statusTypeId = environment.type_values.statusEditAction;
+    }
+    return true;
+  }
+
   updateTypicalFlow() {
     this.loadingScreenService.startLoading();
     this.actions.forEach(action => {
@@ -1035,6 +1053,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             });
             this.loadingScreenService.stopLoading();
             this.actions = this.flow.actions;
+            this.$draggableEdit.checkedAllActions = false;
             // this.dataMessageUpdate.visibility = true;
             const successalert = new SioAlertModel(
               {
@@ -1103,6 +1122,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   consignmentListEmit(event) {
     this.consignmentList = event;
+    this.$consignmentSummary.consigmentDatesForAffectation(this.consignmentList);
   }
 
   changeEditMode() {

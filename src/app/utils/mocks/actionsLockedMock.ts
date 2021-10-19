@@ -65,7 +65,8 @@ export const actionsLockedMock: Array<ActionsModel> = JSON.parse(`[
      "system":"Str",
      "originPanelId":"286150a3-bb6d-47b3-806b-59978eda3d31",
      "originPanel":null,
-     "causeOrigin":null
+     "causeOrigin":null,
+     "selected": false
   },
   {
      "completed":true,

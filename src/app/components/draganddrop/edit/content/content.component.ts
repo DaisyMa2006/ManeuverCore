@@ -38,6 +38,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
   @Output() onDeleteAction = new EventEmitter();
+  @Output() onValidateAction = new EventEmitter();
   @Output() onEditAction = new EventEmitter();
   @Output() priorAuthorizationWasClickedContent = new EventEmitter();
   @Output() changeAssociatedTime = new EventEmitter();
@@ -53,6 +54,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Output() openModalVerificationNoteEvent = new EventEmitter();
   @Output() additionalFieldsEmit = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
+  @Output() selectedOnAction = new EventEmitter();
 
   @ViewChild(DraggableContentBodyEditComponent, {static: false}) $body: DraggableContentBodyEditComponent;
 
@@ -127,6 +129,10 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
     this.onDeleteAction.emit(event);
   }
 
+  validateAction(event) {
+    this.onValidateAction.emit(event);
+  }
+
   editAction(event) {
     this.onEditAction.emit(event);
   }
@@ -142,7 +148,6 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   valueChangeInstructionTime(event) {
     this.changeInstructionTime.emit(event);
-    // this.changeOccurrenceTime.emit(event);
   }
 
   valueChangeOccurrenceTime(event) {
@@ -151,7 +156,6 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   valueChangeConfirmationTime(event) {
     this.changeConfirmationTime.emit(event);
-    // this.changeOccurrenceTime.emit(event);
   }
 
   /* istanbul ignore next */
@@ -185,5 +189,9 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   updateCneZoneEvent(action) {
     this.updateCneZone.emit(action);
+  }
+
+  selectedOnActionEvent(action) {
+    this.selectedOnAction.emit(action);
   }
 }
