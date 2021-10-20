@@ -173,30 +173,6 @@ export class ModalEditTimesComponent implements OnInit {
       });
     }
   }
-  // saveTimeAction() {
-  //   this.action.instructionTime = this.instructionTime;
-  //   this.action.instructionTimeChecked = !isNullOrUndefined(this.action.instructionTime);
-  //   this.action.occurrenceTime = this.ocurrenceTime;
-  //   this.action.occurrenceTimeChecked = !isNullOrUndefined(this.action.occurrenceTime);
-  //   this.action.confirmationTime = this.confirmationTime;
-  //   this.action.confirmationTimeChecked = !isNullOrUndefined(this.action.confirmationTime);
-  //   this.action.statusTypeId = isNullOrUndefined(this.action.instructionTime) ? environment.type_values.statusApprovedAction :
-  //     !isNullOrUndefined(this.action.confirmationTime) ? environment.type_values.statusEjecutadaAction : environment.type_values.statusEnEjecucionAction;
-
-  //   if (this.compareActionTimeChanges(this.clonedAction)) {
-  //     this.loadingScreenService.startLoading();
-  //     this.actionService.updateFields(this.action, this.action.id)
-  //       .then(() => {
-  //         this.loadingScreenService.stopLoading();
-  //         this.clearForm();
-  //         $('#timeActionModal').modal('hide');
-  //       })
-  //       .catch((error) => {
-  //         this.loadingScreenService.stopLoading();
-  //         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-  //       });
-  //   }
-  // }
 
   compareActionTimeChanges(originalAction: any) {
     const instructionTimehasChanged = (this.utils.convertDate(originalAction.instructionTime) !== this.utils.convertDate(this.action.instructionTime))
