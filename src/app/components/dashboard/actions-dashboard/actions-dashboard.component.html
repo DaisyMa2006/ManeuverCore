@@ -1,5 +1,5 @@
-<div class="row">
-  <div class="col">
+<div class="row col-md-12 p-0 m-0 py-0.5">
+  <div class="col-md-12">
     <span class="sio-a-primary pull-right pointer sio-a-primary linkModalConventions" style="padding: 6px 0px;" data-toggle="modal"
         data-target="#conventionsActionsModal">
         Detalle de estados
@@ -9,8 +9,8 @@
 <div class="row">
   <div class="col sio-grid-12">
     <ejs-tooltip #tooltip position='TopCenter' target=".circleInGrid">
-      <ejs-grid #gridActionsDashboard  [allowSelection]="true" width="100%" [allowPaging]="false"
-      [allowGrouping]="false" [allowSorting]="true" [dataSource]='actions' (mouseover)='mouseover($event)' rowHeight='30' height='215'>
+      <ejs-grid #gridActionsDashboard  [allowSelection]="true" [allowPaging]="true" [pageSettings]="pageSettings"
+      [allowGrouping]="false" [allowSorting]="true" [dataSource]='actions' (mouseover)='mouseover($event)' rowHeight='30' height='330'>
           <e-columns>
               <e-column field='flowConsecutive'  headerText='Maniobra' width='70' [customAttributes]="{class: 'bgColor'}">
                 <ng-template #template let-action>

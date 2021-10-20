@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { environment } from 'src/environments/environment';
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups';
-import { GridComponent } from '@syncfusion/ej2-angular-grids';
+import { GridComponent, PageSettingsModel } from '@syncfusion/ej2-angular-grids';
 import utils from '../../../utils/utils';
 import { isNullOrUndefined } from 'util';
 import { SignalRService } from 'src/app/events/signalr.service';
@@ -31,7 +31,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
   actions: Array<any> = [];
   conventions: Array<any> = [];
   utils = new utils();
-
+  pageSettings: PageSettingsModel;
   @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
   @ViewChild('gridActionsDashboard', {static: false}) public grid: GridComponent;
 
@@ -49,6 +49,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
+    this.pageSettings = {pageSizes: ['11','20','40','60','Todos'], pageCount: 4, pageSize: 11};
     this.conventions = [{ 'state': "EnEjecucion", 'description': 'En ejecución' },
     { 'state': "Ejecutada", 'description': 'Ejecutada' },];
     $('#conventionsActionsModal').draggable({ handle: '.modal-header' });

@@ -1,17 +1,25 @@
-<div class="row">
-  <div class="col">
+<div class="row col-md-12 p-0 m-0 py-0.5">
+  <div class="col-md-9 pr-0 py-2">
+      <em class='sio-icon ico-listas-maestras color-purple pull-right pointer' (click)="definedShowComponent($event)"></em>
+  </div>
+  <div class="col-md-3">
     <span class="sio-a-primary pull-right pointer link-primary-action linkModalConventions" data-toggle="modal"
-        data-target="#conventionsModal"> 
-        Ver convenciones
+      data-target="#conventionsModal">
+      Ver convenciones
     </span>
   </div>
 </div>
-<div class="row pl-4">
+<div class="row pl-4" *ngIf="!showListView">
   <div class="paddingCard ml-2" *ngFor="let flow of flowsForDayView">
     <div class="card sio-card-dark" style="width: 130px">
       <div class="card-header">
-        <table class="table table-bordered table-striped table-sm table-hover mb-0" aria-describedby="InformationOfManeuver">
-          <thead><tr class="hiddenTr"><th scope="col"></th></tr></thead>
+        <table class="table table-bordered table-striped table-sm table-hover mb-0"
+          aria-describedby="InformationOfManeuver">
+          <thead>
+            <tr class="hiddenTr">
+              <th scope="col"></th>
+            </tr>
+          </thead>
           <tbody>
             <tr id="informationOfManeuver">
               <td id="tdStatus">
@@ -54,21 +62,26 @@
         <div class="row m-0">
           <div class="px-2 d-block">
             <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && 
-              (flow.consignmentGroup != null && flow.consignmentGroup != undefined)" class="sio-a-primary" routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+              (flow.consignmentGroup != null && flow.consignmentGroup != undefined)" class="sio-a-primary"
+              routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
-            <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && (flow.consignmentGroup == null || flow.consignmentGroup == undefined)" class="sio-a-primary" routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+            <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && (flow.consignmentGroup == null || flow.consignmentGroup == undefined)"
+              class="sio-a-primary"
+              routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
-            <a *ngIf="flow.eventId != null && flow.eventId != undefined" class="sio-a-primary" routerLink="/maneuvers-edit/event/dashboard/{{flow.id}}">
+            <a *ngIf="flow.eventId != null && flow.eventId != undefined" class="sio-a-primary"
+              routerLink="/maneuvers-edit/event/dashboard/{{flow.id}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
           </div>
         </div>
         <div class="row m-0">
           <div class="px-2 d-block">
-            <p id="descriptionManeuver" class="text-secondary" 
-              [ngStyle]="{'margin-bottom': flow.description != null && flow.description != undefined ? flow.description.length <= 26 ? '2rem': '1rem' : '3rem'}">{{flow.description}}</p>
+            <p id="descriptionManeuver" class="text-secondary"
+              [ngStyle]="{'margin-bottom': flow.description != null && flow.description != undefined ? flow.description.length <= 26 ? '2rem': '1rem' : '3rem'}">
+              {{flow.description}}</p>
           </div>
         </div>
       </div>
@@ -81,31 +94,31 @@
     </div>
   </div>
 </div>
-
-<div class="modal" tabindex="0" id="conventionsModal" tabindex="-1" role="dialog"
-    data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modalHeaderModify">
-              <h1 class="title">Maniobras - Convenciones</h1>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span class="colorButtonClose" aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modalBodyModify">
-              <h2 class="subtitle">Estados</h2>
-              <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='conventions'
-                [allowTextWrap]='true'>
-                <e-columns>
-                  <e-column field='state' headerText='Estado' width="20">
-                    <ng-template #template let-conventions>
-                      <div class="circleInGrid" [ngClass]="conventions.state"></div>
-                    </ng-template>
-                  </e-column>
-                  <e-column field='description' headerText='Descripción' width="50"></e-column>
-                </e-columns>
-              </ejs-grid>
-            </div>
-        </div>
+  
+<maneuvers-list *ngIf="showListView" [flowsForDay]="flowsForDay"></maneuvers-list>
+<div class="modal" tabindex="0" id="conventionsModal" tabindex="-1" role="dialog" data-backdrop="static"
+  data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modalHeaderModify">
+        <h1 class="title">Maniobras - Convenciones</h1>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span class="colorButtonClose" aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modalBodyModify">
+        <h2 class="subtitle">Estados</h2>
+        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='conventions' [allowTextWrap]='true'>
+          <e-columns>
+            <e-column field='state' headerText='Estado' width="20">
+              <ng-template #template let-conventions>
+                <div class="circleInGrid" [ngClass]="conventions.state"></div>
+              </ng-template>
+            </e-column>
+            <e-column field='description' headerText='Descripción' width="50"></e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
     </div>
+  </div>
 </div>
