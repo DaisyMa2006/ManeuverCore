@@ -1658,10 +1658,19 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  /** evento que captura cuando se da click en el boton ocultar/mostrar afectaciones */
-  changeAfectationOcult() {
-    this.changeData = !(this.changeData);
-    this.searchConsignments();
+  /** evento que captura cuando se da click en el boton Aperturas continuas */
+  continuousAfectation() {
+    debugger;
+    const date = this.datePipe.transform(this.consigmentsFilter.ScheduledStartDate, 'yyyy-MM-dd');    
+    this.loadingScreenService.startLoading();    
+    this.maneuversService.getOpenAffectations(date)
+      .then((data) => {
+        this.loadingScreenService.stopLoading();  
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
   }
 
   //se guarda la maniobra en la tabla flow
