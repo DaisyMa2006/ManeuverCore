@@ -28,6 +28,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   pageCount = 5;
   startPage = 0;
   pageNumber = 0;
+  showListView: boolean = false;
   constructor(
     private signalRService: SignalRService,
   ) {}
@@ -85,5 +86,9 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       this.startPage = (args.currentPage - 1) * this.pageSize;
       this.flowsForDayView = this.flowsForDay.slice(this.startPage, this.startPage + this.pageSize);
     }
+  }
+
+  definedShowComponent(event){
+    this.showListView = event;
   }
 }

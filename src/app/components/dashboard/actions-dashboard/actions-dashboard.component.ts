@@ -49,7 +49,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    this.pageSettings = {pageSizes: ['8', '10','20','40','Todos'], pageCount: 4, pageSize: 8};
+    this.pageSettings = {pageSizes: ['11','20','40','60','Todos'], pageCount: 4, pageSize: 11};
     this.conventions = [{ 'state': "EnEjecucion", 'description': 'En ejecución' },
     { 'state': "Ejecutada", 'description': 'Ejecutada' },];
     $('#conventionsActionsModal').draggable({ handle: '.modal-header' });

@@ -9,8 +9,8 @@
 
 <div class="row">
   <div class="col-12 sio-grid-12">
-    <ejs-grid #gridElements [dataSource]='dataGrid' [allowTextWrap]='true' [allowSelection]="true" [allowPaging]="true" [pageSettings]="pageSettings"
-      (actionBegin)=begin($event)>
+    <ejs-grid #gridElements [dataSource]='dataGrid' [allowSelection]="false" [allowPaging]="false"
+      (actionBegin)=begin($event) height='860'>
       <e-columns>
         <e-column field='id' headerText='id' [visible]="false"></e-column>
         <e-column field='number' headerText='#' width='10'>

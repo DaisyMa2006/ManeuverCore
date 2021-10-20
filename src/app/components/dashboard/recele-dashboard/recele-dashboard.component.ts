@@ -28,7 +28,6 @@ export class ReceleDashboardComponent implements OnInit {
   errorFlagPI: boolean = false;
   @Output() dataFlowsForDay = new EventEmitter();
   utilities = new Utilities();
-  pageSettings: PageSettingsModel;
   constructor(private receleService: ReceleService,
     private router: Router,
     private sioAlertService: SioAlertService,
@@ -41,7 +40,6 @@ export class ReceleDashboardComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.pageSettings = {pageSizes: false, pageCount: 3, pageSize: 18};
     this.conventions = [
       { 'convention': 'sio-icon ico-calculo-fallado', 'description': 'Cálculo fallado' },
       { 'convention': 'sio-icon ico-periodo-siguiente', 'description': 'Inicio de recomendación en el periodo siguiente' },
@@ -55,7 +53,6 @@ export class ReceleDashboardComponent implements OnInit {
   }
 
   recomendationsPiModeListener(recomendations) {
-    console.log('realtime PI: ',recomendations);
     this.recommendationsRecelePi = recomendations.data;
     this.transformDataReceleForCurrentDay();
   }

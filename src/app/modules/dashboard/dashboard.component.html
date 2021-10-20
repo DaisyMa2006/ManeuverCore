@@ -28,9 +28,9 @@
               </h3>
             </div>
             <div class="card-body sio-card-body collapse show py-0" style="padding: 0.5rem !important;" id="maneuvers">
-              <maneuvers-dashboard (dataFlowsForDay)="dataFlowsForDay($event)" [flowsForDayView]="flowsForDayView" [startPage]="startPage"></maneuvers-dashboard>
+              <maneuvers-dashboard (showList)="definedShowComponent($event)" (dataFlowsForDay)="dataFlowsForDay($event)" [flowsForDayView]="flowsForDayView"></maneuvers-dashboard>
             </div>
-            <div class="card-footer-modify" *ngIf="!maneuversCollapsed">
+            <div class="card-footer-modify" *ngIf="!maneuversCollapsed && !showListView">
               <ejs-pager #pager id="pager" class="pagerClass" [pageSize]= "pageSize" [totalRecordsCount]='flowsForDay.length' [currentPage]="currentPage" 
               [pageCount]="pageCount" (dropDownChanged)='firstAndEndPageChanged($event)' (click)="click($event)"></ejs-pager>
             </div>
