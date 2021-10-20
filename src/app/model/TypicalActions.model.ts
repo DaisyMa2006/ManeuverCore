@@ -10,6 +10,7 @@ export class TypicalsActionsModel extends Deserializable {
     elementId: string;
     espId: string;
     espName: string;
+    espElementId?: string;
     order: number;
     scheduledStartDate: string;
     causeStatusId: string;
