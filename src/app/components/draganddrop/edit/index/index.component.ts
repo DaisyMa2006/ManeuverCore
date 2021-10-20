@@ -210,7 +210,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   verificationAction = environment.verification_action;
   statusActionCompareStatus: string = environment.type_values.statusValidatedAction;
   checkedAllActions: boolean = false;
-  classCheckAction: string = '';
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -759,17 +758,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   valueChangeContentEmit(event) {
     this.actionsServiceEvent.aditionalFields(undefined);
     this.actionsServiceEvent.showTransitionsErrors(true);
-    this.setClassForChecksActions();
-  }
-
-  /* istanbul ignore next */
-  setClassForChecksActions() {
-    let rowHeight = 0;
-    for(let i = 0; i < this.actions.length; i++) {
-      rowHeight += $(`#draggablecontentedit${this.actions[i].index}`)[0].offsetHeight;
-      this.classCheckAction =  rowHeight > 395 && rowHeight <= 620 ? 'paddingCkeckActionShortScreen' : rowHeight > 620 ? 'paddingCkeckActionLongScreen' : '';
-      if(rowHeight > 620) { break }
-    }
   }
 
   onChangeAvailability() {
@@ -1149,16 +1137,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     const value = this.actions[positionActionToSelect].selected;
     this.actions[positionActionToSelect].selected = !isNullOrUndefined(checkAllActions) ? checkAllActions : !value;
     this.indexAction = this.actions[positionActionToSelect].selected ? positionActionToSelect : undefined;
-    this.editModeActionAndElementOff(this.actions[positionActionToSelect].id);
-  }
-
-  editModeActionAndElementOff(id) {
-    this.$content.forEach(content => {
-      if (content.action.id != id) {
-        content.$body.activateComboAction = false;
-        content.$body.activateComboElement = false;
-      }
-    })
   }
 
   receiveActionsHistoricals(actionsElementsHistorical: any) {
@@ -1961,11 +1939,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     return this.actions;
   }
 
+  /* istanbul ignore next */
   selectOrDeselectAllActions(event) {
+    event.preventDefault();
     if(!isNullOrUndefined(this.actions)) {
       this.checkedAllActions = !this.checkedAllActions;
       this.actions.forEach(action => {
-        this.getContentIndex(action.index, event.checked)
+        this.getContentIndex(action.index, this.checkedAllActions)
       });
     }
   }

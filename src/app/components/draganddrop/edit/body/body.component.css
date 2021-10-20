@@ -176,7 +176,7 @@ div.col{
     padding-top: 3px;
 }
 
-@media screen and (max-width: 1680px) {
+/* @media screen and (max-width: 1680px) {
     .paddingCkeckActionShortScreen {
         padding-left: 11px;
     }
@@ -186,4 +186,12 @@ div.col{
     .paddingCkeckActionLongScreen {
         padding-left: 11px;
     }
+} */
+
+.fontSizeButton {
+    font-size: 22px;
+}
+
+.paddingCheck {
+    padding-left: 5px;
 }
