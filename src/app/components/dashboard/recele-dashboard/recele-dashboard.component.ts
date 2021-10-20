@@ -9,6 +9,7 @@ import { SioNotification } from 'src/app/shared/interface/notification.interface
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { Router } from '@angular/router';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
+import { PageSettingsModel } from '@syncfusion/ej2-grids';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -27,6 +28,7 @@ export class ReceleDashboardComponent implements OnInit {
   errorFlagPI: boolean = false;
   @Output() dataFlowsForDay = new EventEmitter();
   utilities = new Utilities();
+  pageSettings: PageSettingsModel;
   constructor(private receleService: ReceleService,
     private router: Router,
     private sioAlertService: SioAlertService,
@@ -39,6 +41,7 @@ export class ReceleDashboardComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.pageSettings = {pageSizes: false, pageCount: 3, pageSize: 18};
     this.conventions = [
       { 'convention': 'sio-icon ico-calculo-fallado', 'description': 'Cálculo fallado' },
       { 'convention': 'sio-icon ico-periodo-siguiente', 'description': 'Inicio de recomendación en el periodo siguiente' },

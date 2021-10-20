@@ -27,7 +27,7 @@
                 </span>
               </h3>
             </div>
-            <div class="card-body sio-card-body collapse show py-0" id="maneuvers">
+            <div class="card-body sio-card-body collapse show py-0" style="padding: 0.5rem !important;" id="maneuvers">
               <maneuvers-dashboard (dataFlowsForDay)="dataFlowsForDay($event)" [flowsForDayView]="flowsForDayView" [startPage]="startPage"></maneuvers-dashboard>
             </div>
             <div class="card-footer-modify" *ngIf="!maneuversCollapsed">

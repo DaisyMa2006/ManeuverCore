@@ -1,4 +1,4 @@
-<div class="row mt-2">
+<div class="row py-1">
   <div class="col">
     <span class="sio-a-primary pull-right pointer link-primary-action linkModalConventions" style="padding: 6px 0px;"
       data-toggle="modal" data-target="#conventionsModalRecele">
@@ -9,8 +9,8 @@
 
 <div class="row">
   <div class="col-12 sio-grid-12">
-    <ejs-grid #gridElements [dataSource]='dataGrid' [allowTextWrap]='true' [allowSelection]="true"
-      (actionBegin)=begin($event)  height='520'>
+    <ejs-grid #gridElements [dataSource]='dataGrid' [allowTextWrap]='true' [allowSelection]="true" [allowPaging]="true" [pageSettings]="pageSettings"
+      (actionBegin)=begin($event)>
       <e-columns>
         <e-column field='id' headerText='id' [visible]="false"></e-column>
         <e-column field='number' headerText='#' width='10'>

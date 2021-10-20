@@ -23,7 +23,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   maneuversCollapsed: boolean = false;
   receleCollapsed: boolean = false;
   actionCollapsed: boolean = false;
-  pageSize = 5;
+  pageSize = 10;
   currentPage = 1;
   pageCount = 5;
   startPage = 0;
