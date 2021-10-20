@@ -151,10 +151,19 @@ div.col{
     max-width: 1%;
 }
 .col-md-6-special {
+    flex: 0 0 33%;
+    max-width: 47%;
+    margin-right: 14%;
+}
+
+.fontWeight {
+    font-weight: bold;
+}
+/* .col-md-6-special {
     flex: 0 0 47%;
     max-width: 47%;
     margin-right: 33px;
-}
+} */
 .col-md-2-special {
     flex: 0 0 16.666667%;
     max-width: 14.666667%;
