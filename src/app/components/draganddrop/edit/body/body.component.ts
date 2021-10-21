@@ -52,7 +52,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() checkValidationTime: boolean;
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
-  @Input() classCheckAction: string;
   @Input() index: number;
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
@@ -596,7 +595,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.updateCneZone.emit(action);
   }
 
-  selectOrDeselectAction() {
+  /* istanbul ignore next */
+  selectOrDeselectAction(e) {
+    e.preventDefault();
     this.selectedOnAction.emit(this.action);
   }
 

@@ -141,6 +141,7 @@ import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
 import { SioHttpInterceptor } from './interceptors/http.interceptor';
 import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor';
 import { ConsignmentSummaryComponent } from './components/draganddrop/consignment-summary/consignment-summary.component';
+import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
 
 @NgModule({
   declarations: [
@@ -212,6 +213,7 @@ import { ConsignmentSummaryComponent } from './components/draganddrop/consignmen
     CreateEventMasterComponent,
     ModalValidateActionComponent,
     ConsignmentSummaryComponent,
+    ManeuversListComponent,
   ],
   entryComponents: [
     MessageComponent

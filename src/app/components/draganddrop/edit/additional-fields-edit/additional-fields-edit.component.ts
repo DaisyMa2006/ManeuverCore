@@ -141,9 +141,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
               if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
                 this.loadSubsystemsSuscription.unsubscribe();
               }
-  
-              if (this.action.isNew) { 
-                this.loadAditionalFields(this.action) 
+
+              if (this.action.isNew) {
+                this.loadAditionalFields(this.action)
               }
               else {
                 this.setAdditionalFields(this.action);
@@ -152,9 +152,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
             }
           });
         }
-        if((this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) || 
+        if ((this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR && this.subsystemsNoOperative.subSystems.length > 0) ||
           (this.action.actionTypeId == environment.noOperativo && this.action.system != environment.systemSTR) || (this.action.actionTypeId != environment.noOperativo)) {
-            this.actionsServiceEvent.loadSubSystems([]);
+          this.actionsServiceEvent.loadSubSystems([]);
         }
       }
     }
@@ -292,6 +292,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         })
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
         .forEach(itemList => {
+
           let valueList = this.action['espName'];
           this.listFields.push([[this.suplementarySchemes, valueList], itemList.label]);
         })
@@ -461,6 +462,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
               this.loadAdditionalFieldByCause(cause, false);
               if (this.action.causeOrigin == environment.type_values.esp) {
+
                 this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList)
               }
             }
@@ -544,12 +546,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
       .then(data => {
         data.forEach(itemEsp => {
           let exist = this.suplementarySchemes.findIndex(itemArray => itemArray.id == itemEsp.id);
+
           if (exist == -1) {
             this.suplementarySchemes.push({
               id: itemEsp.id,
               value: itemEsp.name,
-              description: itemEsp.name
-            })
+              description: itemEsp.name,
+              protectedElementId: itemEsp.protectedElementId
+            });
           }
         })
         // if(setInAdditionalField){
@@ -648,7 +652,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             .then(() => {
               let listElementCausingFilter = listElementCausing.length != 0 ? this.setUnavailableElements(listElementCausing) : [''];
               this.equiposCausantesForModal.forEach(elementField => {
-                if(isNullOrUndefined(listElementCausingFilter.find(itemListElement => itemListElement.id == elementField.id))){
+                if (isNullOrUndefined(listElementCausingFilter.find(itemListElement => itemListElement.id == elementField.id))) {
                   let itemEmpty = listElementCausingFilter.findIndex(itemListEmpty => itemListEmpty == '');
                   itemEmpty != -1 ? listElementCausingFilter[itemEmpty] = elementField : listElementCausingFilter.push(elementField);
                 }
@@ -659,9 +663,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.action.elementCausingId = isNullOrUndefined(this.action.unavailableActionId) ? null : this.action.elementCausingId;
               let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
               if (indexField != -1) {
-                if (isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1]))) { 
+                if (isNullOrUndefined(this.actionList[3][index][0][0].find(itemElement => itemElement.value == this.actionList[3][index][0][1]))) {
                   this.actionList[3].splice(indexField, 1);
-                  this.action.subSystemUnavailableAction = undefined; 
+                  this.action.subSystemUnavailableAction = undefined;
                 }
               }
             });
@@ -759,8 +763,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
             break;
 
           case environment.type_values.esquemaSuplementario.description:
+
             this.action['espId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.id;
             this.action['espName'] = isNullOrUndefined(event.itemData) ? null : event.itemData.description;
+            this.action['espElementId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.protectedElementId;
+
             break;
 
           case environment.type_values.detailedCause.label:
@@ -774,6 +781,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
             }
             if (cause.description == environment.type_values.esp) {
+
               this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList);
               this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes);
             }
@@ -828,7 +836,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   compareValuesToReplace(additionalFields) {
-    if(!isNullOrUndefined(additionalFields) && additionalFields.length > 0) {
+    if (!isNullOrUndefined(additionalFields) && additionalFields.length > 0) {
       let positionFiled;
       additionalFields[1].forEach((item) => {
         positionFiled = this.copyActionList[1].findIndex(field => field[0].description == item[0].description)
@@ -836,7 +844,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           this.copyActionList[1].push(item);
         }
       });
-  
+
       additionalFields[3].forEach((item) => {
         positionFiled = this.copyActionList[3].findIndex(field => field[1] == item[1])
         if (positionFiled == -1) {
@@ -844,7 +852,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         }
       });
       this.copyActionList[3] = this.additionalFieldsUtils.changePositionCauseField(this.copyActionList[3])
-  
+
       additionalFields[2].forEach(item => {
         positionFiled = this.copyActionList[2].findIndex(field => field[0].description == item[0].description)
         if (positionFiled == -1) {
@@ -1128,9 +1136,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.getSubsystemsByElementId(elementId)
           .then((subsystems: Array<any>) => {
             this.subsystemsNoOperative.subSystems = subsystems;
-            if (callMethod == 'update') { 
-              this.loadingScreenService.stopLoading(); 
-            }else if(callMethod == 'ngOnInit') {
+            if (callMethod == 'update') {
+              this.loadingScreenService.stopLoading();
+            } else if (callMethod == 'ngOnInit') {
               setTimeout(() => {
                 this.actionsServiceEvent.loadSubSystems(subsystems);
               }, 1000);
@@ -1154,7 +1162,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         loadByModal: false
       }
       newEquipoCausante.loadByModal = isNullOrUndefined(this.actions.find(itemAction => itemAction.id == newEquipoCausante.idAction));
-      if(newEquipoCausante.loadByModal) {this.equiposCausantesForModal.push(newEquipoCausante)}
+      if (newEquipoCausante.loadByModal) { this.equiposCausantesForModal.push(newEquipoCausante) }
       if (!isNullOrUndefined(this.action.equiposCausantes)) {
         if (isNullOrUndefined(this.action.equiposCausantes.find(itemElement => itemElement.id == newEquipoCausante.id))) {
           this.action.equiposCausantes.push(newEquipoCausante);
@@ -1213,14 +1221,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   updateCneZoneField() {
-    if(this.actionList.length > 0) {
+    if (this.actionList.length > 0) {
       let elementAction = this.allElementsInDb.find(itemElement => itemElement.id == this.action.elementId);
       let defaultValueText = '';
       let textFieldIndex = !isNullOrUndefined(this.actionList[2]) ? this.actionList[2].findIndex(itemField => itemField[0].label == environment.type_values.cneZone.description) : -1;
       defaultValueText = elementAction.cano != '' ? 'Si' : 'No';
       this.setValueText(defaultValueText, environment.type_values.cneZone.description);
       if (textFieldIndex != -1) {
-        this.actionList[2][textFieldIndex][1] = defaultValueText;     
+        this.actionList[2][textFieldIndex][1] = defaultValueText;
         this.actionList[2][textFieldIndex][1] = JSON.parse(JSON.stringify(this.actionList[2][textFieldIndex][1]));
       } else {
         let itemText = this.text.find(itemTextField => itemTextField.description == environment.type_values.cneZone.description);

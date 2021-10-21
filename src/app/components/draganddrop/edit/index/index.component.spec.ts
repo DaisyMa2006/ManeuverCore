@@ -397,27 +397,27 @@ describe('DraggableEditComponent', () => {
     expect(component.findElements).toHaveBeenCalled();
   })
 
-  it('Should test getContentIndex', () => {
-    let actionsMockToMap = actionsMock.slice();
-    component.actions = actionsMockToMap.map((actionMap, i) => {
-      actionMap.index = i;
-      return actionMap;
-    });
-    spyOn(component,'editModeActionAndElementOff');
-    component.getContentIndex(1);
-    expect(component.editModeActionAndElementOff).toHaveBeenCalled();
-  })
+  // it('Should test getContentIndex', () => {
+  //   let actionsMockToMap = actionsMock.slice();
+  //   component.actions = actionsMockToMap.map((actionMap, i) => {
+  //     actionMap.index = i;
+  //     return actionMap;
+  //   });
+  //   spyOn(component,'editModeActionAndElementOff');
+  //   component.getContentIndex(1);
+  //   expect(component.editModeActionAndElementOff).toHaveBeenCalled();
+  // })
 
-  it('Shouldnt test getContentIndex when index == -1', () => {
-    let actionsMockToMap = actionsMock.slice();
-    component.actions = actionsMockToMap.map((actionMap, i) => {
-      actionMap.index = i;
-      return actionMap;
-    });
-    spyOn(component,'editModeActionAndElementOff');
-    component.getContentIndex(-1);
-    expect(component.editModeActionAndElementOff).not.toHaveBeenCalled();
-  })
+  // it('Shouldnt test getContentIndex when index == -1', () => {
+  //   let actionsMockToMap = actionsMock.slice();
+  //   component.actions = actionsMockToMap.map((actionMap, i) => {
+  //     actionMap.index = i;
+  //     return actionMap;
+  //   });
+  //   spyOn(component,'editModeActionAndElementOff');
+  //   component.getContentIndex(-1);
+  //   expect(component.editModeActionAndElementOff).not.toHaveBeenCalled();
+  // })
 
   it('Should test receiveActionsHistoricals', () => {
     component.createActionTypicalsOrHistoricals = () => {}
@@ -1317,7 +1317,6 @@ describe('DraggableEditComponent', () => {
   it('Should test valueChangeContentEmit',() => {
     spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue(true);
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue(true);
-    component.setClassForChecksActions = () => {};
     component.valueChangeContentEmit(true);
     expect(component['actionsServiceEvent'].aditionalFields).toHaveBeenCalled();
   })
@@ -1709,15 +1708,6 @@ describe('DraggableEditComponent', () => {
     spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.reject({status: 500}));
     component.updateCneZoneEvent(action);
     expect(cneZoneService.filterZones).toHaveBeenCalled();
-  });
-
-  it('should select all actions', () => {
-    let event = {checked: true};
-    component.actions = actionsMock.slice();
-    component.getContentIndex = () => {};
-    spyOn(component, 'getContentIndex');
-    component.selectOrDeselectAllActions(event);
-    expect(component.getContentIndex).toHaveBeenCalled();
   });
 
   it('should select one action', () => {

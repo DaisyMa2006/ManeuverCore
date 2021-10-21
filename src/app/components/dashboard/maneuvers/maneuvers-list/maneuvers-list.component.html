@@ -1,0 +1,43 @@
+<ejs-grid #grid [dataSource]='flowsForDay' [allowPaging]="true" [pageSettings]='pageSettings' [sortSettings]='sortOptions'  rowHeight='40' height='278'>
+  <e-columns>
+    <e-column field='state' headerText='Estado' width="30">
+      <ng-template #template let-data>
+        <ejs-tooltip class="tooltipClass" content="Estado: {{data.statusModifyManeuver.description}}">
+          <div class="circle" [ngClass]="data.statusModifyManeuver.typeClass"></div>
+        </ejs-tooltip>
+      </ng-template>
+    </e-column>
+    <e-column field='description' headerText='RECELE' width="35">
+      <ng-template #template let-data>
+        <ejs-tooltip class="tooltipClass" *ngIf="data.receleIsPresent" content="Recomendación Eléctrica">
+          <div class="circle" [ngClass]="data.receleError ? 'delayed' : 'nextToRun'">
+            <div class="divCenterText">
+              <span class="underlineCircle">{{data.consignmentImpact.receleConsecutiveByDate}}</span>
+            </div>
+          </div>
+        </ejs-tooltip>
+      </ng-template>
+    </e-column>
+    <e-column field='description' headerText='Preautorizada' width="50">
+      <ng-template #template let-data>
+        <ejs-tooltip class="tooltipClass" *ngIf="data.preAutorization" content="Pre-autorizada: Si">
+          <div class="circle" [ngClass]="'preAutorization'">
+            <div class="divCenterText">
+              <p style="color:#ffff" class="m-0"><span class="underlineCircle">Si</span></p>
+            </div>
+          </div>
+        </ejs-tooltip>
+        <ejs-tooltip class="tooltipClass" *ngIf="!data.preAutorization" content="Pre-autorizada: No">
+          <div class="circle" [ngClass]="'nextToRun'">
+            <div class="divCenterText">
+              <p style="color:#000" class="m-0"><span class="underlineCircle">No</span></p>
+            </div>
+          </div>
+        </ejs-tooltip>
+      </ng-template>
+    </e-column>
+    <e-column field='startDate' headerText='Hora inicio' width="45" type='dateTime' [format]='formatoptions'></e-column>
+    <e-column field='consignmentId' headerText='Código' width="40"></e-column>
+    <e-column field='description' headerText='Descripción' width="70"></e-column>
+  </e-columns>
+</ejs-grid>

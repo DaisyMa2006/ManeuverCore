@@ -77,6 +77,8 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should delete times when the instruction time is null', () => {
+    component.action = actionsMock.slice()[0];
+    component.restartOnInitDateTimeComponents = () => {}
     component.valueChangeInstructionTime(null);
     expect(component.instructionTime && component.ocurrenceTime && component.confirmationTime).toBeNull();
   });
@@ -102,6 +104,8 @@ describe('ModalEditTimesComponent', () => {
 
   it('should delete times when the occurence time is null', () => {
     component.instructionTimeIsDisable = () => {return true}
+    component.action = actionsMock.slice()[0];
+    component.restartOnInitDateTimeComponents = () => {}
     component.valueChangeOcurrenceTime(null);
     expect(component.instructionTime && component.ocurrenceTime && component.confirmationTime).toBeNull();
   });
@@ -112,6 +116,8 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should delete times when the occurence time is null', () => {
+    component.action = actionsMock.slice()[0];
+    component.restartOnInitDateTimeComponents = () => {}
     component.valueChangeConfirmationTime(null);
     expect(component.confirmationTime).toBeNull();
   });

@@ -1,12 +1,15 @@
-<div class="row">
-  <div class="col">
+<div class="row col-md-12 p-0 m-0 py-0.5">
+  <div class="col-md-9 pr-0 py-2">
+      <em class='sio-icon ico-listas-maestras color-purple pull-right pointer' (click)="definedShowComponent($event)"></em>
+  </div>
+  <div class="col-md-3">
     <span class="sio-a-primary pull-right pointer link-primary-action linkModalConventions" data-toggle="modal"
       data-target="#conventionsModal">
       Ver convenciones
     </span>
   </div>
 </div>
-<div class="row pl-4">
+<div class="row pl-4" *ngIf="!showListView">
   <div class="paddingCard ml-2" *ngFor="let flow of flowsForDayView">
     <div class="card sio-card-dark" style="width: 130px">
       <div class="card-header">
@@ -60,16 +63,16 @@
           <div class="px-2 d-block">
             <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && 
               (flow.consignmentGroup != null && flow.consignmentGroup != undefined)" class="sio-a-primary"
-              routerLink="/maniobras/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+              routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
             <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && (flow.consignmentGroup == null || flow.consignmentGroup == undefined)"
               class="sio-a-primary"
-              routerLink="/maniobras/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+              routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
             <a *ngIf="flow.eventId != null && flow.eventId != undefined" class="sio-a-primary"
-              routerLink="/maniobras/event/dashboard/{{flow.id}}">
+              routerLink="/maneuvers-edit/event/dashboard/{{flow.id}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
           </div>
@@ -91,7 +94,8 @@
     </div>
   </div>
 </div>
-
+  
+<maneuvers-list *ngIf="showListView" [flowsForDay]="flowsForDay"></maneuvers-list>
 <div class="modal" tabindex="0" id="conventionsModal" tabindex="-1" role="dialog" data-backdrop="static"
   data-keyboard="false">
   <div class="modal-dialog modal-dialog-centered" role="document">

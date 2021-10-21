@@ -14,6 +14,7 @@ export default class additionalFieldsUtils {
     action.elementCausingId = null;
     action.espId = null
     action.espName = null
+    action.espElementId = null
     action.fileDocumentNumber = null;
     if(clearCauseOperational){action.causeOperationalId = null; action.newAvailability = null}
     action.causeOrigin = null;
@@ -28,6 +29,7 @@ export default class additionalFieldsUtils {
     action.elementCausingId = null;
     action.espId = null
     action.espName = null
+    action.espElementId = null
     action.causeSuspendedExecutionId = null;
     action.fileDocumentNumber = null;
     if(clearCauseOperational){action.causeOperationalId = null; action.newAvailability = null}
