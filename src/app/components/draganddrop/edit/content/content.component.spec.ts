@@ -87,6 +87,12 @@ describe('ContentComponent', () => {
     expect(component.onDeleteAction.emit).toHaveBeenCalledWith({});
   });
 
+  it('should emit validateActio', () => {
+    spyOn(component.onValidateAction, 'emit');
+    component.validateAction({});
+    expect(component.onValidateAction.emit).toHaveBeenCalled();
+  });
+
   it('should emit editAction', () => {
     spyOn(component.onEditAction, 'emit');
     component.editAction({});
@@ -151,5 +157,17 @@ describe('ContentComponent', () => {
     spyOn(component.openModalVerificationNoteEvent, 'emit');
     component.openModalVerificationNote({});
     expect(component.openModalVerificationNoteEvent.emit).toHaveBeenCalledWith({});
+  });
+
+  it('should emit updateCneZone', () => {
+    spyOn(component.updateCneZone, 'emit');
+    component.updateCneZoneEvent({});
+    expect(component.updateCneZone.emit).toHaveBeenCalled();
+  });
+
+  it('should emit selectedOnAction', () => {
+    spyOn(component.selectedOnAction, 'emit');
+    component.selectedOnActionEvent({});
+    expect(component.selectedOnAction.emit).toHaveBeenCalled();
   });
 });

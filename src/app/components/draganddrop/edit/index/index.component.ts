@@ -563,26 +563,47 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   clone(event: any) {
-    let indexAction = this.actions.findIndex(actionIndex => actionIndex.index == event);
-    if (indexAction != - 1) {      
+    let lastIndexActions = this.actions.length - 1;
+    let actionsIndexArray = this.getIndexManyActions(this.actions.findIndex(actionIndex => actionIndex.index == event));
+    actionsIndexArray.forEach(indexAction => {
       let actionToClone = Object.assign({}, this.actions[indexAction]);
       actionToClone.occurrenceTime = null;
       actionToClone.occurrenceTimeChecked = false;
-      actionToClone.instructionTime = null; 
+      actionToClone.instructionTime = null;
       actionToClone.instructionTimeChecked = false;
-      actionToClone.confirmationTime = null; 
-      actionToClone.confirmationTimeChecked = false;    
-      this.actions.splice((indexAction + 1), 0, actionToClone);
-      this.actions[indexAction + 1].id = Guid.create().toString();
-      this.actions[indexAction + 1].isNew = true;
-      this.actions[indexAction + 1].selected = false;
-      this.changeActionIndex(indexAction);
-    }
+      actionToClone.confirmationTime = null;
+      actionToClone.confirmationTimeChecked = false;
+      actionToClone.id = Guid.create().toString();
+      actionToClone.isNew = true;
+      actionToClone.selected = false;
+      actionToClone.error = false
+      actionToClone.errorData = undefined;
+      actionToClone.errorIndex = undefined;
+      actionToClone.errorType = null;
+      this.actions.push(actionToClone);
+    });
+    this.changeActionIndex(lastIndexActions);
+    this.actions.forEach((action, index) => {
+      action.position = index.toString();
+      this.validateTransitions(action, action.index, index);
+    });
+  }
+
+  getIndexManyActions(indexInit) {
+    let actionsIndex = [];
+    actionsIndex.push(indexInit);
+    this.actions.forEach((action, i) => {
+      if(action.selected && isNullOrUndefined(actionsIndex.find(actionIndex => actionIndex == i))) {
+        actionsIndex.push(i);
+      }
+    });
+    actionsIndex.sort(function(a, b) { return a - b; });
+    return actionsIndex
   }
 
   changeActionIndex(position: any) {
     for (let i = position + 1; i < this.actions.length; i++) {
-      this.actions[i].index = this.actions[i].index + 1;
+      this.actions[i].index = i;
       this.actions[i].order = this.actions[i].index;
     }
   }
@@ -781,6 +802,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangePosition(event: any) {
+    this.changePositionActionsSelected(event.start, event.end);
     this.removeErrors();
     this.changeTimeAssociatedPosition();
     this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
@@ -798,6 +820,18 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     }
     if(isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
+    }
+  }
+
+  changePositionActionsSelected(startIndex, endIndex) {
+    let selectedActions = this.actions.filter(actionSelected => actionSelected.selected || actionSelected.id == this.actions[endIndex].id);
+    selectedActions.sort(function(a, b) { return a.index - b.index; });
+    if(selectedActions.length > 1 && startIndex != endIndex) {
+      let actionsPrevious = this.actions.slice(0, endIndex);
+      actionsPrevious = actionsPrevious.filter(actionPrevious => !actionPrevious.selected);
+      let actionsNext = this.actions.slice(endIndex + 1);
+      actionsNext = actionsNext.filter(actionNext => !actionNext.selected);
+      this.actions = actionsPrevious.concat(selectedActions.concat(actionsNext));
     }
   }
 
@@ -876,33 +910,32 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   deleteAction(event) {
     this.removeErrors();
-    let position = this.actions.findIndex(item => item.id == event.id);
+    let actionsIndexArray = this.getIndexManyActions(this.actions.findIndex(item => item.id == event.id));
+    actionsIndexArray.forEach(position => {
+      this.actions[position].active = false;
+      this.actions[position].deleted = true;
+      this.actions[position].selected = false;
+      this.actions[position].locked = false;
+    });
 
-    this.actions[position].active = false;
-    this.actions[position].deleted = true;
-    this.actions[position].selected = false;
-    this.actions[position].locked = false;
-
-    const actionDeleted = this.actions.filter(item => item.deleted && item.id == event.id)[0];
+    const actionsDeleted = this.actions.filter(item => item.deleted);
     this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.searchActionWithPriorAuthorization(this.actions);
-    this.actions.forEach(action => {
-      if (!isNullOrUndefined(action.parentTimeActionId) && action.parentTimeActionId === actionDeleted.id) {
+    this.actions.forEach((action, index) => {
+      if (!isNullOrUndefined(action.parentTimeActionId) && !isNullOrUndefined(actionsDeleted.find(actionDeleted => actionDeleted.id == action.parentTimeActionId))) {
         this.deleteAssociatedTimeInActions(action);
       }
-    });
-
-    this.actions.forEach((action, index) => {
       action.position = index.toString();
       this.validateTransitions(action, action.index, index);
     });
+
     this.actionsServiceEvent.showTransitionsErrors(true);
     this.changeActions.emit(this.actions);
     this.disabledEnabledButtonSave();
 
     this.actions = this.additionalFiledsUtils.equipoCausante(this.actions, this.elements);
-    this.actions = this.additionalFiledsUtils.clearEquipoCausante(this.actions[position], this.actions, true);
+    this.clearEquipoCausante(actionsDeleted);
     if (this.typePanel != "typicalsFlows")
       this.actions = this.editUtils.lockActionTimes(this.actions);
   }
@@ -921,6 +954,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   deleteAssociatedTimeInActions(action: any) {
     action.order = action.parentTimeActionId = action.parentTypeTimeAssociatedId = action.typeTimeAssociatedId = undefined;
     this.colorButtonAssociatedTime();
+  }
+
+  clearEquipoCausante(actionsDelete) {
+    actionsDelete.forEach(actionDelete => {
+      this.actions = this.additionalFiledsUtils.clearEquipoCausante(actionDelete, this.actions, true);
+    });
   }
 
   hiddenFilter() {
@@ -1322,52 +1361,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         }
       }
     });
-    
-
-    // for (let i = 0; i <= positionActionInArray; i++) {
-    //   if (infoActionToSet.instructionTimeChecked) {
-    //     this.actions[i].instructionTimeChecked = true;
-    //   } else {
-    //     this.cleanErrorInActions(i);
-    //     switch (timeSet) {
-    //       case 'instructionTime':
-    //         if ((!this.actions[i].disabledInstructionTime || (this.actions[i].disabledInstructionTime && this.actions[i].causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(this.actions[i].instructionTime)) {
-    //           this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
-    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
-    //           this.updateFieldsService(this.actions[i], false);
-    //         }
-    //         break;
-    //       case 'occurrenceTime':
-    //         if (isNullOrUndefined(this.actions[i].occurrenceTime)) {
-    //           this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
-    //           this.actions[i].occurrenceTimeChecked = true;
-    //           this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
-    //           this.actions[i].confirmationTimeChecked = !isNullOrUndefined(this.actions[i].confirmationTime);
-    //           this.actions[i].instructionTimeChecked = true;
-    //           this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime;
-    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
-    //           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
-    //           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-    //           this.updateFieldsService(this.actions[i], false);
-    //         }
-    //         break;
-    //       case 'confirmationTime':
-    //         if (isNullOrUndefined(this.actions[i].confirmationTime)) {
-    //           this.actions[i].confirmationTimeChecked = true;
-    //           this.actions[i].confirmationTime = infoActionToSet.dateTimeSelected;
-    //           this.actions[i].occurrenceTime = this.actions[i].occurrenceTime == null ? this.actions[i].confirmationTime : this.actions[i].occurrenceTime;
-    //           this.actions[i].occurrenceTimeChecked = this.actions[i].occurrenceTime != null ? true : this.actions[i].occurrenceTimeChecked;
-    //           this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime;
-    //           this.actions[i].instructionTimeChecked = this.actions[i].instructionTime != null ? true : this.actions[i].instructionTimeChecked;
-    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
-    //           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
-    //           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-    //           this.updateFieldsService(this.actions[i], false);
-    //         }
-    //         break;
-    //     }
-    //   }
-    // }
   }
 
   cleanErrorInActions(idAction) {
@@ -1419,7 +1412,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   editAction(index: any) {
-    this.$timeActionModal.showModal(this.actions[index]);
+    let selectedActions = this.actions.filter(actionSelected => actionSelected.selected && actionSelected.id != this.actions[index].id);
+    this.$timeActionModal.showModal(this.actions[index], selectedActions);
   }
 
   valueChangeTimeAction(action: any) {
