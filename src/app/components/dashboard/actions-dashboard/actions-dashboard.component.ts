@@ -34,7 +34,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
   pageSettings: PageSettingsModel;
   @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
   @ViewChild('gridActionsDashboard', {static: false}) public grid: GridComponent;
-
+  public initialSort: Object;
   constructor(
     private sioAlertService: SioAlertService,
     private actionsSerive: ActionService,
@@ -50,12 +50,17 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.pageSettings = {pageSizes: ['11','20','40','60','Todos'], pageCount: 4, pageSize: 11};
+    this.initialSort = {
+      columns: [{ field: 'flow.consignmentId', direction: 'Ascending' },
+      { field: 'instructionTime', direction: 'Ascending' }]
+  };
     this.conventions = [{ 'state': "EnEjecucion", 'description': 'En ejecución' },
     { 'state': "Ejecutada", 'description': 'Ejecutada' },];
     $('#conventionsActionsModal').draggable({ handle: '.modal-header' });
     this.getDataGrid()
       .then((actions: Array<any>) => {
         this.actions = actions;
+        console.log(this.actions);
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
