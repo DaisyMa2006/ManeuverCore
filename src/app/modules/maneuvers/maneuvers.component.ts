@@ -1084,8 +1084,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         if (!isNullOrUndefined(this.grid)) {
-          this.grid.searchSettings.key = '';
-          this.grid.clearFiltering();
+          this.grid.searchSettings.key = '';        
+          this.grid.clearFiltering(); 
+          this.grid.clearSorting();        
+          if(moment(this.date).format("YYYY/MM/DD") <= moment(Date.now()).format("YYYY/MM/DD")){
+            this.grid.filterByColumn("consignmentImpact.hasOperativeImpact","equal","Si");
+            this.sortOptions = { columns: [{ field: 'flowConsignmentGroup.groupNumber', direction: 'Ascending' }] };
+          }  
+          else{
+            this.sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] };
+          }       
           if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         }
         this.results = this.data.length;
