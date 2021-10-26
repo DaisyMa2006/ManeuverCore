@@ -1810,5 +1810,55 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   validateDatesInAffectation(dateAffectation) {
     return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(this.dateRealConsult);
   }
+   /**
+   * Realiza update a BD segun campo seleccionado DNA,Suspención y PNC
+   * @param dataGridSelect data seleccionada
+   * @param option identificador para case
+   */
+    changeConsignmentFlags(dataGridSelect, option) {      
+      this.loadingScreenService.startLoading();
+      const updatedData = new OperativeImpactLevelModel();
+      updatedData.consignmentId = dataGridSelect.id;
+      updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
+      switch (option) {
+        case 1:
+          if (isNullOrUndefined(dataGridSelect.consignmentImpact.dna))
+            updatedData.dna = true;
+          else
+            if (dataGridSelect.consignmentImpact.dna)
+              updatedData.dna = false;
+            else
+              updatedData.dna = null;
+          updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
+          updatedData.npc = dataGridSelect.consignmentImpact.npc;
+          break;
+        case 2:
+          updatedData.dna = dataGridSelect.consignmentImpact.dna;
+          updatedData.suspencion = !dataGridSelect.consignmentImpact.suspencion;
+          updatedData.npc = dataGridSelect.consignmentImpact.npc;
+          break;
+        case 3:
+          updatedData.dna = dataGridSelect.consignmentImpact.dna;
+          updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
+          updatedData.npc = !dataGridSelect.consignmentImpact.npc;
+          break;
+      }
+      this.maneuversService.updateFlags(updatedData).subscribe(() => {
+        let indexConsignment = this.data.findIndex(consignment => consignment.id == updatedData.consignmentId);
+        if (indexConsignment != -1) {
+          this.data[indexConsignment].consignmentImpact.dna = updatedData.dna;
+          this.data[indexConsignment].consignmentImpact.suspencion = updatedData.suspencion;
+          this.data[indexConsignment].consignmentImpact.hasSuspencion = updatedData.suspencion ? 'Si':'No';
+          this.data[indexConsignment].consignmentImpact.npc = updatedData.npc;
+          this.data[indexConsignment].consignmentImpact.hasNPC = updatedData.npc ? 'Si':'No';
+        }
+        this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Consignación: ' + updatedData.consignmentId + ' actualizada.'));
+        this.loadingScreenService.stopLoading();
+      },
+        () => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar la consignación " + updatedData.consignmentId));
+          this.loadingScreenService.stopLoading();
+        });
+    }
 
 }
