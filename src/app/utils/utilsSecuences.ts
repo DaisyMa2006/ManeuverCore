@@ -165,7 +165,7 @@ export default class UtilsSecuences {
     }
   }
 
-  setDataRealtime(dataGrid, index: number, data: any) {
+  setDataRealtime(dataGrid, index: number, data: any) {   
     dataGrid[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
     dataGrid[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
     dataGrid[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
@@ -177,6 +177,11 @@ export default class UtilsSecuences {
     dataGrid[index].flowConsignmentGroup.date = data.flowConsignmentGroup.date;
     dataGrid[index].flowConsignmentGroup.groupNumber = data.flowConsignmentGroup.groupNumber;
     dataGrid[index].flowConsignmentGroup.flowGroupConsecutive = data.flowConsignmentGroup.flowGroupConsecutive;
+    dataGrid[index].consignmentImpact.hasNPC = data.consignmentImpact.npc;
+    dataGrid[index].consignmentImpact.npc = data.consignmentImpact.npc;    
+    dataGrid[index].consignmentImpact.hasSuspencion = data.consignmentImpact.suspencion;
+    dataGrid[index].consignmentImpact.suspencion = data.consignmentImpact.suspencion;
+    dataGrid[index].consignmentImpact.dna = data.consignmentImpact.dna;
     //Agrega nuevas maniobras en tiempo real
     if (dataGrid[index].flows.length < data.flows.length) {
       let flowsNew = Math.max(dataGrid[index].flows.length, data.flows.length);
