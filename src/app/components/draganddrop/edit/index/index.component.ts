@@ -116,7 +116,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Input() matrixDetailedCausesSystems;
   @Input() systemsInDb;
   @Input() actionsByGroupAction;
-
+  @Output() onValidateAction = new EventEmitter();
   @Output() originalActions = new EventEmitter();
   @Output() sendActionsTimeToEdit = new EventEmitter();
   @Output() private changeStartDateEvent = new EventEmitter();
@@ -208,6 +208,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   verificationNoteValue = '';
   indexActionForVerificationNote;
   verificationAction = environment.verification_action;
+  statusActionCompareStatus: string = environment.type_values.statusValidatedAction;
+  checkedAllActions: boolean = false;
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -473,7 +475,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           if (data == "changeScheduledStartDate" && isNullOrUndefined(errorAction)) {
             this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i) });
             this.actionsServiceEvent.showTransitionsErrors(true);
-            this.validateTimesInFlow();
           }
         }
       });
@@ -511,7 +512,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions.forEach((action, i) => {
       if (i > 0) {
         let actionsReverse = this.actions.map(actionItem => actionItem).reverse();
-        const upperActiveAction = actionsReverse.find(item => item.index < this.actions[i].index && item.index !== -1);
+        const upperActiveAction = actionsReverse.find(item => item.index < this.actions[i].index && item.index != -1);
         if (upperActiveAction) {
           this.valueChangeScheduledDateBefore(upperActiveAction, action);
         }
@@ -522,8 +523,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   editModeListenerAction(actions: any) {
     this.actionsServiceEvent.changeTime(true);
     actions.forEach(action => {
+      let selectedAction = this.actions[action.order].selected;
       this.actions[action.order] = action;
       this.actions[action.order].daysBetween = this.utils.betweenTwoDates(this.flow.startDate, action.scheduledStartDate);
+      this.actions[action.order].selected = selectedAction;
       this.unlockedAction(action);
       this.validateCompanyInit(action.order);
       this.actions[action.order].statusType = this.statusTypeValues.filter(item => item.id == action.statusTypeId)[0];//No borrar funcionalidad de estados en acciones
@@ -561,8 +564,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   clone(event: any) {
     let indexAction = this.actions.findIndex(actionIndex => actionIndex.index == event);
-    if (indexAction != - 1) {
+    if (indexAction != - 1) {      
       let actionToClone = Object.assign({}, this.actions[indexAction]);
+      actionToClone.occurrenceTime = null;
+      actionToClone.occurrenceTimeChecked = false;
+      actionToClone.instructionTime = null; 
+      actionToClone.instructionTimeChecked = false;
+      actionToClone.confirmationTime = null; 
+      actionToClone.confirmationTimeChecked = false;    
       this.actions.splice((indexAction + 1), 0, actionToClone);
       this.actions[indexAction + 1].id = Guid.create().toString();
       this.actions[indexAction + 1].isNew = true;
@@ -606,7 +615,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     // Consulta de elementos
     this.setElementsById(actionsParams);
 
-    // let transitions = this.getTransitionsByActionType(type);
     let transitions = this.actionsByGroupAction.find(item => item.typeId == type).actions;
     const length = !isNullOrUndefined(this.indexAction) ? this.indexAction + 1 : this.actions.length;
 
@@ -647,7 +655,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     do {
       this.validateTransitionsActions(this.actions.slice());
     } while (this.actions.find(item => !item.validation));
-    this.validateTimesInFlow();
   }
 
   validateTransitionsActions(actions) {
@@ -720,7 +727,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.actions[index] = event;
     this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i); });
-    this.validateTimesInFlow();
     if(isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
@@ -740,7 +746,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             this.actions[index] = this.additionalFiledsUtils.clearFieldsInAction(this.actions[index]);
           }
         });
-        this.validateTimesInFlow();
         if(isNullOrUndefined(this.updateAdditionalFields)) {
           this.setElementCausingByAction();
         }
@@ -784,7 +789,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       action.position = i.toString();
       this.validateTransitions(action, action.index, i);
     });
-    this.validateTimesInFlow();
     this.actionsServiceEvent.showTransitionsErrors(true);
     if (this.typePanel == "typicalsFlows")
       this.actions[event.start].locked = false;
@@ -894,7 +898,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.validateTransitions(action, action.index, index);
     });
     this.actionsServiceEvent.showTransitionsErrors(true);
-    this.validateTimesInFlow();
     this.changeActions.emit(this.actions);
     this.disabledEnabledButtonSave();
 
@@ -902,6 +905,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.additionalFiledsUtils.clearEquipoCausante(this.actions[position], this.actions, true);
     if (this.typePanel != "typicalsFlows")
       this.actions = this.editUtils.lockActionTimes(this.actions);
+  }
+
+  validateAction(event){
+    this.onValidateAction.emit(event);
   }
 
   searchActionWithPriorAuthorization(actions: any) {
@@ -1122,28 +1129,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.loadingScreenService.stopLoading(); //inicia en subsystem.
   }
 
-  getContentIndex(index: any) {
+  getContentIndex(index: any, checkAllActions?) {
     if (index == -1 || isNullOrUndefined(index)) {
       return;
     }
-    let actionSelectedPreview = this.actions.findIndex(indexActionSelected => indexActionSelected.selected);
     let positionActionToSelect = this.actions.findIndex(item => item.index == index);
-    if (actionSelectedPreview != - 1 && actionSelectedPreview != positionActionToSelect) {
-      this.actions[actionSelectedPreview].selected = false;
-    }
     const value = this.actions[positionActionToSelect].selected;
-    this.actions[positionActionToSelect].selected = !value;
+    this.actions[positionActionToSelect].selected = !isNullOrUndefined(checkAllActions) ? checkAllActions : !value;
     this.indexAction = this.actions[positionActionToSelect].selected ? positionActionToSelect : undefined;
-    this.editModeActionAndElementOff(this.actions[positionActionToSelect].id);
-  }
-
-  editModeActionAndElementOff(id) {
-    this.$content.forEach(content => {
-      if (content.action.id != id) {
-        content.$body.activateComboAction = false;
-        content.$body.activateComboElement = false;
-      }
-    })
   }
 
   receiveActionsHistoricals(actionsElementsHistorical: any) {
@@ -1174,7 +1167,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           this.actions.forEach((action, i) => {
             this.validateTransitions(action, action.index, i);
           });
-          this.validateTimesInFlow();
           this.loadingScreenService.stopLoading();
         }
       }
@@ -1253,13 +1245,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   valueChangeInstructionTime(event) {
     if (this.checkValidationTime) {
       let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
-      let actionIndexError = event.instructionTimeChecked ? undefined : this.searchErrorInSetTimesForManyActions(positionActionInArray, event.dateTimeSelected);
-      if (isNullOrUndefined(actionIndexError)) {
-        this.setTimesActions(positionActionInArray, event, 'instructionTime');
-      } else {
-        let error = this.setMessageErrorForTimes("instrucción", actionIndexError);
-        this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
-      }
+      this.setTimesActions(positionActionInArray, event, 'instructionTime');
     } else {
       this.updateFieldsService(event.action, false);
     }
@@ -1268,13 +1254,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   valueChangeOccurrenceTime(event) {
     if (this.checkValidationTime) {
       let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
-      let actionIndexError = event.instructionTimeChecked ? undefined : this.searchErrorInSetTimesForManyActions(positionActionInArray, event.dateTimeSelected);
-      if (isNullOrUndefined(actionIndexError)) {
-        this.setTimesActions(positionActionInArray, event, 'occurrenceTime');
-      } else {
-        let error = this.setMessageErrorForTimes("ocurrencia", actionIndexError);
-        this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
-      }
+      this.setTimesActions(positionActionInArray, event, 'occurrenceTime');
     } else {
       if (event.action.causeOperationalId == environment.event && this.typePanel == 'event' && (event.action.actionType.typeId == environment.co || event.action.actionType.typeId == environment.pvq ||
         event.action.actionType.typeId == environment.cop || event.action.actionType.typeId == environment.ms)) {
@@ -1289,86 +1269,109 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   valueChangeConfirmationTime(event) {
     if (this.checkValidationTime) {
       let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
-      let actionIndexError = event.instructionTimeChecked ? undefined : this.searchErrorInSetTimesForManyActions(positionActionInArray, event.dateTimeSelected);
-      if (isNullOrUndefined(actionIndexError)) {
-        this.setTimesActions(positionActionInArray, event, 'confirmationTime');
-      } else {
-        let error = this.setMessageErrorForTimes("confirmación", actionIndexError);
-        this.searchErrorComponent(error, undefined, this.actions[positionActionInArray].id);
-      }
+      this.setTimesActions(positionActionInArray, event, 'confirmationTime');
     } else {
       this.updateFieldsService(event.action, false);
     }
   }
 
-  searchErrorInSetTimesForManyActions(positionActionInArray, dateSelected) {
-    let positionErrorAction = undefined;
-    for (let i = 0; i < positionActionInArray; i++) {
-      if (this.utils.convertDateFormatServer(this.actions[i].instructionTime) > dateSelected) {
-        positionErrorAction = i + 1
-        break;
-      }
-    }
-    return positionErrorAction;
-  }
-
-  setMessageErrorForTimes(timeError, actionIndexError) {
-    let timeMessage = (this.actions[actionIndexError - 1].causeOperationalId == environment.event && this.typePanel == 'event') ||
-      this.actions[actionIndexError - 1].withPriorAuthorization || this.actions[actionIndexError - 1].actionType.typeId == environment.ce ||
-      this.actions[actionIndexError - 1].actionType.typeId == environment.c ||
-      this.actions[actionIndexError - 1].actionType.typeId == environment.verification_action  ? 'ocurrencia' : 'instrucción';
-    return { text: 'El tiempo de ' + timeError + ' de esta acción, debe ser mayor o igual a el tiempo de ' + timeMessage + ' de la acción ' + actionIndexError, type: 3 }
-  }
-
   setTimesActions(positionActionInArray, infoActionToSet, timeSet) {
-    for (let i = 0; i <= positionActionInArray; i++) {
+    let actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
+    actionsToSetTime.push(infoActionToSet.action);
+    actionsToSetTime.forEach(actionToSetTime => {
       if (infoActionToSet.instructionTimeChecked) {
-        this.actions[i].instructionTimeChecked = true;
+        actionToSetTime.instructionTimeChecked = true;
       } else {
-        this.cleanErrorInActions(i);
+        this.cleanErrorInActions(actionToSetTime.id);
         switch (timeSet) {
           case 'instructionTime':
-            if ((!this.actions[i].disabledInstructionTime || (this.actions[i].disabledInstructionTime && this.actions[i].causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(this.actions[i].instructionTime)) {
-              this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
-              this.updateFieldsService(this.actions[i], false);
+            if ((!actionToSetTime.disabledInstructionTime || (actionToSetTime.disabledInstructionTime && actionToSetTime.causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(actionToSetTime.instructionTime)) {
+              actionToSetTime.instructionTime = infoActionToSet.dateTimeSelected;
+              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
+              this.updateFieldsService(actionToSetTime, false);
             }
             break;
           case 'occurrenceTime':
-            if (isNullOrUndefined(this.actions[i].occurrenceTime)) {
-              this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
-              this.actions[i].occurrenceTimeChecked = true;
-              this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
-              this.actions[i].confirmationTimeChecked = !isNullOrUndefined(this.actions[i].confirmationTime);
-              this.actions[i].instructionTimeChecked = true;
-              this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+            if (isNullOrUndefined(actionToSetTime.occurrenceTime)) {
+              actionToSetTime.occurrenceTime = infoActionToSet.dateTimeSelected;
+              actionToSetTime.occurrenceTimeChecked = true;
+              actionToSetTime.confirmationTime = actionToSetTime.actionType.typeId == environment.ce || actionToSetTime.actionType.typeId == environment.c || actionToSetTime.actionTypeId == environment.verification_action ? actionToSetTime.occurrenceTime : null;
+              actionToSetTime.confirmationTimeChecked = !isNullOrUndefined(actionToSetTime.confirmationTime);
+              actionToSetTime.instructionTimeChecked = true;
+              actionToSetTime.instructionTime = isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.occurrenceTime : actionToSetTime.instructionTime;
+              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-              this.updateFieldsService(this.actions[i], false);
+              this.updateFieldsService(actionToSetTime, false);
             }
             break;
           case 'confirmationTime':
-            if (isNullOrUndefined(this.actions[i].confirmationTime)) {
-              this.actions[i].confirmationTimeChecked = true;
-              this.actions[i].confirmationTime = infoActionToSet.dateTimeSelected;
-              this.actions[i].occurrenceTime = this.actions[i].occurrenceTime == null ? this.actions[i].confirmationTime : this.actions[i].occurrenceTime;
-              this.actions[i].occurrenceTimeChecked = this.actions[i].occurrenceTime != null ? true : this.actions[i].occurrenceTimeChecked;
-              this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime;
-              this.actions[i].instructionTimeChecked = this.actions[i].instructionTime != null ? true : this.actions[i].instructionTimeChecked;
-              this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+            if (isNullOrUndefined(actionToSetTime.confirmationTime)) {
+              actionToSetTime.confirmationTimeChecked = true;
+              actionToSetTime.confirmationTime = infoActionToSet.dateTimeSelected;
+              actionToSetTime.occurrenceTime = actionToSetTime.occurrenceTime == null ? actionToSetTime.confirmationTime : actionToSetTime.occurrenceTime;
+              actionToSetTime.occurrenceTimeChecked = actionToSetTime.occurrenceTime != null ? true : actionToSetTime.occurrenceTimeChecked;
+              actionToSetTime.instructionTime = isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.confirmationTime : actionToSetTime.instructionTime;
+              actionToSetTime.instructionTimeChecked = actionToSetTime.instructionTime != null ? true : actionToSetTime.instructionTimeChecked;
+              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-              this.updateFieldsService(this.actions[i], false);
+              this.updateFieldsService(actionToSetTime, false);
             }
             break;
         }
       }
-    }
+    });
+    
+
+    // for (let i = 0; i <= positionActionInArray; i++) {
+    //   if (infoActionToSet.instructionTimeChecked) {
+    //     this.actions[i].instructionTimeChecked = true;
+    //   } else {
+    //     this.cleanErrorInActions(i);
+    //     switch (timeSet) {
+    //       case 'instructionTime':
+    //         if ((!this.actions[i].disabledInstructionTime || (this.actions[i].disabledInstructionTime && this.actions[i].causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(this.actions[i].instructionTime)) {
+    //           this.actions[i].instructionTime = infoActionToSet.dateTimeSelected;
+    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+    //           this.updateFieldsService(this.actions[i], false);
+    //         }
+    //         break;
+    //       case 'occurrenceTime':
+    //         if (isNullOrUndefined(this.actions[i].occurrenceTime)) {
+    //           this.actions[i].occurrenceTime = infoActionToSet.dateTimeSelected;
+    //           this.actions[i].occurrenceTimeChecked = true;
+    //           this.actions[i].confirmationTime = this.actions[i].actionType.typeId == environment.ce || this.actions[i].actionType.typeId == environment.c || this.actions[i].actionTypeId == environment.verification_action ? this.actions[i].occurrenceTime : null;
+    //           this.actions[i].confirmationTimeChecked = !isNullOrUndefined(this.actions[i].confirmationTime);
+    //           this.actions[i].instructionTimeChecked = true;
+    //           this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].occurrenceTime : this.actions[i].instructionTime;
+    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+    //           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
+    //           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+    //           this.updateFieldsService(this.actions[i], false);
+    //         }
+    //         break;
+    //       case 'confirmationTime':
+    //         if (isNullOrUndefined(this.actions[i].confirmationTime)) {
+    //           this.actions[i].confirmationTimeChecked = true;
+    //           this.actions[i].confirmationTime = infoActionToSet.dateTimeSelected;
+    //           this.actions[i].occurrenceTime = this.actions[i].occurrenceTime == null ? this.actions[i].confirmationTime : this.actions[i].occurrenceTime;
+    //           this.actions[i].occurrenceTimeChecked = this.actions[i].occurrenceTime != null ? true : this.actions[i].occurrenceTimeChecked;
+    //           this.actions[i].instructionTime = isNullOrUndefined(this.actions[i].instructionTime) ? this.actions[i].confirmationTime : this.actions[i].instructionTime;
+    //           this.actions[i].instructionTimeChecked = this.actions[i].instructionTime != null ? true : this.actions[i].instructionTimeChecked;
+    //           this.actions[i].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actions[i]);
+    //           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+    //           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+    //           this.updateFieldsService(this.actions[i], false);
+    //         }
+    //         break;
+    //     }
+    //   }
+    // }
   }
 
-  cleanErrorInActions(positionActionArray) {
-    const actionContent = this.$content.find(content => content.action.id == this.actions[positionActionArray].id);
+  cleanErrorInActions(idAction) {
+    const actionContent = this.$content.find(content => content.action.id == idAction);
     actionContent.$body.$error.clean();
   }
 
@@ -1518,7 +1521,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
     this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i) });
     this.actionsServiceEvent.showTransitionsErrors(true);
-    this.validateTimesInFlow();
     if (this.typePanel != "typicalsFlows") {
       let actionsReverse = this.actions.map(i => i).reverse();
       const changedUpperAction = actionsReverse.find(item => item.index < this.actions[index].index && item.index !== -1);
@@ -1937,21 +1939,19 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     return this.actions;
   }
 
-  validateTimesInFlow() {
-    if(isNullOrUndefined(this.actions.find(actionFind => actionFind.error))) {
-      for(let i = 0; i < this.actions.length; i++) {
-        if(i != 0) {
-          let instructionTime = !isNullOrUndefined(this.actions[i].instructionTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].instructionTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
-          let occurrenceTime = !isNullOrUndefined(this.actions[i].occurrenceTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].occurrenceTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
-          let confirmationTime = !isNullOrUndefined(this.actions[i].confirmationTime) && !isNullOrUndefined(this.actions[i - 1].instructionTime) ? moment(this.actions[i].confirmationTime).format("MM/DD/YYYY HH:mm")  < moment(this.actions[i - 1].instructionTime).format("MM/DD/YYYY HH:mm") : false;
-          if((instructionTime || occurrenceTime || confirmationTime) && this.actions[i].index != -1) {
-            this.actions[i].error = true;
-            let error = { text: 'Los tiempos de instrucción, ocurrencia ó confirmación son menores a los tiempos de la acción anterior.', type: 3 };
-            this.searchErrorComponent(error, undefined, this.actions[i].id);
-          }
-        }
-      }
-      this.disabledEnabledButtonSave();
+  /* istanbul ignore next */
+  selectOrDeselectAllActions(event) {
+    event.preventDefault();
+    if(!isNullOrUndefined(this.actions)) {
+      this.checkedAllActions = !this.checkedAllActions;
+      this.actions.forEach(action => {
+        this.getContentIndex(action.index, this.checkedAllActions)
+      });
     }
+  }
+
+  selectedOnActionEvent(action) {
+    this.getContentIndex(action.index)
+    this.checkedAllActions = this.actions.filter(actionFilter => actionFilter.selected).length == this.actions.length;
   }
 }

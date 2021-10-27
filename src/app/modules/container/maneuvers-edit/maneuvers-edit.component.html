@@ -46,6 +46,8 @@
     (realEndDateManeuverEmit)="receiveRealEndDateManeuver($event)" (descriptionEmit)="receiveDescription($event)">
   </section-times>
 
+  <consignment-summary *ngIf="typePanel == 'maneuvers'" [validated]="validated" [dateFilter]="dateFilter" [flow]="flow"></consignment-summary>
+
   <consignment-group-grid *ngIf="typePanel == 'maneuvers'" [consignmentGroupGrid]="consignmentGroupData"
     [validated]="validated" (initialDates)="receiveInitialDatesEmit($event)"
     (dataSendDataElementsEmit)="receiveDataElementsEmit($event)" (consignmentList)="consignmentListEmit($event)"
@@ -67,7 +69,7 @@
         </div>
         <div class="colSm2 page-option" *ngIf="typePanel != 'typicalsFlows'"
           [ngClass]="[validated.MANEUVER_HABILITAR_TIEMPOS ? '' : ('disabled-class'), isCreatedStatus == false && hiddenButtonEditCancel ? 'traslateDivs' : '']">
-          <ejs-checkbox label="Habilitar tiempos" (change)="changeValidationTime($event)"> </ejs-checkbox>
+          <ejs-checkbox label="Habilitar tiempos" [checked]='checkValidationTime' (change)="changeValidationTime($event)"> </ejs-checkbox>
         </div>
         <div class="colSm2" *ngIf="typePanel != 'typicalsFlows'"
           [ngClass]="[validated.MANEUVER_OCULTAR_MOSTRAR_ACCIONES ? '' : ('disabled-class'), isCreatedStatus == false && hiddenButtonEditCancel ? 'traslateDivs' : '']">
@@ -91,7 +93,7 @@
         [validated]="validated" [consignmentListData]="consignmentList" [endDate]="flow.endDate" [flowId]="flowId" [systemsInDb]="systems"
         [actions]="flow.actions" [elementsPartners]="partnersElements" [switchWasClicked]="switchWasClicked"
         [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [openActionsByGroup]="openActionsByGroup" 
-        [actionGroupSelected]="actionGroupSelected" [typePanel]="typePanel" 
+        [actionGroupSelected]="actionGroupSelected" [typePanel]="typePanel" (onValidateAction)="validateAction($event)"
         [causesActivedByPanel]="causesActivedByPanel" [actionsByGroupAction]="actionsByGroupAction"
         (priorAuthorizationWasClickedIndex)="priorAuthorizationActionSelected($event)" (changeActions)="valueChangeActions($event)"
         (sendActionsTimeToEdit)="receiveActionsTimeInEdit($event)" (disabledButtonSave)="disabledButtonSave($event)"
