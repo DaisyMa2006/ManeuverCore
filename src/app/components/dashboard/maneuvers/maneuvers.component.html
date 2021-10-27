@@ -1,6 +1,6 @@
 <div class="row col-md-12 p-0 m-0 py-0.5">
   <div class="col-md-10 pr-1 py-2">
-      <em class='sio-icon ico-listas-maestras color-purple pull-right pointer' (click)="definedShowComponent($event)"></em>
+      <em class='color-purple pull-right pointer' style="font-size: 10px; padding-top: 4px;" [ngClass]="!(showListView) ? 'sio-icon ico-visual-grid' : 'sio-icon ico-visual-cuadricula'" (click)="definedShowComponent($event)"></em>
   </div>
   <div class="col-md-2 pl-0" style="padding-right: 13px !important;">
     <span class="sio-a-primary pull-right pointer link-primary-action linkModalConventions" data-toggle="modal"
