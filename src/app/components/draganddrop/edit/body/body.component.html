@@ -36,8 +36,8 @@
     </div>
     <div class="col-md-6-special" *ngIf="action.actionTypeId==verification_action"
         [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing || blockComponent || checkValidationTime) ? '' : 'disable-div'))]">
-        <input type="text" class="e-control e-input e-lib" id="name" [(ngModel)]="action.description" name="description"
-            #description="ngModel" maxlength="50" placeholder="Descripción...">
+        <input type="text" class="e-control e-input e-lib fontWeight" id="name" [(ngModel)]="action.description" name="description"
+            #description="ngModel" maxlength="75" placeholder="Descripción...">
     </div>
     <div class="col-md-2-min" *ngIf="action.actionTypeId != verification_action"
         [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus == true?'':((isEditing == true || blockComponent == true || checkValidationTime == true)?'':'disable-div')), agent ? '':'hidden-element']">
