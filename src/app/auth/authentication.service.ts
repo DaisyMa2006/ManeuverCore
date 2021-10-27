@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@environments/environment';
-import { existPermission, getUser, permissionByUserList } from '@sio/utility-auth';
+import { existPermission, getUser, getToken } from '@sio/utility-auth';
 
 @Injectable()
 export class AuthenticationService {
@@ -28,11 +28,7 @@ export class AuthenticationService {
         })
         return validated;
     }
-    token(): string {
-        if (!localStorage.getItem('token')) {
-            return null;
-        }
-        const token = localStorage.getItem('token');
-        return (localStorage.getItem('token')) ? token : null;
+    token() {
+        return getToken();
     }
 }
