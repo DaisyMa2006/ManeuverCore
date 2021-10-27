@@ -15,7 +15,6 @@ const routes: Routes = [
   { path: 'maniobras/eventos', component: EventsPanelComponent },
   // { path: 'maniobras/eventos', component: EventsManeuversComponent },
   { path: 'maniobras/:panel/:id', component: ManeuversEditComponent },
-  { path: 'maniobras/:panel/:id', component: ManeuversEditComponent },
   { path: 'maniobras/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
   { path: 'maniobras/:panel/:dashboard/:id', component: ManeuversEditComponent },
   { path: 'maniobras/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },

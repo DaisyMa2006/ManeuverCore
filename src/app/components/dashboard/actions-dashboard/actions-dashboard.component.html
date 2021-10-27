@@ -16,16 +16,16 @@
                 <ng-template #template let-action>
                   <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
                     (action.flow.consignmentGroup != null && action.flow.consignmentGroup != undefined)" class="link pointer" 
-                    routerLink="/maneuvers-edit/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{action.flow.consignmentGroup.groupNumber}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
+                    routerLink="/maniobras/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{action.flow.consignmentGroup.groupNumber}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
                     <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flowConsecutive}}</strong></span>
                   </a>
                   <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
                     (action.flow.consignmentGroup == null || action.flow.consignmentGroup == undefined)" class="link pointer" 
-                    routerLink="/maneuvers-edit/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{'0'}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
+                    routerLink="/maniobras/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{'0'}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
                     <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flowConsecutive}}</strong></span>
                   </a>
                   <a *ngIf="action.originPanelId == actionOriginPanelIdEvents" class="link pointer" 
-                    routerLink="/maneuvers-edit/event/dashboard/{{action.flowId}}">
+                    routerLink="/maniobras/event/dashboard/{{action.flowId}}">
                     <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flowConsecutive}}</strong></span>
                   </a>
                   <a *ngIf="action.originPanelId == actionOriginPanelIdVoltageControl" class="link pointer" href="/control-voltaje/S">
