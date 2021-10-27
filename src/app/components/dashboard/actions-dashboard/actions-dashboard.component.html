@@ -34,6 +34,19 @@
                 </ejs-tooltip>
               </ng-template>
             </e-column>
+            <e-column field='elementName'  headerText='Elemento' width='145'>
+              <ng-template #template let-action>
+                <ejs-tooltip content="{{action.elementName}}">
+                  {{action.elementName}}
+                </ejs-tooltip>
+              </ng-template>
+            </e-column>
+              <e-column field='elementCompanyShortName'  headerText='Agente' width='60'></e-column>
+              <e-column field='statusColor.status'  headerText='Estado' width='50' [customAttributes]="{class: 'bgColor'}">
+                <ng-template #template let-action>
+                  <div class="circleInGrid" [ngClass]="action.statusColor.status"></div>
+                </ng-template>
+              </e-column>
               <e-column field='flow.consignmentId'  headerText='Código' width='70' [customAttributes]="{class: 'bgColor'}">
                 <ng-template #template let-action>
                   <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
@@ -53,19 +66,6 @@
                   <a *ngIf="action.originPanelId == actionOriginPanelIdVoltageControl" class="link pointer" href="/voltageControl/voltage/S">
                     <span id="linkManeuvers" class="sio-a-primary"><strong>Voltaje</strong></span>
                   </a>
-                </ng-template>
-              </e-column>
-              <e-column field='elementCompanyShortName'  headerText='Agente' width='60'></e-column>
-              <e-column field='statusColor.status'  headerText='Estado' width='50' [customAttributes]="{class: 'bgColor'}">
-                <ng-template #template let-action>
-                  <div class="circleInGrid" [ngClass]="action.statusColor.status"></div>
-                </ng-template>
-              </e-column>
-              <e-column field='elementName'  headerText='Elemento' width='145'>
-                <ng-template #template let-action>
-                  <ejs-tooltip content="{{action.elementName}}">
-                    {{action.elementName}}
-                  </ejs-tooltip>
                 </ng-template>
               </e-column>
           </e-columns>
