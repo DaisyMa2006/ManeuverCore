@@ -397,27 +397,27 @@ describe('DraggableEditComponent', () => {
     expect(component.findElements).toHaveBeenCalled();
   })
 
-  // it('Should test getContentIndex', () => {
-  //   let actionsMockToMap = actionsMock.slice();
-  //   component.actions = actionsMockToMap.map((actionMap, i) => {
-  //     actionMap.index = i;
-  //     return actionMap;
-  //   });
-  //   spyOn(component,'editModeActionAndElementOff');
-  //   component.getContentIndex(1);
-  //   expect(component.editModeActionAndElementOff).toHaveBeenCalled();
-  // })
+  it('Should test getContentIndex', () => {
+    let actionsMockToMap = actionsMock.slice();
+    component.actions = actionsMockToMap.map((actionMap, i) => {
+      actionMap.index = i;
+      actionMap.selected = false;
+      return actionMap;
+    });
+    component.getContentIndex(1);
+    expect(component.indexAction).toBeDefined();
+  })
 
-  // it('Shouldnt test getContentIndex when index == -1', () => {
-  //   let actionsMockToMap = actionsMock.slice();
-  //   component.actions = actionsMockToMap.map((actionMap, i) => {
-  //     actionMap.index = i;
-  //     return actionMap;
-  //   });
-  //   spyOn(component,'editModeActionAndElementOff');
-  //   component.getContentIndex(-1);
-  //   expect(component.editModeActionAndElementOff).not.toHaveBeenCalled();
-  // })
+  it('Shouldnt test getContentIndex when index == -1', () => {
+    let actionsMockToMap = actionsMock.slice();
+    component.actions = actionsMockToMap.map((actionMap, i) => {
+      actionMap.index = i;
+      actionMap.selected = false;
+      return actionMap;
+    });
+    component.getContentIndex(-1);
+    expect(component.indexAction).toBeUndefined();
+  })
 
   it('Should test receiveActionsHistoricals', () => {
     component.createActionTypicalsOrHistoricals = () => {}
@@ -1358,6 +1358,7 @@ describe('DraggableEditComponent', () => {
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
     spyOn(component['createUtils'],'removeAllErrorsTransitions').and.returnValue(actionsMock.slice());
+    component.actions = actionsMock.slice().map(action => {action.selected = true; return action});
     component.valueChangePosition(event);
     expect(component.setElementCausingByAction).toHaveBeenCalled();
   })
@@ -1374,6 +1375,7 @@ describe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
     spyOn(component['createUtils'],'removeAllErrorsTransitions').and.returnValue(actionsMock.slice());
+    component.actions = actionsMock.slice().map(action => {action.selected = true; return action});
     component.valueChangePosition(event);
     expect(component.setElementCausingByAction).toHaveBeenCalled();
   })
@@ -1431,6 +1433,12 @@ describe('DraggableEditComponent', () => {
     component.deleteAction(event);
     expect(component['editUtils'].lockActionTimes).toHaveBeenCalled();
   })
+
+  it('should emit validateActio', () => {
+    spyOn(component.onValidateAction, 'emit');
+    component.validateAction({});
+    expect(component.onValidateAction.emit).toHaveBeenCalled();
+  });
 
   it('Should test searchActionWithPriorAuthorization', () => {
     spyOn(component.priorAuthorizationWasClickedIndex,'emit');

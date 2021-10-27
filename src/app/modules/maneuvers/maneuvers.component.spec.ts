@@ -19,7 +19,7 @@ import { SignalRService } from 'src/app/events/signalr.service';
 import { dataWithValueMockEditListener, maneuversMocksService } from '@mocks/maneuversMocks';
 import 'jquery-ui-dist/jquery-ui';
 import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
-import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
+import { ConsignamentsMocks, consignmentsGroupListMocks } from '@mocks/consignmentsMocks';
 import { UserMocks } from '@mocks/userLogginMock';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -1528,6 +1528,28 @@ describe('ManeuversComponent', () => {
     let validate = component.validateDatesInAffectation("2021-09-25");
     expect(validate).toBeTruthy();
   });
+
+  it('changeConsignmentFlags option 1', () => {
+    component.data = consignmentsGroupListMocks;
+    spyOn(maneuversService,'updateFlags').and.returnValue(of(true));
+    component.changeConsignmentFlags(consignmentsGroupListMocks[0], 1);
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
+  });
+
+  it('changeConsignmentFlags option 2', () => {
+    component.data = consignmentsGroupListMocks;
+    spyOn(maneuversService,'updateFlags').and.returnValue(of(true));
+    component.changeConsignmentFlags(consignmentsGroupListMocks[0], 2);
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
+  });
+
+  it('changeConsignmentFlags option 3', () => {
+    component.data = consignmentsGroupListMocks;
+    spyOn(maneuversService,'updateFlags').and.returnValue(of(true));
+    component.changeConsignmentFlags(consignmentsGroupListMocks[0], 3);
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
+  });
+
 });
 
 describe('LocalStorage ManeuversComponent', () => {
