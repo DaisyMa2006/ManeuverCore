@@ -439,6 +439,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editConsigmentModeListener(consignmentSend) {
     this.utilsSecuences.editConsigmentModeListener(this.data, this.realTimeResult, this.dateRealTime, consignmentSend);
+    this.data = [...this.data];
   }
 
   /**
