@@ -326,25 +326,29 @@
                         </e-column>
                         <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter' width='85' textAlign="center">
                             <ng-template #template let-data>   
-                                    <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
-                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                    <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"(click)="changeConsignmentFlags(data, 2)"
+                                        class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
                             </ng-template>
                         </e-column>
                         <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter' width='85' textAlign="center">
                             <ng-template #template let-data>   
-                                <div *ngIf="data.consignmentImpact.dna == null else showNormalDNA">                                    
-                                    <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10" alt="" />                                   
-                                </div>
+                                <span *ngIf="data.consignmentImpact.dna == null else showNormalDNA" (click)="changeConsignmentFlags(data, 1)"                                    
+                                    class="ponter color-purple sio-icon ico-indice-generacion sio-icon-auth">                                   
+                                </span>
                                 <ng-template #showNormalDNA>
-                                    <em [ngClass]="data.consignmentImpact.dna ? 'color-purple' : 'color-gray'"
-                                    class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                    <span *ngIf="data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
+                                        class="ponter color-purple sio-icon ico-ig-mayor-umbral sio-icon-auth">
+                                    </span>
+                                    <span *ngIf="!data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
+                                        class="ponter color-purple sio-icon ico-ig-menor-umbral sio-icon-auth">
+                                    </span>
                                 </ng-template>                                    
                             </ng-template>
                         </e-column>
                         <e-column field='consignmentImpact.hasNPC' [visible]="false" headerText='NPC' [filter]='filter' width='85' textAlign="center">
                             <ng-template #template let-data>   
-                                    <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
-                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                    <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'" (click)="changeConsignmentFlags(data, 3)"
+                                        class="ponter sio-icon ico-no-programada-en-consignacion sio-icon-auth"></em>
                             </ng-template>
                         </e-column>
 
@@ -362,7 +366,7 @@
                                 </ng-template>
                             </ng-template>
                         </e-column>
-                        <e-column field='param' headerText='Secuencia' [filter]='filter' width='160'>
+                        <e-column field='flowStatusField' headerText='Secuencia' [filter]='filter' width='160'>
                             <ng-template #template let-data>
                                 <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">
                                     <div class="row col-md-12 p-0 m-0">
