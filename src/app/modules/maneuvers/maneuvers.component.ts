@@ -1164,7 +1164,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para una consignación o si existe al menos un elemento 
@@ -1186,7 +1186,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para la consignación, se deshabilitará el registro 
@@ -1199,7 +1199,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realStartDateElementIsOk = false;
     }
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para el elemento adicional,
@@ -1213,7 +1215,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realEndDateElementIsOk = false;
     }
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   changeAutorizationOrLevelImpact(data: any, type: any) {

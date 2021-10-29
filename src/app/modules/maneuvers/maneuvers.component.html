@@ -146,7 +146,7 @@
                     [dataSource]='data'
                     [toolbar] = 'toolbar'
                     [showColumnChooser] = "true"
-                    (toolbarClick)='toolbarClick($event)' 
+                    (toolbarClick)='toolbarClick($event)'
                     (detailDataBound)="getElementsByConsignmentId($event)"
                     (actionBegin)="actionBegin($event)">                    
                     <e-columns>
@@ -250,7 +250,7 @@
                                 </span>
                                 <ng-template #notLockedAuthorization>
                                     <span>
-                                        <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
+                                        <em [ngClass]="!data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
                                             class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                     </span>
                                 </ng-template>
