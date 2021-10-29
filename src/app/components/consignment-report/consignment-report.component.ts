@@ -67,12 +67,12 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
 
   @Input() consigmentsFilter;
   @Input() dataConsignment;
-  @ViewChild('gridReportConsignment', { static: false }) public gridReportConsignment: GridComponent;
-  @ViewChild('gridDataAffectation', { static: false }) public gridDataAffectation: GridComponent;
-  @ViewChild('gridDataConsignment', { static: false }) public gridDataConsignment: GridComponent;
-  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
-  @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
-  @ViewChild('createManeuver', { static: false }) public createManeuver: ModalCreateManeuversComponent;
+  @ViewChild('gridReportConsignment') public gridReportConsignment: GridComponent;
+  @ViewChild('gridDataAffectation') public gridDataAffectation: GridComponent;
+  @ViewChild('gridDataConsignment') public gridDataConsignment: GridComponent;
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('createManeuver') public createManeuver: ModalCreateManeuversComponent;
   dataGridReport;
   typePanel: string;
   consignmentId: string;
@@ -166,9 +166,9 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
       this.signalRService.broadCastListener('ConsignmentFlowUpdatedReport', this.editedFromFlow, this);
     }, 3000);
 
-    this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
+    //this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
-    this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
+    //this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
   }
 
   updateDataFlowConsignment(consignmentPosition, flows) {
@@ -208,7 +208,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.dataGridReport = [...this.dataGridReport];
   }
 
-  
+
   /**
    * Se actualiza data desde los flujos de maniobra
    * @param consignmentSend 
@@ -311,7 +311,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   }
   redirectLink() {
     if (this.typePanel == 'maneuvers' && isNullOrUndefined(this.purl)) {
-      this.router.navigate(['/maneuvers']);
+      this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
     } else {
       this.router.navigate([this.purl]);
     }
@@ -427,7 +427,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   }
 
   redirectTo(dataConsignment, flow) {
-    const openLink = "/maneuverCore/maneuvers-edit/maneuvers/" + dataConsignment.id + "/" + flow.flowId + "/" + dataConsignment.flowConsignmentGroup.groupNumber + "/" + dataConsignment.actualStatus.id + "/" + this.utils.convertDateMMddAAAATwo(this.dateConsult);
+    const openLink = "/maniobras/maneuvers/" + dataConsignment.id + "/" + flow.flowId + "/" + dataConsignment.flowConsignmentGroup.groupNumber + "/" + dataConsignment.actualStatus.id + "/" + this.utils.convertDateMMddAAAATwo(this.dateConsult);
     window.open(openLink, '_blank');
   }
 

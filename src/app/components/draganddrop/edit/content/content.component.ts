@@ -56,7 +56,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Output() updateCneZone = new EventEmitter();
   @Output() selectedOnAction = new EventEmitter();
 
-  @ViewChild(DraggableContentBodyEditComponent, {static: false}) $body: DraggableContentBodyEditComponent;
+  @ViewChild(DraggableContentBodyEditComponent) $body: DraggableContentBodyEditComponent;
 
   date = new Date();
   utils

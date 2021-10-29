@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DraggableContentEditComponent } from './content.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, SimpleChanges } from '@angular/core';
@@ -13,7 +13,7 @@ describe('ContentComponent', () => {
   let component: DraggableContentEditComponent;
   let fixture: ComponentFixture<DraggableContentEditComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DraggableContentEditComponent 

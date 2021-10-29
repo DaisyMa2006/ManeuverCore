@@ -5,7 +5,7 @@ import Utils from './utils';
 export default class convertString {
 
     lowerCaseFirstLetter = (stringValue) => {
-        if (typeof stringValue !== 'string') return ''
+        if (typeof stringValue !== 'string' || stringValue == undefined) return ''
         return stringValue.charAt(0).toLowerCase() + stringValue.slice(1)
     }
 

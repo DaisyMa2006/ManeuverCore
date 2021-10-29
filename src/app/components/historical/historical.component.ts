@@ -39,7 +39,7 @@ export class HistoricalComponent implements OnInit {
   @Output() addHistoricalsElement = new EventEmitter();
   @Output() disabledButtonSaveAddIndex = new EventEmitter();
 
-  @ViewChild('closeHistoricalsModal', {static: false}) closeHistoricalsModal: ElementRef;
+  @ViewChild('closeHistoricalsModal') closeHistoricalsModal: ElementRef;
 
   public dataMessage = {
     "message": '',
@@ -47,7 +47,7 @@ export class HistoricalComponent implements OnInit {
     "visibility": false
   };
 
-  @ViewChild('grid', {static: false})
+  @ViewChild('grid')
   grid: GridComponent;
 
   constructor(private elementControllerService: ElementControllerService,

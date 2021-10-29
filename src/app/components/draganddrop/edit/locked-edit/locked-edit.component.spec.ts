@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { LockedEditComponent } from './locked-edit.component';
 import { DatetimeComponent } from '../../../datetime/datetime.component'
@@ -45,7 +45,7 @@ describe('LockedEditComponent', () => {
   let elementControllerService: ElementControllerService;
   let actionService: ActionService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         LockedEditComponent,

@@ -4421,6 +4421,10 @@ export const actionMock: ActionsModel = JSON.parse(`
 {
    "id":"da55a126-6565-48ff-11e5-08d86c8396a5",
    "actionTypeId":"2fa2bee7-1338-48c4-a170-3ce876abc9c7",
+   "subSystemUnavailableAction": "",
+   "equiposCausantes": [
+      {"id": "12490945-ec1c-4c28-a64b-08d86c82bed0"}
+   ],
    "actionType":{
       "id":"2fa2bee7-1338-48c4-a170-3ce876abc9c7",
       "type":{

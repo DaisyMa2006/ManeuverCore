@@ -19,7 +19,7 @@ export class TimeAutomaticComponent {
   @Output() sendActionsTodraggableCreate = new EventEmitter();
   @Output() sendActionsTodraggableEdit = new EventEmitter();
 
-  @ViewChild('closeAutomaticTime', {static: false}) closeAutomaticTime: ElementRef;
+  @ViewChild('closeAutomaticTime') closeAutomaticTime: ElementRef;
 
   ce: string = environment.ce;
   co: string = environment.co;

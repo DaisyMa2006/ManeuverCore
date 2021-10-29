@@ -55,7 +55,8 @@ import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import { FiltersZoneModel } from 'src/app/model/filters-zone.model';
-import { ModalValidateActionComponent } from 'src/app/components/modal-validate-action/modal-validate-action.component';
+import { ElementsComponent } from '@components/elements/elements.component';
+import { ModalValidateActionComponent } from '@components/modal-validate-action/modal-validate-action.component';
 
 declare var require: any;
 var $ = require('jquery');
@@ -130,19 +131,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Output() private onChangeEndDate = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
   @Output() allElementsInDb = new EventEmitter();
-  @ViewChild('liactions', {static: false}) $liactions: ElementRef;
-  @ViewChild('associatedTimes', {static: false}) $associatedTimes: TimeAutomaticComponent;
-  @ViewChild(ModalEditTimesComponent, {static: false}) $timeActionModal: ModalEditTimesComponent;
-  @ViewChild('actionLocked', {static: false}) $actionLocked: LockedEditComponent;
-  @ViewChild(AdditionalFieldsConsignmentComponent, {static: false}) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
-  @ViewChild(AdditionalFieldsSettledComponent, {static: false}) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
-  @ViewChild(AdditionalFieldsUnavailabilityComponent, {static: false}) $additionalFieldsUnavailability: AdditionalFieldsUnavailabilityComponent;
-  @ViewChild(DraggableContentEditComponent, {static: false}) $contentEditFuntions: DraggableContentEditComponent;
+  @ViewChild('liactions') $liactions: ElementRef;
+  @ViewChild('associatedTimes') $associatedTimes: TimeAutomaticComponent;
+  @ViewChild(ModalEditTimesComponent) $timeActionModal: ModalEditTimesComponent;
+  @ViewChild('actionLocked') $actionLocked: LockedEditComponent;
+  @ViewChild(AdditionalFieldsConsignmentComponent) $additionalfieldsconsignment: AdditionalFieldsConsignmentComponent;
+  @ViewChild(AdditionalFieldsSettledComponent) $additionalfieldsSettledNumbers: AdditionalFieldsSettledComponent;
+  @ViewChild(AdditionalFieldsUnavailabilityComponent) $additionalFieldsUnavailability: AdditionalFieldsUnavailabilityComponent;
+  @ViewChild(DraggableContentEditComponent) $contentEditFuntions: DraggableContentEditComponent;
   @ViewChildren(DraggableContentEditComponent) public $content: QueryList<DraggableContentEditComponent>;
   @ViewChildren(DraggableElementsEditComponent) private $elements: QueryList<DraggableElementsEditComponent>;
-  @ViewChild('sidebar', { static: false }) sidebar: SidebarComponent;
-  @ViewChild(ModalValidateActionComponent, { static: false }) modalValidateLinks: ModalValidateActionComponent;
-
+  @ViewChild('sidebar') sidebar: SidebarComponent;
+  @ViewChild(ModalValidateActionComponent) modalValidateLinks: ModalValidateActionComponent;
+  @ViewChild('modalElementos') public modalElementos: ElementsComponent;
+  
   private utils: any;
   createUtils: any;
   private editUtils: any;
@@ -1925,6 +1927,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       });
   }
 
+  showModalElementos() {
+    this.modalElementos.showModalElementos();
+  }
+  
   updateDragActions(isEditing, actions) {
     this.disabledDragActions = !((isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP)) || (this.flow.statusTypeId == this.statusCompare));
     if(!isNullOrUndefined(this.actions)) {
