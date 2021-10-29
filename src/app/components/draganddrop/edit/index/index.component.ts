@@ -1932,7 +1932,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
   
   updateDragActions(isEditing, actions) {
-    this.disabledDragActions = !((isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP)) || (this.flow.statusTypeId == this.statusCompare));
+    this.disabledDragActions = !((isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP)) || (this.flow.statusTypeId == this.statusCompare) || (this.typePanel == "typicalsFlows"));
     if(!isNullOrUndefined(this.actions)) {
       this.actions = [...actions.map(item => { item.disabledAction = this.disabledDragActions; return item })];
     }
