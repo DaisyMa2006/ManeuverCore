@@ -70,9 +70,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() updateCneZone = new EventEmitter();
   @Output() selectedOnAction = new EventEmitter();
   @Output() onEditAction = new EventEmitter();
-  @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
-  @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
-  @ViewChild('transitions', {static: false}) $comboboxTransitions: ComboboxComponent;
+  @ViewChild(AdditionalFieldsEditComponent) $additionalFieldsEdit: AdditionalFieldsEditComponent;
+  @ViewChild(DraggableFooterErrorsEditComponent) $error: DraggableFooterErrorsEditComponent;
+  @ViewChild('transitions') $comboboxTransitions: ComboboxComponent;
+  
   utilities = new Utilities();
   editUtils
   utils;

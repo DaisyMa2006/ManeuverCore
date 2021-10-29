@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ModalFlowsComponent } from './modal-flows.component';
 import { DatePipe } from '@angular/common';
@@ -12,7 +12,7 @@ describe('ModalFlowsComponent', () => {
   let component: ModalFlowsComponent;
   let fixture: ComponentFixture<ModalFlowsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ModalFlowsComponent ],
       schemas: [

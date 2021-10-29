@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -61,7 +61,7 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Formulario de registro de eventos
    */
-  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
   utilsSecuences = new UtilsSecuences();
   utilities = new Utilities();
   eventManeuvers: any;
@@ -93,7 +93,7 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Carga datos grid
    */
-  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('grid') public grid: GridComponent;
   pageSettings: PageSettingsModel
   searchSettings: SearchSettingsModel;
   toolbarOptions: ToolbarItems[];
@@ -142,8 +142,8 @@ export class EventsManeuversComponent implements OnInit {
   }
   @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
   //Propiedades del modal de notificación
-  @ViewChild('modalNotification', { static: false })
-  @ViewChild('createEvent', { static: false }) $createEventModal: CreateEventModalComponent;
+  @ViewChild('modalNotification')
+  @ViewChild('createEvent') $createEventModal: CreateEventModalComponent;
   public modalNotification: DialogComponent;
   public isModal: boolean = true;
   public showCloseIcon = true;
@@ -172,6 +172,7 @@ export class EventsManeuversComponent implements OnInit {
     private router: Router,
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
+    private ngZone: NgZone,
     @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
@@ -445,57 +446,57 @@ export class EventsManeuversComponent implements OnInit {
         }
         else { this.messageSio() }
         break;
-        case 'btnDeleteEvents':
-          const alertquestion = new SioAlertModel(
-            {
-              type: "question",
-              title: "",
-              text: '¿Seguro que quieres eliminar el registro?',
-              showConfirmButton: true
-            }
-          );
-          this.sioAlertService.alert(alertquestion).then(result => {
-            if(result.value) {
-              let notification: boolean = false;
-              let eventsNotDelete: string = '';
-              let message: string = '';
-              let validateDelete: any = null;
-              this.deleteFlag = true;
-              this.selectedEvents = this.grid.getSelectedRecords();
-              this.selectedEvents.forEach(event => {
-                validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
-                if (validateDelete.length == 0) {
-                  this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
-                    this.grid.clearSelection();
-                  })
-                    .catch((error) => {
-                      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-                    });
-                } else {
-                  eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
-                  message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
-                  notification = true;
-                  args.cancel = true;
-                }
-              });
-              if (notification) {
-                const eventalerterror = new SioAlertModel(
-                  {
-                    type: "error",
-                    title: "Notificación por eliminación de eventos",
-                    text: message,
-                    showCloseButton: false,
-                    showCancelButton: false,
-                    showConfirmButton: true
-                  }
-                );
-                var lastChar = message.substr(message.length - 1);
-                message = lastChar == ',' ? message.slice(0, -1) : message;
-                this.sioAlertService.alert(eventalerterror).then();
+      case 'btnDeleteEvents':
+        const alertquestion = new SioAlertModel(
+          {
+            type: "question",
+            title: "",
+            text: '¿Seguro que quieres eliminar el registro?',
+            showConfirmButton: true
+          }
+        );
+        this.sioAlertService.alert(alertquestion).then(result => {
+          if (result.value) {
+            let notification: boolean = false;
+            let eventsNotDelete: string = '';
+            let message: string = '';
+            let validateDelete: any = null;
+            this.deleteFlag = true;
+            this.selectedEvents = this.grid.getSelectedRecords();
+            this.selectedEvents.forEach(event => {
+              validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
+              if (validateDelete.length == 0) {
+                this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
+                  this.grid.clearSelection();
+                })
+                  .catch((error) => {
+                    this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                  });
+              } else {
+                eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
+                message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
+                notification = true;
+                args.cancel = true;
               }
+            });
+            if (notification) {
+              const eventalerterror = new SioAlertModel(
+                {
+                  type: "error",
+                  title: "Notificación por eliminación de eventos",
+                  text: message,
+                  showCloseButton: false,
+                  showCancelButton: false,
+                  showConfirmButton: true
+                }
+              );
+              var lastChar = message.substr(message.length - 1);
+              message = lastChar == ',' ? message.slice(0, -1) : message;
+              this.sioAlertService.alert(eventalerterror).then();
             }
-          });
-          break;
+          }
+        });
+        break;
     }
   }
 
@@ -729,10 +730,13 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0,50) :  data.elementName : '';
+    this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
-        this.router.navigate(['/maneuvers-edit/event/' + flow.id]);
+        debugger
+        this.ngZone.run(() => {
+          this.router.navigateByUrl('/maniobras/event/' + flow.id);
+        });
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));

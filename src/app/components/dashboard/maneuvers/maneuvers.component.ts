@@ -26,8 +26,9 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
   @Input() flowsForDayView;
   @Output() dataFlowsForDay = new EventEmitter();
   @Output() showList = new EventEmitter();
-  @ViewChild('gridManageType', {static: false}) public grid: GridComponent;
-  @ViewChild(ManeuversListComponent, {static: false}) public maneuversList: ManeuversListComponent;
+  @ViewChild('gridManageType') public grid: GridComponent;
+  @ViewChild(ManeuversListComponent) public maneuversList: ManeuversListComponent;
+  
   utilities = new Utilities();
   flowsForDay: Array<any> = [];
   groupNumber: string = '0';
@@ -177,10 +178,10 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
       this.consigmentsFilter.ScheduledStartDate = flow.startDate;
       let group = (flow.consignmentGroup != null ? flow.consignmentGroup.groupNumber : 0).toString();
 
-      this.router.navigate(['/maneuvers-edit/maneuvers/dashboard/' + flow.consignmentId + '/' + flow.id + '/' +
+      this.router.navigate(['/maniobras/maneuvers/dashboard/' + flow.consignmentId + '/' + flow.id + '/' +
         group + '/' + 'A' + '/' + this.datePipe.transform(flow.startDate, 'yyyy-MM-dd')]);
     } else {
-      this.router.navigate(['maneuvers-edit/events/dashboard/' + flow.id]);
+      this.router.navigate(['/maniobras/events/dashboard/' + flow.id]);
     }
   }
 

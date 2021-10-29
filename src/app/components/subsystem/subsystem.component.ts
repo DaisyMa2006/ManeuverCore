@@ -25,7 +25,7 @@ export class SubsystemComponent implements OnInit {
 
   @Output() addSubsystemElement = new EventEmitter();
 
-  @ViewChild('closeSubsystemModal', {static: false}) closeSubsystemModal: ElementRef;
+  @ViewChild('closeSubsystemModal') closeSubsystemModal: ElementRef;
 
   public dataMessageSubsystems = {
     "message": '',

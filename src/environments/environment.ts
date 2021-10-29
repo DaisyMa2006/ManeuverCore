@@ -2,8 +2,9 @@ export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
-  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/', 
-  base_hostweb: 'http://localhost:4200/', 
+  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/',
+  base_hostweb: 'http://localhost:4200/',
+  menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',

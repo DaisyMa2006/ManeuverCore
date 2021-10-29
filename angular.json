@@ -10,7 +10,7 @@
       "prefix": "app",
       "schematics": {
         "@schematics/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "architect": {
@@ -30,9 +30,7 @@
               {
                 "input": "node_modules/@progress/kendo-theme-default/dist/all.css"
               },
-              "node_modules/font-awesome/css/font-awesome.css",
               "node_modules/bootstrap/dist/css/bootstrap.css",
-              "node_modules/bootstrap-datetimepicker-npm/build/css/bootstrap-datetimepicker.css",
               "node_modules/@syncfusion/ej2-grids/styles/material.css",
               "node_modules/@syncfusion/ej2-base/styles/material.css",
               "node_modules/@syncfusion/ej2-buttons/styles/material.css",
@@ -42,10 +40,15 @@
               "node_modules/@syncfusion/ej2-layouts/styles/material.css",
               "node_modules/@syncfusion/ej2/material.css",
               "node_modules/@syncfusion/ej2-lists/styles/material.css",
-              "node_modules/@syncfusion/ej2-navigations/styles/material.css",
               "node_modules/@syncfusion/ej2-popups/styles/material.css",
               "node_modules/@syncfusion/ej2-splitbuttons/styles/material.css",
-              "node_modules/@syncfusion/ej2-inputs/styles/material.css"
+              "node_modules/@syncfusion/ej2-inputs/styles/material.css",
+              "node_modules/@sio/utility-styleguide/sass/layout/_page.scss",
+              "node_modules/@sio/utility-styleguide/sass/globals/_typography.scss",
+              "node_modules/@sio/utility-styleguide/sass/globals/_colors.scss",
+              "node_modules/@sio/utility-styleguide/sass/globals/_utils.scss",
+              "node_modules/@sio/utility-styleguide/sass/sio-components.scss",
+              "node_modules/@sio/utility-styleguide/sass/sio-maneuvers-components.scss"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
@@ -55,13 +58,12 @@
               "node_modules/jquery-ui/ui/widget.js",
               "node_modules/jquery-ui/ui/widgets/mouse.js",
               "node_modules/jquery-ui/ui/widgets/sortable.js",
-              "node_modules/bootstrap/dist/js/bootstrap.js",
-              "node_modules/moment/min/moment.min.js",
-              "node_modules/bootstrap-datetimepicker-npm/build/js/bootstrap-datetimepicker.min.js"
+              "node_modules/moment/min/moment.min.js"
             ],
-            "es5BrowserSupport": true,
             "customWebpackConfig": {
-              "path": "./extra-webpack.config.js"
+              "path": "extra-webpack.config.js",
+              "libraryName": "Xm-Sio-Web",
+              "libraryTarget": "umd"
             }
           },
           "configurations": {
@@ -119,7 +121,6 @@
           "builder": "@angular-builders/custom-webpack:dev-server",
           "options": {
             "browserTarget": "Xm-Sio-Web:build"
-
           },
           "configurations": {
             "production": {
@@ -142,10 +143,7 @@
             "tsConfig": "src/tsconfig.spec.json",
             "karmaConfig": "src/karma.conf.js",
             "styles": [
-              {
-                "input": "node_modules/@progress/kendo-theme-default/dist/all.css"
-              },
-              "src/styles.css"
+                "node_modules/bootstrap/dist/css/bootstrap.css"
             ],
             "scripts": [],
             "assets": [
@@ -164,92 +162,7 @@
             "exclude": [
               "**/node_modules/**"
             ]
-          } 
-        },
-          "single-spa": {
-            "builder": "single-spa-angular:build",
-            "options": {
-              "outputPath": "dist/Xm-Sio-Web",
-              "index": "src/index.html",
-              "main": "src/main.single-spa.ts",
-              "polyfills": "src/polyfills.ts",
-              "tsConfig": "src/tsconfig.app.json",
-              "assets": [
-                "src/favicon.ico",
-                "src/assets"
-              ],
-              "styles": [
-                {
-                  "input": "node_modules/@progress/kendo-theme-default/dist/all.css"
-                },
-                "node_modules/bootstrap/dist/css/bootstrap.css",
-                "node_modules/bootstrap-datetimepicker-npm/build/css/bootstrap-datetimepicker.css",
-                "node_modules/@syncfusion/ej2-grids/styles/material.css",
-                "node_modules/@syncfusion/ej2-base/styles/material.css",
-                "node_modules/@syncfusion/ej2-buttons/styles/material.css",
-                "node_modules/@syncfusion/ej2-calendars/styles/material.css",
-                "node_modules/@syncfusion/ej2-dropdowns/styles/material.css",
-                "node_modules/@syncfusion/ej2-icons/styles/material.css",
-                "node_modules/@syncfusion/ej2-layouts/styles/material.css",
-                "node_modules/@syncfusion/ej2/material.css",
-                "node_modules/@syncfusion/ej2-lists/styles/material.css",
-                "node_modules/@syncfusion/ej2-navigations/styles/material.css",
-                "node_modules/@syncfusion/ej2-popups/styles/material.css",
-                "node_modules/@syncfusion/ej2-splitbuttons/styles/material.css",
-                "node_modules/@syncfusion/ej2-inputs/styles/material.css"
-              ],
-              "scripts": [
-                "node_modules/jquery/dist/jquery.js",
-                "node_modules/hammerjs/hammer.js",
-                "node_modules/jquery-ui-dist/jquery-ui.js",
-                "node_modules/popper.js/dist/umd/popper.js",
-                "node_modules/jquery-ui/ui/scroll-parent.js",
-                "node_modules/jquery-ui/ui/data.js",
-                "node_modules/jquery-ui/ui/widget.js",
-                "node_modules/jquery-ui/ui/widgets/mouse.js",
-                "node_modules/jquery-ui/ui/widgets/sortable.js",
-                "node_modules/bootstrap/dist/js/bootstrap.js",
-                "node_modules/moment/min/moment.min.js",
-                "node_modules/bootstrap-datetimepicker-npm/build/js/bootstrap-datetimepicker.min.js"
-              ],
-              "es5BrowserSupport": true
-            },
-            "configurations": {
-              "production": {
-                "fileReplacements": [
-                  {
-                    "replace": "src/environments/environment.ts",
-                    "with": "src/environments/environment.prod.ts"
-                  }
-                ],
-                "outputHashing": "none",
-              "namedChunks": false,
-              "extractLicenses": false,
-              "vendorChunk": true,
-              "sourceMap": false,
-              "optimization": true,
-              "aot": true,
-              "buildOptimizer": true,
-                "budgets": [
-                  {
-                    "type": "initial",
-                    "maximumWarning": "2mb",
-                    "maximumError": "5mb"
-                  }
-                ]
-              }
-            }
-          },
-          "single-spa-serve": {
-            "builder": "single-spa-angular:dev-server",
-            "options": {
-              "browserTarget": "Xm-Sio-Web:single-spa"
-            },
-            "configurations": {
-              "production": {
-                "browserTarget": "Xm-Sio-Web:build:production"
-              }
-            }
+          }
         }
       }
     },

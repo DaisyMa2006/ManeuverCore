@@ -21,7 +21,7 @@ var $ = require('jquery');
   styleUrls: ['./additional-fields-unavailability.component.scss']
 })
 export class AdditionalFieldsUnavailabilityComponent implements OnInit {
-  @ViewChild('gridActionsUnavailable', {static: false}) grid:GridComponent
+  @ViewChild('gridActionsUnavailable') grid:GridComponent
   filterSettings;
   pageSettings;
   selectionSettings: SelectionSettingsModel;

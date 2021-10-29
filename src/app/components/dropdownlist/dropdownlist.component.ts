@@ -15,7 +15,7 @@ import { DropDownList } from '@syncfusion/ej2-angular-dropdowns';
 })
 export class DropdownlistComponent implements OnInit {
 
-  @ViewChild("combobox" , {static: false}) combobox: DropDownList;
+  @ViewChild("combobox") combobox: DropDownList;
   writeValue(value: any) { }
   propagateChange = (_: any) => { };
 

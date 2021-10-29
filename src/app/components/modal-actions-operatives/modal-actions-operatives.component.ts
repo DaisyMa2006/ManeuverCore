@@ -14,7 +14,7 @@ var $ = require('jquery');
 export class ModalActionsOperativesComponent implements OnInit {
   @Output() newActionsOperatives = new EventEmitter();
   
-  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('grid') public grid: GridComponent;
   filterSettings: any;
   selectionSettings: SelectionSettingsModel;
   filter: any;

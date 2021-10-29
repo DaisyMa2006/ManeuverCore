@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DraggableEditComponent } from './index.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -72,7 +72,7 @@ describe('DraggableEditComponent', () => {
   let flowsMocks = new FlowsMocks();
 
   
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DraggableEditComponent,

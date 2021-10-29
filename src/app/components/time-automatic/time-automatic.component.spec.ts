@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TimeAutomaticComponent } from './time-automatic.component';
 import { DatePipe } from '@angular/common';
@@ -12,7 +12,7 @@ describe('TimeAutomaticComponent', () => {
   let component: TimeAutomaticComponent;
   let fixture: ComponentFixture<TimeAutomaticComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ TimeAutomaticComponent ],
       schemas: [

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ActionsDashboardComponent } from './actions-dashboard.component';
 import { ConvertDateToHoursPipe } from '../../../pipe/consignments.pipe';
@@ -19,7 +19,7 @@ describe('ActionsDashboardComponent', () => {
   let dashboardMocks = new DashboardMocks();
   let actionService: ActionService
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ActionsDashboardComponent, ConvertDateToHoursPipe ],
       imports:[HttpModule, HttpClientModule],

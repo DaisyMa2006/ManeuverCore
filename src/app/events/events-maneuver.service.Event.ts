@@ -42,8 +42,9 @@ export class EventManeuverServiceEvent {
   
   public validateUrl(url, data) {
     let valid = false;
+    debugger
     switch (url) {
-      case 'maneuvers-edit':
+      case 'maniobras/edicion':
         this.openModalConfirmationExitSidebar(data);
         break;
       case 'edit-typicals-flows-active':

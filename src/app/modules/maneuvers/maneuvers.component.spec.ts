@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ManeuversComponent } from './maneuvers.component'
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
@@ -69,7 +69,7 @@ describe('ManeuversComponent', () => {
   let dashboardMocks = new DashboardMocks();
   let _receleDashboardMock = new receleDashboardMock();
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         RouterTestingModule,

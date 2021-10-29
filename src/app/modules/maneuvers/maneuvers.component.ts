@@ -40,7 +40,7 @@ import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/
 import Utils from '../../utils/utils';
 import * as moment from 'moment';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
-
+import 'bootstrap';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -58,20 +58,20 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
   }
-  @ViewChild('modalNotification', { static: false }) public modalNotification: DialogComponent;
-  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
-  @ViewChild('file', { static: false }) file: ElementRef;
-  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('modalNotification') public modalNotification: DialogComponent;
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  @ViewChild('file') file: ElementRef;
+  @ViewChild('grid') public grid: GridComponent;
   @ViewChild('childtemplateStartDate', { static: true }) public childtemplateStartDate: any;
   @ViewChild('childtemplateEndDate', { static: true }) public childtemplateEndDate: any;
   @ViewChild('childtemplateFlag', { static: true }) public childtemplateFlag: any;
   @ViewChild('childtemplateFlagEnd', { static: true }) public childtemplateFlagEnd: any;
   @ViewChild('childtemplateTypeElement', { static: true }) public childtemplateTypeElement: any;
-  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
+  @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
-  @ViewChild('multiselect', { static: false })
-  @ViewChild('selectGroup', { static: false }) public $selectGroup: ConsignmentGroupComponent;
-  @ViewChild('consignmentReport', { static: false }) consignmentReport: ConsignmentReportComponent;
+  @ViewChild('multiselect')
+  @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
+  @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';
@@ -518,7 +518,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   async openconsignmentReportModal(data) {
     let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dateConsult: this.consigmentsFilter };
-    this.router.navigateByUrl("/consignment-report", { state: getObjectData });
+    this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: getObjectData });
   }
 
   openCalendarStartRealDate(data: any) {
@@ -1564,7 +1564,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
                   }
                 );
                 this.sioAlertService.alert(successalertModel);
-              }else{this.errorFileRecele();}
+              } else { this.errorFileRecele(); }
             },
               error => {
                 this.errorFileRecele();
@@ -1691,7 +1691,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
-        const url = '/maneuverCore/maneuvers-edit/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
+        const url = '/maniobras/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
         window.open(url); 
         this.loadingScreenService.stopLoading();
       })
@@ -1704,8 +1704,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
  * redirecciona a flujos de maniobras en nueva pestaña
  * @param data 
  */
-  redirectLinkManeuvers(data,flow){
-    let url='/maneuverCore/maneuvers-edit/maneuvers/'+data.id+'/'+flow.flowId+'/'+data.flowConsignmentGroup.groupNumber+'/'+data.actualStatus.id+'/'+this.utils.convertDateMMddAAAATwo(this.date);
+  redirectLinkManeuvers(data, flow) {
+    let url = '/maniobras/maneuvers/' + data.id + '/' + flow.flowId + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
     window.open(url, '_blank');
   }
 
