@@ -333,14 +333,14 @@
                         <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter' width='85' textAlign="center">
                             <ng-template #template let-data>   
                                 <span *ngIf="data.consignmentImpact.dna == null else showNormalDNA" (click)="changeConsignmentFlags(data, 1)"                                    
-                                    class="ponter color-purple sio-icon ico-indice-generacion sio-icon-auth">                                   
+                                    class="ponter color-gray sio-icon ico-indice-generacion sio-icon-auth">                                   
                                 </span>
                                 <ng-template #showNormalDNA>
                                     <span *ngIf="data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
                                         class="ponter color-purple sio-icon ico-ig-mayor-umbral sio-icon-auth">
                                     </span>
                                     <span *ngIf="!data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
-                                        class="ponter color-purple sio-icon ico-ig-menor-umbral sio-icon-auth">
+                                        class="ponter color-purple sio-icon-dna-opacity sio-icon ico-ig-menor-umbral sio-icon-auth">
                                     </span>
                                 </ng-template>                                    
                             </ng-template>
