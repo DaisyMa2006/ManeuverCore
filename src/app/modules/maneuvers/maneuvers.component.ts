@@ -53,6 +53,17 @@ enableRipple(true);
 })
 
 export class ManeuversComponent implements OnInit, AfterViewInit {
+  //Define propiedades en modales
+    @ViewChild('startRealDateElementModal') public startRealDateElementModal: DialogComponent;
+    @ViewChild('endRealDateElementModal') public endRealDateElementModal: DialogComponent;
+    @ViewChild('startRealDateModal') public startRealDateModal: DialogComponent;
+    @ViewChild('endRealDateModal') public endRealDateModal: DialogComponent;
+    public widthModalCopyConsigment = '35%';
+    public animationSettingsCopyConsigments = { effect: 'None' };
+    public showCloseIconCopyConsigment = true;
+    public position: object = { X: 'center', Y: 'top' };
+    public isModalCopyConsigment: boolean = true;
+    public titleModal = 'Cambio de horario';
   // Propiedades del modal de notificación
   // Activa modal de notificación de error
   public aceptBtnClick: EmitType<object> = () => {
@@ -550,6 +561,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
+    this.startRealDateModal.show();
   }
 
   openCalendarStartRealDateElement(data: any) {
@@ -581,6 +593,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
+    this.startRealDateElementModal.show();
   }
 
   openCalendarEndRealDate(data: any) {
@@ -611,6 +624,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
+    this.endRealDateModal.show();
   }
 
   openCalendarEndRealDateElement(data: any) {
@@ -641,6 +655,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
+    this.endRealDateElementModal.show();
   }
 
   changeRealEndDateManeuver(event: any) {
@@ -818,15 +833,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   /* istanbul ignore next */
   hideModals() {
     //modales consignacion
-    $("#startRealDateModal").modal('hide');
-    $("#endRealDateModal").modal('hide');
     $("#levelImpactModal").modal('hide');
     $("#levelImpactOperativeModal").modal('hide');
     $("#actualStatusModal").modal('hide');
-
+    this.endRealDateModal.hide();
+    this.startRealDateModal.hide();
     //modales afectacion
-    $("#startRealDateElementModal").modal('hide');
-    $("#endRealDateElementModal").modal('hide');
+    this.startRealDateElementModal.hide();
+    this.endRealDateElementModal.hide();
   }
 
   updateRealStartDate() {
@@ -1336,6 +1350,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         } else {
           affe.substation = 'SubArea No Definida';
         }
+        event.childGrid.dataSource = [...this.detail];
       } catch (error) {
         let message = `Error cargando la afectación para el elemento ${affectation.elementId}`;
         let typeMessage = 'error';
