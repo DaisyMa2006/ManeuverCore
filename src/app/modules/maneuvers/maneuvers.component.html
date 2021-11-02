@@ -132,26 +132,6 @@
                 </div>
             </div>
             <div class="sio-grid-12">
-<<<<<<< HEAD
-                <ejs-grid #grid 
-                    [sortSettings]='sortOptions' 
-                    [childGrid]='childGrid' 
-                    [allowPaging]="true"
-                    [allowGrouping]="false" 
-                    [allowSorting]="true" 
-                    [pageSettings]="pageSettings"
-                    [searchSettings]="searchSettings" 
-                    [allowFiltering]="true" [allowExcelExport]='true'
-                    [filterSettings]='filterSettings'
-                    [selectionSettings]='selectionSettings' 
-                    [allowTextWrap]='true'
-                    [dataSource]='data'
-                    [toolbar] = 'toolbar'
-                    [showColumnChooser] = "true"
-                    (toolbarClick)='toolbarClick($event)'
-                    (detailDataBound)="getElementsByConsignmentId($event)"
-                    (actionBegin)="actionBegin($event)">                    
-=======
                 <ejs-grid #grid [sortSettings]='sortOptions' [childGrid]='childGrid' [allowPaging]="true"
                     [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings"
                     [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
@@ -159,7 +139,6 @@
                     [dataSource]='data' [toolbar]='toolbar' [showColumnChooser]="true"
                     (toolbarClick)='toolbarClick($event)' (detailDataBound)="getElementsByConsignmentId($event)"
                     (actionBegin)="actionBegin($event)">
->>>>>>> develop
                     <e-columns>
                         <e-column field='id' headerText='Id' [visible]="false" [showInColumnChooser]="false"></e-column>
                         <e-column field='consecutive' headerText='Código' [filter]='filter' width='75'>
