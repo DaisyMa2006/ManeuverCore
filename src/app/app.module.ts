@@ -138,6 +138,7 @@ import { ModalValidateActionComponent } from './components/modal-validate-action
 import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
 import { SioHttpInterceptor } from './interceptors/http.interceptor';
 import { ConsignmentSummaryComponent } from './components/draganddrop/consignment-summary/consignment-summary.component';
+import { OpenAffectationsComponent } from './components/modal-open-affectations/modal-open-affectations.component';
 
 @NgModule({
   declarations: [
@@ -210,6 +211,7 @@ import { ConsignmentSummaryComponent } from './components/draganddrop/consignmen
     CreateEventMasterComponent,
     ModalValidateActionComponent,
     ConsignmentSummaryComponent,
+    OpenAffectationsComponent
   ],
   entryComponents: [
     MessageComponent
