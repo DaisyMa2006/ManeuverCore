@@ -414,13 +414,13 @@ describe('ManeuversComponent', () => {
     expect(component.cardFiltersCollapsed).toBeFalsy();
   })
 
-  it('Should test changeData', () => {
-    component.changeData = true;
-    spyOn(component, 'searchConsignments')
-    component.changeAfectationOcult();
-    expect(component.changeData).toBeFalsy();
-    expect(component.searchConsignments).toHaveBeenCalled();
-  })
+  // it('Should test changeData', () => {
+  //   component.changeData = true;
+  //   spyOn(component, 'searchConsignments')
+  //   component.changeAfectationOcult();
+  //   expect(component.changeData).toBeFalsy();
+  //   expect(component.searchConsignments).toHaveBeenCalled();
+  // })
 
   it('Should set empty file.nativeElement.value', () => {
     const childComponent = jasmine.createSpyObj('file', ['nativeElement']);
