@@ -1302,28 +1302,28 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should test realStartDateConsignationValidation', () => {
-    const data = { consignmentImpact: { lockedAuthorization: false } }
+    const data = { consignmentImpact: { operativeImpact: false } }
     component.data = [{ consecutive: 1, actualStatus: { value: 'EnEjecucion' }, realStartDate: '01/01/2020' }]
     component.realStartDateAffectationValidation(data);
     expect(component.realStartDateElementIsOk).toBeTruthy();
   })
 
   it('Should test realStartDateConsignationValidation realStartDateElementIsOk false', () => {
-    const data = { consignmentImpact: { lockedAuthorization: false } }
+    const data = { consignmentImpact: { operativeImpact: false } }
     component.data = [{ consecutive: 1, actualStatus: { value: 'a' }, realStartDate: '01/01/2020' }]
     component.realStartDateAffectationValidation(data);
     expect(component.realStartDateElementIsOk).toBeFalsy();
   })
 
   it('Should test realEndDateAffectationValidation', () => {
-    const data = { consignmentImpact: { lockedAuthorization: false }, id: 1, idAffectation: 2 }
+    const data = { consignmentImpact: { operativeImpact: false }, id: 1, idAffectation: 2 }
     component.data = [{ consecutive: 1, actualStatus: { value: 'EnEjecucion' }, realStartDate: '01/01/2020', affectations: [{ id: 2, realStartDate: '01/01/2020' }] }]
     component.realEndDateAffectationValidation(data);
     expect(component.realEndDateElementIsOk).toBeTruthy();
   })
 
   it('Should test realEndDateAffectationValidation realEndDateElementIsOk false', () => {
-    const data = { consignmentImpact: { lockedAuthorization: false }, id: 1, idAffectation: 2 }
+    const data = { consignmentImpact: { operativeImpact: false }, id: 1, idAffectation: 2 }
     component.data = [{ consecutive: 1, actualStatus: { value: 'x' }, realStartDate: '01/01/2020', affectations: [{ id: 2, realStartDate: '01/01/2020' }] }]
     component.realEndDateAffectationValidation(data);
     expect(component.realEndDateElementIsOk).toBeFalsy();

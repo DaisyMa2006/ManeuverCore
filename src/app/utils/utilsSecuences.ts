@@ -126,6 +126,20 @@ export default class UtilsSecuences {
     });
   }
 
+  /*Calcula bandera para la columna pre autorizacion de las consignaciones*/
+  calculateFlagPreAuthorization(data) {
+    data.forEach(consignment => {
+      consignment.flagAuthorization = 'Ninguna';
+      if(consignment.flows.length > 0) {
+        if(consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationAll).length == consignment.flows.length) {
+          consignment.flagAuthorization = 'Todas';
+        }else if(consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationSome).length > 0) {
+          consignment.flagAuthorization = 'Algunas';
+        }
+      }
+    });
+  }
+
   /* Consulta si un estado ya está en la lista de estados posibles */
   isNewStatstus(inpuntStatus: string){
     let response = true;
@@ -192,8 +206,6 @@ export default class UtilsSecuences {
   setDataRealtime(dataGrid, index: number, data: any) {   
     dataGrid[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
     dataGrid[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
-    dataGrid[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
-    dataGrid[index].consignmentImpact.hasAuthorization = data.consignmentImpact.hasAuthorization;
     dataGrid[index].consignmentImpact.recele = data.consignmentImpact.recele;
     dataGrid[index].consignmentImpact.hasRECELE = data.consignmentImpact.hasRECELE;
     dataGrid[index].flowConsignmentGroup.id = data.flowConsignmentGroup.id;
@@ -214,6 +226,7 @@ export default class UtilsSecuences {
       }
     }
     this.maneuverSecuence(dataGrid);
+    this.calculateFlagPreAuthorization(dataGrid);
     dataGrid = [...dataGrid];
   }
   /**
@@ -255,6 +268,7 @@ export default class UtilsSecuences {
           });
         }
         this.maneuverSecuence(dataGrid);
+        this.calculateFlagPreAuthorization(dataGrid);
         dataGrid = [...dataGrid];
       }
     });
@@ -288,6 +302,7 @@ export default class UtilsSecuences {
       dataGrid[index].statusChangeObservation = data.statusChangeObservation;
       dataGrid[index].flows = this.updateDataFlowConsignment(dataGrid, index, data.flows);
       this.maneuverSecuence(dataGrid);
+      this.calculateFlagPreAuthorization(dataGrid);
       dataGrid = [...dataGrid];
     }
   }

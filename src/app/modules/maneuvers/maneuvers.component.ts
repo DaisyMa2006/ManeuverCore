@@ -473,6 +473,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const minutes = new Date(timeSecuence).getMinutes();
     if (seconds === 0) {
       this.utilsSecuences.maneuverSecuence(this.data);
+      this.utilsSecuences.calculateFlagPreAuthorization(this.data);
     }
     if (minutes === 0 && seconds === 0) {
       this.getReceleConsignmet();
@@ -1098,6 +1099,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data = this.changeData === true ? this.utilsSecuences.afectationOcult(data, this.date) : data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
+        this.utilsSecuences.calculateFlagPreAuthorization(this.data);
         if (!isNullOrUndefined(this.grid)) {
           this.grid.searchSettings.key = '';        
           this.grid.clearFiltering(); 
@@ -1131,6 +1133,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data = data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
+        this.utilsSecuences.calculateFlagPreAuthorization(this.data);
         this.grid.searchSettings.key = '';
         this.grid.clearFiltering();
         this.results = this.data.length;
@@ -1235,15 +1238,18 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
-  changeAutorizationOrLevelImpact(data: any, type: any) {
+  preAuthorizationFlowsByConsigment() {
+  }
+
+  changeAutorizationOrLevelImpact(data: any) {
     this.dateResult = this.date;
     this.loadingScreenService.startLoading();
-    this.openLockedAuthorization(data, this.data);
-    type == 1 ? this.QuestionThree() : this.QuestionOne();
+    this.openLockedImpact(data, this.data);
+    this.QuestionOne();
     this.updateOperativeLevelImpact();
   }
 
-  openLockedAuthorization(data: any, dataGrid: any) {
+  openLockedImpact(data: any, dataGrid: any) {
     const consignmentSelected = dataGrid.filter((item) => item.id === data.id)[0];
     this.model.Id = data.id;
     this.model.Consecutive = data.consecutive;
@@ -1251,20 +1257,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
     this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
-    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
   }
 
   // Manejo de radiobutton de Impacto Operativo
   QuestionOne() {
     this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpact ? this.consignmentImpact.operativeImpactManually = true : this.consignmentImpact.operativeImpactManually = false;
-  }
-
-  QuestionThree() {
-    this.saveAuthorization = true;
-    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorization ? this.consignmentImpact.lockedAuthorizationManually = true : this.consignmentImpact.lockedAuthorizationManually = false;
   }
 
   // Manejo button Guardar de operativeImpact
@@ -1279,8 +1277,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     updatedData.consignmentId = this.consignmentImpact.consignmentId;
     updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
     updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
-    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
-    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
       updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }

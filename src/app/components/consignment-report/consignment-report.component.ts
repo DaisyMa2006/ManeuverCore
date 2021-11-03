@@ -381,8 +381,6 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     updatedData.consignmentId = this.consignmentImpact.consignmentId;
     updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
     updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
-    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
-    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
       updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }
