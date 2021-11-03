@@ -32,9 +32,10 @@
                 <span><strong>Agente</strong></span><br>
             </div>
             <div class="col-md-1-special"></div>
-            <div class="col-md-1-special paddingCheck">
+            <div class="col-md-1-special">
                 <ejs-tooltip #tooltip content="Seleccionar acciones">
-                    <ejs-checkbox [checked]="checkedAllActions" (change)="selectOrDeselectAllActions($event)"></ejs-checkbox>
+                    <span class="fontSizeButton pointer" (click)="selectOrDeselectAllActions($event)" 
+                        [ngClass]="checkedAllActions ? 'fa color-purple fa-check-square-o' : 'fa color-purple fa-square-o'"></span>
                 </ejs-tooltip>
             </div>
             <div class="col-md-1">
@@ -68,7 +69,6 @@
                             [additionalFieldsArray]="additionalField" [blockComponent]="blockComponent"
                             [hiddenActionFilter]="hiddenActionFilter" [checkValidationTime]="checkValidationTime"
                             [validated]="validated" [typePanel]="typePanel" [allElementsInDb]="allElements"
-                            [classCheckAction]="classCheckAction"
                             (changeStartDate)="valueChangeStartDate($event,i)"
                             (changeElement)="valueChangeElement($event,i)" (onValidateAction)="validateAction($event)"
                             (changeTransition)="valueChangeTransition($event,i)" (onDeleteAction)="deleteAction($event)"
@@ -109,7 +109,7 @@
                 </div>
                 <div class="row f-10 mb-2">
                     <div class="col-xl">
-                        <span class="sio-a-primary f-10" data-toggle="modal" data-target="#elementsModal">
+                        <span class="sio-a-primary f-10 pointer" (click)="showModalElementos()">
                             <img alt="Agregar elemento" [src]="'img/iconos/ic_plus.png' | assetUrl" />Agregar elemento
                         </span>
                     </div>
@@ -139,25 +139,10 @@
         </div>
     </div>
 </div>
-<div class="modal fade bd-example-modal-xl" id="elementsModal" tabindex="-1" role="dialog" data-backdrop="static"
-    data-keyboard="false" aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Agregar elementos</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row m-0 col-12">
-                    <elements [allElementsInDB]='allElements' [elementAsociated]='elements'
-                        (addingElements)='changeAditionalElements($event)'></elements>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<elements #modalElementos [allElementsInDB]='allElements' 
+        [elementAsociated]='elements'
+        (addingElements)='changeAditionalElements($event)'>
+</elements>
 
 <div class="modal" data-toggle="modal" id="verificationNoteModal" tabindex="-1"
     role="dialog" data-backdrop="static" data-keyboard="false" aria-hidden="true">

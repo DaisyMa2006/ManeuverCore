@@ -14,6 +14,7 @@ export default class additionalFieldsUtils {
     action.elementCausingId = null;
     action.espId = null
     action.espName = null
+    action.espElementId = null
     action.fileDocumentNumber = null;
     if(clearCauseOperational){action.causeOperationalId = null; action.newAvailability = null}
     action.causeOrigin = null;
@@ -28,6 +29,7 @@ export default class additionalFieldsUtils {
     action.elementCausingId = null;
     action.espId = null
     action.espName = null
+    action.espElementId = null
     action.causeSuspendedExecutionId = null;
     action.fileDocumentNumber = null;
     if(clearCauseOperational){action.causeOperationalId = null; action.newAvailability = null}
@@ -205,12 +207,14 @@ export default class additionalFieldsUtils {
   }
 
   changePositionCauseField(list) {
-    let position = list.findIndex(item => item[1].toLowerCase() == environment.type_values.cause.toLowerCase());
-    if (position == -1) {
-      return list;
+    if (list.length > 0) {      
+      let position = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == environment.type_values.cause.toLowerCase());
+      if (position == -1) {
+        return list;
+      }
+      let itemDeleted = list.splice(position, 1);
+      list.unshift(itemDeleted[0]);
     }
-    let itemDeleted = list.splice(position, 1);
-    list.unshift(itemDeleted[0]);
     return list;
   }
 

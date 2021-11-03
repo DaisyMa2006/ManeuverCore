@@ -1,11 +1,8 @@
-import { TestBed, async } from '@angular/core/testing';
+import { TestBed, waitForAsync } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
-// import { LoadingScreenComponent } from './components/loading-screen/loading-screen.component';
-import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AssetUrlPipe } from './asset-url.pipe';
-import { TranslateService } from '@ngx-translate/core';
 import { MatrixControllerService } from './db/controller/matrix.controller.service';
 import { TypeValuesService } from './api/services/sio/type-values.service';
 import { LocalStorageService } from './api/services/local-storage.service';
@@ -34,7 +31,7 @@ class TranslateServiceHub{
 }
 
 describe('AppComponent', () => {
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         RouterTestingModule,
@@ -42,11 +39,9 @@ describe('AppComponent', () => {
       ],
       declarations: [
         AppComponent,
-        LoadingScreenComponent,
         AssetUrlPipe
       ],
       providers: [
-        {provide: TranslateService,useClass:TranslateServiceHub},
         {provide: MatrixControllerService,useClass:MatrixControllerServiceMock},
         {provide: TypeValuesService,useClass:TypeValuesServiceMock},     
         {provide: LocalStorageService,useClass:LocalStorageServiceMock},     

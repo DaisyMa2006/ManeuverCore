@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ModalEditTimesComponent } from './modal-edit-times.component';
 import { actionsMock } from '@mocks/actionsMock';
@@ -18,7 +18,7 @@ describe('ModalEditTimesComponent', () => {
   let fixture: ComponentFixture<ModalEditTimesComponent>;
   let actionService: ActionService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         ModalEditTimesComponent 
@@ -65,8 +65,9 @@ describe('ModalEditTimesComponent', () => {
 
   it('should show modal times', () => {
     const action = actionsMock[0];
+    let selectedActions = actionsMock.slice();
     $.fn.modal = () => {}
-    component.showModal(action);
+    component.showModal(action, selectedActions);
     expect(component.action).toEqual(action);
   });
 
@@ -77,6 +78,8 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should delete times when the instruction time is null', () => {
+    component.action = actionsMock.slice()[0];
+    component.restartOnInitDateTimeComponents = () => {}
     component.valueChangeInstructionTime(null);
     expect(component.instructionTime && component.ocurrenceTime && component.confirmationTime).toBeNull();
   });
@@ -102,6 +105,8 @@ describe('ModalEditTimesComponent', () => {
 
   it('should delete times when the occurence time is null', () => {
     component.instructionTimeIsDisable = () => {return true}
+    component.action = actionsMock.slice()[0];
+    component.restartOnInitDateTimeComponents = () => {}
     component.valueChangeOcurrenceTime(null);
     expect(component.instructionTime && component.ocurrenceTime && component.confirmationTime).toBeNull();
   });
@@ -112,6 +117,8 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should delete times when the occurence time is null', () => {
+    component.action = actionsMock.slice()[0];
+    component.restartOnInitDateTimeComponents = () => {}
     component.valueChangeConfirmationTime(null);
     expect(component.confirmationTime).toBeNull();
   });
@@ -128,6 +135,7 @@ describe('ModalEditTimesComponent', () => {
     spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
     component.compareActionTimeChanges = () => {return true}
     $.fn.modal = () => {}
+    component.selectedActions = [actionsMock.slice()[1]];
     component.saveTimeAction();
     expect(actionService.updateFields).toHaveBeenCalled();
   });
@@ -145,6 +153,7 @@ describe('ModalEditTimesComponent', () => {
     component.ocurrenceTime = new Date();
     component.confirmationTime = new Date();
     spyOn(actionService, 'updateFields').and.returnValue(Promise.reject({status: 500}));
+    component.selectedActions = [actionsMock.slice()[1]];
     component.saveTimeAction();
     expect(actionService.updateFields).toHaveBeenCalled();
   });

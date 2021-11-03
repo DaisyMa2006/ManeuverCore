@@ -1,5 +1,5 @@
-<div class="row">
-  <div class="col">
+<div class="row col-md-12 p-0 m-0 py-0.5">
+  <div class="col-md-12">
     <span class="sio-a-primary pull-right pointer sio-a-primary linkModalConventions" style="padding: 6px 0px;" data-toggle="modal"
         data-target="#conventionsActionsModal">
         Detalle de estados
@@ -9,86 +9,94 @@
 <div class="row">
   <div class="col sio-grid-12">
     <ejs-tooltip #tooltip position='TopCenter' target=".circleInGrid">
-      <ejs-grid #gridActionsDashboard  [allowSelection]="true" width="100%" [allowPaging]="false"
-      [allowGrouping]="false" [allowSorting]="true" [dataSource]='actions' (mouseover)='mouseover($event)' rowHeight='30' height='215'>
+      <ejs-grid #gridActionsDashboard  [allowSelection]="true" [allowPaging]="true" [pageSettings]="pageSettings"
+      [allowGrouping]="false" [allowSorting]="true" [sortSettings]='initialSort' [dataSource]='actions' (mouseover)='mouseover($event)' rowHeight='30' height='330'>
           <e-columns>
-              <e-column field='flowConsecutive'  headerText='Maniobra' width='70' [customAttributes]="{class: 'bgColor'}">
-                <ng-template #template let-action>
-                  <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
-                    (action.flow.consignmentGroup != null && action.flow.consignmentGroup != undefined)" class="link pointer" 
-                    routerLink="/maneuvers-edit/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{action.flow.consignmentGroup.groupNumber}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
-                    <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flowConsecutive}}</strong></span>
-                  </a>
-                  <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
-                    (action.flow.consignmentGroup == null || action.flow.consignmentGroup == undefined)" class="link pointer" 
-                    routerLink="/maneuvers-edit/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{'0'}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
-                    <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flowConsecutive}}</strong></span>
-                  </a>
-                  <a *ngIf="action.originPanelId == actionOriginPanelIdEvents" class="link pointer" 
-                    routerLink="/maneuvers-edit/event/dashboard/{{action.flowId}}">
-                    <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flowConsecutive}}</strong></span>
-                  </a>
-                  <a *ngIf="action.originPanelId == actionOriginPanelIdVoltageControl" class="link pointer" href="/voltageControl/voltage/S">
-                    <span id="linkManeuvers" class="sio-a-primary"><strong>Voltaje</strong></span>
-                  </a>
-                </ng-template>
-              </e-column>
-              <e-column field='originPanelDescription'  headerText='Origen' width='70' [customAttributes]="{class: 'bgColor'}"></e-column>
-              <e-column field='elementCompanyShortName'  headerText='Agente' width='70' [customAttributes]="{class: 'bgColor'}"></e-column>
-              <e-column field='statusColor.status'  headerText='Estado' width='70' [customAttributes]="{class: 'bgColor'}">
+            <e-column field='instructionTime'  headerText='Instrucción' width='90'>
+              <ng-template #template let-action>
+                {{action.instructionTime | HHmmssAMPMDmaDme}}
+              </ng-template>
+            </e-column>
+            <e-column field='occurrenceTime'  headerText='Ocurrencia' width='90'>
+              <ng-template #template let-action>
+                {{action.occurrenceTime | HHmmssAMPMDmaDme}}
+              </ng-template>
+            </e-column>
+            <e-column field='confirmationTime'  headerText='Confirmación' width='90'>
+              <ng-template #template let-action>
+                {{action.confirmationTime | HHmmssAMPMDmaDme}}
+              </ng-template>
+            </e-column>
+            <e-column field='actionType.value'  headerText='Acción' width='65'>
+              <ng-template #template let-action>
+                <ejs-tooltip content="{{action.actionType.value}}">
+                  {{action.actionType.value}}
+                </ejs-tooltip>
+              </ng-template>
+            </e-column>
+            <e-column field='elementName'  headerText='Elemento' width='145'>
+              <ng-template #template let-action>
+                <ejs-tooltip content="{{action.elementName}}">
+                  {{action.elementName}}
+                </ejs-tooltip>
+              </ng-template>
+            </e-column>
+              <e-column field='elementCompanyShortName'  headerText='Agente' width='60'></e-column>
+              <e-column field='statusColor.status'  headerText='Estado' width='50' [customAttributes]="{class: 'bgColor'}">
                 <ng-template #template let-action>
                   <div class="circleInGrid" [ngClass]="action.statusColor.status"></div>
                 </ng-template>
               </e-column>
-              <e-column field='elementName'  headerText='Elemento' width='200' [customAttributes]="{class: 'bgColor'}"></e-column>
+              <e-column field='flow.consignmentId'  headerText='Código' width='70' [customAttributes]="{class: 'bgColor'}">
+                <ng-template #template let-action>
+                  <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
+                    (action.flow.consignmentGroup != null && action.flow.consignmentGroup != undefined)" class="link pointer" 
+                    routerLink="/maniobras/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{action.flow.consignmentGroup.groupNumber}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
+                    <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flow.consignmentId}}</strong></span>
+                  </a>
+                  <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
+                    (action.flow.consignmentGroup == null || action.flow.consignmentGroup == undefined)" class="link pointer" 
+                    routerLink="/maniobras/maneuvers/dashboard/{{action.flow.consignmentId}}/{{action.flowId}}/{{'0'}}/{{'A'}}/{{action.flow.startDate | date: 'MM-dd-yyyy'}}">
+                    <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flow.consignmentId}}</strong></span>
+                  </a>
+                  <a *ngIf="action.originPanelId == actionOriginPanelIdEvents" class="link pointer" 
+                    routerLink="/maniobras/event/dashboard/{{action.flowId}}">
+                    <span id="linkManeuvers" class="sio-a-primary"><strong>{{action.flow.consignmentId}}</strong></span>
+                  </a>
+                  <a *ngIf="action.originPanelId == actionOriginPanelIdVoltageControl" class="link pointer" href="/control-voltaje/S">
+                    <span id="linkManeuvers" class="sio-a-primary"><strong>Voltaje</strong></span>
+                  </a>
+                </ng-template>
+              </e-column>
           </e-columns>
-          <ng-template #detailTemplate let-action>
-              <div>
-                <div class="row colDiv">
-                  <div class="col-md-2">
-                    <label>{{action.actionType.value}}</label>
-                  </div>
-                  <div class="col-md-3">
-                    <label>{{action.instructionTime | HHmmssAMPMDmaDme}}</label>
-                  </div>
-                  <div class="col-md-3">
-                    <label>{{action.occurrenceTime | HHmmssAMPMDmaDme}}</label>
-                  </div>
-                  <div class="col-md-3">
-                    <label>{{action.confirmationTime | HHmmssAMPMDmaDme}}</label>
-                  </div>
-                </div>
-              </div>
-          </ng-template>
       </ejs-grid>
     </ejs-tooltip>
   </div>
 </div>
 
-<div class="modal" tabindex="0" id="conventionsActionsModal" tabindex="-1" role="dialog"
-    data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modalHeaderModify">
-                <h1 class="title">Acciones - Convenciones</h1>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span class="colorButtonClose" aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modalBodyModify">
-                <h2 class="subtitle">Estados</h2>
-                <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='conventions'
-                 [allowTextWrap]='true'>
-                  <e-columns>
-                    <e-column field='state' headerText='Estado' width="20"  headerTextAlign="center">
-                      <ng-template #template let-conventions>
-                        <div class="circleInGrid" [ngClass]="conventions.state"></div>
-                      </ng-template>
-                    </e-column>
-                    <e-column field='description' headerText='Descripción' width="50" headerTextAlign="center"></e-column>
-                  </e-columns>
-                </ejs-grid>
-            </div>
-        </div>
+<div class="modal" tabindex="0" id="conventionsActionsModal" tabindex="-1" role="dialog" data-backdrop="static"
+  data-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modalHeaderModify">
+        <h1 class="title">Acciones - Convenciones</h1>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span class="colorButtonClose" aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modalBodyModify">
+        <h2 class="subtitle">Estados</h2>
+        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='conventions' [allowTextWrap]='true'>
+          <e-columns>
+            <e-column field='state' headerText='Estado' width="20" headerTextAlign="center">
+              <ng-template #template let-conventions>
+                <div class="circleInGrid" [ngClass]="conventions.state"></div>
+              </ng-template>
+            </e-column>
+            <e-column field='description' headerText='Descripción' width="50" headerTextAlign="center"></e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
     </div>
+  </div>
 </div>

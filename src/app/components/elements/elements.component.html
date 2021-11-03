@@ -1,28 +1,43 @@
-<div class="row mb-3">
-    <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
-        <ejs-grid #gridElements [dataSource]='allElementsInDB' [allowPaging]="true" [enableHover]="false"
-            [allowSelection]="true" [toolbar]='toolbar' (rowSelecting)='rowSelecting($event)'
-            (actionBegin)=begin($event) [filterSettings]='filterSettings' [allowFiltering]="true"
-            (headerCellInfo)="headerCellInfoDesact($event)" (rowDeselected)="rowDeselected($event)"
-            (actionComplete)="actionComplete($event)" [selectionSettings]='selectionSettings'
-            [pageSettings]="pageSettings" (mouseover)='mouseover($event)'>
-            <e-columns>
-                <e-column type='checkbox' width='50'></e-column>
-                <e-column field='id' headerText='Id' isPrimaryKey='true' width='50' [visible]="false"></e-column>
-                <e-column field='name' headerText='Elementos' width='250'></e-column>
-                <e-column field='typeId' headerText='Tipo elemento' width='100' textAlign="center">
-                    <ng-template #template let-data>
-                        <div class="icono-in-grid">
-                            <span [class]="'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
-                        </div>
-                    </ng-template>
-                </e-column>
-                <e-column field='substations' headerText='Subestación' width='100'></e-column>
-            </e-columns>
-        </ejs-grid>
-    </ejs-tooltip>
-</div>
-<div class="form-buttons text-center">
-    <button type="button" (click)="closeModal()" class="btn sio-btn-secondary" data-dismiss="modal">Cancelar</button>
-    <button type="button" (click)="addElement()" class="btn sio-btn-primary" data-dismiss="modal">Insertar</button>
+<div class="control-section">
+    <ejs-dialog #modalElementos 
+        allowDragging='true'
+        [showCloseIcon]='showCloseIcon'
+        [position]='position' 
+        [visible]='false' 
+        [isModal]='true' 
+        allowDragging='true'>
+        <ng-template #header>
+            <div class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="row mt-3 mx-2">
+                <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
+                    <ejs-grid #gridElements [dataSource]='allElementsInDB' [allowPaging]="true" [enableHover]="false"
+                        [allowSelection]="true" [toolbar]='toolbar' (rowSelecting)='rowSelecting($event)'
+                        (actionBegin)=begin($event) [filterSettings]='filterSettings' [allowFiltering]="true"
+                        (headerCellInfo)="headerCellInfoDesact($event)" (rowDeselected)="rowDeselected($event)"
+                        (actionComplete)="actionComplete($event)" [selectionSettings]='selectionSettings'
+                        [pageSettings]="pageSettings" (mouseover)='mouseover($event)'>
+                        <e-columns>
+                            <e-column type='checkbox' width='50'></e-column>
+                            <e-column field='id' headerText='Id' isPrimaryKey='true' width='50' [visible]="false"></e-column>
+                            <e-column field='name' headerText='Elementos' width='250'></e-column>
+                            <e-column field='typeId' headerText='Tipo elemento' width='100' textAlign="center">
+                                <ng-template #template let-data>
+                                    <div class="icono-in-grid">
+                                        <span [class]="'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
+                                    </div>
+                                </ng-template>
+                            </e-column>
+                            <e-column field='substations' headerText='Subestación' width='100'></e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </ejs-tooltip>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" (click)="closeModal()" class="btn sio-btn-secondary mx-3" data-dismiss="modal">Cancelar</button>
+            <button type="button" (click)="addElement()" class="btn sio-btn-primary" data-dismiss="modal">Insertar</button>
+        </ng-template>
+    </ejs-dialog>
 </div>

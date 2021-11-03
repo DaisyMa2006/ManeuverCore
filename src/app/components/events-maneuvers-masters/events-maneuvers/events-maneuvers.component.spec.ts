@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { GridModule, GridAllModule, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
 import { DatePickerModule, DateTimePickerModule } from '@progress/kendo-angular-dateinputs';
 import { DlDateTimePickerModule } from 'angular-bootstrap-datetimepicker';
@@ -56,7 +56,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       });
     }
   }
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         EventsManeuversComponent,

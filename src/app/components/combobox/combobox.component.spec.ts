@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ComboBox } from '@syncfusion/ej2-dropdowns';
 import { ComboboxComponent } from './combobox.component';
 import { ComboBoxModule, MultiSelectModule } from '@syncfusion/ej2-angular-dropdowns';
@@ -7,7 +7,7 @@ describe('ComboboxComponent', () => {
   let component: ComboboxComponent;
   let fixture: ComponentFixture<ComboboxComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ComboboxComponent ], 
       imports: [ComboBoxModule]

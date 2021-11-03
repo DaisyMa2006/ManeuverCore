@@ -30,9 +30,9 @@ const NUMBER_OF_ELEMENTS_GRID = 10;
 export class LockedEditComponent implements OnInit {
   @Input() actions: Array<ActionsModel> = [];
   @Input() elements;
-  @ViewChild('calendarStartDate', {static: false}) public dateFromDateTime: DatetimeComponent;
-  @ViewChild('calendarEndDate', {static: false}) public dateToDateTime: DatetimeComponent;
-  @ViewChild('lockedGrid', {static: false}) public grid: GridComponent;
+  @ViewChild('calendarStartDate') public dateFromDateTime: DatetimeComponent;
+  @ViewChild('calendarEndDate') public dateToDateTime: DatetimeComponent;
+  @ViewChild('lockedGrid') public grid: GridComponent;
   private editUtils: any;
   private utils: any;
   index

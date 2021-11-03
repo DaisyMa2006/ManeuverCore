@@ -69,7 +69,7 @@
         </div>
         <div class="colSm2 page-option" *ngIf="typePanel != 'typicalsFlows'"
           [ngClass]="[validated.MANEUVER_HABILITAR_TIEMPOS ? '' : ('disabled-class'), isCreatedStatus == false && hiddenButtonEditCancel ? 'traslateDivs' : '']">
-          <ejs-checkbox label="Habilitar tiempos" (change)="changeValidationTime($event)"> </ejs-checkbox>
+          <ejs-checkbox label="Habilitar tiempos" [checked]='checkValidationTime' (change)="changeValidationTime($event)"> </ejs-checkbox>
         </div>
         <div class="colSm2" *ngIf="typePanel != 'typicalsFlows'"
           [ngClass]="[validated.MANEUVER_OCULTAR_MOSTRAR_ACCIONES ? '' : ('disabled-class'), isCreatedStatus == false && hiddenButtonEditCancel ? 'traslateDivs' : '']">
@@ -84,7 +84,7 @@
           [ngClass]="isCreatedStatus ? '' : (!isEditing && !validated.MANEUVER_MANIPULAR_ELEMENTOS_ASOCIADOS || (typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA) ? 'disabled-class': '')">
           <span (click)="hideShowElements()" class="text-right float-right f-12 d-flex">
             <span><em class="sio-icon ico-documento" style="font-size: 19px;"></em></span>
-            <span class="sio-a-primary">Ver elementos</span>
+            <span class="sio-a-primary pointer">Ver elementos</span>
           </span>
         </div>
       </div>

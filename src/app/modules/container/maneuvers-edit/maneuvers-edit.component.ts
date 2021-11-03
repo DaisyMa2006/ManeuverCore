@@ -118,12 +118,12 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   idsLockedActions: Array<any> = [];
   links: Array<any> = [];
   sendDataStatusInEdit: { typeStatus: any[]; statusTypeId: string; };
-  @ViewChild(SectionTimesComponent, { static: false }) $sectionTimes: SectionTimesComponent;
-  @ViewChild(DraggableEditComponent, { static: false }) $draggableEdit: DraggableEditComponent;
-  @ViewChild(CloneManeuverComponent, { static: false }) $cloneManeuver: CloneManeuverComponent;
-  @ViewChild(ModalActionsOperativesComponent, { static: false }) $createActionsOperativesModal: ModalActionsOperativesComponent;
-  @ViewChild(ModalValidateActionComponent, { static: false }) modalValidateLinks: ModalValidateActionComponent;
-  @ViewChild(ConsignmentSummaryComponent, { static: false }) $consignmentSummary: ConsignmentSummaryComponent;
+  @ViewChild(SectionTimesComponent) $sectionTimes: SectionTimesComponent;
+  @ViewChild(DraggableEditComponent) $draggableEdit: DraggableEditComponent;
+  @ViewChild(CloneManeuverComponent) $cloneManeuver: CloneManeuverComponent;
+  @ViewChild(ModalActionsOperativesComponent) $createActionsOperativesModal: ModalActionsOperativesComponent;
+  @ViewChild(ModalValidateActionComponent) modalValidateLinks: ModalValidateActionComponent;
+  @ViewChild(ConsignmentSummaryComponent) $consignmentSummary: ConsignmentSummaryComponent;
 
   eventSubscription: any;
 
@@ -355,7 +355,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   getUser() {
-    const user = this.auth.user();
+    const user = this.auth.user() as any;
     this.user.name = user.name;
     this.user.company = user.companies.length > 0 ? user.companies[0].nombre : 'No registra';
   }
@@ -1226,7 +1226,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.sioAlertService.alert(alertquestion).then(result => {
         if (result.value) {
           if (!isNullOrUndefined(url)) {
-            this.router.navigateByUrl("/consignment-report", { state: url });
+            this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
           }
           else
             this.redirectLink(url);
@@ -1234,7 +1234,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       })
     } else {
       if (!isNullOrUndefined(url)) {
-        this.router.navigateByUrl("/consignment-report", { state: url });
+        this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
       }
       else
         this.redirectLink(url);
@@ -1334,16 +1334,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   redirectLink(url?) {
     if (isNullOrUndefined(url)) {
       if (this.typePanel == 'maneuvers' && this.panelDash == null) {
-        this.router.navigate(['/maneuvers']);
+        this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
       }
       if (this.typePanel == 'event' && this.panelDash == null) {
-        this.router.navigate(['/events-panel']);
+        this.router.navigate(['/maniobras/eventos']);
       }
       if (this.panelDash == 'dashboard') {
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/maniobras/dashboard']);
       }
       if (this.typePanel == 'typicalsFlows' && this.panelDash == null) {
-        this.router.navigate(['/typical-flows']);
+        this.router.navigate(['/maniobras/tipicas']);
       }
     }
   }

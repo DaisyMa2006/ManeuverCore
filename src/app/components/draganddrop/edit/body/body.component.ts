@@ -52,7 +52,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() checkValidationTime: boolean;
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
-  @Input() classCheckAction: string;
   @Input() index: number;
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
@@ -71,9 +70,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() updateCneZone = new EventEmitter();
   @Output() selectedOnAction = new EventEmitter();
   @Output() onEditAction = new EventEmitter();
-  @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
-  @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
-  @ViewChild('transitions', {static: false}) $comboboxTransitions: ComboboxComponent;
+  @ViewChild(AdditionalFieldsEditComponent) $additionalFieldsEdit: AdditionalFieldsEditComponent;
+  @ViewChild(DraggableFooterErrorsEditComponent) $error: DraggableFooterErrorsEditComponent;
+  @ViewChild('transitions') $comboboxTransitions: ComboboxComponent;
+  
   utilities = new Utilities();
   editUtils
   utils;
@@ -595,7 +595,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.updateCneZone.emit(action);
   }
 
-  selectOrDeselectAction() {
+  /* istanbul ignore next */
+  selectOrDeselectAction(e) {
+    e.preventDefault();
     this.selectedOnAction.emit(this.action);
   }
 

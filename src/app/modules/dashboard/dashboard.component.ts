@@ -14,20 +14,21 @@ import { ReceleDashboardComponent } from 'src/app/components/dashboard/recele-da
 })
 export class DashboardComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('pager', {static: false}) public pager: PagerComponent;
-  @ViewChild(ManeuversDashboardComponent, {static: false}) maneuversDashboardComponent: ManeuversDashboardComponent;
-  @ViewChild(ActionsDashboardComponent, {static: false}) actionsDashboardComponent: ActionsDashboardComponent;
-  @ViewChild(ReceleDashboardComponent, {static: false}) receleDashboardComponent: ReceleDashboardComponent;
+  @ViewChild('pager') public pager: PagerComponent;
+  @ViewChild(ManeuversDashboardComponent) maneuversDashboardComponent: ManeuversDashboardComponent;
+  @ViewChild(ActionsDashboardComponent) actionsDashboardComponent: ActionsDashboardComponent;
+  @ViewChild(ReceleDashboardComponent) receleDashboardComponent: ReceleDashboardComponent;
   flowsForDay: Array<FlowModel> = [];
   flowsForDayView;
   maneuversCollapsed: boolean = false;
   receleCollapsed: boolean = false;
   actionCollapsed: boolean = false;
-  pageSize = 5;
+  pageSize = 10;
   currentPage = 1;
   pageCount = 5;
   startPage = 0;
   pageNumber = 0;
+  showListView: boolean = false;
   constructor(
     private signalRService: SignalRService,
   ) {}
@@ -85,5 +86,9 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       this.startPage = (args.currentPage - 1) * this.pageSize;
       this.flowsForDayView = this.flowsForDay.slice(this.startPage, this.startPage + this.pageSize);
     }
+  }
+
+  definedShowComponent(event){
+    this.showListView = event;
   }
 }

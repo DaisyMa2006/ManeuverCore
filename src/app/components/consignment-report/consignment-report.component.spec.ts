@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ConsignmentReportComponent } from './consignment-report.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -18,6 +18,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { DatePipe } from '@angular/common';
 import { SignalRService } from 'src/app/events/signalr.service';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -26,7 +27,7 @@ describe('ConsignmentReportComponent', () => {
   let dataConsignametFlows = new ConsignamentsMocks();
   let router: Router;
   let maneuversService: ManeuversService;
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         ConsignmentReportComponent,
@@ -42,7 +43,7 @@ describe('ConsignmentReportComponent', () => {
       ],
       providers: [
         ManeuversService,
-        AuthenticationService,
+        { provide: AuthenticationService, useClass: AuthenticationMock },
         DatePipe,
         SignalRService,
         SignalrRecelePI,

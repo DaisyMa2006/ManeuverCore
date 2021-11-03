@@ -38,8 +38,8 @@ export class TypicalComponent implements OnInit {
   @Output() addTypicalElement = new EventEmitter();
   @Output() disabledButtonSaveAddIndex = new EventEmitter();
 
-  @ViewChild('grid', {static: false}) public grid: GridComponent;
-  @ViewChild('closeTypicalsModal', {static: false}) closeTypicalsModal: ElementRef;
+  @ViewChild('grid') public grid: GridComponent;
+  @ViewChild('closeTypicalsModal') closeTypicalsModal: ElementRef;
   validate: boolean = true;
   public dataMessage = {
     "message": '',

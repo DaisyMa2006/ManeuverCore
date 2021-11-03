@@ -33,7 +33,6 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Input() checkValidationTime: boolean;
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
-  @Input() classCheckAction: string;
   @Output() actionLocked = new EventEmitter();
   @Output() changeStartDate = new EventEmitter();
   @Output() changeElement = new EventEmitter();
@@ -57,7 +56,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Output() updateCneZone = new EventEmitter();
   @Output() selectedOnAction = new EventEmitter();
 
-  @ViewChild(DraggableContentBodyEditComponent, {static: false}) $body: DraggableContentBodyEditComponent;
+  @ViewChild(DraggableContentBodyEditComponent) $body: DraggableContentBodyEditComponent;
 
   date = new Date();
   utils

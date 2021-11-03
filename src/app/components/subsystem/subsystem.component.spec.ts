@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { SubsystemComponent } from './subsystem.component';
 import { HttpModule } from '@angular/http';
@@ -18,7 +18,7 @@ describe('SubsystemComponent', () => {
   let elementsService: ElementsService;
   let fixture: ComponentFixture<SubsystemComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ SubsystemComponent ],
       schemas: [

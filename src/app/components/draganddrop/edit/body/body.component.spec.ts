@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DraggableContentBodyEditComponent } from './body.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -37,7 +37,7 @@ describe('BodyComponent', () => {
   let elementsService: ElementsService;
   let service: AuthenticationService;
   let sioAlertService: SioAlertService;
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DraggableContentBodyEditComponent,
@@ -695,12 +695,6 @@ describe('BodyComponent', () => {
     spyOn(component.updateCneZone, 'emit');
     component.updateCneZoneEvent(action);
     expect(component.updateCneZone.emit).toHaveBeenCalled();
-  });
-
-  it('should select one action', () => {
-    spyOn(component.selectedOnAction, 'emit');
-    component.selectOrDeselectAction();
-    expect(component.selectedOnAction.emit);
   });
 
   it('should emit data when edit action with company', () => {

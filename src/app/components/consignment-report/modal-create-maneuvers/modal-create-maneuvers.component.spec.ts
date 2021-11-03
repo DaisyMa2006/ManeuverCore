@@ -1,6 +1,6 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
@@ -13,7 +13,7 @@ describe('ModalCreateManeuversComponent', () => {
   let fixture: ComponentFixture<ModalCreateManeuversComponent>;
   let consignmentsMocks = new ConsignamentsMocks();
   let flowService: FlowService;
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         ModalCreateManeuversComponent 

@@ -151,10 +151,19 @@ div.col{
     max-width: 1%;
 }
 .col-md-6-special {
+    flex: 0 0 45%;
+    max-width: 47%;
+    margin-right: 2%;
+}
+
+.fontWeight {
+    font-weight: bold;
+}
+/* .col-md-6-special {
     flex: 0 0 47%;
     max-width: 47%;
     margin-right: 33px;
-}
+} */
 .col-md-2-special {
     flex: 0 0 16.666667%;
     max-width: 14.666667%;
@@ -176,7 +185,7 @@ div.col{
     padding-top: 3px;
 }
 
-@media screen and (max-width: 1680px) {
+/* @media screen and (max-width: 1680px) {
     .paddingCkeckActionShortScreen {
         padding-left: 11px;
     }
@@ -186,4 +195,13 @@ div.col{
     .paddingCkeckActionLongScreen {
         padding-left: 11px;
     }
+} */
+
+.fontSizeButton {
+    font-size: 22px;
+}
+
+.paddingCheck {
+    cursor: pointer;
+    padding-left: 6px;
 }

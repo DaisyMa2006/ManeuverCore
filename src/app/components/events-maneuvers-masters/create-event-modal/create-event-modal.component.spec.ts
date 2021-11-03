@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { CreateEventModalComponent } from './create-event-modal.component';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { environment } from 'src/environments/environment';
@@ -14,9 +14,10 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { UserServiceEvent } from 'src/app/events/user.service.Event';
 import { UserModel } from 'src/app/model/user.model';
+import { AuthenticationService } from '@auth/authentication.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -26,15 +27,18 @@ describe('CreateEventModalComponent', () => {
   let fixture: ComponentFixture<CreateEventModalComponent>;
   let eventsService: EventsService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [CreateEventModalComponent],
       schemas: [NO_ERRORS_SCHEMA],
       imports:[HttpModule, 
         HttpClientTestingModule,
         RouterTestingModule],
-      providers:[EventManeuverServiceEvent, AuthenticationService, UserServiceEvent, 
-     { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+      providers: [
+        EventManeuverServiceEvent,
+        UserServiceEvent,
+      { provide: AuthenticationService, useClass: AuthenticationMock },
+      { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
     })
       .compileComponents();
@@ -93,6 +97,7 @@ describe('CreateEventModalComponent', () => {
     component.setAllCombobox(eventAllDataMock);
     expect(component.typeCombo.defaultValue).toEqual('Reporte DNA')
     expect(component.elementsCombo.defaultValue).toEqual('ABONADO PUNTO A PUNTO XM  EBSA SOGAMOSO')
+   // expect(component.canoCombo.defaultValue).toEqual('No');
     // expect(component.canoCombo.defaultValue).toEqual('No');
     expect(component.classificationCombo.defaultValue).toEqual('FREC - Eventos con variación de frecuencia por fuera de rango')
     expect(component.categoryCombo.defaultValue).toEqual('Equipos, accesorios e instalaciones de potencia')
@@ -125,6 +130,7 @@ describe('CreateEventModalComponent', () => {
       itemData: null,
       isInteracted: true
     }
+    //component.canoCombo.clean = () => {}
     // component.canoCombo.clean = () => {}
     component.onChangeElement(element)
     expect(component.event.elementId).toBeNull();
@@ -464,6 +470,14 @@ describe('CreateEventModalComponent', () => {
     expect(component.event.date).toEqual('2020-12-09T17:53:00')
   })
 
+  /*it('Should set canoCombo si', () => {
+    component.setComboPrivateProperty = () => {}
+    component.classificationList =  classificationListMock;
+    component.detailedCauses = detailedCausesMock;
+    eventAllDataMock.cano = true;
+    component.setAllCombobox(eventAllDataMock);
+    expect(component.canoCombo.defaultValue).toEqual('Si')
+  })*/
 
 
   it('Should set classification null', () => {
