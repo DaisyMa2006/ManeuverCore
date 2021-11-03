@@ -18,9 +18,7 @@ import { RouterLink } from '@angular/router';
     templateUrl: './modal-open-affectations.component.html',
     styleUrls: ['./modal-open-affectations.component.css']
   })
-  export class OpenAffectationsComponent implements OnInit{
-    @Input() agentList;   
-    @Input() loginAgent;
+  export class OpenAffectationsComponent implements OnInit{   
     @Output() openAffectationEmit = new EventEmitter();
 
     /*Define propiedades en modal */
