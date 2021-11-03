@@ -989,7 +989,7 @@
     </div>
 </div>
 <!-- Modal Afectaciones abiertas -->
-<modal-open-affectations [agentList]="agents" [loginAgent]="loginAgent" (openAffectationEmit)='openAffectationEmit($event)'></modal-open-affectations>
+<modal-open-affectations (openAffectationEmit)='openAffectationEmit($event)'></modal-open-affectations>
 <!-- Notificaciones -->
 <div class="control-section">
     <ejs-dialog #modalNotification [buttons]='aceptButtons' [header]='tittleNotification' [height]='heightModal'
