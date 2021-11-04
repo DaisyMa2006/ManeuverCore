@@ -58,11 +58,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     @ViewChild('endRealDateElementModal') public endRealDateElementModal: DialogComponent;
     @ViewChild('startRealDateModal') public startRealDateModal: DialogComponent;
     @ViewChild('endRealDateModal') public endRealDateModal: DialogComponent;
-    public widthModalCopyConsigment = '35%';
+    public heinghModalConsigment = '30%';
+    public widthModalConsigment = '32%';
+    public widthModalAffConsigment = '40%';
     public animationSettingsCopyConsigments = { effect: 'None' };
     public showCloseIconCopyConsigment = true;
     public position: object = { X: 'center', Y: 'top' };
-    public isModalCopyConsigment: boolean = true;
+    public isModalConsigment: boolean = true;
     public titleModal = 'Cambio de horario';
   // Propiedades del modal de notificación
   // Activa modal de notificación de error
@@ -149,6 +151,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   dateRealTime;
   filterSettings: any;
   model: ConsignacionesModel;
+  updateConsignaciones = new Array<ConsignacionesModel> ();
   consigmentsFilter: ConsignmentFilterModel = new ConsignmentFilterModel();
   filterByConsigments: ConsignmentFilterModel = new ConsignmentFilterModel();
   affectations: AffectationModel;
@@ -203,6 +206,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   activeCombo: boolean = false;
   changeData: boolean = true;
   cleanDate: boolean = false;
+  isReplicate: boolean = false;
   flagColor;
   dataGridReport: Array<any> = [];
   flow = new FlowModel();
@@ -234,6 +238,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   updateDateService: any;
   saveAuthorization: boolean;
   dateRealConsult: string;
+  affectationsUpdate = [];
+  updatedDataAffectations = [];
 
   constructor(
     private formBuider: FormBuilder,
@@ -534,7 +540,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   openCalendarStartRealDate(data: any) {
     this.loadingScreenService.startLoading();
-    this.datesStartAffectation = this.datesEndAffectation = [];
+    this.clearForm();
+     this.affectationsUpdate = this.datesStartAffectation = this.datesEndAffectation = [];
+    this.affectationsUpdate = data.affectations;
     this.disabledButtonSaveModalDates = false;
     const index = this.data.findIndex(item => item.consecutive == data.consecutive);
     //modal date real init consignament
@@ -565,8 +573,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   openCalendarStartRealDateElement(data: any) {
+    this.affectationsUpdate = [];
     this.loadingScreenService.startLoading();
+    this.clearForm();
     const index = this.data.findIndex(item => item.consecutive == data.id);
+    this.affectationsUpdate = this.data[index].affectations;
     const indexAfect = this.data[index].affectations.findIndex(item => item.id == data.idAffectation);
     this.disabledButtonSaveModalDates = false;
     //data consignament
@@ -598,7 +609,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   openCalendarEndRealDate(data: any) {
     this.loadingScreenService.startLoading();
-    this.datesStartAffectation = this.datesEndAffectation = [];
+    this.clearForm();
+    this.affectationsUpdate = this.datesStartAffectation = this.datesEndAffectation = [];
+    this.affectationsUpdate = data.affectations;
     const index = this.data.findIndex(item => item.consecutive == data.consecutive);
     this.disabledButtonSaveModalDates = false;
     //load modal date real end
@@ -629,10 +642,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   openCalendarEndRealDateElement(data: any) {
     this.loadingScreenService.startLoading();
+    this.clearForm();
     const index = this.data.findIndex(item => item.consecutive == data.id);
     const indexAfect = this.data[index].affectations.findIndex(item => item.id == data.idAffectation);
     const element = this.data.filter(consignment => consignment.id === this.data[index].affectations[indexAfect].consignmentId)[0].affectations;
     const RealStartDate = element.filter(elementItem => elementItem.id === this.data[index].affectations[indexAfect].id)[0].realStartDate;
+    this.affectationsUpdate = this.data[index].affectations;
     this.disabledButtonSaveModalDates = false;
     //load modal
     this.realEndDateElementIsOk = !(isNullOrUndefined(RealStartDate));
@@ -678,6 +693,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   openActualStatus(data: any) {
     this.loadingScreenService.startLoading();
+    this.clearForm();
     this.model.ActualStatusId = data.actualStatusId;
     this.model.CauseRealStartDateChangeId = data.causeStatusChangeId;
     this.model.ActualStatus = data.actualStatus;
@@ -874,10 +890,67 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     if (this.showAlert === false && this.showAlert1 === false && this.showAlertdelete1 === false
       && this.showAlert2 === false && this.showAlert3 === false) {
-      this.saveChangeConsignment(updatedData);
+        this.saveChangeConsignment(updatedData);
+        this.callServiceUpdateAdffectations(updatedData, 'updateDateInit');
       this.showAlertdelete = false;
       this.showAlertdelete2 = false;
     }
+  }
+
+  callServiceUpdateAdffectations(updatedData, originUpdate){
+    this.loadingScreenService.startLoading();
+    if(this.isReplicate){
+      let mapObjectUpdateDefault = {
+        ConsignmentId: !isNullOrUndefined(updatedData.Id) ? updatedData.Id : updatedData.consignmentId,
+        ScheduledtDate: !isNullOrUndefined(this.model.ScheduledStartDate) && isNullOrUndefined(this.affectations.ScheduledStartDate) ? this.model.ScheduledStartDate : this.affectations.ScheduledStartDate,
+        RealDate: !isNullOrUndefined(updatedData.RealStartDate) ? updatedData.RealStartDate : updatedData.RealEndDate,
+        CauseRealStartDateChangeId: isNullOrUndefined(updatedData.CauseRealStartDateChangeId) ? environment.defaultCauseAffectation : updatedData.CauseRealStartDateChangeId,
+        CauseRealEndDateChangeId: isNullOrUndefined(updatedData.CauseRealEndDateChangeId) ? environment.defaultCauseAffectation : updatedData.CauseRealEndDateChangeId,
+      };
+      let updatedDataAffectations = new Array<AffectationModel>();
+      switch (originUpdate) {
+        case 'updateDateInit':
+          this.affectationsUpdate.forEach(aff =>{
+            const updatedDataTemp = new AffectationModel();
+            if((aff.scheduledStartDate == mapObjectUpdateDefault.ScheduledtDate) && isNullOrUndefined(aff.realStartDate)){
+              updatedDataTemp.id = aff.id;
+              updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+              updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
+              updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
+              updatedDataAffectations.push(updatedDataTemp);
+            }
+          });
+          break;
+        case 'updateDateEnd':
+            this.affectationsUpdate.forEach(aff =>{
+              const updatedDataTemp = new AffectationModel();
+              if((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledtDate) && isNullOrUndefined(aff.RealEndDate)){
+                updatedDataTemp.id = aff.id;
+                updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+                updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
+                updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
+                updatedDataAffectations.push(updatedDataTemp);
+              }
+            });
+            break;
+        default:
+          break;
+      }
+      updatedDataAffectations.forEach((elementAff, index) => {
+        this.saveChangeAffectation(elementAff);
+        if(updatedDataAffectations.length == (index + 1)){
+          this.hideModals();
+          setTimeout(() => { this.loadingScreenService.stopLoading();}, 2000);
+          this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Las afectaciones han sido actualizadas'));
+        }
+      });
+    }else{
+      this.saveChangeAffectation(updatedData);
+      this.hideModals();
+      setTimeout(() => { this.loadingScreenService.stopLoading();}, 1000);
+      this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Afectación: ' + updatedData.id + ' actualizada'));
+    }
+    this.clearForm();
   }
 
   updateRealEndDate() {
@@ -909,6 +982,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     updatedData.CauseRealEndDateChangeId = this.model.CauseRealEndDateChangeId;
     if (this.showAlert === false && this.showAlert1 === false && this.validateConsignmentForChangeState(updatedData)) {
       this.saveChangeConsignment(updatedData);
+      this.callServiceUpdateAdffectations(updatedData, 'updateDateInit');
       this.showAlertdelete = false;
       this.showAlertdelete1 = false;
     }
@@ -941,8 +1015,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.loadingScreenService.startLoading();
     this.maneuversService.updateFields(consigmentData, new Date(this.date).toISOString())
       .then(() => {
-        this.loadingScreenService.stopLoading();
         this.hideModals();
+        if(!this.isReplicate)
+          this.loadingScreenService.stopLoading();
         let message = 'Consignación: ' + consigmentData.Consecutive + ' actualizada.';
         let typeMessage = 'success';
         this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
@@ -976,7 +1051,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       }
       if (this.showAlert === false && this.showAlert1 === false && this.showAlert2 === false && this.showAlert3 === false
         && this.showAlertdelete1 === false && this.showAlert4 === false) {
-        this.saveChangeAffectation(updatedData);
+        this.callServiceUpdateAdffectations(updatedData, 'updateDateInit');
         this.showAlertdelete = false;
         this.showAlertdelete1 = false;
         this.affectations.removeRealStartDate = undefined;
@@ -998,7 +1073,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.CauseRealEndDateChangeId = null;
       }
       if (this.showAlert === false && this.showAlert1 === false && this.showAlertdelete1 === false) {
-        this.saveChangeAffectation(updatedData);
+        this.callServiceUpdateAdffectations(updatedData, 'updateDateEnd');
         this.showAlertdelete = false;
         this.showAlert3 = false;
         this.affectations.removeRealEndDate = undefined;
@@ -1007,21 +1082,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
   // actualiza la data en grid de afectaciones
   saveChangeAffectation(affectationData: AffectationModel) {
-    this.loadingScreenService.startLoading();
     this.maneuversService.updateAffectation(affectationData)
-      .then(() => {
+      .then(() => { })
+      .catch(() => {
         this.loadingScreenService.stopLoading();
-        this.hideModals()
-        let message = 'Afectacion: ' + affectationData.id + ' actualizada';
-        let typeMessage = 'success';
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
-      })
-      .catch((response) => {
-        this.loadingScreenService.stopLoading();
-        this.hideModals()
-        let message = 'Se ha producido un error al guardar la afectación. ' + affectationData.id;
-        let typeMessage = 'error';
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser('Se ha producido un error al guardar la afectación. ' + affectationData.id));
       });
   }
   //Se permitirá borrar la fecha inicial real de la consignación solo si no existe registro de fecha final real para la consignación y además 
@@ -1370,6 +1435,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       = this.levelImpactValue
       = this.realStartDate
       = '';
+    this.model = new ConsignacionesModel();
+    this.affectations = new AffectationModel();
     this.showAlert = false;
     this.showAlert1 = false;
     this.showAlert2 = false;
@@ -1380,6 +1447,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.showAlertdelete2 = false;
     this.affectations.removeRealEndDate = undefined;
     this.affectations.removeRealStartDate = undefined;
+    this.isReplicate = false;
   }
 
   exportQueryToExcel() {
@@ -1875,6 +1943,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar la consignación " + updatedData.consignmentId));
           this.loadingScreenService.stopLoading();
         });
+    }
+
+    changeReplicate(){
+      this.isReplicate = !this.isReplicate;
     }
 
 }

@@ -529,6 +529,7 @@ export const environment = {
   },
 
   defaultCauseConsingment: 'RelAgente',
+  defaultCauseAffectation: 'Cau0163',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',

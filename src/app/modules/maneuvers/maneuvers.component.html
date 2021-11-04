@@ -519,9 +519,9 @@
 </ng-template>
 
 <!-- Modal de fecha inicial de consignaciones -->
-<ejs-dialog #startRealDateModal allowDragging='true' [width]='widthModalCopyConsigment'
+<ejs-dialog #startRealDateModal allowDragging='true' [width]='widthModalConsigment'
     [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
-    [position]='position' [visible]='false' [isModal]='true'>
+    [position]='position' [visible]='false' [isModal]='isModalConsigment'>
     <ng-template #header>
         <div class="e-dlg-header">{{titleModal}}</div>
     </ng-template>
@@ -595,6 +595,14 @@
                     </div>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                </div>
+                <div class="clo-md 10">
+                    Replicar
+                </div>
+            </div>
         </div>
     </ng-template>
     <ng-template #footerTemplate>
@@ -605,10 +613,88 @@
     </ng-template>
 </ejs-dialog>
 
-<!-- Modal de fecha inicial de afectaciones -->
-<ejs-dialog #startRealDateElementModal allowDragging='true' [width]='widthModalCopyConsigment'
+<!-- Modal de fecha final de consignaciones -->
+<ejs-dialog #endRealDateModal allowDragging='true' [width]='widthModalConsigment'
     [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
-    [position]='position' [visible]='false' [isModal]='true'>
+    [position]='position' [visible]='false' [isModal]='isModalConsigment'>
+    <ng-template #header>
+        <div class="e-dlg-header">{{titleModal}}</div>
+    </ng-template>
+    <ng-template #content>
+        <div class="dialogContent modal-docs">
+            <div class="row">
+                <div class="col-sm-12 p-2">
+                    <label class="title mb-1">
+                        Fecha de fin
+                        <span class="sio-required">*</span>
+                    </label>
+                    <div class="d-block">
+                        <div class="d-flex bd-highlight">
+                            <div class="px-0 bd-highlight" *ngIf='flagColor != undefined'>
+                                <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                    [ngClass]="'color-'+flagColor"></em>
+                            </div>
+                            <div class="flex-shrink-1 w-100">
+                                <datetime id="realEndDate" (valueChange)='changeEndRealDate($event)'
+                                    [date]='realEndDateConsignmentValue'>
+                                </datetime>
+                            </div>
+                            <div class="flex-shrink-1 m-auto" *ngIf="cleanDate">
+                                <em class="sio-icon ico-limpiar pointer" (click)="deleteRealEndDate()"
+                                    *ngIf="cleanDate"></em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div *ngIf="showAlertdelete">
+                        <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
+                            La fecha final real será eliminada.
+                        </div>
+                    </div>
+                    <div *ngIf="showAlertdelete1">
+                        <div class="alert alert-danger" role="alert" ng-value="realStartDateConsignmentValue">
+                            La fecha real final ya está en null.
+                        </div>
+                    </div>
+                    <div *ngIf="showAlert">
+                        <div class="alert alert-danger" ng-value="realEndDateConsignmentValue">
+                            La fecha ingresada debe ser mayor o igual a la fecha de inicio real de
+                            la consignación.
+                        </div>
+                    </div>
+                    <div *ngIf="showAlert1">
+                        <div class="alert alert-danger" ng-value="realEndDateConsignmentValue">
+                            La fecha ingresada debe ser mayor o igual a la fecha final real de
+                            la afectación.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                </div>
+                <div class="clo-md 10">
+                    Replicar
+                </div>
+            </div>
+        </div>
+    </ng-template>
+    <ng-template #footerTemplate>
+        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
+            data-dismiss="modal">Cerrar</button>
+        <button type="button" (click)="updateRealEndDate()" class="btn sio-btn-primary"
+            [disabled]="disabledButtonSaveModalDates || model.CauseRealEndDateChangeId == ''">Guardar</button>
+    </ng-template>
+</ejs-dialog>
+
+<!-- Modal de fecha inicial de afectaciones -->
+<ejs-dialog #startRealDateElementModal allowDragging='true' [width]='widthModalAffConsigment'
+    [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
+    [position]='position' [visible]='false' [isModal]='isModalConsigment' >
     <ng-template #header>
         <div class="e-dlg-header">{{titleModal}}</div>
     </ng-template>
@@ -696,6 +782,14 @@
                     </div>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                </div>
+                <div class="clo-md 10">
+                    Replicar
+                </div>
+            </div>
         </div>
     </ng-template>
     <ng-template #footerTemplate>
@@ -706,80 +800,10 @@
     </ng-template>
 </ejs-dialog>
 
-<!-- Modal de fecha final de consignaciones -->
-<ejs-dialog #endRealDateModal allowDragging='true' [width]='widthModalCopyConsigment'
-    [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
-    [position]='position' [visible]='false' [isModal]='true'>
-    <ng-template #header>
-        <div class="e-dlg-header">{{titleModal}}</div>
-    </ng-template>
-    <ng-template #content>
-        <div class="dialogContent modal-docs">
-            <div class="row">
-                <div class="col-sm-12 p-2">
-                    <label class="title mb-1">
-                        Fecha de fin
-                        <span class="sio-required">*</span>
-                    </label>
-                    <div class="d-block">
-                        <div class="d-flex bd-highlight">
-                            <div class="px-0 bd-highlight" *ngIf='flagColor != undefined'>
-                                <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                    [ngClass]="'color-'+flagColor"></em>
-                            </div>
-                            <div class="flex-shrink-1 w-100">
-                                <datetime id="realEndDate" (valueChange)='changeEndRealDate($event)'
-                                    [date]='realEndDateConsignmentValue'>
-                                </datetime>
-                            </div>
-                            <div class="flex-shrink-1 m-auto" *ngIf="cleanDate">
-                                <em class="sio-icon ico-limpiar pointer" (click)="deleteRealEndDate()"
-                                    *ngIf="cleanDate"></em>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-12">
-                    <div *ngIf="showAlertdelete">
-                        <div class="alert alert-success" role="alert" ng-value="realStartDateConsignmentValue">
-                            La fecha final real será eliminada.
-                        </div>
-                    </div>
-                    <div *ngIf="showAlertdelete1">
-                        <div class="alert alert-danger" role="alert" ng-value="realStartDateConsignmentValue">
-                            La fecha real final ya está en null.
-                        </div>
-                    </div>
-                    <div *ngIf="showAlert">
-                        <div class="alert alert-danger" ng-value="realEndDateConsignmentValue">
-                            La fecha ingresada debe ser mayor o igual a la fecha de inicio real de
-                            la consignación.
-                        </div>
-                    </div>
-                    <div *ngIf="showAlert1">
-                        <div class="alert alert-danger" ng-value="realEndDateConsignmentValue">
-                            La fecha ingresada debe ser mayor o igual a la fecha final real de
-                            la afectación.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </ng-template>
-    <ng-template #footerTemplate>
-        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
-            data-dismiss="modal">Cerrar</button>
-        <button type="button" (click)="updateRealEndDate()" class="btn sio-btn-primary"
-            [disabled]="disabledButtonSaveModalDates || model.CauseRealEndDateChangeId == ''">Guardar</button>
-    </ng-template>
-</ejs-dialog>
-
 <!-- Modal de fecha final de afectaciones -->
-<ejs-dialog #endRealDateElementModal allowDragging='true' [width]='widthModalCopyConsigment'
+<ejs-dialog #endRealDateElementModal allowDragging='true' [width]='widthModalAffConsigment'
     [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
-    [position]='position' [visible]='false' [isModal]='true'>
+    [position]='position' [visible]='false' [isModal]='isModalConsigment'>
     <ng-template #header>
         <div class="e-dlg-header">{{titleModal}}</div>
     </ng-template>
@@ -854,6 +878,14 @@
                             consignación.
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                </div>
+                <div class="clo-md 10">
+                    Replicar
                 </div>
             </div>
         </div>
