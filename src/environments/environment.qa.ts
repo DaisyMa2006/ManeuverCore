@@ -793,5 +793,11 @@ export const environment = {
     "cba2db6b-e8e5-48b8-b8de-5017533609aa", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
     "d0141075-89da-4c4e-a8d1-3db948ad20df", "bc8cc560-8961-4554-9219-c0b881f98303",
     "cafa3cc9-d128-467b-a95f-323c9966d452"
-  ]
+  ],
+
+  flagsAuthorization: {
+    preAuthorizationAll: 'Todas',
+    preAuthorizationSome: 'Algunas',
+    preAuthorizationNeither: 'Ninguna'
+  }
 };

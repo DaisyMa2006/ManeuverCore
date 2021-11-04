@@ -488,7 +488,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const minutes = new Date(timeSecuence).getMinutes();
     if (seconds === 0) {
       this.utilsSecuences.maneuverSecuence(this.data);
-      this.utilsSecuences.calculateFlagPreAuthorization(this.data);
     }
     if (minutes === 0 && seconds === 0) {
       this.getReceleConsignmet();
@@ -1253,7 +1252,31 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
-  preAuthorizationFlowsByConsigment() {
+  preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
+    let flowsIds = consignment.flows.map(flow => {
+      if(flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction) {
+        return flow.flowId;
+      }
+    });
+    if(flowsIds.length > 0) {
+      this.loadingScreenService.startLoading();
+      let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsIds)
+        .then(() => {
+          this.loadingScreenService.stopLoading();
+          const successalert = new SioAlertModel(
+            {
+              type: "success",
+              text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
+            }
+          );
+          this.sioAlertService.alert(successalert);
+        })
+        .catch((error) => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
   }
 
   changeLevelImpactEvent(data: any) {

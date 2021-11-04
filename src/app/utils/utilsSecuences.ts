@@ -129,12 +129,14 @@ export default class UtilsSecuences {
   /*Calcula bandera para la columna pre autorizacion de las consignaciones*/
   calculateFlagPreAuthorization(data) {
     data.forEach(consignment => {
-      consignment.flagAuthorization = 'Ninguna';
+      consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationNeither;
       if(consignment.flows.length > 0) {
-        if(consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationAll).length == consignment.flows.length) {
-          consignment.flagAuthorization = 'Todas';
-        }else if(consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationSome).length > 0) {
-          consignment.flagAuthorization = 'Algunas';
+        let preAuthorizationAll = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationAll);
+        let preAuthorizationSome = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationSome);
+        if(preAuthorizationAll.length == consignment.flows.length) {
+          consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationAll;
+        }else if(preAuthorizationSome.length > 0 || preAuthorizationAll.length > 0) {
+          consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationSome;
         }
       }
     });
