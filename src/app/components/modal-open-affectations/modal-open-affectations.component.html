@@ -43,7 +43,7 @@
             </div>
         <ng-template #footerTemplate>
             <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()" data-dismiss="modal">Cancelar</button>
-            <a target="_blank" class="btn sio-btn-primary m-1" [ngClass]="isEnabledViewButton ? '' : 'disabled-link' " routerLink="/maneuvers/{{idSelectedAffectation}}">Ver</a>           
+            <a target="_blank" class="btn sio-btn-primary m-1" [ngClass]="isEnabledViewButton ? '' : 'disabled-link' " routerLink="/maniobras/tablero-control-ejecuciones/{{idSelectedAffectation}}">Ver</a>           
             <button type="button" (click)="addAffectationEvent()" [disabled]="!isEnableAddButton" class="btn sio-btn-primary m-1">Agregar</button>
         </ng-template>
     </ejs-dialog>
