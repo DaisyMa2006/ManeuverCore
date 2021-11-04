@@ -1241,7 +1241,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   preAuthorizationFlowsByConsigment() {
   }
 
-  changeAutorizationOrLevelImpact(data: any) {
+  changeLevelImpactEvent(data: any) {
     this.dateResult = this.date;
     this.loadingScreenService.startLoading();
     this.openLockedImpact(data, this.data);

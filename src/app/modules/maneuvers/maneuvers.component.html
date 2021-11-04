@@ -258,7 +258,7 @@
                             [filter]='filter' width='85' textAlign="center">
                             <ng-template #template let-data>
                                 <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
-                                    <div class="ponter" (click)="changeAutorizationOrLevelImpact(data)">
+                                    <div class="ponter" (click)="changeLevelImpactEvent(data)">
                                         <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
                                             class="sio-icon ico-autorizacion sio-icon-auth"></em>
                                     </div>
