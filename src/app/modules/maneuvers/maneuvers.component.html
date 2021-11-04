@@ -234,7 +234,7 @@
                             [visible]="false" width='98' textAlign="center">
                             <ng-template #template let-data>
                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
-                                    class="ponter" (click)="preAuthorizationFlowsByConsigment()">
+                                    class="ponter" (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
                                     <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'" 
                                         *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
                                         class="sio-icon ico-autorizacion sio-icon-auth"></em>
