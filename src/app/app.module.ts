@@ -141,6 +141,7 @@ import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
 import { SioHttpInterceptor } from './interceptors/http.interceptor';
 import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor';
 import { ConsignmentSummaryComponent } from './components/draganddrop/consignment-summary/consignment-summary.component';
+import { OpenAffectationsComponent } from './components/modal-open-affectations/modal-open-affectations.component';
 import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
 
 @NgModule({
@@ -213,6 +214,7 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     CreateEventMasterComponent,
     ModalValidateActionComponent,
     ConsignmentSummaryComponent,
+    OpenAffectationsComponent,
     ManeuversListComponent,
   ],
   entryComponents: [
