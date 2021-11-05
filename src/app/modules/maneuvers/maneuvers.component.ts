@@ -474,6 +474,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
+    this.data = [...this.data];
   }
   /**
    * trigger event real time in update
@@ -1739,6 +1740,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.realEndDate = null;
     this.flow.actions = [];
     this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0, 50) : data.element.name;
+    this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 

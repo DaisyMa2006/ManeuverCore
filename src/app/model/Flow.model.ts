@@ -22,4 +22,6 @@ export class FlowModel extends Deserializable {
   removeTimeValidation: boolean;
   elementsForPersistInDb: Array<ElementModel>;
   additionalElements: Array<ElementModel>;
+  StatusAuthorization: TypeValuesModel;
+  statusAuthorizationId: string;
 }
