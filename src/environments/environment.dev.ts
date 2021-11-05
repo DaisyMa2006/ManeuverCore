@@ -415,9 +415,9 @@ export const environment = {
       description: 'Indisponible',
       name: 'Indisponible'
     },
-    StatusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
-    StatusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
-    StatusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
+    statusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
+    statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
   },
 
   fieldsTypeNumber: [

@@ -233,25 +233,27 @@
                         <e-column field='flagAuthorization' headerText='Pre autorización' [filter]='filter'
                             [visible]="false" width='98' textAlign="center">
                             <ng-template #template let-data>
-                                <span *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
-                                    class="ponter" (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
-                                    <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'" 
-                                        *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
-                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
-
-                                    <em *ngIf="data.flagAuthorization == 'Algunas'"
-                                        class="sio-icon ico-autorizacion sio-icon-auth color-purple sio-icon-opacity"></em>
-                                </span>
-                                <ng-template #notLockedAuthorization>
-                                    <span>
+                                <div (mouseover)="enablePreAuthorization(data.flows)">
+                                    <span *ngIf="validated.EDITAR_AUTORIZACION_GRID && enableRowPreAuthorization; else notLockedAuthorization"
+                                        class="ponter" (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
                                         <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'" 
                                             *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
                                             class="sio-icon ico-autorizacion sio-icon-auth"></em>
-                                        
+    
                                         <em *ngIf="data.flagAuthorization == 'Algunas'"
                                             class="sio-icon ico-autorizacion sio-icon-auth color-purple sio-icon-opacity"></em>
                                     </span>
-                                </ng-template>
+                                    <ng-template #notLockedAuthorization>
+                                        <span>
+                                            <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'" 
+                                                *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
+                                                class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                            
+                                            <em *ngIf="data.flagAuthorization == 'Algunas'"
+                                                class="sio-icon ico-autorizacion sio-icon-auth color-purple sio-icon-opacity"></em>
+                                        </span>
+                                    </ng-template>
+                                </div>
                             </ng-template>
                         </e-column>
                         <e-column field='consignmentImpact.hasOperativeImpact' headerText='Impacto operativo'

@@ -239,6 +239,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild(OpenAffectationsComponent, { static: false }) public modalOpenAffectationsComponent: OpenAffectationsComponent;
   consigmentIdAddedList : Array<string> = [];
   counterAddedList  : number = 0;
+  enableRowPreAuthorization: boolean = true;
 
 
   constructor(
@@ -474,6 +475,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
+    this.data = [...this.data];
   }
   /**
    * trigger event real time in update
@@ -1252,16 +1254,19 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
+  enablePreAuthorization(flows) {
+    let flowsFilter = flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    this.enableRowPreAuthorization = flowsFilter.length > 0;
+  }
+
   preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
-    let flowsIds = consignment.flows.map(flow => {
-      if(flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction) {
-        return flow.flowId;
-      }
-    });
-    if(flowsIds.length > 0) {
+    let flows = consignment.flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    if(flows.length > 0) {
+      let flowsOrder = this.utilsSecuences.orderArray(flows);
+      flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
       this.loadingScreenService.startLoading();
       let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
-      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsIds)
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder)
         .then(() => {
           this.loadingScreenService.stopLoading();
           const successalert = new SioAlertModel(
@@ -1739,6 +1744,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.realEndDate = null;
     this.flow.actions = [];
     this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0, 50) : data.element.name;
+    this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 
