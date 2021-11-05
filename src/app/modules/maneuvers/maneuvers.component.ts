@@ -239,6 +239,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild(OpenAffectationsComponent, { static: false }) public modalOpenAffectationsComponent: OpenAffectationsComponent;
   consigmentIdAddedList : Array<string> = [];
   counterAddedList  : number = 0;
+  enableRowPreAuthorization: boolean = true;
 
 
   constructor(
@@ -1253,16 +1254,19 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
+  enablePreAuthorization(flows) {
+    let flowsFilter = flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    this.enableRowPreAuthorization = flowsFilter.length > 0;
+  }
+
   preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
-    let flowsIds = consignment.flows.map(flow => {
-      if(flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction) {
-        return flow.flowId;
-      }
-    });
-    if(flowsIds.length > 0) {
+    let flows = consignment.flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    if(flows.length > 0) {
+      let flowsOrder = this.utilsSecuences.orderArray(flows);
+      flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
       this.loadingScreenService.startLoading();
       let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
-      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsIds)
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder)
         .then(() => {
           this.loadingScreenService.stopLoading();
           const successalert = new SioAlertModel(

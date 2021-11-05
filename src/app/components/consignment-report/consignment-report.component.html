@@ -152,22 +152,30 @@
                                             </span>
                                         </ng-template>
                                     </e-column>
-                                    <e-column field='consignmentImpact.lockedAuthorization' headerText='Autorizado'
+                                    <e-column field='flagAuthorization' headerText='Pre autorización'
                                         textAlign='Center' [filter]='filter' width='60'>
                                         <ng-template #template let-data>
-                                            <span
-                                                *ngIf="validated.EDITAR_AUTORIZACION_GRID; else notLockedAuthorization"
-                                                class="pointer"
-                                                (click)="changeAutorizationOrLevelImpact(data, 1, dataConsignment, dateConsult)">
-                                                <em [ngClass]="!data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
-                                                    class="sio-icon ico-autorizacion"></em>
-                                            </span>
-                                            <ng-template #notLockedAuthorization>
-                                                <span>
-                                                    <em [ngClass]="data.consignmentImpact.lockedAuthorization ? 'color-purple' : 'color-gray'"
-                                                        class="sio-icon ico-autorizacion"></em>
+                                            <div (mouseover)="enablePreAuthorization(data.flows)">
+                                                <span *ngIf="validated.EDITAR_AUTORIZACION_GRID && enableRowPreAuthorization; else notLockedAuthorization"
+                                                    class="pointer" (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
+                                                    <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'" 
+                                                        *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
+                                                        class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                
+                                                    <em *ngIf="data.flagAuthorization == 'Algunas'"
+                                                        class="sio-icon ico-autorizacion sio-icon-auth color-purple sio-icon-opacity"></em>
                                                 </span>
-                                            </ng-template>
+                                                <ng-template #notLockedAuthorization>
+                                                    <span>
+                                                        <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'" 
+                                                            *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
+                                                            class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                                        
+                                                        <em *ngIf="data.flagAuthorization == 'Algunas'"
+                                                            class="sio-icon ico-autorizacion sio-icon-auth color-purple sio-icon-opacity"></em>
+                                                    </span>
+                                                </ng-template>
+                                            </div>
                                         </ng-template>
                                     </e-column>
                                     <e-column field='consignmentImpact.operativeImpact' headerText='IO'
@@ -175,7 +183,7 @@
                                         <ng-template #template let-data>
                                             <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
                                                 <div class="pointer"
-                                                    (click)="changeAutorizationOrLevelImpact(data, 2, dataConsignment, dateConsult)">
+                                                    (click)="changeLevelImpactEvent(data, dataConsignment, dateConsult)">
                                                     <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
                                                         class="sio-icon ico-autorizacion"></em>
                                                 </div>
