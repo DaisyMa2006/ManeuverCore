@@ -146,7 +146,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @ViewChild('modalElementos') public modalElementos: ElementsComponent;
   
   private utils: any;
-  createUtils: any;
+  createUtils: CreateUtils;
   private editUtils: any;
   private elementsResctrictionsUtils: any;
   private multiSortableUtils: any;
@@ -622,6 +622,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   createAction(type: any, actionTypeId: any, consigmentId: any, elementSelected) {
+    debugger
     const actionsParams = this.typePanel == 'typicalsFlows' ? new CreateTypicalsActionsParams() : new CreateActionsParams();
     actionsParams.elementId = elementSelected;
     actionsParams.PriorAuthorizationValue = this.PriorAuthorizationValue;
@@ -653,6 +654,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     action.transitions = transitions;
     action.validation = false;
     action.statusTypeId = environment.type_values.statusCreateAction;
+    action.plantCEN = this.getPlantCEN(action.elementId);
     !isNullOrUndefined(this.indexAction) ? this.actions.splice(length, 0, action) : this.actions = [...this.actions, action];
     if (!isNullOrUndefined(elementSelected)) {
       this.actions[action.index].elementType = this.elements.find(item => item.elementId === elementSelected).elementType;
@@ -671,6 +673,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.validateTransitionsNewActions();
     //Valida compañia al crear nuevas acciones
     this.validateCompanyInit(actionsParams.order);
+    
     this.changeActions.emit(this.actions);
   }
 
@@ -717,6 +720,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   changeAditionalElements(event: any) {
+    debugger
     if (this.typePanel != "typicalsFlows") {
       let elementsForPersistInDB = this.elementsForPersistInDB;
       let elements = this.elementsPartners;
@@ -762,6 +766,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.removeErrors();
         this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
         this.actions[index].elementId = event.elementId;
+        this.actions[index].plantCEN = this.getPlantCEN(event.elementId);
         this.actions.forEach((action, i) => {
           this.validateTransitions(action, action.index, i);
           this.validateActionToBeElement();
@@ -1953,5 +1958,21 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   selectedOnActionEvent(action) {
     this.getContentIndex(action.index)
     this.checkedAllActions = this.actions.filter(actionFilter => actionFilter.selected).length == this.actions.length;
+  }
+
+  getPlantCEN(elementId){
+    let cen = '';
+
+    const element = this.allElements.find(f => f.id == elementId);
+    if(element){
+      if(element.aditionalInfoList && element.aditionalInfoList.group){
+        const parent = this.allElements.find(f => f.id == element.aditionalInfoList.group);
+        if(parent){
+          cen = parent.aditionalInfoList?.effectiveCapacity || '';
+        }
+      }
+    }
+
+    return cen;
   }
 }
