@@ -131,8 +131,8 @@ export default class UtilsSecuences {
     data.forEach(consignment => {
       consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationNeither;
       if(consignment.flows.length > 0) {
-        let preAuthorizationAll = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationAll);
-        let preAuthorizationSome = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.StatusAuthorizationSome);
+        let preAuthorizationAll = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.statusAuthorizationAll);
+        let preAuthorizationSome = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.statusAuthorizationSome);
         if(preAuthorizationAll.length == consignment.flows.length) {
           consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationAll;
         }else if(preAuthorizationSome.length > 0 || preAuthorizationAll.length > 0) {
@@ -257,17 +257,18 @@ export default class UtilsSecuences {
         }
         //Valida los cambios de estado en tiempo real
         if (dataGrid[index].flows.length > 0 && data.flows.length > 0) {
-          dataGrid[index].flows.forEach(dataGrid => {
-            data.flows.forEach(dataFlows => {
-              if (dataGrid.flowId === dataFlows.flowId) {
-                dataGrid.flowId = dataFlows.flowId;
-                dataGrid.flowStatusId = dataFlows.flowStatusId;
-                dataGrid.flowStatusName = dataFlows.flowStatusName;
-                dataGrid.startDate = dataFlows.startDate;
-                dataGrid.endDate = dataFlows.endDate;
-              }
-            });
-          });
+          // dataGrid[index].flows.forEach(dataGrid => {
+          //   data.flows.forEach(dataFlows => {
+          //     if (dataGrid.flowId === dataFlows.flowId) {
+          //       dataGrid.flowId = dataFlows.flowId;
+          //       dataGrid.flowStatusId = dataFlows.flowStatusId;
+          //       dataGrid.flowStatusName = dataFlows.flowStatusName;
+          //       dataGrid.startDate = dataFlows.startDate;
+          //       dataGrid.endDate = dataFlows.endDate;
+          //     }
+          //   });
+          // });
+          dataGrid[index].flows = [...data.flows];
         }
         this.maneuverSecuence(dataGrid);
         this.calculateFlagPreAuthorization(dataGrid);
