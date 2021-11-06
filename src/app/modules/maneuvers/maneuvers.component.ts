@@ -666,6 +666,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.consignmentId = this.data[index].affectations[indexAfect].consignmentId;
     this.affectations.RealEndDate = this.realEndDateElementValue;
     this.affectations.RealStartDate = this.data[index].affectations[indexAfect].realStartDate;
+    this.affectations.ScheduledEndDate = this.data[index].affectations[indexAfect].scheduledEndDate;
     this.affectations.CauseRealStartDateChangeId = isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealEndDateChangeId) ? environment.defaultCauseConsingment : this.data[index].affectations[indexAfect].causeRealEndDateChangeId;
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
@@ -902,20 +903,21 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     if(this.isReplicate){
       let mapObjectUpdateDefault = {
         ConsignmentId: !isNullOrUndefined(updatedData.Id) ? updatedData.Id : updatedData.consignmentId,
-        ScheduledtDate: !isNullOrUndefined(this.model.ScheduledStartDate) && isNullOrUndefined(this.affectations.ScheduledStartDate) ? this.model.ScheduledStartDate : this.affectations.ScheduledStartDate,
+        ScheduledStartDate: !isNullOrUndefined(this.model.ScheduledStartDate) && isNullOrUndefined(this.affectations.ScheduledStartDate) ? this.model.ScheduledStartDate : this.affectations.ScheduledStartDate,
+        ScheduledEndDate: !isNullOrUndefined(this.model.ScheduledEndDate) && isNullOrUndefined(this.affectations.ScheduledEndDate) ? this.model.ScheduledEndDate : this.affectations.ScheduledEndDate,
         RealDate: !isNullOrUndefined(updatedData.RealStartDate) ? updatedData.RealStartDate : updatedData.RealEndDate,
         CauseRealStartDateChangeId: isNullOrUndefined(updatedData.CauseRealStartDateChangeId) ? environment.defaultCauseAffectation : updatedData.CauseRealStartDateChangeId,
-        CauseRealEndDateChangeId: isNullOrUndefined(updatedData.CauseRealEndDateChangeId) ? environment.defaultCauseAffectation : updatedData.CauseRealEndDateChangeId,
+        CauseRealEndDateChangeId: isNullOrUndefined(updatedData.CauseRealEndDateChangeId) ? environment.defaultCauseAffectation : updatedData.CauseRealEndDateChangeId
       };
       let updatedDataAffectations = new Array<AffectationModel>();
       switch (originUpdate) {
         case 'updateDateInit':
           this.affectationsUpdate.forEach(aff =>{
             const updatedDataTemp = new AffectationModel();
-            if((aff.scheduledStartDate == mapObjectUpdateDefault.ScheduledtDate) && isNullOrUndefined(aff.realStartDate)){
+            if((aff.scheduledStartDate == mapObjectUpdateDefault.ScheduledStartDate) && (isNullOrUndefined(aff.realStartDate) || updatedData.removeRealStartDate)){
               updatedDataTemp.id = aff.id;
               updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-              updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
+              updatedData.removeRealStartDate ? updatedDataTemp.removeRealStartDate = updatedData.removeRealStartDate : updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
               updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
               updatedDataAffectations.push(updatedDataTemp);
             }
@@ -924,10 +926,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         case 'updateDateEnd':
             this.affectationsUpdate.forEach(aff =>{
               const updatedDataTemp = new AffectationModel();
-              if((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledtDate) && isNullOrUndefined(aff.RealEndDate)){
+              if((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledEndDate) && (isNullOrUndefined(aff.realEndDate) || updatedData.removeRealEndDate)){
                 updatedDataTemp.id = aff.id;
                 updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-                updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
+                updatedData.removeRealEndDate ? updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate : updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
                 updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
                 updatedDataAffectations.push(updatedDataTemp);
               }
@@ -944,13 +946,20 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Las afectaciones han sido actualizadas'));
         }
       });
+      if(updatedDataAffectations.length == 0){
+        this.updateOneAffectation(updatedData);
+      }
     }else{
-      this.saveChangeAffectation(updatedData);
-      this.hideModals();
-      setTimeout(() => { this.loadingScreenService.stopLoading();}, 1000);
-      this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Afectación: ' + updatedData.id + ' actualizada'));
+      this.updateOneAffectation(updatedData);
     }
     this.clearForm();
+  }
+
+  updateOneAffectation(updatedData){
+    this.saveChangeAffectation(updatedData);
+    this.hideModals();
+    setTimeout(() => { this.loadingScreenService.stopLoading();}, 1000);
+    this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Afectación: ' + updatedData.id + ' actualizada'));
   }
 
   updateRealEndDate() {
