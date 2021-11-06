@@ -25,6 +25,9 @@ import { SignalRService } from 'src/app/events/signalr.service';
 import * as moment from 'moment';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
+import { environment } from '@environments/environment';
+import { FlowService } from '@services/sio/flow.service';
+import { SioAlertModel } from '@shared/model/sio-alert.model';
 
 @Component({
   selector: 'consignment-report',
@@ -95,7 +98,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   consignmentConsecutive: any;
   dataGrid: any[];
   saveAuthorization: boolean;
-
+  enableRowPreAuthorization: boolean = true;
 
   constructor(private router: Router,
     private maneuversService: ManeuversService,
@@ -104,6 +107,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     private signalRService: SignalRService,
     private signalrRecelePI: SignalrRecelePI,
     private receleService: ReceleService,
+    private flowService: FlowService,
     private readonly sioAlertService: SioAlertService) {
     this.dataUrlConstructor = this.router.getCurrentNavigation();
     this.sioAlert = new sioAlertMessage(sioAlertService);
@@ -337,15 +341,45 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     }
   }
 
-  changeAutorizationOrLevelImpact(data: any, type: any, dataGrid: any, calendarDate) {
+  enablePreAuthorization(flows) {
+    let flowsFilter = flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    this.enableRowPreAuthorization = flowsFilter.length > 0;
+  }
+
+  preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
+    let flows = consignment.flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    if(flows.length > 0) {
+      let flowsOrder = this.utilsSecuences.orderArray(flows);
+      flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
+      this.loadingScreenService.startLoading();
+      let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder)
+        .then(() => {
+          this.loadingScreenService.stopLoading();
+          const successalert = new SioAlertModel(
+            {
+              type: "success",
+              text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
+            }
+          );
+          this.sioAlertService.alert(successalert);
+        })
+        .catch((error) => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
+  }
+
+  changeLevelImpactEvent(data: any, dataGrid: any, calendarDate) {
     this.dateResult = calendarDate;
     this.loadingScreenService.startLoading();
-    this.openLockedAuthorization(data, dataGrid);
-    type == 1 ? this.QuestionThree() : this.QuestionOne();
+    this.openLockedImpact(data, dataGrid);
+    this.QuestionOne();
     this.updateOperativeLevelImpact();
   }
 
-  openLockedAuthorization(data: any, dataGrid: any) {
+  openLockedImpact(data: any, dataGrid: any) {
     const consignmentSelected = dataGrid.filter((item) => item.id === data.id)[0];
     this.model.Id = data.id;
     this.model.Consecutive = data.consecutive;
@@ -353,20 +387,12 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
     this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
-    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
   }
 
   // Manejo de radiobutton de Impacto Operativo
   QuestionOne() {
     this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpact ? this.consignmentImpact.operativeImpactManually = true : this.consignmentImpact.operativeImpactManually = false;
-  }
-
-  QuestionThree() {
-    this.saveAuthorization = true;
-    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorization ? this.consignmentImpact.lockedAuthorizationManually = true : this.consignmentImpact.lockedAuthorizationManually = false;
   }
 
   // Manejo button Guardar de operativeImpact
@@ -381,8 +407,6 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     updatedData.consignmentId = this.consignmentImpact.consignmentId;
     updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
     updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
-    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
-    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
       updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }

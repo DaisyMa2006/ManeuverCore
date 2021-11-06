@@ -42,7 +42,8 @@ export default class CreateTypicalFlowsUtil {
         const typemodel = new TypeModel();
         typevaluemodel.type = typemodel;
         model.actionType = typevaluemodel;
-        model.scheduledStartDate = "01-01-1900";// this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0,10);// "1900-01-01 00:00:00.000";
+        model.scheduledStartDate = null;
+        // model.scheduledStartDate = "01-01-1900";// this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0,10);// "1900-01-01 00:00:00.000";
         model.actionTypeId = typicalActionModel.actionTypeId != undefined ? typicalActionModel.actionTypeId : null;
         model.type = typicalActionModel.type;
         model.actionType.typeId = typicalActionModel.type;

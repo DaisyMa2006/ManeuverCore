@@ -83,6 +83,14 @@ export class FlowService {
       .catch(this.handleError);
   }
 
+  updatePreauthorizationByAction(isPreAuthorization: boolean, flowsIds: Array<any>): Promise<any> {
+    return this.http
+      .post(`flow/updatePreauthorizationByAction/${isPreAuthorization}`, flowsIds)
+      .toPromise()
+      .then(this.extractDataResponse)
+      .catch(this.handleError);
+  }
+
   private extractArrayData(res: Response) {
     const body = res.json();
     return body || [];

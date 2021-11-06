@@ -12,6 +12,7 @@ import { EventsPanelComponent } from './modules/events-panel/events-panel.compon
 
 const routes: Routes = [
   { path: 'maniobras/tablero-control-ejecuciones', component: ManeuversComponent },
+  { path: 'maniobras/tablero-control-ejecuciones/:consigmentId', component: ManeuversComponent },
   { path: 'maniobras/eventos', component: EventsPanelComponent },
   // { path: 'maniobras/eventos', component: EventsManeuversComponent },
   { path: 'maniobras/:panel/:id', component: ManeuversEditComponent },

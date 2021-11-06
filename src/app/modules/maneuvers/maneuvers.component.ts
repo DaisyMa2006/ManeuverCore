@@ -40,6 +40,8 @@ import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/
 import Utils from '../../utils/utils';
 import * as moment from 'moment';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
+import { OpenAffectationsComponent } from 'src/app/components/modal-open-affectations/modal-open-affectations.component';
+
 import 'bootstrap';
 declare var require: any;
 const $ = require('jquery');
@@ -240,6 +242,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   dateRealConsult: string;
   affectationsUpdate = [];
   updatedDataAffectations = [];
+  @ViewChild(OpenAffectationsComponent, { static: false }) public modalOpenAffectationsComponent: OpenAffectationsComponent;
+  consigmentIdAddedList : Array<string> = [];
+  counterAddedList  : number = 0;
+  enableRowPreAuthorization: boolean = true;
+
 
   constructor(
     private formBuider: FormBuilder,
@@ -310,7 +317,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.customAttri = { 'class': 'customcss' };
     this.dateRealTime = this.datepipe.transform(this.date, 'yyyyMMdd');
-    this.toolbar =  ['ColumnChooser'];
+    this.toolbar =  ['ColumnChooser'];      
     this.formModalCauseStatus = this.formBuider.group({
       observation: [''],
     });
@@ -362,7 +369,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.dragModal();
     this.validated = this.auth.objectPermissions();
     this.showGrid = this.auth.hasUserPermissions(environment.permissions.VER_GRID);//Valida si debe o no mostrar la grid y consulta de inicio
-    if (this.showGrid) { this.searchConsignments(); }
+    let consigmentId = this.route.snapshot.paramMap.get('consigmentId'); 
+    if (this.showGrid) { 
+      if(consigmentId == null){
+        this.searchConsignments(); 
+      }
+      else{
+        this.search.text = consigmentId;
+        this.searchByConsecutive();
+      }      
+    }
   }
 
   action = '';
@@ -465,6 +481,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
+    this.data = [...this.data];
   }
   /**
    * trigger event real time in update
@@ -1172,6 +1189,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data = this.changeData === true ? this.utilsSecuences.afectationOcult(data, this.date) : data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
+        this.utilsSecuences.calculateFlagPreAuthorization(this.data);
         if (!isNullOrUndefined(this.grid)) {
           this.grid.searchSettings.key = '';        
           this.grid.clearFiltering(); 
@@ -1205,6 +1223,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data = data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
+        this.utilsSecuences.calculateFlagPreAuthorization(this.data);
         this.grid.searchSettings.key = '';
         this.grid.clearFiltering();
         this.results = this.data.length;
@@ -1253,7 +1272,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para una consignación o si existe al menos un elemento 
@@ -1275,7 +1294,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para la consignación, se deshabilitará el registro 
@@ -1288,7 +1307,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realStartDateElementIsOk = false;
     }
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para el elemento adicional,
@@ -1302,18 +1323,50 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realEndDateElementIsOk = false;
     }
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
-  changeAutorizationOrLevelImpact(data: any, type: any) {
+  enablePreAuthorization(flows) {
+    let flowsFilter = flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    this.enableRowPreAuthorization = flowsFilter.length > 0;
+  }
+
+  preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
+    let flows = consignment.flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    if(flows.length > 0) {
+      let flowsOrder = this.utilsSecuences.orderArray(flows);
+      flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
+      this.loadingScreenService.startLoading();
+      let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder)
+        .then(() => {
+          this.loadingScreenService.stopLoading();
+          const successalert = new SioAlertModel(
+            {
+              type: "success",
+              text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
+            }
+          );
+          this.sioAlertService.alert(successalert);
+        })
+        .catch((error) => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
+  }
+
+  changeLevelImpactEvent(data: any) {
     this.dateResult = this.date;
     this.loadingScreenService.startLoading();
-    this.openLockedAuthorization(data, this.data);
-    type == 1 ? this.QuestionThree() : this.QuestionOne();
+    this.openLockedImpact(data, this.data);
+    this.QuestionOne();
     this.updateOperativeLevelImpact();
   }
 
-  openLockedAuthorization(data: any, dataGrid: any) {
+  openLockedImpact(data: any, dataGrid: any) {
     const consignmentSelected = dataGrid.filter((item) => item.id === data.id)[0];
     this.model.Id = data.id;
     this.model.Consecutive = data.consecutive;
@@ -1321,20 +1374,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
     this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
-    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
   }
 
   // Manejo de radiobutton de Impacto Operativo
   QuestionOne() {
     this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpact ? this.consignmentImpact.operativeImpactManually = true : this.consignmentImpact.operativeImpactManually = false;
-  }
-
-  QuestionThree() {
-    this.saveAuthorization = true;
-    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorization ? this.consignmentImpact.lockedAuthorizationManually = true : this.consignmentImpact.lockedAuthorizationManually = false;
   }
 
   // Manejo button Guardar de operativeImpact
@@ -1349,8 +1394,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     updatedData.consignmentId = this.consignmentImpact.consignmentId;
     updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
     updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
-    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
-    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
       updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }
@@ -1759,10 +1802,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  /** evento que captura cuando se da click en el boton ocultar/mostrar afectaciones */
-  changeAfectationOcult() {
-    this.changeData = !(this.changeData);
-    this.searchConsignments();
+  /** evento que captura cuando se da click en el boton Aperturas continuas */
+  continuousAfectation() {  
+    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate;  
+    this.modalOpenAffectationsComponent.showModal();
   }
 
   //se guarda la maniobra en la tabla flow
@@ -1778,6 +1821,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.realEndDate = null;
     this.flow.actions = [];
     this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0, 50) : data.element.name;
+    this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 
@@ -1958,4 +2002,60 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.isReplicate = !this.isReplicate;
     }
 
+  openAffectationEmit(args){
+    let message : string = '';
+    let consigmentIdAddedListlocal : Array<string> = this.consigmentIdAddedList;    
+    let currentData = this.data;
+    let SelectedAffectationsList = args;
+    SelectedAffectationsList.forEach(function(element) {
+      if((consigmentIdAddedListlocal.findIndex(consigmentId => consigmentId == element.consignmentId) == -1)
+      && isNullOrUndefined(currentData.find(consigmentDataId=> consigmentDataId.id == element.consignmentId))
+      ){                
+        message += ' ' + element.consignmentId;
+        consigmentIdAddedListlocal.push(element.consignmentId)
+      }      
+    });
+    this.counterAddedList = 0;
+    this.getOpenAfectationsAddedConsigments(message);
+  }
+
+  showAddAffectationsSuccessMessage(message){
+    const successalert = new SioAlertModel(
+      {
+        type: "success",
+        text: 'Se han añadido exitosamente a la consulta las siguientes consignaciones' + message + '.'
+      }
+    );
+    this.sioAlertService.alert(successalert);    
+  }
+
+  getOpenAfectationsAddedConsigments(message : string){
+    let filterByAddConsigments: ConsignmentFilterModel = new ConsignmentFilterModel();
+      filterByAddConsigments.Consecutive = this.consigmentIdAddedList[this.counterAddedList]
+      this.maneuversService.get(filterByAddConsigments)
+      .then((data) => {
+        this.data.push(data[0]);
+        if(this.counterAddedList == this.consigmentIdAddedList.length-1){
+          this.utilsSecuences.maneuverSecuence(this.data);
+          this.utilsSecuences.asignationStructFlag(this.data);
+          this.grid.searchSettings.key = '';
+          this.grid.clearFiltering();
+          this.results = this.data.length;
+          this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
+          if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
+          this.counterAddedList = 0;
+          this.modalOpenAffectationsComponent.closeModal();
+          this.showAddAffectationsSuccessMessage(message)
+        }       
+        else{
+            this.counterAddedList ++;
+            this.getOpenAfectationsAddedConsigments(message);
+        }        
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      
+    });    
+  } 
 }
