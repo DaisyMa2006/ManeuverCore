@@ -89,6 +89,7 @@ export class ActionsModel extends Deserializable {
     equiposCausantes: Array<any>;
     disabledAction: boolean = false;
     daysBetween: any;
+    plantCEN: string;
 
     constructor() {
         super();
