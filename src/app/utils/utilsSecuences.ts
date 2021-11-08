@@ -1,3 +1,4 @@
+import { flow } from 'lodash';
 import * as moment from 'moment'
 import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
@@ -7,6 +8,7 @@ import utils from '../utils/utils';
 export default class UtilsSecuences {
   utils = new utils();
   realTimeResult: any;
+  flowStatusList : Array<string> = [];
   //obtiene arrays segun el estado del flow
   listSecuences(data) {
     let flowOrderOne = new Array<any>();
@@ -88,6 +90,7 @@ export default class UtilsSecuences {
   }
 
   maneuverSecuence(data: any) {
+    this.flowStatusList = [];
     const min = environment.timeManeuverSecuence * 60 * 1000;
     const timeServer = moment().format('YYYY/MM/DD HH:mm:ss');
     const timeDay = timeServer.substring(11, 19);
@@ -99,6 +102,10 @@ export default class UtilsSecuences {
       if (flowmaneuver.flows !== undefined && flowmaneuver.flows.length !== 0) {
         flowmaneuver.param = 'SI';
         flowmaneuver.flows.forEach(secuenceManeuver => {
+          if (flowmaneuver.flowStatusField == undefined && this.isNewStatstus(secuenceManeuver.flowStatusName)){
+            this.flowStatusList.push(secuenceManeuver.flowStatusName);
+            flowmaneuver.flowStatusField = secuenceManeuver.flowStatusName;
+          }         
           const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
           if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
             secuenceManeuver['classColor'] = 'maneuver-late';
@@ -113,10 +120,27 @@ export default class UtilsSecuences {
         });
       } else {
         flowmaneuver.param = 'NO';
+        flowmaneuver.flowStatusField = 'Sin Secuencias';
       }
       this.listSecuences(data);
     });
   }
+
+  /* Consulta si un estado ya está en la lista de estados posibles */
+  isNewStatstus(inpuntStatus: string){
+    let response = true;
+    if(this.flowStatusList.length == 0){      
+      response = true;
+    }
+
+    this.flowStatusList.forEach(status => {
+      if(status == inpuntStatus){
+        return false;
+      }
+    });
+    return response;
+  }
+
 
   /*** Oculta afectaciones de las consignaciones */
   afectationOcult(data, date) {
@@ -165,7 +189,7 @@ export default class UtilsSecuences {
     }
   }
 
-  setDataRealtime(dataGrid, index: number, data: any) {
+  setDataRealtime(dataGrid, index: number, data: any) {   
     dataGrid[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
     dataGrid[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
     dataGrid[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
@@ -177,6 +201,11 @@ export default class UtilsSecuences {
     dataGrid[index].flowConsignmentGroup.date = data.flowConsignmentGroup.date;
     dataGrid[index].flowConsignmentGroup.groupNumber = data.flowConsignmentGroup.groupNumber;
     dataGrid[index].flowConsignmentGroup.flowGroupConsecutive = data.flowConsignmentGroup.flowGroupConsecutive;
+    dataGrid[index].consignmentImpact.hasNPC = data.consignmentImpact.npc;
+    dataGrid[index].consignmentImpact.npc = data.consignmentImpact.npc;    
+    dataGrid[index].consignmentImpact.hasSuspencion = data.consignmentImpact.suspencion;
+    dataGrid[index].consignmentImpact.suspencion = data.consignmentImpact.suspencion;
+    dataGrid[index].consignmentImpact.dna = data.consignmentImpact.dna;
     //Agrega nuevas maniobras en tiempo real
     if (dataGrid[index].flows.length < data.flows.length) {
       let flowsNew = Math.max(dataGrid[index].flows.length, data.flows.length);
