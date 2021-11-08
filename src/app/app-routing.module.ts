@@ -14,6 +14,7 @@ import { EventsPanelComponent } from './modules/events-panel/events-panel.compon
 const routes: Routes = [
   { path: '', component: EmptyComponent, pathMatch: 'full' },
   { path: 'maneuvers', component: ManeuversComponent },
+  { path: 'maneuvers/:consigmentId', component: ManeuversComponent },
   { path: 'events-panel', component: EventsPanelComponent },
   { path: 'maneuvers-edit/:panel/:id', component: ManeuversEditComponent },
   { path: 'maneuvers-edit/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
