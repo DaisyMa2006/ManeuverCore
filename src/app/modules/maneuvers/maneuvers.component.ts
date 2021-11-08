@@ -1751,7 +1751,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
         const url = '/maniobras/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
-        window.open(url); 
+        // window.open(url);
+        this.router.navigate([url]);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1765,7 +1766,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
  */
   redirectLinkManeuvers(data, flow) {
     let url = '/maniobras/maneuvers/' + data.id + '/' + flow.flowId + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
-    window.open(url, '_blank');
+    this.router.navigate([url]);
+    // window.open(url, '_blank');
   }
 
   /**
