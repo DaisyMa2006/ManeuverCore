@@ -23,7 +23,7 @@
                             <e-columns>
                                 <e-column type='checkbox' width='50'></e-column>
                                 <e-column field='id' headerText='Id' isPrimaryKey='true' width='50' [visible]="false"></e-column>
-                                <e-column field='scheduledStartDate' headerText='Fecha Inicio Programada' width='200' textAlign="center">
+                                <e-column field='scheduledStartDate' [ngClass]="isInMainData ? 'open-affectation-italic': '' " headerText='Fecha Inicio Programada' width='200' textAlign="center">
                                     <ng-template #template let-data>
                                         {{data.scheduledStartDate | ddMMyyyy}}
                                     </ng-template>                                   

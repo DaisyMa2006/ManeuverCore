@@ -1699,7 +1699,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   /** evento que captura cuando se da click en el boton Aperturas continuas */
   continuousAfectation() {  
-    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate;  
+    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate; 
+    this.modalOpenAffectationsComponent.allConsigments = this.data; 
     this.modalOpenAffectationsComponent.showModal();
   }
 
