@@ -239,6 +239,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild(OpenAffectationsComponent, { static: false }) public modalOpenAffectationsComponent: OpenAffectationsComponent;
   consigmentIdAddedList : Array<string> = [];
   counterAddedList  : number = 0;
+  enableRowPreAuthorization: boolean = true;
 
 
   constructor(
@@ -474,6 +475,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
+    this.data = [...this.data];
   }
   /**
    * trigger event real time in update
@@ -1113,6 +1115,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data = this.changeData === true ? this.utilsSecuences.afectationOcult(data, this.date) : data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
+        this.utilsSecuences.calculateFlagPreAuthorization(this.data);
         if (!isNullOrUndefined(this.grid)) {
           this.grid.searchSettings.key = '';        
           this.grid.clearFiltering(); 
@@ -1146,6 +1149,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.data = data;
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
+        this.utilsSecuences.calculateFlagPreAuthorization(this.data);
         this.grid.searchSettings.key = '';
         this.grid.clearFiltering();
         this.results = this.data.length;
@@ -1194,7 +1198,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para una consignación o si existe al menos un elemento 
@@ -1216,7 +1220,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para la consignación, se deshabilitará el registro 
@@ -1229,7 +1233,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realStartDateElementIsOk = false;
     }
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
   // Si no existe registro real de fecha/hora de inicio para el elemento adicional,
@@ -1243,18 +1249,50 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realEndDateElementIsOk = false;
     }
-    this.lockValidate = !data.consignmentImpact.lockedAuthorization;
+    //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
+    this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
+    this.lockValidate = !data.consignmentImpact.operativeImpact;
   }
 
-  changeAutorizationOrLevelImpact(data: any, type: any) {
+  enablePreAuthorization(flows) {
+    let flowsFilter = flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    this.enableRowPreAuthorization = flowsFilter.length > 0;
+  }
+
+  preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
+    let flows = consignment.flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
+    if(flows.length > 0) {
+      let flowsOrder = this.utilsSecuences.orderArray(flows);
+      flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
+      this.loadingScreenService.startLoading();
+      let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder)
+        .then(() => {
+          this.loadingScreenService.stopLoading();
+          const successalert = new SioAlertModel(
+            {
+              type: "success",
+              text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
+            }
+          );
+          this.sioAlertService.alert(successalert);
+        })
+        .catch((error) => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
+  }
+
+  changeLevelImpactEvent(data: any) {
     this.dateResult = this.date;
     this.loadingScreenService.startLoading();
-    this.openLockedAuthorization(data, this.data);
-    type == 1 ? this.QuestionThree() : this.QuestionOne();
+    this.openLockedImpact(data, this.data);
+    this.QuestionOne();
     this.updateOperativeLevelImpact();
   }
 
-  openLockedAuthorization(data: any, dataGrid: any) {
+  openLockedImpact(data: any, dataGrid: any) {
     const consignmentSelected = dataGrid.filter((item) => item.id === data.id)[0];
     this.model.Id = data.id;
     this.model.Consecutive = data.consecutive;
@@ -1262,20 +1300,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.consignmentImpact.recele = consignmentSelected.consignmentImpact.recele;
     this.consignmentImpact.operativeImpact = consignmentSelected.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpactManually = consignmentSelected.consignmentImpact.operativeImpactManually;
-    this.consignmentImpact.lockedAuthorization = consignmentSelected.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorizationManually = consignmentSelected.consignmentImpact.lockedAuthorizationManually;
   }
 
   // Manejo de radiobutton de Impacto Operativo
   QuestionOne() {
     this.consignmentImpact.operativeImpact = !this.consignmentImpact.operativeImpact;
     this.consignmentImpact.operativeImpact ? this.consignmentImpact.operativeImpactManually = true : this.consignmentImpact.operativeImpactManually = false;
-  }
-
-  QuestionThree() {
-    this.saveAuthorization = true;
-    this.consignmentImpact.lockedAuthorization = !this.consignmentImpact.lockedAuthorization;
-    this.consignmentImpact.lockedAuthorization ? this.consignmentImpact.lockedAuthorizationManually = true : this.consignmentImpact.lockedAuthorizationManually = false;
   }
 
   // Manejo button Guardar de operativeImpact
@@ -1290,8 +1320,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     updatedData.consignmentId = this.consignmentImpact.consignmentId;
     updatedData.operativeImpact = this.consignmentImpact.operativeImpact;
     updatedData.operativeImpactManually = this.consignmentImpact.operativeImpactManually;
-    updatedData.lockedAuthorization = this.consignmentImpact.lockedAuthorization;
-    updatedData.lockedAuthorizationManually = this.consignmentImpact.lockedAuthorizationManually;
     if (updatedData.date === undefined) {
       updatedData.date = this.utils.setYearMonthDayInDate(this.dateResult);
     }
@@ -1717,13 +1745,15 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.realEndDate = null;
     this.flow.actions = [];
     this.flow.description = data.element.name.length > 50 ? data.element.name.slice(0, 50) : data.element.name;
+    this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
         const url = '/maniobras/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
-        window.open(url); 
+        // window.open(url);
+        this.router.navigate([url]);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1737,7 +1767,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
  */
   redirectLinkManeuvers(data, flow) {
     let url = '/maniobras/maneuvers/' + data.id + '/' + flow.flowId + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
-    window.open(url, '_blank');
+    this.router.navigate([url]);
+    // window.open(url, '_blank');
   }
 
   /**
