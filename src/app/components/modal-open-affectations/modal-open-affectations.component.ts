@@ -119,12 +119,11 @@ import { isNullOrUndefined } from 'util';
         this.openAffectationEmit.emit(affectationSelected);
     }
 
-    setAllAffectationsWhitformat(serviceResponseList : Array<any> ){
-        debugger;
+    setAllAffectationsWhitformat(serviceResponseList : Array<any> ){        
         let consigmentsList = this.allConsigments;
         serviceResponseList.forEach(function(affectation){
             if(isNullOrUndefined(consigmentsList.find(consigmentDataId=> consigmentDataId.id == affectation.consignmentId))){
-                affectation.isInMainData = true;
+                affectation.isInMainData = false;
             }
             else{
                 affectation.isInMainData = true;

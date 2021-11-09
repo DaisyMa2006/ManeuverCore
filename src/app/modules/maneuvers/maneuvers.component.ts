@@ -1894,6 +1894,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
 
   openAffectationEmit(args){
+    this.loadingScreenService.startLoading(); 
     let message : string = '';
     let consigmentIdAddedListlocal : Array<string> = this.consigmentIdAddedList;    
     let currentData = this.data;
@@ -1908,6 +1909,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     });
     this.counterAddedList = 0;
     this.getOpenAfectationsAddedConsigments(message);
+    this.loadingScreenService.stopLoading(); 
   }
 
   showAddAffectationsSuccessMessage(message){
