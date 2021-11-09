@@ -18,7 +18,8 @@ export class ElementControllerService {
         do {
             this.db.getAll('elements')
                 .then((elements) => {
-                    allElements = elements
+                    allElements = elements;
+                    i = 5;
                 }, (error) => {
                     allElements = []
                 });

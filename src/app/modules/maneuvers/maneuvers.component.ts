@@ -1832,7 +1832,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   /** evento que captura cuando se da click en el boton Aperturas continuas */
   continuousAfectation() {  
-    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate;  
+    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate; 
+    this.modalOpenAffectationsComponent.allConsigments = this.data; 
     this.modalOpenAffectationsComponent.showModal();
   }
 
@@ -1856,7 +1857,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
         const url = '/maniobras/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
-        window.open(url); 
+        // window.open(url);
+        this.router.navigate([url]);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1870,7 +1872,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
  */
   redirectLinkManeuvers(data, flow) {
     let url = '/maniobras/maneuvers/' + data.id + '/' + flow.flowId + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
-    window.open(url, '_blank');
+    this.router.navigate([url]);
+    // window.open(url, '_blank');
   }
 
   /**
@@ -2035,7 +2038,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
 
   openAffectationEmit(args){
+    this.loadingScreenService.startLoading(); 
     let message : string = '';
+    this.consigmentIdAddedList = [];
     let consigmentIdAddedListlocal : Array<string> = this.consigmentIdAddedList;    
     let currentData = this.data;
     let SelectedAffectationsList = args;
@@ -2043,19 +2048,25 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       if((consigmentIdAddedListlocal.findIndex(consigmentId => consigmentId == element.consignmentId) == -1)
       && isNullOrUndefined(currentData.find(consigmentDataId=> consigmentDataId.id == element.consignmentId))
       ){                
-        message += ' ' + element.consignmentId;
+        message += ' ' + element.consignmentId + ',';
         consigmentIdAddedListlocal.push(element.consignmentId)
       }      
     });
     this.counterAddedList = 0;
-    this.getOpenAfectationsAddedConsigments(message);
+    if(consigmentIdAddedListlocal.length > 0){
+      this.getOpenAfectationsAddedConsigments(message);
+    } 
+    else{
+      this.modalOpenAffectationsComponent.closeModal();
+    }   
+    this.loadingScreenService.stopLoading(); 
   }
 
   showAddAffectationsSuccessMessage(message){
     const successalert = new SioAlertModel(
       {
         type: "success",
-        text: 'Se han añadido exitosamente a la consulta las siguientes consignaciones' + message + '.'
+        text: 'Se han añadido exitosamente a la consulta las siguientes consignaciones' + message.substring( 0, message.length - 1) + '.'
       }
     );
     this.sioAlertService.alert(successalert);    
