@@ -212,7 +212,7 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     CreateEventMasterComponent,
     ModalValidateActionComponent,
     ConsignmentSummaryComponent,
-    OpenAffectationsComponent
+    OpenAffectationsComponent,
     ManeuversListComponent,
   ],
   entryComponents: [

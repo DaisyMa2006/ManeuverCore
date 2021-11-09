@@ -1683,7 +1683,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   /** evento que captura cuando se da click en el boton Aperturas continuas */
   continuousAfectation() {  
-    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate;  
+    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate; 
+    this.modalOpenAffectationsComponent.allConsigments = this.data;  
     this.modalOpenAffectationsComponent.showModal();
   }
 
@@ -1877,6 +1878,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
 
   openAffectationEmit(args){
+    this.loadingScreenService.startLoading(); 
     let message : string = '';
     let consigmentIdAddedListlocal : Array<string> = this.consigmentIdAddedList;    
     let currentData = this.data;
@@ -1891,6 +1893,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     });
     this.counterAddedList = 0;
     this.getOpenAfectationsAddedConsigments(message);
+    this.loadingScreenService.stopLoading(); 
   }
 
   showAddAffectationsSuccessMessage(message){

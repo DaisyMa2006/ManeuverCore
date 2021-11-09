@@ -11,6 +11,7 @@ import Utilities from 'src/app/utils/utilities';
 import { DatePipe } from '@angular/common';
 import { AffectationModel } from 'src/app/model/Affectations.model';
 import { RouterLink } from '@angular/router';
+import { isNullOrUndefined } from 'util';
 
 
 @Component({
@@ -34,7 +35,8 @@ import { RouterLink } from '@angular/router';
     scheduledStartDate: string;
     utilities = new Utilities();
     private sioAlert: any;
-    allAffectations: Array<AffectationModel>;   
+    allAffectations: Array<AffectationModel>;
+    allConsigments: Array<any> = [];   
     pageSettings;
     toolbar;
     filterSettings;
@@ -72,7 +74,7 @@ import { RouterLink } from '@angular/router';
     closeModal() {
         this.grid.pageSettings.currentPage = 1;
         this.grid.clearSelection();
-        this.modalOpenAffectations.hide();
+        this.modalOpenAffectations.hide();       
     }
     
     getContinuousAfectation() {          
@@ -80,7 +82,7 @@ import { RouterLink } from '@angular/router';
         this.loadingScreenService.startLoading();    
         this.maneuversService.getOpenAffectations(date)
           .then((data) => {
-            this.allAffectations = data;
+            this.setAllAffectationsWhitformat(data);
             this.loadingScreenService.stopLoading();
             this.modalOpenAffectations.show();  
           })
@@ -112,8 +114,22 @@ import { RouterLink } from '@angular/router';
         }      
     }  
 
-    addAffectationEvent(){
+    addAffectationEvent(){       
         let affectationSelected = this.grid.getSelectedRecords();
         this.openAffectationEmit.emit(affectationSelected);
+    }
+
+    setAllAffectationsWhitformat(serviceResponseList : Array<any> ){        
+        let consigmentsList = this.allConsigments;
+        serviceResponseList.forEach(function(affectation){
+            if(isNullOrUndefined(consigmentsList.find(consigmentDataId=> consigmentDataId.id == affectation.consignmentId))){
+                affectation.isInMainData = false;
+            }
+            else{
+                affectation.isInMainData = true;
+            }
+        });
+
+        this.allAffectations = serviceResponseList;
     }
   }
