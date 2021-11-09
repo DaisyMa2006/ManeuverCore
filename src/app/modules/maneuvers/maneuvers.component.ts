@@ -1880,6 +1880,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   openAffectationEmit(args){
     this.loadingScreenService.startLoading(); 
     let message : string = '';
+    this.consigmentIdAddedList = [];
     let consigmentIdAddedListlocal : Array<string> = this.consigmentIdAddedList;    
     let currentData = this.data;
     let SelectedAffectationsList = args;
@@ -1887,12 +1888,18 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       if((consigmentIdAddedListlocal.findIndex(consigmentId => consigmentId == element.consignmentId) == -1)
       && isNullOrUndefined(currentData.find(consigmentDataId=> consigmentDataId.id == element.consignmentId))
       ){                
-        message += ' ' + element.consignmentId;
+        message += ' ' + element.consignmentId + ',';
         consigmentIdAddedListlocal.push(element.consignmentId)
       }      
     });
     this.counterAddedList = 0;
-    this.getOpenAfectationsAddedConsigments(message);
+
+    if(consigmentIdAddedListlocal.length > 0){
+      this.getOpenAfectationsAddedConsigments(message);
+    } 
+    else{
+      this.modalOpenAffectationsComponent.closeModal();
+    }   
     this.loadingScreenService.stopLoading(); 
   }
 
@@ -1900,7 +1907,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const successalert = new SioAlertModel(
       {
         type: "success",
-        text: 'Se han añadido exitosamente a la consulta las siguientes consignaciones' + message + '.'
+        text: 'Se han añadido exitosamente a la consulta las siguientes consignaciones' + message.substring(0, message.length-1) + '.'
       }
     );
     this.sioAlertService.alert(successalert);    
