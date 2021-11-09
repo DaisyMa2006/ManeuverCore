@@ -43,6 +43,7 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ActionService } from 'src/app/api/services/sio/action.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
@@ -82,6 +83,7 @@ describe('ManeuversEditComponent', () => {
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },
         { provide: MatrixControllerService, useClass: MatrixControllerServiceMock },
         { provide: FlowSelectableElementService, useClass: FlowSelectableElementServiceMock },
+        { provide: AuthenticationService, useClass: AuthenticationMock },
         {
           provide: ActivatedRoute, useValue: {
             snapshot: {
@@ -97,7 +99,7 @@ describe('ManeuversEditComponent', () => {
             }
           }
         },
-        AuthenticationService,
+        // AuthenticationService,
         ActionsServiceEvent,
         EventManeuverServiceEvent,
         FlowServiceEvent,
@@ -145,7 +147,7 @@ describe('ManeuversEditComponent', () => {
     spyOn(flowTypicalServices, 'updateTypical').and.returnValue(Promise.resolve(flows.loadFlowTypicalMock()));
     eventManeuverServiceEvent = TestBed.get(EventManeuverServiceEvent);
     // spyOn(eventManeuverServiceEvent, 'peticionOpenModalEvent').and.returnValue('test');
-    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree').and.returnValue(true);
+    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree');
     const sectionTimesComponent = jasmine.createSpyObj('SectionTimesComponent', ['setStartDatesInEdit', 'changeValueDescription', 'consecutive', 'setChangeEndDate']);
     component.$sectionTimes = sectionTimesComponent;
     const dragComponent = jasmine.createSpyObj('DraggableEditComponent', ['getTransitionsByAction','valueChangeFlowStatus','changeEndDateTemplate','valueChangeScheduledStartDateFlow','valueChangeStartDate','hiddenFilter', 'updateDragActions', 'getTransitionsByAction']);
@@ -191,6 +193,7 @@ describe('ManeuversEditComponent', () => {
   it('fn clearForm in maneuvers edit option maneuvers', () => {
     component.ngOnInit();
     component.typePanel = 'maneuvers';
+    component.hasPermission = () => { return false }
     spyOn(component, "setTemplateValues");
     component.clearForm();
     expect(component.setTemplateValues).toHaveBeenCalled();
@@ -207,6 +210,7 @@ describe('ManeuversEditComponent', () => {
   it('fn clearForm in maneuvers edit option event', () => {
     component.ngOnInit();
     component.typePanel = 'event';
+    component.hasPermission = () => { return false }
     spyOn(component, "setTemplateValuesEvent");
     component.clearForm();
     expect(component.setTemplateValuesEvent).toHaveBeenCalled();
@@ -379,7 +383,7 @@ describe('ManeuversEditComponent', () => {
     component.typePanel = 'maneuvers';
     component.panelDash = null;
     component.redirectLink(null);
-    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/tablero-control-ejecucionesobras']);
+    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/tablero-control-ejecuciones']);
   });
 
   it('should redirect event to link', () => {
@@ -420,7 +424,7 @@ describe('ManeuversEditComponent', () => {
     }
     let flows = new FlowsMocks();
     component.flow = flows.loadFlowMock(); +
-      spyOn(component, 'setTemplateValuesEvent').and.returnValue(true);
+      spyOn(component, 'setTemplateValuesEvent');
     component.userEditingFlow({ 'userEditing': null });
     expect(component.setTemplateValuesEvent).toHaveBeenCalled();
   });

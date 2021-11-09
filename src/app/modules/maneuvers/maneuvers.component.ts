@@ -853,8 +853,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     $("#levelImpactModal").modal('hide');
     $("#levelImpactOperativeModal").modal('hide');
     $("#actualStatusModal").modal('hide');
-    this.endRealDateModal.hide();
     this.startRealDateModal.hide();
+    this.endRealDateModal.hide();
     //modales afectacion
     this.startRealDateElementModal.hide();
     this.endRealDateElementModal.hide();
