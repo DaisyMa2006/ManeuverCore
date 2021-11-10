@@ -306,7 +306,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     if (this.route.snapshot.queryParams['updateSuccess']) {
       let message = 'Plantilla actualizada con éxito';
       let typeMessage = 'success';
-      this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+      this.sioAlert.userMessages(typeMessage, message);
     }
     this.user = this.auth.user();//obtiene la información de loggin del usuario
     if (localStorage.getItem('TempTextCons') != null) {
@@ -973,7 +973,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if(updatedDataAffectations.length == (index + 1)){
           this.hideModals();
           setTimeout(() => { this.loadingScreenService.stopLoading();}, 2000);
-          this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Las afectaciones han sido actualizadas'));
+          this.sioAlert.userMessages('success', 'Las afectaciones han sido actualizadas');
         }
       });
       if(updatedDataAffectations.length == 0 && isNullOrUndefined(updatedData.ActualStatusId)){
@@ -991,7 +991,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.saveChangeAffectation(updatedData);
     this.hideModals();
     setTimeout(() => { this.loadingScreenService.stopLoading();}, 1000);
-    this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Afectación: ' + updatedData.id + ' actualizada'));
+    this.sioAlert.userMessages('success', 'Afectación: ' + updatedData.id + ' actualizada');
   }
 
   updateRealEndDate() {
@@ -1061,15 +1061,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.loadingScreenService.stopLoading();
         let message = 'Consignación: ' + consigmentData.Consecutive + ' actualizada.';
         let typeMessage = 'success';
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+        this.sioAlert.userMessages(typeMessage, message);
       })
-      .catch((response) => {
+      .catch((error) => {
         this.loadingScreenService.stopLoading();
         this.hideModals();
-        let message = 'Se ha producido un error al guardar la consignación. '
-          + consigmentData.Consecutive;
-        let typeMessage = 'error';
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
 
@@ -1125,9 +1122,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveChangeAffectation(affectationData: AffectationModel) {
     this.maneuversService.updateAffectation(affectationData)
       .then(() => { })
-      .catch(() => {
+      .catch((error) => {
         this.loadingScreenService.stopLoading();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser('Se ha producido un error al guardar la afectación. ' + affectationData.id));
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
   deleteRealStartDate(){
@@ -1433,15 +1430,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.maneuversService.updateConsignmentImpact(updatedData).then((data) => {
       this.loadingScreenService.stopLoading();
       this.saveAuthorization = false;
-      let message = 'Consignación: ' + updatedData.consignmentId + ' actualizada.';
-      let typeMessage = 'success';
-      this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+      this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
     })
       .catch((error) => {
         const authorizationOrLevelImpact = this.saveAuthorization ? "autorización" : "impacto operativo";
         const message = "Se ha producido un error al guardar " + authorizationOrLevelImpact + " de la consignación " + updatedData.consignmentId;
-        const typeMessage = 'error';
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+        this.sioAlert.userMessages('error', message);
         setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
       });
   }
@@ -1494,9 +1488,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         }
         event.childGrid.dataSource = [...this.detail];
       } catch (error) {
-        let message = `Error cargando la afectación para el elemento ${affectation.elementId}`;
-        let typeMessage = 'error';
-        this.sioAlert.userMessages(typeMessage, this.utilities.parseMessageServerInMessageUser(message));
+        this.sioAlert.userMessages('error', `Error cargando la afectación para el elemento ${affectation.elementId}`);
       }
     });
   }
@@ -1778,15 +1770,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.sioAlertService.alert(erroralertModel);
   }
 
-  createPiFormulasEvent() {
-    this.receleService.createPiFormulas()
-      .then((data) => {
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-  }
-
   /**
    * Calcula el numero de semana a partir de la fecha
    * @param fecha
@@ -1967,7 +1950,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado en ejecución, finalizada o validada.'
         break;
     }
-    this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(message));
+    this.sioAlert.userMessages('error', message);
   }
 
   public sortComparer = (reference: number, comparer: number) => {
@@ -2024,11 +2007,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.data[indexConsignment].consignmentImpact.npc = updatedData.npc;
           this.data[indexConsignment].consignmentImpact.hasNPC = updatedData.npc ? 'Si':'No';
         }
-        this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Consignación: ' + updatedData.consignmentId + ' actualizada.'));
+        this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
         this.loadingScreenService.stopLoading();
       },
         () => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar la consignación " + updatedData.consignmentId));
+          this.sioAlert.userMessages('error', "Se ha producido un error al actualizar la consignación " + updatedData.consignmentId);
           this.loadingScreenService.stopLoading();
         });
     }

@@ -35,7 +35,8 @@ export default class convertString {
                 message = "Se han realizado múltiples peticiones, espere un momento y vuelva a intentarlo.";
                 break;
             case 500:
-                message = (!isNullOrUndefined(error.error.userMessage) &&  error.error.userMessage != '') ? "Error en el servidor. " + error.error.userMessage : "Error en el servidor." ;
+                message = "Error en el servidor. ";
+                // message = (!isNullOrUndefined(error.error.userMessage) &&  error.error.userMessage != '') ? "Error en el servidor. " + error.error.userMessage : "Error en el servidor." ;
                 break;
             case 502:
                 message = "Para la dirección " + error.url + " no hubo una respuesta del servidor.";
