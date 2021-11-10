@@ -881,6 +881,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.actualStatusModal.hide();
     this.endRealDateModal.hide();
     this.startRealDateModal.hide();
+    this.endRealDateModal.hide();
     //modales afectacion
     this.startRealDateElementModal.hide();
     this.endRealDateElementModal.hide();
