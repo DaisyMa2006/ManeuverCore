@@ -380,35 +380,36 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
           }
           this.setAffectationInAsociatedElement(item.affectations);
         });
-        Flow.actions.forEach((item, i) => {
-          item.error = false;
-          item.index = item.order;
-          item.position = i.toString();
-
-          const count = this.partnersElements.filter(
-            (element) => element.id === item.elementId
-          ).length;
-          if (count < 1) {
-            this.partnersElements = [
-              ...this.partnersElements,
-              {
-                id: item.elementId,
-                elementId: item.elementId,
-                value: item.elementName,
-                description: item.elementName,
-                elementType: item.elementTypeId,
-                company: item.elementCompanyShortName,
-                companyName: item.elementCompanyName,
-                system: item.system,
-              },
-            ];
-          }
-          if (item.actionTypeId !== environment.verification_action) {
-            item.active = true;
-          } else {
-            item.active = false;
-          }
-        });
+        if (this.consignmentGroupGrid.flowId == Flow.id) {
+          Flow.actions.forEach((item, i) => {
+            item.error = false;
+            item.index = item.order;
+            item.position = i.toString();
+            const count = this.partnersElements.filter(
+              (element) => element.id === item.elementId
+            ).length;
+            if (count < 1) {
+              this.partnersElements = [
+                ...this.partnersElements,
+                {
+                  id: item.elementId,
+                  elementId: item.elementId,
+                  value: item.elementName,
+                  description: item.elementName,
+                  elementType: item.elementTypeId,
+                  company: item.elementCompanyShortName,
+                  companyName: item.elementCompanyName,
+                  system: item.system,
+                },
+              ];
+            }
+            if (item.actionTypeId !== environment.verification_action) {
+              item.active = true;
+            } else {
+              item.active = false;
+            }
+          });
+        }
         this.dataSendDataElementsEmit.emit(this.partnersElements);
         this.loadingScreenService.stopLoading();
       })
