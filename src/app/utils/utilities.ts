@@ -35,7 +35,12 @@ export default class convertString {
                 message = "Se han realizado múltiples peticiones, espere un momento y vuelva a intentarlo.";
                 break;
             case 500:
-                message = "Error en el servidor. ";
+                if(!isNullOrUndefined(error._body)) {
+                    let errorJson = JSON.parse(error._body);
+                    message = !isNullOrUndefined(errorJson.devMessage) ? errorJson.devMessage : "Error en el servidor. ";
+                }else {
+                    message = "Error en el servidor. ";
+                }
                 // message = (!isNullOrUndefined(error.error.userMessage) &&  error.error.userMessage != '') ? "Error en el servidor. " + error.error.userMessage : "Error en el servidor." ;
                 break;
             case 502:
