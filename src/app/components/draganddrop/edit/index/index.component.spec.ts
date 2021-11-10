@@ -1148,7 +1148,7 @@ describe('DraggableEditComponent', () => {
   it('Shold test editModeListenerAction',() => {
     component.getTransitionsByAction = () => []
     spyOn(actionServiceEvent,'changeTime');
-    spyOn(component,'actionCNDchange').and.returnValue(true);
+    component.actionCNDchange = () => {};
     const childComponent = jasmine.createSpyObj('DraggableContentEditComponent', ['$body']);
     component.$contentEditFuntions = childComponent;
     const childComponentBody = jasmine.createSpyObj('DraggableContentBodyEditComponent', ['validatePositionIndex']);
@@ -1220,6 +1220,7 @@ describe('DraggableEditComponent', () => {
     component.endValidateTransitions = false;
     component.actionsByGroupAction = [{typeId:'type', actions:actionsLockedMock.slice()}];
     component.indexAction = 0;
+    component.getPlantCEN = () => { return ''};
     component.createAction('type', 'actionTypeId', 'consignmentId',undefined);
     expect(component.changeActions.emit).toHaveBeenCalled();
   })
@@ -1238,6 +1239,7 @@ describe('DraggableEditComponent', () => {
     component.endValidateTransitions = false;
     component.actionsByGroupAction = [{typeId:'type', actions:actionsLockedMock.slice()}];
     component.indexAction = 0;
+    component.getPlantCEN = () => { return ''};
     component.createAction('type', 'actionTypeId', 'consignmentId',undefined);
     expect(component.changeActions.emit).toHaveBeenCalled();
   })
@@ -1260,6 +1262,7 @@ describe('DraggableEditComponent', () => {
     component.actionsByGroupAction = [{typeId:'type', actions:actionsLockedMock.slice()}];
     component.indexAction = null;
     component.validateCompanyInit = () => {};
+    component.getPlantCEN = () => { return ''};
     component.createAction('type', 'actionTypeId', 'consignmentId','Beq0801');
     expect(component.validateTransitionsNewActions).toHaveBeenCalled();
   })
@@ -1315,8 +1318,8 @@ describe('DraggableEditComponent', () => {
   })
 
   it('Should test valueChangeContentEmit',() => {
-    spyOn(component['actionsServiceEvent'],'aditionalFields').and.returnValue(true);
-    spyOn(component['actionsServiceEvent'],'showTransitionsErrors').and.returnValue(true);
+    spyOn(component['actionsServiceEvent'],'aditionalFields');
+    spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
     component.valueChangeContentEmit(true);
     expect(component['actionsServiceEvent'].aditionalFields).toHaveBeenCalled();
   })
@@ -1353,7 +1356,7 @@ describe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue(true)
+    spyOn(component,'setElementCausingByAction');
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
@@ -1371,7 +1374,7 @@ describe('DraggableEditComponent', () => {
     const promise = Promise.resolve(true)
     spyOn(component,'validateTransitions').and.returnValue(promise)
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
-    spyOn(component,'setElementCausingByAction').and.returnValue(true)
+    spyOn(component,'setElementCausingByAction')
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
     spyOn(component['editUtils'],'blockTimesOrder').and.returnValue(actionsMock.slice());
     spyOn(component['createUtils'],'removeAllErrorsTransitions').and.returnValue(actionsMock.slice());
@@ -1457,7 +1460,7 @@ describe('DraggableEditComponent', () => {
   it('Should test priorAuthorizationIndex true', () => {
     component.actions = actionsMock.slice();
     component.actions[0].withPriorAuthorization = true;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(true);
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit');
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toBeTruthy();
   })
@@ -1466,7 +1469,7 @@ describe('DraggableEditComponent', () => {
     let actions = actionsMock.slice();
     actions.forEach(item => item.withPriorAuthorization = false);
     component.actions = actions;
-    spyOn(component.priorAuthorizationWasClickedIndex,'emit').and.returnValue(true);
+    spyOn(component.priorAuthorizationWasClickedIndex,'emit');
     component.priorAuthorizationIndex();
     expect(component.priorAuthorizationWasClickedIndex.emit).toHaveBeenCalled();
   })
@@ -1532,7 +1535,7 @@ describe('DraggableEditComponent', () => {
     const valueChangeOfParam = 'test';
     component.actions = actionsMock.slice();
     component.elements = elementsMock.loadElements().slice()
-    component['createUtils'].checkIsFirstElementOfAction = () => [component.actions[0]];
+    component['createUtils'].checkIsFirstElementOfAction = () => {return true};
     spyOn(component,'getLastActionsByElementsDb');
     component.getLastActionsByElements(valueChangeOfParam);
     expect(component.getLastActionsByElementsDb).toHaveBeenCalled()
@@ -1587,8 +1590,8 @@ describe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
     // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue(of('validateActionsTypicalsOrHistoricals'));
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
-    spyOn(component.changeActions,'emit').and.returnValue(true);
+    spyOn(actionServiceEvent,'aditionalFields');
+    spyOn(component.changeActions,'emit');
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled()
   })
@@ -1603,8 +1606,8 @@ describe('DraggableEditComponent', () => {
     spyOn(component['createUtils'],'removeAllErrorsTransitions');
     spyOn(component['createTypicalFlowsUtil'],'changeOrderIndexAction').and.returnValue(component.actions);
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(component.actions)
-    spyOn(actionServiceEvent,'aditionalFields').and.returnValue(true);
-    spyOn(component.changeActions,'emit').and.returnValue(true);
+    spyOn(actionServiceEvent,'aditionalFields');
+    spyOn(component.changeActions,'emit');
     // spyOn(actionServiceEvent,'onchangeValidateTransitions').and.returnValue('validateActionsTypicalsOrHistoricals')
     component.createActionTypicalsOrHistoricals(actionsMock.slice());
     expect(component.changeActions.emit).toHaveBeenCalled();
