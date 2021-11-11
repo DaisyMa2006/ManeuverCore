@@ -29,16 +29,12 @@
             </e-column>
             <e-column field='actionType.value'  headerText='Acción' width='65'>
               <ng-template #template let-action>
-                <ejs-tooltip content="{{action.actionType.value}}">
                   {{action.actionType.value}}
-                </ejs-tooltip>
               </ng-template>
             </e-column>
             <e-column field='elementName'  headerText='Elemento' width='145'>
               <ng-template #template let-action>
-                <ejs-tooltip content="{{action.elementName}}">
                   {{action.elementName}}
-                </ejs-tooltip>
               </ng-template>
             </e-column>
               <e-column field='elementCompanyShortName'  headerText='Agente' width='60'></e-column>
