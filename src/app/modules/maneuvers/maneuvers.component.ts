@@ -247,6 +247,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   consigmentIdAddedList : Array<string> = [];
   counterAddedList  : number = 0;
   enableRowPreAuthorization: boolean = true;
+  isOneAffectation: boolean;
 
 
   constructor(
@@ -988,10 +989,15 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   updateOneAffectation(updatedData){
+    this.isOneAffectation = true;
     this.saveChangeAffectation(updatedData);
+  }
+
+  thenInAffectation(updatedData){
     this.hideModals();
     setTimeout(() => { this.loadingScreenService.stopLoading();}, 1000);
     this.sioAlert.userMessages('success', 'Afectación: ' + updatedData.id + ' actualizada');
+    this.isOneAffectation = false;
   }
 
   updateRealEndDate() {
@@ -1054,7 +1060,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // actuliaza la data en grid de consignaciones
   saveChangeConsignment(consigmentData: ConsignacionesModel) {
     this.loadingScreenService.startLoading();
-    this.maneuversService.updateFields(consigmentData, new Date(this.date).toISOString())
+    const dateService = moment(this.date).format('YYYY-MM-DD');
+    this.maneuversService.updateFields(consigmentData, dateService)
       .then(() => {
         this.hideModals();
         if(!this.isReplicate)
@@ -1121,7 +1128,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // actualiza la data en grid de afectaciones
   saveChangeAffectation(affectationData: AffectationModel) {
     this.maneuversService.updateAffectation(affectationData)
-      .then(() => { })
+      .then(() => {
+        if(this.isOneAffectation){this.thenInAffectation(affectationData)}
+       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
