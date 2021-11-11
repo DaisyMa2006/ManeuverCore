@@ -506,7 +506,7 @@ describe('DraggableEditComponent', () => {
 
   it('Should test valueChangeInstructionTime 2',() => {
     let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
-    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve());
     component.checkValidationTime = false;
     component.valueChangeInstructionTime(event);
     expect(actionService.updateFields).toHaveBeenCalled();
@@ -546,7 +546,7 @@ describe('DraggableEditComponent', () => {
       }
     };
     component.typePanel = 'event';
-    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve());
     component.checkValidationTime = false;
     component.valueChangeOccurrenceTime(event);
     expect(actionService.updateFields).toHaveBeenCalled();
@@ -577,7 +577,7 @@ describe('DraggableEditComponent', () => {
 
   it('Should test valueChangeConfirmationTime 2',() => {
     let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
-    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve());
     component.checkValidationTime = false;
     component.valueChangeConfirmationTime(event);
     expect(actionService.updateFields).toHaveBeenCalled();
@@ -654,17 +654,15 @@ describe('DraggableEditComponent', () => {
 
   it('Should test updateFieldsService catch', () => {
     const action = actionsMock[0];
-    const promise = Promise.reject(true);
     spyOn(loading,'startLoading')
     component.actionCNDchange = () => {};
+    spyOn(actionService,'updateFields').and.returnValue(Promise.reject({status:500}));
     component.updateFieldsService(action, true);
-    spyOn(actionService,'updateFields').and.returnValue(Promise.resolve(() => {
-      expect(actionService.updateFields).toHaveBeenCalled(); 
-    }));
+    expect(actionService.updateFields).toHaveBeenCalled();
   })
 
   it('should test service in updateFieldsService method', () => {
-    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve());
     component.updateFieldsService({}, true);
     expect(actionService.updateFields).toHaveBeenCalled();
   });
@@ -944,14 +942,12 @@ describe('DraggableEditComponent', () => {
 
   it('Should test validationErrorTooltip originPanelId consignment catch', () => {
     component.actions = actionsMock;
-    const promise = Promise.reject();
     const matrixValidationInDB = [{action:{flow:{consignment:'C0123'},originPanelId:'286150a3-bb6d-47b3-806b-59978eda3d31', statusTypeId:'test', actionType: {value:'validacion erronea'}}}];
     component.statusAction = [{id:'test', value:'error'}];
     component.panels = [{id:'286150a3-bb6d-47b3-806b-59978eda3d31', value:'maneuvers'}];
+    spyOn(maneuverService,'get').and.returnValue(Promise.reject({status: 500}));
     component.validationErrorTooltip(0, matrixValidationInDB, 0);
-    spyOn(component, 'sioAlert').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(maneuverService.get).toHaveBeenCalled();
   })
 
   it('Should test validationErrorTooltip originPanelId historical', () => {
@@ -973,6 +969,7 @@ describe('DraggableEditComponent', () => {
   })
 
   it('Should test changeEndDateTemplate',() => {
+    component.removeErrors = () => {};
     spyOn(component,'valueChangeScheduledStartDate');
     component.changeEndDateTemplate();
     expect(component.valueChangeScheduledStartDate).toHaveBeenCalled();
@@ -994,10 +991,9 @@ describe('DraggableEditComponent', () => {
     spyOn(component['multiSortableUtils'],'load');
     spyOn(component['loadingScreenService'],'startLoading');
     spyOn(component['sioAlert'],'userMessages');
+    spyOn(typeValuesService,'getbytype').and.returnValue(Promise.reject({status: 500}));
     component.ngOnInit();
-    spyOn(typeValuesService,'getbytype').and.returnValue(Promise.resolve(() => {
-      expect(component['sioAlert'].userMessages).toHaveBeenCalled();
-    }));
+    expect(typeValuesService.getbytype).toHaveBeenCalled();
   })
 
   it('Should test ngOnInit then', () => {
@@ -1194,6 +1190,7 @@ describe('DraggableEditComponent', () => {
 
   it('Should test createActionWithDiferentElements', () => {
     component['selectedElements'] = [{id:'11-22'}];
+    component.removeErrors = () => {}
     spyOn(component,'createAction');
     component.createActionWithDiferentElements('type', 'typeElement', 'C01234');
     expect(component.createAction).toHaveBeenCalled();
@@ -1294,7 +1291,7 @@ describe('DraggableEditComponent', () => {
   it('Should test valueChangeTransition', () => {
     component.removeErrors = () => {}; 
     spyOn(component,'setElementCausingByAction') 
-    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true))
+    spyOn(component,'validateTransitions');
     component['createUtils'].removeAllErrorsTransitions = () => actionsMock.slice();
     component.valueChangeTransition(actionsMock[0],0);
     expect(component.setElementCausingByAction).toHaveBeenCalled();
@@ -1308,7 +1305,7 @@ describe('DraggableEditComponent', () => {
     spyOn(component,'setElementCausingByAction')
     component['createUtils'].removeAllErrorsTransitions = () => actionsMock.slice();
     component.removeErrors = () => {}; 
-    spyOn(component,'validateTransitions').and.returnValue(Promise.resolve(true))
+    spyOn(component,'validateTransitions');
     spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
     component.validateActionToBeElement = () =>{}
     component.valueChangeElement(event,0);
@@ -1353,8 +1350,7 @@ describe('DraggableEditComponent', () => {
     component.removeErrors = () => {}
     component.changeTimeAssociatedPosition = () => {}
     component.typePanel = 'typicalsFlows';
-    const promise = Promise.resolve(true)
-    spyOn(component,'validateTransitions').and.returnValue(promise)
+    spyOn(component,'validateTransitions');
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
     spyOn(component,'setElementCausingByAction');
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
@@ -1371,8 +1367,7 @@ describe('DraggableEditComponent', () => {
     component.removeErrors = () => {}
     component.changeTimeAssociatedPosition = () => {}
     component.typePanel = 'xxx';
-    const promise = Promise.resolve(true)
-    spyOn(component,'validateTransitions').and.returnValue(promise)
+    spyOn(component,'validateTransitions');
     spyOn(component['actionsServiceEvent'],'showTransitionsErrors');
     spyOn(component,'setElementCausingByAction')
     spyOn(component['createUtils'],'changeOrderIndexAction').and.returnValue(actionsMock.slice());
@@ -1699,7 +1694,7 @@ describe('DraggableEditComponent', () => {
 
   it('should update cne zone when panel is typicalsFlows', () => {
     let action = actionsMock.slice()[0];
-    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.resolve(true));
+    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.resolve());
     component.typePanel = 'events'
     component.updateCneZoneEvent(action);
     expect(cneZoneService.filterZones).toHaveBeenCalled();
@@ -1707,7 +1702,7 @@ describe('DraggableEditComponent', () => {
 
   it('should update cne zone when panel is different to typicalsFlows', () => {
     let actions = actionsMock.slice();
-    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.resolve(true));
+    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.resolve());
     component.typePanel = 'typicalsFlows';
     component.actions = actions
     component.updateCneZoneEvent(actions[0]);

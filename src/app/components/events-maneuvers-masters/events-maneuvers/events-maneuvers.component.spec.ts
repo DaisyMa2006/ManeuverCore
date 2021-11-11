@@ -359,11 +359,10 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.TempFilter = () => {};
     component.getAllElements = () => {};
     component.maneuverSecuence = () => {};
-    component.ngOnInit();
     let arrayData = [{id:"1"}]
-    spyOn(eventsService ,'getLastEvents').and.returnValue(Promise.resolve((arrayData) => {
-      expect(component.eventsData).toEqual(arrayData);
-    }));
+    spyOn(eventsService ,'getLastEvents').and.returnValue(Promise.resolve((arrayData)));
+    component.ngOnInit();
+    expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
 
   it('Should call eventsManeuver service', () => {

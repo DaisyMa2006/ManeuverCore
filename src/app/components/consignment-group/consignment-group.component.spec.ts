@@ -110,10 +110,9 @@ describe('ConsignmentGroupComponent', () => {
   })
 
   it('Should test updateConsignmentGroup (catch)', () => {
-    const promise = Promise.reject(true);
+    spyOn(maneuversService,'updateGroupConsignment').and.returnValue( Promise.reject());
+    component.getGroupsForDay = () => {return Promise.resolve()};
     component.updateConsignmentGroup();
-    spyOn(component.sioAlert,'userMessages').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(maneuversService.updateGroupConsignment).toHaveBeenCalled();
   })
 });
