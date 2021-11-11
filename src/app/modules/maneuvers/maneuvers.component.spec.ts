@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ManeuversComponent } from './maneuvers.component'
-import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
+import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, inject, Component } from '@angular/core';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
 import { ConvertDateDDMMYYYY, ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { FormBuilder } from '@angular/forms';
@@ -159,6 +159,15 @@ describe('ManeuversComponent', () => {
       .and.callFake(mockLocalStorage.removeItem);
     spyOn(localStorage, 'clear')
       .and.callFake(mockLocalStorage.clear);
+
+      $.fn.hide = () => { }
+      $.fn.modal = () => { }
+      spyOn($.fn, 'modal');
+      component.startRealDateModal = jasmine.createSpyObj('startRealDateModal', ['hide']);
+      component.endRealDateModal = jasmine.createSpyObj('endRealDateModal', ['hide']);
+      component.startRealDateElementModal = jasmine.createSpyObj('startRealDateElementModal', ['hide']);
+      component.endRealDateElementModal = jasmine.createSpyObj('endRealDateElementModal', ['hide']);
+      component.actualStatusModal = jasmine.createSpyObj('actualStatusModal', ['hide']); 
   });
 
   it('should create component of maneuvers', () => {
@@ -933,25 +942,22 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should hide all modals', () => {
-    $.fn.hide = () => { }
-    $.fn.modal = () => { }
-    spyOn($.fn, 'modal');
-    component.startRealDateModal = jasmine.createSpyObj('startRealDateModal', ['hide']);
-    component.endRealDateModal = jasmine.createSpyObj('endRealDateModal', ['hide']);
-    component.startRealDateElementModal = jasmine.createSpyObj('startRealDateElementModal', ['hide']);
-    component.endRealDateElementModal = jasmine.createSpyObj('endRealDateElementModal', ['hide']);
-    component.actualStatusModal = jasmine.createSpyObj('actualStatusModal', ['hide']); 
     component.hideModals();
     expect($.fn.modal).toHaveBeenCalled();
   })
 
   it('Should test updateRealStartDate', () => {
-    spyOn(component, 'saveChangeConsignment')
+    spyOn(component, 'saveChangeConsignment');
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.data[0].affectations[1].scheduledStartDate = '2015-09-01T07:15:00'; 
+    component.affectationsUpdate = component.data[0].affectations;
+    component.isReplicate = true;
     component.showAlertdelete = false;
     component.model = new ConsignacionesModel();
     component.model.Consecutive = '123';
     component.model.ActualStatusId = 'asdf';
     component.model.RealStartDate = '2015-09-01T07:15:00';
+    component.model.ScheduledStartDate = '2015-09-01T07:15:00';
     component.model.CauseStatusChangeId = 'ppaass';
     component.model.StatusChangeDate = '2015-09-01T07:15:00';
     component.model.StatusChangeObservation = 'test';
@@ -960,7 +966,8 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should test by else in updateRealStartDate', () => {
-    spyOn(component, 'saveChangeConsignment')
+    spyOn(component, 'saveChangeConsignment');
+    component.isReplicate = true;
     component.showAlertdelete = false;
     component.model = new ConsignacionesModel();
     component.model.Consecutive = '123';
@@ -974,7 +981,8 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should test updateRealStartDate with showAlertDelete in true', () => {
-    spyOn(component, 'saveChangeConsignment')
+    spyOn(component, 'saveChangeConsignment');
+    component.isReplicate = true;
     component.showAlertdelete = true;
     component.model = new ConsignacionesModel();
     component.model.Consecutive = '123';
@@ -988,7 +996,11 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should test updateRealEndDate', () => {
-    spyOn(component, 'saveChangeConsignment')
+    spyOn(component, 'saveChangeConsignment');
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.data[0].affectations[1].scheduledEndDate = '2015-09-01T07:15:00'; 
+    component.affectationsUpdate = component.data[0].affectations;
+    component.isReplicate = true;
     component.validateConsignmentForChangeState = () => { return true }
     component.showAlertdelete = false;
     component.model = new ConsignacionesModel();
@@ -996,6 +1008,7 @@ describe('ManeuversComponent', () => {
     component.model.ActualStatusId = 'dd';
     component.model.RealStartDate = '2015-09-01T07:15:00';
     component.model.RealEndDate = '2015-09-01T07:15:00';
+    component.model.ScheduledEndDate = '2015-09-01T07:15:00';
     component.model.CauseStatusChangeId = 'ppaass';
     component.model.StatusChangeDate = '2015-09-01T07:15:00';
     component.model.StatusChangeObservation = 'test';
@@ -1005,11 +1018,28 @@ describe('ManeuversComponent', () => {
 
   it('Should test by else in updateRealEndDate', () => {
     spyOn(component, 'saveChangeConsignment')
-    component.validateConsignmentForChangeState = () => { return true }
+    component.validateConsignmentForChangeState = () => { return true };
     component.showAlertdelete = false;
     component.model = new ConsignacionesModel();
     component.model.Consecutive = '123';
     component.model.ActualStatusId = 'dd';
+    component.model.RealStartDate = '2015-09-01T07:15:00';
+    component.model.RealEndDate = undefined;
+    component.model.CauseStatusChangeId = 'ppaass';
+    component.model.StatusChangeDate = '2015-09-01T07:15:00';
+    component.model.StatusChangeObservation = 'test';
+    component.updateRealEndDate();
+    expect(component.saveChangeConsignment).toHaveBeenCalled();
+  })
+
+  it('Should test by else in updateRealEndDate with updateOneAffectation', () => {
+    spyOn(component, 'saveChangeConsignment')
+    component.validateConsignmentForChangeState = () => { return true };
+    component.isReplicate = false;
+    component.showAlertdelete = false;
+    component.model = new ConsignacionesModel();
+    component.model.Consecutive = '123';
+    component.model.ActualStatusId = null;
     component.model.RealStartDate = '2015-09-01T07:15:00';
     component.model.RealEndDate = undefined;
     component.model.CauseStatusChangeId = 'ppaass';
@@ -1192,6 +1222,7 @@ describe('ManeuversComponent', () => {
 
   it('Should test deleteRealStartDate', () => {
     component.model = new ConsignacionesModel();
+    component.isReplicate = false;
     component.model.Id = '1'
     component.data = [{ consecutive: '1', realEndDate: null }]
     component.dateStartAffTrue = false;
@@ -1200,8 +1231,19 @@ describe('ManeuversComponent', () => {
     expect(component.dateStartAffTrue).toBeTruthy();
   })
 
+  it('Should test deleteRealStartDate is replicate', () => {
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.data[0].affectations[1].scheduledStartDate = '2015-09-01T07:15:00'; 
+    component.model = new ConsignacionesModel();
+    component.isReplicate = true;
+    component.model.Id = 'C0176764'
+    component.deleteRealStartDate();
+    expect(component.showAlertdelete1).toBeTrue();
+  })
+
   it('Should test deleteRealStartDate showAlertDelete1 true', () => {
     component.model = new ConsignacionesModel();
+    component.isReplicate = false;
     component.model.Id = '1'
     component.data = [{ consecutive: '1', realEndDate: null }]
     component.dateStartAffTrue = true;
@@ -1212,6 +1254,7 @@ describe('ManeuversComponent', () => {
 
   it('Should test deleteRealStartDate showAlertDelete true', () => {
     component.dateStartAffTrue = false;
+    component.isReplicate = false;
     component.model = new ConsignacionesModel();
     component.model.Id = '1'
     component.data = [{ consecutive: '1', realEndDate: null }]
@@ -1571,6 +1614,24 @@ describe('ManeuversComponent', () => {
     component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
     expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
   });
+
+  it('validateConsignmentForChangeState', () => {
+    spyOn(component, 'errorMessageWhenChangeState');
+    component.data = consignmentsGroupListMocks.slice();
+    component.isReplicate = true;
+    component.model = new ConsignacionesModel();
+    component.model.ActualStatusId = "EnEjecucion";
+    component.model.CauseRealEndDateChangeId = undefined;
+    component.model.CauseStatusChangeId = "Cau0163";
+    component.model.Consecutive = 'C0180057';
+    component.model.Id = 'C0180057';
+    component.model.NewStatusId = "Ejecutada";
+    component.model.RealEndDate = "2021-04-08T23:59:00";
+    component.model.StatusChangeDate = "2021-03-10T00:36:00";
+    component.model.StatusChangeObservation = null;
+    component.validateConsignmentForChangeState(component.model);
+    expect(component.errorMessageWhenChangeState).toHaveBeenCalled();
+  })
 });
 
 describe('LocalStorage ManeuversComponent', () => {
@@ -1607,4 +1668,5 @@ describe('LocalStorage ManeuversComponent', () => {
     localStorage.setItem('TempFilter', '07/29/2020');
     expect(localStorage.getItem('TempFilter')).toBe('07/29/2020');
   });
+  
 });
