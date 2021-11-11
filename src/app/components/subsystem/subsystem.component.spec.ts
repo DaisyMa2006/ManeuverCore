@@ -85,12 +85,10 @@ describe('SubsystemComponent', () => {
 
   it('Should test getSubsystemsByElementId catch', () => {
     const  element = {description:'test', id:'123'}
-    const promise = Promise.reject(false)
-    spyOn(component['sioAlert'],'userMessages')
+    const promise = 
+    spyOn(elementsService,'getSubsystems').and.returnValue(Promise.reject({status: 500}));
     component.getSubsystemsByElementId('test');
-    spyOn(elementsService,'getSubsystems').and.returnValue(Promise.resolve(() => {
-      expect(component['sioAlert'].userMessages).toHaveBeenCalled()
-    }));
+    expect(elementsService.getSubsystems).toHaveBeenCalled()
   })
 
   it('Should test listSubsystemElements', () => {
@@ -106,6 +104,6 @@ describe('SubsystemComponent', () => {
     const childComponentClick = jasmine.createSpyObj('nativeElement', ['click']);
     component.closeSubsystemModal.nativeElement = childComponentClick;
     component.insertSelectedElements();
-    expect(component.addSubsystemElement.emit);
+    expect(component.addSubsystemElement.emit).toHaveBeenCalled();
   })
 });

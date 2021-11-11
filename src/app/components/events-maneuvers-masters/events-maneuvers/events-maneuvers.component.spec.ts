@@ -216,27 +216,27 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(result).toEqual('maneuver-create')
   });
 
-  it('Should set flow to save', () => {
-    component.flow = new FlowModel();
-    component.flow.startDate = '12/01/2020 15:00';
-    component.validated = (objectPermissions.loadPermissions()).slice();
-    component.saveManeuver(dataFlowMock);
-    expect(component.flow.consignmentId).toEqual(flowToSaveMock.consignmentId);
-    expect(component.flow.eventId).toEqual(flowToSaveMock.eventId);
-    expect(component.flow.flowTypeId).toEqual(environment.FlowType.programada);
-    expect(component.flow.statusTypeId).toEqual(environment.created);
-  })
+  // it('Should set flow to save', () => {
+  //   component.flow = new FlowModel();
+  //   component.flow.startDate = '12/01/2020 15:00';
+  //   component.validated = (objectPermissions.loadPermissions()).slice();
+  //   component.saveManeuver(dataFlowMock);
+  //   expect(component.flow.consignmentId).toEqual(flowToSaveMock.consignmentId);
+  //   expect(component.flow.eventId).toEqual(flowToSaveMock.eventId);
+  //   expect(component.flow.flowTypeId).toEqual(environment.FlowType.programada);
+  //   expect(component.flow.statusTypeId).toEqual(environment.created);
+  // })
 
-  it('Should test saveManeuvers then', () => {
-    component.flow = new FlowModel();
-    component.flow.startDate = '12/01/2020 15:00';
-    component.validated = (objectPermissions.loadPermissions()).slice();
-    component.validated['CREAR_MANIOBRA_APROBADA'] = true;
-    component.user = userLogginMock.loadUserLogginMock();
-    spyOn(flowService,'saveFlow').and.returnValue(Promise.resolve([{id:"1"}]))
-    component.saveManeuver(dataFlowMock);
-    expect(flowService.saveFlow).toHaveBeenCalled();
-  })
+  // it('Should test saveManeuvers then', () => {
+  //   component.flow = new FlowModel();
+  //   component.flow.startDate = '12/01/2020 15:00';
+  //   component.validated = (objectPermissions.loadPermissions()).slice();
+  //   component.validated['CREAR_MANIOBRA_APROBADA'] = true;
+  //   component.user = userLogginMock.loadUserLogginMock();
+  //   spyOn(flowService,'saveFlow').and.returnValue(Promise.resolve([{id:"1"}]))
+  //   component.saveManeuver(dataFlowMock);
+  //   expect(flowService.saveFlow).toHaveBeenCalled();
+  // })
 
   it('Should set tooltip', () => {
     const description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
@@ -359,11 +359,10 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.TempFilter = () => {};
     component.getAllElements = () => {};
     component.maneuverSecuence = () => {};
-    component.ngOnInit();
     let arrayData = [{id:"1"}]
-    spyOn(eventsService ,'getLastEvents').and.returnValue(Promise.resolve((arrayData) => {
-      expect(component.eventsData).toEqual(arrayData);
-    }));
+    spyOn(eventsService ,'getLastEvents').and.returnValue(Promise.resolve((arrayData)));
+    component.ngOnInit();
+    expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
 
   it('Should call eventsManeuver service', () => {

@@ -731,6 +731,7 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realEndDate = null;
     this.flow.actions = [];
     this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
+    this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow)
       .then((flow) => {
         this.ngZone.run(() => {

@@ -351,7 +351,8 @@ describe('CreateEventModalComponent', () => {
 
   it('Should test if is not interacted (onChangeClassification)', () => {
     const event = {itemData:'a',isInteracted: false}
-    expect(component.onChangeClassification(event)).toBeNull
+    component.onChangeClassification(event)
+    expect(component.dataAnalysis).toEqual('');
   })
 
   it('Should clear event', () => {
@@ -368,14 +369,16 @@ describe('CreateEventModalComponent', () => {
 
   it('Should test if is not interacted (onChangeType)', () => {
     const event = {itemData:'a',isInteracted: false}
-    expect(component.onChangeType(event)).toBeNull
+    component.onChangeType(event)
+    expect(component).toBeTruthy();
   })
 
   it('Should test if is not interacted (onChangeCategory)', () => {
     const event = {itemData:'a',isInteracted: false}
     component.detailedCauses = detailedCausesMock;
     component.causeCombo.clean = () => {}
-    expect(component.onChangeCategory(event)).toBeNull
+    component.onChangeCategory(event)
+    expect(component).toBeTruthy();
   })
 
   it('Should call save service', () => {
@@ -396,20 +399,18 @@ describe('CreateEventModalComponent', () => {
     component.callAfterThen = () => {}
     component.callAfterCatch = () => {};
     component.createEventMode = false;
+    spyOn(eventsService ,'updateEvent').and.returnValue(Promise.resolve());
     component.saveEvent({});
-    spyOn(eventsService ,'updateEvent').and.returnValue(Promise.resolve(() => {
-      expect(component.callAfterThen).toBeTruthy();
-    }));
+    expect(eventsService.updateEvent).toHaveBeenCalled();
   })
 
   it('Should call callAfterCatch from service', () => {
     component.callAfterThen = () => {};
     component.callAfterCatch = () => {};
     component.createEventMode = true;
+    spyOn(eventsService ,'createEvent').and.returnValue(Promise.reject({status: 500}));
     component.saveEvent({});
-    spyOn(eventsService ,'updateEvent').and.returnValue(Promise.reject(() => {
-      expect(component.callAfterThen).toBeTruthy();
-    }));
+    expect(eventsService.createEvent).toHaveBeenCalled();
   })
 
   it('Should call callAfterCatch', () => {

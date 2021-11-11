@@ -93,11 +93,9 @@ describe('ConsignmentGroupGridComponent', () => {
   });
 
   it('should test load grid in create when service return catch', () => {
-    const promise = Promise.reject(true);
+    spyOn(maneuversService,'getConsigmentsGroup').and.returnValue(Promise.reject({status: 500}));
     component.loadGridInCreate();
-    spyOn(component.sioAlert,'userMessages').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(maneuversService.getConsigmentsGroup).toHaveBeenCalled();
   });
 
   it('should get elements by consignment', () => {
@@ -128,11 +126,9 @@ describe('ConsignmentGroupGridComponent', () => {
   });
 
   it('should test service when return catch', () => {
-    const promise = Promise.reject(true);
+    spyOn(maneuversService,'getConsigmentsGroup').and.returnValue(Promise.reject({status: 500}));
     component.setAsociatedElementsAndAffectations(JSON.parse(JSON.stringify(flowsMock.loadFlowMock())));
-    spyOn(component.sioAlert,'userMessages').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(maneuversService.getConsigmentsGroup).toHaveBeenCalled();
   });
 
   it('should open consignmentReportModal', () => {

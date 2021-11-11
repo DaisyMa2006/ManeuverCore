@@ -123,6 +123,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Output() private changeStartDateEvent = new EventEmitter();
   @Output() priorAuthorizationWasClickedIndex = new EventEmitter();
   @Output() changeActions = new EventEmitter();
+  @Output() changeTimesActions = new EventEmitter();
   @Output() private changeFieldsActions = new EventEmitter();
   @Output() private disabledButtonSave = new EventEmitter();
   @Output() sendDisabledButtonSaveAddCreate = new EventEmitter();
@@ -553,6 +554,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     })
     const orderActionLocked = this.editUtils.findLockedActionOrder(this.actions);
     this.actions = this.editUtils.lockActionTimes(this.actions, orderActionLocked);
+    this.changeTimesActions.emit(this.actions);
   }
 
   //Valida si el elemento pertenece al agente logueado

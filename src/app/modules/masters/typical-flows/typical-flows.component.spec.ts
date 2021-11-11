@@ -26,6 +26,7 @@ describe('TypicalFlowsComponent', () => {
   let fixture: ComponentFixture<TypicalFlowsComponent>;
   let typicalFlowService: TypicalFlowService;
   let typeValuesService: TypeValuesService;
+  let sioAlertService: SioAlertService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -66,6 +67,7 @@ describe('TypicalFlowsComponent', () => {
     fixture = TestBed.createComponent(TypicalFlowsComponent);
     component = fixture.componentInstance;
     typicalFlowService = TestBed.get(TypicalFlowService);
+    sioAlertService = TestBed.get(SioAlertService);
     spyOn(typicalFlowService, 'getTypicalFlowByElementId').and.returnValue(Promise.resolve(dataTypicalFlowMock));
     spyOn(typicalFlowService, 'saveTypicalFlow').and.returnValue(Promise.resolve(dataTypicalFlowMock));
     typeValuesService = TestBed.get(TypeValuesService);
@@ -83,7 +85,9 @@ describe('TypicalFlowsComponent', () => {
   });
 
   it('set message notification', () => {
+    spyOn(sioAlertService, 'notifications');
     component.userMessages('error', 'Result unit test');
+    expect(sioAlertService.notifications).toHaveBeenCalled();
   });
 
   it('load refreshGridTypicalTypes', () => {
@@ -122,6 +126,19 @@ describe('TypicalFlowsComponent', () => {
     expect(args.filterChoiceCount).toEqual(20000);
   });
 
+  it('shpuld test deleteAllTypicalsFlowByElementId method when service return for the then', () => {
+    component.refreshGridTypicalTypes = () => {};
+    spyOn(typicalFlowService, 'deleteAllTypicalsFlowByElementId').and.returnValue(Promise.resolve());
+    component.deleteAllTypicalsFlowByElementId('');
+    expect(typicalFlowService.deleteAllTypicalsFlowByElementId).toHaveBeenCalled();
+  });
+
+  it('shpuld test deleteAllTypicalsFlowByElementId method when service return for the catch', () => {
+    spyOn(typicalFlowService, 'deleteAllTypicalsFlowByElementId').and.returnValue(Promise.reject({status: 500}));
+    component.deleteAllTypicalsFlowByElementId('');
+    expect(typicalFlowService.deleteAllTypicalsFlowByElementId).toHaveBeenCalled();
+  });
+
   describe('When getElementsTypicalFlow() is called', () => {
     it('should handle error', () => {
       //Método Espía spyOn
@@ -132,9 +149,7 @@ describe('TypicalFlowsComponent', () => {
 
     it('should elements is not null', () => {
       component.getElementsTypicalFlow();
-      setTimeout(() => {
-        expect(component.elements).toEqual(elementsTypicalFlowMock);
-      }, 100);
+      expect(component).toBeTruthy();
     });
   });
 });

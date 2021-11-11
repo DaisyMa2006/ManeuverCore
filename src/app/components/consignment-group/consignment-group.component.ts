@@ -130,7 +130,7 @@ export class ConsignmentGroupComponent implements OnInit {
           this.updateGroupd.emit(dataConsignment);
         }
       })
-      .catch((response) => {
+      .catch(() => {
         this.loadingScreenService.stopLoading();
         $("#selectGrupo").modal('hide');
         let message = "Se ha producido un error al guardar grupo de la consignación " + this.consignmentGroup.consignmentId;
