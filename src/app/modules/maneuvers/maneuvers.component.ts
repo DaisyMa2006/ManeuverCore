@@ -958,11 +958,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
             this.affectationsUpdate.forEach(aff =>{
               const updatedDataTemp = new AffectationModel();
               if((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledEndDate) && (isNullOrUndefined(aff.realEndDate) || updatedData.removeRealEndDate)){
-                updatedDataTemp.id = aff.id;
-                updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-                updatedData.removeRealEndDate ? updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate : updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
-                updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
-                updatedDataAffectations.push(updatedDataTemp);
+                if((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate){
+                  updatedDataTemp.id = aff.id;
+                  updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+                  updatedData.removeRealEndDate ? updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate : updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
+                  updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
+                  updatedDataAffectations.push(updatedDataTemp);
+                }
               }
             });
             break;
@@ -985,7 +987,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.updateOneAffectation(updatedData);
       }
     }
-    this.clearForm();
   }
 
   updateOneAffectation(updatedData){
@@ -1130,6 +1131,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.maneuversService.updateAffectation(affectationData)
       .then(() => {
         if(this.isOneAffectation){this.thenInAffectation(affectationData)}
+        this.clearForm();
        })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
