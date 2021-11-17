@@ -13,6 +13,7 @@ import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
 import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import { ManeuversListComponent } from './maneuvers-list/maneuvers-list.component';
 declare var require: any;
 const $ = require('jquery');
 
@@ -23,13 +24,12 @@ const $ = require('jquery');
 })
 export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
   @Input() flowsForDayView;
-  @Input() private startPage;
   @Output() dataFlowsForDay = new EventEmitter();
-
-  @ViewChild('gridManageType', {static: false})
-  public grid: GridComponent;
+  @Output() showList = new EventEmitter();
+  @ViewChild('gridManageType', {static: false}) public grid: GridComponent;
+  @ViewChild(ManeuversListComponent, {static: false}) public maneuversList: ManeuversListComponent;
   utilities = new Utilities();
-  flowsForDay: Array<FlowModel> = [];
+  flowsForDay: Array<any> = [];
   groupNumber: string = '0';
   statusConsignment: string = 'Aprobada';
   styleDescription: string;
@@ -38,13 +38,14 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
   dateCurrent;
   pageSize = 5;
   consigmentsFilter: ConsignmentFilterModel = new ConsignmentFilterModel();
+  showListView: boolean = false;
   constructor(
     private sioAlertService: SioAlertService,
     private flowService: FlowService,
     private datePipe: DatePipe,
     private router: Router,
     private signalRService: SignalRService,
-    private signalrRecelePI: SignalrRecelePI,
+    private signalrRecelePI: SignalrRecelePI
   ) {
     this.utils = new Utils()
   }
@@ -92,14 +93,13 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
         this.dataFlowsForDay.emit(this.flowsForDay);
       }
     }
+    this.maneuversList.flowsForDay = [...this.flowsForDay];
   }
 
   recomendationsPiModeListener(recommendations) {
-
     let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
-
     if (recommendationsError.length > 0) {
-      this.flowsForDayView.forEach((flow, index) => {
+      this.flowsForDay.forEach((flow, index) => {
         if(!isNullOrUndefined(flow.consignmentImpact)){
           let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x=> x == flow.consignmentImpact.consignmentId));
           flow.receleError = flowWithError || flow.receleError;
@@ -107,6 +107,8 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
       }
       );
     }
+    this.maneuversList.flowsForDay = [...this.flowsForDay];
+    this.dataFlowsForDay.emit(this.flowsForDay);
   }
 
   getFlowsForDay() {
@@ -180,6 +182,11 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
     } else {
       this.router.navigate(['maneuvers-edit/events/dashboard/' + flow.id]);
     }
+  }
+
+  definedShowComponent(event){
+    this.showListView = !this.showListView;
+    this.showList.emit(this.showListView);
   }
 
   userMessages(type, message) {

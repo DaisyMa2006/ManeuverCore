@@ -40,6 +40,7 @@ import { ConsignmentGroupComponent } from 'src/app/components/consignment-group/
 import Utils from '../../utils/utils';
 import * as moment from 'moment';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
+import { OpenAffectationsComponent } from 'src/app/components/modal-open-affectations/modal-open-affectations.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -223,6 +224,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   updateDateService: any;
   saveAuthorization: boolean;
   dateRealConsult: string;
+  @ViewChild(OpenAffectationsComponent, { static: false }) public modalOpenAffectationsComponent: OpenAffectationsComponent;
+  consigmentIdAddedList : Array<string> = [];
+  counterAddedList  : number = 0;
+
 
   constructor(
     private formBuider: FormBuilder,
@@ -293,7 +298,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.customAttri = { 'class': 'customcss' };
     this.dateRealTime = this.datepipe.transform(this.date, 'yyyyMMdd');
-    this.toolbar =  ['ColumnChooser'];
+    this.toolbar =  ['ColumnChooser'];      
     this.formModalCauseStatus = this.formBuider.group({
       observation: [''],
     });
@@ -345,7 +350,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.dragModal();
     this.validated = this.auth.objectPermissions();
     this.showGrid = this.auth.hasUserPermissions(environment.permissions.VER_GRID);//Valida si debe o no mostrar la grid y consulta de inicio
-    if (this.showGrid) { this.searchConsignments(); }
+    let consigmentId = this.route.snapshot.paramMap.get('consigmentId'); 
+    if (this.showGrid) { 
+      if(consigmentId == null){
+        this.searchConsignments(); 
+      }
+      else{
+        this.search.text = consigmentId;
+        this.searchByConsecutive();
+      }      
+    }
   }
 
   action = '';
@@ -439,6 +453,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editConsigmentModeListener(consignmentSend) {
     this.utilsSecuences.editConsigmentModeListener(this.data, this.realTimeResult, this.dateRealTime, consignmentSend);
+    this.data = [...this.data];
   }
 
   /**
@@ -1084,8 +1099,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         if (!isNullOrUndefined(this.grid)) {
-          this.grid.searchSettings.key = '';
-          this.grid.clearFiltering();
+          this.grid.searchSettings.key = '';        
+          this.grid.clearFiltering(); 
+          this.grid.clearSorting();        
+          if(moment(this.date).format("YYYY/MM/DD") <= moment(Date.now()).format("YYYY/MM/DD")){
+            this.grid.filterByColumn("consignmentImpact.hasOperativeImpact","equal","Si");
+            this.sortOptions = { columns: [{ field: 'flowConsignmentGroup.groupNumber', direction: 'Ascending' }] };
+          }  
+          else{
+            this.sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] };
+          }       
           if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         }
         this.results = this.data.length;
@@ -1658,10 +1681,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  /** evento que captura cuando se da click en el boton ocultar/mostrar afectaciones */
-  changeAfectationOcult() {
-    this.changeData = !(this.changeData);
-    this.searchConsignments();
+  /** evento que captura cuando se da click en el boton Aperturas continuas */
+  continuousAfectation() {  
+    this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate; 
+    this.modalOpenAffectationsComponent.allConsigments = this.data;  
+    this.modalOpenAffectationsComponent.showModal();
   }
 
   //se guarda la maniobra en la tabla flow
@@ -1802,5 +1826,120 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   validateDatesInAffectation(dateAffectation) {
     return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(this.dateRealConsult);
   }
+   /**
+   * Realiza update a BD segun campo seleccionado DNA,Suspención y PNC
+   * @param dataGridSelect data seleccionada
+   * @param option identificador para case
+   */
+    changeConsignmentFlags(dataGridSelect, option) {      
+      this.loadingScreenService.startLoading();
+      const updatedData = new OperativeImpactLevelModel();
+      updatedData.consignmentId = dataGridSelect.id;
+      updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
+      switch (option) {
+        case 1:
+          if (isNullOrUndefined(dataGridSelect.consignmentImpact.dna))
+            updatedData.dna = true;
+          else
+            if (dataGridSelect.consignmentImpact.dna)
+              updatedData.dna = false;
+            else
+              updatedData.dna = null;
+          updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
+          updatedData.npc = dataGridSelect.consignmentImpact.npc;
+          break;
+        case 2:
+          updatedData.dna = dataGridSelect.consignmentImpact.dna;
+          updatedData.suspencion = !dataGridSelect.consignmentImpact.suspencion;
+          updatedData.npc = dataGridSelect.consignmentImpact.npc;
+          break;
+        case 3:
+          updatedData.dna = dataGridSelect.consignmentImpact.dna;
+          updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
+          updatedData.npc = !dataGridSelect.consignmentImpact.npc;
+          break;
+      }
+      this.maneuversService.updateFlags(updatedData).subscribe(() => {
+        let indexConsignment = this.data.findIndex(consignment => consignment.id == updatedData.consignmentId);
+        if (indexConsignment != -1) {
+          this.data[indexConsignment].consignmentImpact.dna = updatedData.dna;
+          this.data[indexConsignment].consignmentImpact.suspencion = updatedData.suspencion;
+          this.data[indexConsignment].consignmentImpact.hasSuspencion = updatedData.suspencion ? 'Si':'No';
+          this.data[indexConsignment].consignmentImpact.npc = updatedData.npc;
+          this.data[indexConsignment].consignmentImpact.hasNPC = updatedData.npc ? 'Si':'No';
+        }
+        this.sioAlert.userMessages('success', this.utilities.parseMessageServerInMessageUser('Consignación: ' + updatedData.consignmentId + ' actualizada.'));
+        this.loadingScreenService.stopLoading();
+      },
+        () => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar la consignación " + updatedData.consignmentId));
+          this.loadingScreenService.stopLoading();
+        });
+    }
 
+  openAffectationEmit(args){
+    this.loadingScreenService.startLoading(); 
+    let message : string = '';
+    this.consigmentIdAddedList = [];
+    let consigmentIdAddedListlocal : Array<string> = this.consigmentIdAddedList;    
+    let currentData = this.data;
+    let SelectedAffectationsList = args;
+    SelectedAffectationsList.forEach(function(element) {
+      if((consigmentIdAddedListlocal.findIndex(consigmentId => consigmentId == element.consignmentId) == -1)
+      && isNullOrUndefined(currentData.find(consigmentDataId=> consigmentDataId.id == element.consignmentId))
+      ){                
+        message += ' ' + element.consignmentId + ',';
+        consigmentIdAddedListlocal.push(element.consignmentId)
+      }      
+    });
+    this.counterAddedList = 0;
+
+    if(consigmentIdAddedListlocal.length > 0){
+      this.getOpenAfectationsAddedConsigments(message);
+    } 
+    else{
+      this.modalOpenAffectationsComponent.closeModal();
+    }   
+    this.loadingScreenService.stopLoading(); 
+  }
+
+  showAddAffectationsSuccessMessage(message){
+    const successalert = new SioAlertModel(
+      {
+        type: "success",
+        text: 'Se han añadido exitosamente a la consulta las siguientes consignaciones' + message.substring(0, message.length-1) + '.'
+      }
+    );
+    this.sioAlertService.alert(successalert);    
+  }
+
+  getOpenAfectationsAddedConsigments(message : string){
+    let filterByAddConsigments: ConsignmentFilterModel = new ConsignmentFilterModel();
+      filterByAddConsigments.Consecutive = this.consigmentIdAddedList[this.counterAddedList]
+      this.maneuversService.get(filterByAddConsigments)
+      .then((data) => {
+        this.data.push(data[0]);
+        if(this.counterAddedList == this.consigmentIdAddedList.length-1){
+          this.utilsSecuences.maneuverSecuence(this.data);
+          this.utilsSecuences.asignationStructFlag(this.data);
+          this.grid.searchSettings.key = '';
+          this.grid.clearFiltering();
+          this.results = this.data.length;
+          this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
+          if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
+          this.counterAddedList = 0;
+          this.modalOpenAffectationsComponent.closeModal();
+          this.showAddAffectationsSuccessMessage(message)
+        }       
+        else{
+            this.counterAddedList ++;
+            this.getOpenAfectationsAddedConsigments(message);
+        }        
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      
+    });    
+  } 
 }

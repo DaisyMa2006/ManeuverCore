@@ -113,6 +113,14 @@ export class ManeuversService {
       });
   }
 
+  getOpenAffectations(date: any): Promise<any> {
+    return this.http
+    .get(`maneuverconsignment/getOpenAffectations?date=${date}`)
+    .toPromise()
+    .then(this.extractData)
+    .catch(this.handleError);
+  }
+
   private extractData(res: Response) {
     if (res.text() === 'true') {
       return {};
