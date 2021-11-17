@@ -38,11 +38,9 @@
     </e-column>
     <e-column field='startDate' headerText='Hora inicio' width="45" type='dateTime' [format]='formatoptions'></e-column>
     <e-column field='consignmentId' headerText='Código' width="40"></e-column>
-    <e-column field='description' headerText='Descripción' width="70">
+    <e-column field='description' headerText='Descripción' width="70" headerTooltip ='description'>
       <ng-template #template let-data>
-        <ejs-tooltip content="{{data.description}}">
           {{data.description}}
-        </ejs-tooltip>
       </ng-template>
     </e-column>
   </e-columns>
