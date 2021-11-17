@@ -35,6 +35,9 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import * as moment from 'moment';
+import { ElementsService } from '@services/sio/elements.service';
+import { Query } from '@syncfusion/ej2-data';
+import { DropDownListComponent } from '@syncfusion/ej2-angular-dropdowns';
 
 declare var require: any;
 const $ = require('jquery');
@@ -47,6 +50,12 @@ const $ = require('jquery');
 export class EventsManeuversComponent implements OnInit {
   @Input() statusEvent;
   utils = new utils();
+  /**
+   * Define formulario de acciones en eventos
+   */
+   @ViewChild('listElements') public $listElements: DropDownListComponent;
+   public fields: Object = { text: 'name', value: 'id' };
+   public elementWaterMark: string = 'Seleccionar Elemento';
   /**
    * Elementos del modal de eventos
    */
@@ -159,10 +168,12 @@ export class EventsManeuversComponent implements OnInit {
   };
   message: string;
   private sioAlert: any
+  searchElements: any;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
     private maneuversService: ManeuversService,
+    private elementsService: ElementsService,
     private elementControllerService: ElementControllerService,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
     private eventManerversControllerService: EventsService,
@@ -219,7 +230,6 @@ export class EventsManeuversComponent implements OnInit {
       });
     this.filter = { type: "Excel" };
     this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
-
     this.pageSettings = { pageSizes: true, pageSize: 10 }
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.toolbarOptions = ['ExcelExport'];
@@ -227,6 +237,16 @@ export class EventsManeuversComponent implements OnInit {
     this.editparams = { params: { popupHeight: '300px' } };
     this.validated = this.auth.objectPermissions();
     this.loadingScreenService.stopLoading();
+  }
+
+  loadEnableDeafult(){
+    // this.elementsService.getCompanies().then(respCompanies =>{
+    //   this.agents = respCompanies;
+    // }).catch(error =>{this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error))});
+
+    // this.elementsService.getSubstations().subscribe(respSubstations =>{
+    //   this.substations = respSubstations;
+    // },error =>{this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error))});
   }
 
   loadEventCategories() {
@@ -254,13 +274,12 @@ export class EventsManeuversComponent implements OnInit {
    * carga inicial para la grid de eventos
    */
   listEventInit() {
-    this.eventManerversControllerService.getLastEvents('')
-      .then((data) => {
-        this.getEventsByDate(data);
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    this.eventManerversControllerService.getLastEvents('').then((data) => {
+      this.getEventsByDate(data);
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
   }
   /**
    * Se crea objeto Element para realtime
@@ -286,6 +305,7 @@ export class EventsManeuversComponent implements OnInit {
     this.disable();
     $('#modalFlows').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     this.user = this.auth.user();//obtiene la información de loggin del usuario
+    this.loadEnableDeafult();
   }
 
   ngOnDestroy(): void {
@@ -418,6 +438,7 @@ export class EventsManeuversComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
+
   onChangeDateNow(dateEvent) {
     if (dateEvent !== null) {
       this.stateDateError = false;
@@ -822,5 +843,52 @@ export class EventsManeuversComponent implements OnInit {
     this.modalFlow.date = this.date;
     this.modalFlow.data = data;
     this.modalFlow.flows = flows;
+  }
+
+  loadDataActionSelect(event){
+
+  }
+
+  clickedAdd(event){
+
+  }
+
+  clickedEdit(event){
+
+  }
+
+  clickedDelete(event){
+
+  }
+
+  clickedSave(event){
+
+  }
+
+  clickedCancel(event){
+
+  }
+
+  onChangeSelectAgent(event){
+
+  }
+
+  onChangeSelectSbstation(event){
+
+  }
+
+  onChangeSelectElement(event){
+  
+  }
+
+  inputChange(event){
+    this.searchElements = event.value.toUpperCase();
+  }
+
+  searchContentElement(event){
+    let tempQuery: Query = new Query().where('name', 'contains', this.searchElements);
+    this.$listElements.query = tempQuery;
+    this.$listElements.text = null;
+    this.$listElements.dataBind();
   }
 }

@@ -72,3 +72,12 @@
     padding-right: 0px;
     padding-left: 15px;
 }
+
+.col-md-2-event-actions{
+    flex: 0 0 16.666667%;
+    max-width: 10.666667%;
+}
+.col-event-actions{
+    flex: 0 0 16.666667%;
+    max-width: 12.666667%;
+}

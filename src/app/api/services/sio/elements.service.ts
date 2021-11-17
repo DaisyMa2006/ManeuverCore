@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { Http,Response} from '@angular/http';
 import { HttpClient } from '@angular/common/http';
 import {ElementModel} from '../../../model/element.model';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ElementsService { 
 
-  constructor(private http: Http) {
+  constructor(private http: Http, private httpClient: HttpClient) {
   }
 
   getAllElements(): Promise<any> {
@@ -33,6 +34,10 @@ export class ElementsService {
     .toPromise()
     .then(this.extractData)
     .catch(this.handleError);
+  }
+
+  getSubstations(): Observable<any> { 
+    return this.httpClient.get('elements/getsubstations');
   }
 
   getSubsystems(elementId: string): Promise<any> {
