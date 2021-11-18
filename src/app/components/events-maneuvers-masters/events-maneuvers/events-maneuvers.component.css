@@ -81,3 +81,9 @@
     flex: 0 0 16.666667%;
     max-width: 12.666667%;
 }
+
+/*desabilita secciones div*/
+.disable-div{
+    pointer-events: none;
+    opacity: 0.9; 
+}

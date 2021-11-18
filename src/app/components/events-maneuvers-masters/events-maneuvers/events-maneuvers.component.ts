@@ -35,9 +35,9 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import * as moment from 'moment';
-import { ElementsService } from '@services/sio/elements.service';
 import { Query } from '@syncfusion/ej2-data';
 import { DropDownListComponent } from '@syncfusion/ej2-angular-dropdowns';
+import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -54,6 +54,8 @@ export class EventsManeuversComponent implements OnInit {
    * Define formulario de acciones en eventos
    */
    @ViewChild('listElements') public $listElements: DropDownListComponent;
+   @ViewChild('listActionsOne') public $listActionsOne: DropdownlistComponent;
+   @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
    public fields: Object = { text: 'name', value: 'id' };
    public elementWaterMark: string = 'Seleccionar Elemento';
   /**
@@ -169,11 +171,12 @@ export class EventsManeuversComponent implements OnInit {
   message: string;
   private sioAlert: any
   searchElements: any;
+  actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
+  edition: boolean = false;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
     private maneuversService: ManeuversService,
-    private elementsService: ElementsService,
     private elementControllerService: ElementControllerService,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
     private eventManerversControllerService: EventsService,
@@ -240,13 +243,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   loadEnableDeafult(){
-    // this.elementsService.getCompanies().then(respCompanies =>{
-    //   this.agents = respCompanies;
-    // }).catch(error =>{this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error))});
-
-    // this.elementsService.getSubstations().subscribe(respSubstations =>{
-    //   this.substations = respSubstations;
-    // },error =>{this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error))});
+    this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' &&  action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
   }
 
   loadEventCategories() {
@@ -846,7 +843,28 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   loadDataActionSelect(event){
+    isNullOrUndefined(event.data.actionsDetail) ? event.data.actionsDetail = [] : event.data.actionsDetail;
+  }
 
+  onLoad(): void {
+    this.grid.element.addEventListener('click', this.collapseAll.bind(this), true);
+  }
+
+  collapseAll(args): void {
+    let tgt = args.target;
+    !this.$listElements.enabled
+    if (tgt.classList.contains('e-dtdiagonalright') || tgt.classList.contains('e-detailrowcollapse')) {
+      this.edition = false;
+      this.grid.detailRowModule.collapseAll();
+    }
+    setTimeout(() => {
+      this.$listElements.enabled = this.edition;
+      // let valueToSetOne = this.$listActionsOne.data.find(item => item.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916');
+      // this.$listActionsOne.text = valueToSetOne.description;
+      // this.$listActionsOne.value = valueToSetOne.id;
+      // let valueToSetTow = this.$listActionsTwo.data.find(item => item.id == 'df866346-4a16-4aa9-86f9-2f83c8599ca7');
+      // this.$listActionsTwo.value = valueToSetTow.id;
+    }, 500);
   }
 
   clickedAdd(event){
@@ -854,7 +872,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedEdit(event){
-
+    this.edition = true;
   }
 
   clickedDelete(event){
@@ -866,22 +884,33 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedCancel(event){
-
+    this.edition = false;
   }
 
-  onChangeSelectAgent(event){
-
+  onChangeSelectElement(event, data){
+    if (!event.isInteracted) { return; }
   }
 
-  onChangeSelectSbstation(event){
-
-  }
-
-  onChangeSelectElement(event){
-  
+  onChangeSelectAction(event, data, option){
+    if (!event.isInteracted) { return; }
+    switch (option) {
+      case 1:
+        data
+        break;
+      case 2:
+        data
+        break;
+    
+      default:
+        break;
+    }
   }
 
   inputChange(event){
+    if(isNullOrUndefined(event.value) || event.value == ''){
+      this.$listElements.enabled = false;
+      return;
+    }
     this.searchElements = event.value.toUpperCase();
   }
 
@@ -890,5 +919,6 @@ export class EventsManeuversComponent implements OnInit {
     this.$listElements.query = tempQuery;
     this.$listElements.text = null;
     this.$listElements.dataBind();
+    this.$listElements.enabled = true;
   }
 }
