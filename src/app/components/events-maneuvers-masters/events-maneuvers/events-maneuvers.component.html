@@ -38,179 +38,183 @@
                 (rowSelected)='rowSelected($event)' (rowDeselected)='rowDeselected($event)'
                 [height]='height.eventos'>
                 <ng-template #detailTemplate let-data>
-                    <div class="row">
-                      <div class="col-md-12">
-                        <div class="row">
-                          <div class="col-md-10" [ngClass]="(edition != false)?'':'disable-div'">
-                              <div class="row col-md-12">
-                                <div class="col-event-actions">
-                                    <span class="label" *ngIf="edition">Buscar Elementos</span><br>
-                                    <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)" *ngIf="edition">
-                                    </ejs-textbox>
-                                </div>
-                                <div class="flex-shrink-1 m-auto">
-                                    <ejs-tooltip #tooltip
-                                        content="Buscar Elementos">
-                                        <span class="ponter" (click)="searchContentElement($event)" *ngIf="edition">
-                                            <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
-                                        </span>
-                                    </ejs-tooltip>
-                                </div>
-                                  <div class="col-md-3">
-                                    <span class="label">Elemento *</span><br>
-                                    <ejs-dropdownlist  #listElements [dataSource]='elementsEvents' (change)='onChangeSelectElement($event, data)' [value]='value' [fields]='fields' [placeholder]='elementWaterMark' [showClearButton]="false"></ejs-dropdownlist>
+                    <div *ngFor="let actionDetail of data.actionsDetail">
+                        <div *ngFor="let detail of actionDetail; let i=index">
+                            <div class="row" *ngIf="i == 0">
+                                <div class="col-md-12">
+                                  <div class="row">
+                                    <div class="col-md-10" [ngClass]="(edition != false)?'':'disable-div'">
+                                        <div class="row col-md-12">
+                                          <div class="col-event-actions">
+                                              <span class="label" *ngIf="edition">Buscar Elementos</span><br>
+                                              <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)" *ngIf="edition">
+                                              </ejs-textbox>
+                                          </div>
+                                          <div class="flex-shrink-1 m-auto">
+                                              <ejs-tooltip #tooltip
+                                                  content="Buscar Elementos">
+                                                  <span class="ponter" (click)="searchContentElement($event)" *ngIf="edition">
+                                                      <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
+                                                  </span>
+                                              </ejs-tooltip>
+                                          </div>
+                                            <div class="col-md-3">
+                                              <span class="label">Elemento *</span><br>
+                                              <ejs-dropdownlist  #listElements [dataSource]='elementsEvents' (change)='onChangeSelectElement($event, detail)' [value]='value' [fields]='fields' [placeholder]='elementWaterMark' [showClearButton]="false"></ejs-dropdownlist>
+                                            </div>
+                                            <div class="col-md-1 p-0">
+                                                  <span class="label">Disponible</span><br>
+                                                  <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event)"
+                                                      [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                  </datetime>
+                                          </div>
+                                            <div class="col-md-2-event-actions ml-2">
+                                              <span class="label">Acción</span><br>
+                                              <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 1)" 
+                                              [value]="'id'" [description]="'description'" [enableClear]="false" [defaultValue]="detail.actionTypeId">
+                                              </dropdownlist>
+                                            </div>
+                                            <div class="col-md-1">
+                                              <br>
+                                              <ejs-checkbox #checkbox [checked]="true" (change)="changeHandler()"></ejs-checkbox>
+                                          </div>
+                                          <div class="col-md-2-event-actions pr-1 mr-1">
+                                              <div class="row">
+                                                  <div>
+                                                      <span class="label">Instrucción</span><br>
+                                                      <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, detail, 1)"
+                                                          [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                      </datetime>
+                                                  </div>
+                                                  <div class="ml-1 pt-2">
+                                                      <span class="label"></span><br>
+                                                      <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                          <div class="col-md-2-event-actions">
+                                              <div class="row">
+                                                  <div>
+                                                      <span class="label">Ocurrencia</span><br>
+                                                      <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, detail, 1)"
+                                                          [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                      </datetime>
+                                                  </div>
+                                                  <div class="ml-1 pt-2">
+                                                      <span class="label"></span><br>
+                                                      <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                          <div class="col-md-2-event-actions">
+                                              <div class="row">
+                                                  <div>
+                                                      <span class="label">Confirmación</span><br>
+                                                      <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, detail, 1)"
+                                                          [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                      </datetime>
+                                                  </div>
+                                                  <div class="ml-1 pt-2">
+                                                      <span class="label"></span><br>
+                                                      <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                      <span (click)="clickedAdd($event, data)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="edition">                
+                                      </span>
+                                      <span (click)="clickedEdit($event, detail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!edition">                
+                                      </span>
+                                      <span (click)="clickedDelete($event, detail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!edition">                
+                                      </span>
+                                      <span (click)="clickedSave($event, data)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="edition">                
+                                      </span>
+                                      <span (click)="clickedCancel($event, detail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="edition">                
+                                      </span>
+                                    </div>
                                   </div>
-                                  <div class="col-md-1 p-0">
-                                        <span class="label">Disponible</span><br>
-                                        <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event)"
-                                            [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                        </datetime>
-                                </div>
-                                  <div class="col-md-2-event-actions ml-2">
-                                    <span class="label">Acción</span><br>
-                                    <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, data, 1)" 
-                                    [value]="'id'" [description]="'description'" [enableClear]="false">
-                                    </dropdownlist>
-                                  </div>
-                                  <div class="col-md-1">
-                                    <br>
-                                    <ejs-checkbox #checkbox [checked]="true" (change)="changeHandler()"></ejs-checkbox>
-                                </div>
-                                <div class="col-md-2-event-actions pr-1 mr-1">
-                                    <div class="row">
-                                        <div>
-                                            <span class="label">Instrucción</span><br>
-                                            <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, data, 1)"
-                                                [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                            </datetime>
-                                        </div>
-                                        <div class="ml-1 pt-2">
-                                            <span class="label"></span><br>
-                                            <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-2-event-actions">
-                                    <div class="row">
-                                        <div>
-                                            <span class="label">Ocurrencia</span><br>
-                                            <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, data, 1)"
-                                                [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                            </datetime>
-                                        </div>
-                                        <div class="ml-1 pt-2">
-                                            <span class="label"></span><br>
-                                            <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-2-event-actions">
-                                    <div class="row">
-                                        <div>
-                                            <span class="label">Confirmación</span><br>
-                                            <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, data, 1)"
-                                                [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                            </datetime>
-                                        </div>
-                                        <div class="ml-1 pt-2">
-                                            <span class="label"></span><br>
-                                            <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
-                                        </div>
-                                    </div>
                                 </div>
                               </div>
-                          </div>
-                          <div class="col-md-2">
-                            <span (click)="clickedAdd($event)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="edition">                
-                            </span>
-                            <span (click)="clickedEdit($event)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!edition">                
-                            </span>
-                            <span (click)="clickedDelete($event)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!edition">                
-                            </span>
-                            <span (click)="clickedSave($event)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="edition">                
-                            </span>
-                            <span (click)="clickedCancel($event)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="edition">                
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12" [ngClass]="(edition != false)?'':'disable-div'">
-                            <div class="row">
-                                <div class="col-md-10">
-                                    <div class="row col-md-12">
-                                        <div class="col-event-actions">
-                                            <span class="label">Agente</span><br>
-                                            <span>infomracion agente</span>
-                                        </div>
-                                        <div class="flex-shrink-1 m-auto"></div>
-                                        <div class="col-md-3">
-                                            <span class="label">Observaciones</span><br>
-                                            <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true'>
-                                            </ejs-textbox>
+                              <div class="row" *ngIf="i == 1">
+                                  <div class="col-md-12" [ngClass]="(edition != false)?'':'disable-div'">
+                                      <div class="row">
+                                          <div class="col-md-10">
+                                              <div class="row col-md-12">
+                                                  <div class="col-event-actions">
+                                                      <span class="label">Agente</span><br>
+                                                      <span>{{detail.elementCompanyShortName}}</span>
+                                                  </div>
+                                                  <div class="flex-shrink-1 m-auto"></div>
+                                                  <div class="col-md-3">
+                                                      <span class="label">Observaciones</span><br>
+                                                      <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true'>
+                                                      </ejs-textbox>
+                                                    </div>
+                                                  <div class="col-md-1 p-0">
+                                                          <span class="label">DNA</span><br>
+                                                          <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.#'
+                                                          [value]="256.589" min="0" max="9999" step="1.00" (change)="changeValueDNA($event, detail)">
+                                                        </ejs-numerictextbox>
+                                                  </div>
+                                                  <div class="col-md-2-event-actions ml-2">
+                                                      <span class="label">Acción</span><br>
+                                                      <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail ,2)" 
+                                                      [value]="'id'" [description]="'description'" [enableClear]="false" [defaultValue]="detail.actionTypeId">
+                                                      </dropdownlist>
+                                                  </div>
+                                                  <div class="col-md-1">
+                                                      <br>
+                                                      <ejs-checkbox #checkbox [checked]="true" (change)="changeHandler()"></ejs-checkbox>
+                                                  </div>
+                                                  <div class="col-md-2-event-actions pr-1 mr-1">
+                                                      <div class="row">
+                                                          <div>
+                                                              <span class="label">Instrucción</span><br>
+                                                              <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, detail, 2)"
+                                                                  [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                              </datetime>
+                                                          </div>
+                                                          <div class="ml-1 pt-2">
+                                                              <span class="label"></span><br>
+                                                              <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
+                                                          </div>
+                                                      </div>
+                                                  </div>
+                                                  <div class="col-md-2-event-actions">
+                                                      <div class="row">
+                                                          <div>
+                                                              <span class="label">Ocurrencia</span><br>
+                                                              <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, detail, 2)"
+                                                                  [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                              </datetime>
+                                                          </div>
+                                                          <div class="ml-1 pt-2">
+                                                              <span class="label"></span><br>
+                                                              <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
+                                                          </div>
+                                                      </div>
+                                                  </div>
+                                                  <div class="col-md-2-event-actions">
+                                                      <div class="row">
+                                                          <div>
+                                                              <span class="label">Confirmación</span><br>
+                                                              <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, detail ,2)"
+                                                                  [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                              </datetime>
+                                                          </div>
+                                                          <div class="ml-1 pt-2">
+                                                              <span class="label"></span><br>
+                                                              <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
+                                                          </div>
+                                                      </div>
+                                                  </div>
+                                              </div>
                                           </div>
-                                        <div class="col-md-1 p-0">
-                                                <span class="label">DNA</span><br>
-                                                <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.#'
-                                                [value]="256.589" min="0" max="9999" step="1.00" (change)="changeValueDNA($event, data)">
-                                              </ejs-numerictextbox>
-                                        </div>
-                                        <div class="col-md-2-event-actions ml-2">
-                                            <span class="label">Acción</span><br>
-                                            <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, data ,2)" 
-                                            [value]="'id'" [description]="'description'" [enableClear]="false">
-                                            </dropdownlist>
-                                        </div>
-                                        <div class="col-md-1">
-                                            <br>
-                                            <ejs-checkbox #checkbox [checked]="true" (change)="changeHandler()"></ejs-checkbox>
-                                        </div>
-                                        <div class="col-md-2-event-actions pr-1 mr-1">
-                                            <div class="row">
-                                                <div>
-                                                    <span class="label">Instrucción</span><br>
-                                                    <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, data, 2)"
-                                                        [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                    </datetime>
-                                                </div>
-                                                <div class="ml-1 pt-2">
-                                                    <span class="label"></span><br>
-                                                    <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2-event-actions">
-                                            <div class="row">
-                                                <div>
-                                                    <span class="label">Ocurrencia</span><br>
-                                                    <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, data, 2)"
-                                                        [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                    </datetime>
-                                                </div>
-                                                <div class="ml-1 pt-2">
-                                                    <span class="label"></span><br>
-                                                    <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2-event-actions">
-                                            <div class="row">
-                                                <div>
-                                                    <span class="label">Confirmación</span><br>
-                                                    <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event, data ,2)"
-                                                        [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                    </datetime>
-                                                </div>
-                                                <div class="ml-1 pt-2">
-                                                    <span class="label"></span><br>
-                                                    <em [ngClass]="false ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;"></em>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                                      </div>
+                                  </div>
+                              </div>
                         </div>
                     </div>
                   </ng-template>

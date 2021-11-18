@@ -38,6 +38,9 @@ import * as moment from 'moment';
 import { Query } from '@syncfusion/ej2-data';
 import { DropDownListComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
+import { ActionsModel } from '@models/Actions.model';
+import { Guid } from 'guid-typescript';
+import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 
 declare var require: any;
 const $ = require('jquery');
@@ -843,7 +846,22 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   loadDataActionSelect(event){
-    isNullOrUndefined(event.data.actionsDetail) ? event.data.actionsDetail = [] : event.data.actionsDetail;
+    if(isNullOrUndefined(event.data.actionsDetail)){
+      event.data.actionsDetail = [];
+      this.addNewActionsInEventSelected(event.data);
+    }
+  }
+
+  addNewActionsInEventSelected(data){
+    data.actionsDetail.push([new ActionsTemporaryModel(),new ActionsTemporaryModel()]);
+    data.actionsDetail.forEach(actionsPar =>{ 
+      let guidId =  Guid.create().toString();
+      actionsPar.forEach((action, index) => {
+        action.eventId = data.id;
+        action.actionObjectId = guidId;
+        action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;       
+      });
+    });
   }
 
   onLoad(): void {
@@ -852,34 +870,25 @@ export class EventsManeuversComponent implements OnInit {
 
   collapseAll(args): void {
     let tgt = args.target;
-    !this.$listElements.enabled
     if (tgt.classList.contains('e-dtdiagonalright') || tgt.classList.contains('e-detailrowcollapse')) {
       this.edition = false;
       this.grid.detailRowModule.collapseAll();
     }
-    setTimeout(() => {
-      this.$listElements.enabled = this.edition;
-      // let valueToSetOne = this.$listActionsOne.data.find(item => item.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916');
-      // this.$listActionsOne.text = valueToSetOne.description;
-      // this.$listActionsOne.value = valueToSetOne.id;
-      // let valueToSetTow = this.$listActionsTwo.data.find(item => item.id == 'df866346-4a16-4aa9-86f9-2f83c8599ca7');
-      // this.$listActionsTwo.value = valueToSetTow.id;
-    }, 500);
   }
 
-  clickedAdd(event){
-
+  clickedAdd(event, data){
+    this.addNewActionsInEventSelected(data);
   }
 
-  clickedEdit(event){
+  clickedEdit(event, data){
     this.edition = true;
   }
 
-  clickedDelete(event){
+  clickedDelete(event, data){
 
   }
 
-  clickedSave(event){
+  clickedSave(event, data){
 
   }
 
@@ -887,28 +896,21 @@ export class EventsManeuversComponent implements OnInit {
     this.edition = false;
   }
 
-  onChangeSelectElement(event, data){
+  onChangeSelectElement(event, data: ActionsTemporaryModel){
     if (!event.isInteracted) { return; }
+    data.elementId = event.itemData.id;
+    data.elementTypeId = event.itemData.typeId;
+    data.elementCompanyName = event.itemData.companyName;
+    data.elementCompanyShortName = event.itemData.companyShortName;
   }
 
-  onChangeSelectAction(event, data, option){
+  onChangeSelectAction(event, data: ActionsTemporaryModel){
     if (!event.isInteracted) { return; }
-    switch (option) {
-      case 1:
-        data
-        break;
-      case 2:
-        data
-        break;
-    
-      default:
-        break;
-    }
+    data.actionTypeId = event.value;
   }
 
   inputChange(event){
     if(isNullOrUndefined(event.value) || event.value == ''){
-      this.$listElements.enabled = false;
       return;
     }
     this.searchElements = event.value.toUpperCase();
@@ -919,6 +921,5 @@ export class EventsManeuversComponent implements OnInit {
     this.$listElements.query = tempQuery;
     this.$listElements.text = null;
     this.$listElements.dataBind();
-    this.$listElements.enabled = true;
   }
 }
