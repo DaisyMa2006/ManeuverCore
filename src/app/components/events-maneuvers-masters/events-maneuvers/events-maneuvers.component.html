@@ -53,14 +53,17 @@
                                           <div class="flex-shrink-1 m-auto">
                                               <ejs-tooltip #tooltip
                                                   content="Buscar Elementos">
-                                                  <span class="ponter" (click)="searchContentElement($event)" *ngIf="edition">
+                                                  <span class="ponter" (click)="searchContentElement(data.actionsDetail, detail.actionObjectId)" *ngIf="edition">
                                                       <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
                                                   </span>
                                               </ejs-tooltip>
                                           </div>
                                             <div class="col-md-3">
                                               <span class="label">Elemento *</span><br>
-                                              <ejs-dropdownlist  #listElements [dataSource]='elementsEvents' (change)='onChangeSelectElement($event, detail)' [value]='value' [fields]='fields' [placeholder]='elementWaterMark' [showClearButton]="false"></ejs-dropdownlist>
+                                              <dropdownlist #listElements [id]='detail.actionObjectId' [data]="elementsEvents" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
+                                              [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId">
+                                              </dropdownlist>
+                                              <!-- <ejs-dropdownlist #listElements id='{{actionDetail.id}}' [dataSource]='actionDetail.elements' (change)='onChangeSelectElement($event, actionDetail)' [value]='value' [fields]='fields' [placeholder]='elementWaterMark' [showClearButton]="false"></ejs-dropdownlist> -->
                                             </div>
                                             <div class="col-md-1 p-0">
                                                   <span class="label">Disponible</span><br>
@@ -76,7 +79,7 @@
                                             </div>
                                             <div class="col-md-1">
                                               <br>
-                                              <ejs-checkbox #checkbox [checked]="true" (change)="changeHandler()"></ejs-checkbox>
+                                              <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="changeHandler()"></ejs-checkbox>
                                           </div>
                                           <div class="col-md-2-event-actions pr-1 mr-1">
                                               <div class="row">
@@ -127,9 +130,9 @@
                                       </span>
                                       <span (click)="clickedEdit($event, detail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!edition">                
                                       </span>
-                                      <span (click)="clickedDelete($event, detail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!edition">                
+                                      <span (click)="clickedDelete($event, detail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
-                                      <span (click)="clickedSave($event, data)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="edition">                
+                                      <span (click)="clickedSave($event, actionDetail)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="edition">                
                                       </span>
                                       <span (click)="clickedCancel($event, detail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="edition">                
                                       </span>
@@ -166,7 +169,7 @@
                                                   </div>
                                                   <div class="col-md-1">
                                                       <br>
-                                                      <ejs-checkbox #checkbox [checked]="true" (change)="changeHandler()"></ejs-checkbox>
+                                                      <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="changePriorAuthorization($event)"></ejs-checkbox>
                                                   </div>
                                                   <div class="col-md-2-event-actions pr-1 mr-1">
                                                       <div class="row">

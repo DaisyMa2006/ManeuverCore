@@ -99,26 +99,3 @@ export class ActionsTemporaryModel extends Deserializable {
         this.confirmationTimeChecked = this.actionTypeId === environment.ce;
     }
 }
-
-export class CreateActionsParams extends Deserializable {
-    type: string;
-    actionTypeId: string;
-    elementId: string;
-    date: any;
-    index: number;
-    consignmentId: string;
-    isNew: boolean;
-    PriorAuthorizationValue: boolean;
-    order: number;
-    parentTimeActionId: string;
-    parentTypeTimeAssociatedId: string;
-    typeTimeAssociatedId: string;
-    idAction: string;
-    elementName: string;
-    elementTypeId: string;
-    elementCompanyName: string;
-    elementCompanyShortName: string;
-    system: string;
-    originPanelId: string;
-    originPanel: string;
-}

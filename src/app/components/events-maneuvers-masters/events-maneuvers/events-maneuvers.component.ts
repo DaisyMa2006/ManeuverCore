@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -41,6 +41,7 @@ import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.com
 import { ActionsModel } from '@models/Actions.model';
 import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
+import { ComboboxComponent } from '@components/combobox/combobox.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -56,11 +57,11 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Define formulario de acciones en eventos
    */
-   @ViewChild('listElements') public $listElements: DropDownListComponent;
+   @ViewChildren('listElements') public $listElements: QueryList<DropdownlistComponent>;
    @ViewChild('listActionsOne') public $listActionsOne: DropdownlistComponent;
    @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
-   public fields: Object = { text: 'name', value: 'id' };
-   public elementWaterMark: string = 'Seleccionar Elemento';
+  //  public fields: Object = { text: 'name', value: 'id' };
+  //  public elementWaterMark: string = 'Seleccionar Elemento';
   /**
    * Elementos del modal de eventos
    */
@@ -896,12 +897,12 @@ export class EventsManeuversComponent implements OnInit {
     this.edition = false;
   }
 
-  onChangeSelectElement(event, data: ActionsTemporaryModel){
+  onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>){
     if (!event.isInteracted) { return; }
-    data.elementId = event.itemData.id;
-    data.elementTypeId = event.itemData.typeId;
-    data.elementCompanyName = event.itemData.companyName;
-    data.elementCompanyShortName = event.itemData.companyShortName;
+    arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
+    arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
+    arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
+    arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
   }
 
   onChangeSelectAction(event, data: ActionsTemporaryModel){
@@ -916,10 +917,11 @@ export class EventsManeuversComponent implements OnInit {
     this.searchElements = event.value.toUpperCase();
   }
 
-  searchContentElement(event){
-    let tempQuery: Query = new Query().where('name', 'contains', this.searchElements);
-    this.$listElements.query = tempQuery;
-    this.$listElements.text = null;
-    this.$listElements.dataBind();
+  searchContentElement(data, id){
+    this.$listElements.forEach((e) =>{
+      if(e.id == id)
+        e.data = this.elementsEvents.filter(e => e.name.includes(this.searchElements));
+    })
+    data = {...data};
   }
 }
