@@ -905,7 +905,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                     this.elementsForPersistInDB = [];
                   });
               }
-              this.flowService.update(this.flow)
+
+              this.flowService.update(this.flow, this.validated.USUARIO_CND)
                 .then((response) => {
                   const data = { ...response.flow };
                   this.flow = data;
@@ -924,8 +925,23 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.$draggableEdit.checkedAllActions = false;
 
                   if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
-                    this.links = response.noUpdatesActions;
-                    this.modalValidateLinks.open();
+                    const restLinks = response.noUpdatesActions.filter(f => typeof(f) != 'string');
+                    if(restLinks && restLinks.length > 0){
+                      this.links = restLinks;
+                      this.modalValidateLinks.open();                      
+                    }else{
+                      const restCND = response.noUpdatesActions.filter(f => typeof(f) == 'string');
+                      if(restCND && restCND.length > 0){
+                        const successalert = new SioAlertModel(
+                          {
+                            type: "error",
+                            text: restCND[0]
+                          }
+                        );
+    
+                        this.sioAlertService.alert(successalert);              
+                      }
+                    }
                   } else {
                     const successalert = new SioAlertModel(
                       {
@@ -1378,7 +1394,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     let deleteFlowService = this.typePanel == 'typicalsFlows' ? this.typicalFlowService : this.flowService;
     let flowDelete = this.typePanel == 'typicalsFlows' ? this.flow : this.flow.id;
 
-    deleteFlowService.deleteFlow(flowDelete)
+    deleteFlowService.deleteFlow(flowDelete, this.validated.USUARIO_CND)
       .then(() => {
         // TODO: Validar
         this.redirectLink();

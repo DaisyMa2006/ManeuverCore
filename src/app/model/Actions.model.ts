@@ -3,6 +3,7 @@ import { TypeValueModel } from './TypeValue';
 import { ElementModel } from './element.model';
 import { environment } from 'src/environments/environment';
 import { errorTooltipModel } from './error-tooltip.model';
+import { NotificationModel } from './notification.model';
 
 export class ActionsModel extends Deserializable {
     //CAMPOS DEL MODELO DE BASE DE DATOS
@@ -89,6 +90,10 @@ export class ActionsModel extends Deserializable {
     equiposCausantes: Array<any>;
     disabledAction: boolean = false;
     daysBetween: any;
+
+    //#region Informacion Adicional
+    notification?: NotificationModel;
+    //#endregion
 
     constructor() {
         super();
