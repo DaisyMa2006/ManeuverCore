@@ -61,13 +61,6 @@ describe('AdditionalFieldsSettledComponent', () => {
     expect(realFiters).toBeDefined();
   });
 
-  it('should get data of settled for grid', () => {
-    maneuversService.getRadicadosByDate([]).then((data) => {
-      expect(data.length).toBeGreaterThan(0);
-      fixture.destroy();
-    });
-  });
-
   it('should sort data from highest date to lowest date', () => {
     let dataSort = component.sortingByHighestDate(additionalFieldMock.loadSettledMock());
     expect(dataSort[0].date).toBeGreaterThan(dataSort[dataSort.length - 1].date);

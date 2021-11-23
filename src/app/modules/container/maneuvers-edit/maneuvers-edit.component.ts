@@ -413,6 +413,22 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.actionsServiceEvent.change(this.actions);
   }
 
+  valuechangeTimesActions(actions: any) {
+    this.actions = actions;
+    this.flow.actions = actions;
+    actions.forEach(action => {
+      let indexAction = this.initialActions.findIndex(itemAction => itemAction.id == action.id);
+      if(indexAction != -1) {
+        this.initialActions[indexAction].instructionTime = action.instructionTime;
+        this.initialActions[indexAction].instructionTimeChecked = action.instructionTimeChecked;
+        this.initialActions[indexAction].occurrenceTime = action.occurrenceTime;
+        this.initialActions[indexAction].occurrenceTimeChecked = action.occurrenceTimeChecked;
+        this.initialActions[indexAction].confirmationTime = action.confirmationTime;
+        this.initialActions[indexAction].confirmationTimeChecked = action.confirmationTimeChecked;
+      }
+    });
+  }
+
   disabledButtonSave(event: any) {
     this.disableSaveTemplate = event;
   }

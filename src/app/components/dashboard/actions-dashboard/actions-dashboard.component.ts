@@ -77,6 +77,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
         this.createAction(action);
       }
     });
+    this.actions = [...this.actions];
   }
 
   editManeuverModeListener(flowEdit) {
@@ -106,6 +107,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
     let actionFind = this.actions.findIndex(item => item.id == action.id);
     if (!isNullOrUndefined(actionFind) && actionFind != - 1) {
       this.updateAction(action, actionFind);
+      this.actions = [...this.actions];
     }
   }
 

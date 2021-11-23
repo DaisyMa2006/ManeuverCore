@@ -595,6 +595,7 @@ describe('BodyComponent', () => {
     }
     spyOn(elementsService,'getElementById').and.returnValue(Promise.resolve([{​​​​​id:"1"}​​​​​]))
     component.valueChangeElement(event);
+    expect(elementsService.getElementById).toHaveBeenCalled();
   })
 
   it('Should test catch', () => {
@@ -607,11 +608,9 @@ describe('BodyComponent', () => {
       const childComponent = jasmine.createSpyObj('$additionalFieldsEdit', ['disableCauseOperational','loadSuplementarySchemes','updateDataConsignment','updateDataDetailedCauses']);
     component['editUtils'].elementExistInList = () => { return true }
     component.$additionalFieldsEdit = childComponent;
-    const promise = Promise.reject(true);
+    spyOn(elementsService,'getElementById').and.returnValue(Promise.reject({status: 500}))
     component.valueChangeElement(event);
-    spyOn(component.sioAlert,'userMessages').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(elementsService.getElementById).toHaveBeenCalled();
   })
 
   it('Should test collapseAction', () => {

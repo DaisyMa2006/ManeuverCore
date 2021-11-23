@@ -43,6 +43,7 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ActionService } from 'src/app/api/services/sio/action.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
@@ -82,6 +83,7 @@ describe('ManeuversEditComponent', () => {
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },
         { provide: MatrixControllerService, useClass: MatrixControllerServiceMock },
         { provide: FlowSelectableElementService, useClass: FlowSelectableElementServiceMock },
+        { provide: AuthenticationService, useClass: AuthenticationMock },
         {
           provide: ActivatedRoute, useValue: {
             snapshot: {
@@ -97,7 +99,7 @@ describe('ManeuversEditComponent', () => {
             }
           }
         },
-        AuthenticationService,
+        // AuthenticationService,
         ActionsServiceEvent,
         EventManeuverServiceEvent,
         FlowServiceEvent,
@@ -145,12 +147,12 @@ describe('ManeuversEditComponent', () => {
     spyOn(flowTypicalServices, 'updateTypical').and.returnValue(Promise.resolve(flows.loadFlowTypicalMock()));
     eventManeuverServiceEvent = TestBed.get(EventManeuverServiceEvent);
     // spyOn(eventManeuverServiceEvent, 'peticionOpenModalEvent').and.returnValue('test');
-    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree').and.returnValue(true);
+    spyOn(eventManeuverServiceEvent, 'cancelOnSelectTree');
     const sectionTimesComponent = jasmine.createSpyObj('SectionTimesComponent', ['setStartDatesInEdit', 'changeValueDescription', 'consecutive', 'setChangeEndDate']);
     component.$sectionTimes = sectionTimesComponent;
     const dragComponent = jasmine.createSpyObj('DraggableEditComponent', ['getTransitionsByAction','valueChangeFlowStatus','changeEndDateTemplate','valueChangeScheduledStartDateFlow','valueChangeStartDate','hiddenFilter', 'updateDragActions', 'getTransitionsByAction']);
     component.$draggableEdit = dragComponent;
-    spyOn(component['createUtils'], 'checkCompletedField').and.returnValue(Promise.resolve(true));
+    spyOn(component['createUtils'], 'checkCompletedField').and.returnValue(Promise.resolve());
     spyOn(component['actionsServiceEvent'], 'change');
     router = TestBed.get(Router);
     spyOn(router, 'navigate');
@@ -158,13 +160,6 @@ describe('ManeuversEditComponent', () => {
 
   it('should create ManeuversEditComponent', () => {
     expect(component).toBeTruthy();
-  });
-
-  it('should create element with service', () => {
-    let mockElements = [{ "flowId": "382f410e-5d0d-449a-7a34-08d818b0a794", "elementId": "Aso0334" }];
-    flowSelectableService.createElementsForFlow(mockElements).then((data) => {
-      expect(data).toBeTruthy();
-    });
   });
 
   it('setTemplateValuesEvent in maneuvers edit', () => {
@@ -191,6 +186,7 @@ describe('ManeuversEditComponent', () => {
   it('fn clearForm in maneuvers edit option maneuvers', () => {
     component.ngOnInit();
     component.typePanel = 'maneuvers';
+    component.hasPermission = () => { return false }
     spyOn(component, "setTemplateValues");
     component.clearForm();
     expect(component.setTemplateValues).toHaveBeenCalled();
@@ -207,6 +203,7 @@ describe('ManeuversEditComponent', () => {
   it('fn clearForm in maneuvers edit option event', () => {
     component.ngOnInit();
     component.typePanel = 'event';
+    component.hasPermission = () => { return false }
     spyOn(component, "setTemplateValuesEvent");
     component.clearForm();
     expect(component.setTemplateValuesEvent).toHaveBeenCalled();
@@ -265,6 +262,7 @@ describe('ManeuversEditComponent', () => {
 
   it('receiveChangeEndDateTemplate in maneuvers edit', () => {
     component.receiveChangeEndDateTemplate();
+    expect(component).toBeTruthy();
   });
 
   it('unlockedActions in maneuvers edit', () => {
@@ -288,6 +286,7 @@ describe('ManeuversEditComponent', () => {
   it('dataToCompareTypicalAction in maneuvers edit', () => {
     const event = { locked: true, typeTimeAssociated: null, ControlVQ: null, causeStatus: null };
     component.dataToCompareTypicalAction(event);
+    expect(component).toBeTruthy();
   });
 
   it('priorAuthorizationActionSelected in maneuvers edit', () => {
@@ -379,7 +378,7 @@ describe('ManeuversEditComponent', () => {
     component.typePanel = 'maneuvers';
     component.panelDash = null;
     component.redirectLink(null);
-    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/tablero-control-ejecucionesobras']);
+    expect(router.navigate).toHaveBeenCalledWith(['/maniobras/tablero-control-ejecuciones']);
   });
 
   it('should redirect event to link', () => {
@@ -420,7 +419,7 @@ describe('ManeuversEditComponent', () => {
     }
     let flows = new FlowsMocks();
     component.flow = flows.loadFlowMock(); +
-      spyOn(component, 'setTemplateValuesEvent').and.returnValue(true);
+      spyOn(component, 'setTemplateValuesEvent');
     component.userEditingFlow({ 'userEditing': null });
     expect(component.setTemplateValuesEvent).toHaveBeenCalled();
   });
@@ -577,7 +576,7 @@ describe('ManeuversEditComponent', () => {
     let flows = new FlowsMocks();
     component.flow = JSON.parse(JSON.stringify(flows.loadFlowMock()));
     component.flow.statusTypeId = environment.validated;
-    spyOn(flowSelectableService, 'createElementsForFlow').and.returnValue(Promise.resolve(true));
+    spyOn(flowSelectableService, 'createElementsForFlow').and.returnValue(Promise.resolve());
     component.elementsForPersistInDB = [{ elementId: '1' }];
     component.updateFlow();
     expect(component).toBeTruthy();
@@ -592,7 +591,7 @@ describe('ManeuversEditComponent', () => {
     let flows = new FlowsMocks();
     component.flow = JSON.parse(JSON.stringify(flows.loadFlowMock()));
     component.flow.statusTypeId = environment.approved;
-    spyOn(flowSelectableService, 'createElementsForFlow').and.returnValue(Promise.resolve(true));
+    spyOn(flowSelectableService, 'createElementsForFlow').and.returnValue(Promise.resolve());
     component.elementsForPersistInDB = [{ elementId: '1' }];
     component.updateFlow();
     expect(component).toBeTruthy();
@@ -640,7 +639,7 @@ describe('ManeuversEditComponent', () => {
   it('should not updateFlow when the validateTransitions return for the catch', () => {
     const childComponent = jasmine.createSpyObj('DraggableEditComponent', ['validateTransitionsWhenUpdateFlow']);
     component.$draggableEdit = childComponent;
-    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => { return Promise.reject(true) };
+    component.$draggableEdit.validateTransitionsWhenUpdateFlow = () => { return Promise.reject() };
     component.updateFlow();
     expect(component).toBeTruthy();
   });
@@ -709,7 +708,7 @@ describe('ManeuversEditComponent', () => {
 
   it('should delete flow when panel is not typicalsFlows', () => {
     component.typePanel = 'event';
-    spyOn(flowServices, 'deleteFlow').and.returnValue(Promise.resolve(true));
+    spyOn(flowServices, 'deleteFlow').and.returnValue(Promise.resolve());
     let flows = new FlowsMocks();
     component.flow = JSON.parse(JSON.stringify(flows.loadFlowMock()));
     component.redirectLink = () => { };
@@ -810,7 +809,7 @@ describe('ManeuversEditComponent', () => {
     component.hasPermission = function () { return true }
     component.isEditing = true;
     flowServices = TestBed.get(FlowService);
-    spyOn(flowServices, 'setUserEditing').and.returnValue(Promise.resolve(true));
+    spyOn(flowServices, 'setUserEditing').and.returnValue(Promise.resolve());
     component.changeEditMode();
     expect(flowServices.setUserEditing).toHaveBeenCalled();
   });

@@ -63,13 +63,6 @@ describe('AdditionalFieldsConsignmentComponent', () => {
     expect(realFiters).toBeDefined();
   });
 
-  it('should get data of consignments for grid', () => {
-    maneuversService.getConsignmentsByDate([]).then((data) => {
-      expect(data.length).toBeGreaterThan(0);
-      fixture.destroy();
-    });
-  });
-
   it('should sort data from highest date to lowest date', () => {
     let dataSort = component.sortingByHighestDate(additionalFieldMock.loadConsignmentsMock());
     expect(dataSort[0].scheduledStartDate).toBeGreaterThan(dataSort[dataSort.length - 1].scheduledStartDate);
