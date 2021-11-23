@@ -1849,7 +1849,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 
-    this.flowService.saveFlow(this.flow)
+    this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
         const url = '/maniobras/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
         // window.open(url);

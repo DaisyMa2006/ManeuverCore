@@ -291,7 +291,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   }
 
   saveManeuver(flowToSave) {
-    this.flowService.saveFlow(flowToSave)
+    this.flowService.saveFlow(flowToSave, this.validated.USUARIO_CND)
       .then(() => {
         if (this.contFlowsToValidate == (this.dataCompleteForClone.length - 1)) {
           this.loadingScreenService.stopLoading();

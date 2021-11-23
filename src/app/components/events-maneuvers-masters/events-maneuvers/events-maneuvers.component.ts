@@ -732,7 +732,7 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.actions = [];
     this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
-    this.flowService.saveFlow(this.flow)
+    this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
         this.ngZone.run(() => {
           this.router.navigateByUrl('/maniobras/event/' + flow.id);

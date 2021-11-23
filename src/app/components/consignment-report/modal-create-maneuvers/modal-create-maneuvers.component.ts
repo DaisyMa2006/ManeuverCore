@@ -89,7 +89,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.flow.realEndDate = null;
     this.flow.actions = [];
 
-    this.flowService.saveFlow(this.flow)
+    this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((resp) => {
         this.flowEmit= {
           'consecutive': resp.consecutive,
