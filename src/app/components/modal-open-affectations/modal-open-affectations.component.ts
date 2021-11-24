@@ -35,13 +35,8 @@ import { isNullOrUndefined } from 'util';
     scheduledStartDate: string;
     utilities = new Utilities();
     private sioAlert: any;
-<<<<<<< .merge_file_a27504
-    allAffectations: Array<AffectationModel>;
-    allConsigments: Array<any> = [];   
-=======
     allAffectations: Array<AffectationModel>;   
     allConsigments: Array<any> = [];
->>>>>>> .merge_file_a13704
     pageSettings;
     toolbar;
     filterSettings;

@@ -325,18 +325,6 @@
                                 </ng-template>
                             </ng-template>
                         </e-column>
-<<<<<<< .merge_file_a29520
-                        <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter' width='85' textAlign="center">
-                            <ng-template #template let-data>   
-                                    <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"(click)="changeConsignmentFlags(data, 2)"
-                                        class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
-                            </ng-template>
-                        </e-column>
-                        <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter' width='85' textAlign="center">
-                            <ng-template #template let-data>   
-                                <span *ngIf="data.consignmentImpact.dna == null else showNormalDNA" (click)="changeConsignmentFlags(data, 1)"                                    
-                                    class="ponter color-gray sio-icon ico-indice-generacion sio-icon-auth">                                   
-=======
                         <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
@@ -351,24 +339,12 @@
                                 <span *ngIf="data.consignmentImpact.dna == null else showNormalDNA"
                                     (click)="changeConsignmentFlags(data, 1)"
                                     class="ponter color-gray sio-icon ico-indice-generacion sio-icon-auth">
->>>>>>> .merge_file_a26640
                                 </span>
                                 <ng-template #showNormalDNA>
                                     <span *ngIf="data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
                                         class="ponter color-purple sio-icon ico-ig-mayor-umbral sio-icon-auth">
                                     </span>
                                     <span *ngIf="!data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
-<<<<<<< .merge_file_a29520
-                                        class="ponter color-purple sio-icon-dna-opacity sio-icon ico-ig-menor-umbral sio-icon-auth">
-                                    </span>
-                                </ng-template>                                    
-                            </ng-template>
-                        </e-column>
-                        <e-column field='consignmentImpact.hasNPC' [visible]="false" headerText='NPC' [filter]='filter' width='85' textAlign="center">
-                            <ng-template #template let-data>   
-                                    <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'" (click)="changeConsignmentFlags(data, 3)"
-                                        class="ponter sio-icon ico-no-programada-en-consignacion sio-icon-auth"></em>
-=======
                                         class="ponter color-purple sio-icon-opacity sio-icon ico-ig-menor-umbral sio-icon-auth">
                                     </span>
                                 </ng-template>
@@ -380,7 +356,6 @@
                                 <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
                                     (click)="changeConsignmentFlags(data, 3)"
                                     class="ponter sio-icon ico-no-programada-en-consignacion sio-icon-auth"></em>
->>>>>>> .merge_file_a26640
                             </ng-template>
                         </e-column>
 
