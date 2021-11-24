@@ -37,9 +37,9 @@ export class SioPromiseInterceptor extends Http {
         };
         return super.request(options.url, options)
             .catch((error: Response) => {
-                console.debug('The authentication session expires or the user is not authorised. Force refresh of the current page.');
-                
+                console.debug('Catch promise', error);
                 if (error.status === 401) {
+                    console.debug('The authentication session expires or the user is not authorised. Force refresh of the current page.');
                     this.noAuthorizeInterceptor.urlIsNotAuthorize(options.url);
                 }
                 return throwError(error)

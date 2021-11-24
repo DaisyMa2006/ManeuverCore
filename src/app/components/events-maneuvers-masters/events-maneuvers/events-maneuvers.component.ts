@@ -48,7 +48,7 @@ const $ = require('jquery');
 @Component({
   selector: 'events-maneuvers',
   templateUrl: './events-maneuvers.component.html',
-  styleUrls: ['./events-maneuvers.component.css'],
+  styleUrls: ['./events-maneuvers.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
 export class EventsManeuversComponent implements OnInit {
