@@ -10,7 +10,7 @@ import { ReceleDashboardComponent } from 'src/app/components/dashboard/recele-da
 @Component({
   selector: 'dashboard',
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css']
+  styleUrls: ['./dashboard.component.css', "../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class DashboardComponent implements OnInit, AfterViewInit {
 

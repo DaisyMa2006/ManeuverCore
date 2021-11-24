@@ -50,7 +50,7 @@ enableRipple(true);
 @Component({
   selector: 'maniobras',
   templateUrl: './maneuvers.component.html',
-  styleUrls: ['./maneuvers.component.css'],
+  styleUrls: ['./maneuvers.component.css', "../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
   providers: [DetailRowService, PageService, SortService, GroupService, FilterService]
 })
 

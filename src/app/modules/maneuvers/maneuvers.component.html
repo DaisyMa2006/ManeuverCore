@@ -1,48 +1,87 @@
 <div class="sio-container">
     <h1 class="title">Tablero de control de ejecuciones</h1>
     <message [data]="dataMessage"></message>
-    <div class="card sio-card">
-        <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardFilter()" data-toggle="collapse"
-            role="button" href="#cardFiltersSearch">
-            <h3 class="title my-1">
-                Filtros de consulta
-                <span class="float-right">
-                    <em [ngClass]="(cardFiltersCollapsed) ? 'fa fa-chevron-down' : 'fa fa-chevron-up'"
-                        aria-hidden="false"></em>
-                </span>
-            </h3>
-        </div>
-        <div class="card-body sio-card-body collapse show div-container-filter" id="cardFiltersSearch">
-            <div class="row m-0">
-                <div class="col-md-8 py-0 px-1 pr-3">
-                    <div class="card sio-card-header sio-card-dark py-2 m-0">
-                        <div class="row m-0">
-                            <div class="col-md-3">
-                                <label class="title m-0">Fecha</label>
-                                <div class="div-date d-block mt-1">
-                                    <date id="filterDate" [date]="date" [format]="'dd/MM/yyyy'"
-                                        (valueChange)="searchByDate($event)" [enabled]="validated.BUSCAR_POR_FECHA">
-                                    </date>
+
+    <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1">
+        <ngb-panel id="custom-panel-1" >
+            <ng-template ngbPanelHeader let-opened="opened">
+                <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">                    
+                    <h3 class="title my-1 text-left">
+                        Filtros de consulta                        
+                        <span class="float-right">
+                            <em class="f-12" [ngClass]="(cardFiltersCollapsed) ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
+                                aria-hidden="false"></em>
+                        </span>
+                    </h3>
+                </button>
+            </ng-template>
+            <ng-template ngbPanelContent>
+                <div class="row m-0">
+                    <div class="col-md-8 py-0 px-1 pr-3">
+                        <div class="card sio-card-header sio-card-dark py-2 m-0">
+                            <div class="row m-0">
+                                <div class="col-md-3">
+                                    <label class="title m-0">Fecha</label>
+                                    <div class="div-date d-block mt-1">
+                                        <date id="filterDate" [date]="date" [format]="'dd/MM/yyyy'"
+                                            (valueChange)="searchByDate($event)" [enabled]="validated.BUSCAR_POR_FECHA">
+                                        </date>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="title m-0">Estado</label>
+                                    <div class="d-block">
+                                        <div class="d-flex bd-highlight">
+                                            <div class="w-100">
+                                                <ejs-multiselect #multiselect [value]='defaultMultiselect'
+                                                    [dataSource]='states' [mode]='box' (change)="changeState($event)"
+                                                    [fields]='fields' [enabled]='validated.MODIFICAR_ESTADOS_CONSULTA'
+                                                    [showDropDownIcon]='true'>
+                                                </ejs-multiselect>
+                                            </div>
+                                            <div class="flex-shrink-1 m-auto">
+                                                <ejs-tooltip content="Buscar en base de datos">
+                                                    <span class="pointer" (click)="searchConsignments()"
+                                                        [ngClass]="{'disabled': !validated.BUSCAR_CONSIGNACION_BD}">
+                                                        <em class="sio-icon ico-buscar sio-icon-searchs"></em>
+                                                    </span>
+                                                </ejs-tooltip>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-md-9">
-                                <label class="title m-0">Estado</label>
-                                <div class="d-block">
-                                    <div class="d-flex bd-highlight">
-                                        <div class="w-100">
-                                            <ejs-multiselect #multiselect [value]='defaultMultiselect'
-                                                [dataSource]='states' [mode]='box' (change)="changeState($event)"
-                                                [fields]='fields' [enabled]='validated.MODIFICAR_ESTADOS_CONSULTA'
-                                                [showDropDownIcon]='true'>
-                                            </ejs-multiselect>
-                                        </div>
-                                        <div class="flex-shrink-1 m-auto">
-                                            <ejs-tooltip content="Buscar en base de datos">
-                                                <span class="pointer" (click)="searchConsignments()"
-                                                    [ngClass]="{'disabled': !validated.BUSCAR_CONSIGNACION_BD}">
-                                                    <em class="sio-icon ico-buscar sio-icon-searchs"></em>
-                                                </span>
-                                            </ejs-tooltip>
+                        </div>
+                    </div>
+                    <div class="col-md-4 py-0 px-1">
+                        <div class="card sio-card-header sio-card-dark py-2 m-0">
+                            <div class="row m-0">
+                                <div class="col-md-12">
+                                    <label class="title m-0">Código</label>
+                                    <div class="d-block">
+                                        <div class="d-flex bd-highlight">
+                                            <div class="w-100">
+                                                <ejs-textbox cssClass="e-input e-small" placeholder="Buscar"
+                                                    (ngModelChange)="filterConsignments($event)" [(ngModel)]="search.text"
+                                                    [enabled]='validated.MODIFICAR_CODIGO_CONSULTA'>
+                                                </ejs-textbox>
+                                            </div>
+                                            <div class="flex-shrink-1 m-auto">
+                                                <ejs-tooltip #tooltip
+                                                    content="Buscar el código de la consignación en base de datos">
+                                                    <span class="ponter" (click)="searchByConsecutive()"
+                                                        [ngClass]="{'disabled': (search.text.length <= 5 && !validated.BUSCAR_CONSIGNACION_BD)}">
+                                                        <em class="sio-icon ico-buscar sio-icon-searchs"></em>
+                                                    </span>
+                                                </ejs-tooltip>
+                                            </div>
+                                            <div class="flex-shrink-1 m-auto">
+                                                <ejs-tooltip #tooltip content="Limpiar campo código">
+                                                    <span class="ponter" (click)="cleanFilter()">
+                                                        <em class="sio-icon ico-limpiar sio-icon-searchs"></em>
+                                                    </span>
+                                                </ejs-tooltip>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -50,44 +89,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 py-0 px-1">
-                    <div class="card sio-card-header sio-card-dark py-2 m-0">
-                        <div class="row m-0">
-                            <div class="col-md-12">
-                                <label class="title m-0">Código</label>
-                                <div class="d-block">
-                                    <div class="d-flex bd-highlight">
-                                        <div class="w-100">
-                                            <ejs-textbox cssClass="e-input e-small" placeholder="Buscar"
-                                                (ngModelChange)="filterConsignments($event)" [(ngModel)]="search.text"
-                                                [enabled]='validated.MODIFICAR_CODIGO_CONSULTA'>
-                                            </ejs-textbox>
-                                        </div>
-                                        <div class="flex-shrink-1 m-auto">
-                                            <ejs-tooltip #tooltip
-                                                content="Buscar el código de la consignación en base de datos">
-                                                <span class="ponter" (click)="searchByConsecutive()"
-                                                    [ngClass]="{'disabled': (search.text.length <= 5 && !validated.BUSCAR_CONSIGNACION_BD)}">
-                                                    <em class="sio-icon ico-buscar sio-icon-searchs"></em>
-                                                </span>
-                                            </ejs-tooltip>
-                                        </div>
-                                        <div class="flex-shrink-1 m-auto">
-                                            <ejs-tooltip #tooltip content="Limpiar campo código">
-                                                <span class="ponter" (click)="cleanFilter()">
-                                                    <em class="sio-icon ico-limpiar sio-icon-searchs"></em>
-                                                </span>
-                                            </ejs-tooltip>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+            </ng-template>
+        </ngb-panel>
+    </ngb-accordion>
 
     <div class="control-section">
         <div class="row col-md-12" hidden='true'>

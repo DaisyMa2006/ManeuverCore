@@ -33,7 +33,7 @@ import * as moment from 'moment';
 @Component({
   selector: 'consignment-group-grid',
   templateUrl: './consignment-group-grid.component.html',
-  styleUrls: ['./consignment-group-grid.component.css'],
+  styleUrls: ['./consignment-group-grid.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
 })
 export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   public cardFiltersCollapsed: boolean = true;
