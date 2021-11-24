@@ -386,7 +386,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   action = '';
   actionBegin(args) {
     if (args.requestType == "sorting") {
-      this.action = args.direction;
+      this.action = args.direction != undefined ? args.direction : this.action;
     }
   }
 
@@ -1232,7 +1232,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.grid.clearSorting();        
           if(moment(this.date).format("YYYY/MM/DD") <= moment(Date.now()).format("YYYY/MM/DD")){
             this.grid.filterByColumn("consignmentImpact.hasOperativeImpact","equal","Si");
-            this.sortOptions = { columns: [{ field: 'flowConsignmentGroup.groupNumber', direction: 'Ascending' }] };
+            this.action = 'Ascending';
+            this.sortOptions = { columns: [{ field: 'flowConsignmentGroup.groupNumber', direction: 'Ascending' }] };            
           }  
           else{
             this.sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] };
