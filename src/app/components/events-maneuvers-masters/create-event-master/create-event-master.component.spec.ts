@@ -58,6 +58,7 @@ describe('CreateEventMasterComponent', () => {
   it('should show modal', () => {
     component.modalEventsMaster = jasmine.createSpyObj('modalEventsMaster', ['show']);
     component.showModal();
+    expect(component.modalEventsMaster.show).toHaveBeenCalled();
   });
 
   it('should change startDate when exist date', () => {

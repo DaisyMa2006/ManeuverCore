@@ -14,7 +14,7 @@ const $ = require('jquery');
 export class ModalFlowsComponent implements OnInit {
   @Input() onSelectFlows;
   utils = new utils();
-  @ViewChild("gridSecuence", {static: false})  public gridSecuence: GridComponent;
+  @ViewChild("gridSecuence") public gridSecuence: GridComponent;
   public sortOptions = { columns: [{ field: 'startDate', direction: 'Ascending' }] };
   pageSettings: PageSettingsModel;
   date: any;
@@ -29,17 +29,18 @@ export class ModalFlowsComponent implements OnInit {
 
   openManeuvers(data) {
     switch (this.panel) {
-      case 'maneuvers':{$("#modalFlows").modal('hide');
-                        let date = this.utils.convertDateMMddAAAATwo(this.date);
-                        this.router.navigate(['/maneuvers-edit/maneuvers/' + this.data.id + '/' + data.flowId + '/' + this.data.flowConsignmentGroup.groupNumber + '/' + this.data.actualStatus.id + '/' + date]);
-                        break;
-                      }
-      case 'event':{        
-                    $("#modalFlows").modal('hide');
-                    this.router.navigate(['/maneuvers-edit/event/' + data.flowId]);
-                    break;
-                  }
-    
+      case 'maneuvers': {
+        $("#modalFlows").modal('hide');
+        let date = this.utils.convertDateMMddAAAATwo(this.date);
+        this.router.navigate(['/maniobras/maneuvers/' + this.data.id + '/' + data.flowId + '/' + this.data.flowConsignmentGroup.groupNumber + '/' + this.data.actualStatus.id + '/' + date]);
+        break;
+      }
+      case 'event': {
+        $("#modalFlows").modal('hide');
+        this.router.navigate(['/maniobras/event/' + data.flowId]);
+        break;
+      }
+
       default:
         break;
     }

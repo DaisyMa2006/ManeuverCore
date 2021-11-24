@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { TypicalFlowsComponent } from './typical-flows.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, ComponentFactoryResolver } from '@angular/core';
@@ -19,14 +19,16 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 
 describe('TypicalFlowsComponent', () => {
   let component: TypicalFlowsComponent;
   let fixture: ComponentFixture<TypicalFlowsComponent>;
   let typicalFlowService: TypicalFlowService;
   let typeValuesService: TypeValuesService;
+  let sioAlertService: SioAlertService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         TypicalFlowsComponent,
@@ -36,15 +38,16 @@ describe('TypicalFlowsComponent', () => {
         RouterTestingModule,
         HttpModule,
         HttpClientTestingModule,
-        RouterModule.forRoot([]),
+        RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),
       ],
       providers: [
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },
         { provide: TypicalFlowService, useClass: TypicalFlowServiceMock },
         { provide: DbService, useClass: DbServiceMock },
-        SioAlertService,
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
-        AuthenticationService
+        { provide: AuthenticationService, useClass: AuthenticationMock },
+        SioAlertService,
+        // AuthenticationService
 
       ],
       schemas: [
@@ -64,6 +67,7 @@ describe('TypicalFlowsComponent', () => {
     fixture = TestBed.createComponent(TypicalFlowsComponent);
     component = fixture.componentInstance;
     typicalFlowService = TestBed.get(TypicalFlowService);
+    sioAlertService = TestBed.get(SioAlertService);
     spyOn(typicalFlowService, 'getTypicalFlowByElementId').and.returnValue(Promise.resolve(dataTypicalFlowMock));
     spyOn(typicalFlowService, 'saveTypicalFlow').and.returnValue(Promise.resolve(dataTypicalFlowMock));
     typeValuesService = TestBed.get(TypeValuesService);
@@ -81,7 +85,9 @@ describe('TypicalFlowsComponent', () => {
   });
 
   it('set message notification', () => {
+    spyOn(sioAlertService, 'notifications');
     component.userMessages('error', 'Result unit test');
+    expect(sioAlertService.notifications).toHaveBeenCalled();
   });
 
   it('load refreshGridTypicalTypes', () => {
@@ -120,6 +126,19 @@ describe('TypicalFlowsComponent', () => {
     expect(args.filterChoiceCount).toEqual(20000);
   });
 
+  it('shpuld test deleteAllTypicalsFlowByElementId method when service return for the then', () => {
+    component.refreshGridTypicalTypes = () => {};
+    spyOn(typicalFlowService, 'deleteAllTypicalsFlowByElementId').and.returnValue(Promise.resolve());
+    component.deleteAllTypicalsFlowByElementId('');
+    expect(typicalFlowService.deleteAllTypicalsFlowByElementId).toHaveBeenCalled();
+  });
+
+  it('shpuld test deleteAllTypicalsFlowByElementId method when service return for the catch', () => {
+    spyOn(typicalFlowService, 'deleteAllTypicalsFlowByElementId').and.returnValue(Promise.reject({status: 500}));
+    component.deleteAllTypicalsFlowByElementId('');
+    expect(typicalFlowService.deleteAllTypicalsFlowByElementId).toHaveBeenCalled();
+  });
+
   describe('When getElementsTypicalFlow() is called', () => {
     it('should handle error', () => {
       //Método Espía spyOn
@@ -130,9 +149,7 @@ describe('TypicalFlowsComponent', () => {
 
     it('should elements is not null', () => {
       component.getElementsTypicalFlow();
-      setTimeout(() => {
-        expect(component.elements).toEqual(elementsTypicalFlowMock);
-      }, 100);
+      expect(component).toBeTruthy();
     });
   });
 });

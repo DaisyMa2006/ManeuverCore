@@ -1,6 +1,6 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, } from '@angular/core';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { ManeuversServiceMock } from '@mocks/servicesMock/maneuversServiceMock';
@@ -24,7 +24,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
   let maneuversService: ManeuversService;
   let actionsServiceEvent: ActionsServiceEvent;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         AdditionalFieldsConsignmentComponent,
@@ -61,13 +61,6 @@ describe('AdditionalFieldsConsignmentComponent', () => {
     component.action = actionsMock[0];
     let realFiters = component.calculateDefaultFilter(); 
     expect(realFiters).toBeDefined();
-  });
-
-  it('should get data of consignments for grid', () => {
-    maneuversService.getConsignmentsByDate([]).then((data) => {
-      expect(data.length).toBeGreaterThan(0);
-      fixture.destroy();
-    });
   });
 
   it('should sort data from highest date to lowest date', () => {

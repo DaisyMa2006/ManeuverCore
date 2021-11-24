@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { DropdownlistComponent } from './dropdownlist.component';
 
@@ -6,7 +6,7 @@ describe('DropdownlistComponent', () => {
   let component: DropdownlistComponent;
   let fixture: ComponentFixture<DropdownlistComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ DropdownlistComponent ],
       schemas: [

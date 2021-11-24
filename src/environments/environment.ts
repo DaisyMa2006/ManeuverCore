@@ -2,8 +2,9 @@ export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
-  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/', 
-  base_hostweb: 'http://localhost:4200/', 
+  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/',
+  base_hostweb: 'http://localhost:4200/',
+  menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
@@ -414,6 +415,9 @@ export const environment = {
       description: 'Indisponible',
       name: 'Indisponible'
     },
+    statusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
+    statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
   },
 
   fieldsTypeNumber: [
@@ -528,6 +532,7 @@ export const environment = {
   },
 
   defaultCauseConsingment: 'RelAgente',
+  defaultCauseAffectation: 'Cau0163',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
@@ -734,7 +739,8 @@ export const environment = {
     "CREAR_MANIOBRA_TIPICA": "CREAR MANIOBRA TIPICA",
     "EDITAR_MANIOBRA_TIPICA": "EDITAR MANIOBRA TIPICA",
     "ELIMINAR_MANIOBRA_TIPICA": "ELIMINAR MANIOBRA TIPICA",
-    "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO"
+    "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO",
+    "USUARIO_CND": "USUARIO CND",
   },
   colors:{
     confirmationColor: '#440099',
@@ -797,5 +803,11 @@ export const environment = {
     "cba2db6b-e8e5-48b8-b8de-5017533609aa", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
     "d0141075-89da-4c4e-a8d1-3db948ad20df", "bc8cc560-8961-4554-9219-c0b881f98303",
     "cafa3cc9-d128-467b-a95f-323c9966d452"
-  ]
+  ],
+
+  flagsAuthorization: {
+    preAuthorizationAll: 'Todas',
+    preAuthorizationSome: 'Algunas',
+    preAuthorizationNeither: 'Ninguna'
+  }
 };

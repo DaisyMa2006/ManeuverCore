@@ -1,0 +1,101 @@
+import { Deserializable } from './deserializable';
+import { TypeValueModel } from './TypeValue';
+import { environment } from 'src/environments/environment';
+import { errorTooltipModel } from './error-tooltip.model';
+
+export class ActionsTemporaryModel extends Deserializable {
+    //CAMPOS DEL MODELO DE BASE DE DATOS
+    id: string;
+    eventId: string;
+    notificationId: string;
+    actionObjectId: string;
+    espId: string;
+    espName: string;
+    espElementId?: string;
+    actionTypeId: string;
+    flowId: string;
+    scheduledStartDate: string;
+    elementId: string;
+    instructionTime: string;
+    occurrenceTime: string;
+    confirmationTime: string;
+    causeStatusId: string;
+    consignmentId: string;
+    causeChangeAvailabilityId: string;
+    newAvailability: number;
+    elementCausingId: string;
+    causeSuspendedExecutionId: string;
+    fileDocumentNumber: string;
+    associatedActionId: string;
+    causeOperationalId: string;
+    controlVQId: string;
+    teleprotectionId: string;
+    finalElement: string;
+    percentage: number;
+    instructionTimeChecked = false;
+    occurrenceTimeChecked = false;
+    confirmationTimeChecked = false;
+    order: number;
+    parentTimeActionId: string;
+    parentTypeTimeAssociatedId: string;
+    typeTimeAssociatedId: string;
+    withPriorAuthorization = false;
+    isVoltageControl: boolean;
+    hidden = false;
+    description: string;
+    verificationNote: string;
+    statusTypeId: string;
+    locked = false;
+    elementName: string;
+    elementTypeId: string;
+    elementCompanyName: string;
+    elementCompanyShortName: string;
+    lockedByActionId: string;
+    system: string;
+    originPanelId: string;
+    causeOrigin: string;
+    additionalFieldsValue;
+    unavailableActionId:string;
+    subSystemUnavailableAction:string;
+    cneZone: boolean;
+
+    //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
+    actionType: TypeValueModel;
+    dateMin: string;
+    company: string;
+    type: string;
+    typeId: string;
+    completed = true;
+    error = false;
+    errorIndex: number;
+    errorType: any;
+    index: number;
+    elementType: string;
+    transitions: Array<any>;
+    blockTime = true;
+    isNew = false;
+    active = true;
+    deleted = false;
+    selected = false;
+    disabledInstructionTime = false;
+    timesLocked = false;
+    statusType: TypeValueModel;
+    optionsAreVisible = false;
+    aditionalFieldIsVisible = false;
+    flowConsecutive: string;
+    position: string;
+    errorData: errorTooltipModel;
+    originPanel: string;
+    validation: boolean;
+    validationCompany: boolean;
+    equiposCausantes: Array<any>;
+    disabledAction: boolean = false;
+    daysBetween: any;
+    plantCEN: string;
+
+    constructor() {
+        super();
+        this.instructionTimeChecked = this.actionTypeId === environment.ce;
+        this.confirmationTimeChecked = this.actionTypeId === environment.ce;
+    }
+}

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DraggableContentBodyEditComponent } from './body.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -37,7 +37,7 @@ describe('BodyComponent', () => {
   let elementsService: ElementsService;
   let service: AuthenticationService;
   let sioAlertService: SioAlertService;
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DraggableContentBodyEditComponent,
@@ -595,6 +595,7 @@ describe('BodyComponent', () => {
     }
     spyOn(elementsService,'getElementById').and.returnValue(Promise.resolve([{​​​​​id:"1"}​​​​​]))
     component.valueChangeElement(event);
+    expect(elementsService.getElementById).toHaveBeenCalled();
   })
 
   it('Should test catch', () => {
@@ -607,11 +608,9 @@ describe('BodyComponent', () => {
       const childComponent = jasmine.createSpyObj('$additionalFieldsEdit', ['disableCauseOperational','loadSuplementarySchemes','updateDataConsignment','updateDataDetailedCauses']);
     component['editUtils'].elementExistInList = () => { return true }
     component.$additionalFieldsEdit = childComponent;
-    const promise = Promise.reject(true);
+    spyOn(elementsService,'getElementById').and.returnValue(Promise.reject({status: 500}))
     component.valueChangeElement(event);
-    spyOn(component.sioAlert,'userMessages').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(elementsService.getElementById).toHaveBeenCalled();
   })
 
   it('Should test collapseAction', () => {

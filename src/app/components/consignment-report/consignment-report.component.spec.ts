@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ConsignmentReportComponent } from './consignment-report.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -18,6 +18,9 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { DatePipe } from '@angular/common';
 import { SignalRService } from 'src/app/events/signalr.service';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { FlowService } from '@services/sio/flow.service';
+import { flowsMock } from '@utils/mocks/eventsMock';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -26,7 +29,8 @@ describe('ConsignmentReportComponent', () => {
   let dataConsignametFlows = new ConsignamentsMocks();
   let router: Router;
   let maneuversService: ManeuversService;
-  beforeEach(async(() => {
+  let flowService: FlowService;
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         ConsignmentReportComponent,
@@ -42,11 +46,12 @@ describe('ConsignmentReportComponent', () => {
       ],
       providers: [
         ManeuversService,
-        AuthenticationService,
         DatePipe,
         SignalRService,
         SignalrRecelePI,
+        FlowService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
+        { provide: AuthenticationService, useClass: AuthenticationMock }
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -60,6 +65,7 @@ describe('ConsignmentReportComponent', () => {
     fixture = TestBed.createComponent(ConsignmentReportComponent);
     router = TestBed.get(Router);
     maneuversService = TestBed.get(ManeuversService);
+    flowService = TestBed.get(FlowService);
     component = fixture.componentInstance;
     component.utilsSecuences = new UtilsSecuences();
     const serviceSignal: SignalRService = TestBed.get(SignalRService);
@@ -153,15 +159,7 @@ describe('ConsignmentReportComponent', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0], 1, consignmentMock, '06/03/2021 07:43');
-    expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
-  });
-
-  it('Should defined consignmentImpact QuestionThree', () => {
-    let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
-    spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
-    component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0], 3, consignmentMock, '06/03/2021 07:43');
+    component.changeLevelImpactEvent(consignmentMock[0], consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
@@ -176,7 +174,7 @@ describe('ConsignmentReportComponent', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.reject('false'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0], 1, consignmentMock, '06/03/2021 07:43');
+    component.changeLevelImpactEvent(consignmentMock[0], consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
@@ -208,5 +206,25 @@ describe('ConsignmentReportComponent', () => {
   it('Should call action', () => {
     component.actionBegin({ requestType: 'sorting', direction: 'direction' });
     expect(component.actionOrderDirection).toEqual('direction');
+  });
+
+  it('should enable button for pre authorization flows', () => {
+    let flows = flowsMock.slice();
+    component.enablePreAuthorization(flows);
+    expect(component.enableRowPreAuthorization).toBeTruthy();
+  });
+
+  it('should pre authorization all flows of the consignment', () => {
+    let consignment = dataConsignametFlows.loadConsignamentMock().slice()[0];
+    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.resolve());
+    component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
+    expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
+  });
+
+  it('should not pre authorization all flows of the consignment', () => {
+    let consignment = dataConsignametFlows.loadConsignamentMock().slice()[0];
+    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.reject({status: 500}));
+    component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
+    expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
   });
 });

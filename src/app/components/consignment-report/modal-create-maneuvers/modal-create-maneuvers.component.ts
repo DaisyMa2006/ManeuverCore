@@ -19,7 +19,7 @@ var $ = require('jquery');
 })
 export class ModalCreateManeuversComponent implements OnInit {
   /**Define propiedades en modal */
-  @ViewChild('modalManeuvers', { static: false }) public modalManeuvers: DialogComponent;
+  @ViewChild('modalManeuvers') public modalManeuvers: DialogComponent;
   public widthModalCopyConsigment = '35%';
   public animationSettingsCopyConsigments = { effect: 'None' };
   public showCloseIconCopyConsigment = true;
@@ -89,7 +89,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.flow.realEndDate = null;
     this.flow.actions = [];
 
-    this.flowService.saveFlow(this.flow)
+    this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((resp) => {
         this.flowEmit= {
           'consecutive': resp.consecutive,
@@ -106,7 +106,7 @@ export class ModalCreateManeuversComponent implements OnInit {
         }
         this.newFlowEmit.emit(this.flowEmit);
         this.closeModal();
-        const url = '/maneuverCore/maneuvers-edit/maneuvers/' + this.dataConsignment.id + '/' + resp.id + '/' + this.dataConsignment.flowConsignmentGroup.groupNumber + '/' + this.dataConsignment.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
+        const url = '/maniobras/maneuvers/' + this.dataConsignment.id + '/' + resp.id + '/' + this.dataConsignment.flowConsignmentGroup.groupNumber + '/' + this.dataConsignment.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
         window.open(url); 
         this.loadingScreenService.stopLoading();
       })

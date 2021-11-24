@@ -5,7 +5,7 @@ import Utils from './utils';
 export default class convertString {
 
     lowerCaseFirstLetter = (stringValue) => {
-        if (typeof stringValue !== 'string') return ''
+        if (typeof stringValue !== 'string' || stringValue == undefined) return ''
         return stringValue.charAt(0).toLowerCase() + stringValue.slice(1)
     }
 
@@ -35,7 +35,13 @@ export default class convertString {
                 message = "Se han realizado múltiples peticiones, espere un momento y vuelva a intentarlo.";
                 break;
             case 500:
-                message = (!isNullOrUndefined(error.error.userMessage) &&  error.error.userMessage != '') ? "Error en el servidor. " + error.error.userMessage : "Error en el servidor." ;
+                if(!isNullOrUndefined(error._body)) {
+                    let errorJson = JSON.parse(error._body);
+                    message = !isNullOrUndefined(errorJson.devMessage) ? errorJson.devMessage : "Error en el servidor. ";
+                }else {
+                    message = "Error en el servidor. ";
+                }
+                // message = (!isNullOrUndefined(error.error.userMessage) &&  error.error.userMessage != '') ? "Error en el servidor. " + error.error.userMessage : "Error en el servidor." ;
                 break;
             case 502:
                 message = "Para la dirección " + error.url + " no hubo una respuesta del servidor.";

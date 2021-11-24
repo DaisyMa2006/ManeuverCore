@@ -9,7 +9,7 @@ import { ElementModel } from '../../model/element.model'
 
 //Services
 import { ElementControllerService } from '../../db/controller/element.controller.service';
-import { TooltipComponent } from '@syncfusion/ej2-angular-popups';
+import { DialogComponent, TooltipComponent } from '@syncfusion/ej2-angular-popups';
 import { isNullOrUndefined } from 'util';
 
 declare var require: any
@@ -20,6 +20,16 @@ var $ = require('jquery');
   styleUrls: ['./elements.component.css']
 })
 export class ElementsComponent implements OnInit {
+  /**Define propiedades en modal */
+  @ViewChild('modalElementos') public modalElementos: DialogComponent;
+
+  public widthModal = '50%';
+  public animationSettings = { effect: 'None' };
+  public showCloseIcon = true;
+  public position: object = { X: 'center', Y: 'top' };
+  public isModal: boolean = true;
+  public titleModal = 'Elementos';
+
   utilities = new Utilities();
   selectedTypeElement;
   selectedElement;
@@ -39,9 +49,9 @@ export class ElementsComponent implements OnInit {
   @Output() addingElements = new EventEmitter();
   @Output() a = new EventEmitter();
   @Output() messageElements = new EventEmitter();
-  @ViewChild("tooltip", {static: false}) public tooltip: TooltipComponent;
-  @ViewChild('gridElements', {static: false}) public grid: GridComponent;
-  @ViewChild("elementscreate", {static: false}) private $sortableElements: ElementRef
+  @ViewChild("tooltip") public tooltip: TooltipComponent;
+  @ViewChild('gridElements') public grid: GridComponent;
+  @ViewChild("elementscreate") private $sortableElements: ElementRef
 
   constructor(
     private sioAlertService: SioAlertService,
@@ -51,7 +61,7 @@ export class ElementsComponent implements OnInit {
   ngOnInit() { 
     this.pageSettings = { pageCount: 10 };
     this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
-    $("#elementsModal").draggable({ handle: ".modal-header" }); //Acciona drag a modal
+    //$("#elementsModal").draggable({ handle: ".modal-header" }); //Acciona drag a modal
     this.selectionSettings = { persistSelection: true, type: 'Multiple', checkboxOnly: true };
   }
 
@@ -62,7 +72,7 @@ export class ElementsComponent implements OnInit {
   }
 
   headerCellInfoDesact(args) {
-    if (this.callPage !== null && this.callPage !== undefined && this.callPage == false) {
+    if (this.callPage !==   null && this.callPage !== undefined && this.callPage == false) {
       args.node.getElementsByClassName("e-checkbox-wrapper")[0] && args.node.getElementsByClassName("e-checkbox-wrapper")[0].remove();
     }
   }
@@ -71,6 +81,7 @@ export class ElementsComponent implements OnInit {
     this.grid.pageSettings.currentPage = 1;
     this.grid.clearSelection();
     this.grid.clearFiltering();
+    this.modalElementos.hide();
   }
 
   getElement(element: ElementModel): void {
@@ -111,7 +122,8 @@ export class ElementsComponent implements OnInit {
         this.rowIndexes = this.verificationCheck == false ?  [] :  this.rowIndexes;
         // this.verificationCheck == false ? this.rowIndexes = [] : this.rowIndexes = this.rowIndexes;
         this.verificationCheck = true;
-        this.rowIndexes.push(this.allElementsInDB.findIndex(item => item.id == args.data['id']));
+        var elementDB = this.allElementsInDB.findIndex(item => item.id == args.data['id'])
+        if (elementDB != -1) this.rowIndexes.push(elementDB);
       }
     }
   }
@@ -125,7 +137,7 @@ export class ElementsComponent implements OnInit {
   }
 
 
-  addElement() {
+  addElement() { 
     let realPosition = 0;
     if (this.rowIndexes.length !== 0) {
       for (const position of this.rowIndexes) {
@@ -183,5 +195,11 @@ export class ElementsComponent implements OnInit {
     notifications.Message = message;
     notifications.Type = type;
     this.sioAlertService.notifications(notifications);
+  }
+
+
+  showModalElementos() {
+    this.modalElementos.width = '710px';
+    this.modalElementos.show();
   }
 }

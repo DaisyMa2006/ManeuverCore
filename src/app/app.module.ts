@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DatePipe } from '@angular/common';
+import { DatePipe, registerLocaleData } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { Http, HttpModule, JsonpModule, RequestOptions } from '@angular/http';
@@ -9,8 +9,6 @@ import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedModule } from './shared/shared.module';
-import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
-
 
 // External Modules
 import { GridModule, GridAllModule, PagerModule, PagerAllModule } from '@syncfusion/ej2-angular-grids';
@@ -25,8 +23,6 @@ import { TabAllModule } from '@syncfusion/ej2-angular-navigations';
 import { TabModule } from '@syncfusion/ej2-angular-navigations';
 
 // Translation
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 /*********** Services ************/
 import { LocalStorageService } from './api/services/local-storage.service';
@@ -55,7 +51,6 @@ import { FlowSelectableElementService } from './api/services/sio/flowSelectableE
 /******** Components *************/
 import { MessageComponent } from './components/message/message.component';
 import { ElementsComponent } from './components/elements/elements.component';
-import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 import { DateComponent } from './components/date/date.component';
 import { ComboboxComponent } from './components/combobox/combobox.component';
 import { LoadingScreenInterceptor } from './utils/loading-interceptor';
@@ -83,7 +78,6 @@ import { ReversePipe, FilterVoltageElementPipe, OrderByVoltageDatePipe } from '.
 import { ConvertDatePipe, FilterConsignmentsFlagsPipe, ConvertDateFormatPipe, ReplacePipe, ArrayFlowsPipe, removeAccentPipe,ReplaceCharacteresPipe, ConvertDateToHoursPipe, ConvertDateDDMMYYYY } from './pipe/consignments.pipe'
 import { FilterTransitionPipe } from './pipe/transitions.pipe'
 import { TimesPipe, ClearTimePipe } from './pipe/times.pipe'
-import { DlDateTimeDateModule, DlDateTimePickerModule, DlDateTimeInputModule } from 'angular-bootstrap-datetimepicker';
 
 /******** modules *************/
 import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
@@ -109,13 +103,10 @@ import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { DateInputsModule } from '@progress/kendo-angular-dateinputs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AssetUrlPipe } from './asset-url.pipe';
-import 'jquery-ui-dist/jquery-ui';
-import 'bootstrap';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
 import {ManeuversDashboardComponent} from './components/dashboard/maneuvers/maneuvers.component';
 import { SectionTimesComponent } from './components/draganddrop/section-times/section-times.component';
 import { ConsignmentGroupGridComponent } from './components/draganddrop/consignment-group-grid/consignment-group-grid.component';
-import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
 import { DropdownlistComponent } from './components/dropdownlist/dropdownlist.component';
 import { ActionsDashboardComponent } from './components/dashboard/actions-dashboard/actions-dashboard.component';
 import {DragDropModule} from '@angular/cdk/drag-drop';
@@ -131,12 +122,24 @@ import { ModalCreateManeuversComponent } from './components/consignment-report/m
 import { AdditionalFieldsUnavailabilityComponent } from './components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { ModalActionsOperativesComponent } from './components/modal-actions-operatives/modal-actions-operatives.component';
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
+import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuvers-edit.component';
+
+// Idioma español componente Kendo
+import { IntlModule } from '@progress/kendo-angular-intl';
+import '@progress/kendo-angular-intl/locales/de/all';
+import '@progress/kendo-angular-intl/locales/es/all';
+
+// registrar los locales con el nombre que quieras utilizar a la hora de proveer
+import localeEsCo from '@angular/common/locales/es-CO';
+registerLocaleData(localeEsCo, 'es');
+
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
 import { EventsMastersComponent } from './components/events-maneuvers-masters/events-masters/events-masters.component';
 import { CreateEventMasterComponent } from './components/events-maneuvers-masters/create-event-master/create-event-master.component';
 import { ModalValidateActionComponent } from './components/modal-validate-action/modal-validate-action.component';
 import { SioPromiseInterceptor } from './interceptors/promise.interceptor';
 import { SioHttpInterceptor } from './interceptors/http.interceptor';
+import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor';
 import { ConsignmentSummaryComponent } from './components/draganddrop/consignment-summary/consignment-summary.component';
 import { OpenAffectationsComponent } from './components/modal-open-affectations/modal-open-affectations.component';
 import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
@@ -200,7 +203,6 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     AdditionalFieldsConsignmentComponent,
     AdditionalFieldsSettledComponent,
     ModalEditTimesComponent,
-    LoadingScreenComponent,
     CreateEventModalComponent,
     CloneManeuverComponent,
     ConsignmentGroupComponent,
@@ -219,6 +221,7 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     MessageComponent
   ],
   imports: [
+    IntlModule,
     SharedModule,
     UploaderModule,
     BrowserModule,
@@ -234,15 +237,6 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     MultiSelectModule,
     NumericTextBoxModule,
     TextBoxModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: (http: HttpClient) => {
-          return new TranslateHttpLoader(http);
-        },
-        deps: [HttpClient]
-      }
-    }),
     GridModule,
     GridAllModule,
     PagerModule, 
@@ -252,13 +246,9 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     SwitchModule,
     DateTimePickerModule,
     CalendarModule,
-    NgbDatepickerModule,
     DatePickerModule,
     MaskedTextBoxModule,
     TooltipModule,
-    DlDateTimePickerModule,
-    DlDateTimeDateModule,
-    DlDateTimeInputModule,
     CheckBoxModule,
     SidebarModule,
     DialogModule,
@@ -270,13 +260,13 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
   ],
   exports: [
     SwitchComponent,
-    DragDropModule,
-    LoadingScreenComponent
+    DragDropModule
+    
   ],
   providers: [
-    { provide: APP_BASE_HREF, useValue: '/maneuverCore' },
     { provide: Http, useClass: SioPromiseInterceptor },
     { provide: HTTP_INTERCEPTORS, useClass: SioHttpInterceptor, multi: true },
+    NoAuthorizeInterceptor,
     LocalStorageService,
     AuthenticationService,
     GeneralService,

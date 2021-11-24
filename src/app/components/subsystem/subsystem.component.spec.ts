@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { SubsystemComponent } from './subsystem.component';
 import { HttpModule } from '@angular/http';
@@ -18,7 +18,7 @@ describe('SubsystemComponent', () => {
   let elementsService: ElementsService;
   let fixture: ComponentFixture<SubsystemComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ SubsystemComponent ],
       schemas: [
@@ -85,12 +85,10 @@ describe('SubsystemComponent', () => {
 
   it('Should test getSubsystemsByElementId catch', () => {
     const  element = {description:'test', id:'123'}
-    const promise = Promise.reject(false)
-    spyOn(component['sioAlert'],'userMessages')
+    const promise = 
+    spyOn(elementsService,'getSubsystems').and.returnValue(Promise.reject({status: 500}));
     component.getSubsystemsByElementId('test');
-    spyOn(elementsService,'getSubsystems').and.returnValue(Promise.resolve(() => {
-      expect(component['sioAlert'].userMessages).toHaveBeenCalled()
-    }));
+    expect(elementsService.getSubsystems).toHaveBeenCalled()
   })
 
   it('Should test listSubsystemElements', () => {
@@ -106,6 +104,6 @@ describe('SubsystemComponent', () => {
     const childComponentClick = jasmine.createSpyObj('nativeElement', ['click']);
     component.closeSubsystemModal.nativeElement = childComponentClick;
     component.insertSelectedElements();
-    expect(component.addSubsystemElement.emit);
+    expect(component.addSubsystemElement.emit).toHaveBeenCalled();
   })
 });

@@ -6,6 +6,7 @@ import 'rxjs/add/operator/catch';
 import { environment } from 'src/environments/environment';
 import { AuthenticationService } from '../auth/authentication.service';
 import { throwError } from 'rxjs';
+import { NoAuthorizeInterceptor } from './no-authorize.interceptor';
 
 /**
   * URLs for which the loading screen should not be enabled
@@ -20,7 +21,8 @@ export class SioPromiseInterceptor extends Http {
 
     constructor(backend: XHRBackend,
         defaultOptions: RequestOptions,
-        private authenticationService: AuthenticationService) {
+        private authenticationService: AuthenticationService,
+        private noAuthorizeInterceptor: NoAuthorizeInterceptor ) {
         super(backend, defaultOptions);
     }
 
@@ -36,8 +38,9 @@ export class SioPromiseInterceptor extends Http {
         return super.request(options.url, options)
             .catch((error: Response) => {
                 console.debug('The authentication session expires or the user is not authorised. Force refresh of the current page.');
+                
                 if (error.status === 401) {
-                    this.authenticationService.logout();
+                    this.noAuthorizeInterceptor.urlIsNotAuthorize(options.url);
                 }
                 return throwError(error)
             });
