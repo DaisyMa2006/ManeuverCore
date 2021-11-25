@@ -77,6 +77,12 @@
     flex: 0 0 16.666667%;
     max-width: 10.666667%;
 }
+
+.col-md-1-event-actions{
+    flex: 0 0 8.333333%;
+    max-width: 5.333333%;
+}
+
 .col-event-actions{
     flex: 0 0 16.666667%;
     max-width: 12.666667%;

@@ -46,7 +46,7 @@
                                     <div class="col-md-10" [ngClass]="(edition != false)?'':'disable-div'">
                                         <div class="row col-md-12">
                                           <div class="col-event-actions">
-                                              <span class="label" *ngIf="edition">Buscar Elementos</span><br>
+                                              <span class="label" *ngIf="edition"><strong>Buscar Elementos</strong></span><br>
                                               <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)" *ngIf="edition">
                                               </ejs-textbox>
                                           </div>
@@ -58,35 +58,35 @@
                                               </ejs-tooltip>
                                           </div>
                                             <div class="col-md-3">
-                                              <span class="label">Elemento *</span><br>
+                                              <span class="label"><strong>Elemento *</strong></span><br>
                                               <dropdownlist #listElements [id]='detail.actionObjectId' [data]="elementsEvents" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
                                               [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId">
                                               </dropdownlist>
                                               <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                             </div>
                                             <div class="col-md-1 p-0">
-                                                  <span class="label">Disponible</span><br>
+                                                  <span class="label"><strong>Disponible</strong></span><br>
                                                   <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
-                                                      [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                      [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                   </datetime>
                                           </div>
                                             <div class="col-md-2-event-actions ml-2">
-                                              <span class="label">Acción</span><br>
-                                              <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail)" 
-                                              [value]="'id'" [description]="'description'" [enableClear]="false" [defaultValue]="detail.actionTypeId">
+                                              <span class="label"><strong>Acción *</strong></span><br>
+                                              <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 1)" 
+                                              [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
                                               </dropdownlist>
                                               <span class="sio-message-error" *ngIf="detail.errorActionsOne">El campo Acción es obligatorio.</span>
                                             </div>
-                                            <div class="col-md-1">
+                                            <div class="col-md-1-event-actions ml-4">
                                               <br>
                                               <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                           </div>
                                           <div class="col-md-2-event-actions pr-1 mr-1">
                                               <div class="row">
                                                   <div>
-                                                      <span class="label">Instrucción</span><br>
+                                                      <span class="label"><strong>Instrucción</strong></span><br>
                                                       <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
-                                                          [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                          [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                       </datetime>
                                                   </div>
                                                   <div class="ml-1 pt-2">
@@ -98,9 +98,9 @@
                                           <div class="col-md-2-event-actions">
                                               <div class="row">
                                                   <div>
-                                                      <span class="label">Ocurrencia</span><br>
+                                                      <span class="label"><strong>Ocurrencia</strong></span><br>
                                                       <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
-                                                          [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                          [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                       </datetime>
                                                   </div>
                                                   <div class="ml-1 pt-2">
@@ -112,9 +112,9 @@
                                           <div class="col-md-2-event-actions">
                                               <div class="row">
                                                   <div>
-                                                      <span class="label">Confirmación</span><br>
+                                                      <span class="label"><strong>Confirmación</strong></span><br>
                                                       <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
-                                                          [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                          [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                       </datetime>
                                                   </div>
                                                   <div class="ml-1 pt-2">
@@ -146,38 +146,38 @@
                                           <div class="col-md-10">
                                               <div class="row col-md-12">
                                                   <div class="col-event-actions">
-                                                      <span class="label" *ngIf="detail.elementCompanyShortName != '' && detail.elementCompanyShortName != undefined">Agente</span><br>
+                                                      <span class="label"><strong>Agente</strong></span><br>
                                                       <span>{{detail.elementCompanyShortName}}</span>
                                                   </div>
                                                   <div class="flex-shrink-1 m-auto"></div>
                                                   <div class="col-md-3">
-                                                      <span class="label">Observaciones</span><br>
+                                                      <span class="label"><strong>Observaciones</strong></span><br>
                                                       <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true' [value]='detail.description' (input)='onChangeDescription($event, actionDetail)' maxlength='30'>
                                                       </ejs-textbox>
                                                     </div>
                                                   <div class="col-md-1 p-0">
-                                                          <span class="label">DNA</span><br>
+                                                          <span class="label"><strong>DNA</strong></span><br>
                                                           <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.##'
                                                           [value]="detail.dna" min="0" max="99999" step="1.00" (change)="onChangeValueDNA($event, actionDetail)">
                                                         </ejs-numerictextbox>
                                                   </div>
                                                   <div class="col-md-2-event-actions ml-2">
-                                                      <span class="label">Acción</span><br>
-                                                      <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail)" 
-                                                      [value]="'id'" [description]="'description'" [enableClear]="false" [defaultValue]="detail.actionTypeId">
+                                                      <span class="label"><strong>Acción *</strong></span><br>
+                                                      <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 2)" 
+                                                      [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
                                                       </dropdownlist>
                                                       <span class="sio-message-error" *ngIf="detail.errorActionsTwo">El campo Acción es obligatorio.</span>
                                                   </div>
-                                                  <div class="col-md-1">
+                                                  <div class="col-md-1-event-actions ml-4">
                                                       <br>
-                                                      <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="changePriorAuthorization($event)"></ejs-checkbox>
+                                                      <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                                   </div>
                                                   <div class="col-md-2-event-actions pr-1 mr-1">
                                                       <div class="row">
                                                           <div>
-                                                              <span class="label">Instrucción</span><br>
+                                                              <span class="label"><strong>Instrucción</strong></span><br>
                                                               <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
-                                                                  [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                                  [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                               </datetime>
                                                           </div>
                                                           <div class="ml-1 pt-2">
@@ -189,9 +189,9 @@
                                                   <div class="col-md-2-event-actions">
                                                       <div class="row">
                                                           <div>
-                                                              <span class="label">Ocurrencia</span><br>
+                                                              <span class="label"><strong>Ocurrencia</strong></span><br>
                                                               <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
-                                                                  [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                                  [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                               </datetime>
                                                           </div>
                                                           <div class="ml-1 pt-2">
@@ -203,9 +203,9 @@
                                                   <div class="col-md-2-event-actions">
                                                       <div class="row">
                                                           <div>
-                                                              <span class="label">Confirmación</span><br>
+                                                              <span class="label"><strong>Confirmación</strong></span><br>
                                                               <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
-                                                                  [date]="" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                                  [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                               </datetime>
                                                           </div>
                                                           <div class="ml-1 pt-2">

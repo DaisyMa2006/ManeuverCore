@@ -203,6 +203,7 @@ export class EventsManeuversComponent implements OnInit {
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.typeValuesService.getbytype(environment.type_values.eventType).
       then((data) => {
@@ -210,6 +211,7 @@ export class EventsManeuversComponent implements OnInit {
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.maneuversService.gettypes(environment.type_values.stateNow)
       .then((data) => {
@@ -217,6 +219,7 @@ export class EventsManeuversComponent implements OnInit {
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.eventManerversControllerService.getLastEvents('')
       .then((data) => {
@@ -224,10 +227,12 @@ export class EventsManeuversComponent implements OnInit {
         data = this.utilsSecuences.listSecuences(data);
         this.eventsData = [...this.loadObjectActionsTemporary(data)];
         this.maneuverSecuence(this.eventsData);
-        this.TempFilter();
+        this.TempFilter();    
+        this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.filter = { type: "Excel" };
     this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
@@ -237,7 +242,6 @@ export class EventsManeuversComponent implements OnInit {
     this.filterSettings = { type: 'Excel' };
     this.editparams = { params: { popupHeight: '300px' } };
     this.validated = this.auth.objectPermissions();
-    this.loadingScreenService.stopLoading();
   }
 
   loadEnableDeafult(){
@@ -841,11 +845,21 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   loadObjectActionsTemporary(data){
-    let actionsPar = [];
     data.forEach(event => {
       if(event.actionsTemporary.length != 0){
-        event.actionsTemporary.forEach(action => {
-          actionsPar.push(event.actionsTemporary.filter(a => a.actionObjectId == action.actionObjectId && a.id != action.id));
+        let actionsDetailsByEvent = [...event.actionsTemporary];
+        event.actionsTemporary = [];
+        actionsDetailsByEvent.forEach(action => {
+          let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
+          if(!isNullOrUndefined(dataForPush)){
+            if(event.actionsTemporary.length == 0)
+            event.actionsTemporary.push(dataForPush);
+            else{
+              let index = event.actionsTemporary.findIndex(ap => ap[0].actionObjectId == dataForPush[0].actionObjectId);
+              if(index == -1)
+                event.actionsTemporary.push(dataForPush);
+            }
+          }
         });
       }
     });
@@ -897,11 +911,22 @@ export class EventsManeuversComponent implements OnInit {
 
   clickedSave(actionsData){
     if(this.validateFormBeforeSave(actionsData)){
-      this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
-      },
-      error =>{
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      })
+      this.loadingScreenService.startLoading();
+      if(actionsData[0].isNew){
+        this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
+          if(resp){
+            actionsData.forEach(action => {action.isNew = false;});
+            setTimeout(() => {this.loadingScreenService.stopLoading();}, 500); 
+          }
+        },
+        error =>{
+            this.loadingScreenService.stopLoading();
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        })
+      }else{
+        console.log('Se reliazara Update en actionsTemporary');
+        this.loadingScreenService.stopLoading();
+      }
     }
   }
 
@@ -938,13 +963,16 @@ export class EventsManeuversComponent implements OnInit {
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
+    arrayActions[0].errorElement =  arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
   }
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>){
     arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
   }
-  onChangeSelectAction(event, data: ActionsTemporaryModel){
+  onChangeSelectAction(event, data: ActionsTemporaryModel, order){
     if (!event.isInteracted) { return; }
     data.actionTypeId = event.value;
+    if(order == 1 && !isNullOrUndefined(data.actionTypeId)) data.errorActionsOne = false;
+    if(order == 2 && !isNullOrUndefined(data.actionTypeId)) data.errorActionsTwo = false;
   }
   onChangePriorAuthorization(event, data){
     data.withPriorAuthorization = event.checked;
@@ -959,7 +987,7 @@ export class EventsManeuversComponent implements OnInit {
     data.confirmationTime = moment(event).format('MM/DD/YYYY HH:mm');
   }
   onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>){
-    arrayActions[0].dna = arrayActions[1].dna = event.value;
+    arrayActions[0].dna = arrayActions[1].dna = Number.parseFloat(event.value).toFixed(2);  
   }
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>){
     arrayActions[0].description = arrayActions[1].description = event.value;
