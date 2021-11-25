@@ -898,10 +898,9 @@ export class EventsManeuversComponent implements OnInit {
   clickedSave(actionsData){
     if(this.validateFormBeforeSave(actionsData)){
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
-        console.log('actionsTemporarySaved: ', resp);
       },
       error =>{
-
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       })
     }
   }
