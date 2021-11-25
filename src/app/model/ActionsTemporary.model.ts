@@ -58,7 +58,11 @@ export class ActionsTemporaryModel extends Deserializable {
     unavailableActionId:string;
     subSystemUnavailableAction:string;
     cneZone: boolean;
-
+    dna: string;
+    available: string;
+    errorElement = false;
+    errorActionsOne = false;
+    errorActionsTwo = false;
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
     actionType: TypeValueModel;
     dateMin: string;
