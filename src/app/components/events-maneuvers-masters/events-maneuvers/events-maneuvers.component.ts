@@ -35,13 +35,10 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import * as moment from 'moment';
-import { Query } from '@syncfusion/ej2-data';
-import { DropDownListComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
-import { ActionsModel } from '@models/Actions.model';
 import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
-import { ComboboxComponent } from '@components/combobox/combobox.component';
+import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -60,8 +57,6 @@ export class EventsManeuversComponent implements OnInit {
    @ViewChildren('listElements') public $listElements: QueryList<DropdownlistComponent>;
    @ViewChild('listActionsOne') public $listActionsOne: DropdownlistComponent;
    @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
-  //  public fields: Object = { text: 'name', value: 'id' };
-  //  public elementWaterMark: string = 'Seleccionar Elemento';
   /**
    * Elementos del modal de eventos
    */
@@ -72,7 +67,6 @@ export class EventsManeuversComponent implements OnInit {
   public editparams: Object;
   elementsEvents = [];
   tittleConsecutive: any;
-  /*------------------------------*/
   /**
    * Formulario de registro de eventos
    */
@@ -104,7 +98,6 @@ export class EventsManeuversComponent implements OnInit {
   user: object;
   public dateNow = this.utils.convertDateWithHours(new Date());
   private eventId: string;
-  /*------------------------------*/
   /**
    * Carga datos grid
    */
@@ -181,6 +174,7 @@ export class EventsManeuversComponent implements OnInit {
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
     private maneuversService: ManeuversService,
+    private actionsTemporaryService: ActionsTemporaryService,
     private elementControllerService: ElementControllerService,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
     private eventManerversControllerService: EventsService,
@@ -228,7 +222,7 @@ export class EventsManeuversComponent implements OnInit {
       .then((data) => {
         this.elementObject(data);
         data = this.utilsSecuences.listSecuences(data);
-        this.eventsData = JSON.parse(JSON.stringify(data));
+        this.eventsData = [...this.loadObjectActionsTemporary(data)];
         this.maneuverSecuence(this.eventsData);
         this.TempFilter();
       })
@@ -846,21 +840,33 @@ export class EventsManeuversComponent implements OnInit {
     this.modalFlow.flows = flows;
   }
 
+  loadObjectActionsTemporary(data){
+    let actionsPar = [];
+    data.forEach(event => {
+      if(event.actionsTemporary.length != 0){
+        event.actionsTemporary.forEach(action => {
+          actionsPar.push(event.actionsTemporary.filter(a => a.actionObjectId == action.actionObjectId && a.id != action.id));
+        });
+      }
+    });
+    return data;
+  }
+
   loadDataActionSelect(event){
-    if(isNullOrUndefined(event.data.actionsDetail)){
-      event.data.actionsDetail = [];
+    if(event.data.actionsTemporary.length == 0){
       this.addNewActionsInEventSelected(event.data);
     }
   }
 
   addNewActionsInEventSelected(data){
-    data.actionsDetail.push([new ActionsTemporaryModel(),new ActionsTemporaryModel()]);
-    data.actionsDetail.forEach(actionsPar =>{ 
+    data.actionsTemporary.push([new ActionsTemporaryModel(),new ActionsTemporaryModel()]);
+    data.actionsTemporary.forEach(actionsPar =>{ 
       let guidId =  Guid.create().toString();
       actionsPar.forEach((action, index) => {
         action.eventId = data.id;
         action.actionObjectId = guidId;
-        action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;       
+        action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;  
+        action.isNew = true;     
       });
     });
   }
@@ -877,26 +883,56 @@ export class EventsManeuversComponent implements OnInit {
     }
   }
 
-  clickedAdd(event, data){
+  clickedAdd(data){
     this.addNewActionsInEventSelected(data);
   }
 
-  clickedEdit(event, data){
+  clickedEdit(data){
     this.edition = true;
   }
 
-  clickedDelete(event, data){
+  clickedDelete(data){
 
   }
 
-  clickedSave(event, data){
+  clickedSave(actionsData){
+    if(this.validateFormBeforeSave(actionsData)){
+      this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
+        console.log('actionsTemporarySaved: ', resp);
+      },
+      error =>{
 
+      })
+    }
+  }
+
+  validateFormBeforeSave(actionsData){
+    actionsData.forEach((action, index) => {
+      action.errorElement = isNullOrUndefined(action.elementId);
+      action.errorActionsOne = (index == 0 && isNullOrUndefined(action.actionTypeId));
+      action.errorActionsTwo = (index == 1 && isNullOrUndefined(action.actionTypeId));
+    });
+    return !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[1].errorActionsTwo);
+  }
+
+  generateMessageSioNotification(typeNotification: string,titleNotification: string,message: string,closeButton: boolean,cancelButton: boolean,confirmButton: boolean){
+    const Notificationalert = new SioAlertModel(
+      {
+        type: typeNotification,
+        title: titleNotification,
+        text: message,
+        showCloseButton: closeButton,
+        showCancelButton: cancelButton,
+        showConfirmButton: confirmButton
+      }
+    );
+    this.sioAlertService.alert(Notificationalert).then();
   }
 
   clickedCancel(event){
     this.edition = false;
   }
-
+  //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>){
     if (!event.isInteracted) { return; }
     arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
@@ -904,14 +940,35 @@ export class EventsManeuversComponent implements OnInit {
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
   }
-
+  onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
+  }
   onChangeSelectAction(event, data: ActionsTemporaryModel){
     if (!event.isInteracted) { return; }
     data.actionTypeId = event.value;
   }
+  onChangePriorAuthorization(event, data){
+    data.withPriorAuthorization = event.checked;
+  }
+  onChangeInstructionTime(event, data: ActionsTemporaryModel){
+    data.instructionTime = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeOcurrenceTime(event, data: ActionsTemporaryModel){
+    data.occurrenceTime = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeConfirmationTime(event, data: ActionsTemporaryModel){
+    data.confirmationTime = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].dna = arrayActions[1].dna = event.value;
+  }
+  onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].description = arrayActions[1].description = event.value;
+  }
 
   inputChange(event){
     if(isNullOrUndefined(event.value) || event.value == ''){
+      this.searchElements = event.value;
       return;
     }
     this.searchElements = event.value.toUpperCase();
@@ -923,5 +980,6 @@ export class EventsManeuversComponent implements OnInit {
         e.data = this.elementsEvents.filter(e => e.name.includes(this.searchElements));
     })
     data = {...data};
+    this.searchElements = null;
   }
 }
