@@ -3,21 +3,20 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "npm run serve:single-spa",
+    "start": "npm run serve:single-spa-local",
+    "start-opt": "npm run serve:single-spa-local-opt",
     "build": "npm run build:single-spa",
     "build-prod": "ng build --prod --build-optimizer",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "serve:single-spa": "ng serve --disable-host-check --port 4503 --deploy-url http://localhost:4503 --live-reload false",
     "build:single-spa-dev": "ng build --configuration=dev  --deploy-url https://xmsioweb-maneuver-core-dev.azurewebsites.net/",
     "build:single-spa-qa": "ng build --configuration=qa  --deploy-url https://apps18-sio-web-maneuver-core-prb.azurewebsites.net/",
     "build:single-spa-prod": "ng build --configuration=production  --deploy-url https://apps18-sio-web-maneuver-core-prd.azurewebsites.net/",
     "serve:single-spa-local": "ng serve --disable-host-check --port 4503 --deploy-url http://localhost:4503/ --live-reload true",
+    "serve:single-spa-local-opt": "ng serve --disable-host-check --configuration=local --port 4503 --deploy-url http://localhost:4503/ --live-reload true",
     "test:ci": "ng test --no-watch --code-coverage --no-progress --browsers ChromeHeadlessCI",
-    "e2e:ci": "ng e2e --protractor-config=e2e/protractor-ci.conf.js",
-    "build:single-spa:Xm-Sio-Web": "ng build Xm-Sio-Web --prod --deploy-url http://localhost:4504/",
-    "serve:single-spa:Xm-Sio-Web": "ng s --project Xm-Sio-Web --disable-host-check --port 4505 --deploy-url http://localhost:4505/ --live-reload false"
+    "e2e:ci": "ng e2e --protractor-config=e2e/protractor-ci.conf.js"
   },
   "private": true,
   "dependencies": {

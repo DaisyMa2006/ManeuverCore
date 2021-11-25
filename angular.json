@@ -114,6 +114,16 @@
               "optimization": true,
               "aot": true,
               "buildOptimizer": true
+            },
+            "local": {
+              "outputHashing": "none",
+              "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
             }
           }
         },
@@ -125,6 +135,9 @@
           "configurations": {
             "production": {
               "browserTarget": "Xm-Sio-Web:build:production"
+            },
+            "local": {
+              "browserTarget": "Xm-Sio-Web:build:local"
             }
           }
         },
