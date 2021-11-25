@@ -50,7 +50,7 @@ enableRipple(true);
 @Component({
   selector: 'maniobras',
   templateUrl: './maneuvers.component.html',
-  styleUrls: ['./maneuvers.component.css'],
+  styleUrls: ['./maneuvers.component.css', "../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
   providers: [DetailRowService, PageService, SortService, GroupService, FilterService]
 })
 
@@ -386,7 +386,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   action = '';
   actionBegin(args) {
     if (args.requestType == "sorting") {
-      this.action = args.direction;
+      this.action = args.direction != undefined ? args.direction : this.action;
     }
   }
 
@@ -1232,7 +1232,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.grid.clearSorting();        
           if(moment(this.date).format("YYYY/MM/DD") <= moment(Date.now()).format("YYYY/MM/DD")){
             this.grid.filterByColumn("consignmentImpact.hasOperativeImpact","equal","Si");
-            this.sortOptions = { columns: [{ field: 'flowConsignmentGroup.groupNumber', direction: 'Ascending' }] };
+            this.action = 'Ascending';
+            this.sortOptions = { columns: [{ field: 'flowConsignmentGroup.groupNumber', direction: 'Ascending' }] };            
           }  
           else{
             this.sortOptions = { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' }] };
@@ -1849,7 +1850,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     let date = this.datePipe.transform(new Date(this.date), 'MM-dd-yyyy');
 
-    this.flowService.saveFlow(this.flow)
+    this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
         const url = '/maniobras/maneuvers/' + data.id + '/' + flow.id + '/' + data.flowConsignmentGroup.groupNumber + '/' + data.actualStatus.id + '/' + date;
         // window.open(url);

@@ -132,6 +132,7 @@ import '@progress/kendo-angular-intl/locales/es/all';
 // registrar los locales con el nombre que quieras utilizar a la hora de proveer
 import localeEsCo from '@angular/common/locales/es-CO';
 registerLocaleData(localeEsCo, 'es');
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
 import { EventsMastersComponent } from './components/events-maneuvers-masters/events-masters/events-masters.component';
@@ -256,7 +257,8 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     BrowserAnimationsModule,
     TabAllModule,
     TabModule,
-    DragDropModule
+    DragDropModule,
+    NgbModule
   ],
   exports: [
     SwitchComponent,

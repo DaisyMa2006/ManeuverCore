@@ -18,7 +18,7 @@ var $ = require('jquery');
 @Component({
   selector: 'additional-fields-unavailability',
   templateUrl: './additional-fields-unavailability.component.html',
-  styleUrls: ['./additional-fields-unavailability.component.scss']
+  styleUrls: ['./additional-fields-unavailability.component.scss', "../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
 })
 export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   @ViewChild('gridActionsUnavailable') grid:GridComponent

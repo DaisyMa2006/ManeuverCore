@@ -74,7 +74,7 @@ import { isNullOrUndefined } from 'util';
     closeModal() {
         this.grid.pageSettings.currentPage = 1;
         this.grid.clearSelection();
-        this.modalOpenAffectations.hide();
+        this.modalOpenAffectations.hide();       
     }
     
     getContinuousAfectation() {          
@@ -114,7 +114,7 @@ import { isNullOrUndefined } from 'util';
         }      
     }  
 
-    addAffectationEvent(){
+    addAffectationEvent(){       
         let affectationSelected = this.grid.getSelectedRecords();
         this.openAffectationEmit.emit(affectationSelected);
     }

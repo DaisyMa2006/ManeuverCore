@@ -16,7 +16,7 @@ var $ = require('jquery');
 @Component({
   selector: 'section-times',
   templateUrl: './section-times.component.html',
-  styleUrls: ['./section-times.component.css']
+  styleUrls: ['./section-times.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class SectionTimesComponent implements OnInit {
   statusTemplate = environment.initialStatusTemplate;

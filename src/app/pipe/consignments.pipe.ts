@@ -113,8 +113,7 @@ export class removeAccentPipe implements PipeTransform {
       // time = time >= '00:00:00' && time < '10:00:00' ? time.slice(1,) : time;
       // time = time >= '00:00:00' && time < '10:00:00' ? time.slice(1,) : time >= '10:00:00' && time < '12:00:00' ? time : time >= '12:00:00' && time < '13:00:00' ? time  : time ;
       time = systemDate.slice(0,10) > dateAction.slice(0,10) ? time + ' D-' : systemDate.slice(0,10) < dateAction.slice(0,10) ? time + ' D+' : time;
-      return time
-      // return this.utils.convertDateddMMyyyy(item)
+      return time;
     }
   }
   

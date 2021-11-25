@@ -11,7 +11,7 @@ import Utilities from 'src/app/utils/utilities';
 @Component({
   selector: 'consignment-summary',
   templateUrl: './consignment-summary.component.html',
-  styleUrls: ['./consignment-summary.component.scss']
+  styleUrls: ['./consignment-summary.component.scss', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class ConsignmentSummaryComponent implements OnInit {
   dataListConsigment: any;

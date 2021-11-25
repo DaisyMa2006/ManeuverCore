@@ -45,7 +45,7 @@ const $ = require('jquery');
 @Component({
   selector: 'events-maneuvers',
   templateUrl: './events-maneuvers.component.html',
-  styleUrls: ['./events-maneuvers.component.css'],
+  styleUrls: ['./events-maneuvers.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
 export class EventsManeuversComponent implements OnInit {
@@ -752,7 +752,7 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.actions = [];
     this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
-    this.flowService.saveFlow(this.flow)
+    this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
         this.ngZone.run(() => {
           this.router.navigateByUrl('/maniobras/event/' + flow.id);

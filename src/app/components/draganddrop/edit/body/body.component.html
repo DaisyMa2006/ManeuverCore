@@ -68,7 +68,7 @@
             *ngIf="!action.deleted && (action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action && !(action.causeOperationalId == showInstructionTime && typePanel == 'event') && !(action.withPriorAuthorization)">
             <div
                 [ngClass]="((action.instructionTime==null && action.blockTime==false && action.withPriorAuthorization==false) || (checkValidationTime && action.instructionTimeChecked==false && action.instructionTime==null))?'':'disable-time'">
-                <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeInstructionTime($event)"
+                <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeInstructionTime($event, action)"
                     [date]="action.instructionTime" [format]="'HH:mm'" [min]="action.scheduledStartDate"
                     [enabled]="validated.MANEUVER_TIEMPO_INSTRUCCION ? true : false">
                 </datetime>
@@ -142,7 +142,7 @@
     <div  class="col-md-0-special" id="propertiesButton{{action.index}}">
         <span (click)="collapseAction(action.index)" class="pointer" data-toggle="collapse"
             [attr.data-target]="collapseBody(action.index)" *ngIf="action.deleted != true">
-            <em id="angle{{action.index}}" class="fa fa-angle-down fa-2x" aria-hidden="true"></em>
+            <em id="angle{{action.index}}" class="sio-icon ico-arrow-botton" aria-hidden="true"></em>
         </span>
     </div>
     <div  class="col-md-0-special ml-2 mr-1" id="propertiesButton{{action.index}}">
@@ -150,7 +150,7 @@
             <a class="col-md-0-special-color float-right p-0 m-1 f-12" data-toggle="collapse" href="#footer{{action.index}}"
                 aria-expanded="false" (click)="restoreAction(action.deleted)" id="optionIcon{{action.index}}"
                 [ngClass]="typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA ? 'disabled-class': ''">
-                <em id="options{{action.index}}" class="{{action.deleted== true?'fa fa-reply':'fa fa-cog'}}"
+                <em id="options{{action.index}}" class="{{action.deleted== true? 'sio-icon ico-tools': 'sio-icon ico-tools'}}"
                     aria-hidden="true" style="font-size: 0.7rem;"></em>
             </a>
         </ejs-tooltip>
