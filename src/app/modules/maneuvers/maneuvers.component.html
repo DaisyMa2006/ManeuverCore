@@ -165,25 +165,28 @@
                         <e-column field='element.typeId' [visible]="false" headerText='Tipo' [filter]='filter'
                             width='53' textAlign='Center'>
                             <ng-template #template let-data>
-                                <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.typeId'
-                                    target=".icono-in-grid">
+                                <!--<ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.typeId'
+                                    target=".icono-in-grid">-->
                                     <div *ngIf='data.element.typeId != "ND"' class="icono-in-grid">
                                         <span [class]="'f-25 mr-2 sio-icon ico-'+data.element.typeId"> </span>
                                     </div>
                                     <div *ngIf='data.element.typeId == "ND"'>
                                         <span>ND</span>
                                     </div>
-                                </ejs-tooltip>
+                               <!-- </ejs-tooltip>-->
                             </ng-template>
                         </e-column>
                         <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'></e-column>
                         <e-column field='element.companyShortName' headerText='Agente' width="80">
                             <ng-template #template let-data>
-                                <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
+                                <!--<ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
                                     <div>
                                         <span class="f-12">{{data.element.companyShortName}}</span>
                                     </div>
-                                </ejs-tooltip>
+                                </ejs-tooltip>-->
+                                <div>
+                                    <span class="f-12">{{data.element.companyShortName}}</span>
+                                </div>
                             </ng-template>
                         </e-column>
                         <e-column field='scheduledStartDate' headerText='Fecha inicio' width='130'>
@@ -383,9 +386,9 @@
                                     <div class="row col-md-12 p-0 m-0">
                                         <div class="div-secuencias d-inline-flex sio-mt-10">
                                             <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
-                                                <ejs-tooltip *ngIf="i < 4">
+                                            <!--    <ejs-tooltip *ngIf="i < 4">-->
                                                     <ng-template #content>
-                                                        <div id="contentTooltip" class="toolbarContainer">
+                                                        <div id="contentTooltip" class="toolbarContainer" *ngIf="i < 4">
                                                             <p class="colorLetter">
                                                                 {{data.flows[i].consecutive}}
                                                                 ({{data.flows[i].flowStatusName}})<br>
@@ -400,10 +403,10 @@
                                                         (click)="redirectLinkManeuvers(data,flow)">
                                                         <span>M{{i+1}}</span>
                                                     </div>
-                                                </ejs-tooltip>
+                                               <!--  </ejs-tooltip>-->
                                             </div>
                                             <div class="my-auto" *ngIf="data.flows.length > 4">
-                                                <ejs-tooltip content="Detalle maniobras">
+                                                <!-- <ejs-tooltip content="Detalle maniobras">-->
                                                     <div class="create-container-div">
                                                         <div class="my-2 ml-1 pointer" data-toggle="modal"
                                                             data-target="#modalFlows"
@@ -412,18 +415,17 @@
                                                             </span>
                                                         </div>
                                                     </div>
-                                                </ejs-tooltip>
+                                                 <!--</ejs-tooltip>-->
                                             </div>
                                             <div class="my-auto">
-                                                <ejs-tooltip content="Crear Maniobra"
-                                                    *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
-                                                    <div class="create-container-div">
+                                                <!-- <ejs-tooltip content="Crear Maniobra">-->
+                                                    <div class="create-container-div" *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
                                                         <div class=" ml-1 pointer" (click)="saveManeuver(data)">
                                                             <em
                                                                 class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
                                                         </div>
                                                     </div>
-                                                </ejs-tooltip>
+                                               <!--</ejs-tooltip>-->
                                             </div>
                                         </div>
                                     </div>
@@ -431,7 +433,7 @@
                                 <ng-template #notEditManeuvers>
                                     <div class="row col-md-12 p-0 m-0">
                                         <div class="col-auto" *ngFor="let flow of data.flows; let i = index">
-                                            <ejs-tooltip>
+                                            <!--<ejs-tooltip> -->
                                                 <ng-template #content>
                                                     <div id="contentTooltip" class="toolbarContainer">
                                                         <p class="colorLetter">
@@ -446,7 +448,7 @@
                                                 <a>
                                                     <span class="{{data.flows[i].classColor}}">M{{i+1}} </span>
                                                 </a>
-                                            </ejs-tooltip>
+                                          <!--  </ejs-tooltip> -->
                                         </div>
                                         <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
                                             <div class="create-container-div">

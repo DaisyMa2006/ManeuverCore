@@ -44,6 +44,7 @@ import { isNullOrUndefined } from 'util';
 import * as moment from 'moment';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { flowsMock } from '@utils/mocks/eventsMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -76,7 +77,8 @@ describe('ManeuversComponent', () => {
       imports: [
         RouterTestingModule,
         HttpModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
+        NgbModule
       ],
       declarations: [
         ManeuversComponent,

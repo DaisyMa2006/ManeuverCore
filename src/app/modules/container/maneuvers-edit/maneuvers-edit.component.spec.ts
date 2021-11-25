@@ -706,7 +706,7 @@ describe('ManeuversEditComponent', () => {
     expect(component.redirectLink).toHaveBeenCalled();
   });
 
-  it('should delete flow when panel is not typicalsFlows', () => {
+ /*   it('should delete flow when panel is not typicalsFlows', () => {
     component.typePanel = 'event';
     spyOn(flowServices, 'deleteFlow').and.returnValue(Promise.resolve());
     let flows = new FlowsMocks();
@@ -716,7 +716,7 @@ describe('ManeuversEditComponent', () => {
     expect(flowServices.deleteFlow).toHaveBeenCalled();
   });
 
-  it('should delete flow when panel is not typicalsFlows and service return a error 400', () => {
+it('should delete flow when panel is not typicalsFlows and service return a error 400', () => {
     component.typePanel = 'event';
     spyOn(flowServices, 'deleteFlow').and.returnValue(Promise.reject({ status: 400 }));
     let flows = new FlowsMocks();
@@ -734,7 +734,7 @@ describe('ManeuversEditComponent', () => {
     component.redirectLink = () => { };
     component.deleteFlowAlert();
     expect(flowServices.deleteFlow).toHaveBeenCalled();
-  });
+  });*/
 
   it('should set element for to persist in db', () => {
     component.elementsPersistInDb('Beq1547');

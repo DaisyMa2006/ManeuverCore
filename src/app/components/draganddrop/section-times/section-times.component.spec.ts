@@ -10,6 +10,7 @@ import { actionsMock } from '@mocks/actionsMock';
 import { environment } from 'src/environments/environment';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 declare var require: any;
 const $ = require('jquery');
@@ -26,7 +27,7 @@ describe('SectionTimesComponent', () => {
         NO_ERRORS_SCHEMA,
         CUSTOM_ELEMENTS_SCHEMA
       ],
-      imports:[RouterTestingModule.withRoutes([])],
+      imports: [NgbModule, RouterTestingModule.withRoutes([])],
       providers:[FormBuilder,DragManeuverServiceEvent,AuthenticationService,DatePipe,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},]
     })

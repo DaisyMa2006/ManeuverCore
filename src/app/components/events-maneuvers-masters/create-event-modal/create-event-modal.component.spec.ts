@@ -18,6 +18,7 @@ import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { UserServiceEvent } from 'src/app/events/user.service.Event';
 import { UserModel } from 'src/app/model/user.model';
 import { AuthenticationService } from '@auth/authentication.service';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 declare var require: any;
 const $ = require('jquery');
@@ -33,7 +34,8 @@ describe('CreateEventModalComponent', () => {
       schemas: [NO_ERRORS_SCHEMA],
       imports:[HttpModule, 
         HttpClientTestingModule,
-        RouterTestingModule],
+        RouterTestingModule,
+        NgbModule],
       providers: [
         EventManeuverServiceEvent,
         UserServiceEvent,

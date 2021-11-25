@@ -23,6 +23,7 @@ import { environment } from 'src/environments/environment';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 describe('ConsignmentGroupGridComponent', () => {
   let component: ConsignmentGroupGridComponent;
@@ -50,7 +51,7 @@ describe('ConsignmentGroupGridComponent', () => {
                 { provide: DbService, useClass: DbServiceMock },
                 { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
               ],
-      imports:[HttpModule, HttpClientModule, RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),]
+      imports: [HttpModule, HttpClientModule, NgbModule, RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),]
     })
     .compileComponents();
   }));

@@ -7,6 +7,7 @@ import { actionsMock } from '@mocks/actionsMock';
 import { AdditionalFieldsModalsMocks } from '@mocks/additionalFieldsModalsMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ManeuversServiceMock } from '@mocks/servicesMock/maneuversServiceMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import Utils from 'src/app/utils/utils';
@@ -30,7 +31,8 @@ describe('AdditionalFieldsSettledComponent', () => {
       imports: [
         RouterTestingModule,
         HttpModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
+        NgbModule
       ],
       providers: [
         { provide: ManeuversService, useClass: ManeuversServiceMock },
