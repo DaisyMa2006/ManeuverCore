@@ -15,6 +15,7 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { consignmentsGroupListMocks } from '@mocks/consignmentsMocks';
 import { ConsignmentSummaryComponent } from './consignment-summary.component';
 import { of, throwError } from 'rxjs';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 describe('ConsignmentSummaryComponent', () => {
   let component: ConsignmentSummaryComponent;
@@ -30,7 +31,8 @@ describe('ConsignmentSummaryComponent', () => {
         ReplacePipe],
       imports: [RouterTestingModule,
         HttpModule,
-        HttpClientTestingModule],
+        HttpClientTestingModule,
+        NgbModule],
       providers: [DatePipe,
         SioAlertService,
         AuthenticationService,

@@ -14,6 +14,7 @@ import { classificationListMock } from '@mocks/eventsMock';
 import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { EventsMastersModel } from 'src/app/model/event-master.model';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 describe('CreateEventMasterComponent', () => {
   let component: CreateEventMasterComponent;
@@ -29,7 +30,8 @@ describe('CreateEventMasterComponent', () => {
       imports: [
         HttpModule,
         HttpClientTestingModule,
-        RouterTestingModule
+        RouterTestingModule,
+        NgbModule
       ],
       providers: [
         AuthenticationService,

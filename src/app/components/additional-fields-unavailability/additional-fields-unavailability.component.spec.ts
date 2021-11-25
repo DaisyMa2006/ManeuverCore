@@ -7,6 +7,7 @@ import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { actionsMock, actionsOperativeAndNotOperative, actionsToAvailable } from '@mocks/actionsMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
@@ -32,7 +33,8 @@ describe('AdditionalFieldsUnavailabilityComponent', () => {
       imports: [
         HttpModule,
         HttpClientTestingModule,
-        RouterTestingModule
+        RouterTestingModule,
+        NgbModule
       ],
       providers: [
         AuthenticationService,

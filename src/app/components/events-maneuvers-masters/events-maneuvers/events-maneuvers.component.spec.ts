@@ -32,6 +32,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -76,7 +77,8 @@ describe('Test in EventsManeuversComponent: ', () => {
         TooltipModule,
         FormsModule,
         ReactiveFormsModule,
-        DateTimePickerModule
+        DateTimePickerModule,
+        NgbModule
       ],
       providers: [
         EventsService,

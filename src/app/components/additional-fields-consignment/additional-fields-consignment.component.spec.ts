@@ -13,6 +13,7 @@ import { AdditionalFieldsConsignmentComponent } from './additional-fields-consig
 import { AdditionalFieldsModalsMocks } from '@mocks/additionalFieldsModalsMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 declare var require: any;
 const $ = require('jquery');
@@ -33,7 +34,8 @@ describe('AdditionalFieldsConsignmentComponent', () => {
       imports: [
         RouterTestingModule,
         HttpModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
+        NgbModule
       ],
       providers: [
         { provide: ManeuversService, useClass: ManeuversServiceMock },
