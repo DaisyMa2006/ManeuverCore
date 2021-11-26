@@ -938,6 +938,7 @@ export class EventsManeuversComponent implements OnInit {
       action.errorElement = isNullOrUndefined(action.elementId);
       action.errorActionsOne = (index == 0 && isNullOrUndefined(action.actionTypeId));
       action.errorActionsTwo = (index == 1 && isNullOrUndefined(action.actionTypeId));
+      if(action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
     });
     return !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[1].errorActionsTwo);
   }

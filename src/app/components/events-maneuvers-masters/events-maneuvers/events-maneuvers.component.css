@@ -93,3 +93,7 @@
     pointer-events: none;
     opacity: 0.9; 
 }
+
+.hide-div{
+    visibility: hidden; 
+}

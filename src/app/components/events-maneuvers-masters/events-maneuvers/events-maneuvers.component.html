@@ -87,7 +87,7 @@
                                               <br>
                                               <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                           </div>
-                                          <div class="col-md-2-event-actions pr-1 mr-1">
+                                          <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                               <div class="row">
                                                   <div>
                                                       <span class="label"><strong>Instrucción</strong></span><br>
@@ -178,7 +178,7 @@
                                                       <br>
                                                       <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                                   </div>
-                                                  <div class="col-md-2-event-actions pr-1 mr-1">
+                                                  <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                                       <div class="row">
                                                           <div>
                                                               <span class="label"><strong>Instrucción</strong></span><br>
