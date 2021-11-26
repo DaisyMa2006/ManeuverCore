@@ -50,6 +50,7 @@ import { environment } from 'src/environments/environment';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import { FlowsMocks } from '@mocks/flowMock';
+import { objectPermissionsMock } from '@utils/mocks/authMock';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -70,7 +71,7 @@ describe('DraggableEditComponent', () => {
   let localStorageService: LocalStorageService;
   let cneZoneService: CneZoneService;
   let flowsMocks = new FlowsMocks();
-
+  let objectPermissions = new objectPermissionsMock();
   
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -494,6 +495,7 @@ describe('DraggableEditComponent', () => {
   // });
 
   it('Should test valueChangeInstructionTime 1',() => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
     let actions = actionsMock.slice()
     component.setTimesActions = () => {}
@@ -505,6 +507,7 @@ describe('DraggableEditComponent', () => {
   });
 
   it('Should test valueChangeInstructionTime 2',() => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
     spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve());
     component.checkValidationTime = false;
@@ -525,6 +528,7 @@ describe('DraggableEditComponent', () => {
   // })
 
   it('Should test valueChangeOccurrenceTime 1',() => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
     let actions = actionsMock.slice()
     component.setTimesActions = () => {}
@@ -536,6 +540,7 @@ describe('DraggableEditComponent', () => {
   });
 
   it('Should test valueChangeOccurrenceTime 2',() => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     let event = {
       action: {
         id: '44202014-6ff8-9526-519c-28fa5a56b756',
@@ -565,6 +570,7 @@ describe('DraggableEditComponent', () => {
   // })
 
   it('Should test valueChangeConfirmationTime 1',() => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
     let actions = actionsMock.slice()
     component.setTimesActions = () => {}
@@ -576,6 +582,7 @@ describe('DraggableEditComponent', () => {
   });
 
   it('Should test valueChangeConfirmationTime 2',() => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     let event = {action: {id: '44202014-6ff8-9526-519c-28fa5a56b756'}, instructionTimeChecked: true, dateTimeSelected: '2021-01-18T15:05:00'};
     spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve());
     component.checkValidationTime = false;
@@ -653,6 +660,7 @@ describe('DraggableEditComponent', () => {
   })
 
   it('Should test updateFieldsService catch', () => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     const action = actionsMock[0];
     spyOn(loading,'startLoading')
     component.actionCNDchange = () => {};
@@ -662,6 +670,7 @@ describe('DraggableEditComponent', () => {
   })
 
   it('should test service in updateFieldsService method', () => {
+    component.validated = (objectPermissions.loadPermissions()).slice();
     spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve());
     component.updateFieldsService({}, true);
     expect(actionService.updateFields).toHaveBeenCalled();

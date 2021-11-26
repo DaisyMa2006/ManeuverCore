@@ -939,20 +939,6 @@ export class EventsManeuversComponent implements OnInit {
     return !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[1].errorActionsTwo);
   }
 
-  generateMessageSioNotification(typeNotification: string,titleNotification: string,message: string,closeButton: boolean,cancelButton: boolean,confirmButton: boolean){
-    const Notificationalert = new SioAlertModel(
-      {
-        type: typeNotification,
-        title: titleNotification,
-        text: message,
-        showCloseButton: closeButton,
-        showCancelButton: cancelButton,
-        showConfirmButton: confirmButton
-      }
-    );
-    this.sioAlertService.alert(Notificationalert).then();
-  }
-
   clickedCancel(event){
     this.edition = false;
   }
