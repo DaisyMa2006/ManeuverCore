@@ -137,7 +137,8 @@
               "browserTarget": "Xm-Sio-Web:build:production"
             },
             "local": {
-              "browserTarget": "Xm-Sio-Web:build:local"
+              "browserTarget": "Xm-Sio-Web:build:local",
+              "publicHost": "http://localhost:4200"
             }
           }
         },

@@ -25,6 +25,7 @@ import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { AditionalFieldControllerServiceMock } from '@mocks/servicesMock/aditionalFieldControllerServiceMock';
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 import { ElementsService } from '@services/sio/elements.service';
+import { HttpClientModule } from '@angular/common/http';
 class TranslateServiceHub{
   setDefaultLang(lang: string){
     return lang;
@@ -55,7 +56,8 @@ describe('AppComponent', () => {
         SessionStorageService,
         DragManeuverServiceEvent,
         IndexedDbServiceEvent,
-        ElementsService
+        ElementsService,
+        HttpClientModule
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
