@@ -26,6 +26,7 @@ import { AditionalFieldControllerServiceMock } from '@mocks/servicesMock/adition
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
 import { ElementsService } from '@services/sio/elements.service';
 import { HttpClientModule } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 class TranslateServiceHub{
   setDefaultLang(lang: string){
     return lang;
@@ -37,7 +38,8 @@ describe('AppComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         RouterTestingModule,
-        HttpModule
+        HttpModule,
+        HttpClientTestingModule
       ],
       declarations: [
         AppComponent,
