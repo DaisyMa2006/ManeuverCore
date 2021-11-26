@@ -1435,7 +1435,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   updateFieldsService(action, changeTimeModal) {
     this.loadingScreenService.startLoading();
-    this.actionService.updateFields(action, action.id)
+    this.actionService.updateFields(action, action.id, this.validated.USUARIO_CND)
       .then(() => {
         this.loadingScreenService.stopLoading();
         if (changeTimeModal) {
@@ -1453,8 +1453,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             this.modalValidateLinks.open();
             this.loadingScreenService.stopLoading();
           } else {
-            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            if (response.code != 200 && response.message) {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(response.message));
+            } else {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            }
           }
+
         } catch (errorTry) {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorTry));
         }

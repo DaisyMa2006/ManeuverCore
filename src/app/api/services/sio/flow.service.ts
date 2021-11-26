@@ -15,7 +15,7 @@ export class FlowService {
 
   constructor(private http: Http, private httpClient: HttpClient) { }
 
-  saveFlow(flow: FlowModel, userCND?: boolean): Promise<any> {
+  saveFlow(flow: FlowModel, userCND: boolean): Promise<any> {
     flow.notification = this.getDataUserNotCND(userCND);
     return this.http
       .post('flow/create', flow)
@@ -36,7 +36,7 @@ export class FlowService {
       .catch(this.handleError);
   }
 
-  update(flow: FlowModel, userCND?: boolean): Promise<any> {
+  update(flow: FlowModel, userCND: boolean): Promise<any> {
     flow.notification = this.getDataUserNotCND(userCND);
 
     return this.http

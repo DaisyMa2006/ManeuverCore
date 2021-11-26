@@ -7,65 +7,89 @@
       <div class="modal-body">
         <div class="row justify-content-center">
           <div class="col-md-4">
-            <div *ngIf="!action.disabledInstructionTime && !action.withPriorAuthorization && !((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))">
+            <div
+              *ngIf="!action.disabledInstructionTime && !action.withPriorAuthorization && !((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))">
               <span>Instrucción</span>
-              <datetime #instructionTimeDateTime class="time" [defaultTab]="'time'" [date]="instructionTime" [format]="'HH:mm'"            
-                (valueChange)="valueChangeInstructionTime($event)">
+              <datetime #instructionTimeDateTime class="time" [defaultTab]="'time'" [date]="instructionTime"
+                [format]="'HH:mm'" (valueChange)="valueChangeInstructionTime($event)">
               </datetime>
-              <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete" 
+              <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete"
                 [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS && action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
-                <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true" (click)="clearTimeInstruction()"></em>
+                <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true"
+                  (click)="clearTimeInstruction()"></em>
               </ejs-tooltip>
               <div *ngIf="showAlert">
                 <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
                   La hora de instrucción debe ser menor o igual a la de ocurrencia.
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="col-md-4" [ngClass] = "action.occurrenceTime != null && action.occurrenceTime != undefined ? '' : 'disable-time'">
-            <span>Ocurrencia</span>
-            <datetime #ocurrenceTimeDateTime class="time" [defaultTab]="'time'" [date]="ocurrenceTime" [format]="'HH:mm'"
-              (valueChange)="valueChangeOcurrenceTime($event)">
-            </datetime>
-            <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete" 
-              [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS && action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
-              <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true" (click)="clearTimeOccurrence()"></em>
-            </ejs-tooltip>
-            <div *ngIf="showAlert1">
-                <div class="alert alert-danger" ng-value="realStartDateElementValue">
-                    La hora de ocurrencia debe ser mayor o igual a la de instrucción.
+              <div *ngIf="messageErrorSystemDateInstruccion">
+                <div class="alert alert-danger">
+                  {{messageErrorSystemDateInstruccion}}
                 </div>
               </div>
-              <div *ngIf="showAlert2">
-                <div class="alert alert-danger" ng-value="realStartDateElementValue">
-                  La hora de ocurrencia debe ser menor o igual a la de Confirmación.
-                </div>
             </div>
           </div>
-          <div class="col-md-4" [ngClass] = "action.confirmationTime != null && action.confirmationTime != undefined ? '' : 'disable-time'">
-            <div *ngIf="!((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))">
+          <div class="col-md-4"
+            [ngClass]="action.occurrenceTime != null && action.occurrenceTime != undefined ? '' : 'disable-time'">
+            <span>Ocurrencia</span>
+            <datetime #ocurrenceTimeDateTime class="time" [defaultTab]="'time'" [date]="ocurrenceTime"
+              [format]="'HH:mm'" (valueChange)="valueChangeOcurrenceTime($event)">
+            </datetime>
+            <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete"
+              [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS && action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
+              <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true"
+                (click)="clearTimeOccurrence()"></em>
+            </ejs-tooltip>
+            <div *ngIf="showAlert1">
+              <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                La hora de ocurrencia debe ser mayor o igual a la de instrucción.
+              </div>
+            </div>
+            <div *ngIf="showAlert2">
+              <div class="alert alert-danger" ng-value="realStartDateElementValue">
+                La hora de ocurrencia debe ser menor o igual a la de Confirmación.
+              </div>
+            </div>
+            <div *ngIf="messageErrorSystemDateOccurrencia">
+              <div class="alert alert-danger">
+                {{messageErrorSystemDateOccurrencia}}
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4"
+            [ngClass]="action.confirmationTime != null && action.confirmationTime != undefined ? '' : 'disable-time'">
+            <div
+              *ngIf="!((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))">
               <span>Confirmación</span>
-              <datetime #confirmationTimeDateTime class="time" [defaultTab]="'time'" [date]="confirmationTime" [format]="'HH:mm'"
-                (valueChange)="valueChangeConfirmationTime($event)">
+              <datetime #confirmationTimeDateTime class="time" [defaultTab]="'time'" [date]="confirmationTime"
+                [format]="'HH:mm'" (valueChange)="valueChangeConfirmationTime($event)">
               </datetime>
-              <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete" 
+              <ejs-tooltip #tooltip content="Borrar tiempo" class="pointer marginButtonDelete"
                 [ngClass]="validated.MANEUVER_EDITAR_TIEMPOS && action.statusTypeId != statusValidatedAction ? '' : 'disable-time'">
-                <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true" (click)="clearTimeConfirmation()"></em>
+                <em class="sio-icon ico-cancelado" style="font-size: 12px;" aria-hidden="true"
+                  (click)="clearTimeConfirmation()"></em>
               </ejs-tooltip>
               <div *ngIf="showAlert3">
                 <div class="alert alert-danger" ng-value="realStartDateConsignmentValue">
                   La hora de Confirmación debe ser mayor o igual a la de ocurrencia.
                 </div>
               </div>
+              <div *ngIf="messageErrorSystemDateConfirmacion">
+                <div class="alert alert-danger">
+                  {{messageErrorSystemDateConfirmacion}}
+                </div>
+              </div>
             </div>
           </div>
+
         </div>
-      </div>      
+      </div>
       <div class="modal-footer">
-        <button type="button" class="btn sio-btn-primary" [disabled]="disableButtonSave !== true" (click)="saveTimeAction()">Guardar</button>
-        <button type="button" class="btn sio-btn-secondary" (click)="clearForm()" data-dismiss="modal">Cancelar</button>        
-    </div>
+        <button type="button" class="btn sio-btn-primary" [disabled]="disableButtonSave !== true"
+          (click)="saveTimeAction()">Guardar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="clearForm()" data-dismiss="modal">Cancelar</button>
+      </div>
     </div>
   </div>
 </div>
