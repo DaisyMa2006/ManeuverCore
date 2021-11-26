@@ -3,6 +3,7 @@ import { Http, Response } from '@angular/http';
 import { ActionsModel } from '../../../model/Actions.model';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { getUser } from '@sio/utility-auth';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,8 @@ export class ActionService {
 
   constructor(private http: Http, private httpClient: HttpClient) { }
 
-  updateFields(actions: ActionsModel, id: string): Promise<any> {
+  updateFields(actions: ActionsModel, id: string, userCND?): Promise<any> {
+    actions.notification = this.getDataUserNotCND(userCND);
     return this.http
       .post(`action/updatefields/${id}`, actions)
       .toPromise()
@@ -88,6 +90,21 @@ export class ActionService {
 
   private handleError(error: any): Promise<any> {
     return Promise.reject(error.message || error);
+  }
+
+  private getDataUserNotCND(userCND: boolean) {
+    let notification = null;
+    if (!userCND) {
+      const user: any = getUser();
+      notification = {
+        userName: user.name,
+        companyId: user.company.companiaID,
+        companyName: user.company.nombre,
+        companyShortName: user.company.sigla
+      };
+    }
+
+    return notification;
   }
 
 }
