@@ -264,8 +264,9 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should test getEventsByDate', () => {
+    component.loadObjectActionsTemporary = () => { return eventsMock};
+    component.maneuverSecuence = () => {};
     component.getEventsByDate(eventsMock);
-    component.maneuverSecuence = () => {}
     expect(component.eventsData[0].flows.length).toEqual(flowsEventMock[0].flows.length);
   });
 
