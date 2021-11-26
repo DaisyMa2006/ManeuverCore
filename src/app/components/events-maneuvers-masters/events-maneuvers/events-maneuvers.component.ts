@@ -687,8 +687,8 @@ export class EventsManeuversComponent implements OnInit {
   getEventsByDate(data) {
     this.elementObject(data);
     data = this.utilsSecuences.listSecuences(data);
-    this.eventsData = JSON.parse(JSON.stringify(data));
-    this.maneuverSecuence(this.eventsData);
+    this.maneuverSecuence(data);
+    this.eventsData = this.loadObjectActionsTemporary(data);
   }
 
   onModalClosed(event) {
@@ -701,7 +701,10 @@ export class EventsManeuversComponent implements OnInit {
     if (this.dateFilter != null) {
       this.eventManerversControllerService.getEventsByDate(this.dateFilter)
         .then((data) => {
-          this.getEventsByDate(data);
+          this.elementObject(data);
+          data = this.utilsSecuences.listSecuences(data);
+          this.maneuverSecuence(data);
+          this.eventsData = [...this.loadObjectActionsTemporary(data)];
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -712,8 +715,8 @@ export class EventsManeuversComponent implements OnInit {
           data = this.utilsSecuences.listSecuences(data);
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
-          this.eventsData = JSON.parse(JSON.stringify(data));
-          this.maneuverSecuence(this.eventsData);
+          this.maneuverSecuence(data);
+          this.eventsData = [...this.loadObjectActionsTemporary(data)];
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -779,7 +782,7 @@ export class EventsManeuversComponent implements OnInit {
           this.maneuverSecuence(data);
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
-          this.eventsData = data;
+          this.eventsData = [...this.loadObjectActionsTemporary(data)];
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
