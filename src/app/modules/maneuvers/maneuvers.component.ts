@@ -248,6 +248,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   counterAddedList  : number = 0;
   enableRowPreAuthorization: boolean = true;
   isOneAffectation: boolean;
+  showAffectationsView: boolean = false;
+  tooltipShowView: string = "Vista: Afectaciones día";
 
 
   constructor(
@@ -2094,5 +2096,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       
     });    
-  } 
+  }
+
+  definedShowComponent(event){
+    this.showAffectationsView = !this.showAffectationsView;
+    this.tooltipShowView = this.showAffectationsView ? "Vista: Consignaciones día" :"Vista: Afectaciones día"
+    // this.showList.emit(this.showListView);
+  }
 }

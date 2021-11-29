@@ -133,6 +133,10 @@
                         <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
                         Exportar Excel
                     </a>
+                    &nbsp;
+                    <ejs-tooltip [content]='tooltipShowView'>
+                        <em class='color-purple item-toolbar f-12 pointer' style="font-size: 10px; padding-top: 4px;" [ngClass]="!(showAffectationsView) ? 'sio-icon ico-visual-grid' : 'sio-icon ico-visual-cuadricula'" (click)="definedShowComponent($event)"></em>
+                    </ejs-tooltip>
                 </div>
             </div>
             <div class="sio-grid-12">
