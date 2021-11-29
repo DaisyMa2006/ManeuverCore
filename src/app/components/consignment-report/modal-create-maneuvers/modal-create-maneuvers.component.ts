@@ -88,6 +88,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
+    this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
 
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((resp) => {
