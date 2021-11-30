@@ -1012,7 +1012,7 @@ export class EventsManeuversComponent implements OnInit {
     const arraySearchStrings = this.searchElements.split('%');
     let elementsFilter = [...this.elementsEvents];
     arraySearchStrings.forEach(stringSearch => {
-      elementsFilter = elementsFilter.filter(e => e.name.includes(stringSearch));
+      elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));
     });
     this.$listElements.forEach((e) =>{
       if(e.id == id || e.id == idActionNextListElement)
