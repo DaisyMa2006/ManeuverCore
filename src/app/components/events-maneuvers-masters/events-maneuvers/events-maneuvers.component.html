@@ -136,7 +136,7 @@
                                       </span>
                                       <span (click)="clickedEdit(detail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!edition">                
                                       </span>
-                                      <span (click)="clickedDelete(detail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
+                                      <span (click)="clickedDelete(actionDetail, data.actionsTemporary)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
                                       <span (click)="clickedSave(actionDetail)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="edition">                
                                       </span>

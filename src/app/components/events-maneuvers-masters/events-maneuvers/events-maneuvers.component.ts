@@ -880,6 +880,7 @@ export class EventsManeuversComponent implements OnInit {
     data.actionsTemporary.forEach(actionsPar =>{ 
       let guidId =  Guid.create().toString();
       actionsPar.forEach((action, index) => {
+        action.id = Guid.create().toString();
         action.eventId = data.id;
         action.actionObjectId = guidId;
         action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;  
@@ -908,8 +909,21 @@ export class EventsManeuversComponent implements OnInit {
     this.edition = true;
   }
 
-  clickedDelete(data){
-
+  clickedDelete(dataActions, data){
+    this.loadingScreenService.startLoading();
+    this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id,dataActions[1].id]).subscribe(deleteResp => {
+      if(deleteResp){
+        const indexNextListElement = data.findIndex(at => at[0].actionObjectId == dataActions[0].actionObjectId);
+        data = [...data.splice(indexNextListElement,1)];
+        this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
+        this.grid.refresh();
+      }
+      else {this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');}
+      setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+    }, deteleteError =>{
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
+      setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+    })
   }
 
   clickedSave(actionsData){
