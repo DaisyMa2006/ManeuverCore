@@ -992,11 +992,21 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   searchContentElement(data, id){
+    let idActionNextListElement = null;
+    if(data.length > 1){
+      const indexNextListElement = data.findIndex(at => at[0].actionObjectId == id);
+      if((indexNextListElement+1) < data.length)
+        idActionNextListElement = isNullOrUndefined(data[indexNextListElement+1][0].elementId) ? data[indexNextListElement+1][0].actionObjectId : null;
+    }
+    const arraySearchStrings = this.searchElements.split('%');
+    let elementsFilter = [...this.elementsEvents];
+    arraySearchStrings.forEach(stringSearch => {
+      elementsFilter = elementsFilter.filter(e => e.name.includes(stringSearch));
+    });
     this.$listElements.forEach((e) =>{
-      if(e.id == id)
-        e.data = this.elementsEvents.filter(e => e.name.includes(this.searchElements));
+      if(e.id == id || e.id == idActionNextListElement)
+        e.data = elementsFilter;
     })
-    data = {...data};
     this.searchElements = null;
   }
 }
