@@ -913,13 +913,15 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedSave(actionsData){
+    this.loadingScreenService.startLoading();
     if(this.validateFormBeforeSave(actionsData)){
       this.loadingScreenService.startLoading();
       if(actionsData[0].isNew){
         this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
           if(resp){
             actionsData.forEach(action => {action.isNew = false;});
-            setTimeout(() => {this.loadingScreenService.stopLoading();}, 500); 
+            setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+            this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
           }
         },
         error =>{
@@ -992,11 +994,31 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   searchContentElement(data, id){
+    this.loadingScreenService.startLoading();
+    let idActionNextListElement = null;
+    if(data.length > 1){
+      const indexNextListElement = data.findIndex(at => at[0].actionObjectId == id);
+      if((indexNextListElement+1) < data.length)
+        idActionNextListElement = isNullOrUndefined(data[indexNextListElement+1][0].elementId) ? data[indexNextListElement+1][0].actionObjectId : null;
+    }
+    if(isNullOrUndefined(this.searchElements) || this.searchElements == ''){
+      this.$listElements.forEach((e) =>{
+        if(e.id == id || e.id == idActionNextListElement)
+          e.data = [...this.elementsEvents];
+      })
+      setTimeout(() => {  this.loadingScreenService.stopLoading();  }, 2000);
+      return
+    }
+    const arraySearchStrings = this.searchElements.split('%');
+    let elementsFilter = [...this.elementsEvents];
+    arraySearchStrings.forEach(stringSearch => {
+      elementsFilter = elementsFilter.filter(e => e.name.includes(stringSearch));
+    });
     this.$listElements.forEach((e) =>{
-      if(e.id == id)
-        e.data = this.elementsEvents.filter(e => e.name.includes(this.searchElements));
+      if(e.id == id || e.id == idActionNextListElement)
+        e.data = elementsFilter;
     })
-    data = {...data};
     this.searchElements = null;
+    setTimeout(() => {  this.loadingScreenService.stopLoading();  }, 2000); 
   }
 }
