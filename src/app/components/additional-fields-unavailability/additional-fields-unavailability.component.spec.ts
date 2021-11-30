@@ -1,12 +1,13 @@
 import { DatePipe } from '@angular/common';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { actionsMock, actionsOperativeAndNotOperative, actionsToAvailable } from '@mocks/actionsMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
@@ -23,7 +24,7 @@ describe('AdditionalFieldsUnavailabilityComponent', () => {
   let fixture: ComponentFixture<AdditionalFieldsUnavailabilityComponent>;
   let actionsServices: ActionService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         AdditionalFieldsUnavailabilityComponent,
@@ -32,7 +33,8 @@ describe('AdditionalFieldsUnavailabilityComponent', () => {
       imports: [
         HttpModule,
         HttpClientTestingModule,
-        RouterTestingModule
+        RouterTestingModule,
+        NgbModule
       ],
       providers: [
         AuthenticationService,

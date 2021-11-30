@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DashboardComponent } from './dashboard.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -7,13 +7,14 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { SignalRService } from 'src/app/events/signalr.service';
 import { DashboardMocks } from '@mocks/dashboardMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
   let fixture: ComponentFixture<DashboardComponent>;
   let dashboardMocks = new DashboardMocks();
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DashboardComponent 
@@ -21,7 +22,8 @@ describe('DashboardComponent', () => {
       imports: [
         RouterTestingModule,
         HttpModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
+        NgbModule
       ],
       providers: [
         SignalRService

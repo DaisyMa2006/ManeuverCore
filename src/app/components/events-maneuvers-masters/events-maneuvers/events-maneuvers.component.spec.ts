@@ -1,7 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { GridModule, GridAllModule, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
 import { DatePickerModule, DateTimePickerModule } from '@progress/kendo-angular-dateinputs';
-import { DlDateTimePickerModule } from 'angular-bootstrap-datetimepicker';
 import { DatePipe } from '@angular/common';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TooltipModule } from '@syncfusion/ej2-angular-popups';
@@ -17,7 +16,7 @@ import { EventsService } from 'src/app/api/services/sio/events.service';
 import { EventsManeuversComponent } from './events-maneuvers.component';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
-import { dataAfterListSecuencesMock, dataFlowMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
+import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventACtionTemporaryMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
@@ -32,6 +31,13 @@ import { UserMocks } from '@mocks/userLogginMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { elementsMockClass } from '@utils/mocks/elementsMock';
+import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
+import { of, throwError } from 'rxjs';
+import { reject } from 'lodash';
+import * as moment from 'moment';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -45,10 +51,12 @@ describe('Test in EventsManeuversComponent: ', () => {
   let dataServiceEvents = new mocksEventsService();
   let serviceSignal: SignalRService;
   let flowService: FlowService;
+  let actionsTemporaryService: ActionsTemporaryService;
   let elementControllerService: ElementControllerService;
   let utilsSecuences = new UtilsSecuences();
   let objectPermissions = new objectPermissionsMock();
   let userLogginMock = new UserMocks();
+  let elementsMock = new elementsMockClass();
   class ElementControllerServiceHub {
     clean(): Promise<any> {
       return new Promise((resolve) => {
@@ -56,7 +64,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       });
     }
   }
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         EventsManeuversComponent,
@@ -72,25 +80,26 @@ describe('Test in EventsManeuversComponent: ', () => {
         GridModule,
         GridAllModule,
         DatePickerModule,
-        DlDateTimePickerModule,
         RouterTestingModule,
         TooltipModule,
         FormsModule,
         ReactiveFormsModule,
-        DateTimePickerModule
+        DateTimePickerModule,
+        NgbModule
       ],
       providers: [
-        { provide: ElementControllerService, useClass: ElementControllerServiceHub },
-        { provide: DbService, useClass:DbServiceMock },
         EventsService,
         FlowService,
         EventManeuverServiceEvent,
-        AuthenticationService,
+        // AuthenticationService,
         TypeValuesService,
         ManeuversService,
         ElementControllerService,
         SioAlertService,
         DatePipe,
+        { provide: AuthenticationService, useClass: AuthenticationMock },
+        { provide: ElementControllerService, useClass: ElementControllerServiceHub },
+        { provide: DbService, useClass:DbServiceMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
@@ -113,6 +122,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     typeValuesService = TestBed.get(TypeValuesService);
     maneuversService = TestBed.get(ManeuversService);
     flowService = TestBed.get(FlowService);
+    actionsTemporaryService = TestBed.get(ActionsTemporaryService);
     elementControllerService = TestBed.get(ElementControllerService);
 
     component = fixture.componentInstance;
@@ -220,6 +230,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.flow = new FlowModel();
     component.flow.startDate = '12/01/2020 15:00';
     component.validated = (objectPermissions.loadPermissions()).slice();
+    spyOn(flowService,'saveFlow').and.returnValue(Promise.reject(''));
     component.saveManeuver(dataFlowMock);
     expect(component.flow.consignmentId).toEqual(flowToSaveMock.consignmentId);
     expect(component.flow.eventId).toEqual(flowToSaveMock.eventId);
@@ -233,7 +244,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.validated = (objectPermissions.loadPermissions()).slice();
     component.validated['CREAR_MANIOBRA_APROBADA'] = true;
     component.user = userLogginMock.loadUserLogginMock();
-    spyOn(flowService,'saveFlow').and.returnValue(Promise.resolve([{id:"1"}]))
+    spyOn(flowService,'saveFlow').and.returnValue(Promise.reject(''))
     component.saveManeuver(dataFlowMock);
     expect(flowService.saveFlow).toHaveBeenCalled();
   })
@@ -253,8 +264,9 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should test getEventsByDate', () => {
+    component.loadObjectActionsTemporary = () => { return eventsMock};
+    component.maneuverSecuence = () => {};
     component.getEventsByDate(eventsMock);
-    component.maneuverSecuence = () => {}
     expect(component.eventsData[0].flows.length).toEqual(flowsEventMock[0].flows.length);
   });
 
@@ -288,7 +300,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.grid.editSettings.allowAdding).toBeFalsy()
   })
 
-  xit('Should test hasPermissino with permission false', () => {
+  it('Should test hasPermissino with permission false', () => {
     const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
     component.grid = childComponent;
     component.hasPermission = function (arg){return false}
@@ -359,11 +371,10 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.TempFilter = () => {};
     component.getAllElements = () => {};
     component.maneuverSecuence = () => {};
-    component.ngOnInit();
     let arrayData = [{id:"1"}]
-    spyOn(eventsService ,'getLastEvents').and.returnValue(Promise.resolve((arrayData) => {
-      expect(component.eventsData).toEqual(arrayData);
-    }));
+    spyOn(eventsService ,'getLastEvents').and.returnValue(Promise.resolve((arrayData)));
+    component.ngOnInit();
+    expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
 
   it('Should call eventsManeuver service', () => {
@@ -391,8 +402,8 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
 
-  it('Should test getAllElements', () => {
-    spyOn(elementControllerService ,'index').and.returnValue(Promise.resolve([]))
+  xit('Should test getAllElements', () => {
+    spyOn(elementControllerService ,'index').and.returnValue(Promise.resolve(elementsMock.loadElementsIndexDbMock()))
     component.getAllElements();
     expect(elementControllerService.index).toHaveBeenCalled();
   })
@@ -575,9 +586,9 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(sioAlertService.alert).toHaveBeenCalled();
   })
 
-  it('Should return hasRole false', () => { 
+  it('Should return hasRole true', () => { 
     let result = component.hasRole('');
-    expect(result).toBeFalsy();
+    expect(result).toBeTruthy();
   })
 
   it('Should test ternary operator in setDataEvent', () => {
@@ -598,5 +609,119 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.eventsData = eventsArrayMock;
     component.setDataEvent(eventDomainMock,0);
     expect(component.eventsData[1].flows[0].id).toEqual('1')
+  })
+
+  it('loadObjectActionsTemporary', () => {
+    component.loadObjectActionsTemporary(eventACtionTemporaryMock);
+    expect(component).toBeTruthy();
+  })
+
+  it('loadDataActionSelect', () => {
+    component.loadDataActionSelect({data: eventACtionTemporaryMock[2]});
+    expect(component).toBeTruthy();
+  })
+
+  it('clickedAdd', () => {
+    spyOn(component,'addNewActionsInEventSelected');
+    component.clickedAdd({});
+    expect(component.addNewActionsInEventSelected).toHaveBeenCalled();
+  })
+
+  it('clickedSave success', () => {
+    spyOn(actionsTemporaryService,'createActionTemporary').and.returnValue(of(true))
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = true;
+    data[1].isNew = true;
+    console.log('event',event);
+    component.clickedSave(data);
+    expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
+  })
+
+  it('clickedSave error', () => {
+    spyOn(actionsTemporaryService,'createActionTemporary').and.returnValue(throwError({status: 500}))
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = true;
+    data[1].isNew = true;
+    console.log('event',event);
+    component.clickedSave(data);
+    expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
+  })
+
+  it('clickedSave in case update actions', () => {
+    spyOn(actionsTemporaryService,'createActionTemporary').and.returnValue(of(true));
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = false;
+    data[1].isNew = false;
+    component.clickedSave(data);
+    expect(actionsTemporaryService.createActionTemporary).not.toHaveBeenCalled();
+  })
+
+  it('clickedEdit', () => {
+    component.clickedEdit({});
+    expect(component.edition).toBeTrue();
+  })
+  
+  it('clickedCancel', () => {
+    component.clickedCancel({});
+    expect(component.edition).toBeFalse();
+  })
+
+  it('inputChange', () => {
+    component.inputChange({value: 'alferez'});
+    expect(component.searchElements).toBeDefined();
+  })
+
+  it('inputChange by if', () => {
+    component.inputChange({value: null});
+    expect(component.searchElements).toBeNull();
+  })
+
+  it('onChangeSelectAction', () => {
+    component.onChangeSelectAction({value: 'idAction', isInteracted: true},actionsTemporaryValidated[0], 1);
+    expect(actionsTemporaryValidated[0].actionTypeId).toEqual('idAction');
+  })
+
+  it('onChangeValueDNA', () => {
+    component.onChangeValueDNA({value: 256.36},actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated[0].dna).toEqual('256.36');
+  })
+
+  it('onChangeDescription', () => {
+    component.onChangeDescription({value: 'hola mundo'},actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated[0].description ).toEqual('hola mundo');
+  })
+
+  it('onChangeAvailable', () => {
+    const date = moment().toDate();
+    component.onChangeAvailable(date,actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated[0].available ).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+  it('onChangeInstructionTime', () => {
+    const date = moment().toDate();
+    component.onChangeInstructionTime(date,actionsTemporaryValidated[0]);
+    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('onChangeOcurrenceTime', () => {
+    const date = moment().toDate();
+    component.onChangeOcurrenceTime(date,actionsTemporaryValidated[0]);
+    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('onChangeConfirmationTime', () => {
+    const date = moment().toDate();
+    component.onChangeConfirmationTime(date,actionsTemporaryValidated[1]);
+    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('onChangePriorAuthorization', () => {
+    component.onChangePriorAuthorization({checked: true}, actionsTemporaryValidated[1]);
+    expect(actionsTemporaryValidated[1].withPriorAuthorization ).toBeTrue();
+  })
+
+  it('onChangeSelectElement', () => {
+    const event = {isInteracted: true, itemData: {id:'1',typeId: 'tipo', companyName: 'nombre', companyShortName: 'nombre corto',}}
+    component.onChangeSelectElement(event,actionsTemporaryValidated);
+    expect(actionsTemporaryValidated[0].elementId ).toEqual(event.itemData.id);
   })
 })

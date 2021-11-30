@@ -1,0 +1,16 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ActionsTemporaryService {
+
+  constructor(private httpClient: HttpClient) { }
+
+  createActionTemporary(actions): Observable<any> {
+    return this.httpClient.post('actionsTemporary/CreateActionTemporary', actions);
+    // return this.http.post(`action/updatefields/${id}`, actions);
+  }
+}

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ConsignmentGroupGridComponent } from './consignment-group-grid.component';
 import { ConvertDateFormatPipe } from '../../../pipe/consignments.pipe';
@@ -22,6 +22,8 @@ import { ManeuverStateTracker } from 'src/app/api/services/sio/maneuver-state-tr
 import { environment } from 'src/environments/environment';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 describe('ConsignmentGroupGridComponent', () => {
   let component: ConsignmentGroupGridComponent;
@@ -31,7 +33,7 @@ describe('ConsignmentGroupGridComponent', () => {
   let flowsMock = new FlowsMocks;
   let service: AuthenticationService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ConsignmentGroupGridComponent,ConvertDateFormatPipe,  AssetUrlPipe ],
       schemas: [
@@ -39,17 +41,17 @@ describe('ConsignmentGroupGridComponent', () => {
         CUSTOM_ELEMENTS_SCHEMA
       ],
       providers:[DatePipe,
-                 ElementPartnerControllerService,
-                 AuthenticationService,
-                 EventManeuverServiceEvent,
-                 ManeuversService,
-                 ManeuverStateTracker,
+                ElementPartnerControllerService,
+                EventManeuverServiceEvent,
+                ManeuversService,
+                ManeuverStateTracker,
                 //  { provide: ManeuversService, useClass: ManeuversServiceMock },
-                 { provide: FlowService, useClass: FlowServiceMock },
-                 { provide: DbService, useClass: DbServiceMock },
-                 { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+                { provide: AuthenticationService, useClass: AuthenticationMock },
+                { provide: FlowService, useClass: FlowServiceMock },
+                { provide: DbService, useClass: DbServiceMock },
+                { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
               ],
-      imports:[HttpModule, HttpClientModule, RouterModule.forRoot([]),]
+      imports: [HttpModule, HttpClientModule, NgbModule, RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),]
     })
     .compileComponents();
   }));
@@ -92,11 +94,9 @@ describe('ConsignmentGroupGridComponent', () => {
   });
 
   it('should test load grid in create when service return catch', () => {
-    const promise = Promise.reject(true);
+    spyOn(maneuversService,'getConsigmentsGroup').and.returnValue(Promise.reject({status: 500}));
     component.loadGridInCreate();
-    spyOn(component.sioAlert,'userMessages').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(maneuversService.getConsigmentsGroup).toHaveBeenCalled();
   });
 
   it('should get elements by consignment', () => {
@@ -127,11 +127,9 @@ describe('ConsignmentGroupGridComponent', () => {
   });
 
   it('should test service when return catch', () => {
-    const promise = Promise.reject(true);
+    spyOn(maneuversService,'getConsigmentsGroup').and.returnValue(Promise.reject({status: 500}));
     component.setAsociatedElementsAndAffectations(JSON.parse(JSON.stringify(flowsMock.loadFlowMock())));
-    spyOn(component.sioAlert,'userMessages').and.returnValue(promise => {
-      expect(component.sioAlert.userMessages).toHaveBeenCalled();
-    });
+    expect(maneuversService.getConsigmentsGroup).toHaveBeenCalled();
   });
 
   it('should open consignmentReportModal', () => {

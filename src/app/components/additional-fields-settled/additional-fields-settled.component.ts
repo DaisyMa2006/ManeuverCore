@@ -16,10 +16,10 @@ var $ = require('jquery');
 @Component({
   selector: 'additional-fields-settled',
   templateUrl: './additional-fields-settled.component.html',
-  styleUrls: ['./additional-fields-settled.component.scss']
+  styleUrls: ['./additional-fields-settled.component.scss', "../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class AdditionalFieldsSettledComponent implements OnInit {
-  @ViewChild('gridSettled', {static: false}) grid:GridComponent
+  @ViewChild('gridSettled') grid:GridComponent
   filterSettings;
   pageSettings;
   selectionSettings: SelectionSettingsModel;

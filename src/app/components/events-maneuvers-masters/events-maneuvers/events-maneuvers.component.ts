@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -35,18 +35,28 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import * as moment from 'moment';
+import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
+import { Guid } from 'guid-typescript';
+import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
+import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 
 declare var require: any;
 const $ = require('jquery');
 @Component({
   selector: 'events-maneuvers',
   templateUrl: './events-maneuvers.component.html',
-  styleUrls: ['./events-maneuvers.component.css'],
+  styleUrls: ['./events-maneuvers.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
 export class EventsManeuversComponent implements OnInit {
   @Input() statusEvent;
   utils = new utils();
+  /**
+   * Define formulario de acciones en eventos
+   */
+   @ViewChildren('listElements') public $listElements: QueryList<DropdownlistComponent>;
+   @ViewChild('listActionsOne') public $listActionsOne: DropdownlistComponent;
+   @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
   /**
    * Elementos del modal de eventos
    */
@@ -57,11 +67,10 @@ export class EventsManeuversComponent implements OnInit {
   public editparams: Object;
   elementsEvents = [];
   tittleConsecutive: any;
-  /*------------------------------*/
   /**
    * Formulario de registro de eventos
    */
-  @ViewChild('modalFlow', { static: false }) public modalFlow: ModalFlowsComponent;
+  @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
   utilsSecuences = new UtilsSecuences();
   utilities = new Utilities();
   eventManeuvers: any;
@@ -89,11 +98,10 @@ export class EventsManeuversComponent implements OnInit {
   user: object;
   public dateNow = this.utils.convertDateWithHours(new Date());
   private eventId: string;
-  /*------------------------------*/
   /**
    * Carga datos grid
    */
-  @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('grid') public grid: GridComponent;
   pageSettings: PageSettingsModel
   searchSettings: SearchSettingsModel;
   toolbarOptions: ToolbarItems[];
@@ -142,8 +150,8 @@ export class EventsManeuversComponent implements OnInit {
   }
   @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
   //Propiedades del modal de notificación
-  @ViewChild('modalNotification', { static: false })
-  @ViewChild('createEvent', { static: false }) $createEventModal: CreateEventModalComponent;
+  @ViewChild('modalNotification')
+  @ViewChild('createEvent') $createEventModal: CreateEventModalComponent;
   public modalNotification: DialogComponent;
   public isModal: boolean = true;
   public showCloseIcon = true;
@@ -159,10 +167,14 @@ export class EventsManeuversComponent implements OnInit {
   };
   message: string;
   private sioAlert: any
+  searchElements: any;
+  actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
+  edition: boolean = false;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
     private maneuversService: ManeuversService,
+    private actionsTemporaryService: ActionsTemporaryService,
     private elementControllerService: ElementControllerService,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
     private eventManerversControllerService: EventsService,
@@ -172,6 +184,7 @@ export class EventsManeuversComponent implements OnInit {
     private router: Router,
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
+    private ngZone: NgZone,
     @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
@@ -190,6 +203,7 @@ export class EventsManeuversComponent implements OnInit {
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.typeValuesService.getbytype(environment.type_values.eventType).
       then((data) => {
@@ -197,6 +211,7 @@ export class EventsManeuversComponent implements OnInit {
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.maneuversService.gettypes(environment.type_values.stateNow)
       .then((data) => {
@@ -204,28 +219,33 @@ export class EventsManeuversComponent implements OnInit {
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.eventManerversControllerService.getLastEvents('')
       .then((data) => {
         this.elementObject(data);
         data = this.utilsSecuences.listSecuences(data);
-        this.eventsData = JSON.parse(JSON.stringify(data));
+        this.eventsData = [...this.loadObjectActionsTemporary(data)];
         this.maneuverSecuence(this.eventsData);
-        this.TempFilter();
+        this.TempFilter();    
+        this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
       });
     this.filter = { type: "Excel" };
     this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
-
     this.pageSettings = { pageSizes: true, pageSize: 10 }
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.toolbarOptions = ['ExcelExport'];
     this.filterSettings = { type: 'Excel' };
     this.editparams = { params: { popupHeight: '300px' } };
     this.validated = this.auth.objectPermissions();
-    this.loadingScreenService.stopLoading();
+  }
+
+  loadEnableDeafult(){
+    this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' &&  action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
   }
 
   loadEventCategories() {
@@ -253,13 +273,12 @@ export class EventsManeuversComponent implements OnInit {
    * carga inicial para la grid de eventos
    */
   listEventInit() {
-    this.eventManerversControllerService.getLastEvents('')
-      .then((data) => {
-        this.getEventsByDate(data);
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    this.eventManerversControllerService.getLastEvents('').then((data) => {
+      this.getEventsByDate(data);
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
   }
   /**
    * Se crea objeto Element para realtime
@@ -285,6 +304,7 @@ export class EventsManeuversComponent implements OnInit {
     this.disable();
     $('#modalFlows').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     this.user = this.auth.user();//obtiene la información de loggin del usuario
+    this.loadEnableDeafult();
   }
 
   ngOnDestroy(): void {
@@ -417,6 +437,7 @@ export class EventsManeuversComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
+
   onChangeDateNow(dateEvent) {
     if (dateEvent !== null) {
       this.stateDateError = false;
@@ -445,57 +466,57 @@ export class EventsManeuversComponent implements OnInit {
         }
         else { this.messageSio() }
         break;
-        case 'btnDeleteEvents':
-          const alertquestion = new SioAlertModel(
-            {
-              type: "question",
-              title: "",
-              text: '¿Seguro que quieres eliminar el registro?',
-              showConfirmButton: true
-            }
-          );
-          this.sioAlertService.alert(alertquestion).then(result => {
-            if(result.value) {
-              let notification: boolean = false;
-              let eventsNotDelete: string = '';
-              let message: string = '';
-              let validateDelete: any = null;
-              this.deleteFlag = true;
-              this.selectedEvents = this.grid.getSelectedRecords();
-              this.selectedEvents.forEach(event => {
-                validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
-                if (validateDelete.length == 0) {
-                  this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
-                    this.grid.clearSelection();
-                  })
-                    .catch((error) => {
-                      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-                    });
-                } else {
-                  eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
-                  message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
-                  notification = true;
-                  args.cancel = true;
-                }
-              });
-              if (notification) {
-                const eventalerterror = new SioAlertModel(
-                  {
-                    type: "error",
-                    title: "Notificación por eliminación de eventos",
-                    text: message,
-                    showCloseButton: false,
-                    showCancelButton: false,
-                    showConfirmButton: true
-                  }
-                );
-                var lastChar = message.substr(message.length - 1);
-                message = lastChar == ',' ? message.slice(0, -1) : message;
-                this.sioAlertService.alert(eventalerterror).then();
+      case 'btnDeleteEvents':
+        const alertquestion = new SioAlertModel(
+          {
+            type: "question",
+            title: "",
+            text: '¿Seguro que quieres eliminar el registro?',
+            showConfirmButton: true
+          }
+        );
+        this.sioAlertService.alert(alertquestion).then(result => {
+          if (result.value) {
+            let notification: boolean = false;
+            let eventsNotDelete: string = '';
+            let message: string = '';
+            let validateDelete: any = null;
+            this.deleteFlag = true;
+            this.selectedEvents = this.grid.getSelectedRecords();
+            this.selectedEvents.forEach(event => {
+              validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
+              if (validateDelete.length == 0) {
+                this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
+                  this.grid.clearSelection();
+                })
+                  .catch((error) => {
+                    this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                  });
+              } else {
+                eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
+                message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
+                notification = true;
+                args.cancel = true;
               }
+            });
+            if (notification) {
+              const eventalerterror = new SioAlertModel(
+                {
+                  type: "error",
+                  title: "Notificación por eliminación de eventos",
+                  text: message,
+                  showCloseButton: false,
+                  showCancelButton: false,
+                  showConfirmButton: true
+                }
+              );
+              var lastChar = message.substr(message.length - 1);
+              message = lastChar == ',' ? message.slice(0, -1) : message;
+              this.sioAlertService.alert(eventalerterror).then();
             }
-          });
-          break;
+          }
+        });
+        break;
     }
   }
 
@@ -666,8 +687,8 @@ export class EventsManeuversComponent implements OnInit {
   getEventsByDate(data) {
     this.elementObject(data);
     data = this.utilsSecuences.listSecuences(data);
-    this.eventsData = JSON.parse(JSON.stringify(data));
-    this.maneuverSecuence(this.eventsData);
+    this.maneuverSecuence(data);
+    this.eventsData = this.loadObjectActionsTemporary(data);
   }
 
   onModalClosed(event) {
@@ -680,7 +701,10 @@ export class EventsManeuversComponent implements OnInit {
     if (this.dateFilter != null) {
       this.eventManerversControllerService.getEventsByDate(this.dateFilter)
         .then((data) => {
-          this.getEventsByDate(data);
+          this.elementObject(data);
+          data = this.utilsSecuences.listSecuences(data);
+          this.maneuverSecuence(data);
+          this.eventsData = [...this.loadObjectActionsTemporary(data)];
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -691,8 +715,8 @@ export class EventsManeuversComponent implements OnInit {
           data = this.utilsSecuences.listSecuences(data);
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
-          this.eventsData = JSON.parse(JSON.stringify(data));
-          this.maneuverSecuence(this.eventsData);
+          this.maneuverSecuence(data);
+          this.eventsData = [...this.loadObjectActionsTemporary(data)];
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -729,10 +753,13 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0,50) :  data.elementName : '';
-    this.flowService.saveFlow(this.flow)
+    this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
+    this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
+    this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
-        this.router.navigate(['/maneuvers-edit/event/' + flow.id]);
+        this.ngZone.run(() => {
+          this.router.navigateByUrl('/maniobras/event/' + flow.id);
+        });
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -755,7 +782,7 @@ export class EventsManeuversComponent implements OnInit {
           this.maneuverSecuence(data);
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
-          this.eventsData = data;
+          this.eventsData = [...this.loadObjectActionsTemporary(data)];
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -818,5 +845,158 @@ export class EventsManeuversComponent implements OnInit {
     this.modalFlow.date = this.date;
     this.modalFlow.data = data;
     this.modalFlow.flows = flows;
+  }
+
+  loadObjectActionsTemporary(data){
+    data.forEach(event => {
+      if(event.actionsTemporary.length != 0){
+        let actionsDetailsByEvent = [...event.actionsTemporary];
+        event.actionsTemporary = [];
+        actionsDetailsByEvent.forEach(action => {
+          let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
+          if(!isNullOrUndefined(dataForPush)){
+            if(event.actionsTemporary.length == 0)
+            event.actionsTemporary.push(dataForPush);
+            else{
+              let index = event.actionsTemporary.findIndex(ap => ap[0].actionObjectId == dataForPush[0].actionObjectId);
+              if(index == -1)
+                event.actionsTemporary.push(dataForPush);
+            }
+          }
+        });
+      }
+    });
+    return data;
+  }
+
+  loadDataActionSelect(event){
+    if(event.data.actionsTemporary.length == 0){
+      this.addNewActionsInEventSelected(event.data);
+    }
+  }
+
+  addNewActionsInEventSelected(data){
+    data.actionsTemporary.push([new ActionsTemporaryModel(),new ActionsTemporaryModel()]);
+    data.actionsTemporary.forEach(actionsPar =>{ 
+      let guidId =  Guid.create().toString();
+      actionsPar.forEach((action, index) => {
+        action.eventId = data.id;
+        action.actionObjectId = guidId;
+        action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;  
+        action.isNew = true;     
+      });
+    });
+  }
+
+  onLoad(): void {
+    this.grid.element.addEventListener('click', this.collapseAll.bind(this), true);
+  }
+
+  collapseAll(args): void {
+    let tgt = args.target;
+    if (tgt.classList.contains('e-dtdiagonalright') || tgt.classList.contains('e-detailrowcollapse')) {
+      this.edition = false;
+      this.grid.detailRowModule.collapseAll();
+    }
+  }
+
+  clickedAdd(data){
+    this.addNewActionsInEventSelected(data);
+  }
+
+  clickedEdit(data){
+    this.edition = true;
+  }
+
+  clickedDelete(data){
+
+  }
+
+  clickedSave(actionsData){
+    if(this.validateFormBeforeSave(actionsData)){
+      this.loadingScreenService.startLoading();
+      if(actionsData[0].isNew){
+        this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
+          if(resp){
+            actionsData.forEach(action => {action.isNew = false;});
+            setTimeout(() => {this.loadingScreenService.stopLoading();}, 500); 
+          }
+        },
+        error =>{
+            this.loadingScreenService.stopLoading();
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        })
+      }else{
+        console.log('Se reliazara Update en actionsTemporary');
+        this.loadingScreenService.stopLoading();
+      }
+    }
+  }
+
+  validateFormBeforeSave(actionsData){
+    actionsData.forEach((action, index) => {
+      action.errorElement = isNullOrUndefined(action.elementId);
+      action.errorActionsOne = (index == 0 && isNullOrUndefined(action.actionTypeId));
+      action.errorActionsTwo = (index == 1 && isNullOrUndefined(action.actionTypeId));
+      if(action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
+    });
+    return !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[1].errorActionsTwo);
+  }
+
+  clickedCancel(event){
+    this.edition = false;
+  }
+  //Sección de cambios en formulario
+  onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>){
+    if (!event.isInteracted) { return; }
+    arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
+    arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
+    arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
+    arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
+    arrayActions[0].errorElement =  arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
+  }
+  onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeSelectAction(event, data: ActionsTemporaryModel, order){
+    if (!event.isInteracted) { return; }
+    data.actionTypeId = event.value;
+    if(order == 1 && !isNullOrUndefined(data.actionTypeId)) data.errorActionsOne = false;
+    if(order == 2 && !isNullOrUndefined(data.actionTypeId)) data.errorActionsTwo = false;
+  }
+  onChangePriorAuthorization(event, data){
+    data.withPriorAuthorization = event.checked;
+  }
+  onChangeInstructionTime(event, data: ActionsTemporaryModel){
+    data.instructionTime = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeOcurrenceTime(event, data: ActionsTemporaryModel){
+    data.occurrenceTime = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeConfirmationTime(event, data: ActionsTemporaryModel){
+    data.confirmationTime = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].dna = arrayActions[1].dna = Number.parseFloat(event.value).toFixed(2);  
+  }
+  onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].description = arrayActions[1].description = event.value;
+  }
+
+  inputChange(event){
+    if(isNullOrUndefined(event.value) || event.value == ''){
+      this.searchElements = event.value;
+      return;
+    }
+    this.searchElements = event.value.toUpperCase();
+  }
+
+  searchContentElement(data, id){
+    this.$listElements.forEach((e) =>{
+      if(e.id == id)
+        e.data = this.elementsEvents.filter(e => e.name.includes(this.searchElements));
+    })
+    data = {...data};
+    this.searchElements = null;
   }
 }

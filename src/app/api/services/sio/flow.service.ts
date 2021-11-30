@@ -4,17 +4,19 @@ import { FlowModel } from '../../../model/Flow.model';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { getUser } from '@sio/utility-auth';
 
 @Injectable()
 
 export class FlowService {
 
-  flowSubject = new  BehaviorSubject<FlowModel>(null);
+  flowSubject = new BehaviorSubject<FlowModel>(null);
   flowObservable = this.flowSubject.asObservable();
 
   constructor(private http: Http, private httpClient: HttpClient) { }
 
-  saveFlow(flow: FlowModel): Promise<any> {
+  saveFlow(flow: FlowModel, userCND: boolean): Promise<any> {
+    flow.notification = this.getDataUserNotCND(userCND);
     return this.http
       .post('flow/create', flow)
       .toPromise()
@@ -34,7 +36,9 @@ export class FlowService {
       .catch(this.handleError);
   }
 
-  update(flow: FlowModel): Promise<any> {    
+  update(flow: FlowModel, userCND: boolean): Promise<any> {
+    flow.notification = this.getDataUserNotCND(userCND);
+
     return this.http
       .post('flow/update', flow)
       .toPromise()
@@ -50,15 +54,16 @@ export class FlowService {
       .catch(this.handleError);
   }
 
-  deleteFlow(id): Promise<any> {
+  deleteFlow(id, userCND: boolean): Promise<any> {
+    const notification = this.getDataUserNotCND(userCND);
     let result = this.http
-      .post(`Flow/delete/${id}`, id)
+      .post(`Flow/delete/${id}`, notification)
       .toPromise()
       .then(this.extractData)
       .catch(this.handleError);
     return result;
   }
-  
+
   getFlowsForDashboard(): Promise<any> {
     return this.http
       .get(`flow/getFlowsForDashboard`)
@@ -80,6 +85,14 @@ export class FlowService {
       .get(`flow/historical/${idElement}`)
       .toPromise()
       .then(this.extractData)
+      .catch(this.handleError);
+  }
+
+  updatePreauthorizationByAction(isPreAuthorization: boolean, flowsIds: Array<any>): Promise<any> {
+    return this.http
+      .post(`flow/updatePreauthorizationByAction/${isPreAuthorization}`, flowsIds)
+      .toPromise()
+      .then(this.extractDataResponse)
       .catch(this.handleError);
   }
 
@@ -107,5 +120,20 @@ export class FlowService {
 
   private handleError(error: any): Promise<any> {
     return Promise.reject(error.message || error);
+  }
+
+  private getDataUserNotCND(userCND: boolean) {
+    let notification = null;
+    if (!userCND) {
+      const user: any = getUser();
+      notification = {
+        userName: user.name,
+        companyId: user.company.companiaID,
+        companyName: user.company.nombre,
+        companyShortName: user.company.sigla
+      };
+    }
+
+    return notification;
   }
 }

@@ -32,9 +32,10 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
   conventions: Array<any> = [];
   utils = new utils();
   pageSettings: PageSettingsModel;
-  @ViewChild('tooltip', {static: false}) public tooltip: TooltipComponent;
-  @ViewChild('gridActionsDashboard', {static: false}) public grid: GridComponent;
+  @ViewChild('tooltip') public tooltip: TooltipComponent;
+  @ViewChild('gridActionsDashboard') public grid: GridComponent;
   public initialSort: Object;
+  
   constructor(
     private sioAlertService: SioAlertService,
     private actionsSerive: ActionService,

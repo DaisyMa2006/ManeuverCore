@@ -1,12 +1,13 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { actionsMock } from '@mocks/actionsMock';
 import { AdditionalFieldsModalsMocks } from '@mocks/additionalFieldsModalsMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ManeuversServiceMock } from '@mocks/servicesMock/maneuversServiceMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import Utils from 'src/app/utils/utils';
@@ -22,7 +23,7 @@ describe('AdditionalFieldsSettledComponent', () => {
   let additionalFieldMock = new AdditionalFieldsModalsMocks(); 
   let maneuversService: ManeuversService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         AdditionalFieldsSettledComponent 
@@ -30,7 +31,8 @@ describe('AdditionalFieldsSettledComponent', () => {
       imports: [
         RouterTestingModule,
         HttpModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
+        NgbModule
       ],
       providers: [
         { provide: ManeuversService, useClass: ManeuversServiceMock },
@@ -59,13 +61,6 @@ describe('AdditionalFieldsSettledComponent', () => {
   it('should get default filters by date and calculate starDate less 30 days', () => {
     let realFiters = component.calculateDefaultFilter(); 
     expect(realFiters).toBeDefined();
-  });
-
-  it('should get data of settled for grid', () => {
-    maneuversService.getRadicadosByDate([]).then((data) => {
-      expect(data.length).toBeGreaterThan(0);
-      fixture.destroy();
-    });
   });
 
   it('should sort data from highest date to lowest date', () => {

@@ -1,11 +1,8 @@
-import { TestBed, async } from '@angular/core/testing';
+import { TestBed, waitForAsync } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
-// import { LoadingScreenComponent } from './components/loading-screen/loading-screen.component';
-import { LoadingScreenComponent } from './core/template/loading-screen/loading-screen.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AssetUrlPipe } from './asset-url.pipe';
-import { TranslateService } from '@ngx-translate/core';
 import { MatrixControllerService } from './db/controller/matrix.controller.service';
 import { TypeValuesService } from './api/services/sio/type-values.service';
 import { LocalStorageService } from './api/services/local-storage.service';
@@ -27,6 +24,9 @@ import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { AditionalFieldControllerServiceMock } from '@mocks/servicesMock/aditionalFieldControllerServiceMock';
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
+import { ElementsService } from '@services/sio/elements.service';
+import { HttpClientModule } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 class TranslateServiceHub{
   setDefaultLang(lang: string){
     return lang;
@@ -34,19 +34,18 @@ class TranslateServiceHub{
 }
 
 describe('AppComponent', () => {
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         RouterTestingModule,
-        HttpModule
+        HttpModule,
+        HttpClientTestingModule
       ],
       declarations: [
         AppComponent,
-        LoadingScreenComponent,
         AssetUrlPipe
       ],
       providers: [
-        {provide: TranslateService,useClass:TranslateServiceHub},
         {provide: MatrixControllerService,useClass:MatrixControllerServiceMock},
         {provide: TypeValuesService,useClass:TypeValuesServiceMock},     
         {provide: LocalStorageService,useClass:LocalStorageServiceMock},     
@@ -58,7 +57,9 @@ describe('AppComponent', () => {
         {provide: ElementControllerService,useClass:ElementControllerServiceMock},  
         SessionStorageService,
         DragManeuverServiceEvent,
-        IndexedDbServiceEvent
+        IndexedDbServiceEvent,
+        ElementsService,
+        HttpClientModule
       ],
       schemas: [
         NO_ERRORS_SCHEMA,

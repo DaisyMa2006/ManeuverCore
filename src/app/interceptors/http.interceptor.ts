@@ -7,6 +7,9 @@ import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
 import { assetUrl } from "src/single-spa/asset-url";
 import { AuthenticationService } from "../auth/authentication.service";
+import { SioAlertModel } from "../shared/model/sio-alert.model";
+import { SioAlertService } from "../shared/services/sio-alerts.service";
+import { NoAuthorizeInterceptor } from "./no-authorize.interceptor";
 
 
 @Injectable()
@@ -27,7 +30,11 @@ export class SioHttpInterceptor implements HttpInterceptor {
   ];
 
   constructor(private loadingScreenService: LoadingScreenService,
-    private authenticationService: AuthenticationService  ) { }
+    private authenticationService: AuthenticationService,
+    private noAuthorizeInterceptor: NoAuthorizeInterceptor,
+    ) {
+    
+    }
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     let displayLoadingScreen = false;
@@ -63,14 +70,13 @@ export class SioHttpInterceptor implements HttpInterceptor {
         }
       }),
       catchError(err => {
-        if ([401].includes(err.status)) {
-          this.authenticationService.logout();
+        if (err.status === 401) {
+          this.noAuthorizeInterceptor.urlIsNotAuthorize(httpRequest.url);
         }
-        const error = (err && err.error && err.error.message) || err.statusText;
-        return throwError(error);
+        return throwError(err);
       })
-    );
-  };
+    )
+  }
 
   private getUrlSkip(requestUrl: string) {
     let newRequestUrl: string = "";
