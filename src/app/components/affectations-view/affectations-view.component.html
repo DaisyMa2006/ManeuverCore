@@ -1,0 +1,79 @@
+<div class="sio-grid-12" *ngIf="showAffectationsView">
+    <ejs-grid #grid [sortSettings]='sortOptions' [allowPaging]="true" [allowGrouping]="false"
+        [allowSorting]="true" [pageSettings]="pageSettings" [searchSettings]="searchSettings" [allowFiltering]="true"
+        [allowExcelExport]='true' [filterSettings]='filterSettings'[allowTextWrap]='true' [dataSource]='affectations' 
+        [showColumnChooser]="true">
+        <e-columns>
+            <e-column field='id' headerText='Id' [visible]="false" [showInColumnChooser]="false"></e-column>
+            <e-column field='consecutive' headerText='Código' [filter]='filter' width='75'>
+                <ng-template #template let-data>
+                    <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
+                        <div class="sio-a-primary" (click)="openconsignmentReportModal(data)">
+                            {{data.consecutive}}
+                        </div>
+                    </div>
+                    <ng-template #showDetail>
+                        <div class="context">
+                            {{data.consecutive}}
+                        </div>
+                    </ng-template>
+                </ng-template>
+            </e-column>
+            <e-column field='type' headerText='Tipo' [filter]='filter' width='60'></e-column>
+            <e-column field='date' headerText='Fecha' [filter]='filter' width='130'>
+                <ng-template #template let-data>
+                    <div class="context">
+                        <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                            [ngClass]="'color-'+data.flag.flagEndColorId"></em>
+                        {{data.date | ddMMyyyy}}
+                    </div>
+                </ng-template>
+            </e-column>
+            <e-column field='affectationName' headerText='Afectación' [filter]='filter' width='150'></e-column>
+            <e-column field='detail' headerText='Detalles' [filter]='filter' width='200'></e-column>
+            <e-column field='elementName' headerText='Elemento' [filter]='filter' width='140'></e-column>
+            <e-column field='comanyShortName' headerText='Agente' [filter]='filter' width='160'></e-column>
+            <e-column field='receleConsecutiveByDate' headerText='Recele' width='65'
+                [filter]='filter' [sortComparer]="sortComparer" textAlign="center">
+                <ng-template #template let-data>
+                    <div class="circle ponter m-auto"
+                        *ngIf="data.consignmentImpact.recele; else templateNameOne"
+                        [ngClass]="data.receleError ? 'circleRed' : ''">
+                        <span [ngClass]="data.receleError ? 'a-circleRed' : 'a-color'">
+                            <strong>{{data.receleConsecutiveByDate}}</strong>
+                        </span>
+                    </div>
+                    <ng-template #templateNameOne>
+                        <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10" alt="" />
+                    </ng-template>
+                </ng-template>
+            </e-column>
+            <e-column field='groupNumber' headerText='Grupo' [filter]='filter'
+                [sortComparer]="sortComparer" width='70' textAlign="center">
+                <ng-template #template let-data>
+                        <div>
+                            <div
+                                *ngIf="(data.actualStatus.description === 'Aprobada' || data.actualStatus.description === 'EnEjecucion') &&  (data.flowConsignmentGroup.groupNumber != 0); else templateNameThree">
+                                <div class="d-inline-flex p-2">
+                                    <div class="circle">
+                                        <span><strong>{{data.flowConsignmentGroup.groupNumber}}</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-template #templateNameThree>
+                                ...
+                            </ng-template>
+                        </div>
+                </ng-template>
+            </e-column>
+            <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter'
+                width='85' textAlign="center">
+                <ng-template #template let-data>
+                    <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
+                        class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
+                </ng-template>
+            </e-column>
+            <e-column field='secuence' headerText='Secuencia' [filter]='filter' width='160'></e-column>
+        </e-columns>
+    </ejs-grid>
+</div>

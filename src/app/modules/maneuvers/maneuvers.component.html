@@ -106,7 +106,8 @@
                 <div class="col-md-7 text-right">
                     <a (click)="continuousAfectation()" class="sio-a-primary item-toolbar f-12 pointer"
                         *ngIf="validated.OCULTAR_AFECTACIONES">
-                        <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
+                        <!-- <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" /> -->
+                        <em class="sio-icon ico-apertura-continua"></em>
                         Aperturas continuas
                     </a>
                     &nbsp;
@@ -139,7 +140,7 @@
                     </ejs-tooltip>
                 </div>
             </div>
-            <div class="sio-grid-12">
+            <div class="sio-grid-12" *ngIf="!showAffectationsView">
                 <ejs-grid #grid [sortSettings]='sortOptions' [childGrid]='childGrid' [allowPaging]="true"
                     [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings"
                     [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
@@ -480,6 +481,7 @@
                     </e-columns>
                 </ejs-grid>
             </div>
+            <affectations-view #showAffectations></affectations-view>
         </div>
     </div>
 </div>

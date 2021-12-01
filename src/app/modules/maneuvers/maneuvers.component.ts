@@ -43,6 +43,7 @@ import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { OpenAffectationsComponent } from 'src/app/components/modal-open-affectations/modal-open-affectations.component';
 
 import 'bootstrap';
+import { AffectationsViewComponent } from '@components/affectations-view/affectations-view.component';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -88,6 +89,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('multiselect')
   @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
+  @ViewChild('showAffectations') showAffectations: AffectationsViewComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';
@@ -2100,7 +2102,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   definedShowComponent(event){
     this.showAffectationsView = !this.showAffectationsView;
-    this.tooltipShowView = this.showAffectationsView ? "Vista: Consignaciones día" :"Vista: Afectaciones día"
-    // this.showList.emit(this.showListView);
+    this.tooltipShowView = this.showAffectationsView ? "Vista: Consignaciones día" :"Vista: Afectaciones día";
+    this.showAffectations.affectationsView(this.showAffectationsView);
   }
 }
