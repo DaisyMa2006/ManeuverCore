@@ -880,6 +880,7 @@ export class EventsManeuversComponent implements OnInit {
     data.actionsTemporary.forEach(actionsPar =>{ 
       let guidId =  Guid.create().toString();
       actionsPar.forEach((action, index) => {
+        action.id = Guid.create().toString();
         action.eventId = data.id;
         action.actionObjectId = guidId;
         action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;  
@@ -908,8 +909,34 @@ export class EventsManeuversComponent implements OnInit {
     this.edition = true;
   }
 
-  clickedDelete(data){
-
+  clickedDelete(dataActions, data){
+    const alertModel = new SioAlertModel(
+      {
+        type: "question",
+        text: "¿Seguro que quieres eliminar el registro?",
+        showConfirmButton: true
+      });
+    this.sioAlertService.alert(alertModel).then(result =>{
+      if(result.value){
+        this.loadingScreenService.startLoading();
+        this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id,dataActions[1].id]).subscribe(deleteResp => {
+          if(deleteResp){
+            const indexNextListElement = data.actionsTemporary.findIndex(at => at[0].actionObjectId == dataActions[0].actionObjectId);
+            console.log('events before: ',this.eventsData);
+            data.actionsTemporary.splice(indexNextListElement,1)
+            console.log('events after: ',this.eventsData);
+            this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
+            if(data.actionsTemporary.length == 0)
+              this.addNewActionsInEventSelected(data);
+          }
+          else {this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');}
+          setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+        }, deteleteError =>{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
+          setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+        })
+      }
+    });
   }
 
   clickedSave(actionsData){
@@ -1012,7 +1039,7 @@ export class EventsManeuversComponent implements OnInit {
     const arraySearchStrings = this.searchElements.split('%');
     let elementsFilter = [...this.elementsEvents];
     arraySearchStrings.forEach(stringSearch => {
-      elementsFilter = elementsFilter.filter(e => e.name.includes(stringSearch));
+      elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));
     });
     this.$listElements.forEach((e) =>{
       if(e.id == id || e.id == idActionNextListElement)
