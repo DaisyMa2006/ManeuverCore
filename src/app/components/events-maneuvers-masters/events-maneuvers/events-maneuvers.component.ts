@@ -910,20 +910,33 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedDelete(dataActions, data){
-    this.loadingScreenService.startLoading();
-    this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id,dataActions[1].id]).subscribe(deleteResp => {
-      if(deleteResp){
-        const indexNextListElement = data.findIndex(at => at[0].actionObjectId == dataActions[0].actionObjectId);
-        data = [...data.splice(indexNextListElement,1)];
-        this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
-        this.grid.refresh();
+    const alertModel = new SioAlertModel(
+      {
+        type: "question",
+        text: "¿Seguro que quieres eliminar el registro?",
+        showConfirmButton: true
+      });
+    this.sioAlertService.alert(alertModel).then(result =>{
+      if(result.value){
+        this.loadingScreenService.startLoading();
+        this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id,dataActions[1].id]).subscribe(deleteResp => {
+          if(deleteResp){
+            const indexNextListElement = data.actionsTemporary.findIndex(at => at[0].actionObjectId == dataActions[0].actionObjectId);
+            console.log('events before: ',this.eventsData);
+            data.actionsTemporary.splice(indexNextListElement,1)
+            console.log('events after: ',this.eventsData);
+            this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
+            if(data.actionsTemporary.length == 0)
+              this.addNewActionsInEventSelected(data);
+          }
+          else {this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');}
+          setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+        }, deteleteError =>{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
+          setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+        })
       }
-      else {this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');}
-      setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
-    }, deteleteError =>{
-      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
-      setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
-    })
+    });
   }
 
   clickedSave(actionsData){
