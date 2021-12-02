@@ -447,7 +447,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    * @param searchConsecutive
    */
   filterConsignments(searchConsecutive: any) {
-    this.grid.search(searchConsecutive);
+    if(!isNullOrUndefined(this.grid)) {
+      this.grid.search(searchConsecutive);
+    }
     localStorage.setItem('TempTextCons', searchConsecutive);
   }
   /**
@@ -455,7 +457,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    * @param event
    */
   cleanFilter() {
-    this.grid.search('c');
+    if(!isNullOrUndefined(this.grid)) { this.grid.search('c'); }
     this.search.text = '';
     localStorage.removeItem('TempTextCons');
   }
@@ -537,7 +539,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.filterByConsigments.ScheduledStartDate = this.date;
       this.filterByConsigments.ActualStatusIds = null;
       this.searchByConsignment();
-      this.grid.clearFiltering();
+      if(!isNullOrUndefined(this.grid)) { this.grid.clearFiltering(); }
     }
   }
 
@@ -1247,6 +1249,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.results = this.data.length;
         this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
         this.getReceleConsignmet();
+        this.showAffectations.affectationsView(this.data);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1265,11 +1268,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         this.utilsSecuences.calculateFlagPreAuthorization(this.data);
-        this.grid.searchSettings.key = '';
-        this.grid.clearFiltering();
         this.results = this.data.length;
         this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
-        if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
+        if(!isNullOrUndefined(this.grid)) {
+          this.grid.searchSettings.key = '';
+          this.grid.clearFiltering();
+          if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
+        }
+        this.showAffectations.affectationsView(this.data);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -2100,9 +2106,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     });    
   }
 
-  definedShowComponent(event){
+  definedShowComponent(){
     this.showAffectationsView = !this.showAffectationsView;
     this.tooltipShowView = this.showAffectationsView ? "Vista: Consignaciones día" :"Vista: Afectaciones día";
-    this.showAffectations.affectationsView(this.showAffectationsView);
+    this.showAffectations.showAffectationsView = this.showAffectationsView;
   }
 }
