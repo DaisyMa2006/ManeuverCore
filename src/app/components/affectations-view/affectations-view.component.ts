@@ -2,6 +2,7 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ModalFlowsComponent } from '@components/modal-flows/modal-flows.component';
 import { AffectationViewModel } from '@models/affectation-view.model';
+import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { PageSettingsModel, SearchSettingsModel } from '@syncfusion/ej2-grids';
 import utils from '@utils/utils';
 import * as moment from 'moment';
@@ -24,16 +25,19 @@ export class AffectationsViewComponent implements OnInit {
 
   /**ViewChild's */
   @ViewChild('modalFlow') public modalFlow: ModalFlowsComponent;
+  @ViewChild('grid') public grid: GridComponent;
 
   /**Configuration Grid */
   sortOptions = { columns: [{ field: 'date', direction: 'Ascending' }] };
   pageSettings: PageSettingsModel;
   searchSettings: SearchSettingsModel;
-  filterSettings: any;
+  filter: any;
+  filterSettings: Object;
 
   /**Variables Globales */
   showAffectationsView: boolean = false;
   affectations: Array<AffectationViewModel> = [];
+  affectationscopy: Array<AffectationViewModel> = [];
   utils = new utils();
 
   constructor(private router: Router) { }
@@ -47,11 +51,14 @@ export class AffectationsViewComponent implements OnInit {
     let pageItems = ['Todos', 5, 10, 12, 20, 50, 100]
     this.pageSettings = { pageSizes: pageItems, pageSize: 100};
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
+    this.filter = { type: 'Excel' };
     this.filterSettings = { type: 'Excel' };
+    // this.filterSettings = { type: 'Excel',  columns: [
+    //   { field: 'affectationName', matchCase: false, operator: 'notEqual', predicate: 'and', value: "(EA) - DesenergizadaAterrizada" },{ field: 'affectationName', matchCase: false, operator: 'notEqual', predicate: 'and', value: "(AP) - DesenergizadaAterrizada" }] };
   }
 
   affectationsView(consignments) {
-    this.date = '03/18/2021'; // borrar esta linea
+    // this.date = '03/18/2021'; // borrar esta linea
     this.affectations = [];
     consignments.forEach(consignment => {
       let affectations = consignment.affectations.filter(itemAffectation => moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY') == moment(this.date).format('MM/DD/YYYY') || 
@@ -89,6 +96,7 @@ export class AffectationsViewComponent implements OnInit {
         });
       }
     });
+    this.affectationscopy = [...this.affectations];
   }
 
   openconsignmentReportModal(data) {

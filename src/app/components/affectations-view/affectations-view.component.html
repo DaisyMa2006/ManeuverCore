@@ -39,7 +39,7 @@
                     <div class="circle ponter m-auto" *ngIf="data.consignmentImpact.recele; else templateNameOne"
                         [ngClass]="data.receleError ? 'circleRed' : ''">
                         <span [ngClass]="data.receleError ? 'a-circleRed' : 'a-color'">
-                            <strong>{{data.receleConsecutiveByDate}}</strong>
+                            <strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong>
                         </span>
                     </div>
                     <ng-template #templateNameOne>
@@ -68,7 +68,7 @@
                 textAlign="center">
                 <ng-template #template let-data>
                     <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
-                        class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
+                        class="sio-icon ico-suspendida sio-icon-auth"></em>
                 </ng-template>
             </e-column>
             <e-column field='flowStatusField' headerText='Secuencia' [filter]='filter' width='120'>
@@ -89,7 +89,7 @@
                                                 </p>
                                             </div>
                                         </ng-template>
-                                        <div class="pointer"
+                                        <div class="ponter"
                                             [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
                                             (click)="redirectLinkManeuvers(data,flow)">
                                             <span>M{{i+1}}</span>
@@ -99,7 +99,7 @@
                                 <div class="my-auto" *ngIf="data.flows.length > 4">
                                     <ejs-tooltip content="Detalle maniobras">
                                         <div class="create-container-div">
-                                            <div class="my-2 ml-1 pointer" data-toggle="modal" data-target="#modalFlows"
+                                            <div class="my-2 ml-1 ponter" data-toggle="modal" data-target="#modalFlows"
                                                 (click)="modalFlows(data.flows, data.consignment, data.consignmentId, data.flowConsignmentGroup.groupNumber)">
                                                 <span class="bg-sio-white-gray p-1 rounded text-light"> ...
                                                 </span>

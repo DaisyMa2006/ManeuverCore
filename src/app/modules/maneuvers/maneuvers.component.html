@@ -105,38 +105,38 @@
                 </div>
                 <div class="col-md-7 text-right">
                     <a (click)="continuousAfectation()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.OCULTAR_AFECTACIONES">
+                        *ngIf="validated.OCULTAR_AFECTACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <!-- <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" /> -->
                         <em class="sio-icon ico-apertura-continua"></em>
                         Aperturas continuas
                     </a>
                     &nbsp;
                     <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.AGRUPAR_CONSIGNACIONES">
+                        *ngIf="validated.AGRUPAR_CONSIGNACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
                         Agrupar consignaciones
                     </a>
                     &nbsp;
                     <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
-                        *ngIf="validated.CARGAR_ARCHIVO_RECELE">
+                        *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
                         RECELE
                     </a>
                     &nbsp;
                     <a #upload (click)="classifyOperationalImpact()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.CARGAR_IMPACTO_OPERATIVO">
+                        *ngIf="validated.CARGAR_IMPACTO_OPERATIVO" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_ImpactoOperativo.png' | assetUrl" width="20" alt="" />
                         Impacto operativo
                     </a>
                     &nbsp; 
                     <a (click)="exportQueryToExcel()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.EXPORTAR_EXCEL">
+                        *ngIf="validated.EXPORTAR_EXCEL" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
                         Exportar Excel
                     </a>
                     &nbsp;
                     <ejs-tooltip [content]='tooltipShowView'>
-                        <em class='color-purple item-toolbar f-12 pointer' style="font-size: 10px; padding-top: 4px;" [ngClass]="!(showAffectationsView) ? 'sio-icon ico-visual-grid' : 'sio-icon ico-visual-cuadricula'" (click)="definedShowComponent()"></em>
+                        <em class='color-purple item-toolbar f-12 ponter' style="font-size: 10px; padding-top: 4px;" [ngClass]="!(showAffectationsView) ? 'sio-icon ico-visual-grid' : 'sio-icon ico-visual-cuadricula'" (click)="definedShowComponent()"></em>
                     </ejs-tooltip>
                 </div>
             </div>

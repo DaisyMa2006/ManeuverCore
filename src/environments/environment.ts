@@ -809,5 +809,7 @@ export const environment = {
     preAuthorizationAll: 'Todas',
     preAuthorizationSome: 'Algunas',
     preAuthorizationNeither: 'Ninguna'
-  }
+  },
+
+  filtersAffectationsView: ["(RD)", "(SpVision)", "(TDC)"]
 };
