@@ -1307,14 +1307,15 @@ describe('ManeuversComponent', () => {
 
   it('Should test searchConsignments', () => {
     const filterByState = false;
-    const childComponent = jasmine.createSpyObj('GridComponent', ['refresh', 'clearFiltering', 'renderModule']);
+    const childComponent = jasmine.createSpyObj('GridComponent', ['refresh', 'clearFiltering', 'renderModule','clearSorting','filterByColumn']);
     component.grid = childComponent;
     component.grid['searchSettings'] = { key: '' };
     component.TempFilter = () => { }
-    component.utilsSecuences.maneuverSecuence = () => { }
     component.utilsSecuences = new UtilsSecuences();
+    component.utilsSecuences.maneuverSecuence = () => { }
     component.utilsSecuences.listSecuences = () => true
     component.utilsSecuences.asignationStructFlag = () => { }
+    component.utilsSecuences.calculateFlagPreAuthorization = () => { }
     component.utilsSecuences.afectationOcult = () => []
     component.getReceleConsignmet = () => { }
     component.grid.refresh = () => { }
@@ -1395,7 +1396,7 @@ describe('ManeuversComponent', () => {
     expect(component.consigmentsFilter.ActualStatusIds[0]).toEqual('a')
   })
 
-  xit('Should test saveManeuver', () => {
+  it('Should test saveManeuver', () => {
     spyOn(router, 'navigate');
     const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: {name: 'test'}};
     component.data = [{ flowConsignmentGroup: { groupNumber: '1' }, element: {name: 'test'} }];
@@ -1408,7 +1409,7 @@ describe('ManeuversComponent', () => {
     expect(flowService.saveFlow).toHaveBeenCalled();
   })
 
-  xit('Should test saveManeuver when the maneuver will create with approbed state', () => {
+  it('Should test saveManeuver when the maneuver will create with approbed state', () => {
     spyOn(router, 'navigate');
     const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: {name: 'test'} };
     component.data = [{ flowConsignmentGroup: { groupNumber: '1' } }];
@@ -1633,6 +1634,22 @@ describe('ManeuversComponent', () => {
     component.model.StatusChangeObservation = null;
     component.validateConsignmentForChangeState(component.model);
     expect(component.errorMessageWhenChangeState).toHaveBeenCalled();
+  })
+
+  it('searchByDate', () => {
+    component.editConsigmentModeListener = function () { component.data = []; }
+    component.dateModeListener = function () { component.realTimeResult = "01/01/2020"; }
+    component.searchByDate(moment().toDate());
+    expect(component.dateRealTime).toBeDefined();
+  })
+
+  it('changeLevelImpactEvent', () => {
+    component.date = moment().format('YYYY-MM-DD');
+    component.openLockedImpact = function () {};
+    spyOn(component,'QuestionOne');
+    component.updateOperativeLevelImpact = function () {};
+    component.changeLevelImpactEvent({});
+    expect(component.QuestionOne).toHaveBeenCalled();
   })
 });
 

@@ -922,9 +922,7 @@ export class EventsManeuversComponent implements OnInit {
         this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id,dataActions[1].id]).subscribe(deleteResp => {
           if(deleteResp){
             const indexNextListElement = data.actionsTemporary.findIndex(at => at[0].actionObjectId == dataActions[0].actionObjectId);
-            console.log('events before: ',this.eventsData);
-            data.actionsTemporary.splice(indexNextListElement,1)
-            console.log('events after: ',this.eventsData);
+            data.actionsTemporary.splice(indexNextListElement,1);
             this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
             if(data.actionsTemporary.length == 0)
               this.addNewActionsInEventSelected(data);
