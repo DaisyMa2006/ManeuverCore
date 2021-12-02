@@ -11,6 +11,8 @@ export class ActionsTemporaryService {
 
   createActionTemporary(actions): Observable<any> {
     return this.httpClient.post('actionsTemporary/CreateActionTemporary', actions);
-    // return this.http.post(`action/updatefields/${id}`, actions);
+  }
+  deleteActionTemporary(actionsId): Observable<any> {
+    return this.httpClient.post('actionsTemporary/DeleteActionTemporary', actionsId);
   }
 }
