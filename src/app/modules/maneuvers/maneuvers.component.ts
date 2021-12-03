@@ -304,7 +304,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     // Tiempo real para cambios de estados de las maniobras y eliminación
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
     //Tiempo real para ingreso de archivo recele
-    this.signalRService.broadCastListener("SetReceleImpact", this.editReceleListener, this);
+    this.signalRService.broadCastListener('SetReceleImpact_' + this.dateRealTime, this.editReceleListener, this);
 
     this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
@@ -508,7 +508,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   editReceleListener(consignments) {
-    this.utilsSecuences.updateDataWhenLoadRecele(consignments, this.data);
+    this.utilsSecuences.updateDataWhenLoadRecele(consignments, this.data, this.realTimeResult, this.dateRealTime);
     this.data = [...this.data];
     this.showAffectations.affectationsView(this.data);
   }

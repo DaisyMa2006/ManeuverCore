@@ -58,7 +58,6 @@ export class AffectationsViewComponent implements OnInit {
   }
 
   affectationsView(consignments) {
-    // this.date = '03/18/2021'; // borrar esta linea
     this.affectations = [];
     consignments.forEach(consignment => {
       let affectations = consignment.affectations.filter(itemAffectation => moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY') == moment(this.date).format('MM/DD/YYYY') || 
