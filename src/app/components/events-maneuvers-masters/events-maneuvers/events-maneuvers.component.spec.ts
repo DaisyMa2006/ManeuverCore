@@ -16,7 +16,7 @@ import { EventsService } from 'src/app/api/services/sio/events.service';
 import { EventsManeuversComponent } from './events-maneuvers.component';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
-import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventACtionTemporaryMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
+import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventActionTemporaryMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
@@ -612,12 +612,12 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('loadObjectActionsTemporary', () => {
-    component.loadObjectActionsTemporary(eventACtionTemporaryMock);
+    component.loadObjectActionsTemporary(eventActionTemporaryMock);
     expect(component).toBeTruthy();
   })
 
   it('loadDataActionSelect', () => {
-    component.loadDataActionSelect({data: eventACtionTemporaryMock[2]});
+    component.loadDataActionSelect({data: eventActionTemporaryMock[2]});
     expect(component).toBeTruthy();
   })
 
@@ -632,7 +632,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
-    console.log('event',event);
     component.clickedSave(data);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
@@ -642,7 +641,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
-    console.log('event',event);
     component.clickedSave(data);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
@@ -723,5 +721,12 @@ describe('Test in EventsManeuversComponent: ', () => {
     const event = {isInteracted: true, itemData: {id:'1',typeId: 'tipo', companyName: 'nombre', companyShortName: 'nombre corto',}}
     component.onChangeSelectElement(event,actionsTemporaryValidated);
     expect(actionsTemporaryValidated[0].elementId ).toEqual(event.itemData.id);
+  })
+
+  xit('clickedDelete', () => {
+    spyOn(sioAlertService,'alert').and.returnValue(Promise.resolve({value: true}));
+    spyOn(actionsTemporaryService,'deleteActionTemporary').and.returnValue(of(true));
+    component.clickedDelete(actionsTemporaryValidated.slice(),eventActionTemporaryMock.slice()[0]);
+    expect(actionsTemporaryService.deleteActionTemporary).toHaveBeenCalled();
   })
 })
