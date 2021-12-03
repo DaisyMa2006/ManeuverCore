@@ -205,7 +205,7 @@ export default class UtilsSecuences {
     }
   }
 
-  setDataRealtime(dataGrid, index: number, data: any) {   
+  setDataRealtime(dataGrid, index: number, data: any) {  
     dataGrid[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
     dataGrid[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
     dataGrid[index].consignmentImpact.recele = data.consignmentImpact.recele;
@@ -387,5 +387,16 @@ export default class UtilsSecuences {
       lowerDate = dataAfectations[0].scheduledStartDate;
     }
     return lowerDate != null ? lowerDate : this.utils.convertDate(date).slice(0, 10);
+  }
+
+  updateDataWhenLoadRecele(consignments: Array<any>, dataConsignments: Array<any>, realTimeResult, dateRealTime) {
+    if (realTimeResult === dateRealTime) {
+      consignments.forEach(consignment => {
+        let indexConsignment = dataConsignments.findIndex(itemConsingment => itemConsingment.id == consignment.id);
+        if(indexConsignment != -1) {
+          this.setDataRealtime(dataConsignments, indexConsignment, consignment);
+        }
+      });
+    }
   }
 }

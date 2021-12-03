@@ -43,6 +43,7 @@ import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { OpenAffectationsComponent } from 'src/app/components/modal-open-affectations/modal-open-affectations.component';
 
 import 'bootstrap';
+import { AffectationsViewComponent } from '@components/affectations-view/affectations-view.component';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -88,6 +89,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('multiselect')
   @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
+  @ViewChild('showAffectations') showAffectations: AffectationsViewComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';
@@ -248,6 +250,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   counterAddedList  : number = 0;
   enableRowPreAuthorization: boolean = true;
   isOneAffectation: boolean;
+  showAffectationsView: boolean = false;
+  tooltipShowView: string = "Vista: Afectaciones día";
 
 
   constructor(
@@ -299,6 +303,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.signalRService.broadCastListener('PanelExecutionEditGroupConsignment_' + this.dateRealTime, this.editConsigmentModeListener, this);
     // Tiempo real para cambios de estados de las maniobras y eliminación
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
+    //Tiempo real para ingreso de archivo recele
+    this.signalRService.broadCastListener('SetReceleImpact_' + this.dateRealTime, this.editReceleListener, this);
 
     this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
@@ -367,7 +373,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.pageSettings = { pageSizes: pageItems, pageSize: 100};
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.toolbarOptions = ['ExcelExport'];
-    this.filterSettings = { type: 'Excel' };
+    this.filterSettings = { type: 'Excel',  columns: [
+      { field: 'consignmentImpact.hasOperativeImpact', matchCase: false, operator: 'equal', predicate: '', value: "Si" }]};
+    // this.filterSettings = { type: 'Excel' };
     this.dragModal();
     this.validated = this.auth.objectPermissions();
     this.showGrid = this.auth.hasUserPermissions(environment.permissions.VER_GRID);//Valida si debe o no mostrar la grid y consulta de inicio
@@ -443,7 +451,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    * @param searchConsecutive
    */
   filterConsignments(searchConsecutive: any) {
-    this.grid.search(searchConsecutive);
+    if(!isNullOrUndefined(this.grid)) {
+      this.grid.search(searchConsecutive);
+    }
     localStorage.setItem('TempTextCons', searchConsecutive);
   }
   /**
@@ -451,7 +461,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    * @param event
    */
   cleanFilter() {
-    this.grid.search('c');
+    if(!isNullOrUndefined(this.grid)) { this.grid.search('c'); }
     this.search.text = '';
     localStorage.removeItem('TempTextCons');
   }
@@ -466,6 +476,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   editAffectationListener(editAffectationListener) {
     this.utilsSecuences.editAffectationListener(this.data, editAffectationListener);
+    this.showAffectations.affectationsView(this.data);
   }
 
   /**
@@ -475,6 +486,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   editConsigmentModeListener(consignmentSend) {
     this.utilsSecuences.editConsigmentModeListener(this.data, this.realTimeResult, this.dateRealTime, consignmentSend);
     this.data = [...this.data];
+    this.showAffectations.affectationsView(this.data);
   }
 
   /**
@@ -484,6 +496,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
     this.data = [...this.data];
+    this.showAffectations.affectationsView(this.data);
   }
   /**
    * trigger event real time in update
@@ -491,6 +504,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editConsigmentListener(consignmentSend) {
     this.utilsSecuences.editConsigmentListener(this.data, consignmentSend);
+    this.showAffectations.affectationsView(this.data);
+  }
+
+  editReceleListener(consignments) {
+    this.utilsSecuences.updateDataWhenLoadRecele(consignments, this.data, this.realTimeResult, this.dateRealTime);
+    this.data = [...this.data];
+    this.showAffectations.affectationsView(this.data);
   }
 
   callManeuverSecuence(timeSecuence: any) {
@@ -533,7 +553,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.filterByConsigments.ScheduledStartDate = this.date;
       this.filterByConsigments.ActualStatusIds = null;
       this.searchByConsignment();
-      this.grid.clearFiltering();
+      if(!isNullOrUndefined(this.grid)) { this.grid.clearFiltering(); }
     }
   }
 
@@ -1240,9 +1260,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           }       
           if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
         }
-        this.results = this.data.length;
+        this.results = this.showAffectationsView ? this.showAffectations.affectations.length : this.data.length;
         this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
         this.getReceleConsignmet();
+        this.showAffectations.affectationsView(this.data);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1261,11 +1282,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         this.utilsSecuences.calculateFlagPreAuthorization(this.data);
-        this.grid.searchSettings.key = '';
-        this.grid.clearFiltering();
-        this.results = this.data.length;
+        this.results = this.showAffectationsView ? this.showAffectations.affectations.length : this.data.length;
         this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
-        if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
+        if(!isNullOrUndefined(this.grid)) {
+          this.grid.searchSettings.key = '';
+          this.grid.clearFiltering();
+          if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
+        }
+        this.showAffectations.affectationsView(this.data);
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
@@ -1535,11 +1559,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.isReplicate = false;
   }
 
+  /* istanbul ignore next */
   exportQueryToExcel() {
-
     this.getDataToExcelExport(this.data)
       .then((dataExportObject: any) => {
-
         const wb = XLSX.utils.book_new();
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportObject.dataToExport);
 
@@ -1720,7 +1743,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             subscribe((result) => {
               if (!isNullOrUndefined(result) && result.ok) { 
-                this.searchConsignments();
+                // this.searchConsignments();
                 this.onFileRemove();
                 this.loadingScreenService.stopLoading();
                 let datemessage = moment(date).format('DD/MM/YYYY');
@@ -2077,7 +2100,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           this.utilsSecuences.asignationStructFlag(this.data);
           this.grid.searchSettings.key = '';
           this.grid.clearFiltering();
-          this.results = this.data.length;
+          this.results = this.showAffectationsView ? this.showAffectations.affectations.length : this.data.length;
           this.dateRealConsult = moment(this.date).format("YYYY/MM/DD");
           if (!isNullOrUndefined(this.grid.renderModule)) { this.grid.refresh() }
           this.counterAddedList = 0;
@@ -2094,5 +2117,27 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       
     });    
-  } 
+  }
+
+  definedShowComponent(){
+    this.showAffectations.affectations = [];
+    this.showAffectationsView = !this.showAffectationsView;
+    this.tooltipShowView = this.showAffectationsView ? "Vista: Consignaciones día" :"Vista: Afectaciones día";
+    this.showAffectations.showAffectationsView = this.showAffectationsView;
+    this.results = this.showAffectationsView ? this.showAffectations.affectationscopy.length : this.data.length;
+    setTimeout(() => {
+      if(this.showAffectationsView) {
+        this.showAffectations.grid.clearFiltering();
+        let stringsAffectations = this.showAffectations.affectationscopy.map(affectation => {
+          if(!isNullOrUndefined(environment.filtersAffectationsView.find(itemFilter => affectation.affectationName.includes(itemFilter)))) {
+            return affectation.affectationName;
+          }
+        });
+        this.showAffectations.grid.filterByColumn("affectationName", "notEqual", stringsAffectations, 'and', false, true, '', 'notEqual');
+        this.showAffectations.affectations = this.showAffectations.affectationscopy;
+        // this.showAffectations.grid.filterByColumn("affectationName", "notEqual", ["(EA) - DesenergizadaAterrizada", "(AP) - DesenergizadaAterrizada"], 'and', false, true, '', 'notEqual');
+        
+      }
+    }, 50);
+  }
 }

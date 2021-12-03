@@ -144,6 +144,7 @@ import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor'
 import { ConsignmentSummaryComponent } from './components/draganddrop/consignment-summary/consignment-summary.component';
 import { OpenAffectationsComponent } from './components/modal-open-affectations/modal-open-affectations.component';
 import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
+import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
 
 @NgModule({
   declarations: [
@@ -217,6 +218,7 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
     ConsignmentSummaryComponent,
     OpenAffectationsComponent,
     ManeuversListComponent,
+    AffectationsViewComponent,
   ],
   entryComponents: [
     MessageComponent

@@ -105,37 +105,42 @@
                 </div>
                 <div class="col-md-7 text-right">
                     <a (click)="continuousAfectation()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.OCULTAR_AFECTACIONES">
-                        <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
+                        *ngIf="validated.OCULTAR_AFECTACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
+                        <!-- <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" /> -->
+                        <em class="sio-icon ico-apertura-continua"></em>
                         Aperturas continuas
                     </a>
                     &nbsp;
                     <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.AGRUPAR_CONSIGNACIONES">
+                        *ngIf="validated.AGRUPAR_CONSIGNACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
                         Agrupar consignaciones
                     </a>
                     &nbsp;
                     <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
-                        *ngIf="validated.CARGAR_ARCHIVO_RECELE">
+                        *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
                         RECELE
                     </a>
                     &nbsp;
                     <a #upload (click)="classifyOperationalImpact()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.CARGAR_IMPACTO_OPERATIVO">
+                        *ngIf="validated.CARGAR_IMPACTO_OPERATIVO" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_ImpactoOperativo.png' | assetUrl" width="20" alt="" />
                         Impacto operativo
                     </a>
                     &nbsp; 
                     <a (click)="exportQueryToExcel()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.EXPORTAR_EXCEL">
+                        *ngIf="validated.EXPORTAR_EXCEL" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
                         Exportar Excel
                     </a>
+                    &nbsp;
+                    <ejs-tooltip [content]='tooltipShowView'>
+                        <em class='color-purple item-toolbar f-12 ponter' style="font-size: 10px; padding-top: 4px;" [ngClass]="!(showAffectationsView) ? 'sio-icon ico-visual-grid' : 'sio-icon ico-visual-cuadricula'" (click)="definedShowComponent()"></em>
+                    </ejs-tooltip>
                 </div>
             </div>
-            <div class="sio-grid-12">
+            <div class="sio-grid-12" *ngIf="!showAffectationsView">
                 <ejs-grid #grid [sortSettings]='sortOptions' [childGrid]='childGrid' [allowPaging]="true"
                     [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings"
                     [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
@@ -386,9 +391,9 @@
                                     <div class="row col-md-12 p-0 m-0">
                                         <div class="div-secuencias d-inline-flex sio-mt-10">
                                             <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
-                                            <!--    <ejs-tooltip *ngIf="i < 4">-->
+                                               <ejs-tooltip *ngIf="i < 4">
                                                     <ng-template #content>
-                                                        <div id="contentTooltip" class="toolbarContainer" *ngIf="i < 4">
+                                                        <div id="contentTooltip" class="toolbarContainer">
                                                             <p class="colorLetter">
                                                                 {{data.flows[i].consecutive}}
                                                                 ({{data.flows[i].flowStatusName}})<br>
@@ -403,10 +408,10 @@
                                                         (click)="redirectLinkManeuvers(data,flow)">
                                                         <span>M{{i+1}}</span>
                                                     </div>
-                                               <!--  </ejs-tooltip>-->
+                                                </ejs-tooltip>
                                             </div>
                                             <div class="my-auto" *ngIf="data.flows.length > 4">
-                                                <!-- <ejs-tooltip content="Detalle maniobras">-->
+                                                <ejs-tooltip content="Detalle maniobras">
                                                     <div class="create-container-div">
                                                         <div class="my-2 ml-1 pointer" data-toggle="modal"
                                                             data-target="#modalFlows"
@@ -415,17 +420,17 @@
                                                             </span>
                                                         </div>
                                                     </div>
-                                                 <!--</ejs-tooltip>-->
+                                                 </ejs-tooltip>
                                             </div>
                                             <div class="my-auto">
-                                                <!-- <ejs-tooltip content="Crear Maniobra">-->
+                                                <ejs-tooltip content="Crear Maniobra">
                                                     <div class="create-container-div" *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
                                                         <div class=" ml-1 pointer" (click)="saveManeuver(data)">
                                                             <em
                                                                 class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
                                                         </div>
                                                     </div>
-                                               <!--</ejs-tooltip>-->
+                                                </ejs-tooltip>
                                             </div>
                                         </div>
                                     </div>
@@ -433,7 +438,7 @@
                                 <ng-template #notEditManeuvers>
                                     <div class="row col-md-12 p-0 m-0">
                                         <div class="col-auto" *ngFor="let flow of data.flows; let i = index">
-                                            <!--<ejs-tooltip> -->
+                                            <ejs-tooltip>
                                                 <ng-template #content>
                                                     <div id="contentTooltip" class="toolbarContainer">
                                                         <p class="colorLetter">
@@ -448,7 +453,7 @@
                                                 <a>
                                                     <span class="{{data.flows[i].classColor}}">M{{i+1}} </span>
                                                 </a>
-                                          <!--  </ejs-tooltip> -->
+                                           </ejs-tooltip>
                                         </div>
                                         <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
                                             <div class="create-container-div">
@@ -476,6 +481,8 @@
                     </e-columns>
                 </ejs-grid>
             </div>
+            <affectations-view #showAffectations [date]="date" [validated]="validated" [dataGridReport]="dataGridReport" 
+                [consigmentsFilter]="consigmentsFilter" [tittleConsecutive]="tittleConsecutive"></affectations-view>
         </div>
     </div>
 </div>
