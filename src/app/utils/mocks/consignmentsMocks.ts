@@ -83,25 +83,25 @@ const consignmentsMocks: Array<any> = [
          "value": "Aprobada",
          "description": "Aprobada"
       },
-      "causeStatusChangeId": "RelAgente",
-      "causeRealStartDateChangeId": "RelAgente",
-      "causeRealEndDateChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2020-05-07T09:50:00",
       "statusChangeObservation": "hu",
       "causeStatusChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealStartDateChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealEndDateChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
          {
@@ -131,11 +131,11 @@ const consignmentsMocks: Array<any> = [
             "scheduledEndDate": "2013-09-17T17:00:00",
             "realStartDate": "2013-09-17T08:00:00",
             "realEndDate": null,
-            "causeRealStartDateChangeId": "Cau0163",
+            "causeRealStartDateChangeId": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
             "causeRealStartDateChange": {
-               "id": "Cau0163",
-               "value": "Cau0163",
-               "description": "Cau0163"
+               "id": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "value": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "description": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E"
             },
             "causeRealEndDateChangeId": null,
             "causeRealEndDateChange": {
@@ -181,11 +181,11 @@ const consignmentsMocks: Array<any> = [
             "scheduledEndDate": "2013-09-17T17:00:00",
             "realStartDate": "2013-09-17T08:00:00",
             "realEndDate": null,
-            "causeRealStartDateChangeId": "Cau0163",
+            "causeRealStartDateChangeId": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
             "causeRealStartDateChange": {
-               "id": "Cau0163",
-               "value": "Cau0163",
-               "description": "Cau0163"
+               "id": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "value": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "description": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E"
             },
             "causeRealEndDateChangeId": null,
             "causeRealEndDateChange": {
@@ -311,15 +311,15 @@ export const consignmentsGroupListMocks: Array<any> = [
          "value": "EnEjecucion",
          "description": "EnEjecucion"
       },
-      "causeStatusChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2021-03-10T00:36:00",
       "updateDate": "2021-03-10T00:36:00",
       "updateRealDate": null,
       "statusChangeObservation": null,
       "causeStatusChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
          {
@@ -516,15 +516,15 @@ export const consignmentsGroupListMocks: Array<any> = [
          "value": "EnEjecucion",
          "description": "EnEjecucion"
       },
-      "causeStatusChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2021-03-06T00:10:00",
       "updateDate": "2021-03-06T00:10:00",
       "updateRealDate": null,
       "statusChangeObservation": null,
       "causeStatusChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
          {

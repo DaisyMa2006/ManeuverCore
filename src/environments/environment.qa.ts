@@ -531,8 +531,8 @@ export const environment = {
     restablecimiento: 'D7ACE845-4D6C-4631-B759-80446A29643F'
   },
 
-  defaultCauseConsingment: 'RelAgente',
-  defaultCauseAffectation: 'Cau0163',
+  defaultCauseConsingment: 'F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3',
+  defaultCauseAffectation: 'EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
