@@ -1559,11 +1559,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.isReplicate = false;
   }
 
+  /* istanbul ignore next */
   exportQueryToExcel() {
-
     this.getDataToExcelExport(this.data)
       .then((dataExportObject: any) => {
-
         const wb = XLSX.utils.book_new();
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportObject.dataToExport);
 
