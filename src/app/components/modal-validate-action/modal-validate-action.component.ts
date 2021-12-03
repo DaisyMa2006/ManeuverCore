@@ -19,7 +19,7 @@ export class ModalValidateActionComponent implements OnInit {
   pageSettings: any;
   formatoptions: Object;
 
-  messageModal = 'No es posible editar las siguientes acciones debido a que se encuentran asociadas a afectaciones:';
+  messageModal = 'No es posible editar o eliminar las siguientes acciones debido a que se encuentran asociadas a afectaciones:';
   titleModal = 'Editar o eliminar acción';
   animationSettingsModalAddOpening = { effect: 'None' };
   showCloseIconModalAddOpening = true;

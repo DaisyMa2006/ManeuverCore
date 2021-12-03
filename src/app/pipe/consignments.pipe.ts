@@ -109,12 +109,9 @@ export class removeAccentPipe implements PipeTransform {
       let systemDate = this.utils.convertDateToAAAAMMDDHHmm();
       let dateAction = this.utils.convertDateToAAAAMMDDHHmm(item);
       if (!item) {return item;}
-      let time = item.slice(11,);
-      // time = time >= '00:00:00' && time < '10:00:00' ? time.slice(1,) : time;
-      time = time >= '00:00:00' && time < '10:00:00' ? time.slice(1,) + ' AM' : time >= '10:00:00' && time < '12:00:00' ? time + ' AM' : time >= '12:00:00' && time < '13:00:00' ? time + ' M' : time + ' PM';
+      let time = item.slice(11,).slice(0,5);
       time = systemDate.slice(0,10) > dateAction.slice(0,10) ? time + ' D-' : systemDate.slice(0,10) < dateAction.slice(0,10) ? time + ' D+' : time;
-      return time
-      // return this.utils.convertDateddMMyyyy(item)
+      return time;
     }
   }
   

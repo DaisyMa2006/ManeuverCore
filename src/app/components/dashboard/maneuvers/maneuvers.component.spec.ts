@@ -104,6 +104,7 @@ describe('ManeuversComponent', () => {
     serviceSignal.broadCastListener = function (any, callback, component) {
       callback(component.flowsForDay);
     }
+    component.maneuversList = jasmine.createSpyObj('ManeuversListComponent', ['ngOnInit']);
     let flowsMock = dashboardMocks.loadFlowMock();
     let flowForMethodRealTime = {"flow": flowsMock[2]};
     component.flowsForDay = flowsMock.slice(0,2);
@@ -116,6 +117,7 @@ describe('ManeuversComponent', () => {
     serviceSignal.broadCastListener = function (any, callback, component) {
       callback(component.flowsForDay);
     }
+    component.maneuversList = jasmine.createSpyObj('ManeuversListComponent', ['ngOnInit']);
     let flowsMock = dashboardMocks.loadFlowMock();
     let flowForMethodRealTime = {"flow": flowsMock[3]};
     component.flowsForDay = flowsMock.slice(0,2);
@@ -126,10 +128,11 @@ describe('ManeuversComponent', () => {
 
   it('should update data of flow with realtime', () => {
     let recomendations = {data : _receleDashboardMock.loadReceleRecomendationsPiMock().slice()};
+    component.maneuversList = jasmine.createSpyObj('ManeuversListComponent', ['ngOnInit']);
     let flowsMock = dashboardMocks.loadFlowMock();
-    component.flowsForDayView = flowsMock.slice(0,3);
+    component.flowsForDay = flowsMock.slice(0,3);
     component.recomendationsPiModeListener(recomendations);
-    expect(!isNullOrUndefined(component.flowsForDayView.find(x => x.receleError == true))).toEqual(true);
+    expect(!isNullOrUndefined(component.flowsForDay.find(x => x.receleError == true))).toEqual(true);
   });
 
 });
