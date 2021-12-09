@@ -54,7 +54,7 @@ class DateTimeServiceEventHub {
   }
 }
 
-describe('ManeuversComponent', () => {
+fdescribe('ManeuversComponent', () => {
   let component: ManeuversComponent;
   let fixture: ComponentFixture<ManeuversComponent>;
   let dataConsignamet = new maneuversMocksService();
@@ -383,6 +383,7 @@ describe('ManeuversComponent', () => {
   it('Should call maneuverService', () => {
     spyOn(auth, 'hasUserPermissions').and.returnValue(true)
     spyOn(component, 'searchConsignments');
+    component.TempFilter = () => {};
     component.ngOnInit();
     expect(component.searchConsignments).toHaveBeenCalled();
   })
@@ -1345,6 +1346,8 @@ describe('ManeuversComponent', () => {
     component.grid = childComponent;
     component.grid['searchSettings'] = { key: '' };
     component.TempFilter = () => { }
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => {};
     component.utilsSecuences = new UtilsSecuences();
     component.utilsSecuences.maneuverSecuence = () => { }
     component.utilsSecuences.listSecuences = () => true
@@ -1362,7 +1365,7 @@ describe('ManeuversComponent', () => {
   it('Should test searchConsignments catch', () => {
     component.TempFilter = () => { }
     component.utilsSecuences.maneuverSecuence = () => { }
-    spyOn(maneuversService, 'get').and.returnValue(Promise.reject({status: 500}));
+    spyOn(maneuversService, 'get').and.returnValue(Promise.reject({status: 400}));
     component.searchConsignments();
     expect(maneuversService.get).toHaveBeenCalled();
   })

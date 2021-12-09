@@ -439,7 +439,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             if (this.actions[event.index - 1] !== undefined) {
               const changedAction = this.actions.find(item => item.id == event.id);
               const changedUpperAction = [...this.actions].reverse().find(item => item.index < event.index && item.index !== -1);
-              this.valueChangeScheduledDateBefore(changedUpperAction, changedAction);
+              if (!isNullOrUndefined(changedUpperAction)) { this.valueChangeScheduledDateBefore(changedUpperAction, changedAction); }
             }
 
             if (isNullOrUndefined(this.updateAdditionalFields)) {
@@ -469,7 +469,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeScheduledStartDate(actions: Array<ActionsModel>) {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       this.removeErrors();
       this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
       this.actionsServiceEvent.onchangeValidateTransitions.subscribe({
@@ -516,7 +516,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       if (i > 0) {
         let actionsReverse = this.actions.map(actionItem => actionItem).reverse();
         const upperActiveAction = actionsReverse.find(item => item.index < this.actions[i].index && item.index != -1);
-        if (upperActiveAction) {
+        if (!isNullOrUndefined(upperActiveAction)) {
           this.valueChangeScheduledDateBefore(upperActiveAction, action);
         }
       }
@@ -1531,11 +1531,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       let actionsReverse = this.actions.map(i => i).reverse();
       const changedUpperAction = actionsReverse.find(item => item.index < this.actions[index].index && item.index !== -1);
       const changedLowerAction = this.actions.find(item => item.index > this.actions[index].index && item.index !== -1);
-      if (changedUpperAction) {
+      if (!isNullOrUndefined(changedUpperAction)) {
         this.valueChangeScheduledDateBefore(changedUpperAction, this.actions[index]);
       }
 
-      if (changedLowerAction) {
+      if (!isNullOrUndefined(changedLowerAction)) {
         this.valueChangeScheduledDateBefore(this.actions[index], changedLowerAction);
       }
     }
