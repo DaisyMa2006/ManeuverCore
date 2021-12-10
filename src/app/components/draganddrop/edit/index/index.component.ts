@@ -1922,10 +1922,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.cneZoneService.filterZones(filtersExcludedZones)
       .then((data) => {
         if (this.typePanel != "typicalsFlows") {
-          // action.cneZone = data.length > 0; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
+          action.cneZone = data.length > 0;
           this.updateFieldsService(action, false);
         } else {
-          // action.cneZone = data.length > 0; //aqui es donde se debe hacer la actualizacion con lo que retorne el servicio
+          action.cneZone = data.length > 0;
           let actionIndex = this.actions.findIndex(itemAction => itemAction.id == action.id);
           this.actions[actionIndex] = action;
           this.changeActions.emit(this.actions);
