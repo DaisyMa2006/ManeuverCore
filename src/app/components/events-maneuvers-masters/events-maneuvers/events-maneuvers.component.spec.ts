@@ -63,6 +63,11 @@ describe('Test in EventsManeuversComponent: ', () => {
         return resolve("ok");
       });
     }
+    index(): Promise<any> {
+      return new Promise((resolve) => {
+        return resolve("ok");
+      });
+    }
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -402,8 +407,8 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
 
-  xit('Should test getAllElements', () => {
-    spyOn(elementControllerService ,'index').and.returnValue(Promise.resolve(elementsMock.loadElementsIndexDbMock()))
+  it('Should test getAllElements', () => {
+    spyOn(elementControllerService ,'index').and.returnValue(Promise.resolve([elementsMock.loadElementsIndexDbMock()]))
     component.getAllElements();
     expect(elementControllerService.index).toHaveBeenCalled();
   })
@@ -490,12 +495,51 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.messageSio).toBeTruthy();
   });
 
+  it('should test event delete events', () => {
+    let args;
+    args = {item:{
+      id:'btnDeleteEvents'
+    }}
+    let eventsMock = dataServiceEvents.loadMock().slice();
+    eventsMock[0].flows[0].flowStatusId = environment.inaction;
+    spyOn(sioAlertService,'alert').and.returnValue(Promise.resolve({value: true}));
+    component.grid = jasmine.createSpyObj('GridComponent', ['getSelectedRecords', 'clearSelection']);
+    component.grid.getSelectedRecords = () => { return eventsMock}
+    component.grid.clearSelection = () => {}
+    component.clickHandler(args);
+    expect(sioAlertService.alert).toHaveBeenCalled();
+  });
+
   it('Should call onModalClosed', () => {
     const childComponent = jasmine.createSpyObj('grid', ['clearSelection']);
     component.grid = childComponent;
     component.onModalClosed(true)
     expect(component.grid.clearSelection).toHaveBeenCalled()
   })
+
+  it('should test method peticionDateEvent when the service return for the then', () => {
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve([{id:"1"}]))
+    component.peticionDateEvent();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('should test method peticionDateEvent when the service return for the catch', () => {
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({status: 400}))
+    component.peticionDateEvent();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('should test method peticionEditDateEvent when the service return for the then', () => {
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{id:"1"}]))
+    component.peticionEditDateEvent();
+    expect(eventsService.updateEvent).toHaveBeenCalled();
+  });
+
+  it('should test method peticionEditDateEvent when the service return for the catch', () => {
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.reject({status: 400}))
+    component.peticionEditDateEvent();
+    expect(eventsService.updateEvent).toHaveBeenCalled();
+  });
 
   it('Should filter events By date', () => {
     const event = "2020-12-01T05:00:00.000Z";

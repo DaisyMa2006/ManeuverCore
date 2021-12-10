@@ -22,4 +22,15 @@ describe('MessageComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should close alert', () => {
+    component.data = {
+      message: '',
+      class: '',
+      visibility: false
+    };
+    spyOn(component.dataChange, 'emit');
+    component.closeAlert();
+    expect(component.dataChange.emit).toHaveBeenCalled();
+  });
 });
