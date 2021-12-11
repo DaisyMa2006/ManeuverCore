@@ -305,6 +305,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
     //Tiempo real para ingreso de archivo recele
     this.signalRService.broadCastListener('SetReceleImpact_' + this.dateRealTime, this.editReceleListener, this);
+    //Tiempo real para proxima ejecución
+    this.signalRService.broadCastListener('UpdatedConsigment', this.editConsigmentByFlowListener, this);
 
     this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
@@ -511,6 +513,30 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.utilsSecuences.updateDataWhenLoadRecele(consignments, this.data, this.realTimeResult, this.dateRealTime);
     this.data = [...this.data];
     this.showAffectations.affectationsView(this.data);
+  }
+
+  editConsigmentByFlowListener(consignment){
+    let indexConsiment = this.data.findIndex(itemConsigment => itemConsigment.id == consignment.id);
+    if(indexConsiment != -1){
+
+      let filterConsigment: ConsignmentFilterModel = new ConsignmentFilterModel();
+      filterConsigment.Consecutive = consignment.id;
+      filterConsigment.ActualStatusIds = [];
+      filterConsigment.ScheduledStartDate = this.date;
+      filterConsigment.ActualStatusIds = null;
+
+      this.maneuversService.get(filterConsigment)
+      .then((resposeData) => {        
+        let responseIndex = resposeData.findIndex(itemConsigment => itemConsigment.id == consignment.id); 
+        this.data[indexConsiment].nextManueverTime = resposeData[responseIndex].nextManueverTime;
+        this.data[indexConsiment].redColorNextManueverTime =  resposeData[responseIndex].redColorNextManueverTime;
+        this.data = [...this.data];
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    }
   }
 
   callManeuverSecuence(timeSecuence: any) {
