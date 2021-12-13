@@ -386,7 +386,7 @@
                             </ng-template>
                         </e-column>
 
-                        <e-column field='nextManueverTime' headerText='Próx. Maniobra' [visible]="false" [filter]='filter' width='90'>
+                        <e-column field='nextManueverTime' headerText='Próx. Maniobra' [visible]="false" [filter]='filter' width='130'>
                             <ng-template #template let-data>
                                 <span [ngClass]="data.redColorNextManueverTime ? 'sio-red-nextExcecution' : ''">
                                     {{data.nextManueverTime | ddMMyyyy}}
