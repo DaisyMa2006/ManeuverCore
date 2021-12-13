@@ -228,38 +228,38 @@ describe('CloneManeuverComponent', () => {
     expect(flowService.getFlowById).toHaveBeenCalled();
   });
 
-  // it('should save maneuver', () => {
-  //   component.validated = ['USUARIO_CND'];
-  //   spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(true));
-  //   component.dataCompleteForClone = [{}];
-  //   component.saveManeuver({});
-  //   expect(flowService.saveFlow).toHaveBeenCalled();
-  // });
+  it('should save maneuver', () => {
+    component.validated = ['USUARIO_CND'];
+    spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(true));
+    component.dataCompleteForClone = [{}];
+    component.saveManeuver({});
+    expect(flowService.saveFlow).toHaveBeenCalled();
+  });
 
-  // it('should not save maneuver', () => {
-  //   component.validated = ['USUARIO_CND'];
-  //   spyOn(flowService, 'saveFlow').and.returnValue(Promise.reject({status: 500}));
-  //   component.saveManeuver({});
-  //   expect(flowService.saveFlow).toHaveBeenCalled();
-  // });
+  it('should not save maneuver', () => {
+    component.validated = ['USUARIO_CND'];
+    spyOn(flowService, 'saveFlow').and.returnValue(Promise.reject({status: 500}));
+    component.saveManeuver({});
+    expect(flowService.saveFlow).toHaveBeenCalled();
+  });
 
-  // it('should test showErrorValidateTransitions method', () => {
-  //   component.actionValidatedError = {
-  //     errorData: {
-  //       routerLink: {name: 'Prueba'}, 
-  //       scheduledDate: '12/31/2021 14:37', 
-  //       instruction: '12/31/2021 15:37',
-  //       ocurrence: '12/31/2021 15:37',
-  //       transition: 'Abrir',
-  //       status: 'EnEjecución'
-  //     }
-  //   }
-  //   let flowToCloneComplete = {startDate: '12/31/2021 15:37'}
-  //   spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({}));
-  //   component.actionsServiceEventSuscription = jasmine.createSpyObj('Subscription', ['unsubscribe']);
-  //   component.showErrorValidateTransitions(flowToCloneComplete, 'M0001524')
-  //   expect(sioAlertService.alert).toHaveBeenCalled();
-  // });
+  it('should test showErrorValidateTransitions method', () => {
+    component.actionValidatedError = {
+      errorData: {
+        routerLink: {name: 'Prueba'}, 
+        scheduledDate: '12/31/2021 14:37', 
+        instruction: '12/31/2021 15:37',
+        ocurrence: '12/31/2021 15:37',
+        transition: 'Abrir',
+        status: 'EnEjecución'
+      }
+    }
+    let flowToCloneComplete = {startDate: '12/31/2021 15:37'}
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({}));
+    component.actionsServiceEventSuscription = jasmine.createSpyObj('Subscription', ['unsubscribe']);
+    component.showErrorValidateTransitions(flowToCloneComplete, 'M0001524')
+    expect(sioAlertService.alert).toHaveBeenCalled();
+  });
 
   it('should getPageRoute when origin panel is environment.actionOriginPanelIdConsignments', () => {
     let actionError = {action: historicalActionsMock.slice()[0]}

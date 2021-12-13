@@ -69,7 +69,6 @@ describe('TypicalFlowsComponent', () => {
     typicalFlowService = TestBed.get(TypicalFlowService);
     sioAlertService = TestBed.get(SioAlertService);
     spyOn(typicalFlowService, 'getTypicalFlowByElementId').and.returnValue(Promise.resolve(dataTypicalFlowMock));
-    spyOn(typicalFlowService, 'saveTypicalFlow').and.returnValue(Promise.resolve(dataTypicalFlowMock));
     typeValuesService = TestBed.get(TypeValuesService);
     spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve(getByTypeMock));
     const viewGridElements = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
@@ -101,6 +100,8 @@ describe('TypicalFlowsComponent', () => {
   });
 
   it('load saveFlowTypical', () => {
+    spyOn(typicalFlowService, 'saveTypicalFlow').and.returnValue(Promise.resolve(dataTypicalFlowMock.slice()[0]));
+    component.redirectLink = () => {};
     component.saveManeuver(saveTypicalFlowMock);
     expect(component.typicalFlowService.saveTypicalFlow).toHaveBeenCalled();
   });
