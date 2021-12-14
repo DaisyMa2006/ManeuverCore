@@ -60,7 +60,7 @@
     </div>
     <div class="col-md-1-special paddingCheck" [ngClass]="action.deleted ? 'deleted' : ''">
         <span class="fontSizeButton" (click)="selectOrDeselectAction($event)"
-            [ngClass]="action.selected ? 'fa color-purple fa-check-square-o' : 'fa color-purple fa-square-o'"></span>
+            [ngClass]="action.selected ? 'sio-icon ico-checked color-purple' : 'sio-icon ico-check color-purple'"></span>
     </div>
     <div class="col-md-1"
         [ngClass]="(blockComponent || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">

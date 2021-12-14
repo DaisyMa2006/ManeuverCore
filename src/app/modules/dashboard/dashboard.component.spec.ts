@@ -55,6 +55,17 @@ describe('DashboardComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should test callManeuversAndActions method', () => {
+    component.maneuversDashboardComponent = jasmine.createSpyObj('maneuversDashboardComponent', ['getFlowsForDay']);
+    component.maneuversDashboardComponent.getFlowsForDay = () => {};
+    component.actionsDashboardComponent = jasmine.createSpyObj('actionsDashboardComponent', ['realTimeActionsByMinute']);
+    component.actionsDashboardComponent.realTimeActionsByMinute = () => {};
+    component.receleDashboardComponent = jasmine.createSpyObj('receleDashboardComponent', ['getReceleForCurrentDay']);
+    component.receleDashboardComponent.getReceleForCurrentDay = () => {};
+    component.callManeuversAndActions('12/10/2021 00:00:00');
+    expect(component).toBeTruthy();
+  });
+
   it('collapseBody card maneuvers in dashboard', () => {
     component.maneuversCollapsed = false;
     component.collapseBody('maneuvers');
@@ -78,5 +89,10 @@ describe('DashboardComponent', () => {
     component.flowsForDay = dashboardMocks.loadFlowMock();
     component.click(argsMethod);
     expect(component.flowsForDayView.length).toBeGreaterThan(0);
+  });
+
+  it('should define show component', () => {
+    component.definedShowComponent(false);
+    expect(component.showListView).toBeFalsy();
   });
 });

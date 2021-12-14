@@ -385,6 +385,16 @@
                                 </ng-template>
                             </ng-template>
                         </e-column>
+
+                        <e-column field='nextManueverTime' headerText='Próx. Maniobra' [visible]="false" [filter]='filter' width='130'>
+                            <ng-template #template let-data>
+                                <span [ngClass]="data.redColorNextManueverTime ? 'sio-red-nextExcecution' : ''">
+                                    {{data.nextManueverTime | ddMMyyyy}}
+                                </span>
+                            </ng-template>                            
+                        </e-column>
+
+                        
                         <e-column field='flowStatusField' headerText='Secuencia' [filter]='filter' width='160'>
                             <ng-template #template let-data>
                                 <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">

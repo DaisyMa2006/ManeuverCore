@@ -190,11 +190,15 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
     this.typicalFlowService.saveTypicalFlow(this.typicalFlowSave)
       .then((flow) => {
-        this.router.navigate(['/maniobras/typicalsFlows/' + data.typicalFlowTypeId + '/' + flow.id + '/' + data.elementId]);
+        this.redirectLink(data, flow);
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  redirectLink(data, flow) {
+    this.router.navigate(['/maniobras/typicalsFlows/' + data.typicalFlowTypeId + '/' + flow.id + '/' + data.elementId]);
   }
 
   userMessages(type, message) {
