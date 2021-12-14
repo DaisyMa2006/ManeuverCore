@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row" [ngClass]="stylefile ? 'styleFilecss' : stylefileValidated ? 'styleFilValidatedecss' : ''">
     <div class="col-index" [ngClass]="action.deleted ? 'deleted' : ''">
         <draggable-error-edit [action]="action" [typePanel]="typePanel"></draggable-error-edit>
     </div>
