@@ -44,25 +44,25 @@ const dataConsignamentMock: Array<any> = [
          "value": "EnEjecucion",
          "description": "EnEjecucion"
       },
-      "causeStatusChangeId": "RelAgente",
-      "causeRealStartDateChangeId": "RelAgente",
-      "causeRealEndDateChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2020-05-08T19:23:00",
       "statusChangeObservation": null,
       "causeStatusChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealStartDateChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealEndDateChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
          {
@@ -92,11 +92,11 @@ const dataConsignamentMock: Array<any> = [
             "scheduledEndDate": "2020-05-13T05:00:00",
             "realStartDate": "2020-05-13T00:02:00",
             "realEndDate": null,
-            "causeRealStartDateChangeId": "RelAgente",
+            "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
             "causeRealStartDateChange": {
-               "id": "RelAgente",
-               "value": "RelAgente",
-               "description": "RelAgente"
+               "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+               "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+               "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
             },
             "causeRealEndDateChangeId": null,
             "causeRealEndDateChange": {
@@ -348,25 +348,25 @@ const dataConsignamentMock: Array<any> = [
         "value": "EnEjecucion",
         "description": "EnEjecucion"
       },
-      "causeStatusChangeId": "RelAgente",
-      "causeRealStartDateChangeId": "RelAgente",
-      "causeRealEndDateChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2020-07-08T16:25:15",
       "statusChangeObservation": "",
       "causeStatusChange": {
-        "id": "RelAgente",
-        "value": "RelAgente",
-        "description": "RelAgente"
+        "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+        "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+        "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealStartDateChange": {
-        "id": "RelAgente",
-        "value": "RelAgente",
-        "description": "RelAgente"
+        "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+        "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+        "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealEndDateChange": {
-        "id": "RelAgente",
-        "value": "RelAgente",
-        "description": "RelAgente"
+        "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+        "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+        "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
         {
@@ -396,11 +396,11 @@ const dataConsignamentMock: Array<any> = [
           "scheduledEndDate": "2020-03-27T17:30:00",
           "realStartDate": "2020-03-15T07:00:00",
           "realEndDate": null,
-          "causeRealStartDateChangeId": "RelAgente",
+          "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
           "causeRealStartDateChange": {
-            "id": "RelAgente",
-            "value": "RelAgente",
-            "description": "RelAgente"
+            "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
           },
           "causeRealEndDateChangeId": null,
           "causeRealEndDateChange": {
@@ -841,25 +841,25 @@ const dataMockEditListener =
             "value": "EnEjecucion",
             "description": "EnEjecucion"
          },
-         "causeStatusChangeId": "RelAgente",
-         "causeRealStartDateChangeId": "RelAgente",
-         "causeRealEndDateChangeId": "RelAgente",
+         "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
          "statusChangeDate": "2020-05-08T19:23:00",
          "statusChangeObservation": null,
          "causeStatusChange": {
-            "id": "RelAgente",
-            "value": "RelAgente",
-            "description": "RelAgente"
+            "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "causeRealStartDateChange": {
-            "id": "RelAgente",
-            "value": "RelAgente",
-            "description": "RelAgente"
+            "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "causeRealEndDateChange": {
-            "id": "RelAgente",
-            "value": "RelAgente",
-            "description": "RelAgente"
+            "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "affectations": [
             {
@@ -889,11 +889,11 @@ const dataMockEditListener =
                "scheduledEndDate": "2020-05-13T05:00:00",
                "realStartDate": "2020-05-13T00:02:00",
                "realEndDate": null,
-               "causeRealStartDateChangeId": "RelAgente",
+               "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
                "causeRealStartDateChange": {
-                  "id": "RelAgente",
-                  "value": "RelAgente",
-                  "description": "RelAgente"
+                  "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+                  "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+                  "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
                },
                "causeRealEndDateChangeId": null,
                "causeRealEndDateChange": {
@@ -1146,25 +1146,25 @@ const dataMockEditListener =
             "value": "EnEjecucion",
             "description": "EnEjecucion"
          },
-         "causeStatusChangeId": "RelAgente",
-         "causeRealStartDateChangeId": "RelAgente",
-         "causeRealEndDateChangeId": "RelAgente",
+         "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
          "statusChangeDate": "2020-05-08T19:23:00",
          "statusChangeObservation": null,
          "causeStatusChange": {
-            "id": "RelAgente",
-            "value": "RelAgente",
-            "description": "RelAgente"
+            "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "causeRealStartDateChange": {
-            "id": "RelAgente",
-            "value": "RelAgente",
-            "description": "RelAgente"
+            "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "causeRealEndDateChange": {
-            "id": "RelAgente",
-            "value": "RelAgente",
-            "description": "RelAgente"
+            "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+            "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "affectations": [
             {
@@ -1194,11 +1194,11 @@ const dataMockEditListener =
                "scheduledEndDate": "2020-05-13T05:00:00",
                "realStartDate": "2020-05-13T00:02:00",
                "realEndDate": null,
-               "causeRealStartDateChangeId": "RelAgente",
+               "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
                "causeRealStartDateChange": {
-                  "id": "RelAgente",
-                  "value": "RelAgente",
-                  "description": "RelAgente"
+                  "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+                  "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+                  "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
                },
                "causeRealEndDateChangeId": null,
                "causeRealEndDateChange": {
@@ -1453,25 +1453,25 @@ const dataMockEditListener =
            "value": "EnEjecucion",
            "description": "EnEjecucion"
          },
-         "causeStatusChangeId": "RelAgente",
-         "causeRealStartDateChangeId": "RelAgente",
-         "causeRealEndDateChangeId": "RelAgente",
+         "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
          "statusChangeDate": "2020-07-08T16:25:15",
          "statusChangeObservation": "",
          "causeStatusChange": {
-           "id": "RelAgente",
-           "value": "RelAgente",
-           "description": "RelAgente"
+           "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+           "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+           "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "causeRealStartDateChange": {
-           "id": "RelAgente",
-           "value": "RelAgente",
-           "description": "RelAgente"
+           "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+           "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+           "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "causeRealEndDateChange": {
-           "id": "RelAgente",
-           "value": "RelAgente",
-           "description": "RelAgente"
+           "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+           "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+           "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
          },
          "affectations": [
            {
@@ -1501,11 +1501,11 @@ const dataMockEditListener =
              "scheduledEndDate": "2020-03-27T17:30:00",
              "realStartDate": "2020-03-15T07:00:00",
              "realEndDate": null,
-             "causeRealStartDateChangeId": "RelAgente",
+             "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
              "causeRealStartDateChange": {
-               "id": "RelAgente",
-               "value": "RelAgente",
-               "description": "RelAgente"
+               "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+               "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+               "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
              },
              "causeRealEndDateChangeId": null,
              "causeRealEndDateChange": {
@@ -1944,25 +1944,25 @@ const dataConsignacionValidate = {
      "value": "EnEjecucion",
      "description": "EnEjecucion"
    },
-   "causeStatusChangeId": "RelAgente",
-   "causeRealStartDateChangeId": "RelAgente",
-   "causeRealEndDateChangeId": "RelAgente",
+   "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+   "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+   "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
    "statusChangeDate": "2020-07-08T16:25:15",
    "statusChangeObservation": "",
    "causeStatusChange": {
-     "id": "RelAgente",
-     "value": "RelAgente",
-     "description": "RelAgente"
+     "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+     "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+     "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
    },
    "causeRealStartDateChange": {
-     "id": "RelAgente",
-     "value": "RelAgente",
-     "description": "RelAgente"
+     "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+     "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+     "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
    },
    "causeRealEndDateChange": {
-     "id": "RelAgente",
-     "value": "RelAgente",
-     "description": "RelAgente"
+     "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+     "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+     "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
    },
    "affectations": [
      {
@@ -1992,11 +1992,11 @@ const dataConsignacionValidate = {
        "scheduledEndDate": "2020-03-27T17:30:00",
        "realStartDate": "2020-03-15T07:00:00",
        "realEndDate": null,
-       "causeRealStartDateChangeId": "RelAgente",
+       "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
        "causeRealStartDateChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
        },
        "causeRealEndDateChangeId": null,
        "causeRealEndDateChange": {

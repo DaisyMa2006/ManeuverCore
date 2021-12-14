@@ -531,8 +531,8 @@ export const environment = {
     restablecimiento: 'D7ACE845-4D6C-4631-B759-80446A29643F'
   },
 
-  defaultCauseConsingment: 'RelAgente',
-  defaultCauseAffectation: 'Cau0163',
+  defaultCauseConsingment: 'F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3',
+  defaultCauseAffectation: 'EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
@@ -577,6 +577,14 @@ export const environment = {
     {id:'e1899840-00b9-43e0-b2b1-4940ceb48a40', value:'Reporte tensión', description:'Reporte tensión'}
   ],
 
+  statusEvent: [
+    {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
+    {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
+    {id:'856f1c06-97ab-4379-82a0-3548aefc0516', value:'Reporte DNA', description:'Reporte DNA'},
+    {id:'d6aaa7ed-948f-4c77-b7ad-142bdbab2e02', value:'Reporte frecuencias', description:'Reporte frecuencias'},
+    {id:'e1899840-00b9-43e0-b2b1-4940ceb48a40', value:'Reporte tensión', description:'Reporte tensión'}
+  ],
+  
   typesNewEvent: [
     {id:'cbd7008e-f86f-47fb-94ce-aa086b3b7f1e', value:'Evento red de transporte', description:'Evento red de transporte'},
     {id:'4d66f919-f674-40c8-acc7-3073330f8179', value:'Maniobra operativa', description:'Maniobra operativa'},
@@ -801,5 +809,7 @@ export const environment = {
     preAuthorizationAll: 'Todas',
     preAuthorizationSome: 'Algunas',
     preAuthorizationNeither: 'Ninguna'
-  }
+  },
+
+  filtersAffectationsView: ["(RD)", "(SpVision)", "(TDC)"]
 };
