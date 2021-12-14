@@ -3,6 +3,16 @@
     opacity: 0.8; 
 }
 
+.styleFilecss{
+    background-color: #F1F3F5;    
+}
+
+.styleFilValidatedecss{
+    background-color: #ECE5F5;   
+    border-style: ridge;
+    border-color: #5417A2 
+}
+
 .deleted{
     opacity: 0.2;
     pointer-events: none;
