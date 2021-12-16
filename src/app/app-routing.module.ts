@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
-import { EventsManeuversComponent } from './components/events-maneuvers-masters/events-maneuvers/events-maneuvers.component';
 import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
 import { APP_BASE_HREF } from '@angular/common';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
@@ -9,20 +8,24 @@ import { ConsignmentReportComponent } from './components/consignment-report/cons
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
 import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuvers-edit.component';
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
+import { SioManeuRoutes } from './const/routes.const';
+
+const mf = "maniobras/";
 
 const routes: Routes = [
-  { path: 'maniobras/tablero-control-ejecuciones', component: ManeuversComponent },
-  { path: 'maniobras/tablero-control-ejecuciones/:consigmentId', component: ManeuversComponent },
-  { path: 'maniobras/eventos', component: EventsPanelComponent },
-  // { path: 'maniobras/eventos', component: EventsManeuversComponent },
-  { path: 'maniobras/:panel/:id', component: ManeuversEditComponent },
-  { path: 'maniobras/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maniobras/:panel/:dashboard/:id', component: ManeuversEditComponent },
-  { path: 'maniobras/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maniobras/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
-  { path: 'maniobras/tipicas', component: TypicalFlowsComponent }, // TODO: Validar por que se debe borrar
-  { path: 'maniobras/dashboard', component: DashboardComponent },
-  { path: 'maniobras/detalle-consignaciones', component: ConsignmentReportComponent },
+  { path: mf + SioManeuRoutes.tableroControl.url, component: ManeuversComponent },
+  { path: mf + SioManeuRoutes.tableroControl.url + '/:consigmentId', component: ManeuversComponent },
+  { path: mf + SioManeuRoutes.eventos.url, component: EventsPanelComponent },
+
+  { path: mf + ':panel/:id', component: ManeuversEditComponent },
+  { path: mf + ':panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: mf + ':panel/:dashboard/:id', component: ManeuversEditComponent },
+  { path: mf + ':panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: mf + ':panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
+
+  { path: mf + SioManeuRoutes.tipicas.url, component: TypicalFlowsComponent }, // TODO: Validar por que se debe borrar
+  { path: mf + SioManeuRoutes.dashboard.url, component: DashboardComponent },
+  { path: mf + SioManeuRoutes.detalleConsignacion.url, component: ConsignmentReportComponent },
   { path: '**', component: EmptyRouteComponent }
 ];
 
