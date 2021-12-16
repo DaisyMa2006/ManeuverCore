@@ -16,7 +16,7 @@ import { EventsService } from 'src/app/api/services/sio/events.service';
 import { EventsManeuversComponent } from './events-maneuvers.component';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
-import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventACtionTemporaryMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
+import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventActionTemporaryMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
@@ -59,6 +59,11 @@ describe('Test in EventsManeuversComponent: ', () => {
   let elementsMock = new elementsMockClass();
   class ElementControllerServiceHub {
     clean(): Promise<any> {
+      return new Promise((resolve) => {
+        return resolve("ok");
+      });
+    }
+    index(): Promise<any> {
       return new Promise((resolve) => {
         return resolve("ok");
       });
@@ -402,8 +407,8 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
 
-  xit('Should test getAllElements', () => {
-    spyOn(elementControllerService ,'index').and.returnValue(Promise.resolve(elementsMock.loadElementsIndexDbMock()))
+  it('Should test getAllElements', () => {
+    spyOn(elementControllerService ,'index').and.returnValue(Promise.resolve([elementsMock.loadElementsIndexDbMock()]))
     component.getAllElements();
     expect(elementControllerService.index).toHaveBeenCalled();
   })
@@ -490,12 +495,51 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.messageSio).toBeTruthy();
   });
 
+  it('should test event delete events', () => {
+    let args;
+    args = {item:{
+      id:'btnDeleteEvents'
+    }}
+    let eventsMock = dataServiceEvents.loadMock().slice();
+    eventsMock[0].flows[0].flowStatusId = environment.inaction;
+    spyOn(sioAlertService,'alert').and.returnValue(Promise.resolve({value: true}));
+    component.grid = jasmine.createSpyObj('GridComponent', ['getSelectedRecords', 'clearSelection']);
+    component.grid.getSelectedRecords = () => { return eventsMock}
+    component.grid.clearSelection = () => {}
+    component.clickHandler(args);
+    expect(sioAlertService.alert).toHaveBeenCalled();
+  });
+
   it('Should call onModalClosed', () => {
     const childComponent = jasmine.createSpyObj('grid', ['clearSelection']);
     component.grid = childComponent;
     component.onModalClosed(true)
     expect(component.grid.clearSelection).toHaveBeenCalled()
   })
+
+  it('should test method peticionDateEvent when the service return for the then', () => {
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve([{id:"1"}]))
+    component.peticionDateEvent();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('should test method peticionDateEvent when the service return for the catch', () => {
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({status: 400}))
+    component.peticionDateEvent();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('should test method peticionEditDateEvent when the service return for the then', () => {
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{id:"1"}]))
+    component.peticionEditDateEvent();
+    expect(eventsService.updateEvent).toHaveBeenCalled();
+  });
+
+  it('should test method peticionEditDateEvent when the service return for the catch', () => {
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.reject({status: 400}))
+    component.peticionEditDateEvent();
+    expect(eventsService.updateEvent).toHaveBeenCalled();
+  });
 
   it('Should filter events By date', () => {
     const event = "2020-12-01T05:00:00.000Z";
@@ -612,12 +656,12 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('loadObjectActionsTemporary', () => {
-    component.loadObjectActionsTemporary(eventACtionTemporaryMock);
+    component.loadObjectActionsTemporary(eventActionTemporaryMock);
     expect(component).toBeTruthy();
   })
 
   it('loadDataActionSelect', () => {
-    component.loadDataActionSelect({data: eventACtionTemporaryMock[2]});
+    component.loadDataActionSelect({data: eventActionTemporaryMock[2]});
     expect(component).toBeTruthy();
   })
 
@@ -632,7 +676,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
-    console.log('event',event);
     component.clickedSave(data);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
@@ -642,7 +685,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
-    console.log('event',event);
     component.clickedSave(data);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
@@ -723,5 +765,12 @@ describe('Test in EventsManeuversComponent: ', () => {
     const event = {isInteracted: true, itemData: {id:'1',typeId: 'tipo', companyName: 'nombre', companyShortName: 'nombre corto',}}
     component.onChangeSelectElement(event,actionsTemporaryValidated);
     expect(actionsTemporaryValidated[0].elementId ).toEqual(event.itemData.id);
+  })
+
+  xit('clickedDelete', () => {
+    spyOn(sioAlertService,'alert').and.returnValue(Promise.resolve({value: true}));
+    spyOn(actionsTemporaryService,'deleteActionTemporary').and.returnValue(of(true));
+    component.clickedDelete(actionsTemporaryValidated.slice(),eventActionTemporaryMock.slice()[0]);
+    expect(actionsTemporaryService.deleteActionTemporary).toHaveBeenCalled();
   })
 })

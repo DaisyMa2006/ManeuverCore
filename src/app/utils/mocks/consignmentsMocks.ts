@@ -5,6 +5,9 @@ export class ConsignamentsMocks {
    loadConsignamentMockReport(){
       return consignmentsMocksReport;
    }
+   loadAffectationsView() {
+      return affectationsViewMocks;
+   }
 }
 
 const consignmentsMocksReport = {
@@ -80,25 +83,25 @@ const consignmentsMocks: Array<any> = [
          "value": "Aprobada",
          "description": "Aprobada"
       },
-      "causeStatusChangeId": "RelAgente",
-      "causeRealStartDateChangeId": "RelAgente",
-      "causeRealEndDateChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealStartDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealEndDateChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2020-05-07T09:50:00",
       "statusChangeObservation": "hu",
       "causeStatusChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealStartDateChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealEndDateChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
          {
@@ -128,11 +131,11 @@ const consignmentsMocks: Array<any> = [
             "scheduledEndDate": "2013-09-17T17:00:00",
             "realStartDate": "2013-09-17T08:00:00",
             "realEndDate": null,
-            "causeRealStartDateChangeId": "Cau0163",
+            "causeRealStartDateChangeId": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
             "causeRealStartDateChange": {
-               "id": "Cau0163",
-               "value": "Cau0163",
-               "description": "Cau0163"
+               "id": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "value": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "description": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E"
             },
             "causeRealEndDateChangeId": null,
             "causeRealEndDateChange": {
@@ -178,11 +181,11 @@ const consignmentsMocks: Array<any> = [
             "scheduledEndDate": "2013-09-17T17:00:00",
             "realStartDate": "2013-09-17T08:00:00",
             "realEndDate": null,
-            "causeRealStartDateChangeId": "Cau0163",
+            "causeRealStartDateChangeId": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
             "causeRealStartDateChange": {
-               "id": "Cau0163",
-               "value": "Cau0163",
-               "description": "Cau0163"
+               "id": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "value": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E",
+               "description": "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E"
             },
             "causeRealEndDateChangeId": null,
             "causeRealEndDateChange": {
@@ -308,15 +311,15 @@ export const consignmentsGroupListMocks: Array<any> = [
          "value": "EnEjecucion",
          "description": "EnEjecucion"
       },
-      "causeStatusChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2021-03-10T00:36:00",
       "updateDate": "2021-03-10T00:36:00",
       "updateRealDate": null,
       "statusChangeObservation": null,
       "causeStatusChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
          {
@@ -513,15 +516,15 @@ export const consignmentsGroupListMocks: Array<any> = [
          "value": "EnEjecucion",
          "description": "EnEjecucion"
       },
-      "causeStatusChangeId": "RelAgente",
+      "causeStatusChangeId": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate": "2021-03-06T00:10:00",
       "updateDate": "2021-03-06T00:10:00",
       "updateRealDate": null,
       "statusChangeObservation": null,
       "causeStatusChange": {
-         "id": "RelAgente",
-         "value": "RelAgente",
-         "description": "RelAgente"
+         "id": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description": "F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations": [
          {
@@ -1199,4 +1202,639 @@ export const consignmentsGroupListMocks: Array<any> = [
       "conditionEmergency": null,
       "observationEmergency": null
    }
+]
+
+const affectationsViewMocks: Array<any> = [
+	{
+		"id": "A0299243",
+		"consignmentId": "C0186113",
+		"type": "Inicio",
+		"date": "2021-03-18T07:00:00",
+		"flagColor": "gray",
+		"affectationName": "(AP) - DesenergizadaParcial",
+		"details": "ENERGIZADO POR B200",
+		"elementId": "Bah0269",
+		"elementTypeId": "BahiaTrafo",
+		"elementName": "BT JAMONDINO 1 150 MVA 230 kV",
+		"elementCompanyId": "Cia5844",
+		"elementCompanyName": "ISA INTERCOLOMBIA S.A. E.S.P.",
+		"elementCompanyShortName": "INTERCOLOMBIA",
+		"consignment": {
+			"id": "C0186113",
+			"consecutive": "C0186113",
+			"consignmentGroup": null,
+			"scheduledStartDate": "2021-03-18T07:00:00",
+			"scheduledEndDate": "2021-03-22T17:30:00",
+			"realStartDate": "2021-03-18T07:00:00",
+			"realEndDate": null,
+			"colorId": "Amarilla",
+			"color": {
+				"id": "Amarilla",
+				"value": "Amarilla",
+				"description": "Amarilla"
+			},
+			"levelImpactId": "Niv0006",
+			"levelImpact": {
+				"id": "Niv0006",
+				"value": "Niv0006",
+				"description": "Niv0006"
+			},
+			"entryTypeId": "Plan",
+			"entryType": {
+				"id": "Plan",
+				"value": "Plan",
+				"description": "Plan"
+			},
+			"actualStatusId": "EnEjecucion",
+			"actualStatus": {
+				"id": "EnEjecucion",
+				"value": "EnEjecucion",
+				"description": "EnEjecucion"
+			},
+			"causeStatusChangeId": "RelAgente",
+			"statusChangeDate": "2021-03-18T03:05:00",
+			"updateDate": "2021-03-18T03:05:00",
+			"updateRealDate": null,
+			"statusChangeObservation": null,
+			"causeStatusChange": {
+				"id": "RelAgente",
+				"value": "RelAgente",
+				"description": "RelAgente"
+			},
+			"affectations": [
+				{
+					"id": "A0299243",
+					"affectationTypeId": "(AP) - DesenergizadaParcial",
+					"affectationType": {
+						"id": "affId",
+						"value": "(AP) - DesenergizadaParcial",
+						"description": "(AP) - DesenergizadaParcial"
+					},
+					"consignmentId": "C0186113",
+					"elementId": "Bah0269",
+					"element": {
+						"id": "Bah0269",
+						"code": null,
+						"name": "BT JAMONDINO 1 150 MVA 230 kV",
+						"system": "ND",
+						"typeId": "BahiaTrafo",
+						"subareaId": "Are0019",
+						"subareaName": "Cauca-Narino",
+						"substations": "ND",
+						"substationList": [],
+						"companyId": "Cia5844",
+						"companyName": "ISA INTERCOLOMBIA S.A. E.S.P.",
+						"companyShortName": "INTERCOLOMBIA",
+						"cano": "ND",
+						"maneuverTime": null,
+						"voltageLevel": null,
+						"consignable": "ND",
+						"encapsulated": false,
+						"penalized": false,
+						"qualityScheme": null,
+						"aditionalInfoList": {
+							"effectiveCapacity": null,
+							"investorNumber": null,
+							"group": null
+						}
+					},
+					"scheduledStartDate": "2021-03-18T07:00:00",
+					"scheduledEndDate": "2021-03-19T17:00:00",
+					"realStartDate": "2021-03-18T07:00:00",
+					"realEndDate": null,
+					"causeRealStartDateChangeId": "",
+					"causeRealStartDateChange": {
+						"id": "",
+						"value": "",
+						"description": ""
+					},
+					"causeRealEndDateChangeId": null,
+					"causeRealEndDateChange": {
+						"id": null,
+						"value": null,
+						"description": null
+					},
+					"affectationDetail": null,
+					"flagStartColor": "gray",
+					"flagEndColor": "blue",
+					"aditionalInfo": "ENERGIZADO POR B200",
+					"flag": {
+						"flagStartColor": "gray",
+						"flagStartColorId": "gray",
+						"flagEndColor": "blue",
+						"flagEndColorId": "blue"
+					}
+				}
+			],
+			"elementId": "Bah0269",
+			"element": {
+				"id": "Bah0269",
+				"code": null,
+				"name": "BT JAMONDINO 1 150 MVA 230 kV",
+				"system": "ND",
+				"typeId": "BahiaTrafo",
+				"subareaId": "Are0019",
+				"subareaName": "Cauca-Narino",
+				"substations": "ND",
+				"substationList": [],
+				"companyId": "Cia5844",
+				"companyName": "ISA INTERCOLOMBIA S.A. E.S.P.",
+				"companyShortName": "INTERCOLOMBIA",
+				"cano": "ND",
+				"maneuverTime": null,
+				"voltageLevel": null,
+				"consignable": "ND",
+				"encapsulated": false,
+				"penalized": false,
+				"qualityScheme": null,
+				"aditionalInfoList": {
+					"effectiveCapacity": null,
+					"investorNumber": null,
+					"group": null
+				}
+			},
+			"flagStartColor": "gray",
+			"flagEndColor": "blue",
+			"flows": [
+				{
+					"flowId": "3a2b5f0f-f3ad-48a9-cf56-08d9b0225194",
+					"flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+					"flowStatusName": "Aprobada",
+					"startDate": "2021-11-24T16:34:00",
+					"endDate": "2021-11-25T16:34:00",
+					"realStartDate": null,
+					"realEndDate": null,
+					"consecutive": "M0004663",
+					"description": "BT JAMONDINO 1 150 MVA 230 kV",
+					"statusType": {
+						"id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+						"type": null,
+						"typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+						"value": "Aprobada",
+						"description": "Aprobada",
+						"order": 2,
+						"disabled": false
+					},
+					"statusAuthorizationId": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+					"statusAuthorization": {
+						"id": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+						"type": null,
+						"typeId": "e64f95da-91bf-4f7e-912b-89fd9904df08",
+						"value": "Ninguna",
+						"description": "Ninguna",
+						"order": 3,
+						"disabled": false
+					},
+					"classColor": "maneuver-late"
+				}
+			],
+			"consignmentImpact": {
+				"id": "00000000-0000-0000-0000-000000000000",
+				"consignmentId": null,
+				"date": "0001-01-01T00:00:00",
+				"operativeImpact": false,
+				"hasOperativeImpact": "No",
+				"operativeImpactManually": false,
+				"recele": false,
+				"receleConsecutiveByDate": 0,
+				"suspencion": false,
+				"hasSuspencion": false,
+				"npc": false,
+				"hasNPC": false,
+				"dna": null
+			},
+			"flowConsignmentGroup": {
+				"id": "00000000-0000-0000-0000-000000000000",
+				"consignmentId": null,
+				"date": "0001-01-01T00:00:00",
+				"groupNumber": 0,
+				"flowGroupConsecutive": null
+			},
+			"maintenanceOrigin": "MtoMayor",
+			"descriptionWork": "Mantenimiento correctivo",
+			"observations": "Ninguna",
+			"observationCnd": "ISA INTERCOLOMBIA S.A. E.S.P. debe informar a los agentes involucrados o afectados por esta intervención.\\nNo trabajar en periodos de máxima demanda P19, P20 y P21",
+			"conditionEmergency": null,
+			"observationEmergency": null,
+			"param": "SI",
+			"receleError": false,
+			"flowStatusField": "Aprobada",
+			"flag": {
+				"flagStartColor": "gray",
+				"flagStartColorId": "gray",
+				"flagEndColor": "blue",
+				"flagEndColorId": "blue"
+			},
+			"flagAuthorization": "Ninguna"
+		},
+		"consignmentImpact": {
+			"id": "00000000-0000-0000-0000-000000000000",
+			"consignmentId": null,
+			"date": "0001-01-01T00:00:00",
+			"operativeImpact": false,
+			"hasOperativeImpact": "No",
+			"operativeImpactManually": false,
+			"recele": false,
+			"receleConsecutiveByDate": 0,
+			"suspencion": false,
+			"hasSuspencion": false,
+			"npc": false,
+			"hasNPC": false,
+			"dna": null
+		},
+		"receleError": false,
+		"actualStatus": {
+			"id": "EnEjecucion",
+			"value": "EnEjecucion",
+			"description": "EnEjecucion"
+		},
+		"flowConsignmentGroup": {
+			"id": "00000000-0000-0000-0000-000000000000",
+			"consignmentId": null,
+			"date": "0001-01-01T00:00:00",
+			"groupNumber": 0,
+			"flowGroupConsecutive": null
+		},
+		"flows": [
+			{
+				"flowId": "3a2b5f0f-f3ad-48a9-cf56-08d9b0225194",
+				"flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+				"flowStatusName": "Aprobada",
+				"startDate": "2021-11-24T16:34:00",
+				"endDate": "2021-11-25T16:34:00",
+				"realStartDate": null,
+				"realEndDate": null,
+				"consecutive": "M0004663",
+				"description": "BT JAMONDINO 1 150 MVA 230 kV",
+				"statusType": {
+					"id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+					"type": null,
+					"typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+					"value": "Aprobada",
+					"description": "Aprobada",
+					"order": 2,
+					"disabled": false
+				},
+				"statusAuthorizationId": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+				"statusAuthorization": {
+					"id": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+					"type": null,
+					"typeId": "e64f95da-91bf-4f7e-912b-89fd9904df08",
+					"value": "Ninguna",
+					"description": "Ninguna",
+					"order": 3,
+					"disabled": false
+				},
+				"classColor": "maneuver-late"
+			}
+		]
+	},
+	{
+		"id": "A0304139",
+		"consignmentId": "C0193834",
+		"type": "Inicio",
+		"date": "2021-03-18T07:00:00",
+		"flagColor": "gray",
+		"affectationName": "(AP) - DesenergizadaAterrizada",
+		"details": null,
+		"elementId": "Lin1219",
+		"elementTypeId": "Linea",
+		"elementName": "EL TIGRE - LA CRUZADA 1 110 kV",
+		"elementCompanyId": "Cia0021",
+		"elementCompanyName": "EMPRESAS PUBLICAS DE MEDELLIN E.S.P.",
+		"elementCompanyShortName": "EEPPM",
+		"consignment": {
+			"id": "C0193834",
+			"consecutive": "C0193834",
+			"consignmentGroup": null,
+			"scheduledStartDate": "2021-03-18T07:00:00",
+			"scheduledEndDate": "2021-03-18T17:30:00",
+			"realStartDate": "2021-03-18T07:00:00",
+			"realEndDate": null,
+			"colorId": "Amarilla",
+			"color": {
+				"id": "Amarilla",
+				"value": "Amarilla",
+				"description": "Amarilla"
+			},
+			"levelImpactId": "Niv0005",
+			"levelImpact": {
+				"id": "Niv0005",
+				"value": "Niv0005",
+				"description": "Niv0005"
+			},
+			"entryTypeId": "FueraPSM",
+			"entryType": {
+				"id": "FueraPSM",
+				"value": "FueraPSM",
+				"description": "FueraPSM"
+			},
+			"actualStatusId": "EnEjecucion",
+			"actualStatus": {
+				"id": "EnEjecucion",
+				"value": "EnEjecucion",
+				"description": "EnEjecucion"
+			},
+			"causeStatusChangeId": "RelAgente",
+			"statusChangeDate": "2021-03-18T03:08:00",
+			"updateDate": "2021-03-18T03:08:00",
+			"updateRealDate": null,
+			"statusChangeObservation": null,
+			"causeStatusChange": {
+				"id": "RelAgente",
+				"value": "RelAgente",
+				"description": "RelAgente"
+			},
+			"affectations": [
+				{
+					"id": "A0304139",
+					"affectationTypeId": "(AP) - DesenergizadaAterrizada",
+					"affectationType": {
+						"id": "affId",
+						"value": "(AP) - DesenergizadaAterrizada",
+						"description": "(AP) - DesenergizadaAterrizada"
+					},
+					"consignmentId": "C0193834",
+					"elementId": "Lin1219",
+					"element": {
+						"id": "Lin1219",
+						"code": null,
+						"name": "EL TIGRE - LA CRUZADA 1 110 kV",
+						"system": "ND",
+						"typeId": "Linea",
+						"subareaId": "Are0015",
+						"subareaName": "Antioquia",
+						"substations": "ND",
+						"substationList": [],
+						"companyId": "Cia0021",
+						"companyName": "EMPRESAS PUBLICAS DE MEDELLIN E.S.P.",
+						"companyShortName": "EEPPM",
+						"cano": "ND",
+						"maneuverTime": null,
+						"voltageLevel": null,
+						"consignable": "ND",
+						"encapsulated": false,
+						"penalized": false,
+						"qualityScheme": null,
+						"aditionalInfoList": {
+							"effectiveCapacity": null,
+							"investorNumber": null,
+							"group": null
+						}
+					},
+					"scheduledStartDate": "2021-03-18T07:00:00",
+					"scheduledEndDate": "2021-03-18T17:30:00",
+					"realStartDate": "2021-03-18T07:00:00",
+					"realEndDate": null,
+					"causeRealStartDateChangeId": "",
+					"causeRealStartDateChange": {
+						"id": "",
+						"value": "",
+						"description": ""
+					},
+					"causeRealEndDateChangeId": null,
+					"causeRealEndDateChange": {
+						"id": null,
+						"value": null,
+						"description": null
+					},
+					"affectationDetail": null,
+					"flagStartColor": "gray",
+					"flagEndColor": "blue",
+					"aditionalInfo": null,
+					"flag": {
+						"flagStartColor": "gray",
+						"flagStartColorId": "gray",
+						"flagEndColor": "blue",
+						"flagEndColorId": "blue"
+					}
+				}
+			],
+			"elementId": "Lin1219",
+			"element": {
+				"id": "Lin1219",
+				"code": null,
+				"name": "EL TIGRE - LA CRUZADA 1 110 kV",
+				"system": "ND",
+				"typeId": "Linea",
+				"subareaId": "Are0015",
+				"subareaName": "Antioquia",
+				"substations": "ND",
+				"substationList": [],
+				"companyId": "Cia0021",
+				"companyName": "EMPRESAS PUBLICAS DE MEDELLIN E.S.P.",
+				"companyShortName": "EEPPM",
+				"cano": "ND",
+				"maneuverTime": null,
+				"voltageLevel": null,
+				"consignable": "ND",
+				"encapsulated": false,
+				"penalized": false,
+				"qualityScheme": null,
+				"aditionalInfoList": {
+					"effectiveCapacity": null,
+					"investorNumber": null,
+					"group": null
+				}
+			},
+			"flagStartColor": "gray",
+			"flagEndColor": "blue",
+			"flows": [
+				{
+					"flowId": "31471f0c-f36c-4c4f-27ad-08d9af809df5",
+					"flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+					"flowStatusName": "Aprobada",
+					"startDate": "2021-11-24T00:00:00",
+					"endDate": "2021-11-24T00:05:00",
+					"realStartDate": null,
+					"realEndDate": null,
+					"consecutive": "M0004639",
+					"description": "EL TIGRE - LA CRUZADA 1 110 kV",
+					"statusType": {
+						"id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+						"type": null,
+						"typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+						"value": "Aprobada",
+						"description": "Aprobada",
+						"order": 2,
+						"disabled": false
+					},
+					"statusAuthorizationId": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+					"statusAuthorization": {
+						"id": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+						"type": null,
+						"typeId": "e64f95da-91bf-4f7e-912b-89fd9904df08",
+						"value": "Ninguna",
+						"description": "Ninguna",
+						"order": 3,
+						"disabled": false
+					},
+					"classColor": "maneuver-late"
+				},
+				{
+					"flowId": "388f2c85-4c87-421b-2c72-08d9b354e7ea",
+					"flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+					"flowStatusName": "Aprobada",
+					"startDate": "2021-11-29T00:00:00",
+					"endDate": "2021-11-29T00:05:00",
+					"realStartDate": null,
+					"realEndDate": null,
+					"consecutive": "M0004676",
+					"description": "EL TIGRE - LA CRUZADA 1 110 kV",
+					"statusType": {
+						"id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+						"type": null,
+						"typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+						"value": "Aprobada",
+						"description": "Aprobada",
+						"order": 2,
+						"disabled": false
+					},
+					"statusAuthorizationId": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+					"statusAuthorization": {
+						"id": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+						"type": null,
+						"typeId": "e64f95da-91bf-4f7e-912b-89fd9904df08",
+						"value": "Ninguna",
+						"description": "Ninguna",
+						"order": 3,
+						"disabled": false
+					},
+					"classColor": "maneuver-late"
+				}
+			],
+			"consignmentImpact": {
+				"id": "00000000-0000-0000-0000-000000000000",
+				"consignmentId": null,
+				"date": "0001-01-01T00:00:00",
+				"operativeImpact": false,
+				"hasOperativeImpact": "No",
+				"operativeImpactManually": false,
+				"recele": false,
+				"hasRECELE": "No",
+				"receleConsecutiveByDate": 0,
+				"suspencion": false,
+				"hasSuspencion": "No",
+				"npc": false,
+				"hasNPC": "No",
+				"dna": null
+			},
+			"flowConsignmentGroup": {
+				"id": "00000000-0000-0000-0000-000000000000",
+				"consignmentId": null,
+				"date": "0001-01-01T00:00:00",
+				"groupNumber": 0,
+				"flowGroupConsecutive": null
+			},
+			"maintenanceOrigin": "Expansion",
+			"descriptionWork": "Trabajos asociados al origen de mantenimiento de la consignación",
+			"observations": "Bajo esta consignación no se energizan nuevos activos\\nProyecto de expansión asociado: UPME01-2013_Sogamoso-Norte-NvaEsperanza500kV\\nNinguna",
+			"observationCnd": "EMPRESAS PUBLICAS DE MEDELLIN E.S.P. debe informar a los agentes involucrados o afectados por esta intervención.",
+			"conditionEmergency": null,
+			"observationEmergency": null,
+			"param": "SI",
+			"receleError": false,
+			"flowStatusField": "Aprobada",
+			"flag": {
+				"flagStartColor": "gray",
+				"flagStartColorId": "gray",
+				"flagEndColor": "blue",
+				"flagEndColorId": "blue"
+			},
+			"flagAuthorization": "Ninguna"
+		},
+		"consignmentImpact": {
+			"id": "00000000-0000-0000-0000-000000000000",
+			"consignmentId": null,
+			"date": "0001-01-01T00:00:00",
+			"operativeImpact": false,
+			"hasOperativeImpact": "No",
+			"operativeImpactManually": false,
+			"recele": false,
+			"hasRECELE": "No",
+			"receleConsecutiveByDate": 0,
+			"suspencion": false,
+			"hasSuspencion": "No",
+			"npc": false,
+			"hasNPC": "No",
+			"dna": null
+		},
+		"receleError": false,
+		"actualStatus": {
+			"id": "EnEjecucion",
+			"value": "EnEjecucion",
+			"description": "EnEjecucion"
+		},
+		"flowConsignmentGroup": {
+			"id": "00000000-0000-0000-0000-000000000000",
+			"consignmentId": null,
+			"date": "0001-01-01T00:00:00",
+			"groupNumber": 0,
+			"flowGroupConsecutive": null
+		},
+		"flows": [
+			{
+				"flowId": "31471f0c-f36c-4c4f-27ad-08d9af809df5",
+				"flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+				"flowStatusName": "Aprobada",
+				"startDate": "2021-11-24T00:00:00",
+				"endDate": "2021-11-24T00:05:00",
+				"realStartDate": null,
+				"realEndDate": null,
+				"consecutive": "M0004639",
+				"description": "EL TIGRE - LA CRUZADA 1 110 kV",
+				"statusType": {
+					"id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+					"type": null,
+					"typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+					"value": "Aprobada",
+					"description": "Aprobada",
+					"order": 2,
+					"disabled": false
+				},
+				"statusAuthorizationId": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+				"statusAuthorization": {
+					"id": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+					"type": null,
+					"typeId": "e64f95da-91bf-4f7e-912b-89fd9904df08",
+					"value": "Ninguna",
+					"description": "Ninguna",
+					"order": 3,
+					"disabled": false
+				},
+				"classColor": "maneuver-late"
+			},
+			{
+				"flowId": "388f2c85-4c87-421b-2c72-08d9b354e7ea",
+				"flowStatusId": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+				"flowStatusName": "Aprobada",
+				"startDate": "2021-11-29T00:00:00",
+				"endDate": "2021-11-29T00:05:00",
+				"realStartDate": null,
+				"realEndDate": null,
+				"consecutive": "M0004676",
+				"description": "EL TIGRE - LA CRUZADA 1 110 kV",
+				"statusType": {
+					"id": "8ffeeb36-49d5-4345-8240-bfa85c70fc78",
+					"type": null,
+					"typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+					"value": "Aprobada",
+					"description": "Aprobada",
+					"order": 2,
+					"disabled": false
+				},
+				"statusAuthorizationId": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+				"statusAuthorization": {
+					"id": "215b6ae6-e38e-4c1b-966d-67cb3b966600",
+					"type": null,
+					"typeId": "e64f95da-91bf-4f7e-912b-89fd9904df08",
+					"value": "Ninguna",
+					"description": "Ninguna",
+					"order": 3,
+					"disabled": false
+				},
+				"classColor": "maneuver-late"
+			}
+		]
+	}
 ]

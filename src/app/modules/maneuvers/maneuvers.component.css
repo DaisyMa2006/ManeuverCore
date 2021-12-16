@@ -153,3 +153,7 @@ a-circleRed {
 .sio-icon-opacity{
   opacity: 0.5;
 }
+
+.sio-red-nextExcecution{
+  color: #fa0000;
+}

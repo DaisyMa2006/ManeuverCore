@@ -58,7 +58,7 @@
                                           </div>
                                           <div class="flex-shrink-1 m-auto">
                                               <ejs-tooltip #tooltip content="Buscar Elementos">
-                                                  <span class="ponter" (click)="searchContentElement(data.actionsDetail, detail.actionObjectId)" *ngIf="edition">
+                                                  <span class="ponter" (click)="searchContentElement(data.actionsTemporary, detail.actionObjectId)" *ngIf="edition">
                                                       <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
                                                   </span>
                                               </ejs-tooltip>
@@ -87,7 +87,7 @@
                                               <br>
                                               <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                           </div>
-                                          <div class="col-md-2-event-actions pr-1 mr-1">
+                                          <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                               <div class="row">
                                                   <div>
                                                       <span class="label"><strong>Instrucción</strong></span><br>
@@ -136,7 +136,7 @@
                                       </span>
                                       <span (click)="clickedEdit(detail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!edition">                
                                       </span>
-                                      <span (click)="clickedDelete(detail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
+                                      <span (click)="clickedDelete(actionDetail, data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
                                       <span (click)="clickedSave(actionDetail)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="edition">                
                                       </span>
@@ -178,7 +178,7 @@
                                                       <br>
                                                       <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                                   </div>
-                                                  <div class="col-md-2-event-actions pr-1 mr-1">
+                                                  <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                                       <div class="row">
                                                           <div>
                                                               <span class="label"><strong>Instrucción</strong></span><br>

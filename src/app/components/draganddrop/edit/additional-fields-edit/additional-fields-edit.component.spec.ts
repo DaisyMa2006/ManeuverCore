@@ -673,6 +673,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.list = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     component.textFieldsList = [];
     component.numberFields = [];
+    component.compareValuesToReplace = () => {};
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });
@@ -688,6 +689,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.list[component.list.length -1].label = "ESP";
     component.textFieldsList = [];
     component.numberFields = [];
+    component.compareValuesToReplace = () => {};
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });
@@ -709,6 +711,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setListField(component.action);
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.copyActionList = component.originalActionList = component.actionList;
+    component.compareValuesToReplace = () => {};
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });
@@ -730,6 +733,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setListField(component.action);
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.copyActionList = component.originalActionList = component.actionList;
+    component.compareValuesToReplace = () => {};
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });
@@ -751,6 +755,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setListField(component.action);
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.copyActionList = component.originalActionList = component.actionList;
+    component.compareValuesToReplace = () => {};
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });
@@ -772,6 +777,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setListField(component.action);
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.copyActionList = component.originalActionList = component.actionList;
+    component.compareValuesToReplace = () => {};
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });
@@ -798,6 +804,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.originalActionList = component.actionList;
     spyOn(component ,'setFieldSubsystem').and.returnValue(Promise.resolve([{id: '1'}]));
     component.validateEmptyFields = function() {}
+    component.compareValuesToReplace = () => {};
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });

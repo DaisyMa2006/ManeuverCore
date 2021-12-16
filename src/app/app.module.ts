@@ -145,6 +145,7 @@ import { ConsignmentSummaryComponent } from './components/draganddrop/consignmen
 import { OpenAffectationsComponent } from './components/modal-open-affectations/modal-open-affectations.component';
 import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
 import { RouteService } from './services/route.service';
+import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
 
 @NgModule({
   declarations: [
@@ -218,6 +219,7 @@ import { RouteService } from './services/route.service';
     ConsignmentSummaryComponent,
     OpenAffectationsComponent,
     ManeuversListComponent,
+    AffectationsViewComponent,
   ],
   entryComponents: [
     MessageComponent

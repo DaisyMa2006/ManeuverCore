@@ -880,6 +880,7 @@ export class EventsManeuversComponent implements OnInit {
     data.actionsTemporary.forEach(actionsPar =>{ 
       let guidId =  Guid.create().toString();
       actionsPar.forEach((action, index) => {
+        action.id = Guid.create().toString();
         action.eventId = data.id;
         action.actionObjectId = guidId;
         action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;  
@@ -908,18 +909,44 @@ export class EventsManeuversComponent implements OnInit {
     this.edition = true;
   }
 
-  clickedDelete(data){
-
+  clickedDelete(dataActions, data){
+    const alertModel = new SioAlertModel(
+      {
+        type: "question",
+        text: "¿Seguro que quieres eliminar el registro?",
+        showConfirmButton: true
+      });
+    this.sioAlertService.alert(alertModel).then(result =>{
+      if(result.value){
+        this.loadingScreenService.startLoading();
+        this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id,dataActions[1].id]).subscribe(deleteResp => {
+          if(deleteResp){
+            const indexNextListElement = data.actionsTemporary.findIndex(at => at[0].actionObjectId == dataActions[0].actionObjectId);
+            data.actionsTemporary.splice(indexNextListElement,1);
+            this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
+            if(data.actionsTemporary.length == 0)
+              this.addNewActionsInEventSelected(data);
+          }
+          else {this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');}
+          setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+        }, deteleteError =>{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
+          setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+        })
+      }
+    });
   }
 
   clickedSave(actionsData){
+    this.loadingScreenService.startLoading();
     if(this.validateFormBeforeSave(actionsData)){
       this.loadingScreenService.startLoading();
       if(actionsData[0].isNew){
         this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
           if(resp){
             actionsData.forEach(action => {action.isNew = false;});
-            setTimeout(() => {this.loadingScreenService.stopLoading();}, 500); 
+            setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+            this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
           }
         },
         error =>{
@@ -938,6 +965,7 @@ export class EventsManeuversComponent implements OnInit {
       action.errorElement = isNullOrUndefined(action.elementId);
       action.errorActionsOne = (index == 0 && isNullOrUndefined(action.actionTypeId));
       action.errorActionsTwo = (index == 1 && isNullOrUndefined(action.actionTypeId));
+      if(action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
     });
     return !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[1].errorActionsTwo);
   }
@@ -991,11 +1019,31 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   searchContentElement(data, id){
+    this.loadingScreenService.startLoading();
+    let idActionNextListElement = null;
+    if(data.length > 1){
+      const indexNextListElement = data.findIndex(at => at[0].actionObjectId == id);
+      if((indexNextListElement+1) < data.length)
+        idActionNextListElement = isNullOrUndefined(data[indexNextListElement+1][0].elementId) ? data[indexNextListElement+1][0].actionObjectId : null;
+    }
+    if(isNullOrUndefined(this.searchElements) || this.searchElements == ''){
+      this.$listElements.forEach((e) =>{
+        if(e.id == id || e.id == idActionNextListElement)
+          e.data = [...this.elementsEvents];
+      })
+      setTimeout(() => {  this.loadingScreenService.stopLoading();  }, 2000);
+      return
+    }
+    const arraySearchStrings = this.searchElements.split('%');
+    let elementsFilter = [...this.elementsEvents];
+    arraySearchStrings.forEach(stringSearch => {
+      elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));
+    });
     this.$listElements.forEach((e) =>{
-      if(e.id == id)
-        e.data = this.elementsEvents.filter(e => e.name.includes(this.searchElements));
+      if(e.id == id || e.id == idActionNextListElement)
+        e.data = elementsFilter;
     })
-    data = {...data};
     this.searchElements = null;
+    setTimeout(() => {  this.loadingScreenService.stopLoading();  }, 2000); 
   }
 }
