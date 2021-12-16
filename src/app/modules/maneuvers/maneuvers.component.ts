@@ -1427,7 +1427,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
       this.loadingScreenService.startLoading();
       let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
-      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder)
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder, this.date)
         .then(() => {
           this.loadingScreenService.stopLoading();
           const successalert = new SioAlertModel(
