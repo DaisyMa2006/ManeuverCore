@@ -144,6 +144,7 @@ import { NoAuthorizeInterceptor } from './interceptors/no-authorize.interceptor'
 import { ConsignmentSummaryComponent } from './components/draganddrop/consignment-summary/consignment-summary.component';
 import { OpenAffectationsComponent } from './components/modal-open-affectations/modal-open-affectations.component';
 import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
+import { RouteService } from './services/route.service';
 import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
 
 @NgModule({
@@ -306,7 +307,8 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     IndexedDbServiceEvent,
     TypicalFlowService,
     SessionStorageService,
-    FlowSelectableElementService
+    FlowSelectableElementService,
+    RouteService
   ],
   bootstrap: [AppComponent],
 })

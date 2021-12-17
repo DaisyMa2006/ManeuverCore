@@ -5,6 +5,8 @@ import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { getUser } from '@sio/utility-auth';
+import { FlowUpdate } from '@models/flowUpdate.model';
+import * as moment from 'moment';
 
 @Injectable()
 
@@ -36,11 +38,13 @@ export class FlowService {
       .catch(this.handleError);
   }
 
-  update(flow: FlowModel, userCND: boolean): Promise<any> {
+  update(flow: FlowModel, userCND: boolean, dateFilter: Date): Promise<any> {
     flow.notification = this.getDataUserNotCND(userCND);
-
+    let flowUpdate = new FlowUpdate();
+    flowUpdate.dateConsult = dateFilter;
+    flowUpdate.flowToUpdate = flow;
     return this.http
-      .post('flow/update', flow)
+      .post('flow/update', flowUpdate)
       .toPromise()
       .then(this.extractDataResponse)
       .catch(this.handleError);
@@ -88,9 +92,10 @@ export class FlowService {
       .catch(this.handleError);
   }
 
-  updatePreauthorizationByAction(isPreAuthorization: boolean, flowsIds: Array<any>): Promise<any> {
+  updatePreauthorizationByAction(isPreAuthorization: boolean, flowsIds: Array<any>, dateConsult: string): Promise<any> {
+    dateConsult = moment(dateConsult).format("MM-DD-YYYY")
     return this.http
-      .post(`flow/updatePreauthorizationByAction/${isPreAuthorization}`, flowsIds)
+      .post(`flow/updatePreauthorizationByAction/${isPreAuthorization}/${dateConsult}`, flowsIds)
       .toPromise()
       .then(this.extractDataResponse)
       .catch(this.handleError);
