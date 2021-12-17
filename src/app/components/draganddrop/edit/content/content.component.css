@@ -41,7 +41,14 @@
 .card-body{
   margin-left: 10px!important;
   padding: 3px;
+  
 }
+
+.card-bodyejecucion{
+  background: #F2f2f3;
+  border-radius:10px;  
+}
+
 .card-footer{
   padding: 3px;
 }
