@@ -1226,10 +1226,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   addTipicalsOrHistoricals(typicalsOrHistoricals: any) {
-
+    let actionSelected = this.indexAction;
     typicalsOrHistoricals.forEach((action: any, index: any) => {
-      this.indexAction = !isNullOrUndefined(this.indexAction) ? this.indexAction : this.actions.length - 1;
-      const position = this.indexAction + index + 1;
+      actionSelected = !isNullOrUndefined(actionSelected) ? actionSelected : this.actions.length - 1;
+      const position = actionSelected + index + 1;
       $(`#withPriorAuthorization${action.index}`).prop('checked', action.withPriorAuthorization);
       let elementAction = this.allElements.find(element => element.id == action.elementId);
       let transitions = this.getTransitionsByAction(elementAction.typeId, action.actionType.typeId);
