@@ -4,13 +4,15 @@
 }
 
 .styleFilecss{
-    background-color: #F1F3F5;    
+    background-color: #F1F3F5;  
+   
 }
 
 .styleFilValidatedecss{
-    background-color: #ECE5F5;   
-    border-style: ridge;
-    border-color: #5417A2 
+    background: #F2f2f3;
+    border-color: #5417A2;
+    width: 101.5%;
+    border-radius:14px; 
 }
 
 .deleted{

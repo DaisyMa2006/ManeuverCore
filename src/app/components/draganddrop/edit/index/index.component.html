@@ -13,7 +13,7 @@
         </ul>
     </div>
 </div>
-<div class="row h-95">
+<div class="row h-95" >
     <div class="col-xl">
         <div class="row panel-row f-11">
             <div class="col-md-1">
@@ -48,17 +48,17 @@
                 <span><strong>Confirmación</strong> </span><br>
             </div>
         </div>
-        <div class="row scroll-actions p-relative"
+        <div class="row scroll-actions p-relative" 
             *ngIf="elements != undefined && elements != null && elements.length > 0 && allElements != undefined && allElements != null && allElements.length > 0">
             <div class="col"
                 [ngClass]="(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing|| blockComponent || checkValidationTime)?'':'disabledAll'))">
                 <div cdkDropList #actionsedit="cdkDropList" [cdkDropListData]="actions"
-                    (cdkDropListDropped)="drop($event)">
+                    (cdkDropListDropped)="drop($event)" >
                     <div [ngClass]="{
                         'preautorizada': action.withPriorAuthorization === true, 
                         'selectionPositionAction': (action.selected && !action.deleted) === true, 'islocked-class': action.locked, 'isValidated-class': (action.statusTypeId == statusActionCompareStatus) }"
                         *ngFor="let action of actions; let i=index" cdkDragLockAxis="y" cdkDrag
-                        [cdkDragDisabled]="action.disabledAction">
+                        [cdkDragDisabled]="action.disabledAction" >
                         <draggable-content-edit id="{{i}}"
                             [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
                             [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [action]="action"
@@ -91,7 +91,7 @@
             </div>
         </div>
     </div>
-    <div class="overlapDivElements"
+    <div class="overlapDivElements" 
         *ngIf="openElements && (isCreatedStatus || typePanel == 'typicalsFlows' || isEditing)">
         <div class="card">
             <div class="card-body p-2" id="elementsBody"
