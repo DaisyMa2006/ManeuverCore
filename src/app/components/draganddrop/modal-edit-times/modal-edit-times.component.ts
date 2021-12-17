@@ -36,6 +36,7 @@ export class ModalEditTimesComponent implements OnInit {
   showAlert1 = false;
   showAlert2 = false;
   showAlert3 = false;
+  startDateToValidate;
   messageErrorSystemDateOccurrencia: string;
   messageErrorSystemDateConfirmacion: string;
   messageErrorSystemDateInstruccion: string;
@@ -72,6 +73,7 @@ export class ModalEditTimesComponent implements OnInit {
   ngAfterViewInit() { }
 
   showModal(action: any, selectedActions: Array<any>) {
+    this.startDateToValidate = action.scheduledStartDate;
     this.clonedAction = Object.assign({}, action);
     this.formatOptions = { type: 'date', format: 'HH:mm' };
     this.action = action;
@@ -301,28 +303,48 @@ export class ModalEditTimesComponent implements OnInit {
 
   errorTime(date, tiempo) {
     let error = false;
+    let error2 = false;
 
-    if (date != null) {
+    if (date != null && !this.validated.USUARIO_CND) {
       error = new Date(date) > new Date();
+
+      const start = new Date(this.startDateToValidate);
+      const dateStart = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      error2 = new Date(date) < new Date(dateStart);
 
       switch (tiempo) {
         case 'confirmación':
           this.messageErrorSystemDateConfirmacion = '';
 
-          if (date && error)
-            this.messageErrorSystemDateConfirmacion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+          if (date) {
+            if (error)
+              this.messageErrorSystemDateConfirmacion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+
+            if (error2)
+              this.messageErrorSystemDateConfirmacion = `Se debe mantener el día del registro original (${start.toLocaleDateString()}).`;
+          }
           break;
         case 'instrucción':
           this.messageErrorSystemDateInstruccion = '';
 
-          if (date && error)
-            this.messageErrorSystemDateInstruccion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+          if (date) {
+            if (error)
+              this.messageErrorSystemDateInstruccion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+
+            if (error2)
+              this.messageErrorSystemDateInstruccion = `Se debe mantener el día del registro original (${start.toLocaleDateString()}).`;
+          }
           break;
         case 'ocurrencia':
           this.messageErrorSystemDateOccurrencia = '';
 
-          if (date && error)
-            this.messageErrorSystemDateOccurrencia = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+          if (date) {
+            if (error)
+              this.messageErrorSystemDateOccurrencia = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+
+            if (error2)
+              this.messageErrorSystemDateOccurrencia = `Se debe mantener el día del registro original (${start.toLocaleDateString()}).`;
+          }
           break;
       }
     }

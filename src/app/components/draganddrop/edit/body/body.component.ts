@@ -445,7 +445,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.cleanErrorTime.emit(true);
           this.changeInstructionTime.emit({ action: this.action, instructionTimeChecked: false });
         } else {
-          this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
+          if (!this.validated.USUARIO_CND)
+            this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
         }
       }
     } else {
@@ -491,7 +492,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.changeOccurrenceTime.emit({ action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false });
         }
       } else {
-        this.changeErrorTime.emit({ text: 'La hora de occurrencia de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
+        if (!this.validated.USUARIO_CND)
+          this.changeErrorTime.emit({ text: 'La hora de occurrencia de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
       }
     } else {
       this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.', type: 3 })
@@ -526,7 +528,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.changeConfirmationTime.emit({ action: this.action, dateTimeSelected: this.confirmationTime, instructionTimeChecked: false });
         }
       } else {
-        this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
+        if (!this.validated.USUARIO_CND)
+          this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
       }
     }
     else
