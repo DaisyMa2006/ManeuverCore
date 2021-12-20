@@ -4,6 +4,7 @@ import Utils from '../../../../utils/utils'
 import { DraggableContentBodyEditComponent } from '../body/body.component';
 import { isNullOrUndefined } from 'util';
 import { TypeValueModel } from 'src/app/model/TypeValue';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'draggable-content-edit',
@@ -64,6 +65,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   hideAction: boolean = false;
   actionOpacity: boolean = false;
   private createUtils;
+  stylefilecss = false;
 
   constructor() {
     this.utils = new Utils();
@@ -75,6 +77,13 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
     }
     else {
       this.actionOpacity = false;
+    }
+
+    if(this.action.statusTypeId == environment.type_values.statusEnEjecucionAction){
+      this.stylefilecss = true;
+    }
+    else if (this.action.statusTypeId == environment.type_values.statusValidatedAction){
+      this.stylefilecss = true;
     }
   }
 
