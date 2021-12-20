@@ -170,6 +170,7 @@ export class EventsManeuversComponent implements OnInit {
   searchElements: any;
   actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
   edition: boolean = false;
+  changeErrorTime: boolean = false;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
@@ -954,10 +955,18 @@ export class EventsManeuversComponent implements OnInit {
             this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         })
       }else{
-        console.log('Se reliazara Update en actionsTemporary');
-        this.loadingScreenService.stopLoading();
-      }
-    }
+            this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
+              if(resp){
+                setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
+                this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
+              }
+            },
+            error =>{
+                this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            })
+      } 
+    }else{ this.loadingScreenService.stopLoading(); }
   }
 
   validateFormBeforeSave(actionsData){
@@ -966,11 +975,20 @@ export class EventsManeuversComponent implements OnInit {
       action.errorActionsOne = (index == 0 && isNullOrUndefined(action.actionTypeId));
       action.errorActionsTwo = (index == 1 && isNullOrUndefined(action.actionTypeId));
       if(action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
+
+      // if(moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate() || moment(action.instructionTime).toDate() > moment(action.confirmationTime).toDate())
+      //   this.changeErrorTime = true;
+
+      // if(moment(action.occurrenceTime).toDate() < moment(action.instructionTime).toDate() || moment(action.occurrenceTime).toDate() > moment(action.confirmationTime).toDate())
+      //   this.changeErrorTime = true;
+
+      // if(moment(action.confirmationTime).toDate() < moment(action.instructionTime).toDate() || moment(action.confirmationTime).toDate() < moment(action.occurrenceTime).toDate())
+      //   this.changeErrorTime = true;
     });
     return !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[1].errorActionsTwo);
   }
 
-  clickedCancel(event){
+  clickedCancel(actionsData){
     this.edition = false;
   }
   //Sección de cambios en formulario
@@ -996,13 +1014,69 @@ export class EventsManeuversComponent implements OnInit {
   }
   onChangeInstructionTime(event, data: ActionsTemporaryModel){
     data.instructionTime = moment(event).format('MM/DD/YYYY HH:mm');
+    this.instructionTimeChecked(data);
+
   }
   onChangeOcurrenceTime(event, data: ActionsTemporaryModel){
     data.occurrenceTime = moment(event).format('MM/DD/YYYY HH:mm');
+    this.ocurrenceTimeChecked(data);
+
   }
   onChangeConfirmationTime(event, data: ActionsTemporaryModel){
     data.confirmationTime = moment(event).format('MM/DD/YYYY HH:mm');
+    this.confirmationTimeChecked(data);
+
   }
+
+  instructionTimeChecked(data: ActionsTemporaryModel) {
+    data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
+    data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
+    if (data.instructionTime != undefined) {
+      if (Date.parse(data.instructionTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+        data.instructionTime = data.instructionTime;
+      } else {
+        this.generateMessageSioNotification('error','','La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.',true,true,false);
+      }
+    }
+  }
+
+  ocurrenceTimeChecked(data: ActionsTemporaryModel) {
+    data.occurrenceTime = data.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.occurrenceTime);
+    data.occurrenceTime = this.utils.convertDateFormatServer(data.occurrenceTime);
+    data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.occurrenceTime : this.utils.convertDateFormatServer(data.instructionTime);
+    if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
+      if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+          data.occurrenceTimeChecked = true;
+          data.occurrenceTime = data.occurrenceTime;
+          data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
+      } else {
+        this.generateMessageSioNotification('error','','La hora de ocurrencia de esta acción debe ser menor o igual a la hora del sistema.',true,true,false);
+      }
+    } else {
+        this.generateMessageSioNotification('error','','La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.',true,true,false);
+    }
+  }
+
+  confirmationTimeChecked(data: ActionsTemporaryModel) {
+    data.confirmationTime = data.confirmationTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.confirmationTime);
+    data.confirmationTime = data.confirmationTime == null ? this.utils.convertDateFormatServer(data.confirmationTime) : data.confirmationTime;
+    data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.confirmationTime : data.instructionTime;
+    data.occurrenceTime = isNullOrUndefined(data.occurrenceTime) ? data.confirmationTime : data.occurrenceTime;
+
+    if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
+      if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+          data.confirmationTimeChecked = true;
+          data.confirmationTime = data.confirmationTime == null ? data.confirmationTime : data.confirmationTime;
+          data.occurrenceTimeChecked = data.occurrenceTime != null ? true : data.occurrenceTimeChecked;
+          data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
+      } else {
+        this.generateMessageSioNotification('error','','La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.',true,true,false);
+      }
+    }
+    else
+      this.generateMessageSioNotification('error','','La hora de confirmación de esta acción debe ser mayor o igual a la de ocurrencia o de instruccíon.',true,true,false);
+  }
+
   onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>){
     arrayActions[0].dna = arrayActions[1].dna = Number.parseFloat(event.value).toFixed(2);  
   }
@@ -1045,5 +1119,19 @@ export class EventsManeuversComponent implements OnInit {
     })
     this.searchElements = null;
     setTimeout(() => {  this.loadingScreenService.stopLoading();  }, 2000); 
+  }
+
+  generateMessageSioNotification(typeNotification: string,titleNotification: string,message: string,closeButton: boolean,cancelButton: boolean,confirmButton: boolean){
+    const Notificationalert = new SioAlertModel(
+      {
+        type: typeNotification,
+        title: titleNotification,
+        text: message,
+        showCloseButton: closeButton,
+        showCancelButton: cancelButton,
+        showConfirmButton: confirmButton
+      }
+    );
+    this.sioAlertService.alert(Notificationalert).then();
   }
 }
