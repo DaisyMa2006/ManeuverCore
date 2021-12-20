@@ -156,4 +156,11 @@ describe('HistoricalComponent', () => {
     component.valueChangeCombo(event, 1, action);
     expect(component).toBeTruthy();
   });
+
+  it('should set selected actions', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
+    component.grid.getSelectedRecords = () => { return [] }
+    component.rowSelectOrDeselect()
+    expect(component.selectedActions.length).toEqual(0);
+  });
 });

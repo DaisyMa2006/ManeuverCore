@@ -98,4 +98,11 @@ describe('TypicalComponent', () => {
     component.typicals = component.allElementsForConsecutive(typicalsMock.loadTypicalsMock());
     expect(component.typicals).toBe(consecutivesTypicals);
   });
+
+  it('should set selected actions', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
+    component.grid.getSelectedRecords = () => { return [] }
+    component.rowSelectOrDeselect()
+    expect(component.selectedActions.length).toEqual(0);
+  });
 });
