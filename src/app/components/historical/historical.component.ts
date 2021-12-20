@@ -30,6 +30,8 @@ export class HistoricalComponent implements OnInit {
   elements: Array<any> = [];
   consinaciones: any = null;
   validate: boolean = true;
+  selectedActions:Array<any> = [];
+  actionsSend:Array<any> = [];
   @Input() element: any;
   @Input() consignment: Array<ConsignacionesModel>;
   @Input() historicals: Array<FlowModel>;
@@ -184,11 +186,12 @@ export class HistoricalComponent implements OnInit {
 
   //Insertar flujo de maniobras y elementos a la lista de elementos seleccionable
   insertHistoricalFlows() {
-    if (this.actionsHistoricals != null) {
-      for (let i = 0; i < this.actionsHistoricals.length; i++) {
+    this.actionsSend = this.selectedActions.length > 0 ? this.selectedActions : this.actionsHistoricals;
+    if (this.actionsSend != null) {
+      for (let i = 0; i < this.actionsSend.length; i++) {
         for (let j = 0; j < this.dataConsignmentHistory.length; j++) {
-          if (this.dataConsignmentHistory[j].consignmentForAction === this.actionsHistoricals[i].consignmentId) {
-            this.actionsHistoricals[i].consignmentId = this.dataConsignmentHistory[j].consecutiveAssociated;
+          if (this.dataConsignmentHistory[j].consignmentForAction === this.actionsSend[i].consignmentId) {
+            this.actionsSend[i].consignmentId = this.dataConsignmentHistory[j].consecutiveAssociated;
             break;
           }
         }
@@ -209,7 +212,7 @@ export class HistoricalComponent implements OnInit {
       }
     });
 
-    this.sendActionsHistoricals.emit({ "actions": this.actionsHistoricals, "elements": this.elements });
+    this.sendActionsHistoricals.emit({ "actions": this.actionsSend, "elements": this.elements });
     this.disabledButtonSaveAddIndex.emit(true);
     this.closeHistoricalsModal.nativeElement.click();
   }
@@ -233,5 +236,9 @@ export class HistoricalComponent implements OnInit {
     notifications.Message = message;
     notifications.Type = type;
     this.sioAlertService.notifications(notifications);
+  }
+
+  rowSelectOrDeselect() {
+    this.selectedActions = this.grid.getSelectedRecords();
   }
 }
