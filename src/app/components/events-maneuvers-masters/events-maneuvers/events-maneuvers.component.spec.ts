@@ -36,7 +36,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { elementsMockClass } from '@utils/mocks/elementsMock';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { of, throwError } from 'rxjs';
-import { reject } from 'lodash';
 import * as moment from 'moment';
 
 describe('Test in EventsManeuversComponent: ', () => {
@@ -690,12 +689,12 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedSave in case update actions', () => {
-    spyOn(actionsTemporaryService,'createActionTemporary').and.returnValue(of(true));
+    spyOn(actionsTemporaryService,'editActionTemporary').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = false;
     data[1].isNew = false;
     component.clickedSave(data);
-    expect(actionsTemporaryService.createActionTemporary).not.toHaveBeenCalled();
+    expect(actionsTemporaryService.editActionTemporary).toHaveBeenCalled();
   })
 
   it('clickedEdit', () => {
@@ -741,19 +740,19 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
     component.onChangeInstructionTime(date,actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
   })
 
   it('onChangeOcurrenceTime', () => {
     const date = moment().toDate();
     component.onChangeOcurrenceTime(date,actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
   })
 
   it('onChangeConfirmationTime', () => {
     const date = moment().toDate();
     component.onChangeConfirmationTime(date,actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
   })
 
   it('onChangePriorAuthorization', () => {
