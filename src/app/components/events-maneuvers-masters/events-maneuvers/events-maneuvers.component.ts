@@ -960,6 +960,7 @@ export class EventsManeuversComponent implements OnInit {
               if(resp){
                 setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
                 this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
+                this.edition = false;
               }
             },
             error =>{
@@ -1049,12 +1050,11 @@ export class EventsManeuversComponent implements OnInit {
     data.instructionTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
     if(!isNullOrUndefined(data.instructionTime))
       this.instructionTimeChecked(data);
-
   }
   onChangeOcurrenceTime(event, data: ActionsTemporaryModel){
     data.occurrenceTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
     if(!isNullOrUndefined(data.occurrenceTime))
-    this.ocurrenceTimeChecked(data);
+      this.ocurrenceTimeChecked(data);
 
   }
   onChangeConfirmationTime(event, data: ActionsTemporaryModel){
