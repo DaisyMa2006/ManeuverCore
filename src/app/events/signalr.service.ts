@@ -28,19 +28,19 @@ export class SignalRService {
 
       this.hubConnection.onreconnecting((error) => {
         this.message = 'Se ha perdido la conexión con el Servidor. Intentando Reconectar... ';
-        console.log(this.message + error);
+        console.debug(this.message + error);
         // this.disableUi(true);
       });
 
       this.hubConnection.onclose((error) => {
         this.message = 'Se ha perdido la conexión con el Servidor. ';
-        console.log(this.message);
+        console.debug(this.message);
         this.disableUi(true);
       });
 
       this.hubConnection.onreconnected((connectionId) => {
         this.message = 'Conexión reestablecida! ';
-        console.log(this.message + ' Con Id: ' + connectionId);
+        console.debug(this.message + ' Con Id: ' + connectionId);
         this.disableUi(false);
       });
 

@@ -30,7 +30,6 @@ export class ExceptionLogBitacoraService {
   }
 
   private handleError(error: any): Promise<any> {
-    console.log('error' + error);
     return Promise.reject(error.message || error);
   }
 

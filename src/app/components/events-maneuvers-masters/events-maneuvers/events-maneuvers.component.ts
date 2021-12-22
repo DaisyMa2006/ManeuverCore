@@ -49,7 +49,7 @@ const $ = require('jquery');
   styleUrls: ['./events-maneuvers.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
-export class EventsManeuversComponent implements OnInit, DoCheck {
+export class EventsManeuversComponent implements OnInit {
   @Input() statusEvent;
   utils = new utils();
   /**
@@ -195,10 +195,6 @@ export class EventsManeuversComponent implements OnInit, DoCheck {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     
   }
-  ngDoCheck(): void {
-    console.log("ngDoCheck");
-  }
-    
 
   ngOnInit() {
     this.getAllElements();
