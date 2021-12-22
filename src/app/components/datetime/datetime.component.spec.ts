@@ -32,12 +32,4 @@ describe('DatetimeComponent', () => {
     component.change({});
     expect(component.valueChange.emit).toHaveBeenCalledWith({});
   });
-
-  it('should test focus', () => {
-    component.defaultTab = 'time';
-    component.dateValue = undefined;
-    spyOn(component, 'change');
-    component.focus({});
-    expect(component.change).toHaveBeenCalledWith(component.dateValue);
-  });
 });

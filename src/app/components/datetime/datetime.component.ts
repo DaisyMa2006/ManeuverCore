@@ -1,8 +1,10 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import utils from '../../utils/utils';
+import { L10n, loadCldr } from '@syncfusion/ej2-base';
+loadCldr(require("cldr-data/main/es-CO/numbers.json"),
+  require("cldr-data/main/es-CO/ca-gregorian.json"),
+  require("cldr-data/main/es-CO/timeZoneNames.json"));
 
-declare var require: any;
-var $ = require('jquery');
 
 @Component({
   selector: 'datetime',
@@ -20,6 +22,9 @@ export class DatetimeComponent implements OnInit {
   @Input() alert: any;
   @Input() defaultTab: string;
   @Input() readOnlyInput: boolean = false;
+  @Input() titleComponent: string = "";
+  @Input() showClearButton: boolean = false;
+
   @Output() valueChange = new EventEmitter();
 
   // private _alert: any;
@@ -39,43 +44,25 @@ export class DatetimeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.dateValue = this.date !== null && this.date !== undefined ? new Date(this.date) : null;
+    this.loadComponent();
     this.minDate = this.min !== null && this.min !== undefined ? new Date(this.min) : null;
   }
 
   change(event: any) {
-    this.valueChange.emit(event);
-  }
-
-  focus(event: any) {
-    if (this.defaultTab === 'time' && (this.dateValue === null || this.dateValue === undefined)) {
-      this.dateValue = new Date();
-      this.change(this.dateValue);
+    if (event != undefined && event != null) {
+      this.valueChange.emit(event);
     }
   }
 
-  ngOnChanges(changes: any) {
-    if (changes['date'] !== undefined) {
-      this.dateValue = changes['date'].currentValue !== null && changes['date'].currentValue !== undefined
-        ? new Date(changes['date'].currentValue) : null;
-    }
-      // this.dateValue = changes["date"].currentValue !== null && changes["date"].currentValue !== undefined
-      //   ? new Date(changes["date"].currentValue) : changes["date"].previousValue !== null
-      //   && changes["date"].previousValue !== undefined
-      //   ? new Date(changes["date"].previousValue) : null;
 
-    this.utils.convertDate(this.dateValue);
-
-    if (changes['format'] !== undefined) {
-      this.format = changes['format'].currentValue;
-    }
-
-    if (changes['min'] !== undefined) {
-      this.minDate = new Date(this.min);
-    }
-
-    if (changes['max'] !== undefined) {
-      this.maxDate = new Date(this.max);
-    }
+  public loadComponent() {
+    L10n.load({
+      'es-CO': {
+        datetimepicker: {
+          today: "Hoy",
+          placeholder: "Elige una fecha"
+        }
+      }
+    });
   }
 }
