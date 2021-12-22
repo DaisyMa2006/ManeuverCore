@@ -12,7 +12,6 @@ import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import { EventsService } from 'src/app/api/services/sio/events.service';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
-import { DateInputComponent } from '@progress/kendo-angular-dateinputs';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { environment } from 'src/environments/environment';
 import { ActionService } from 'src/app/api/services/sio/action.service';
@@ -22,6 +21,13 @@ import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { FlowModel } from 'src/app/model/Flow.model';
 import { CreateActionsParams } from 'src/app/model/Actions.model';
 import { Subscription } from 'rxjs';
+import * as moment from 'moment';
+import { CalendarComponent } from '@syncfusion/ej2-angular-calendars';
+import { L10n, loadCldr } from '@syncfusion/ej2-base';
+loadCldr(require("cldr-data/main/es-CO/numbers.json"),
+  require("cldr-data/main/es-CO/ca-gregorian.json"),
+  require("cldr-data/main/es-CO/timeZoneNames.json"));
+
 
 declare var require: any
 var $ = require('jquery');
@@ -39,7 +45,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   @Input() validated: any;
 
   @ViewChild('gridClone') public grid: GridComponent;
-  @ViewChild('calendar') public calendar: DateInputComponent;
+  @ViewChild('calendar') public calendar: CalendarComponent;
 
   modalShow = false;
   min: Date;
@@ -101,6 +107,14 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
     this.consigmentsFilter.Consecutive = this.consignmentId;
     this.consigmentsFilter.ScheduledStartDate = this.dateFilter;
     this.validateFlowsForSave();
+    L10n.load({
+      'es-CO': {
+        calendar: {
+          today: "Hoy",
+          placeholder: "Elige una fecha"
+        }
+      }
+    });
   }
 
   ngAfterViewInit() {
@@ -199,32 +213,21 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   }
 
   valueChangeDate(event) {
-    let dateSelectedTransform = this.datePipe.transform(event, 'dd/MM/yyyy');
-    let dateIsPresentInArray = this.datesForClone.findIndex(dateIsPresentItem => dateIsPresentItem.dateSelectedWithFormat == dateSelectedTransform);
-    if (dateIsPresentInArray == -1) {
-      this.datesForClone.push({ 'dateSelectedWithFormat': dateSelectedTransform, 'dateSelected': event });
-    } else {
-      this.datesForClone.splice(dateIsPresentInArray, 1);
-    }
-    this.datesForClone = this.sortingByMinorDate(this.datesForClone);
-    this.orderDatesToShow(this.datesForClone);
-  }
+    var datesCalendar = [...this.calendar.values];
 
-  dateClick() {
-    this.dateValue = null;
-  }
-
-  orderDatesToShow(datesToshow: Array<any>) {
-    this.datesToShow = [];
-    datesToshow.forEach(dateToShow => {
-      if (this.datesToShow.length > 0) {
-        let dateRightUndefinedIndex = this.datesToShow.findIndex(dateShowItem => dateShowItem.dateRight == undefined);
-        dateRightUndefinedIndex != -1 ? this.datesToShow[dateRightUndefinedIndex].dateRight = dateToShow.dateSelectedWithFormat + ' ' + this.daysForWeek[new Date(dateToShow.dateSelected).getDay()] :
-          this.datesToShow.push({ dateLeft: dateToShow.dateSelectedWithFormat + ' ' + this.daysForWeek[new Date(dateToShow.dateSelected).getDay()], dateRight: undefined });
-      } else {
-        this.datesToShow.push({ dateLeft: dateToShow.dateSelectedWithFormat + ' ' + this.daysForWeek[new Date(dateToShow.dateSelected).getDay()], dateRight: undefined });
+    var datesCalendarObj = datesCalendar.map(p => {
+        var datesSelectedWithFormat = moment(p).format('DD/MM/yyyy');
+        var dayName = moment(p).locale('es').format('dddd');
+        return {
+          'dateSelectedWithFormat': datesSelectedWithFormat,
+          'dateSelected': p,
+          'dateLeft': datesSelectedWithFormat + ' ' + dayName 
+        }
       }
-    });
+    );
+
+    this.datesToShow = this.sortingByMinorDate(datesCalendarObj);
+    this.datesForClone = [...this.datesToShow];
   }
 
   sortingByMinorDate(datesToClone) {
