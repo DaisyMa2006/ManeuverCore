@@ -32,8 +32,10 @@
                             <div class="card-body">
                                 <div *ngIf="selectedSubsystem != null">
                                     <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false"
-                                        [dataSource]='selectedSubsystem.elements' [allowTextWrap]='true' height='300'>
+                                        [dataSource]='selectedSubsystem.elements' [allowTextWrap]='true' height='300'
+                                        (rowSelected)='rowSelectOrDeselect()' (rowDeselected)='rowSelectOrDeselect()'>
                                         <e-columns>
+                                            <e-column type='checkbox' width='25'></e-column>
                                             <e-column field='name' headerText='Elemento' width='200'></e-column>
                                         </e-columns>
                                     </ejs-grid>
