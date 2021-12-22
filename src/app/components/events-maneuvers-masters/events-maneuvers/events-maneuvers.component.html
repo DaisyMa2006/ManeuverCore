@@ -19,9 +19,11 @@
                         <div class="col-md-3">
                             <label class="title mb-0">Fecha</label>
                             <div class="div-date d-block mt-1">
-                                <date id="filterDate" [date]="dateFilter" [format]="'dd/MM/yyyy'"
-                                    (valueChange)="changeStartDateManeuver($event)" [enabled]="validated.EVENT_MODIFICAR_FECHA_CONSULTA"
-                                    [readOnly]="true"></date>
+                                <date id="filterDate" 
+                                    [date]="dateFilter" 
+                                    [format]="'dd/MM/yyyy'"
+                                    (valueChange)="changeStartDateManeuver($event)" 
+                                    [enabled]="validated.EVENT_MODIFICAR_FECHA_CONSULTA"></date>
                             </div>
                         </div>
                     </div>
@@ -38,7 +40,7 @@
             <ejs-grid #grid id='Grid' [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
                 [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings"
                 [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
-                [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsData'
+                [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='dataListSubject | async'
                 [allowTextWrap]='true' [editSettings]='editSettings' [toolbar]='toolbar' (detailDataBound)="loadDataActionSelect($event)"
                 (toolbarClick)='clickHandler($event)' (actionBegin)='actionBegin($event)' (load)='onLoad()'
                 (rowSelected)='rowSelected($event)' (rowDeselected)='rowDeselected($event)'
@@ -72,9 +74,9 @@
                                             </div>
                                             <div class="col-md-1 p-0">
                                                   <span class="label"><strong>Disponible</strong></span><br>
-                                                  <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
+                                                  <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
                                                       [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                  </datetime>
+                                                  </datetimekendo>
                                           </div>
                                             <div class="col-md-2-event-actions ml-2">
                                               <span class="label"><strong>Acción *</strong></span><br>
@@ -91,9 +93,9 @@
                                               <div class="row">
                                                   <div>
                                                       <span class="label"><strong>Instrucción</strong></span><br>
-                                                      <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
+                                                      <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
                                                           [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                      </datetime>
+                                                      </datetimekendo>
                                                   </div>
                                                   <div class="ml-1 pt-2">
                                                       <span class="label"></span><br>
@@ -105,9 +107,9 @@
                                               <div class="row">
                                                   <div>
                                                       <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                      <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                                      <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
                                                           [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                      </datetime>
+                                                      </datetimekendo>
                                                   </div>
                                                   <div class="ml-1 pt-2">
                                                       <span class="label"></span><br>
@@ -119,9 +121,9 @@
                                               <div class="row">
                                                   <div>
                                                       <span class="label"><strong>Confirmación</strong></span><br>
-                                                      <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
+                                                      <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
                                                           [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                      </datetime>
+                                                      </datetimekendo>
                                                   </div>
                                                   <div class="ml-1 pt-2">
                                                       <span class="label"></span><br>
@@ -182,9 +184,9 @@
                                                       <div class="row">
                                                           <div>
                                                               <span class="label"><strong>Instrucción</strong></span><br>
-                                                              <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
+                                                              <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
                                                                   [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                              </datetime>
+                                                              </datetimekendo>
                                                           </div>
                                                           <div class="ml-1 pt-2">
                                                               <span class="label"></span><br>
@@ -196,9 +198,9 @@
                                                       <div class="row">
                                                           <div>
                                                               <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                              <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                                              <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
                                                                   [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                              </datetime>
+                                                              </datetimekendo>
                                                           </div>
                                                           <div class="ml-1 pt-2">
                                                               <span class="label"></span><br>
@@ -210,9 +212,9 @@
                                                       <div class="row">
                                                           <div>
                                                               <span class="label"><strong>Confirmación</strong></span><br>
-                                                              <datetime class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
+                                                              <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
                                                                   [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                              </datetime>
+                                                              </datetimekendo>
                                                           </div>
                                                           <div class="ml-1 pt-2">
                                                               <span class="label"></span><br>
@@ -228,7 +230,7 @@
                         </div>
                         <hr>
                     </div>
-                  </ng-template>
+                </ng-template>
                 <e-columns>
                     <e-column type='checkbox' width='40'></e-column>
                     <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true'>

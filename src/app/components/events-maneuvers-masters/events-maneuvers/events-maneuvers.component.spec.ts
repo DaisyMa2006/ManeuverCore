@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { GridModule, GridAllModule, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
-import { DatePickerModule, DateTimePickerModule } from '@progress/kendo-angular-dateinputs';
 import { DatePipe } from '@angular/common';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TooltipModule } from '@syncfusion/ej2-angular-popups';
@@ -38,6 +37,7 @@ import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { of, throwError } from 'rxjs';
 import { reject } from 'lodash';
 import * as moment from 'moment';
+import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -84,13 +84,14 @@ describe('Test in EventsManeuversComponent: ', () => {
         HttpClientTestingModule,
         GridModule,
         GridAllModule,
-        DatePickerModule,
         RouterTestingModule,
         TooltipModule,
         FormsModule,
         ReactiveFormsModule,
+        NgbModule,
         DateTimePickerModule,
-        NgbModule
+        CalendarModule,
+        TimePickerModule
       ],
       providers: [
         EventsService,

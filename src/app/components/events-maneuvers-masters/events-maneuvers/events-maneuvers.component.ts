@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -39,6 +39,7 @@ import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.com
 import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
+import { BehaviorSubject } from 'rxjs';
 
 declare var require: any;
 const $ = require('jquery');
@@ -46,9 +47,10 @@ const $ = require('jquery');
   selector: 'events-maneuvers',
   templateUrl: './events-maneuvers.component.html',
   styleUrls: ['./events-maneuvers.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
-export class EventsManeuversComponent implements OnInit {
+export class EventsManeuversComponent implements OnInit, DoCheck {
   @Input() statusEvent;
   utils = new utils();
   /**
@@ -171,6 +173,8 @@ export class EventsManeuversComponent implements OnInit {
   actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
   edition: boolean = false;
 
+  dataListSubject = new BehaviorSubject<any[]>([]);
+
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
     private maneuversService: ManeuversService,
@@ -185,9 +189,15 @@ export class EventsManeuversComponent implements OnInit {
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
     private ngZone: NgZone,
+    private changeDetaction: ChangeDetectorRef,
     @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    
   }
+  ngDoCheck(): void {
+    console.log("ngDoCheck");
+  }
+    
 
   ngOnInit() {
     this.getAllElements();
@@ -229,6 +239,8 @@ export class EventsManeuversComponent implements OnInit {
         this.maneuverSecuence(this.eventsData);
         this.TempFilter();    
         this.loadingScreenService.stopLoading();
+        this.dataListSubject.next([...this.loadObjectActionsTemporary(data)]);
+        this.changeDetaction.detectChanges();
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -320,7 +332,7 @@ export class EventsManeuversComponent implements OnInit {
    */
   disable() {
     const arg = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) &&
-      this.hasPermission(environment.permissions.EVENT_CREAR_EVENTO) && this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))
+    this.hasPermission(environment.permissions.EVENT_CREAR_EVENTO) && this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))
     if (!arg) {
       this.grid.editSettings.allowAdding = false;
       this.grid.editSettings.allowEditing = false;
@@ -705,6 +717,8 @@ export class EventsManeuversComponent implements OnInit {
           data = this.utilsSecuences.listSecuences(data);
           this.maneuverSecuence(data);
           this.eventsData = [...this.loadObjectActionsTemporary(data)];
+          this.dataListSubject.next([...this.loadObjectActionsTemporary(data)]);
+          this.changeDetaction.detectChanges();
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -717,6 +731,8 @@ export class EventsManeuversComponent implements OnInit {
           data = this.utilsSecuences.listSecuences(data);
           this.maneuverSecuence(data);
           this.eventsData = [...this.loadObjectActionsTemporary(data)];
+          this.dataListSubject.next([...this.loadObjectActionsTemporary(data)]);
+          this.changeDetaction.detectChanges();
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
