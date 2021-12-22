@@ -540,29 +540,31 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(eventsService.updateEvent).toHaveBeenCalled();
   });
 
-  it('Should filter events By date', () => {
+  it('Should setted dateStart Value', () => {
     const event = "2020-12-01T05:00:00.000Z";
     spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{id:"1"}]))
     component.changeStartDateManeuver(event);
-    expect(eventsService.getEventsByDate).toHaveBeenCalled();
-  })
+    expect(component.dateStart).toEqual( new Date("2020-12-01T05:00:00.000Z"));
+  });
 
-  it('Should filter elements without date filter', () => {
-    const event = null;
+  it('Should setted dateEnd Value', () => {
+    const event = "2020-12-01T05:00:00.000Z";
+    spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{id:"1"}]))
+    component.changeEndDateManeuver(event);
+    expect(component.dateEnd).toEqual( new Date("2020-12-01T05:00:00.000Z"));
+  });
+
+  it('Should filter elements bi DateRange', () => {
+    component.dateStart = new Date("2020-12-01T05:00:00.000Z");
+    component.dateEnd = new Date("2020-12-02T05:00:00.000Z");
+
     component.utilsSecuences = utilsSecuences;
     component.utilsSecuences.listSecuences = () => []
-    spyOn(eventsService, 'getLastEvents').and.returnValue(Promise.resolve([{id:"1"}]))
+    spyOn(eventsService, 'getEventsByDateRange').and.returnValue(Promise.resolve([{id:"1"}]))
     spyOn(component,'elementObject');
-
-    component.changeStartDateManeuver(event);
-    expect(eventsService.getLastEvents).toHaveBeenCalled();
-  })
-
-  it('Should test catch of changeStartDateManeuver', () => {
-    spyOn(eventsService,'getLastEvents').and.returnValue(Promise.reject(false))
-    component.changeStartDateManeuver(null);
-    expect(eventsService.getLastEvents).toHaveBeenCalled();
-  })
+    component.getEventsFilterForDateRange();
+    expect(eventsService.getEventsByDateRange).toHaveBeenCalled();
+  }); 
 
   it('Should test actionBegin refresh action', () => {
     const childComponent = jasmine.createSpyObj('grid', ['clearSelection']);

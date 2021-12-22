@@ -144,6 +144,10 @@ export class EventsManeuversComponent implements OnInit {
   }
   descriptionFlow: string = '';
   descriptionFlowAditional: string = '';
+  public dateStart: Date;
+  public dateEnd: Date;
+  public minDateFilter: Date;
+  public maxDateFilter: Date;
   // Activa modal de notificación de error
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
@@ -243,6 +247,7 @@ export class EventsManeuversComponent implements OnInit {
     this.filterSettings = { type: 'Excel' };
     this.editparams = { params: { popupHeight: '300px' } };
     this.validated = this.auth.objectPermissions();
+    this.defaultDates();
   }
 
   loadEnableDeafult(){
@@ -696,11 +701,20 @@ export class EventsManeuversComponent implements OnInit {
     if (event) this.grid.clearSelection();
   }
 
+  changeStartDateManeuver(event){
+    this.dateStart = new Date(event);
+    this.minDateFilter = new Date(this.dateStart);
+  }
+
+  changeEndDateManeuver(event){
+    this.dateEnd = new Date(event);
+    this.maxDateFilter = new Date(this.dateEnd);
+  }
+
   //filtra por fecha
-  changeStartDateManeuver(event) {
-    this.dateFilter = this.datePipe.transform(event, 'yyyy-MM-dd hh:mm:ss');
-    if (this.dateFilter != null) {
-      this.eventManerversControllerService.getEventsByDate(this.dateFilter)
+  getEventsFilterForDateRange() {   
+    if (this.dateStart != null && this.dateEnd != null) {
+      this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd hh:mm:ss'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd hh:mm:ss'))
         .then((data) => {
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
@@ -710,21 +724,7 @@ export class EventsManeuversComponent implements OnInit {
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         });
-    } else {
-      this.eventManerversControllerService.getLastEvents('')
-        .then((data) => {
-          data = this.utilsSecuences.listSecuences(data);
-          this.elementObject(data);
-          data = this.utilsSecuences.listSecuences(data);
-          this.maneuverSecuence(data);
-          this.eventsData = [...this.loadObjectActionsTemporary(data)];
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        });
-    }
-    localStorage.setItem('TempFilter', this.dateFilter);
-    this.TempFilter();
+    }  
   }
 
   /* istanbul ignore next */
@@ -1168,5 +1168,11 @@ export class EventsManeuversComponent implements OnInit {
       }
     );
     this.sioAlertService.alert(Notificationalert).then();
+  }
+
+  defaultDates(): void {
+    let dayOperative = new Date();
+    this.minDateFilter = new Date(dayOperative.getFullYear() -1, dayOperative.getMonth(), dayOperative.getDate());
+    this.maxDateFilter = new Date(dayOperative.getFullYear() + 1, dayOperative.getMonth(), dayOperative.getDate());
   }
 }
