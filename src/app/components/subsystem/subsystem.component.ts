@@ -4,6 +4,8 @@ import { ElementsService } from '../../api/services/sio/elements.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import Utilities from 'src/app/utils/utilities';
+import { GridComponent } from '@syncfusion/ej2-angular-grids';
+import { isNullOrUndefined } from '@syncfusion/ej2-base';
 
 declare var require: any
 var $ = require('jquery');
@@ -21,11 +23,15 @@ export class SubsystemComponent implements OnInit {
   elements: Array<any> = [];
   validate: boolean = true;
   utilities = new Utilities();
+  selectedGridElements:Array<any> = [];
   @Input() element: any;
 
   @Output() addSubsystemElement = new EventEmitter();
 
   @ViewChild('closeSubsystemModal') closeSubsystemModal: ElementRef;
+
+  @ViewChild('grid')
+  grid: GridComponent;
 
   public dataMessageSubsystems = {
     "message": '',
@@ -92,10 +98,16 @@ export class SubsystemComponent implements OnInit {
   listSubsystemElements(subsystem) {
     this.selectedSubsystem = subsystem;
     this.validate = false;
+    this.selectedGridElements = [];
+    if(!isNullOrUndefined(this.grid)){
+      this.grid.clearSelection();
+      this.grid.refresh();
+    }    
   }
 
   insertSelectedElements() {
     this.loadingScreenService.startLoading(); // finaliza en el index
+    this.selectedSubsystem.elements = this.selectedGridElements.length > 0 ? this.selectedGridElements : this.selectedSubsystem.elements;
     this.selectedSubsystem.elements.forEach(element => {
       if (!this.elements.some(e => e.elementId === element.id)) {
         this.elements.push({
@@ -113,5 +125,9 @@ export class SubsystemComponent implements OnInit {
 
     this.addSubsystemElement.emit(this.elements);
     this.closeSubsystemModal.nativeElement.click();
+  }
+
+  rowSelectOrDeselect() {
+    this.selectedGridElements = this.grid.getSelectedRecords();
   }
 }
