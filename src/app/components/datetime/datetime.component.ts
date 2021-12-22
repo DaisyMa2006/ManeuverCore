@@ -45,7 +45,6 @@ export class DatetimeComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadComponent();
-    this.minDate = this.min !== null && this.min !== undefined ? new Date(this.min) : null;
   }
 
   change(event: any) {
@@ -53,8 +52,7 @@ export class DatetimeComponent implements OnInit {
       this.valueChange.emit(event);
     }
   }
-
-
+  
   public loadComponent() {
     L10n.load({
       'es-CO': {

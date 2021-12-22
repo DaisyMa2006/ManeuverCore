@@ -47,7 +47,6 @@ const $ = require('jquery');
   selector: 'events-maneuvers',
   templateUrl: './events-maneuvers.component.html',
   styleUrls: ['./events-maneuvers.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
 export class EventsManeuversComponent implements OnInit, DoCheck {
@@ -178,8 +177,6 @@ export class EventsManeuversComponent implements OnInit, DoCheck {
   edition: boolean = false;
   changeErrorTime: boolean = false;
 
-  dataListSubject = new BehaviorSubject<any[]>([]);
-
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
     private maneuversService: ManeuversService,
@@ -194,7 +191,6 @@ export class EventsManeuversComponent implements OnInit, DoCheck {
     private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
     private ngZone: NgZone,
-    private changeDetaction: ChangeDetectorRef,
     @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     
@@ -244,8 +240,6 @@ export class EventsManeuversComponent implements OnInit, DoCheck {
         this.maneuverSecuence(this.eventsData);
         this.TempFilter();    
         this.loadingScreenService.stopLoading();
-        this.dataListSubject.next([...this.loadObjectActionsTemporary(data)]);
-        this.changeDetaction.detectChanges();
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -714,26 +708,24 @@ export class EventsManeuversComponent implements OnInit, DoCheck {
   }
 
   changeStartDateManeuver(event){
-    this.dateStart = new Date(event);
-    this.minDateFilter = new Date(this.dateStart);
+    this.dateStart = event.value
+    this.minDateFilter = event.value
   }
 
   changeEndDateManeuver(event){
-    this.dateEnd = new Date(event);
-    this.maxDateFilter = new Date(this.dateEnd);
+    this.dateEnd = event.value
+    this.maxDateFilter = event.value;
   }
 
   //filtra por fecha
   getEventsFilterForDateRange() {   
     if (this.dateStart != null && this.dateEnd != null) {
-      this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd hh:mm:ss'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd hh:mm:ss'))
+      this.eventManerversControllerService.getEventsByDateRange(moment(this.dateStart).format('yyyy-MM-DD hh:mm:ss'), moment(this.dateEnd).format('yyyy-MM-DD hh:mm:ss'))
         .then((data) => {
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
           this.maneuverSecuence(data);
           this.eventsData = [...this.loadObjectActionsTemporary(data)];
-          this.dataListSubject.next([...this.loadObjectActionsTemporary(data)]);
-          this.changeDetaction.detectChanges();
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
