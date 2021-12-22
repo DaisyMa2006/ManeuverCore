@@ -23,13 +23,16 @@
                                 <div class="col-md-3">
                                     <label class="title m-0">Fecha</label>
                                     <div class="div-date d-block mt-1">
-                                        <date id="filterDate" [date]="date" [format]="'dd/MM/yyyy'"
-                                            (valueChange)="searchByDate($event)" [enabled]="validated.BUSCAR_POR_FECHA">
+                                        <date id="filterDate" 
+                                            [date]="date" 
+                                            [format]="'dd/MM/yyyy'"
+                                            [enabled]="validated.BUSCAR_POR_FECHA"
+                                            (valueChange)="searchByDate($event)">
                                         </date>
                                     </div>
                                 </div>
                                 <div class="col-md-9">
-                                    <label class="title m-0">Estado</label>
+                                    <label class="title">Estado</label>
                                     <div class="d-block">
                                         <div class="d-flex bd-highlight">
                                             <div class="w-100">

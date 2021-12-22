@@ -86,7 +86,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('childtemplateTypeElement', { static: true }) public childtemplateTypeElement: any;
   @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
-  @ViewChild('multiselect')
   @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
   @ViewChild('showAffectations') showAffectations: AffectationsViewComponent;
@@ -1248,7 +1247,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     localStorage.removeItem('TempFilter');
     this.search.text = '';
     this.consigmentsFilter.Consecutive = null;
-    this.consigmentsFilter.ScheduledStartDate = event == null ? null : this.utils.convertDate(this.utils.convertDateWithoutHours(event));
+    this.consigmentsFilter.ScheduledStartDate = event == null ? null : moment(event).hour(0).minute(0).format("MM/DD/YYYY");
     this.consigmentsFilter.ActualStatusIds = this.defaultMultiselect;
     if (this.consigmentsFilter.ScheduledStartDate != null) {
       //this.searchConsignments();
