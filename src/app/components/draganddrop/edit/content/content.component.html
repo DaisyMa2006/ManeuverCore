@@ -1,6 +1,6 @@
 <div class="card" id="draggablecontentedit{{action.index}}"
-  [ngClass]="{'hide-div':hideAction, 'opacity-card':actionOpacity}">
-  <div class="card-body" [ngClass]="action.isNew?'color-background':''">
+  [ngClass]="{'hide-div':hideAction, 'opacity-card':actionOpacity, 'card-bodyejecucionfather':stylefilecss }">
+  <div class="card-body" [ngClass]="action.isNew?'color-background':stylefilecss ? 'card-bodyejecucion':''">
     <draggable-body-edit [index]="action.index"  [action]="action" [additionalFieldsArray]="additionalFieldsArray" [actions]="actions" [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
       [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [elements]="elements" [elementsType]="elementsType" [systemsInDb]="systemsInDb"
       [consignmentsList]="consignmentsList" [blockComponent]="blockComponent" [causesActivedByPanel]="causesActivedByPanel"

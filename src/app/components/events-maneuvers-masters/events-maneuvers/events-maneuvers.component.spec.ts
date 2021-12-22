@@ -35,7 +35,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { elementsMockClass } from '@utils/mocks/elementsMock';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { of, throwError } from 'rxjs';
-import { reject } from 'lodash';
 import * as moment from 'moment';
 import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 
@@ -542,29 +541,31 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(eventsService.updateEvent).toHaveBeenCalled();
   });
 
-  it('Should filter events By date', () => {
+  it('Should setted dateStart Value', () => {
     const event = "2020-12-01T05:00:00.000Z";
     spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{id:"1"}]))
     component.changeStartDateManeuver(event);
-    expect(eventsService.getEventsByDate).toHaveBeenCalled();
-  })
+    expect(component.dateStart).toEqual( new Date("2020-12-01T05:00:00.000Z"));
+  });
 
-  it('Should filter elements without date filter', () => {
-    const event = null;
+  it('Should setted dateEnd Value', () => {
+    const event = "2020-12-01T05:00:00.000Z";
+    spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{id:"1"}]))
+    component.changeEndDateManeuver(event);
+    expect(component.dateEnd).toEqual( new Date("2020-12-01T05:00:00.000Z"));
+  });
+
+  it('Should filter elements bi DateRange', () => {
+    component.dateStart = new Date("2020-12-01T05:00:00.000Z");
+    component.dateEnd = new Date("2020-12-02T05:00:00.000Z");
+
     component.utilsSecuences = utilsSecuences;
     component.utilsSecuences.listSecuences = () => []
-    spyOn(eventsService, 'getLastEvents').and.returnValue(Promise.resolve([{id:"1"}]))
+    spyOn(eventsService, 'getEventsByDateRange').and.returnValue(Promise.resolve([{id:"1"}]))
     spyOn(component,'elementObject');
-
-    component.changeStartDateManeuver(event);
-    expect(eventsService.getLastEvents).toHaveBeenCalled();
-  })
-
-  it('Should test catch of changeStartDateManeuver', () => {
-    spyOn(eventsService,'getLastEvents').and.returnValue(Promise.reject(false))
-    component.changeStartDateManeuver(null);
-    expect(eventsService.getLastEvents).toHaveBeenCalled();
-  })
+    component.getEventsFilterForDateRange();
+    expect(eventsService.getEventsByDateRange).toHaveBeenCalled();
+  }); 
 
   it('Should test actionBegin refresh action', () => {
     const childComponent = jasmine.createSpyObj('grid', ['clearSelection']);
@@ -691,12 +692,12 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedSave in case update actions', () => {
-    spyOn(actionsTemporaryService,'createActionTemporary').and.returnValue(of(true));
+    spyOn(actionsTemporaryService,'editActionTemporary').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = false;
     data[1].isNew = false;
     component.clickedSave(data);
-    expect(actionsTemporaryService.createActionTemporary).not.toHaveBeenCalled();
+    expect(actionsTemporaryService.editActionTemporary).toHaveBeenCalled();
   })
 
   it('clickedEdit', () => {
@@ -742,19 +743,19 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
     component.onChangeInstructionTime(date,actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
   })
 
   it('onChangeOcurrenceTime', () => {
     const date = moment().toDate();
     component.onChangeOcurrenceTime(date,actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
   })
 
   it('onChangeConfirmationTime', () => {
     const date = moment().toDate();
     component.onChangeConfirmationTime(date,actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
   })
 
   it('onChangePriorAuthorization', () => {

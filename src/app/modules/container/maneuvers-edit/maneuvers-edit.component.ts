@@ -922,7 +922,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   });
               }
 
-              this.flowService.update(this.flow, this.validated.USUARIO_CND)
+              this.flowService.update(this.flow, this.validated.USUARIO_CND, this.dateFilter)
                 .then((response) => {
                   const data = { ...response.flow };
                   this.flow = data;

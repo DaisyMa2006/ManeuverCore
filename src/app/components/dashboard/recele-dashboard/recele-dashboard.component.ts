@@ -10,6 +10,7 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { Router } from '@angular/router';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
 import { PageSettingsModel } from '@syncfusion/ej2-grids';
+import { SioAlertModel } from '@shared/model/sio-alert.model';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -26,6 +27,7 @@ export class ReceleDashboardComponent implements OnInit {
   utils;
   recommendationsRecelePi: Array<any> = [];
   errorFlagPI: boolean = false;
+  inbucle : boolean = false;
   @Output() dataFlowsForDay = new EventEmitter();
   utilities = new Utilities();
   constructor(private receleService: ReceleService,
@@ -57,15 +59,39 @@ export class ReceleDashboardComponent implements OnInit {
     this.transformDataReceleForCurrentDay();
   }
 
-  getReceleForCurrentDay() {
-    this.receleService.getFlowsReceleDashboard({})
+  getReceleForCurrentDay(n = 0) {
+    if ((!this.inbucle && n== 0) || (this.inbucle && n>0)){
+      this.receleService.getFlowsReceleDashboard({})
       .then((data) => {
         this.recommendationsForDay = data;
         this.transformDataReceleForCurrentDay();
+        this.inbucle = false;
       })
-      .catch((error) => {
-        this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      .catch(async (error) => {
+        if (n > 3)  {
+          const alertModel = new SioAlertModel(
+            {
+              type: "error",
+              title: "",
+              text: "No se puede recuperar la conexión con el servidor PI. Contactar con el administrador del sistema."
+            }            
+          );
+          this.sioAlertService.alert(alertModel);
+          this.inbucle = false;
+        }else{          
+          this.inbucle = true;
+          n++;
+          await this.delay(30 * n);
+          this.getReceleForCurrentDay(n);
+        }        
       });
+    }    
+  }
+
+   delay(n){
+    return new Promise(function(resolve){
+        setTimeout(resolve,n*1000);
+    });
   }
 
   transformDataReceleForCurrentDay() {

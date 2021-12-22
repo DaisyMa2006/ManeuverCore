@@ -75,7 +75,7 @@
     margin-bottom: 10px;
     }
     .isValidated-class {        
-    border: 2px solid black !important;
+    border: 2px solid  #5417A2 !important;
     border-radius: 18px !important;
     box-shadow: 0 0px 10px rgb(117 120 123 / 20%), 0 0 10px rgb(117 120 123 / 20%) !important;
     margin-bottom: 1px;   
@@ -261,6 +261,10 @@
     padding-top: 30px;
     width: 362px;
     right: 30px;
+}
+
+.colorback{
+    background: red;
 }
 
 .overlapDivElementsBody {

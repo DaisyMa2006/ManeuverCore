@@ -30,8 +30,10 @@
                             </div>
                             <div class="card-body p-2">
                                 <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false"
-                                    [dataSource]='actionsTypicals' [allowTextWrap]='true' height='300'>
+                                    [dataSource]='actionsTypicals' [allowTextWrap]='true' height='300'
+                                    (rowSelected)='rowSelectOrDeselect()' (rowDeselected)='rowSelectOrDeselect()'>
                                     <e-columns>
+                                        <e-column type='checkbox' width='25'></e-column>
                                         <e-column field='order' headerText='Orden' width='40'></e-column>
                                         <e-column field='actionType.value' headerText='Acción' width='100'></e-column>
                                         <e-column field='elementname' headerText='Elemento' width='200'>
@@ -64,7 +66,6 @@
                 <div class="form-buttons text-center">
                     <button type="button" id="btnInsertTypicalsFlows" [disabled]="validate" class="btn sio-btn-primary mr-2"
                         (click)="insertTypicalFlow()">Insertar</button>
-                    <button type="button" class="btn sio-btn-primary mr-2" [disabled]="true">Crear/Editar</button>
                     <button type="button" class="btn sio-btn-secondary" data-dismiss="modal">Cancelar</button>
                 </div>
             </div>
