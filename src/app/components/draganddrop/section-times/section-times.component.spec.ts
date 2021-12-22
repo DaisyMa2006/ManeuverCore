@@ -51,7 +51,7 @@ describe('SectionTimesComponent', () => {
 
   it('should set start date', () => {
     spyOn(component.sendDatesInitials, 'emit');
-    let event = '30/12/2020 15:30';
+    let event = new Date('30/12/2020 15:30');
     component.setStartDates(event);
     expect(component.startDateManeuver && component.endDateManeuver).toEqual(event);
     expect(component.sendDatesInitials.emit).toHaveBeenCalled();
@@ -71,9 +71,9 @@ describe('SectionTimesComponent', () => {
 
   it('should set end date', () => {
     spyOn(component.sendChangeDates, 'emit');
-    let event = '2020-12-30T19:55';
+    let event = new Date('2020-12-30T19:55');
     component.setChangeEndDate(event);
-    expect(component.endDateManeuver).toEqual(component.utils.convertDate(event));
+    expect(component.endDateManeuver).toEqual(event);
     expect(component.sendChangeDates.emit).toHaveBeenCalled();
   });
 
@@ -94,7 +94,7 @@ describe('SectionTimesComponent', () => {
   });
 
   it('should change start date maneuver', () => {
-    let event = '2020-12-30T19:55';
+    let event = new Date('2020-12-30T19:55');
     spyOn(component.sendChangeDates,'emit');
     spyOn(component.valueChangeStartDate,'emit');
     component.actions = JSON.parse(JSON.stringify(actionsMock));
@@ -105,11 +105,11 @@ describe('SectionTimesComponent', () => {
   });
 
   it('should change start date maneuver when actions.length = 0', () => {
-    let event = '2020-12-30T19:55';
+    let event = new Date('2020-12-30T19:55');
     spyOn(component.sendChangeDates,'emit');
     spyOn(component.valueChangeStartDateFlow,'emit');
     component.actions = [];
-    component.endDateManeuver = '2020-12-29T19:55'
+    component.endDateManeuver = new Date('2020-12-29T19:55');
     component.changeStartDateManeuver(event);
     expect(component.startDateManeuver).toEqual(event);
     expect(component.sendChangeDates.emit).toHaveBeenCalled();
@@ -129,7 +129,7 @@ describe('SectionTimesComponent', () => {
     let event = '2020-12-30T19:55';
     spyOn(component.sendChangeDates,'emit');
     spyOn(component.changeEndDateTemplateEmit,'emit');
-    component.startDateManeuver = '2020-12-29T19:55';
+    component.startDateManeuver = new Date('2020-12-29T19:55');
     component.changeEndDateManeuver(event);
     expect(component.sendChangeDates.emit).toHaveBeenCalled();
     expect(component.changeEndDateTemplateEmit.emit).toHaveBeenCalled();
