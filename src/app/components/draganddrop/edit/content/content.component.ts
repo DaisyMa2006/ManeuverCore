@@ -66,6 +66,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   actionOpacity: boolean = false;
   private createUtils;
   stylefilecss = false;
+  stylefilecssValidated = false;
 
   constructor() {
     this.utils = new Utils();
@@ -83,7 +84,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
       this.stylefilecss = true;
     }
     else if (this.action.statusTypeId == environment.type_values.statusValidatedAction){
-      this.stylefilecss = true;
+      this.stylefilecssValidated = true;
     }
   }
 
