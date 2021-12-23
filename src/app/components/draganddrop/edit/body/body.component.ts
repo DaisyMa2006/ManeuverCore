@@ -141,20 +141,20 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       'cancelado': environment.type_values.statusCanceladoAction
     };
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    if(this.action.statusTypeId == environment.type_values.statusEnEjecucionAction){
+    if (this.action.statusTypeId == environment.type_values.statusEnEjecucionAction) {
       this.stylefile = true;
       this.stylefileValidated = false;
     }
-    else if (this.action.statusTypeId == environment.type_values.statusValidatedAction){
+    else if (this.action.statusTypeId == environment.type_values.statusValidatedAction) {
       this.stylefileValidated = true;
       this.stylefile = false;
     }
-    else{
+    else {
       this.stylefile = false;
       this.stylefileValidated = false;
     }
-     
-  
+
+
   }
   //desusbcrición 
   ngOnDestroy(): void {
@@ -451,7 +451,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     if (!this.checkValidationTime) {
       if (this.instructionTime != undefined || this.hasPermission(environment.permissions.MANEUVER_TIEMPO_INSTRUCCION)) {
 
-        if (Date.parse(this.instructionTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+        if (Date.parse(this.instructionTime) <= Date.parse(this.utils.convertDate(new Date())) && !this.validated.USUARIO_CND || this.validated.USUARIO_CND) {
           this.action.instructionTime = this.instructionTime;
           if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
@@ -460,8 +460,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.cleanErrorTime.emit(true);
           this.changeInstructionTime.emit({ action: this.action, instructionTimeChecked: false });
         } else {
-          if (!this.validated.USUARIO_CND)
-            this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
+
+          this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
         }
       }
     } else {
@@ -484,7 +484,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.occurrenceTime = this.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(this.occurrenceTime);
     this.occurrenceTime = this.utils.convertDateFormatServer(this.occurrenceTime);
     if (Date.parse(this.occurrenceTime) >= Date.parse(this.instructionTime)) {
-      if (Date.parse(this.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+      if (Date.parse(this.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date())) && !this.validated.USUARIO_CND || this.validated.USUARIO_CND) {
 
         if (!this.checkValidationTime) {
           this.action.occurrenceTimeChecked = true;
@@ -507,8 +507,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.changeOccurrenceTime.emit({ action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false });
         }
       } else {
-        if (!this.validated.USUARIO_CND)
-          this.changeErrorTime.emit({ text: 'La hora de occurrencia de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
+
+        this.changeErrorTime.emit({ text: 'La hora de occurrencia de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
       }
     } else {
       this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.', type: 3 })
@@ -522,7 +522,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.occurrenceTime = this.action.occurrenceTime == null ? '0' : this.action.occurrenceTime;
     if (Date.parse(this.confirmationTime) >= Date.parse(this.occurrenceTime) && Date.parse(this.confirmationTime) >= Date.parse(this.instructionTime)) {
 
-      if (Date.parse(this.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+      if (Date.parse(this.confirmationTime) <= Date.parse(this.utils.convertDate(new Date())) && !this.validated.USUARIO_CND || this.validated.USUARIO_CND) {
         if (!this.checkValidationTime) {
           this.action.confirmationTimeChecked = true;
           this.action.confirmationTime = this.action.confirmationTime == null ? this.confirmationTime : this.action.confirmationTime;
@@ -543,8 +543,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.changeConfirmationTime.emit({ action: this.action, dateTimeSelected: this.confirmationTime, instructionTimeChecked: false });
         }
       } else {
-        if (!this.validated.USUARIO_CND)
-          this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
+        this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
       }
     }
     else
