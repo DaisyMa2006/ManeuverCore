@@ -31,7 +31,7 @@
           <em class="sio-icon ico-eliminar" style="font-size: 1.2rem;" aria-hidden="true" (click)="deleteAction()"></em>
         </ejs-tooltip>
       </div>
-      <div class="col-xs" [ngClass]="(statusActionCompareStatus == action.statusTypeId && typePanel != 'typicalsFlows') ? '' : 'disabledAll'">
+      <div class="col-xs" [ngClass]="(validated.MANEUVER_VALIDAR_ACCION && statusActionCompareStatus == action.statusTypeId && typePanel != 'typicalsFlows') ? '' : 'disabledAll'">
         <ejs-tooltip #tooltip content="Validar Acción" class="pointer">
           <em class="sio-icon ico-validacion-circle" style="font-size: 1.2rem;" aria-hidden="true" (click)="validateAction()"></em>
         </ejs-tooltip>

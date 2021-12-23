@@ -108,6 +108,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   agentTooltip: any;
   sioAlert: any;
   statusActionCompare: { inaction: string; ejecutada: string; created: string; approved: string; cancelado: string; };
+  stylefile = false;
+  stylefileValidated = false;
 
   constructor(
     private flowService: FlowService,
@@ -139,7 +141,20 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       'cancelado': environment.type_values.statusCanceladoAction
     };
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-
+    if(this.action.statusTypeId == environment.type_values.statusEnEjecucionAction){
+      this.stylefile = true;
+      this.stylefileValidated = false;
+    }
+    else if (this.action.statusTypeId == environment.type_values.statusValidatedAction){
+      this.stylefileValidated = true;
+      this.stylefile = false;
+    }
+    else{
+      this.stylefile = false;
+      this.stylefileValidated = false;
+    }
+     
+  
   }
   //desusbcrición 
   ngOnDestroy(): void {

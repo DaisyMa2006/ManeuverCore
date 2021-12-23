@@ -93,7 +93,7 @@ export class ReceleDashboardComponent implements OnInit {
         setTimeout(resolve,n*1000);
     });
   }
-  
+
   transformDataReceleForCurrentDay() {
     this.dataGrid = [];
     let period = (parseInt((this.utils.convertDateToNumberWithHour(new Date())).slice(8, 10))) + 1;

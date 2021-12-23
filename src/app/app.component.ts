@@ -20,6 +20,7 @@ import { map } from 'lodash'
 // Translator Syncfusion
 import locale_ES from '../assets/l10n/es'
 import { IndexedDbServiceEvent } from './events/indexedDb.service.Event';
+import { RouteService } from './services/route.service';
 setCulture('es');
 L10n.load(locale_ES);
 
@@ -43,6 +44,8 @@ export class AppComponent implements OnInit {
 
   private matrixUtil
 
+  private routeObs;
+
   constructor(
     private router: Router,
     private matrixControllerService: MatrixControllerService,
@@ -57,7 +60,8 @@ export class AppComponent implements OnInit {
     private elementControllerService: ElementControllerService,
     private signalRService: SignalRService,
     private signalrRecelePIService: SignalrRecelePI,
-    private indexedDbServiceEvent: IndexedDbServiceEvent
+    private indexedDbServiceEvent: IndexedDbServiceEvent,
+    private routeService: RouteService
   ) {
 
     this.matrixUtil = new matrixUtils();

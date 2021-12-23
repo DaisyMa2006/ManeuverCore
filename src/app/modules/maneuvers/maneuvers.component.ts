@@ -86,7 +86,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('childtemplateTypeElement', { static: true }) public childtemplateTypeElement: any;
   @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
-  @ViewChild('multiselect')
+  @ViewChild('multiselect') public multiselect: MultiSelectComponent;
   @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
   @ViewChild('showAffectations') showAffectations: AffectationsViewComponent;
@@ -217,8 +217,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   flow = new FlowModel();
   public customAttri: object;
   public comboGroup: ComboBoxComponent;
-  public multiselect: MultiSelectComponent;
-  public defaultMultiselect = [environment.enEjecucionStatusConsingment, environment.aprobadaStatusConsingment];
+  public defaultMultiselect = [];
   public box = 'Box';
   dateUndefined: string = '12/31/1969 19:00';
   user: object;
@@ -366,7 +365,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.model.ScheduledStartDate = this.utils.getDateWithoutHours();
     if (!this.consigmentsFilter.ScheduledStartDate) {
       this.consigmentsFilter.ScheduledStartDate = this.utils.getDateWithoutHours();
-      this.consigmentsFilter.ActualStatusIds = this.defaultMultiselect;
+      this.consigmentsFilter.ActualStatusIds = [environment.enEjecucionStatusConsingment, environment.aprobadaStatusConsingment];
     }
 
     this.filter = { type: 'Excel' };
@@ -1249,7 +1248,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.search.text = '';
     this.consigmentsFilter.Consecutive = null;
     this.consigmentsFilter.ScheduledStartDate = event == null ? null : this.utils.convertDate(this.utils.convertDateWithoutHours(event));
-    this.consigmentsFilter.ActualStatusIds = this.defaultMultiselect;
+    this.consigmentsFilter.ActualStatusIds = JSON.parse(JSON.stringify(this.multiselect.value));
     if (this.consigmentsFilter.ScheduledStartDate != null) {
       //this.searchConsignments();
       this.consignmentImpact.date = this.utils.setYearMonthDayInDate(event);
@@ -1264,8 +1263,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   searchConsignments(filterByState: boolean = false) {
     this.loadingScreenService.startLoading();
     this.TempFilter();
+    let statusFilter = [...this.consigmentsFilter.ActualStatusIds];
     this.maneuversService.get(this.consigmentsFilter)
       .then((data) => {
+        if(!isNullOrUndefined(this.multiselect)) { 
+          this.multiselect.value = statusFilter;
+          console.log("entro por if y seteo estados", this.multiselect.value);
+          console.log("estados en filtros", this.consigmentsFilter.ActualStatusIds);
+        }
         data = this.utilsSecuences.listSecuences(data);
         this.dataGridReport = data;
         this.data = data;
@@ -1427,7 +1432,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
       this.loadingScreenService.startLoading();
       let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
-      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder)
+      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder, this.date)
         .then(() => {
           this.loadingScreenService.stopLoading();
           const successalert = new SioAlertModel(
@@ -1720,12 +1725,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.boleanTooltip = true;
     }
   }
-  // Evento change por cambio en el filtro estado en consignaciones
-  changeState(event: any) {
-    this.defaultMultiselect = event.value;
-    this.consigmentsFilter.ActualStatusIds = event.value;
-    localStorage.removeItem('TempFilter');
-  }
 
   /**
    * Evento para eliminar archivo cargado
@@ -1940,14 +1939,26 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       }
 
       this.consigmentsFilter.ScheduledStartDate = tmp.ScheduledStartDate == null ? null : tmp.ScheduledStartDate;
-      this.consigmentsFilter.ActualStatusIds = tmp.ActualStatusIds == null ? null : tmp.ActualStatusIds;
-      this.date = this.consigmentsFilter.ScheduledStartDate;
+      this.setStatusTemp(tmp.ActualStatusIds);
+      // this.consigmentsFilter.ActualStatusIds = tmp.ActualStatusIds == null ? null : tmp.ActualStatusIds;
       this.defaultMultiselect = this.consigmentsFilter.ActualStatusIds;
+      this.date = this.consigmentsFilter.ScheduledStartDate;
     }
     else {
       localStorage.setItem('TempFilter', JSON.stringify(this.consigmentsFilter));
     }
   }
+
+  setStatusTemp(statusTemp) {
+    if(isNullOrUndefined(this.multiselect)) {
+      this.consigmentsFilter.ActualStatusIds = [...statusTemp];
+    }else if(JSON.stringify(this.multiselect.value) != JSON.stringify(statusTemp)) {
+      this.consigmentsFilter.ActualStatusIds = JSON.parse(JSON.stringify(this.multiselect.value));
+      localStorage.removeItem('TempFilter');
+      localStorage.setItem('TempFilter', JSON.stringify(this.consigmentsFilter));
+    }
+  }
+
   //Invocación a modal de flujos de maniobra
   modalFlows(flows, data, consecutive, groupNumber) {
     this.tittleConsecutive = groupNumber != 0 ? groupNumber : consecutive;

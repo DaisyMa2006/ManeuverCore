@@ -34,7 +34,7 @@
                                         <div class="d-flex bd-highlight">
                                             <div class="w-100">
                                                 <ejs-multiselect #multiselect [value]='defaultMultiselect'
-                                                    [dataSource]='states' [mode]='box' (change)="changeState($event)"
+                                                    [dataSource]='states' [mode]='box'
                                                     [fields]='fields' [enabled]='validated.MODIFICAR_ESTADOS_CONSULTA'
                                                     [showDropDownIcon]='true'>
                                                 </ejs-multiselect>
@@ -924,7 +924,6 @@
             [disabled]="disabledButtonSaveModalDates || affectations.CauseRealEndDateChangeId == ''">Guardar</button>
     </ng-template>
 </ejs-dialog>
-
 
 <div class="modal" tabindex="0" id="levelImpactModal" tabindex="-1" role="dialog" data-backdrop="static"
     data-keyboard="false">

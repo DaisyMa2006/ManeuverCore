@@ -27,6 +27,14 @@ export class EventsService {
       .catch(this.handleError);
   }
 
+  getEventsByDateRange(startdate: string, endDate:string ): Promise<any>{
+    return this.http
+      .get(`Event/getEventsByDateRange/${startdate}/${endDate}`)
+      .toPromise()
+      .then(this.extractArrayData)
+      .catch(this.handleError);
+  }
+
   getEventById(id: string): Promise<any>{
     return this.http
       .get(`Event/getById/${id}`)
