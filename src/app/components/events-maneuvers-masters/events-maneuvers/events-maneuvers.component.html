@@ -14,17 +14,27 @@
                 </button>
             </ng-template>
             <ng-template ngbPanelContent>
-                <div class="row m-0">
-                    <div class="col-md-8 py-0 px-1 pr-3">
-                        <div class="col-md-3">
-                            <label class="title mb-0">Fecha</label>
-                            <div class="div-date d-block mt-1">
-                                <date id="filterDate" [date]="dateFilter" [format]="'dd/MM/yyyy'"
-                                    (valueChange)="changeStartDateManeuver($event)" [enabled]="validated.EVENT_MODIFICAR_FECHA_CONSULTA"
-                                    [readOnly]="true"></date>
-                            </div>
+                <div class="row m-0">                    
+                    <div class="col-md-2">
+                        <label class="title mb-0">Fecha inicial</label>
+                        <div class="div-date d-block mt-1">
+                            <datetime id="filterStartDate" [date]="dateStart" [format]="'dd/MM/yyyy HH:mm'" [max]="maxDateFilter"
+                                (valueChange)="changeStartDateManeuver($event)" [enabled]="validated.EVENT_MODIFICAR_FECHA_CONSULTA">
+                            </datetime>
                         </div>
                     </div>
+                    <div class="col-md-2">
+                        <label class="title mb-0">Fecha final</label>
+                        <div class="div-date d-block mt-1">
+                            <datetime id="filterEndDate" [date]="dateEnd" [format]="'dd/MM/yyyy HH:mm'" [min]="minDateFilter"
+                                (valueChange)="changeEndDateManeuver($event)" [enabled]="validated.EVENT_MODIFICAR_FECHA_CONSULTA">
+                            </datetime>
+                        </div>
+                    </div> 
+                    <div class="mx-2 mt-3">
+                        <button class="btn sio-btn-primary w-100" [disabled]="dateStart == null || dateEnd == null"
+                            (click)="getEventsFilterForDateRange()">Consultar</button>
+                    </div>                   
                 </div>
             </ng-template>
         </ngb-panel>
