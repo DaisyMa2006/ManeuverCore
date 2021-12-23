@@ -712,19 +712,22 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   //filtra por fecha
-  getEventsFilterForDateRange() {   
+  getEventsFilterForDateRange() {    
     if (this.dateStart != null && this.dateEnd != null) {
-      this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd hh:mm:ss'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd hh:mm:ss'))
+      this.loadingScreenService.startLoading();  
+      this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd HH:mm'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd HH:mm'))
         .then((data) => {
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
           this.maneuverSecuence(data);
           this.eventsData = [...this.loadObjectActionsTemporary(data)];
+          this.loadingScreenService.stopLoading();
         })
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          this.loadingScreenService.stopLoading();
         });
-    }  
+    }      
   }
 
   /* istanbul ignore next */
