@@ -88,7 +88,7 @@ export class ReceleDashboardComponent implements OnInit {
     }    
   }
 
-   delay(n){
+  delay(n){
     return new Promise(function(resolve){
         setTimeout(resolve,n*1000);
     });
