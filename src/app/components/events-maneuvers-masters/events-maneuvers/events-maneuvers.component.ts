@@ -909,8 +909,8 @@ export class EventsManeuversComponent implements OnInit {
     this.addNewActionsInEventSelected(data);
   }
 
-  clickedEdit(data){
-    this.edition = true;
+  clickedEdit(arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].modeEdition = arrayActions[1].modeEdition =  true;
   }
 
   clickedDelete(dataActions, data){
@@ -949,7 +949,7 @@ export class EventsManeuversComponent implements OnInit {
       if(actionsData[0].isNew){
         this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
           if(resp){
-            actionsData.forEach(action => {action.isNew = false;});
+            actionsData.forEach(action => {action.isNew = false; action.modeEdition = false;});
             setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
             this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
           }
@@ -963,7 +963,7 @@ export class EventsManeuversComponent implements OnInit {
               if(resp){
                 setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
                 this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
-                this.edition = false;
+                actionsData.forEach(action => {action.modeEdition = false;});
               }
             },
             error =>{
@@ -1025,8 +1025,8 @@ export class EventsManeuversComponent implements OnInit {
     }
   }
 
-  clickedCancel(actionsData){
-    this.edition = false;
+  clickedCancel(arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].modeEdition = arrayActions[1].modeEdition =  false;
   }
   //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>){
