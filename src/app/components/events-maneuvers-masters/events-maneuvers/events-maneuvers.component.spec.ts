@@ -700,13 +700,13 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedEdit', () => {
-    component.clickedEdit({});
-    expect(component.edition).toBeTrue();
+    component.clickedEdit(actionsTemporaryValidated);
+    expect(actionsTemporaryValidated[0].modeEdition).toBeTrue();
   })
   
   it('clickedCancel', () => {
-    component.clickedCancel({});
-    expect(component.edition).toBeFalse();
+    component.clickedCancel(actionsTemporaryValidated);
+    expect(actionsTemporaryValidated[0].modeEdition).toBeFalse();
   })
 
   it('inputChange', () => {
