@@ -1427,13 +1427,6 @@ describe('ManeuversComponent', () => {
     expect(component.realEndDateElementIsOk).toBeFalsy();
   })
 
-  it('Should test changeState', () => {
-    const event = { value: ['a'] }
-    component.consigmentsFilter = new ConsignmentFilterModel();
-    component.changeState(event);
-    expect(component.consigmentsFilter.ActualStatusIds[0]).toEqual('a')
-  })
-
   it('Should test saveManeuver', () => {
     spyOn(router, 'navigate');
     const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: {name: 'test'}};

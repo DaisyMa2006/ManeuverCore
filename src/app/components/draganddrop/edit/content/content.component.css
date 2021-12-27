@@ -53,6 +53,10 @@
   background: #F2f2f3 !important;
 }
 
+.card-bodyValidated{
+  background: #ECE5F5 !important;
+}
+
 .card-footer{
   padding: 3px;
 }
