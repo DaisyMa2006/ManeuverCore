@@ -10,9 +10,7 @@ import { isNullOrUndefined } from 'util';
 import { DatetimeComponent } from '../../datetime/datetime.component';
 import Utilities from 'src/app/utils/utilities';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
-declare var require: any;
-const $ = require('jquery');
-
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 @Component({
   selector: 'modal-edit-times',
   templateUrl: './modal-edit-times.component.html',
@@ -29,6 +27,15 @@ export class ModalEditTimesComponent implements OnInit {
   public utils: any;
   public action: ActionsModel = new ActionsModel();
   public clonedAction: ActionsModel;
+
+  @ViewChild('modalOptions')
+  public modalOptions: DialogComponent;
+  public widthModalCopyConsigment = '35%';
+  public animationSettingsCopyConsigments = { effect: 'None' };
+  public showCloseIconCopyConsigment = true;
+  public position: object = { X: 'center', Y: 'top' };
+  public isModalCopyConsigment: boolean = true;
+  public titleModalCopyConsigment = '';
 
   type: string;
   circleColor: string;
@@ -48,6 +55,7 @@ export class ModalEditTimesComponent implements OnInit {
 
   // Valor cuando fecha cambia
   instructionTime = null;
+  instructionTimeFinal = null;
   ocurrenceTime = null;
   confirmationTime = null;
 
@@ -72,22 +80,10 @@ export class ModalEditTimesComponent implements OnInit {
 
   ngAfterViewInit() { }
 
-  showModal(action: any, selectedActions: Array<any>) {
-    this.startDateToValidate = action.scheduledStartDate;
-    this.clonedAction = Object.assign({}, action);
-    this.formatOptions = { type: 'date', format: 'HH:mm' };
-    this.action = action;
-    this.selectedActions = selectedActions;
-    this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
-    this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
-    this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
-    $('#timeActionModal').modal('show');
-  }
-
   valueChangeInstructionTime(event: any) {
     if (!isNullOrUndefined(event)) {
       this.showAlert = false;
-      this.instructionTime = this.utils.convertDate(event);
+      this.instructionTimeFinal = this.utils.convertDate(event);
       if (!isNullOrUndefined(this.ocurrenceTime)) {
         this.instructionTime <= this.ocurrenceTime ? this.showAlert1 = false : this.showAlert = true;
       }
@@ -151,7 +147,7 @@ export class ModalEditTimesComponent implements OnInit {
 
   saveTimeAction() {
     if (!this.errorTime(this.instructionTime, 'instrucción') && !this.errorTime(this.ocurrenceTime, 'ocurrencia') && !this.errorTime(this.confirmationTime, 'confirmación')) {
-      this.action.instructionTime = this.instructionTime;
+      this.action.instructionTime = this.instructionTimeFinal;
       this.action.instructionTimeChecked = !isNullOrUndefined(this.action.instructionTime);
       this.action.occurrenceTime = this.ocurrenceTime;
       this.action.occurrenceTimeChecked = !isNullOrUndefined(this.action.occurrenceTime);
@@ -176,7 +172,7 @@ export class ModalEditTimesComponent implements OnInit {
               if (i == this.selectedActions.length - 1) {
                 this.loadingScreenService.stopLoading();
                 this.clearForm();
-                $('#timeActionModal').modal('hide');
+                this.hideModal();
               }
             })
             .catch((error) => {
@@ -230,7 +226,8 @@ export class ModalEditTimesComponent implements OnInit {
       = this.ocurrenceTime
       = this.confirmationTime
       = undefined;
-
+    
+    this.hideModal();
   }
 
   setDisabledTimeValues() {
@@ -349,6 +346,24 @@ export class ModalEditTimesComponent implements OnInit {
       }
     }
     return error;
+  }
+
+  public showModal(action: any, selectedActions: Array<any>) {
+    this.modalOptions.width = '620px';
+    this.titleModalCopyConsigment = '';
+    this.startDateToValidate = action.scheduledStartDate;
+    this.clonedAction = Object.assign({}, action);
+    this.formatOptions = { type: 'date', format: 'HH:mm' };
+    this.action = action;
+    this.selectedActions = selectedActions;
+    this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
+    this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
+    this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
+    this.modalOptions.show();     
+  }
+
+  public hideModal() {
+    this.modalOptions.hide();
   }
 }
 
