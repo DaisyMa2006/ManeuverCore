@@ -140,7 +140,7 @@ describe('TypicalFlowsComponent', () => {
     expect(typicalFlowService.deleteAllTypicalsFlowByElementId).toHaveBeenCalled();
   });
 
-  describe('When getElementsTypicalFlow() is called', () => {
+  //describe('When getElementsTypicalFlow() is called', () => {
     it('should handle error', () => {
       //Método Espía spyOn
       spyOn(component.typicalFlowService, 'getElementsTypicalFlow').and.returnValue(Promise.reject(throwError({ error: 'error' }))); //throwError: Con error
@@ -152,5 +152,5 @@ describe('TypicalFlowsComponent', () => {
       component.getElementsTypicalFlow();
       expect(component).toBeTruthy();
     });
-  });
+  //});
 });
