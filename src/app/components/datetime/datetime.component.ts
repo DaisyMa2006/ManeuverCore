@@ -22,6 +22,20 @@ export class DatetimeComponent implements OnInit {
   @Input() readOnlyInput: boolean = false;
   @Output() valueChange = new EventEmitter();
 
+  // _dateTime: Date;
+  // @Input()
+  // public set datetime(v: Date) {
+  //   const newDate = new Date(v);
+  //   if (this._dateTime != newDate) {
+  //     this._dateTime = newDate;
+  //     this.date = this.utils.convertDate(newDate);
+  //     this.datetimeChange.emit(newDate);
+  //   }
+  // }
+  // public get datetime(): Date { return this._dateTime; }
+
+  // @Output() datetimeChange = new EventEmitter();
+
   // private _alert: any;
   // get alert(): any {
   //   return this._alert;
@@ -44,6 +58,7 @@ export class DatetimeComponent implements OnInit {
   }
 
   change(event: any) {
+    //this.datetime = event;
     this.valueChange.emit(event);
   }
 
@@ -59,10 +74,10 @@ export class DatetimeComponent implements OnInit {
       this.dateValue = changes['date'].currentValue !== null && changes['date'].currentValue !== undefined
         ? new Date(changes['date'].currentValue) : null;
     }
-      // this.dateValue = changes["date"].currentValue !== null && changes["date"].currentValue !== undefined
-      //   ? new Date(changes["date"].currentValue) : changes["date"].previousValue !== null
-      //   && changes["date"].previousValue !== undefined
-      //   ? new Date(changes["date"].previousValue) : null;
+    // this.dateValue = changes["date"].currentValue !== null && changes["date"].currentValue !== undefined
+    //   ? new Date(changes["date"].currentValue) : changes["date"].previousValue !== null
+    //   && changes["date"].previousValue !== undefined
+    //   ? new Date(changes["date"].previousValue) : null;
 
     this.utils.convertDate(this.dateValue);
 

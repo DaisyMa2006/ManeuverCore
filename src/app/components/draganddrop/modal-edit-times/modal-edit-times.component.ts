@@ -77,7 +77,8 @@ export class ModalEditTimesComponent implements OnInit {
     this.circleColor = 'alert-color-circle';
   }
 
-  ngAfterViewInit() { }
+  ngAfterViewInit() {
+  }
 
   valueChangeInstructionTime(event: any) {
     if (!isNullOrUndefined(event)) {
@@ -225,7 +226,7 @@ export class ModalEditTimesComponent implements OnInit {
       = this.ocurrenceTime
       = this.confirmationTime
       = undefined;
-    
+
     this.hideModal();
   }
 
@@ -344,7 +345,7 @@ export class ModalEditTimesComponent implements OnInit {
           break;
       }
     }
-    return error;
+    return error || error2;
   }
 
   public showModal(action: any, selectedActions: Array<any>) {
@@ -355,10 +356,13 @@ export class ModalEditTimesComponent implements OnInit {
     this.formatOptions = { type: 'date', format: 'HH:mm' };
     this.action = action;
     this.selectedActions = selectedActions;
-    this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
-    this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
-    this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
-    this.modalOptions.show();     
+    setTimeout(() => {
+
+      this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
+      this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
+      this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
+    }, 200);
+    this.modalOptions.show();
   }
 
   public hideModal() {
