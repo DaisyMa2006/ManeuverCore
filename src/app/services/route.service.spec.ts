@@ -4,7 +4,6 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { RouterMock } from '@utils/mocks/servicesMock/routeMock';
 import { RouteService } from './route.service';
 
-
 describe('RouteService', () => {
     let service: RouteService;
 
