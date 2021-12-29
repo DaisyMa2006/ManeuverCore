@@ -12,6 +12,8 @@ import { AuthenticationService } from '@auth/authentication.service';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
+import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 
 declare var require: any;
 const $ = require('jquery');
@@ -38,7 +40,8 @@ describe('OpenAffectationsComponent', () => {
                 DatePipe,
                 ManeuversService,
                 SioAlertService,
-                { provide: AuthenticationService, useClass: AuthenticationMock }
+                { provide: AuthenticationService, useClass: AuthenticationMock },
+                { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
             ]
         })
             .compileComponents();
