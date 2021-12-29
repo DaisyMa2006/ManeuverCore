@@ -40,7 +40,7 @@ class TranslateServiceHub {
   }
 }
 
-xdescribe('AppComponent', () => {
+describe('AppComponent', () => {
   let component: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
 
@@ -124,17 +124,4 @@ xdescribe('AppComponent', () => {
     component.ngOnInit();
     expect(component).toBeTruthy();
   });
-
-  // it(`should have as title 'Xm-Sio-Web'`, () => {
-  //   const fixture = TestBed.createComponent(AppComponent);
-  //   const app = fixture.debugElement.componentInstance;
-  //   expect(app.title).toEqual('Xm-Sio-Web');
-  // });
-
-  // it('should render title in a h1 tag', () => {
-  //   const fixture = TestBed.createComponent(AppComponent);
-  //   fixture.detectChanges();
-  //   const compiled = fixture.debugElement.nativeElement;
-  //   expect(compiled.querySelector('h1').textContent).toContain('Welcome to Xm-Sio-Web!');
-  // });
 });
