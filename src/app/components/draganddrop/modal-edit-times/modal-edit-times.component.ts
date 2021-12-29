@@ -356,12 +356,13 @@ export class ModalEditTimesComponent implements OnInit {
     this.formatOptions = { type: 'date', format: 'HH:mm' };
     this.action = action;
     this.selectedActions = selectedActions;
+    
     setTimeout(() => {
-
       this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
       this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
       this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
     }, 200);
+
     this.modalOptions.show();
   }
 

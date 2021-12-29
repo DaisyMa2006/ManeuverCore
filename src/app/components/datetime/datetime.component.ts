@@ -22,28 +22,6 @@ export class DatetimeComponent implements OnInit {
   @Input() readOnlyInput: boolean = false;
   @Output() valueChange = new EventEmitter();
 
-  // _dateTime: Date;
-  // @Input()
-  // public set datetime(v: Date) {
-  //   const newDate = new Date(v);
-  //   if (this._dateTime != newDate) {
-  //     this._dateTime = newDate;
-  //     this.date = this.utils.convertDate(newDate);
-  //     this.datetimeChange.emit(newDate);
-  //   }
-  // }
-  // public get datetime(): Date { return this._dateTime; }
-
-  // @Output() datetimeChange = new EventEmitter();
-
-  // private _alert: any;
-  // get alert(): any {
-  //   return this._alert;
-  // }
-  // @Input() set alert(alert: any) {
-  //   this._alert = alert;
-  // }
-
   public dateValue: Date;
   public minDate: Date;
   public maxDate: Date = new Date(2099, 12, 31, 23, 59);
@@ -58,7 +36,6 @@ export class DatetimeComponent implements OnInit {
   }
 
   change(event: any) {
-    //this.datetime = event;
     this.valueChange.emit(event);
   }
 
