@@ -16,7 +16,7 @@ import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 declare var require: any;
 const $ = require('jquery');
 
-fdescribe('OpenAffectationsComponent', () => {
+describe('OpenAffectationsComponent', () => {
     let component: OpenAffectationsComponent;
     let fixture: ComponentFixture<OpenAffectationsComponent>;
 
