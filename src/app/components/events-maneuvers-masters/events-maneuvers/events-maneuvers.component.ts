@@ -1070,9 +1070,7 @@ export class EventsManeuversComponent implements OnInit {
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
     if (!isNullOrUndefined(data.instructionTime)) {
-      if (Date.parse(data.instructionTime) <= Date.parse(this.utils.convertDate(new Date()))) {
-        data.instructionTime = data.instructionTime;
-      } else {
+      if (Date.parse(data.instructionTime) > Date.parse(this.utils.convertDate(new Date()))) {
         this.generateMessageSioNotification('error','','La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.',true,true,false);
       }
     }
@@ -1085,7 +1083,6 @@ export class EventsManeuversComponent implements OnInit {
     if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           data.occurrenceTimeChecked = true;
-          data.occurrenceTime = data.occurrenceTime;
           data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
       } else {
         this.generateMessageSioNotification('error','','La hora de ocurrencia de esta acción debe ser menor o igual a la hora del sistema.',true,true,false);
@@ -1104,7 +1101,6 @@ export class EventsManeuversComponent implements OnInit {
     if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           data.confirmationTimeChecked = true;
-          data.confirmationTime = data.confirmationTime == null ? data.confirmationTime : data.confirmationTime;
           data.occurrenceTimeChecked = data.occurrenceTime != null ? true : data.occurrenceTimeChecked;
           data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
       } else {

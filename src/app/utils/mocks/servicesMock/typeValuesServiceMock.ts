@@ -11,7 +11,7 @@ export class TypeValuesServiceMock {
   }
 
   getbytype(name: any): Promise<any> {
-    let val: Array<any> = []
+    let val: Array<any> = [{ typeId: 'prueba', id: '1' }]
     return Promise.resolve(val);
   }
 
