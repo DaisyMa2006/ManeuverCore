@@ -93,6 +93,8 @@ export class ModalEditTimesComponent implements OnInit {
       this.restartOnInitDateTimeComponents();
     }
 
+    console.log('disableButtonSave', this.disableButtonSave);
+    console.log('disableButtonSave', !this.errorTime(event, 'instrucción'));
     this.disableButtonSave = this.disableButtonSave && !this.errorTime(event, 'instrucción');
   }
 
@@ -308,6 +310,10 @@ export class ModalEditTimesComponent implements OnInit {
       const dateStart = new Date(start.getFullYear(), start.getMonth(), start.getDate());
       error2 = new Date(date) < new Date(dateStart);
 
+      console.log('date', date);
+      console.log('tiempo', tiempo);
+      console.log('dateStart', dateStart);
+
       switch (tiempo) {
         case 'confirmación':
           this.messageErrorSystemDateConfirmacion = '';
@@ -350,7 +356,9 @@ export class ModalEditTimesComponent implements OnInit {
   public showModal(action: any, selectedActions: Array<any>) {
     this.modalOptions.width = '620px';
     this.titleModalCopyConsigment = '';
-    this.startDateToValidate = action.scheduledStartDate;
+    console.log('action.scheduledStartDate', action.scheduledStartDate);
+    this.startDateToValidate = new Date(action.scheduledStartDate);
+    console.log('startDateToValidatee', this.startDateToValidate);
     this.clonedAction = Object.assign({}, action);
     this.formatOptions = { type: 'date', format: 'HH:mm' };
     this.action = action;
@@ -360,6 +368,7 @@ export class ModalEditTimesComponent implements OnInit {
       this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
       this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
     }, 200);
+    console.log('showModal action', action);
     this.modalOptions.show();
   }
 
