@@ -1268,8 +1268,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       .then((data) => {
         if(!isNullOrUndefined(this.multiselect)) { 
           this.multiselect.value = statusFilter;
-          console.log("entro por if y seteo estados", this.multiselect.value);
-          console.log("estados en filtros", this.consigmentsFilter.ActualStatusIds);
         }
         data = this.utilsSecuences.listSecuences(data);
         this.dataGridReport = data;

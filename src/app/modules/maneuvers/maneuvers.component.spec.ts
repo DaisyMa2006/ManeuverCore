@@ -386,6 +386,7 @@ describe('ManeuversComponent', () => {
     spyOn(auth, 'hasUserPermissions').and.returnValue(true)
     spyOn(component, 'searchConsignments');
     component.TempFilter = () => { };
+    component.consigmentsFilter.ActualStatusIds = [];
     component.ngOnInit();
     expect(component.searchConsignments).toHaveBeenCalled();
   })
@@ -1577,6 +1578,7 @@ describe('ManeuversComponent', () => {
     component.date = '2020-02-23';
     spyOn(maneuversService, 'setOperationalImpact').and.returnValue(Promise.resolve([{ id: '1' }]));
     component.TempFilter = () => { };
+    component.consigmentsFilter.ActualStatusIds = [];
     component.classifyOperationalImpact();
     expect(maneuversService.setOperationalImpact).toHaveBeenCalled();
   });
