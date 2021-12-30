@@ -362,7 +362,6 @@ export class ModalEditTimesComponent implements OnInit {
       this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
       this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
     }, 200);
-
     this.modalOptions.show();
   }
 
