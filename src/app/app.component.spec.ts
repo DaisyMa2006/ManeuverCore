@@ -108,6 +108,7 @@ describe('AppComponent', () => {
     elementActionTypeService = TestBed.get(ElementActionTypeService);
     elementActionTypeControllerService = TestBed.get(ElementActionTypeControllerService);
     elementControllerService = TestBed.get(ElementControllerService);
+    signalRService = TestBed.get(SignalRService);
     signalrRecelePIService = TestBed.get(SignalrRecelePI);
     elementControllerService = TestBed.get(ElementControllerService);
     indexedDbServiceEvent = TestBed.get(IndexedDbServiceEvent);
