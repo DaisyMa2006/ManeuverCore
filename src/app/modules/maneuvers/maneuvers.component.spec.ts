@@ -386,6 +386,7 @@ describe('ManeuversComponent', () => {
     spyOn(auth, 'hasUserPermissions').and.returnValue(true)
     spyOn(component, 'searchConsignments');
     component.TempFilter = () => { };
+    component.consigmentsFilter.ActualStatusIds = [];
     component.ngOnInit();
     expect(component.searchConsignments).toHaveBeenCalled();
   })
@@ -1370,7 +1371,8 @@ describe('ManeuversComponent', () => {
     component.consigmentsFilter.ActualStatusIds = [];
     component.TempFilter = () => { }
     component.utilsSecuences.maneuverSecuence = () => { }
-    spyOn(maneuversService, 'get').and.returnValue(Promise.reject({ status: 400 }));
+    spyOn(maneuversService, 'get').and.returnValue(Promise.reject({status: 400}));
+    component.consigmentsFilter.ActualStatusIds = [];
     component.searchConsignments();
     expect(maneuversService.get).toHaveBeenCalled();
   })
@@ -1576,6 +1578,7 @@ describe('ManeuversComponent', () => {
     component.date = '2020-02-23';
     spyOn(maneuversService, 'setOperationalImpact').and.returnValue(Promise.resolve([{ id: '1' }]));
     component.TempFilter = () => { };
+    component.consigmentsFilter.ActualStatusIds = [];
     component.classifyOperationalImpact();
     expect(maneuversService.setOperationalImpact).toHaveBeenCalled();
   });
@@ -1675,7 +1678,8 @@ describe('ManeuversComponent', () => {
   it('searchByDate', () => {
     component.editConsigmentModeListener = function () { component.data = []; }
     component.dateModeListener = function () { component.realTimeResult = "01/01/2020"; }
-    component.multiselect = TestBed.createComponent(MultiSelectComponent).componentInstance;
+    component.multiselect = jasmine.createSpyObj('multiselect', ['addTwoWay']);
+    component.multiselect.value = [];
     component.searchByDate(moment().toDate());
     expect(component.dateRealTime).toBeDefined();
   })

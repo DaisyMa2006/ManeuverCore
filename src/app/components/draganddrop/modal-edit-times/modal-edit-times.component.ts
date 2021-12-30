@@ -184,7 +184,7 @@ export class ModalEditTimesComponent implements OnInit {
                   this.errorAlert(response?.message);
                   showMessage = false;
                 }
-              } catch (error) {
+              } catch (e) {
 
               }
 
