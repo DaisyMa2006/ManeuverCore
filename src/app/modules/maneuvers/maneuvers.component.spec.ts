@@ -1358,6 +1358,7 @@ describe('ManeuversComponent', () => {
     component.getReceleConsignmet = () => { }
     component.grid.refresh = () => { }
     component.grid.clearFiltering = () => { }
+    component.consigmentsFilter.ActualStatusIds = [];
     spyOn(maneuversService, 'get').and.returnValue(Promise.resolve([]))
     component.searchConsignments(filterByState)
     expect(maneuversService.get).toHaveBeenCalled();
@@ -1367,6 +1368,7 @@ describe('ManeuversComponent', () => {
     component.TempFilter = () => { }
     component.utilsSecuences.maneuverSecuence = () => { }
     spyOn(maneuversService, 'get').and.returnValue(Promise.reject({status: 400}));
+    component.consigmentsFilter.ActualStatusIds = [];
     component.searchConsignments();
     expect(maneuversService.get).toHaveBeenCalled();
   })
@@ -1671,6 +1673,8 @@ describe('ManeuversComponent', () => {
   it('searchByDate', () => {
     component.editConsigmentModeListener = function () { component.data = []; }
     component.dateModeListener = function () { component.realTimeResult = "01/01/2020"; }
+    component.multiselect = jasmine.createSpyObj('multiselect', ['addTwoWay']);
+    component.multiselect.value = [];
     component.searchByDate(moment().toDate());
     expect(component.dateRealTime).toBeDefined();
   })

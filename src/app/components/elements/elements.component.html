@@ -13,9 +13,9 @@
             <div class="row mt-3 mx-2">
                 <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
                     <ejs-grid #gridElements [dataSource]='allElementsInDB' [allowPaging]="true" [enableHover]="false"
-                        [allowSelection]="true" [toolbar]='toolbar' (rowSelecting)='rowSelecting($event)'
+                        [allowSelection]="true" (rowSelected)='rowSelectedOrDeselected()'
                         (actionBegin)=begin($event) [filterSettings]='filterSettings' [allowFiltering]="true"
-                        (headerCellInfo)="headerCellInfoDesact($event)" (rowDeselected)="rowDeselected($event)"
+                        (headerCellInfo)="headerCellInfoDesact($event)" (rowDeselected)="rowSelectedOrDeselected()"
                         (actionComplete)="actionComplete($event)" [selectionSettings]='selectionSettings'
                         [pageSettings]="pageSettings" (mouseover)='mouseover($event)'>
                         <e-columns>
@@ -37,7 +37,8 @@
         </ng-template>
         <ng-template #footerTemplate>
             <button type="button" (click)="closeModal()" class="btn sio-btn-secondary mx-3" data-dismiss="modal">Cancelar</button>
-            <button type="button" (click)="addElement()" class="btn sio-btn-primary" data-dismiss="modal">Insertar</button>
+            <button type="button" (click)="addElement()" class="btn sio-btn-primary" 
+                [disabled]="elementsSelected.length == 0">Insertar</button>
         </ng-template>
     </ejs-dialog>
 </div>
