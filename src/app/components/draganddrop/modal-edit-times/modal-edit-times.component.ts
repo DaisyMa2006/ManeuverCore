@@ -10,9 +10,7 @@ import { isNullOrUndefined } from 'util';
 import { DatetimeComponent } from '../../datetime/datetime.component';
 import Utilities from 'src/app/utils/utilities';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
-declare var require: any;
-const $ = require('jquery');
-
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 @Component({
   selector: 'modal-edit-times',
   templateUrl: './modal-edit-times.component.html',
@@ -30,12 +28,22 @@ export class ModalEditTimesComponent implements OnInit {
   public action: ActionsModel = new ActionsModel();
   public clonedAction: ActionsModel;
 
+  @ViewChild('modalOptions')
+  public modalOptions: DialogComponent;
+  public widthModalCopyConsigment = '35%';
+  public animationSettingsCopyConsigments = { effect: 'None' };
+  public showCloseIconCopyConsigment = true;
+  public position: object = { X: 'center', Y: 'top' };
+  public isModalCopyConsigment: boolean = true;
+  public titleModalCopyConsigment = '';
+
   type: string;
   circleColor: string;
   showAlert = false;
   showAlert1 = false;
   showAlert2 = false;
   showAlert3 = false;
+  startDateToValidate;
   messageErrorSystemDateOccurrencia: string;
   messageErrorSystemDateConfirmacion: string;
   messageErrorSystemDateInstruccion: string;
@@ -69,17 +77,7 @@ export class ModalEditTimesComponent implements OnInit {
     this.circleColor = 'alert-color-circle';
   }
 
-  ngAfterViewInit() { }
-
-  showModal(action: any, selectedActions: Array<any>) {
-    this.clonedAction = Object.assign({}, action);
-    this.formatOptions = { type: 'date', format: 'HH:mm' };
-    this.action = action;
-    this.selectedActions = selectedActions;
-    this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
-    this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
-    this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
-    $('#timeActionModal').modal('show');
+  ngAfterViewInit() {
   }
 
   valueChangeInstructionTime(event: any) {
@@ -174,7 +172,7 @@ export class ModalEditTimesComponent implements OnInit {
               if (i == this.selectedActions.length - 1) {
                 this.loadingScreenService.stopLoading();
                 this.clearForm();
-                $('#timeActionModal').modal('hide');
+                this.hideModal();
               }
             })
             .catch((error) => {
@@ -229,6 +227,7 @@ export class ModalEditTimesComponent implements OnInit {
       = this.confirmationTime
       = undefined;
 
+    this.hideModal();
   }
 
   setDisabledTimeValues() {
@@ -301,32 +300,74 @@ export class ModalEditTimesComponent implements OnInit {
 
   errorTime(date, tiempo) {
     let error = false;
+    let error2 = false;
 
-    if (date != null) {
+    if (date != null && !this.validated.USUARIO_CND) {
       error = new Date(date) > new Date();
+
+      const start = new Date(this.startDateToValidate);
+      const dateStart = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      error2 = new Date(date) < new Date(dateStart);
 
       switch (tiempo) {
         case 'confirmación':
           this.messageErrorSystemDateConfirmacion = '';
 
-          if (date && error)
-            this.messageErrorSystemDateConfirmacion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+          if (date) {
+            if (error)
+              this.messageErrorSystemDateConfirmacion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+
+            if (error2)
+              this.messageErrorSystemDateConfirmacion = `Se debe mantener el día del registro original (${start.toLocaleDateString()}).`;
+          }
           break;
         case 'instrucción':
           this.messageErrorSystemDateInstruccion = '';
 
-          if (date && error)
-            this.messageErrorSystemDateInstruccion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+          if (date) {
+            if (error)
+              this.messageErrorSystemDateInstruccion = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+
+            if (error2)
+              this.messageErrorSystemDateInstruccion = `Se debe mantener el día del registro original (${start.toLocaleDateString()}).`;
+          }
           break;
         case 'ocurrencia':
           this.messageErrorSystemDateOccurrencia = '';
 
-          if (date && error)
-            this.messageErrorSystemDateOccurrencia = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+          if (date) {
+            if (error)
+              this.messageErrorSystemDateOccurrencia = `La hora de ${tiempo} debe ser menor o igual a la hora del sistema.`
+
+            if (error2)
+              this.messageErrorSystemDateOccurrencia = `Se debe mantener el día del registro original (${start.toLocaleDateString()}).`;
+          }
           break;
       }
     }
-    return error;
+    return error || error2;
+  }
+
+  public showModal(action: any, selectedActions: Array<any>) {
+    this.modalOptions.width = '620px';
+    this.titleModalCopyConsigment = '';
+    this.startDateToValidate = action.scheduledStartDate;
+    this.clonedAction = Object.assign({}, action);
+    this.formatOptions = { type: 'date', format: 'HH:mm' };
+    this.action = action;
+    this.selectedActions = selectedActions;
+    
+    setTimeout(() => {
+      this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
+      this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
+      this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
+    }, 200);
+
+    this.modalOptions.show();
+  }
+
+  public hideModal() {
+    this.modalOptions.hide();
   }
 }
 
