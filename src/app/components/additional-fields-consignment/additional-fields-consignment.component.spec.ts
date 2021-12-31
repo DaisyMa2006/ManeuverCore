@@ -121,7 +121,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
   });
 
   it('should test catch in service of consignmentsByDate', () => {
-    spyOn(maneuversService,'getConsignmentsByDate').and.returnValue(Promise.reject(false));
+    spyOn(maneuversService,'getConsignmentsByDate').and.returnValue(Promise.reject({status:'Prueba', statusText:'Prueba de catch'}));
     component.getConsignmentsByDates([]);
     expect(maneuversService.getConsignmentsByDate).toHaveBeenCalled();
   });
