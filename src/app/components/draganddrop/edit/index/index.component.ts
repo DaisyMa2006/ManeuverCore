@@ -1919,6 +1919,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     filtersExcludedZones.dateFrom = moment(date).format('YYYY/MM/DD HH:mm');
     filtersExcludedZones.dateTo = moment(date).format('YYYY/MM/DD HH:mm');
     filtersExcludedZones.elementId = action.elementCausingId;
+    filtersExcludedZones.rangeDateBetweenZone = true;
+    filtersExcludedZones.statusExclude = [environment.statusCreated];
+
     this.cneZoneService.filterZones(filtersExcludedZones)
       .then((data) => {
         if (this.typePanel != "typicalsFlows") {
