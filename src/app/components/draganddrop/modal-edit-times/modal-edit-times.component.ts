@@ -171,7 +171,7 @@ export class ModalEditTimesComponent implements OnInit {
             .then(() => {
               if (i == this.selectedActions.length - 1) {
                 this.loadingScreenService.stopLoading();
-                this.clearForm();
+                //this.clearForm();
                 this.hideModal();
               }
             })
@@ -227,7 +227,7 @@ export class ModalEditTimesComponent implements OnInit {
       = this.confirmationTime
       = undefined;
 
-    this.hideModal();
+    //this.hideModal();
   }
 
   setDisabledTimeValues() {
@@ -367,6 +367,13 @@ export class ModalEditTimesComponent implements OnInit {
 
   public hideModal() {
     this.modalOptions.hide();
+  }
+
+  /**
+   * Evento que se lanza al cerrar modal de la x o al ejecutar el metodo hide del modal
+   */
+  public closeModal(){
+    this.clearForm();
   }
 }
 
