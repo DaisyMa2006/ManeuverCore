@@ -5,7 +5,8 @@
     [showCloseIcon]='showCloseIconCopyConsigment' 
     [position]='position' 
     [visible]='false' 
-    [isModal]='true'>
+    [isModal]='true'
+    (close)="closeModal()">
 
     <ng-template #header>
       <div title="Editar Fechas" class="e-dlg-header">Tiempos de la Acción</div>
@@ -121,7 +122,7 @@
     <ng-template #footerTemplate>
         <button type="button" class="btn sio-btn-primary mx-3" [disabled]="disableButtonSave !== true"
           (click)="saveTimeAction()">Guardar</button>
-        <button type="button" class="btn sio-btn-secondary" (click)="clearForm()" data-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="hideModal()" data-dismiss="modal">Cancelar</button>
     </ng-template>
   </ejs-dialog>
 </div>
