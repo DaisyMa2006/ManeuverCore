@@ -173,7 +173,7 @@ describe('ModalEditTimesComponent', () => {
     component.showAlert = true;
     component.action = actionsMock.slice()[0];
     component.modalOptions.hide = () => { };
-    component.clearForm();
+    component.hideModal();
     expect(component.showAlert).toBe(false);
   });
 });
