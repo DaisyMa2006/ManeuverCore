@@ -16,7 +16,7 @@ import { isNullOrUndefined } from 'util';
 export class ElementsComponent implements OnInit {
   /**Define propiedades en modal */
   @ViewChild('modalElementos') public modalElementos: DialogComponent;
-  public widthModal = '50%';
+  public widthModal = '80%';
   public animationSettings = { effect: 'None' };
   public showCloseIcon = true;
   public position: object = { X: 'center', Y: 'top' };
@@ -46,8 +46,7 @@ export class ElementsComponent implements OnInit {
   }
 
   showModalElementos() {
-    this.clearFields();
-    this.modalElementos.width = '710px';
+    this.clearFields();    
     this.modalElementos.show();
   }
 
