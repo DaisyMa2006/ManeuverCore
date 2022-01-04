@@ -460,12 +460,12 @@ export class EventsManeuversComponent implements OnInit {
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        this.$createEventModal.title = 'Nuevo reporte';
+        this.$createEventModal.titleModal = 'Nuevo reporte';
         this.$createEventModal.clearForm();
         this.$createEventModal.showModal('modalNewEvents', true);
         break;
       case 'btnEditEvents':
-        this.$createEventModal.title = 'Editar reporte';
+        this.$createEventModal.titleModal = 'Editar reporte';
         let rowsSelected = this.grid.getSelectedRecords().length
         if (rowsSelected == 1) {
           this.$createEventModal.showModal('modalNewEvents', false, this.selectedEvents[0]);
