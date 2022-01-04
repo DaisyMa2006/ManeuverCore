@@ -484,7 +484,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.$createEventModal.clearForm = () => { }
     component.$createEventModal.showModal = () => { }
     component.clickHandler(args);
-    expect(component.$createEventModal.title).toEqual('Nuevo reporte')
+    expect(component.$createEventModal.titleModal).toEqual('Nuevo reporte')
   })
 
   it('Should set modal edit event', () => {
@@ -503,7 +503,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.grid.getSelectedRecords = () => [{ id: '1' }]
     component.selectedEvents = [{ id: '1' }]
     component.clickHandler(args);
-    expect(component.$createEventModal.title).toEqual('Editar reporte')
+    expect(component.$createEventModal.titleModal).toEqual('Editar reporte')
   })
 
   it('Shouldnt set modal edit event', () => {
