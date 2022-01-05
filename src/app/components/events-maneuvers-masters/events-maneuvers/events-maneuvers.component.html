@@ -56,7 +56,7 @@
                 <ng-template #detailTemplate let-data>
                     <div *ngFor="let actionDetail of data.actionsTemporary">
                         <div *ngFor="let detail of actionDetail; let i=index">
-                            <div class="row" *ngIf="i == 0">
+                            <div id="actionsOne" class="row" *ngIf="i == 0">
                                 <div class="col-md-12">
                                   <div class="row">
                                     <div class="col-md-10" [ngClass]="(detail.modeEdition != false)?'':'disable-div'">
@@ -156,7 +156,7 @@
                                   </div>
                                 </div>
                               </div>
-                              <div class="row" *ngIf="i == 1">
+                              <div id="actionsSecond" class="row" *ngIf="i == 1">
                                   <div class="col-md-12" [ngClass]="(detail.modeEdition != false)?'':'disable-div'">
                                       <div class="row">
                                           <div class="col-md-10">
@@ -327,7 +327,7 @@
     </ejs-dialog>
 </div>
 
-<div class="modal" id="modalFlows" role="dialog" data-backdrop="static" data-keyboard="false">
+<div class="modal" id="modalFlowsEvents" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
         <div class="modal-content">
             <div class="modal-header">

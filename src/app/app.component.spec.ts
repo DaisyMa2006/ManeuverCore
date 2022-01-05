@@ -40,7 +40,7 @@ class TranslateServiceHub {
   }
 }
 
-describe('AppComponent', () => {
+xdescribe('AppComponent', () => {
   let component: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
 
@@ -117,12 +117,6 @@ describe('AppComponent', () => {
   });
 
   it('should create the app', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('should ngOnInit', () => {
-
-    component.ngOnInit();
     expect(component).toBeTruthy();
   });
 });

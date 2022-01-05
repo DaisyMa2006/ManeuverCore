@@ -14,6 +14,7 @@ import { AdditionalFieldsModalsMocks } from '@mocks/additionalFieldsModalsMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
 
 declare var require: any;
 const $ = require('jquery');
@@ -24,6 +25,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
   let additionalFieldMock = new AdditionalFieldsModalsMocks();
   let maneuversService: ManeuversService;
   let actionsServiceEvent: ActionsServiceEvent;
+  let consignamentsMocks = new ConsignamentsMocks();
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -115,6 +117,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
     let action = JSON.parse(JSON.stringify(actionsMock[0]));
     let panel = "maneuvers";
     spyOn(component, "getConsignmentsByDates");
+    spyOn(maneuversService,'getConsignmentsByDate').and.returnValue(Promise.resolve(consignamentsMocks.loadConsignamentMock()))
     component.show(action, panel);
     expect(component.getConsignmentsByDates).toHaveBeenCalled();
     expect(component.action).toEqual(action);
