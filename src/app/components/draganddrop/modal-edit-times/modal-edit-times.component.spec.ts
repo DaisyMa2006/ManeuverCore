@@ -162,18 +162,4 @@ describe('ModalEditTimesComponent', () => {
     component.saveTimeAction();
     expect(actionService.updateFields).toHaveBeenCalled();
   });
-
-  it('test reset values', () => {
-    const childComponentInstruction = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    const childComponentConfirmation = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    const childComponentOcurrence = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    component.instructionTimeDateTime = childComponentInstruction;
-    component.ocurrenceTimeDateTime = childComponentConfirmation;
-    component.confirmationTimeDateTime = childComponentOcurrence;
-    component.showAlert = true;
-    component.action = actionsMock.slice()[0];
-    component.modalOptions.hide = () => { };
-    component.hideModal();
-    expect(component.showAlert).toBe(false);
-  });
 });
