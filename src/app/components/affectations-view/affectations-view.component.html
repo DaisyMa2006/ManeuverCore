@@ -72,7 +72,7 @@
                 </ng-template>
             </e-column>
             <e-column field='flowStatusField' headerText='Secuencia' [filter]='filter' width='120'>
-                <ng-template #template let-data>
+                <ng-template id="templetateSecuence" #template let-data>
                     <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">
                         <div class="row col-md-12 p-0 m-0">
                             <div class="div-secuencias d-inline-flex sio-mt-10">
@@ -110,7 +110,7 @@
                             </div>
                         </div>
                     </div>
-                    <ng-template #notEditManeuvers>
+                    <ng-template id="templetateSecuenceNotEdit" #notEditManeuvers>
                         <div class="row col-md-12 p-0 m-0">
                             <div class="col-auto" *ngFor="let flow of data.flows; let i = index">
                                 <ejs-tooltip>
@@ -147,16 +147,16 @@
     </ejs-grid>
 </div>
 
-<div class="modal" id="modalFlows" role="dialog" data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
+<div class="modal" id="modalFlowsAffectationsView" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div id="modalFlowsAffectationsView1" class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
+        <div id="contentModal" class="modal-content">
+            <div id="headerModal" class="modal-header">
                 <h5 class="modal-title">Detalle de secuencias para: {{tittleConsecutive}}</h5>
                 <button id="realEndDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <div class="modal-body">
+            <div id="bodyModal" class="modal-body">
                 <modal-flows #modalFlow></modal-flows>
                 <div class="form-buttons text-center">
                     <button type="button" class="btn sio-btn-primary" data-dismiss="modal">Cerrar</button>
