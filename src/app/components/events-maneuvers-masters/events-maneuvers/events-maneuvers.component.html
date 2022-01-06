@@ -275,7 +275,7 @@
                         <ng-template #template let-data>
                             <div class="row col-md-12">
                                 <div class="div-secuencias d-inline-flex sio-mt-10">
-                                    <div *ngFor="let flow of data.flows; let i = index">
+                                    <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
                                         <ejs-tooltip *ngIf="i < 4" (mouseover)='openTooltip(flow.description)'>
                                             <ng-template #content>
                                                 <div id="contentTooltip" class="toolbarContainer">
@@ -295,13 +295,32 @@
                                             </div>
                                         </ejs-tooltip>
                                     </div>
+                                    <div class="my-auto"  *ngIf="data.flows.length > 4">
+                                        <ejs-tooltip content="Detalle maniobras">
+                                            <div class="create-container-div">
+                                                <div class="my-2 mx-1 pointer" data-toggle="modal" data-target="#modalFlowsEvents"
+                                                    (click)="modalFlows(data.flows, eventsData, data.consecutive)">
+                                                    <span class="bg-sio-white-gray p-1 rounded text-light"> ...
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </ejs-tooltip>
+                                    </div>
+                                    <div class="my-auto">
+                                        <ejs-tooltip content="Crear secuencia de maniobra"
+                                            *ngIf="(((data.statusType.value == 'Creado' || data.statusType.value == 'En ejecución') && validated.EVENT_CREAR_SECUENCIA_EVENTO_AGENTE) || validated.EVENT_CREAR_SECUENCIA_EVENTO)">
+                                            <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
+                                                <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
+                                            </div>
+                                        </ejs-tooltip>
+                                    </div>
                                 </div>
-                                <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
+                                <!-- <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
                                     <div class="create-container-div">
-                                        <div class="my-2 mx-1 pointer">
-                                            <span class="maneuver-flow bg-sio-white-gray create-maneuvers"
-                                                (click)="modalFlows(data.flows, eventsData, data.consecutive)"
-                                                data-toggle="modal" data-target="#modalFlows"> ... </span>
+                                        <div class="my-2 mx-1 pointer" data-toggle="modal" data-target="#modalFlowsEvents"
+                                            (click)="modalFlows(data.flows, eventsData, data.consecutive)">
+                                            <span class="bg-sio-white-gray p-1 rounded text-light"> ...
+                                            </span>
                                         </div>
                                     </div>
                                 </ejs-tooltip>
@@ -310,7 +329,7 @@
                                     <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
                                         <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
                                     </div>
-                                </ejs-tooltip>
+                                </ejs-tooltip> -->
                             </div>
                         </ng-template>
                     </e-column>
