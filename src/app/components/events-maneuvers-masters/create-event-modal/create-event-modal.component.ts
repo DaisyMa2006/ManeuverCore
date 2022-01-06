@@ -17,6 +17,7 @@ import { isNullOrUndefined } from 'util';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ElementsComponent } from '@components/elements/elements.component';
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 @Component({
@@ -52,6 +53,14 @@ export class CreateEventModalComponent implements OnInit {
   @ViewChild('voltageCheckbox') voltageCheckbox: CheckBoxComponent;
   @ViewChild('stateCombo') stateCombo: ComboboxComponent;
   @ViewChild('modalElementos') public modalElementos: ElementsComponent;
+  /**Modal */
+  @ViewChild('createEventModal') public createEventModal: DialogComponent;
+  public widthModalCopyConsigment = '40%';
+  public animationSettingsCopyConsigments = { effect: 'None' };
+  public showCloseIconCopyConsigment = true;
+  public position: object = { X: 'center', Y: 'top' };
+  public isModalCopyConsigment: boolean = true;
+  public titleModal = 'Nuevo Evento';
 
   elementsAsociated = []
   typesList: Array<any> = [];
@@ -64,7 +73,6 @@ export class CreateEventModalComponent implements OnInit {
   utilities = new Utilities();
   date = this.utils.convertDate(new Date());
   messageError: string = '';
-  title: string;
   createEventMode: boolean = false;
   elementCano: any;
   blockButtonSave: boolean = false;
@@ -85,7 +93,6 @@ export class CreateEventModalComponent implements OnInit {
   }
 
   ngOnInit() {
-    $('#modalNewEvents').draggable({ handle: '.modal-header' });
     $('#elementsModal').draggable({ handle: '.modal-header' });
     this.dataCANO = environment.yesNotList;
   }
@@ -142,8 +149,10 @@ export class CreateEventModalComponent implements OnInit {
         this.typeCombo.defaultValue = 'Evento red de transporte'
         if (this.typeCombo.combobox!=undefined) this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
       }
+      this.createEventModal.show();
+    }else{
+      this.showModalElementos();
     }
-    $(`#${modalId}`).modal('show');
   }
 
   /* istanbul ignore next */
@@ -153,6 +162,7 @@ export class CreateEventModalComponent implements OnInit {
       this.typeCombo.combobox.value = this.event.eventTypeId = "";
       this.modalClosed.emit(true);
     }
+    this.createEventModal.hide();
   }
 
   setStatus(id: string) {
@@ -361,7 +371,7 @@ export class CreateEventModalComponent implements OnInit {
     this.clearForm();
     this.modalClosed.emit(true);
     this.blockButtonSave = false;
-    $('#modalNewEvents').modal('hide');
+    this.createEventModal.hide();
     this.loadingScreenService.stopLoading();
   }
 

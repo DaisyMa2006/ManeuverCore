@@ -10,6 +10,8 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ActionService } from 'src/app/api/services/sio/action.service';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
+import * as moment from 'moment';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
@@ -17,11 +19,12 @@ describe('ModalEditTimesComponent', () => {
   let component: ModalEditTimesComponent;
   let fixture: ComponentFixture<ModalEditTimesComponent>;
   let actionService: ActionService;
+  let sioAlertService: SioAlertService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ 
-        ModalEditTimesComponent 
+      declarations: [
+        ModalEditTimesComponent
       ],
       imports: [
         HttpModule,
@@ -30,32 +33,37 @@ describe('ModalEditTimesComponent', () => {
       ],
       providers: [
         AuthenticationService,
-        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
-        {provide: ActivatedRoute, useValue: { 
-          snapshot: {
-            paramMap: convertToParamMap(
-              {
-                id: 'C0097843', 
-                actualStatus: 'Aprobada', 
-                dateFilter: '2013-09-16T17:00:00', 
-                consignmentGroup: null, 
-                flow: '466882ce-0ac4-4fb9-15f3-08d7f6ac4aee', 
-                panel: 'maneuvers'})
-              }}},
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
+        {
+          provide: ActivatedRoute, useValue: {
+            snapshot: {
+              paramMap: convertToParamMap(
+                {
+                  id: 'C0097843',
+                  actualStatus: 'Aprobada',
+                  dateFilter: '2013-09-16T17:00:00',
+                  consignmentGroup: null,
+                  flow: '466882ce-0ac4-4fb9-15f3-08d7f6ac4aee',
+                  panel: 'maneuvers'
+                })
+            }
+          }
+        },
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
         CUSTOM_ELEMENTS_SCHEMA
       ]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ModalEditTimesComponent);
     actionService = TestBed.get(ActionService);
+    sioAlertService = TestBed.get(SioAlertService);
     component = fixture.componentInstance;
-    component.validated = [{'MANEUVER_EDITAR_TIEMPOS': true}];
+    component.validated = [{ 'MANEUVER_EDITAR_TIEMPOS': true }];
     fixture.detectChanges();
   });
 
@@ -66,7 +74,8 @@ describe('ModalEditTimesComponent', () => {
   it('should show modal times', () => {
     const action = actionsMock[0];
     let selectedActions = actionsMock.slice();
-    $.fn.modal = () => {}
+    $.fn.modal = () => { }
+    component.modalOptions.show = () => { }
     component.showModal(action, selectedActions);
     expect(component.action).toEqual(action);
   });
@@ -79,17 +88,17 @@ describe('ModalEditTimesComponent', () => {
 
   it('should delete times when the instruction time is null', () => {
     component.action = actionsMock.slice()[0];
-    component.restartOnInitDateTimeComponents = () => {}
+    component.restartOnInitDateTimeComponents = () => { }
     component.valueChangeInstructionTime(null);
     expect(component.instructionTime && component.ocurrenceTime && component.confirmationTime).toBeNull();
   });
-  
+
   it('test change value in ocurrence time', () => {
     component.action = actionsMock[0];
     component.instructionTime = component.utils.convertDate("09/13/2021 15:35");
     component.confirmationTime = component.utils.convertDate("09/13/2021 17:35");
-    component.instructionTimeIsDisable = () => {return true}
-    component.confirmationTimeIsDisable = () => {return true}
+    component.instructionTimeIsDisable = () => { return true }
+    component.confirmationTimeIsDisable = () => { return true }
     component.valueChangeOcurrenceTime(new Date("09/13/2021 16:35"));
     expect(component.ocurrenceTime).toEqual(component.utils.convertDate("09/13/2021 16:35"));
   });
@@ -97,16 +106,16 @@ describe('ModalEditTimesComponent', () => {
   it('should change value in occurrence time when the others times are null', () => {
     component.instructionTime = null;
     component.confirmationTime = null;
-    component.instructionTimeIsDisable = () => {return false}
-    component.confirmationTimeIsDisable = () => {return false}
+    component.instructionTimeIsDisable = () => { return false }
+    component.confirmationTimeIsDisable = () => { return false }
     component.valueChangeOcurrenceTime(new Date("09/13/2021 16:35"));
     expect(component.showAlert && component.showAlert3).toBeFalsy();
   });
 
   it('should delete times when the occurence time is null', () => {
-    component.instructionTimeIsDisable = () => {return true}
+    component.instructionTimeIsDisable = () => { return true }
     component.action = actionsMock.slice()[0];
-    component.restartOnInitDateTimeComponents = () => {}
+    component.restartOnInitDateTimeComponents = () => { }
     component.valueChangeOcurrenceTime(null);
     expect(component.instructionTime && component.ocurrenceTime && component.confirmationTime).toBeNull();
   });
@@ -118,7 +127,7 @@ describe('ModalEditTimesComponent', () => {
 
   it('should delete times when the occurence time is null', () => {
     component.action = actionsMock.slice()[0];
-    component.restartOnInitDateTimeComponents = () => {}
+    component.restartOnInitDateTimeComponents = () => { }
     component.valueChangeConfirmationTime(null);
     expect(component.confirmationTime).toBeNull();
   });
@@ -133,8 +142,8 @@ describe('ModalEditTimesComponent', () => {
     component.ocurrenceTimeDateTime = childComponentConfirmation;
     component.confirmationTimeDateTime = childComponentOcurrence;
     spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
-    component.compareActionTimeChanges = () => {return true}
-    $.fn.modal = () => {}
+    component.compareActionTimeChanges = () => { return true }
+    $.fn.modal = () => { }
     component.selectedActions = [actionsMock.slice()[1]];
     component.saveTimeAction();
     expect(actionService.updateFields).toHaveBeenCalled();
@@ -152,22 +161,55 @@ describe('ModalEditTimesComponent', () => {
     component.instructionTime = new Date();
     component.ocurrenceTime = new Date();
     component.confirmationTime = new Date();
-    spyOn(actionService, 'updateFields').and.returnValue(Promise.reject({status: 500}));
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.reject({ status: 500 }));
     component.selectedActions = [actionsMock.slice()[1]];
     component.saveTimeAction();
     expect(actionService.updateFields).toHaveBeenCalled();
   });
 
-  it('test reset values', () => {
-    const childComponentInstruction = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    const childComponentConfirmation = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    const childComponentOcurrence = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    component.instructionTimeDateTime = childComponentInstruction;
-    component.ocurrenceTimeDateTime = childComponentConfirmation;
-    component.confirmationTimeDateTime = childComponentOcurrence;
-    component.showAlert = true;
+  it('should test restartOnInitDateTimeComponents method', () => {
+    component.instructionTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
+    component.ocurrenceTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
+    component.confirmationTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
     component.action = actionsMock.slice()[0];
-    component.clearForm();
-    expect(component.showAlert).toBe(false);
+    component.action.disabledInstructionTime = false;
+    component.restartOnInitDateTimeComponents();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test errorAlert method', () => {
+    spyOn(sioAlertService, 'alert');
+    component.errorAlert("mensaje de prueba");
+    expect(sioAlertService.alert).toHaveBeenCalled();
+  });
+
+  it('should test errorTime method when time is Confirmacion', () => {
+    component.validated = [{USUARIO_CND: false}];
+    component.startDateToValidate = moment().add(2, 'day');
+    let date = moment().add(1, 'day');
+    component.errorTime(date, 'confirmación');
+    expect(component.messageErrorSystemDateConfirmacion).toContain('Se debe mantener el día del registro original');
+  });
+
+  it('should test errorTime method when time is Ocurrencia', () => {
+    component.validated = [{USUARIO_CND: false}];
+    component.startDateToValidate = moment().add(2, 'day');
+    let date = moment().add(1, 'day');
+    component.errorTime(date, 'instrucción');
+    expect(component.messageErrorSystemDateInstruccion).toContain('Se debe mantener el día del registro original');
+  });
+
+  it('should test errorTime method when time is Instruccion', () => {
+    component.validated = [{USUARIO_CND: false}];
+    component.startDateToValidate = moment().add(2, 'day');
+    let date = moment().add(1, 'day');
+    component.errorTime(date, 'ocurrencia');
+    expect(component.messageErrorSystemDateOccurrencia).toContain('Se debe mantener el día del registro original');
+  });
+
+  it('should test closeModal method', () => {
+    component.restartOnInitDateTimeComponents = () => {}
+    component.closeModal();
+    expect(component.showAlert).toBeFalsy();
   });
 });

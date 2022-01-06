@@ -74,6 +74,8 @@ describe('CreateEventModalComponent', () => {
 
  it('Should set initial status', () => {
     component.statusEvent = statusEventMock;
+    // component.stateCombo = new ComboboxComponent()
+    component.stateCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.setStatus(null);
     let userConect = new UserModel();
     userConect.user = 'Admon';
@@ -86,6 +88,7 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should set status', () => {
+    component.stateCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.statusEvent = statusEventMock;
     component.setStatus('eca63cb3-0f3d-43b8-a388-8851766ceef6');
     expect(component.eventStatusDescription.value).toEqual('En ejecución');
@@ -93,6 +96,11 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should set all combobox', () => {
+    component.elementsCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.classificationCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.typeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.categoryCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.detailedCauseCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.setComboPrivateProperty = () => {}
     component.classificationList =  classificationListMock;
     component.detailedCauses = detailedCausesMock;
@@ -285,15 +293,15 @@ describe('CreateEventModalComponent', () => {
 
   it('Should set a cause in event',() => {
     const event = { itemData: "Cableado secundario AC o DC", isInteracted:true }
+    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.detailedCauses = detailedCausesMock;
-    component.causeCombo.clean = () => {}
     component.onChangeCategory(event);
     expect(component.detailedCausesByCategory.length).toEqual(8)
   })
 
   it('Should remove cause from event', () => {
     const event = { itemData: "Cableado secundario AC o DC", isInteracted:true };
-    component.causeCombo.clean = () => {}
+    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.detailedCauses = detailedCausesMock;
     component.onChangeCategory(event);
     expect(component.causeCombo.defaultValue).toBeUndefined()
@@ -333,6 +341,7 @@ describe('CreateEventModalComponent', () => {
 
   it('Should set element in combo', () => {
     let event = [{value: 'test'}];
+    component.elementsCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.onElementSelected(event);
     expect(component.elementsCombo.defaultValue).not.toBeNull();
   })
@@ -358,8 +367,17 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should clear event', () => {
+    component.descriptionTexBox =  jasmine.createSpyObj('TextBoxComponent', ['ngOnInit']);
+    component.DNAcombobox =  jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
+    component.frequencyCheckbox =  jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
+    component.voltageCheckbox =  jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
+    component.elementsCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.classificationCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.typeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.categoryCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.detailedCauseCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.event = eventWithData;
-    component.resetCombobox = function (){return}
     component.clearForm();
     expect(component.event.eventTypeId && 
            component.event.elementId && 
@@ -376,9 +394,9 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should test if is not interacted (onChangeCategory)', () => {
+    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
     const event = {itemData:'a',isInteracted: false}
     component.detailedCauses = detailedCausesMock;
-    component.causeCombo.clean = () => {}
     component.onChangeCategory(event)
     expect(component).toBeTruthy();
   })
@@ -422,23 +440,19 @@ describe('CreateEventModalComponent', () => {
   });
 
   it('Should call callAfterThen', () => {
-    $.fn.hide = () => {}
-    $.fn.modal = () => {}
-    spyOn($.fn, 'hide').and. callFake(function() {return true});
+    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide']);
     component.clearForm = () => true;
     component.callAfterThen();
     expect(component.callAfterThen).toBeTruthy()
   })
 
   it('Should show create event modal', () => {
+    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide','show']);
     component.typeCombo =  jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
     component.typeCombo.combobox =  jasmine.createSpyObj('ComboBox', ['showSpinner']);
+    component.dateTime =  jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
     component.setStatus = () => {}
-    component.dateTime.ngOnInit = () => {}
-    $.fn.hide = () => {}
-    $.fn.modal = () => {}
     component.typeCombo.defaultValue = undefined;
-    spyOn($.fn, 'hide').and. callFake(function() {return true});
     component.showModal('modalNewEvents', true, null);
     const dateNow = component.utils.convertDate(new Date())
     expect(component.dateTime.date).toEqual(dateNow)
@@ -446,57 +460,26 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should show edit event modal', () => {
+    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide','show']);
     component.typeCombo =  jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
     component.typeCombo.combobox =  jasmine.createSpyObj('ComboBox', ['showSpinner']);
+    component.dateTime =  jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
     component.setStatus = () => {}
-    component.dateTime.ngOnInit = () => {}
     component.setAllCombobox = () => {}
-    $.fn.hide = () => {}
-    $.fn.modal = () => {}
     component.typeCombo.defaultValue = undefined;
-    spyOn($.fn, 'hide').and. callFake(function() {return true});
     component.showModal('modalNewEvents', true, eventAllDataMock);
     expect(component.event.id).toEqual(eventAllDataMock.id)
   })
 
   it('Should set date form event object', () => {
+    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide','show']);
     component.typeCombo =  jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
     component.typeCombo.combobox =  jasmine.createSpyObj('ComboBox', ['showSpinner']);
+    component.dateTime =  jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
     component.setStatus = () => {}
-    component.dateTime.ngOnInit = () => {}
     component.setAllCombobox = () => {}
-    $.fn.hide = () => {}
-    $.fn.modal = () => {}
-    $.fn.show = () => {}
-    spyOn($.fn, 'show').and. callFake(function() {return true});
     component.showModal('modalNewEvents', false, eventAllDataMock);
     expect(component.event.date).toEqual('2020-12-09T17:53:00')
-  })
-
-  /*it('Should set canoCombo si', () => {
-    component.setComboPrivateProperty = () => {}
-    component.classificationList =  classificationListMock;
-    component.detailedCauses = detailedCausesMock;
-    eventAllDataMock.cano = true;
-    component.setAllCombobox(eventAllDataMock);
-    expect(component.canoCombo.defaultValue).toEqual('Si')
-  })*/
-
-
-  it('Should set classification null', () => {
-    component.setComboPrivateProperty = () => {}
-    component.classificationList = classificationListMock;
-    component.detailedCauses = detailedCausesMock;
-    component.setAllCombobox(eventNullParametersMock);
-    expect(component.classificationCombo.defaultValue).toBeNull();
-  })
-
-  it('Should set detailed cause null', () => {
-    component.setComboPrivateProperty = () => {}
-    component.classificationList = classificationListMock;
-    component.detailedCauses = detailedCausesMock;
-    component.setAllCombobox(eventNullParametersMock);
-    expect(component.detailedCauseCombo.defaultValue).toBeUndefined();
   })
 
   it('Should return empty extractRequireAnalysis', () => {

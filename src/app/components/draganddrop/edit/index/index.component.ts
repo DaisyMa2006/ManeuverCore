@@ -731,10 +731,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         }
       });
       this.elementsPersistInDb.emit(this.elementsForPersistInDB);
-      this.getLastActionsByElements(undefined);
     }
     this.elements = event;
     this.elementsPartners = this.elements.slice();
+    this.getLastActionsByElements(undefined);
   }
 
   setPriorAuthorization(index: any) {
@@ -1918,7 +1918,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     let filtersExcludedZones: FiltersZoneModel = new FiltersZoneModel();
     filtersExcludedZones.dateFrom = moment(date).format('YYYY/MM/DD HH:mm');
     filtersExcludedZones.dateTo = moment(date).format('YYYY/MM/DD HH:mm');
-    filtersExcludedZones.elementId = action.elementId;
+    filtersExcludedZones.elementId = action.elementCausingId;
+    filtersExcludedZones.rangeDateBetweenZone = true;
+    filtersExcludedZones.statusExclude = [environment.statusCreated];
+
     this.cneZoneService.filterZones(filtersExcludedZones)
       .then((data) => {
         if (this.typePanel != "typicalsFlows") {

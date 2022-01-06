@@ -27,14 +27,6 @@ export class DatetimeComponent implements OnInit {
 
   @Output() valueChange = new EventEmitter();
 
-  // private _alert: any;
-  // get alert(): any {
-  //   return this._alert;
-  // }
-  // @Input() set alert(alert: any) {
-  //   this._alert = alert;
-  // }
-
   public dateValue: Date;
   public minDate: Date;
   public maxDate: Date = new Date(2099, 12, 31, 23, 59);

@@ -812,5 +812,7 @@ export const environment = {
     preAuthorizationNeither: 'Ninguna'
   },
 
-  filtersAffectationsView: ["(RD)", "(SpVision)", "(TDC)"]
+  filtersAffectationsView: ["(RD)", "(SpVision)", "(TDC)"],
+
+  statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5"
 };

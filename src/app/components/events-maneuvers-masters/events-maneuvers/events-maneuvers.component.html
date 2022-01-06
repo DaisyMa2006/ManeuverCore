@@ -56,19 +56,19 @@
                 <ng-template #detailTemplate let-data>
                     <div *ngFor="let actionDetail of data.actionsTemporary">
                         <div *ngFor="let detail of actionDetail; let i=index">
-                            <div class="row" *ngIf="i == 0">
+                            <div id="actionsOne" class="row" *ngIf="i == 0">
                                 <div class="col-md-12">
                                   <div class="row">
-                                    <div class="col-md-10" [ngClass]="(edition != false)?'':'disable-div'">
+                                    <div class="col-md-10" [ngClass]="(detail.modeEdition != false)?'':'disable-div'">
                                         <div class="row col-md-12">
                                           <div class="col-event-actions">
-                                              <span class="label" *ngIf="edition"><strong>Buscar Elementos</strong></span><br>
-                                              <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)" *ngIf="edition">
+                                              <span class="label" *ngIf="detail.modeEdition"><strong>Buscar Elementos</strong></span><br>
+                                              <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)" *ngIf="detail.modeEdition">
                                               </ejs-textbox>
                                           </div>
                                           <div class="flex-shrink-1 m-auto">
                                               <ejs-tooltip #tooltip content="Buscar Elementos">
-                                                  <span class="pointer" (click)="searchContentElement(data.actionsTemporary, detail.actionObjectId)" *ngIf="edition">
+                                                  <span class="pointer" (click)="searchContentElement(data.actionsTemporary, detail.actionObjectId)" *ngIf="detail.modeEdition">
                                                       <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
                                                   </span>
                                               </ejs-tooltip>
@@ -142,22 +142,22 @@
                                         </div>
                                     </div>
                                     <div class="col-md-2">
-                                      <span (click)="clickedAdd(data)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="edition">                
+                                      <span (click)="clickedAdd(data)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="detail.modeEdition">                
                                       </span>
-                                      <span (click)="clickedEdit(detail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!edition">                
+                                      <span (click)="clickedEdit(actionDetail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!detail.modeEdition">                
                                       </span>
                                       <span (click)="clickedDelete(actionDetail, data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
-                                      <span (click)="clickedSave(actionDetail)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="edition">                
+                                      <span (click)="clickedSave(actionDetail)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition">                
                                       </span>
-                                      <span (click)="clickedCancel(detail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="edition">                
+                                      <span (click)="clickedCancel(actionDetail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="detail.modeEdition">                
                                       </span>
                                     </div>
                                   </div>
                                 </div>
                               </div>
-                              <div class="row" *ngIf="i == 1">
-                                  <div class="col-md-12" [ngClass]="(edition != false)?'':'disable-div'">
+                              <div id="actionsSecond" class="row" *ngIf="i == 1">
+                                  <div class="col-md-12" [ngClass]="(detail.modeEdition != false)?'':'disable-div'">
                                       <div class="row">
                                           <div class="col-md-10">
                                               <div class="row col-md-12">
@@ -327,7 +327,7 @@
     </ejs-dialog>
 </div>
 
-<div class="modal" id="modalFlows" role="dialog" data-backdrop="static" data-keyboard="false">
+<div class="modal" id="modalFlowsEvents" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
         <div class="modal-content">
             <div class="modal-header">

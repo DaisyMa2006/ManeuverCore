@@ -462,12 +462,12 @@ export class EventsManeuversComponent implements OnInit {
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        this.$createEventModal.title = 'Nuevo reporte';
+        this.$createEventModal.titleModal = 'Nuevo reporte';
         this.$createEventModal.clearForm();
         this.$createEventModal.showModal('modalNewEvents', true);
         break;
       case 'btnEditEvents':
-        this.$createEventModal.title = 'Editar reporte';
+        this.$createEventModal.titleModal = 'Editar reporte';
         let rowsSelected = this.grid.getSelectedRecords().length
         if (rowsSelected == 1) {
           this.$createEventModal.showModal('modalNewEvents', false, this.selectedEvents[0]);
@@ -911,8 +911,8 @@ export class EventsManeuversComponent implements OnInit {
     this.addNewActionsInEventSelected(data);
   }
 
-  clickedEdit(data){
-    this.edition = true;
+  clickedEdit(arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].modeEdition = arrayActions[1].modeEdition =  true;
   }
 
   clickedDelete(dataActions, data){
@@ -951,7 +951,7 @@ export class EventsManeuversComponent implements OnInit {
       if(actionsData[0].isNew){
         this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
           if(resp){
-            actionsData.forEach(action => {action.isNew = false;});
+            actionsData.forEach(action => {action.isNew = false; action.modeEdition = false;});
             setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
             this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
           }
@@ -965,7 +965,7 @@ export class EventsManeuversComponent implements OnInit {
               if(resp){
                 setTimeout(() => {this.loadingScreenService.stopLoading();}, 2000); 
                 this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
-                this.edition = false;
+                actionsData.forEach(action => {action.modeEdition = false;});
               }
             },
             error =>{
@@ -1027,8 +1027,8 @@ export class EventsManeuversComponent implements OnInit {
     }
   }
 
-  clickedCancel(actionsData){
-    this.edition = false;
+  clickedCancel(arrayActions: Array<ActionsTemporaryModel>){
+    arrayActions[0].modeEdition = arrayActions[1].modeEdition =  false;
   }
   //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>){
@@ -1072,9 +1072,7 @@ export class EventsManeuversComponent implements OnInit {
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
     if (!isNullOrUndefined(data.instructionTime)) {
-      if (Date.parse(data.instructionTime) <= Date.parse(this.utils.convertDate(new Date()))) {
-        data.instructionTime = data.instructionTime;
-      } else {
+      if (Date.parse(data.instructionTime) > Date.parse(this.utils.convertDate(new Date()))) {
         this.generateMessageSioNotification('error','','La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.',true,true,false);
       }
     }
@@ -1087,7 +1085,6 @@ export class EventsManeuversComponent implements OnInit {
     if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           data.occurrenceTimeChecked = true;
-          data.occurrenceTime = data.occurrenceTime;
           data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
       } else {
         this.generateMessageSioNotification('error','','La hora de ocurrencia de esta acción debe ser menor o igual a la hora del sistema.',true,true,false);
@@ -1106,7 +1103,6 @@ export class EventsManeuversComponent implements OnInit {
     if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           data.confirmationTimeChecked = true;
-          data.confirmationTime = data.confirmationTime == null ? data.confirmationTime : data.confirmationTime;
           data.occurrenceTimeChecked = data.occurrenceTime != null ? true : data.occurrenceTimeChecked;
           data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
       } else {

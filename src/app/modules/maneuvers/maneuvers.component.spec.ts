@@ -45,6 +45,7 @@ import * as moment from 'moment';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { flowsMock } from '@utils/mocks/eventsMock';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -162,14 +163,14 @@ describe('ManeuversComponent', () => {
     spyOn(localStorage, 'clear')
       .and.callFake(mockLocalStorage.clear);
 
-      $.fn.hide = () => { }
-      $.fn.modal = () => { }
-      spyOn($.fn, 'modal');
-      component.startRealDateModal = jasmine.createSpyObj('startRealDateModal', ['hide']);
-      component.endRealDateModal = jasmine.createSpyObj('endRealDateModal', ['hide']);
-      component.startRealDateElementModal = jasmine.createSpyObj('startRealDateElementModal', ['hide']);
-      component.endRealDateElementModal = jasmine.createSpyObj('endRealDateElementModal', ['hide']);
-      component.actualStatusModal = jasmine.createSpyObj('actualStatusModal', ['hide']); 
+    $.fn.hide = () => { }
+    $.fn.modal = () => { }
+    spyOn($.fn, 'modal');
+    component.startRealDateModal = jasmine.createSpyObj('startRealDateModal', ['hide']);
+    component.endRealDateModal = jasmine.createSpyObj('endRealDateModal', ['hide']);
+    component.startRealDateElementModal = jasmine.createSpyObj('startRealDateElementModal', ['hide']);
+    component.endRealDateElementModal = jasmine.createSpyObj('endRealDateElementModal', ['hide']);
+    component.actualStatusModal = jasmine.createSpyObj('actualStatusModal', ['hide']);
   });
 
   it('should create component of maneuvers', () => {
@@ -226,8 +227,8 @@ describe('ManeuversComponent', () => {
       callback(component.data);
     }
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editConsigmentListener(dataConsignamet.loadEditConsignamentMock());
     expect(component.data[0]).toBeDefined();
   });
@@ -238,8 +239,8 @@ describe('ManeuversComponent', () => {
       callback(component.data);
     }
     component.data = dataWithValueMockEditListener.value;
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editAffectationListener(dataWithValueMockEditListener);
     expect(component.data[0]).toEqual(dataWithValueMockEditListener.value[0]);
   });
@@ -251,8 +252,8 @@ describe('ManeuversComponent', () => {
     }
     component.dateRealTime = component.realTimeResult = "01/01/2020";
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editConsigmentModeListener(dataConsignamet.loadEditConsignamentMock());
     expect(component.data[0]).toBeDefined();
   });
@@ -264,8 +265,8 @@ describe('ManeuversComponent', () => {
     }
     component.dateRealTime = component.realTimeResult = "01/01/2020";
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editConsigmentModeListener(dataConsignamet.loadConsignamentMock());
     expect(component.data[0]).toBeDefined();
   });
@@ -277,8 +278,8 @@ describe('ManeuversComponent', () => {
     }
     component.dateRealTime = component.realTimeResult = "01/01/2020";
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editConsigmentModeListener({ value: dataConsignamet.loadConsignamentMock().slice() });
     expect(component.data[0]).toBeDefined();
   });
@@ -290,8 +291,8 @@ describe('ManeuversComponent', () => {
     }
     component.dateRealTime = component.realTimeResult = "01/01/2020";
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editReceleListener(dataConsignamet.loadConsignamentMock().slice());
     expect(component.data[0]).toBeDefined();
   });
@@ -317,7 +318,7 @@ describe('ManeuversComponent', () => {
     component.editConsigmentListener = function () { component.data = []; }
     component.editAffectationListener = function () { component.data = []; }
     component.editConsigmentModeListener = function () { component.data = []; }
-    component.TempFilter = () => {};
+    component.TempFilter = () => { };
     component.ngOnInit();
     const fieldColumn = Object.values(fixture.componentInstance.childGrid.columns).filter(item => item.field == 'additionalDetail')[0].field;
     expect(fieldColumn).toEqual('additionalDetail');
@@ -329,7 +330,7 @@ describe('ManeuversComponent', () => {
     component.dateModeListener = function () { component.realTimeResult = "01/01/2020"; }
     component.editConsigmentListener = function () { component.data = []; }
     component.editAffectationListener = function () { component.data = []; }
-    component.TempFilter = () => {};
+    component.TempFilter = () => { };
     component.ngOnInit();
     const fieldColumn = Object.values(fixture.componentInstance.childGrid.columns).filter(item => item.field == 'additionalDetail')[0].headerText;
     expect(fieldColumn).toEqual('Detalles');
@@ -376,7 +377,7 @@ describe('ManeuversComponent', () => {
 
   it('Should test then of ngOnInit services', () => {
     spyOn(maneuversService, 'gettypes').and.returnValue(Promise.resolve([{ id: "1" }]))
-    component.TempFilter = () => {};
+    component.TempFilter = () => { };
     component.ngOnInit();
     expect(maneuversService.gettypes).toHaveBeenCalled();
   })
@@ -384,7 +385,8 @@ describe('ManeuversComponent', () => {
   it('Should call maneuverService', () => {
     spyOn(auth, 'hasUserPermissions').and.returnValue(true)
     spyOn(component, 'searchConsignments');
-    component.TempFilter = () => {};
+    component.TempFilter = () => { };
+    component.consigmentsFilter.ActualStatusIds = [];
     component.ngOnInit();
     expect(component.searchConsignments).toHaveBeenCalled();
   })
@@ -512,8 +514,8 @@ describe('ManeuversComponent', () => {
     spyOn(component.utilsSecuences, 'setDataRealtime');
     component.data = [{ consecutive: '123', flows: [] }, { consecutive: '987', flows: [] }]
     const consignmentSend = [{ consecutive: '123', flows: [] }, { consecutive: '321', flows: [] }]
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editedFromFlow(consignmentSend);
     expect(component.utilsSecuences.setDataRealtime).toHaveBeenCalled();
   })
@@ -522,8 +524,8 @@ describe('ManeuversComponent', () => {
     spyOn(component.utilsSecuences, 'setDataRealtime');
     component.data = [{ consecutive: '123', flows: [{ id: '1' }, { id: '2' }] }, { consecutive: '987', flows: [{ id: '3' }, { id: '4' }] }]
     const consignmentSend = [{ consecutive: '123', flows: [{ id: '11' }] }, { consecutive: '321', flows: [{ id: '33' }] }]
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
     component.editedFromFlow(consignmentSend);
     expect(component.data[0].flows[0].id).toEqual('11');
     expect(component.data[1].flows[1].id).toEqual('4');
@@ -790,7 +792,7 @@ describe('ManeuversComponent', () => {
 
   it('should test openAsociationGroup', () => {
     component.$selectGroup = jasmine.createSpyObj('ConsignmentGroupComponent', ['showModal']);
-    component.$selectGroup.showModal = () => {};
+    component.$selectGroup.showModal = () => { };
     component.openAsociationGroup('');
     expect(component).toBeTruthy();
   });
@@ -987,7 +989,7 @@ describe('ManeuversComponent', () => {
   it('Should test updateRealStartDate', () => {
     spyOn(component, 'saveChangeConsignment');
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.data[0].affectations[1].scheduledStartDate = '2015-09-01T07:15:00'; 
+    component.data[0].affectations[1].scheduledStartDate = '2015-09-01T07:15:00';
     component.affectationsUpdate = component.data[0].affectations;
     component.isReplicate = true;
     component.showAlertdelete = false;
@@ -1036,7 +1038,7 @@ describe('ManeuversComponent', () => {
   it('Should test updateRealEndDate', () => {
     spyOn(component, 'saveChangeConsignment');
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.data[0].affectations[1].scheduledEndDate = '2015-09-01T07:15:00'; 
+    component.data[0].affectations[1].scheduledEndDate = '2015-09-01T07:15:00';
     component.affectationsUpdate = component.data[0].affectations;
     component.isReplicate = true;
     component.validateConsignmentForChangeState = () => { return true }
@@ -1146,7 +1148,7 @@ describe('ManeuversComponent', () => {
   it('Should test saveChangeConsignment catch', () => {
     const arg = new ConsignacionesModel();
     component.hideModals = () => { }
-    spyOn(maneuversService, 'updateFields').and.returnValue(Promise.reject({status: 400}));
+    spyOn(maneuversService, 'updateFields').and.returnValue(Promise.reject({ status: 400 }));
     component.saveChangeConsignment(arg);
     expect(maneuversService.updateFields).toHaveBeenCalled();
   })
@@ -1168,7 +1170,7 @@ describe('ManeuversComponent', () => {
     component.affectations.CauseRealEndDateChangeId = '123';
     component.affectations.removeRealStartDate = undefined;
     component.showAlertdelete = true;
-    component.hideModals = () => {};
+    component.hideModals = () => { };
     component.updateChangeAffectation();
     expect(result).toEqual('c123');
   })
@@ -1183,7 +1185,7 @@ describe('ManeuversComponent', () => {
     component.affectations.CauseRealEndDateChangeId = '123';
     component.affectations.removeRealStartDate = true;
     component.showAlertdelete = true;
-    component.hideModals = () => {};
+    component.hideModals = () => { };
     component.updateChangeAffectation();
     expect(result).toBeNull();
   })
@@ -1214,7 +1216,7 @@ describe('ManeuversComponent', () => {
     component.affectations.removeRealStartDate = true;
     component.affectations.removeRealEndDate = undefined;
     component.showAlertdelete = true;
-    component.hideModals = () => {};
+    component.hideModals = () => { };
     component.updateEndChangeAffectation();
     expect(result).toEqual('01/01/2020');
   })
@@ -1232,7 +1234,7 @@ describe('ManeuversComponent', () => {
     component.affectations.removeRealStartDate = true;
     component.affectations.removeRealEndDate = true;
     component.showAlertdelete = undefined;
-    component.hideModals = () => {};
+    component.hideModals = () => { };
     component.updateEndChangeAffectation();
     expect(result).toBeNull();
   })
@@ -1253,7 +1255,7 @@ describe('ManeuversComponent', () => {
   it('Should test saveChangeAffectation catch', () => {
     const arg = new AffectationModel();
     component.hideModals = () => { }
-    spyOn(maneuversService, 'updateAffectation').and.returnValue(Promise.reject({status: 400}));
+    spyOn(maneuversService, 'updateAffectation').and.returnValue(Promise.reject({ status: 400 }));
     component.saveChangeAffectation(arg)
     expect(maneuversService.updateAffectation).toHaveBeenCalled();
   })
@@ -1271,7 +1273,7 @@ describe('ManeuversComponent', () => {
 
   it('Should test deleteRealStartDate is replicate', () => {
     component.data = dataConsignamet.loadConsignamentMock().slice();
-    component.data[0].affectations[1].scheduledStartDate = '2015-09-01T07:15:00'; 
+    component.data[0].affectations[1].scheduledStartDate = '2015-09-01T07:15:00';
     component.model = new ConsignacionesModel();
     component.isReplicate = true;
     component.model.Id = 'C0176764'
@@ -1343,12 +1345,12 @@ describe('ManeuversComponent', () => {
 
   it('Should test searchConsignments', () => {
     const filterByState = false;
-    const childComponent = jasmine.createSpyObj('GridComponent', ['refresh', 'clearFiltering', 'renderModule','clearSorting','filterByColumn']);
+    const childComponent = jasmine.createSpyObj('GridComponent', ['refresh', 'clearFiltering', 'renderModule', 'clearSorting', 'filterByColumn']);
     component.grid = childComponent;
     component.grid['searchSettings'] = { key: '' };
     component.TempFilter = () => { }
     component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations.affectationsView = () => { };
     component.utilsSecuences = new UtilsSecuences();
     component.utilsSecuences.maneuverSecuence = () => { }
     component.utilsSecuences.listSecuences = () => true
@@ -1358,15 +1360,19 @@ describe('ManeuversComponent', () => {
     component.getReceleConsignmet = () => { }
     component.grid.refresh = () => { }
     component.grid.clearFiltering = () => { }
+    component.consigmentsFilter.ActualStatusIds = [];
     spyOn(maneuversService, 'get').and.returnValue(Promise.resolve([]))
+
     component.searchConsignments(filterByState)
     expect(maneuversService.get).toHaveBeenCalled();
   })
 
   it('Should test searchConsignments catch', () => {
+    component.consigmentsFilter.ActualStatusIds = [];
     component.TempFilter = () => { }
     component.utilsSecuences.maneuverSecuence = () => { }
     spyOn(maneuversService, 'get').and.returnValue(Promise.reject({status: 400}));
+    component.consigmentsFilter.ActualStatusIds = [];
     component.searchConsignments();
     expect(maneuversService.get).toHaveBeenCalled();
   })
@@ -1396,53 +1402,53 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should test realStartDateConsignationValidation', () => {
-    const data = { consignmentImpact: { operativeImpact: false }, element: {companyId: 'INTERCOLOMBIA'} }
+    const data = { consignmentImpact: { operativeImpact: false }, element: { companyId: 'INTERCOLOMBIA' } }
     component.data = [{ consecutive: 1, actualStatus: { value: 'EnEjecucion' }, realStartDate: '01/01/2020' }]
-    component.user = {companies:[{companiaID:'123'},{companiaID:'INTERCOLOMBIA'}]}
+    component.user = { companies: [{ companiaID: '123' }, { companiaID: 'INTERCOLOMBIA' }] }
     component.realStartDateAffectationValidation(data);
     expect(component.realStartDateElementIsOk).toBeTruthy();
   })
 
   it('Should test realStartDateConsignationValidation realStartDateElementIsOk false', () => {
-    const data = { consignmentImpact: { operativeImpact: false }, element: {companyId: 'INTERCOLOMBIA'} }
+    const data = { consignmentImpact: { operativeImpact: false }, element: { companyId: 'INTERCOLOMBIA' } }
     component.data = [{ consecutive: 1, actualStatus: { value: 'a' }, realStartDate: '01/01/2020' }]
-    component.user = {companies:[{companiaID:'123'},{companiaID:'INTERCOLOMBIA'}]}
+    component.user = { companies: [{ companiaID: '123' }, { companiaID: 'INTERCOLOMBIA' }] }
     component.realStartDateAffectationValidation(data);
     expect(component.realStartDateElementIsOk).toBeFalsy();
   })
 
   it('Should test realEndDateAffectationValidation', () => {
-    const data = { consignmentImpact: { operativeImpact: false }, id: 1, idAffectation: 2, element: {companyId: 'INTERCOLOMBIA'} }
+    const data = { consignmentImpact: { operativeImpact: false }, id: 1, idAffectation: 2, element: { companyId: 'INTERCOLOMBIA' } }
     component.data = [{ consecutive: 1, actualStatus: { value: 'EnEjecucion' }, realStartDate: '01/01/2020', affectations: [{ id: 2, realStartDate: '01/01/2020' }] }]
-    component.user = {companies:[{companiaID:'123'},{companiaID:'INTERCOLOMBIA'}]}
+    component.user = { companies: [{ companiaID: '123' }, { companiaID: 'INTERCOLOMBIA' }] }
     component.realEndDateAffectationValidation(data);
     expect(component.realEndDateElementIsOk).toBeTruthy();
   })
 
   it('Should test realEndDateAffectationValidation realEndDateElementIsOk false', () => {
-    const data = { consignmentImpact: { operativeImpact: false }, id: 1, idAffectation: 2, element: {companyId: 'INTERCOLOMBIA'} }
+    const data = { consignmentImpact: { operativeImpact: false }, id: 1, idAffectation: 2, element: { companyId: 'INTERCOLOMBIA' } }
     component.data = [{ consecutive: 1, actualStatus: { value: 'x' }, realStartDate: '01/01/2020', affectations: [{ id: 2, realStartDate: '01/01/2020' }] }]
-    component.user = {companies:[{companiaID:'123'},{companiaID:'INTERCOLOMBIA'}]}
+    component.user = { companies: [{ companiaID: '123' }, { companiaID: 'INTERCOLOMBIA' }] }
     component.realEndDateAffectationValidation(data);
     expect(component.realEndDateElementIsOk).toBeFalsy();
   })
 
   it('Should test saveManeuver', () => {
     spyOn(router, 'navigate');
-    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: {name: 'test'}};
-    component.data = [{ flowConsignmentGroup: { groupNumber: '1' }, element: {name: 'test'} }];
+    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: { name: 'test' } };
+    component.data = [{ flowConsignmentGroup: { groupNumber: '1' }, element: { name: 'test' } }];
     component.validated = (objectPermissions.loadPermissions()).slice();
     component.utilsSecuences.getLowerDate = () => { '01/01/2020' }
     let flow = new FlowModel();
     flow.id = 'sdffgf123';
-    spyOn(flowService, 'saveFlow').and.returnValue( Promise.resolve(flow));
+    spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(flow));
     component.saveManeuver(data)
     expect(flowService.saveFlow).toHaveBeenCalled();
   })
 
   it('Should test saveManeuver when the maneuver will create with approbed state', () => {
     spyOn(router, 'navigate');
-    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: {name: 'test'} };
+    const data = { flowConsignmentGroup: { groupNumber: 0 }, id: '1', actualStatus: { id: '22' }, element: { name: 'test' } };
     component.data = [{ flowConsignmentGroup: { groupNumber: '1' } }];
     component.validated = (objectPermissions.loadPermissions()).slice();
     component.validated['CREAR_MANIOBRA_APROBADA'] = true;
@@ -1532,7 +1538,7 @@ describe('ManeuversComponent', () => {
 
   it('Should test asociationGroupAutomatic catch', () => {
     component.date = '01/01/2020';
-    spyOn(maneuversService, 'setGroups').and.returnValue(Promise.reject({status: 400}));
+    spyOn(maneuversService, 'setGroups').and.returnValue(Promise.reject({ status: 400 }));
     component.asociationGroupAutomatic();
     expect(maneuversService.setGroups).toHaveBeenCalled();
   })
@@ -1571,7 +1577,8 @@ describe('ManeuversComponent', () => {
   it('should test classifyOperationalImpact method', () => {
     component.date = '2020-02-23';
     spyOn(maneuversService, 'setOperationalImpact').and.returnValue(Promise.resolve([{ id: '1' }]));
-    component.TempFilter = () => {};
+    component.TempFilter = () => { };
+    component.consigmentsFilter.ActualStatusIds = [];
     component.classifyOperationalImpact();
     expect(maneuversService.setOperationalImpact).toHaveBeenCalled();
   });
@@ -1596,8 +1603,8 @@ describe('ManeuversComponent', () => {
   });
 
   it('should call methods clearForm and hideModals', () => {
-    component.clearForm = () => {};
-    component.hideModals = () => {};
+    component.clearForm = () => { };
+    component.hideModals = () => { };
     spyOn(component, 'hideModals');
     component.closeModalsDates();
     expect(component.hideModals).toHaveBeenCalled();
@@ -1611,21 +1618,21 @@ describe('ManeuversComponent', () => {
 
   it('changeConsignmentFlags option 1', () => {
     component.data = consignmentsGroupListMocks;
-    spyOn(maneuversService,'updateFlags').and.returnValue(of(true));
+    spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));
     component.changeConsignmentFlags(consignmentsGroupListMocks[0], 1);
     expect(maneuversService.updateFlags).toHaveBeenCalled();
   });
 
   it('changeConsignmentFlags option 2', () => {
     component.data = consignmentsGroupListMocks;
-    spyOn(maneuversService,'updateFlags').and.returnValue(of(true));
+    spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));
     component.changeConsignmentFlags(consignmentsGroupListMocks[0], 2);
     expect(maneuversService.updateFlags).toHaveBeenCalled();
   });
 
   it('changeConsignmentFlags option 3', () => {
     component.data = consignmentsGroupListMocks;
-    spyOn(maneuversService,'updateFlags').and.returnValue(of(true));
+    spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));
     component.changeConsignmentFlags(consignmentsGroupListMocks[0], 3);
     expect(maneuversService.updateFlags).toHaveBeenCalled();
   });
@@ -1645,7 +1652,7 @@ describe('ManeuversComponent', () => {
 
   it('should not pre authorization all flows of the consignment', () => {
     let consignment = dataConsignamet.loadConsignamentMock().slice()[1];
-    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.reject({status: 400}));
+    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.reject({ status: 400 }));
     component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
     expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
   });
@@ -1671,6 +1678,8 @@ describe('ManeuversComponent', () => {
   it('searchByDate', () => {
     component.editConsigmentModeListener = function () { component.data = []; }
     component.dateModeListener = function () { component.realTimeResult = "01/01/2020"; }
+    component.multiselect = jasmine.createSpyObj('multiselect', ['addTwoWay']);
+    component.multiselect.value = [];
     component.searchByDate(moment().toDate());
     expect(component.dateRealTime).toBeDefined();
   })
@@ -1685,15 +1694,15 @@ describe('ManeuversComponent', () => {
   })
 
   it('should test service when return for the catch', () => {
-    spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.reject({status: 400}));
+    spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.reject({ status: 400 }));
     component.UpdateImpactOperativeLevel({});
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
   it("should show affectatios view", () => {
-    component.showAffectations  = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
     component.showAffectations.grid = jasmine.createSpyObj('component.showAffectations.grid', ['clearFiltering', 'filterByColumn']);
-    component.showAffectations.affectationsView = () => {};
+    component.showAffectations.affectationsView = () => { };
     component.showAffectationsView = false;
     component.showAffectations.affectationscopy = dataConsignametFlows.loadAffectationsView().slice();
     component.definedShowComponent();
@@ -1735,5 +1744,5 @@ describe('LocalStorage ManeuversComponent', () => {
     localStorage.setItem('TempFilter', '07/29/2020');
     expect(localStorage.getItem('TempFilter')).toBe('07/29/2020');
   });
-  
+
 });

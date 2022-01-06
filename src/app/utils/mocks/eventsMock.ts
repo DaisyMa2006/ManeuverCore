@@ -1054,6 +1054,7 @@ export const actionsTemporaryValidated: Array<any> = [
       "errorElement": false,
       "errorActionsOne": false,
       "errorActionsTwo": false,
+      "modeEdition": false,
       "completed": true,
       "error": false,
       "blockTime": true,
