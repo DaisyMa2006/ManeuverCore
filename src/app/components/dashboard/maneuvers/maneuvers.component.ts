@@ -70,6 +70,10 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
     this.getFlowsForDay();
   }
 
+  ngOnDestroy(){
+    this.sioAlertService.closeAlert();
+  }
+
   /**
    * trigger event real time in update
    * @param flowModify
