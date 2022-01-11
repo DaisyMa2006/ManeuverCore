@@ -24,6 +24,7 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { elementsIndexDbMock, elementsMock } from '@utils/mocks/elementsMock';
 
 describe('ConsignmentGroupGridComponent', () => {
   let component: ConsignmentGroupGridComponent;
@@ -106,6 +107,13 @@ describe('ConsignmentGroupGridComponent', () => {
     expect(component.detail.length).toBeGreaterThanOrEqual(0);
   });
 
+  it('should test setAffectationInAsociatedElement method', () => {
+    component.partnersElements = elementsMock.slice();
+    let data = [{elementId: 'Aso2110', element: elementsIndexDbMock.slice()[1]}]
+    component.setAffectationInAsociatedElement(data);
+    expect(component.partnersElements.length).toBeGreaterThan(0);
+  });
+
   it('should get lower date', () => {
     let consignment = JSON.parse(JSON.stringify(consignamentsMocks.loadConsignamentMock()));
     component.dateConsignment = '2013-08-16T08:00:00';
@@ -122,6 +130,7 @@ describe('ConsignmentGroupGridComponent', () => {
   it('should set associated elements with affectation', () => {
     spyOn(maneuversService, 'getConsigmentsGroup').and.returnValue(Promise.resolve(JSON.parse(JSON.stringify(consignamentsMocks.loadConsignamentMock()))));
     component.partnersElements = [];
+    component.consignmentGroupGrid = {flowId: '0c95ce9c-9544-496b-4f1f-08d7f76b91db'};
     component.setAsociatedElementsAndAffectations(JSON.parse(JSON.stringify(flowsMock.loadFlowMock())));
     expect(component.partnersElements.length).toBeGreaterThanOrEqual(0);
   });

@@ -72,7 +72,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
     this.getElementsTypicalFlow();
   }
 
-  rowSelectedElements(args: RowSelectEventArgs) {
+  rowSelectedElements() {
     this.selectedEventsElements = this.gridElements.getSelectedRecords();
     this.refreshGridTypicalTypes();
   }
@@ -145,6 +145,8 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
    * muestra tooltip segun tipo de elemento in grid
    * @param args obtiene evento mouseover in grid
    */
+
+  /* istanbul ignore next */
   mouseover(args) {
     if (args.target.classList.contains('icono-in-grid')) {
       let tooltipString = args.target.innerHTML.split('-');
@@ -197,6 +199,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       });
   }
 
+  /* istanbul ignore next */
   redirectLink(data, flow) {
     this.router.navigate(['/maniobras/typicalsFlows/' + data.typicalFlowTypeId + '/' + flow.id + '/' + data.elementId]);
   }
