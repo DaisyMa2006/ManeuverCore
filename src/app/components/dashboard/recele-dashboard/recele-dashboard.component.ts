@@ -54,6 +54,10 @@ export class ReceleDashboardComponent implements OnInit {
     $('#recommendationsModal').draggable({ handle: '.modalHeaderModify' }); // Acciona drag a modal
   }
 
+  ngOnDestroy(){
+    this.sioAlertService.closeAlert();
+  }
+
   recomendationsPiModeListener(recomendations) {
     this.recommendationsRecelePi = recomendations.data;
     this.transformDataReceleForCurrentDay();
