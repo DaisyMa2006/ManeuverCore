@@ -10,8 +10,7 @@
         <ng-template #header>
             <div title="" class="e-dlg-header">{{titleModal}}</div>
         </ng-template>
-        <ng-template #content>
-        </ng-template>
+        <ng-template #content>        
             <div class="dialogContent modal-docs">
                 <div class="row mx-4">
                     <h5>Selecciones las consignaciones que desea asociar a la consulta</h5>
@@ -64,6 +63,7 @@
                     </ejs-tooltip>
                 </div>
             </div>
+        </ng-template>
         <ng-template #footerTemplate>
             <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()" data-dismiss="modal">Cancelar</button>
             <a target="_blank" class="btn sio-btn-primary m-1" [ngClass]="isEnabledViewButton ? '' : 'disabled-link' " routerLink="/maniobras/tablero-control-ejecuciones/{{idSelectedAffectation}}">Ver</a>           
