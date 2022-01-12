@@ -89,6 +89,14 @@ describe('TypicalFlowsComponent', () => {
     expect(sioAlertService.notifications).toHaveBeenCalled();
   });
 
+  it('should test rowSelectedElements method', () => {
+    component.gridElements = jasmine.createSpyObj('gridElements', ['getSelectedRecords']);
+    component.gridElements.getSelectedRecords = () => { return []}
+    component.refreshGridTypicalTypes = () => {}
+    component.rowSelectedElements();
+    expect(component.selectedEventsElements.length).toEqual(0);
+  });
+
   it('load refreshGridTypicalTypes', () => {
     const childComponent = jasmine.createSpyObj('GridComponent', ['refresh', 'renderModule']);
     component.gridTypicalFlowTypes = childComponent;
@@ -101,6 +109,13 @@ describe('TypicalFlowsComponent', () => {
 
   it('load saveFlowTypical', () => {
     spyOn(typicalFlowService, 'saveTypicalFlow').and.returnValue(Promise.resolve(dataTypicalFlowMock.slice()[0]));
+    component.redirectLink = () => {};
+    component.saveManeuver(saveTypicalFlowMock);
+    expect(component.typicalFlowService.saveTypicalFlow).toHaveBeenCalled();
+  });
+
+  it('not load saveFlowTypical', () => {
+    spyOn(typicalFlowService, 'saveTypicalFlow').and.returnValue(Promise.reject({status:400}));
     component.redirectLink = () => {};
     component.saveManeuver(saveTypicalFlowMock);
     expect(component.typicalFlowService.saveTypicalFlow).toHaveBeenCalled();
