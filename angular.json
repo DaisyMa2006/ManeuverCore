@@ -115,6 +115,38 @@
               "aot": true,
               "buildOptimizer": true
             },
+            "sup": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.sup.ts"
+                }
+              ],
+              "outputHashing": "none",
+              "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
+            },
+            "gc": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.gc.ts"
+                }
+              ],
+              "outputHashing": "none",
+              "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
+            },
             "local": {
               "outputHashing": "none",
               "namedChunks": false,
