@@ -341,6 +341,8 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
    * muestra tooltip segun tipo de elemento in grid
    * @param args obtiene evento mouseover in grid
    */
+
+  /* istanbul ignore next */
   mouseover(args) {
     if (args.target.classList.contains('icono-in-grid')) {
       let tooltipString = args.target.innerHTML.split('-');

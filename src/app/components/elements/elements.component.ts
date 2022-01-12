@@ -56,6 +56,7 @@ export class ElementsComponent implements OnInit {
     }
   }
 
+  /* istanbul ignore next */
   headerCellInfoDesact(args) {
     if (this.callPage !==   null && this.callPage !== undefined && this.callPage == false) {
       args.node.getElementsByClassName("e-checkbox-wrapper")[0] && args.node.getElementsByClassName("e-checkbox-wrapper")[0].remove();
@@ -111,6 +112,8 @@ export class ElementsComponent implements OnInit {
    * muestra tooltip segun tipo de elemento in grid
    * @param args obtiene evento mouseover in grid
    */
+
+  /* istanbul ignore next */
   mouseover(args) {
     if (args.target.classList.contains('icono-in-grid')) {
       let tooltipString = args.target.innerHTML.split('-');
