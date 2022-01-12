@@ -44,7 +44,7 @@
     "@progress/kendo-angular-popup": "^3.0.0",
     "@progress/kendo-theme-default": "^4.6.0",
     "@sio/utility-auth": "0.0.2",
-    "@sio/utility-styleguide": "0.0.3",
+    "@sio/utility-styleguide": "0.0.4",
     "@syncfusion/ej2": "^19.2.49",
     "@syncfusion/ej2-angular-buttons": "^19.2.47",
     "@syncfusion/ej2-angular-calendars": "^19.2.47",
