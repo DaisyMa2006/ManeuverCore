@@ -28,7 +28,7 @@ import { isNullOrUndefined } from 'util';
     public animationSettingsOpenAffectations = { effect: 'None' };
     public showCloseIconOpenAffectations = true;
     public position: object = { X: 'center', Y: 'top' };
-    public titleModal = 'Modificar Disponibilidades de Elementos';
+    public titleModal = 'Aperturas continuas';
 
     @ViewChild('gridAffectations', { static: false }) public grid: GridComponent;
     /*variables globales */
