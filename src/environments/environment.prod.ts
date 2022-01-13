@@ -3,7 +3,7 @@ export const environment = {
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://apps07-sio-back-maneuver-core-prd.azurewebsites.net/',
   base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prd.azurewebsites.net/', 
-  base_hostweb: 'https://apps12-sio-web-login-prd.azurewebsites.net/',
+  base_hostweb: 'https://appf-sio-login-prd-02.azurewebsites.net/',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
