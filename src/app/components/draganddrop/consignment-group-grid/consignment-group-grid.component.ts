@@ -33,7 +33,7 @@ import * as moment from 'moment';
 @Component({
   selector: 'consignment-group-grid',
   templateUrl: './consignment-group-grid.component.html',
-  styleUrls: ['./consignment-group-grid.component.css'],
+  styleUrls: ['./consignment-group-grid.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
 })
 export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   public cardFiltersCollapsed: boolean = true;
@@ -67,10 +67,10 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   @Output() consignmentList = new EventEmitter();
   @Output() initialDates = new EventEmitter();
   @Output() dataInitialForManeuversEmit = new EventEmitter();
-  @ViewChild('tooltip', { static: false }) public tooltip: TooltipComponent;
-  @ViewChild('childtemplateStartDate', { static: false })
+  @ViewChild('tooltip') public tooltip: TooltipComponent;
+  @ViewChild('childtemplateStartDate')
   public childtemplateStartDate: any;
-  @ViewChild('childtemplateEndDate', { static: false })
+  @ViewChild('childtemplateEndDate')
   public childtemplateEndDate: any;
   public dataMessage = {
     message: '',
@@ -144,11 +144,11 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         environment.permissions.MANEUVER_VER_CONSIGNACIONES_ASOCIADAS
       )
     ) {
-      this.childtemplateStartDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
-      this.childtemplateEndDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
-      this.childtemplateStartDate.elementRef.nativeElement.propName =
+      if (this.childtemplateStartDate != undefined) this.childtemplateStartDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
+      if (this.childtemplateEndDate != undefined) this.childtemplateEndDate.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
+      if (this.childtemplateStartDate != undefined) this.childtemplateStartDate.elementRef.nativeElement.propName =
         'template';
-      this.childtemplateEndDate.elementRef.nativeElement.propName = 'template';
+      if (this.childtemplateEndDate != undefined) this.childtemplateEndDate.elementRef.nativeElement.propName = 'template';
     }
   }
   loadGridInCreate() {
@@ -341,6 +341,8 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
    * muestra tooltip segun tipo de elemento in grid
    * @param args obtiene evento mouseover in grid
    */
+
+  /* istanbul ignore next */
   mouseover(args) {
     if (args.target.classList.contains('icono-in-grid')) {
       let tooltipString = args.target.innerHTML.split('-');
@@ -459,7 +461,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         purl: encodeURIComponent(this.prevUrl),
         dateConsult: this.dateFilter,
       };
-      this.router.navigateByUrl('/consignment-report', {
+      this.router.navigateByUrl('/maniobras/detalle-consignaciones', {
         state: getObjectData,
       });
     }

@@ -3,6 +3,7 @@ import { TypeValueModel } from './TypeValue';
 import { ElementModel } from './element.model';
 import { environment } from 'src/environments/environment';
 import { errorTooltipModel } from './error-tooltip.model';
+import { NotificationModel } from './notification.model';
 
 export class ActionsModel extends Deserializable {
     //CAMPOS DEL MODELO DE BASE DE DATOS
@@ -30,9 +31,9 @@ export class ActionsModel extends Deserializable {
     teleprotectionId: string;
     finalElement: string;
     percentage: number;
-    instructionTimeChecked = this.actionTypeId === environment.ce ? true : false;
+    instructionTimeChecked = false;
     occurrenceTimeChecked = false;
-    confirmationTimeChecked = this.actionTypeId === environment.ce ? true : false;
+    confirmationTimeChecked = false;
     order: number;
     parentTimeActionId: string;
     parentTypeTimeAssociatedId: string;
@@ -89,6 +90,17 @@ export class ActionsModel extends Deserializable {
     equiposCausantes: Array<any>;
     disabledAction: boolean = false;
     daysBetween: any;
+    plantCEN: string;
+
+    //#region Informacion Adicional
+    notification?: NotificationModel;
+    //#endregion
+
+    constructor() {
+        super();
+        this.instructionTimeChecked = this.actionTypeId === environment.ce;
+        this.confirmationTimeChecked = this.actionTypeId === environment.ce;
+    }
 }
 
 export class CreateActionsParams extends Deserializable {

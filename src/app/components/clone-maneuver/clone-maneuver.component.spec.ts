@@ -1,9 +1,10 @@
 import { DatePipe } from '@angular/common';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
-import { lastActionsStatusMock } from '@mocks/actionsMock';
+import { environment } from '@environments/environment';
+import { actionsMock, historicalActionsMock, lastActionsStatusMock } from '@mocks/actionsMock';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
 import { mocksEventsService } from '@mocks/eventsMock';
 import { FlowsMocks } from '@mocks/flowMock';
@@ -13,6 +14,7 @@ import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControl
 import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { ManeuversServiceMock } from '@mocks/servicesMock/maneuversServiceMock';
 import { statusActionsMock } from '@mocks/statusMock';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { of } from 'rxjs';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { EventsService } from 'src/app/api/services/sio/events.service';
@@ -36,8 +38,9 @@ describe('CloneManeuverComponent', () => {
   let actionService: ActionService;
   let flows = new FlowsMocks();
   let consignamentsMocks = new ConsignamentsMocks();
+  let sioAlertService: SioAlertService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         CloneManeuverComponent 
@@ -70,6 +73,7 @@ describe('CloneManeuverComponent', () => {
     maneuversService = TestBed.get(ManeuversService);
     flowService = TestBed.get(FlowService);
     actionService = TestBed.get(ActionService);
+    sioAlertService = TestBed.get(SioAlertService);
     fixture.detectChanges();
   });
 
@@ -225,6 +229,7 @@ describe('CloneManeuverComponent', () => {
   });
 
   it('should save maneuver', () => {
+    component.validated = ['USUARIO_CND'];
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(true));
     component.dataCompleteForClone = [{}];
     component.saveManeuver({});
@@ -232,8 +237,62 @@ describe('CloneManeuverComponent', () => {
   });
 
   it('should not save maneuver', () => {
+    component.validated = ['USUARIO_CND'];
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.reject({status: 500}));
     component.saveManeuver({});
     expect(flowService.saveFlow).toHaveBeenCalled();
+  });
+
+  it('should test showErrorValidateTransitions method', () => {
+    component.actionValidatedError = {
+      errorData: {
+        routerLink: {name: 'Prueba'}, 
+        scheduledDate: '12/31/2021 14:37', 
+        instruction: '12/31/2021 15:37',
+        ocurrence: '12/31/2021 15:37',
+        transition: 'Abrir',
+        status: 'EnEjecución'
+      }
+    }
+    let flowToCloneComplete = {startDate: '12/31/2021 15:37'}
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({}));
+    component.actionsServiceEventSuscription = jasmine.createSpyObj('Subscription', ['unsubscribe']);
+    component.showErrorValidateTransitions(flowToCloneComplete, 'M0001524')
+    expect(sioAlertService.alert).toHaveBeenCalled();
+  });
+
+  it('should getPageRoute when origin panel is environment.actionOriginPanelIdConsignments', () => {
+    let actionError = {action: historicalActionsMock.slice()[0]}
+    actionError.action['flow'] = {startDate: '2020-10-15T12:18:00.000Z', consecutive: 'M0002525'};
+    component.consignmentError = consignamentsMocks.loadConsignamentMock().slice()[0]
+    let page = component.getPageRoute(actionError);
+    expect(page).toBeDefined();
+  });
+
+  it('should getPageRoute when origin panel is environment.actionOriginPanelIdEvents', () => {
+    let actionError = {action: historicalActionsMock.slice()[0]}
+    actionError.action['flow'] = {startDate: '2020-10-15T12:18:00.000Z', consecutive: 'M0002525'};
+    actionError.action.originPanelId = environment.actionOriginPanelIdEvents
+    component.consignmentError = consignamentsMocks.loadConsignamentMock().slice()[0]
+    let page = component.getPageRoute(actionError);
+    expect(page).toBeDefined();
+  });
+
+  it('should getPageRoute when origin panel is environment.actionOriginPanelIdVoltageControl', () => {
+    let actionError = {action: historicalActionsMock.slice()[0]}
+    actionError.action['flow'] = {startDate: '2020-10-15T12:18:00.000Z', consecutive: 'M0002525'};
+    actionError.action.originPanelId = environment.actionOriginPanelIdVoltageControl
+    component.consignmentError = consignamentsMocks.loadConsignamentMock().slice()[0]
+    let page = component.getPageRoute(actionError);
+    expect(page).toBeDefined();
+  });
+
+  it('should getPageRoute when origin panel is environment.actionOriginPanelIdHistorical', () => {
+    let actionError = {action: historicalActionsMock.slice()[0]}
+    actionError.action['flow'] = {startDate: '2020-10-15T12:18:00.000Z', consecutive: 'M0002525'};
+    actionError.action.originPanelId = environment.actionOriginPanelIdHistorical
+    component.consignmentError = consignamentsMocks.loadConsignamentMock().slice()[0]
+    let page = component.getPageRoute(actionError);
+    expect(page).toBeDefined();
   });
 });

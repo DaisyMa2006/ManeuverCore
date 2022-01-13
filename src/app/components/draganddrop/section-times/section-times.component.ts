@@ -16,7 +16,7 @@ var $ = require('jquery');
 @Component({
   selector: 'section-times',
   templateUrl: './section-times.component.html',
-  styleUrls: ['./section-times.component.css']
+  styleUrls: ['./section-times.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class SectionTimesComponent implements OnInit {
   statusTemplate = environment.initialStatusTemplate;
@@ -54,8 +54,8 @@ export class SectionTimesComponent implements OnInit {
   @Output() realEndDateManeuverEmit = new EventEmitter();
   @Output() descriptionEmit = new EventEmitter();
   @Output() actualstatusEmit = new EventEmitter();
-  @ViewChild('dateRealStart', {static: false}) public dateRealStart: DatetimeComponent;
-  @ViewChild('dateRealEnd', {static: false}) public dateRealEnd: DatetimeComponent;
+  @ViewChild('dateRealStart') public dateRealStart: DatetimeComponent;
+  @ViewChild('dateRealEnd') public dateRealEnd: DatetimeComponent;
   statusByOperator: string;
   statusvalidate: string;
   lastStatus: string;

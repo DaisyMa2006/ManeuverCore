@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ElementsComponent } from './elements.component';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -7,8 +7,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { HttpModule } from '@angular/http';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
 import { ElementsService } from 'src/app/api/services/sio/elements.service';
-import { FilterEventArgs, RowSelectEventArgs } from '@syncfusion/ej2-grids';
-import { ElementModel } from 'src/app/model/element.model';
+import { FilterEventArgs } from '@syncfusion/ej2-grids';
 import { elementsIndexDbMock, elementsMock } from '@mocks/elementsMock';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { DbService } from 'src/app/db/indexeddb.service';
@@ -18,7 +17,6 @@ import { RouterTestingModule } from '@angular/router/testing';
 
 describe('ElementsComponent', () => {
   let component: ElementsComponent;
-  let elementControllerService: ElementControllerService;
   let fixture: ComponentFixture<ElementsComponent>;
   let elementsService:ElementsService
   class ElementControllerServiceHub{
@@ -28,7 +26,7 @@ describe('ElementsComponent', () => {
       });
     }
   }
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         ElementsComponent,
@@ -55,7 +53,6 @@ describe('ElementsComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ElementsComponent);
     elementsService = TestBed.get(ElementsService)
-    elementControllerService = TestBed.get(ElementControllerService)
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -88,101 +85,42 @@ describe('ElementsComponent', () => {
     expect(component.filterData).not.toBeUndefined();
   })
 
-  it('Should test closeModal', () => {
+  it('should show modal', () => {
+    component.clearFields = () => {}
+    component.modalElementos = jasmine.createSpyObj('modalElements', ['show']);
+    component.showModalElementos();
+    expect(component.modalElementos.show).toHaveBeenCalled();
+  });
+
+  it('Should test clearFields', () => {
     const childComponent = jasmine.createSpyObj('GridComponent', ['pageSettings','clearSelection', 'clearFiltering']);
     component.grid = childComponent;
-    component.closeModal();
+    component.clearFields();
     expect(component.grid.clearSelection).toHaveBeenCalled();
   })
 
-  it('Should test getElements', () => {
-    let element: ElementModel = new ElementModel();
-    element.typeId = '123';
-    element.id = '12as';
-    element.substations = 'subestacion';
-    component.allElementsInDB = []
-    const childComponent = jasmine.createSpyObj('GridComponent', ['refresh']);
-    component.grid = childComponent;
-    const promise = Promise.resolve(elementsMock.slice())
-    spyOn(elementControllerService,'getElementById').and.returnValue(promise);
-    component.getElement(element);
-    expect(elementControllerService.getElementById).toHaveBeenCalled()
+  it('Should test rowSelectedOrDeselected', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
+    component.grid.getSelectedRecords = () => { return elementsMock.slice() }
+    component.rowSelectedOrDeselected();
+    expect(component.elementsSelected.length).toBeGreaterThan(0);
   })
 
-  it('Should test rowSelecting', () => {
-    const event = {rowIndex:[1,3]}
-    component.rowIndexes = [1,2]
-    component.rowDeselected(event);
-    expect(component.rowIndexes.length).toEqual(1);
-  })
-
-  it('Should test changeAditionalElements', () => {
-    spyOn(component.addingElements,'emit').and.returnValue(true)
-    component.changeAditionalElements(true);
-    expect(component.addingElements.emit).toHaveBeenCalled()
-  })
-
-  it('Should test messageElementsMethod', () => {
-    spyOn(component.messageElements,'emit').and.returnValue(true)
-    component.messageElementsMethod(true);
-    expect(component.messageElements.emit).toHaveBeenCalled()
-  })
-
-  it('Should test rowSelecting',() => {
-    let arg: RowSelectEventArgs = { data: {id:'1',value:'asdf'}}
-    component.callPage = false;
-    const childComponent = jasmine.createSpyObj('GridComponent', ['getSelectedRecords','clearSelection']);
-    component.grid = childComponent;
-    component.allElementsInDB = elementsIndexDbMock.slice();
-    component.grid.getSelectedRecords = () => [{id:'1'},{id:'2'}]
-    component.rowSelecting(arg);
-    expect(component.grid.clearSelection).toHaveBeenCalled();
-  })
-
-  
-  it('Should test rowSelecting callPage true',() => {
-    let arg: RowSelectEventArgs = { data: {id:'1',value:'asdf'}}
-    component.callPage = true;
-    component.indexesOfElements = {rowIndexes:'1'};
-    const childComponent = jasmine.createSpyObj('GridComponent', ['getSelectedRecords','clearSelection']);
-    component.grid = childComponent;
-    component.allElementsInDB = elementsIndexDbMock.slice();
-    component.grid.getSelectedRecords = () => [{id:'1'},{id:'2'}]
-    component.rowSelecting(arg);
-    expect(component.verificationCheck).toBeTruthy();
-  })
-
-  it('Should test userMessages', () => {
-    spyOn(component['sioAlertService'],'notifications');
-    component.userMessages('test','mensaje');
-    expect(component['sioAlertService'].notifications).toHaveBeenCalled();
-  })
-
-  it('Should test addElement', () => {
-    const childComponent = jasmine.createSpyObj('GridComponent', ['pageSettings','clearSelection', 'clearFiltering']);
-    component.grid = childComponent;
-    component.grid.clearSelection = () => {}
-    component.grid.pageSettings.pageSize = 3;
-    component.grid.pageSettings.currentPage = 2;
-    component.rowIndexes = [1,2];
-    component.elementAsociated = elementsMock.slice();
-    component.allElementsInDB = elementsIndexDbMock.slice();
+  it('Should test addElement when the elementsAsociated has elements into array', () => {
+    component.elementAsociated = elementsMock.slice(0, 1);
+    component.elementsSelected = elementsMock.slice(1);
+    component.modalElementos = jasmine.createSpyObj('modalElements', ['hide']);
+    spyOn(component.addingElements, 'emit');
     component.addElement();
-    expect(component.elementAsociated).not.toBeNull()
+    expect(component.addingElements.emit).toHaveBeenCalled();
   })
 
-  it('Should test getElements catch', () => {
-    let element: ElementModel = new ElementModel();
-    element.typeId = '123';
-    element.id = '12as';
-    element.substations = 'subestacion';
-    component.allElementsInDB = []
-    const childComponent = jasmine.createSpyObj('GridComponent', ['refresh']);
-    component.grid = childComponent;
-    const promise = Promise.reject(true)
-    spyOn(elementControllerService,'getElementById').and.returnValue(promise)
-    component.getElement(element);
-    expect(elementControllerService.getElementById).toHaveBeenCalled()
+  it('Should test addElement when the elementsAsociated has not elements into array', () => {
+    component.elementAsociated = []
+    component.elementsSelected = elementsMock.slice(0, 1);
+    component.modalElementos = jasmine.createSpyObj('modalElements', ['hide']);
+    spyOn(component.addingElements, 'emit');
+    component.addElement();
+    expect(component.addingElements.emit).toHaveBeenCalled();
   })
-
 });

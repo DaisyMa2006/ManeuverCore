@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { HistoricalComponent } from './historical.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -32,7 +32,7 @@ describe('HistoricalComponent', () => {
   let historicalMock = new historicalsAndTypicalsMock();
   let consignamentsMock = new ConsignamentsMocks();
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         HistoricalComponent,
@@ -155,5 +155,12 @@ describe('HistoricalComponent', () => {
     let action = actionsMock.slice()[0];
     component.valueChangeCombo(event, 1, action);
     expect(component).toBeTruthy();
+  });
+
+  it('should set selected actions', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
+    component.grid.getSelectedRecords = () => { return [] }
+    component.rowSelectOrDeselect()
+    expect(component.selectedActions.length).toEqual(0);
   });
 });

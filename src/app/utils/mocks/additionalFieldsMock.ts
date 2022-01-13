@@ -4421,6 +4421,10 @@ export const actionMock: ActionsModel = JSON.parse(`
 {
    "id":"da55a126-6565-48ff-11e5-08d86c8396a5",
    "actionTypeId":"2fa2bee7-1338-48c4-a170-3ce876abc9c7",
+   "subSystemUnavailableAction": "",
+   "equiposCausantes": [
+      {"id": "12490945-ec1c-4c28-a64b-08d86c82bed0"}
+   ],
    "actionType":{
       "id":"2fa2bee7-1338-48c4-a170-3ce876abc9c7",
       "type":{
@@ -4819,25 +4823,25 @@ export const consignmentListMock: Array<any> = JSON.parse(`
          "value":"Aprobada",
          "description":"Aprobada"
       },
-      "causeStatusChangeId":"RelAgente",
-      "causeRealStartDateChangeId":"RelAgente",
-      "causeRealEndDateChangeId":"RelAgente",
+      "causeStatusChangeId":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealStartDateChangeId":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+      "causeRealEndDateChangeId":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
       "statusChangeDate":"2020-10-09T11:00:19",
       "statusChangeObservation":"",
       "causeStatusChange":{
-         "id":"RelAgente",
-         "value":"RelAgente",
-         "description":"RelAgente"
+         "id":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealStartDateChange":{
-         "id":"RelAgente",
-         "value":"RelAgente",
-         "description":"RelAgente"
+         "id":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "causeRealEndDateChange":{
-         "id":"RelAgente",
-         "value":"RelAgente",
-         "description":"RelAgente"
+         "id":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "value":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3",
+         "description":"F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3"
       },
       "affectations":[
          {

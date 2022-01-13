@@ -11,8 +11,8 @@
 </div>
 <div class="row pl-4" *ngIf="!showListView">
   <div class="paddingCard ml-2" *ngFor="let flow of flowsForDayView">
-    <div class="card sio-card-dark" style="width: 130px">
-      <div class="card-header">
+    <div class="card sio-card-dark sio-card-header" style="width: 130px">
+      <div class="card-header" style="background-color: transparent!important;">
         <table class="table table-bordered table-striped table-sm table-hover mb-0"
           aria-describedby="InformationOfManeuver">
           <thead>
@@ -63,16 +63,16 @@
           <div class="px-2 d-block">
             <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && 
               (flow.consignmentGroup != null && flow.consignmentGroup != undefined)" class="sio-a-primary"
-              routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+              routerLink="/maniobras/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
             <a *ngIf="(flow.eventId == null || flow.eventId == undefined) && (flow.consignmentGroup == null || flow.consignmentGroup == undefined)"
               class="sio-a-primary"
-              routerLink="/maneuvers-edit/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
+              routerLink="/maniobras/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
             <a *ngIf="flow.eventId != null && flow.eventId != undefined" class="sio-a-primary"
-              routerLink="/maneuvers-edit/event/dashboard/{{flow.id}}">
+              routerLink="/maniobras/event/dashboard/{{flow.id}}">
               <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
             </a>
           </div>

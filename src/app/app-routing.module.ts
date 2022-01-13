@@ -1,38 +1,39 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ManeuversComponent } from './modules/maneuvers/maneuvers.component';
-import { EventsManeuversComponent } from './components/events-maneuvers-masters/events-maneuvers/events-maneuvers.component';
 import { TypicalFlowsComponent } from './modules/masters/typical-flows/typical-flows.component';
 import { APP_BASE_HREF } from '@angular/common';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
-import { ManeuversEditComponent } from './modules/container/maneuvers-edit/maneuvers-edit.component';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
-import { EmptyComponent } from './shared/components/empty/empty.component';
+import { EmptyRouteComponent } from './empty-route/empty-route.component';
+import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuvers-edit.component';
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
+import { SioManeuRoutes } from './const/routes.const';
 
+const mf = "maniobras/";
 
 const routes: Routes = [
-  { path: '', component: EmptyComponent, pathMatch: 'full' },
-  { path: 'maneuvers', component: ManeuversComponent },
-  { path: 'maneuvers/:consigmentId', component: ManeuversComponent },
-  { path: 'events-panel', component: EventsPanelComponent },
-  { path: 'maneuvers-edit/:panel/:id', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:dashboard/:id', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
-  { path: 'maneuvers-edit/:panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
-  { path: 'typical-flows', component: TypicalFlowsComponent }, //borrar
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'maneuvers', component: ManeuversComponent, data: { breadcrumb: 'maniobras' } },
-  { path: 'consignment-report', component: ConsignmentReportComponent },
-  { path: '**', redirectTo: '' }
+  { path: mf + SioManeuRoutes.tableroControl.url, component: ManeuversComponent },
+  { path: mf + SioManeuRoutes.tableroControl.url + '/:consigmentId', component: ManeuversComponent },
+  { path: mf + SioManeuRoutes.eventos.url, component: EventsPanelComponent },
+
+  { path: mf + ':panel/:id', component: ManeuversEditComponent },
+  { path: mf + ':panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: mf + ':panel/:dashboard/:id', component: ManeuversEditComponent },
+  { path: mf + ':panel/:dashboard/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },
+  { path: mf + ':panel/:typicalFlowTypeId/:id/:elementId', component: ManeuversEditComponent },
+
+  { path: mf + SioManeuRoutes.tipicas.url, component: TypicalFlowsComponent }, // TODO: Validar por que se debe borrar
+  { path: mf + SioManeuRoutes.dashboard.url, component: DashboardComponent },
+  { path: mf + SioManeuRoutes.detalleConsignacion.url, component: ConsignmentReportComponent },
+  { path: '**', component: EmptyRouteComponent }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: false })],
+  imports: [RouterModule.forRoot(routes, { useHash: false, relativeLinkResolution: 'legacy' })],
   exports: [RouterModule],
   providers: [
     { provide: APP_BASE_HREF, useValue: '/' },
-  ], 
+  ],
 })
 export class AppRoutingModule { }

@@ -1,0 +1,167 @@
+<div class="sio-grid-12" *ngIf="showAffectationsView">
+    <ejs-grid #grid [sortSettings]='sortOptions' [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true"
+        [pageSettings]="pageSettings" [searchSettings]="searchSettings" [allowFiltering]="true"
+        [allowExcelExport]='true' [filterSettings]='filterSettings' [allowTextWrap]='true' [dataSource]='affectations'
+        [showColumnChooser]="true">
+        <e-columns>
+            <e-column field='id' headerText='Id' [visible]="false" [showInColumnChooser]="false"></e-column>
+            <e-column field='consignmentId' headerText='Código' [filter]='filter' width='75'>
+                <ng-template #template let-data>
+                    <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
+                        <div class="sio-a-primary" (click)="openconsignmentReportModal(data.consignment)">
+                            {{data.consignmentId}}
+                        </div>
+                    </div>
+                    <ng-template #showDetail>
+                        <div class="context">
+                            {{data.consignmentId}}
+                        </div>
+                    </ng-template>
+                </ng-template>
+            </e-column>
+            <e-column field='type' headerText='Tipo' [filter]='filter' width='60'></e-column>
+            <e-column field='date' headerText='Fecha' [filter]='filter' width='130'>
+                <ng-template #template let-data>
+                    <div class="context">
+                        <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                            [ngClass]="'color-'+data.flagColor"></em>
+                        {{data.date | ddMMyyyy}}
+                    </div>
+                </ng-template>
+            </e-column>
+            <e-column field='affectationName' headerText='Afectación' [filter]='filter' width='180'></e-column>
+            <e-column field='details' headerText='Detalles' [filter]='filter' width='150'></e-column>
+            <e-column field='elementName' headerText='Elemento' [filter]='filter' width='160'></e-column>
+            <e-column field='elementCompanyShortName' headerText='Agente' [filter]='filter' width='120'></e-column>
+            <e-column field='consignmentImpact.receleConsecutiveByDate' headerText='Recele' width='65' [filter]='filter'
+                textAlign="center">
+                <ng-template #template let-data>
+                    <div class="circle ponter m-auto" *ngIf="data.consignmentImpact.recele; else templateNameOne"
+                        [ngClass]="data.receleError ? 'circleRed' : ''">
+                        <span [ngClass]="data.receleError ? 'a-circleRed' : 'a-color'">
+                            <strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong>
+                        </span>
+                    </div>
+                    <ng-template #templateNameOne>
+                        <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10" alt="" />
+                    </ng-template>
+                </ng-template>
+            </e-column>
+            <e-column field='groupNumber' headerText='Grupo' [filter]='filter' width='70' textAlign="center">
+                <ng-template #template let-data>
+                    <div>
+                        <div
+                            *ngIf="(data.actualStatus.description === 'Aprobada' || data.actualStatus.description === 'EnEjecucion') &&  (data.flowConsignmentGroup.groupNumber != 0); else templateNameThree">
+                            <div class="d-inline-flex p-2">
+                                <div class="circle">
+                                    <span><strong>{{data.flowConsignmentGroup.groupNumber}}</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        <ng-template #templateNameThree>
+                            ...
+                        </ng-template>
+                    </div>
+                </ng-template>
+            </e-column>
+            <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter' width='90'
+                textAlign="center">
+                <ng-template #template let-data>
+                    <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
+                        class="sio-icon ico-suspendida sio-icon-auth"></em>
+                </ng-template>
+            </e-column>
+            <e-column field='flowStatusField' headerText='Secuencia' [filter]='filter' width='120'>
+                <ng-template id="templetateSecuence" #template let-data>
+                    <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">
+                        <div class="row col-md-12 p-0 m-0">
+                            <div class="div-secuencias d-inline-flex sio-mt-10">
+                                <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
+                                    <ejs-tooltip *ngIf="i < 4">
+                                        <ng-template #content>
+                                            <div id="contentTooltip" class="toolbarContainer">
+                                                <p class="colorLetter">
+                                                    {{data.flows[i].consecutive}}
+                                                    ({{data.flows[i].flowStatusName}})<br>
+                                                    Fecha programada :
+                                                    {{data.flows[i].startDate | ddMMyyyy}}<br>
+                                                    {{data.flows[i].description}}
+                                                </p>
+                                            </div>
+                                        </ng-template>
+                                        <div class="ponter"
+                                            [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
+                                            (click)="redirectLinkManeuvers(data,flow)">
+                                            <span>M{{i+1}}</span>
+                                        </div>
+                                    </ejs-tooltip>
+                                </div>
+                                <div class="my-auto" *ngIf="data.flows.length > 4">
+                                    <ejs-tooltip content="Detalle maniobras">
+                                        <div class="create-container-div">
+                                            <div class="my-2 ml-1 ponter" data-toggle="modal" data-target="#modalFlows"
+                                                (click)="modalFlows(data.flows, data.consignment, data.consignmentId, data.flowConsignmentGroup.groupNumber)">
+                                                <span class="bg-sio-white-gray p-1 rounded text-light"> ...
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </ejs-tooltip>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template id="templetateSecuenceNotEdit" #notEditManeuvers>
+                        <div class="row col-md-12 p-0 m-0">
+                            <div class="col-auto" *ngFor="let flow of data.flows; let i = index">
+                                <ejs-tooltip>
+                                    <ng-template #content>
+                                        <div id="contentTooltip" class="toolbarContainer">
+                                            <p class="colorLetter">
+                                                {{data.flows[i].consecutive}}
+                                                ({{data.flows[i].flowStatusName}})<br>
+                                                Fecha programada :
+                                                {{data.flows[i].startDate | ddMMyyyy}}<br>
+                                                {{data.flows[i].description}}
+                                            </p>
+                                        </div>
+                                    </ng-template>
+                                    <a>
+                                        <span class="{{data.flows[i].classColor}}">M{{i+1}} </span>
+                                    </a>
+                                </ejs-tooltip>
+                            </div>
+                            <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
+                                <div class="create-container-div">
+                                    <div class="my-2 mx-1 pointer">
+                                        <span class="bg-sio-white-gray p-1 rounded text-light"
+                                            (click)="modalFlows(data.flows, data.consignment, data.consignmentId, data.flowConsignmentGroup.groupNumber)"
+                                            data-toggle="modal" data-target="#modalFlows"> ... </span>
+                                    </div>
+                                </div>
+                            </ejs-tooltip>
+                        </div>
+                    </ng-template>
+                </ng-template>
+            </e-column>
+        </e-columns>
+    </ejs-grid>
+</div>
+
+<div class="modal" id="modalFlowsAffectationsView" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div id="modalFlowsAffectationsView1" class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
+        <div id="contentModal" class="modal-content">
+            <div id="headerModal" class="modal-header">
+                <h5 class="modal-title">Detalle de secuencias para: {{tittleConsecutive}}</h5>
+                <button id="realEndDateModal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="bodyModal" class="modal-body">
+                <modal-flows #modalFlow></modal-flows>
+                <div class="form-buttons text-center">
+                    <button type="button" class="btn sio-btn-primary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

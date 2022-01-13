@@ -29,6 +29,8 @@ export class TypicalComponent implements OnInit {
   consignmentId;
   existAssociated: boolean = false;
   elementDefault;
+  selectedActions:Array<any> = [];
+  actionsSend:Array<any> = [];
   @Input() element: any;
   @Input() typicals: Array<FlowModel>;
   @Input() consignment: Array<ConsignacionesModel>;
@@ -38,8 +40,8 @@ export class TypicalComponent implements OnInit {
   @Output() addTypicalElement = new EventEmitter();
   @Output() disabledButtonSaveAddIndex = new EventEmitter();
 
-  @ViewChild('grid', {static: false}) public grid: GridComponent;
-  @ViewChild('closeTypicalsModal', {static: false}) closeTypicalsModal: ElementRef;
+  @ViewChild('grid') public grid: GridComponent;
+  @ViewChild('closeTypicalsModal') closeTypicalsModal: ElementRef;
   validate: boolean = true;
   public dataMessage = {
     "message": '',
@@ -158,16 +160,17 @@ export class TypicalComponent implements OnInit {
 
   //Insertar flujo de maniobras y elementos a la lista de elementos seleccionable
   insertTypicalFlow() {
-    if (this.actionsTypicals != null) {
+    this.actionsSend = this.selectedActions.length > 0 ? this.selectedActions : this.actionsTypicals;
+    if (this.actionsSend != null) {
       //Validación de acciones con campos adicionales para asignación del id de la consignación
-      for (let i = 0; i < this.actionsTypicals.length; i++) {
-        let compara = environment.associateConsignmentForAction.filter(item => item.id === this.actionsTypicals[i].actionType.id);
+      for (let i = 0; i < this.actionsSend.length; i++) {
+        let compara = environment.associateConsignmentForAction.filter(item => item.id === this.actionsSend[i].actionType.id);
         if (compara.length > 0) {
-          if (this.actionsTypicals[i].actionType.id === compara[0].id) {
-            this.actionsTypicals[i]['consignmentId'] = this.consignmentId;
+          if (this.actionsSend[i].actionType.id === compara[0].id) {
+            this.actionsSend[i]['consignmentId'] = this.consignmentId;
           }
         } else {
-          this.actionsTypicals[i]['consignmentId'] = undefined;
+          this.actionsSend[i]['consignmentId'] = undefined;
         }
       }
     }
@@ -187,7 +190,7 @@ export class TypicalComponent implements OnInit {
       }
     });
 
-    this.sendActionTypicals.emit({ "actions": this.actionsTypicals, "elements": this.elements });
+    this.sendActionTypicals.emit({ "actions": this.actionsSend, "elements": this.elements });
     this.disabledButtonSaveAddIndex.emit(true);
     this.closeTypicalsModal.nativeElement.click();
   }
@@ -211,5 +214,9 @@ export class TypicalComponent implements OnInit {
     notifications.Message = message;
     notifications.Type = type;
     this.sioAlertService.notifications(notifications);
+  }
+
+  rowSelectOrDeselect() {
+    this.selectedActions = this.grid.getSelectedRecords();
   }
 }

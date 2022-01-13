@@ -21,7 +21,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 @Component({
   selector: 'events-masters',
   templateUrl: './events-masters.component.html',
-  styleUrls: ['./events-masters.component.scss']
+  styleUrls: ['./events-masters.component.scss', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class EventsMastersComponent implements OnInit {
   @Input() statusEvent;

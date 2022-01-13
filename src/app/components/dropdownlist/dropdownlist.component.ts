@@ -15,7 +15,7 @@ import { DropDownList } from '@syncfusion/ej2-angular-dropdowns';
 })
 export class DropdownlistComponent implements OnInit {
 
-  @ViewChild("combobox" , {static: false}) combobox: DropDownList;
+  @ViewChild("combobox") combobox: DropDownList;
   writeValue(value: any) { }
   propagateChange = (_: any) => { };
 
@@ -29,6 +29,7 @@ export class DropdownlistComponent implements OnInit {
   @Input() enabled: boolean;
   @Input() enableClear: boolean = true;
   @Input() value: any;
+  @Input() id: any;
   @Input() description: any;
   @Input() defaultValue: any;
   @Input() formControlName: string;

@@ -16,6 +16,8 @@ import { CheckBoxComponent } from '@syncfusion/ej2-angular-buttons';
 import { isNullOrUndefined } from 'util';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { ElementsComponent } from '@components/elements/elements.component';
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 @Component({
@@ -37,19 +39,28 @@ export class CreateEventModalComponent implements OnInit {
   @Output() modalClosed = new EventEmitter();
   @Output() refreshGrid = new EventEmitter();
 
-  @ViewChild('elementsCombo', {static: false}) elementsCombo: ComboboxComponent;
-  @ViewChild('classificationCombo', {static: false}) classificationCombo: ComboboxComponent;
-  @ViewChild('causeCombo', {static: false}) causeCombo: ComboboxComponent;
-  @ViewChild('typeCombo', {static: false}) typeCombo: ComboboxComponent;
-  // @ViewChild('canoCombo', {static: false}) canoCombo: ComboboxComponent;
-  @ViewChild('categoryCombo', {static: false}) categoryCombo: ComboboxComponent;
-  @ViewChild('detailedCauseCombo', {static: false}) detailedCauseCombo: ComboboxComponent;
-  @ViewChild('descriptionTexBox', {static: false}) descriptionTexBox: TextBoxComponent;
-  @ViewChild('dateTime', {static: false}) dateTime: DatetimeComponent;
-  @ViewChild('DNACheckbox', {static: false}) DNAcombobox: CheckBoxComponent;
-  @ViewChild('frequencyCheckbox', {static: false}) frequencyCheckbox: CheckBoxComponent;
-  @ViewChild('voltageCheckbox', {static: false}) voltageCheckbox: CheckBoxComponent;
-  @ViewChild('stateCombo', {static: false}) stateCombo: ComboboxComponent;
+  @ViewChild('elementsCombo') elementsCombo: ComboboxComponent;
+  @ViewChild('classificationCombo') classificationCombo: ComboboxComponent;
+  @ViewChild('causeCombo') causeCombo: ComboboxComponent;
+  @ViewChild('typeCombo') typeCombo: ComboboxComponent;
+ // @ViewChild('canoCombo') canoCombo: ComboboxComponent;
+  @ViewChild('categoryCombo') categoryCombo: ComboboxComponent;
+  @ViewChild('detailedCauseCombo') detailedCauseCombo: ComboboxComponent;
+  @ViewChild('descriptionTexBox') descriptionTexBox: TextBoxComponent;
+  @ViewChild('dateTime') dateTime: DatetimeComponent;
+  @ViewChild('DNACheckbox') DNAcombobox: CheckBoxComponent;
+  @ViewChild('frequencyCheckbox') frequencyCheckbox: CheckBoxComponent;
+  @ViewChild('voltageCheckbox') voltageCheckbox: CheckBoxComponent;
+  @ViewChild('stateCombo') stateCombo: ComboboxComponent;
+  @ViewChild('modalElementos') public modalElementos: ElementsComponent;
+  /**Modal */
+  @ViewChild('createEventModal') public createEventModal: DialogComponent;
+  public widthModalCopyConsigment = '40%';
+  public animationSettingsCopyConsigments = { effect: 'None' };
+  public showCloseIconCopyConsigment = true;
+  public position: object = { X: 'center', Y: 'top' };
+  public isModalCopyConsigment: boolean = true;
+  public titleModal = 'Nuevo Evento';
 
   elementsAsociated = []
   typesList: Array<any> = [];
@@ -62,7 +73,6 @@ export class CreateEventModalComponent implements OnInit {
   utilities = new Utilities();
   date = this.utils.convertDate(new Date());
   messageError: string = '';
-  title: string;
   createEventMode: boolean = false;
   elementCano: any;
   blockButtonSave: boolean = false;
@@ -83,7 +93,6 @@ export class CreateEventModalComponent implements OnInit {
   }
 
   ngOnInit() {
-    $('#modalNewEvents').draggable({ handle: '.modal-header' });
     $('#elementsModal').draggable({ handle: '.modal-header' });
     this.dataCANO = environment.yesNotList;
   }
@@ -115,13 +124,13 @@ export class CreateEventModalComponent implements OnInit {
 
   /* istanbul ignore next */
   resetCombobox() {
-    this.elementsCombo.combobox.value = null;
-    this.classificationCombo.combobox.value = null;
-    this.causeCombo.combobox.value = null;
-    this.typeCombo.combobox.value = null;
+    if (this.elementsCombo.combobox != undefined) this.elementsCombo.combobox.value = null;
+    if (this.classificationCombo.combobox != undefined) this.classificationCombo.combobox.value = null;
+    if (this.causeCombo.combobox != undefined) this.causeCombo.combobox.value = null;
+    if (this.typeCombo.combobox != undefined) this.typeCombo.combobox.value = null;
     // this.canoCombo.combobox.value = null;
-    this.categoryCombo.combobox.value = null;
-    this.detailedCauseCombo.combobox.value = null;
+    if (this.categoryCombo.combobox != undefined) this.categoryCombo.combobox.value = null;
+    if (this.detailedCauseCombo.combobox != undefined) this.detailedCauseCombo.combobox.value = null;
     this.elementCanoText = '';
   }
 
@@ -136,19 +145,24 @@ export class CreateEventModalComponent implements OnInit {
         this.event = JSON.parse(JSON.stringify(eventToEdit));
       }
       this.setStatus(idStatus);
-      if(this.typeCombo.defaultValue == undefined){
+      if (this.typeCombo.defaultValue == undefined) {
         this.typeCombo.defaultValue = 'Evento red de transporte'
-        this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
+        if (this.typeCombo.combobox!=undefined) this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
       }
+      this.createEventModal.show();
+    }else{
+      this.showModalElementos();
     }
-    $(`#${modalId}`).modal('show');
   }
 
   /* istanbul ignore next */
   closeModal() {
-    this.typeCombo.defaultValue = undefined;
-    this.typeCombo.combobox.value = this.event.eventTypeId = "";
-    this.modalClosed.emit(true);
+    if (this.typeCombo!= undefined && this.typeCombo.combobox != undefined) {
+      this.typeCombo.defaultValue = undefined;
+      this.typeCombo.combobox.value = this.event.eventTypeId = "";
+      this.modalClosed.emit(true);
+    }
+    this.createEventModal.hide();
   }
 
   setStatus(id: string) {
@@ -161,14 +175,14 @@ export class CreateEventModalComponent implements OnInit {
       this.user = this.auth.user();
       this.rolesList = !Array.isArray(this.user.roles) ? this.user.roles.split(',') : this.user.roles;
       let rol = this.rolesList.filter(o => o == "SIO_Administrador_XM" || o == "SIO_Analista_XM");
-      if(rol.length > 0 ){
+      if (rol.length > 0) {
         if(idStatus == environment.creado){
           this.stateCombo.enabled = false;
         }else{
           this.stateCombo.enabled = true;
         }
-      }else{
-        this.stateCombo.enabled = true;
+      } else {
+        this.stateCombo.enabled = true;        
       }
       // 
     }
@@ -357,7 +371,7 @@ export class CreateEventModalComponent implements OnInit {
     this.clearForm();
     this.modalClosed.emit(true);
     this.blockButtonSave = false;
-    $('#modalNewEvents').modal('hide');
+    this.createEventModal.hide();
     this.loadingScreenService.stopLoading();
   }
 
@@ -389,5 +403,9 @@ export class CreateEventModalComponent implements OnInit {
         })
         .catch(error => this.callAfterCatch(error));
     }
+  }
+
+  showModalElementos() {
+    this.modalElementos.showModalElementos();
   }
 }

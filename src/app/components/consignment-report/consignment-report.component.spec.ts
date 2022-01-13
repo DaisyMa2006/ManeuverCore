@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ConsignmentReportComponent } from './consignment-report.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -18,6 +18,11 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { DatePipe } from '@angular/common';
 import { SignalRService } from 'src/app/events/signalr.service';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { FlowService } from '@services/sio/flow.service';
+import { flowsMock } from '@utils/mocks/eventsMock';
+import { maneuversMocksService } from '@utils/mocks/maneuversMocks';
+import { ReceleService } from '@services/sio/recele.service';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -26,7 +31,11 @@ describe('ConsignmentReportComponent', () => {
   let dataConsignametFlows = new ConsignamentsMocks();
   let router: Router;
   let maneuversService: ManeuversService;
-  beforeEach(async(() => {
+  let flowService: FlowService;
+  let dataConsignamet = new maneuversMocksService();
+  let receleService: ReceleService;
+
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         ConsignmentReportComponent,
@@ -42,11 +51,12 @@ describe('ConsignmentReportComponent', () => {
       ],
       providers: [
         ManeuversService,
-        AuthenticationService,
         DatePipe,
         SignalRService,
         SignalrRecelePI,
+        FlowService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
+        { provide: AuthenticationService, useClass: AuthenticationMock }
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -60,9 +70,11 @@ describe('ConsignmentReportComponent', () => {
     fixture = TestBed.createComponent(ConsignmentReportComponent);
     router = TestBed.get(Router);
     maneuversService = TestBed.get(ManeuversService);
+    flowService = TestBed.get(FlowService);
     component = fixture.componentInstance;
     component.utilsSecuences = new UtilsSecuences();
     const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    receleService = TestBed.get(ReceleService);
     serviceSignal.broadCastListener = function (any, callback, component) {
       callback('foo');
     }
@@ -92,6 +104,84 @@ describe('ConsignmentReportComponent', () => {
     }
     component.ngOnInit();
     expect(component).toBeTruthy();
+  });
+
+  it('should update data consignment flow', () => {
+    component.dataGridReport = consignmentsMocks.loadConsignamentMock().slice()
+    let flows = component.dataGridReport[0].flows;
+    let updateFlows = component.updateDataFlowConsignment(0, flows);
+    expect(updateFlows.length).toBeGreaterThan(0);
+  });
+
+  it('edit in real time the data in method editAffectationListener', () => {
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.dataGridReport);
+    }
+    component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    component.utilsSecuences.editAffectationListener = () => {}
+    component.editAffectationListener(consignmentsMocks.loadAffectationsView());
+    expect(component.dataGridReport[0]).toBeDefined();
+  });
+
+  it('edit in real time the data in method editConsigmentModeListener', () => {
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.dataGridReport);
+    }
+    component.dateRealTime = component.realTimeResult = "01/01/2020";
+    component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    component.utilsSecuences.editConsigmentModeListener = () => {}
+    component.editConsigmentModeListener(dataConsignamet.loadEditConsignamentMock());
+    expect(component.dataGridReport[0]).toBeDefined();
+  });
+
+  it('edit in real time the data in method editedFromFlow', () => {
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.dataGridReport);
+    }
+    component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    component.utilsSecuences.editedFromFlow = () => {}
+    component.editedFromFlow(dataConsignamet.loadEditConsignamentMock());
+    expect(component.dataGridReport[0]).toBeDefined();
+  });
+
+  it('edit in real time the data in method editConsigmentListener', () => {
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.dataGridReport);
+    }
+    component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    component.utilsSecuences.editConsigmentListener = () => {}
+    component.editConsigmentListener(dataConsignamet.loadEditConsignamentMock());
+    expect(component.dataGridReport[0]).toBeDefined();
+  });
+
+  it('edit in real time the data in method callManeuverSecuence', () => {
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.dataGridReport);
+    }
+    component.utilsSecuences.maneuverSecuence = () => {}
+    component.getReceleConsignmet = () => {}
+    spyOn(component.utilsSecuences, 'maneuverSecuence');
+    component.callManeuverSecuence(new Date('12/10/2021 00:00'));
+    expect(component.utilsSecuences.maneuverSecuence).toHaveBeenCalled();
+  });
+
+  it('should get data of recele by consignment', () => {
+    component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    spyOn(receleService, 'getRecommendationsByConsignmentByDate').and.returnValue(Promise.resolve([]));
+    component.getReceleConsignmet();
+    expect(receleService.getRecommendationsByConsignmentByDate).toHaveBeenCalled();
+  });
+
+  it('should not get data of recele by consignment', () => {
+    component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    spyOn(receleService, 'getRecommendationsByConsignmentByDate').and.returnValue(Promise.reject({status: 400}));
+    component.getReceleConsignmet();
+    expect(receleService.getRecommendationsByConsignmentByDate).toHaveBeenCalled();
   });
 
   it('should load rowIndex and dataConsultConsignment', () => {
@@ -153,15 +243,7 @@ describe('ConsignmentReportComponent', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0], 1, consignmentMock, '06/03/2021 07:43');
-    expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
-  });
-
-  it('Should defined consignmentImpact QuestionThree', () => {
-    let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
-    spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.resolve('ok'));
-    component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0], 3, consignmentMock, '06/03/2021 07:43');
+    component.changeLevelImpactEvent(consignmentMock[0], consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
@@ -176,7 +258,7 @@ describe('ConsignmentReportComponent', () => {
     let consignmentMock = dataConsignametFlows.loadConsignamentMock().slice();
     spyOn(maneuversService, 'updateConsignmentImpact').and.returnValue(Promise.reject('false'));
     component.data = consignmentMock;
-    component.changeAutorizationOrLevelImpact(consignmentMock[0], 1, consignmentMock, '06/03/2021 07:43');
+    component.changeLevelImpactEvent(consignmentMock[0], consignmentMock, '06/03/2021 07:43');
     expect(maneuversService.updateConsignmentImpact).toHaveBeenCalled();
   });
 
@@ -194,6 +276,13 @@ describe('ConsignmentReportComponent', () => {
     expect(component.$selectGroup.showModal).toHaveBeenCalled();
   });
 
+  it('should update group', () => {
+    let event = {consignmentId: 'C0176764', groupNumber: 1}
+    component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    component.updateGroupEvent(event);
+    expect(component.dataGridReport).toBeDefined();
+  });
+
   it('Should emit new flow', () => {
     component.dataGridReport = [{ id: 5, flows: [] }]
     component.newFlowEmit({ consignmentId: 5 });
@@ -208,5 +297,25 @@ describe('ConsignmentReportComponent', () => {
   it('Should call action', () => {
     component.actionBegin({ requestType: 'sorting', direction: 'direction' });
     expect(component.actionOrderDirection).toEqual('direction');
+  });
+
+  it('should enable button for pre authorization flows', () => {
+    let flows = flowsMock.slice();
+    component.enablePreAuthorization(flows);
+    expect(component.enableRowPreAuthorization).toBeTruthy();
+  });
+
+  it('should pre authorization all flows of the consignment', () => {
+    let consignment = dataConsignametFlows.loadConsignamentMock().slice()[0];
+    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.resolve());
+    component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
+    expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
+  });
+
+  it('should not pre authorization all flows of the consignment', () => {
+    let consignment = dataConsignametFlows.loadConsignamentMock().slice()[0];
+    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.reject({status: 500}));
+    component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
+    expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
   });
 });
