@@ -58,10 +58,9 @@ export class FlowService {
       .catch(this.handleError);
   }
 
-  deleteFlow(id, userCND: boolean): Promise<any> {
-    const notification = this.getDataUserNotCND(userCND);
+  deleteFlow(id): Promise<any> {
     let result = this.http
-      .post(`Flow/delete/${id}`, notification)
+      .post(`Flow/delete/${id}`, {})
       .toPromise()
       .then(this.extractData)
       .catch(this.handleError);

@@ -1410,7 +1410,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     let deleteFlowService = this.typePanel == 'typicalsFlows' ? this.typicalFlowService : this.flowService;
     let flowDelete = this.typePanel == 'typicalsFlows' ? this.flow : this.flow.id;
 
-    deleteFlowService.deleteFlow(flowDelete, this.validated.USUARIO_CND)
+    deleteFlowService.deleteFlow(flowDelete)
       .then(() => {
         // TODO: Validar
         this.redirectLink();
