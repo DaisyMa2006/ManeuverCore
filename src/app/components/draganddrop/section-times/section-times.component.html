@@ -20,23 +20,23 @@
             <div class="px-0 py-3 bd-highlight">
               <div class="divFlag" (mouseover)="mouseOverCalendarStartRealDate()"
                 [ngClass]="((validated.MANEUVER_MODIFICAR_FECHA_INICIAL) || (validated.MANEUVER_MODIFICAR_FECHA_INICIAL_AGENTE && (statusvalidate == statusByOperator))) ? '':'disabledAll'">
-                <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="realStartDateIsOk">
-                  <span class="pointer" data-toggle="modal" data-target="#startRealDateModal"
+                <!-- <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="realStartDateIsOk"> -->
+                  <span class="pointer" data-toggle="modal" data-target="#startRealDateModal" title="{{realStartDateTooltip}}" *ngIf="realStartDateIsOk"
                     (click)="openCalendarStartRealDate()">
                     <em class="sio-icon mr-1" [ngClass]="flagDateColorStart == '' ?
                             'ico-tiempo-outline':
                             'color-'+flagDateColorStart +' ico-tiempo-lighter'">
                     </em>
                   </span>
-                </ejs-tooltip>
-                <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="!realStartDateIsOk">
-                  <span>
+                <!-- </ejs-tooltip> -->
+                <!-- <ejs-tooltip #tooltip content="{{realStartDateTooltip}}" *ngIf="!realStartDateIsOk"> -->
+                  <span title="{{realStartDateTooltip}}" *ngIf="!realStartDateIsOk">
                     <em class="sio-icon mr-1" [ngClass]="flagDateColorStart == '' ?
                           'ico-tiempo-outline':
                           'color-'+flagDateColorStart +' ico-tiempo-lighter'">
                     </em>
                   </span>
-                </ejs-tooltip>
+                <!-- </ejs-tooltip> -->
               </div>
             </div>
             <div class="flex-shrink-1 bd-highlight div-date w-100">
@@ -53,23 +53,23 @@
             <div class="px-0 py-3 bd-highlight">
               <div class="divFlag" (mouseover)="mouseOverCalendarEndRealDate()"
                 [ngClass]="((validated.MANEUVER_MODIFICAR_FECHA_FINAL) || (validated.MANEUVER_MODIFICAR_FECHA_FINAL_AGENTE && (statusvalidate == statusByOperator))) ? '':'disabledAll'">
-                <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="realEndDateIsOk">
-                  <span class="pointer" data-toggle="modal" data-target="#endRealDateModal"
+                <!-- <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="realEndDateIsOk"> -->
+                  <span class="pointer" data-toggle="modal" data-target="#endRealDateModal" title="{{realEndDateTooltip}}" *ngIf="realEndDateIsOk"
                     (click)="openCalendarEndRealDate()">
                     <em class="sio-icon mr-1" [ngClass]="flagDateColorEnd == '' ?
                           'ico-tiempo-outline':
                           'color-'+flagDateColorEnd +' ico-tiempo-lighter'">
                     </em>
                   </span>
-                </ejs-tooltip>
-                <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="!realEndDateIsOk">
-                  <span>
+                <!-- </ejs-tooltip> -->
+                <!-- <ejs-tooltip #tooltip content="{{realEndDateTooltip}}" *ngIf="!realEndDateIsOk"> -->
+                  <span title="{{realEndDateTooltip}}" *ngIf="!realEndDateIsOk">
                     <em class="sio-icon mr-1" [ngClass]="flagDateColorEnd == '' ?
                           'ico-tiempo-outline':
                           'color-'+flagDateColorEnd +' ico-tiempo-lighter'">
                     </em>
                   </span>
-                </ejs-tooltip>
+                <!-- </ejs-tooltip> -->
               </div>
             </div>
             <div class="flex-shrink-1 bd-highlight div-date w-100">

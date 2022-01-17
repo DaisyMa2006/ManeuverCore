@@ -69,12 +69,12 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   }
 
   deleteAction() {
-    this.tooltip.close();
+    // this.tooltip.close();
     this.onDeleteAction.emit(this.action);
   }
 
   validateAction(){
-    this.tooltip.close();
+    // this.tooltip.close();
     this.onValidateAction.emit(this.action);
   }
 
