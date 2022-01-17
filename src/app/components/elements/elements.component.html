@@ -12,7 +12,7 @@
         </ng-template>
         <ng-template #content>
             <div class="row mt-3 mx-2">
-                <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
+                <!-- <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid"> -->
                     <ejs-grid #gridElements [dataSource]='allElementsInDB' [allowPaging]="true" [enableHover]="false"
                         [allowSelection]="true" (rowSelected)='rowSelectedOrDeselected()'
                         (actionBegin)=begin($event) [filterSettings]='filterSettings' [allowFiltering]="true"
@@ -25,7 +25,7 @@
                             <e-column field='name' headerText='Elementos' width='250'></e-column>
                             <e-column field='typeId' headerText='Tipo elemento' width='100' textAlign="center">
                                 <ng-template #template let-data>
-                                    <div class="icono-in-grid">
+                                    <div class="icono-in-grid" title="{{data.typeId}}">
                                         <span [class]="'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
                                     </div>
                                 </ng-template>
@@ -33,7 +33,7 @@
                             <e-column field='substations' headerText='Subestación' width='100'></e-column>
                         </e-columns>
                     </ejs-grid>
-                </ejs-tooltip>
+                <!-- </ejs-tooltip> -->
             </div>
         </ng-template>
         <ng-template #footerTemplate>
