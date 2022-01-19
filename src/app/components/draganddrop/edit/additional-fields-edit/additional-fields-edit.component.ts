@@ -108,7 +108,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.loadSuplementarySchemes(this.action.elementId);
+    if(this.action.causeOrigin == environment.type_values.esp) {
+      this.loadSuplementarySchemes(this.action.elementId);
+    }
     this.valuesWereSetted = false;
     this.actionList = [];
     if (this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR) {
@@ -541,30 +543,36 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   loadSuplementarySchemes(elementId, setInAdditionalField?) {
-    this.suplementarySchemes = [];
-    this.elementsService.getSuplementarySchemes(elementId)
-      .then(data => {
-        data.forEach(itemEsp => {
-          let exist = this.suplementarySchemes.findIndex(itemArray => itemArray.id == itemEsp.id);
-
-          if (exist == -1) {
-            this.suplementarySchemes.push({
-              id: itemEsp.id,
-              value: itemEsp.name,
-              description: itemEsp.name,
-              protectedElementId: itemEsp.protectedElementId
-            });
+    return new Promise((resolve) => {
+      this.loadingScreenService.startLoading();
+      this.suplementarySchemes = [];
+      this.elementsService.getSuplementarySchemes(elementId)
+        .then(data => {
+          data.forEach(itemEsp => {
+            let exist = this.suplementarySchemes.findIndex(itemArray => itemArray.id == itemEsp.id);
+  
+            if (exist == -1) {
+              this.suplementarySchemes.push({
+                id: itemEsp.id,
+                value: itemEsp.name,
+                description: itemEsp.name,
+                protectedElementId: itemEsp.protectedElementId
+              });
+            }
+          })
+          // if(setInAdditionalField){
+          if (this.copyActionList.length > 0 && this.actionList.length > 0) {
+            this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes)
+            this.actionList = JSON.parse(JSON.stringify(this.copyActionList));
           }
+          resolve(true);
+          this.loadingScreenService.stopLoading();
         })
-        // if(setInAdditionalField){
-        if (this.copyActionList.length > 0 && this.actionList.length > 0) {
-          this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes)
-          this.actionList = JSON.parse(JSON.stringify(this.copyActionList));
-        }
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+        .catch((error) => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    });
   }
 
   loadAndSetListFields(action) {
@@ -781,9 +789,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
             }
             if (cause.description == environment.type_values.esp) {
-
-              this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList);
-              this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes);
+              this.loadSuplementarySchemes(this.action.elementId)
+                .then(() => {
+                  this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList);
+                  this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes);
+                  this.actionList = JSON.parse(JSON.stringify(this.copyActionList));
+                });
             }
             else {
               this.copyActionList = this.additionalFieldsUtils.hideEsp(this.copyActionList)
