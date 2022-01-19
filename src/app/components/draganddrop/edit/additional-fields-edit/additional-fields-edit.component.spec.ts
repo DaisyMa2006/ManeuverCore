@@ -690,6 +690,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.textFieldsList = [];
     component.numberFields = [];
     component.compareValuesToReplace = () => {};
+    component.loadSuplementarySchemes = () => { return Promise.resolve()}
     component.valueChangeList(event, label);
     expect(component.actionList).toEqual(component.copyActionList);
   });
