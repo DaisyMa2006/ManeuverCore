@@ -15,6 +15,8 @@ import * as moment from 'moment';
 
 import { EventsMastersComponent } from './events-masters.component';
 import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 describe('EventsMastersComponent', () => {
   let component: EventsMastersComponent;
@@ -31,11 +33,13 @@ describe('EventsMastersComponent', () => {
       imports: [
         HttpModule,
         HttpClientTestingModule,
-        RouterTestingModule
+        RouterTestingModule,
+        NgbModule
       ],
       providers: [
         TypeValuesService,
-        AuthenticationService,
+        // AuthenticationService,
+        { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         {provide: ActivatedRoute, useValue: { 
           snapshot: {

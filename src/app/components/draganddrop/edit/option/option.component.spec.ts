@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DraggableFooterOptionEditComponent } from './option.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -17,7 +17,7 @@ describe('OptionComponent', () => {
   let fixture: ComponentFixture<DraggableFooterOptionEditComponent>;
   let service: AuthenticationService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DraggableFooterOptionEditComponent,
@@ -81,7 +81,7 @@ describe('OptionComponent', () => {
 
   it('should emit data action when delete action', () => {
     spyOn(component.onDeleteAction, 'emit');
-    component.tooltip.close = function() {};
+    // component.tooltip.close = function() {};
     component.deleteAction();
     expect(component.onDeleteAction.emit).toHaveBeenCalledWith(component.action);
   });

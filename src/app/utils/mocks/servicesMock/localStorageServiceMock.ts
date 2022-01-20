@@ -6,7 +6,7 @@ export class LocalStorageServiceMock {
     constructor() {}
 
     getMatrixIds(): Array<any> {
-        return [{id: '1'}];
+        return ['1'];
     }
 
     setMatrixIds(ids){

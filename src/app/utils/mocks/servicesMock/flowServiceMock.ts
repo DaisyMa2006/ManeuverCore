@@ -37,7 +37,7 @@ export class FlowServiceMock {
   }
 
   getMatrixById(id): Promise<any> {
-    return Promise.resolve("ok");
+    return Promise.resolve([{ dependencyGroup: { id: '1' } }]);
   }
 
   deleteFlow(flow): Promise<any> {

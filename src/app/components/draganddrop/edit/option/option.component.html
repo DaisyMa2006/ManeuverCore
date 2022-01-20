@@ -13,50 +13,50 @@
   </div>
   <div class="col-md-3">
     <div class="row justify-content-around">
-      <div class="col-xs">
-        <ejs-tooltip content="Llamar" class="pointer">
+      <div class="col-xs" title="Llamar">
+        <!-- <ejs-tooltip content="Llamar" class="pointer"> -->
           <em class="sio-icon ico-llamar" style="font-size: 1.2rem;" aria-hidden="true"></em>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
       </div>
       <div class="col-xs"
-        [ngClass]="((typePanel != 'typicalsFlows') && (validated.MANEUVER_BLOQUEAR_ACCION || (validated.MANEUVER_BLOQUEAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && action.validationCompany ))) ? '' : 'disabledAll'">
-        <ejs-tooltip content="Bloquear Acción" class="pointer">
+        [ngClass]="((typePanel != 'typicalsFlows') && (validated.MANEUVER_BLOQUEAR_ACCION || (validated.MANEUVER_BLOQUEAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && action.validationCompany ))) ? '' : 'disabledAll'" title="Bloquear Acción">
+        <!-- <ejs-tooltip content="Bloquear Acción" class="pointer"> -->
           <em class="sio-icon ico-enclavar" style="font-size: 1.2rem;" aria-hidden="true"
             (click)="showLockActionModal()"></em>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
       </div>
       <div class="col-xs"
-        [ngClass]="(validated.MANEUVER_ELIMINAR_ACCION || (validated.MANEUVER_ELIMINAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && (action.validationCompany || action.isNew))) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'">
-        <ejs-tooltip #tooltip content="Eliminar Acción" class="pointer">
+        [ngClass]="(validated.MANEUVER_ELIMINAR_ACCION || (validated.MANEUVER_ELIMINAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && (action.validationCompany || action.isNew))) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'" title="Eliminar Acción">
+        <!-- <ejs-tooltip #tooltip content="Eliminar Acción" class="pointer"> -->
           <em class="sio-icon ico-eliminar" style="font-size: 1.2rem;" aria-hidden="true" (click)="deleteAction()"></em>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
       </div>
-      <div class="col-xs" [ngClass]="(statusActionCompareStatus == action.statusTypeId && typePanel != 'typicalsFlows') ? '' : 'disabledAll'">
-        <ejs-tooltip #tooltip content="Validar Acción" class="pointer">
+      <div class="col-xs" [ngClass]="(validated.MANEUVER_VALIDAR_ACCION && statusActionCompareStatus == action.statusTypeId && typePanel != 'typicalsFlows') ? '' : 'disabledAll'" title="Validar Acción">
+        <!-- <ejs-tooltip #tooltip content="Validar Acción" class="pointer"> -->
           <em class="sio-icon ico-validacion-circle" style="font-size: 1.2rem;" aria-hidden="true" (click)="validateAction()"></em>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
       </div>
       <div class="col-xs"
-        [ngClass]="(validated.MANEUVER_ASOCIAR_TIEMPOS || (validated.MANEUVER_ASOCIAR_TIEMPOS_AGENTE && (flowStatus == statusFlowCompare) && action.validationCompany)) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'">
-        <ejs-tooltip content="Asociación de tiempos" class="pointer">
+        [ngClass]="(validated.MANEUVER_ASOCIAR_TIEMPOS || (validated.MANEUVER_ASOCIAR_TIEMPOS_AGENTE && (flowStatus == statusFlowCompare) && action.validationCompany)) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'" title="Asociación de tiempos">
+        <!-- <ejs-tooltip content="Asociación de tiempos" class="pointer"> -->
           <em (click)="showModalAssociationTimes()" class="sio-icon ico-con-asociacion-tiempo" aria-hidden="true"
             id="asociatedTimeEmpty{{index}}" style="font-size: 1.2rem; display:none"></em>
           <em (click)="showModalAssociationTimes()" class="sio-icon ico-sin-asociacion-tiempo" aria-hidden="true"
             id="asociatedTimeFull{{index}}" style="font-size: 1.2rem; display:inline"></em>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
       </div>
       <div class="col-xs"
-        [ngClass]="(validated.MANEUVER_CLONAR_ACCION || (validated.MANEUVER_CLONAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && action.validationCompany)) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'">
-        <ejs-tooltip content="Agregar Acción" class="pointer">
+        [ngClass]="(validated.MANEUVER_CLONAR_ACCION || (validated.MANEUVER_CLONAR_ACCION_AGENTE && (flowStatus == statusFlowCompare) && action.validationCompany)) || typePanel == 'typicalsFlows' ? '' : 'disabledAll'" title="Agregar Acción">
+        <!-- <ejs-tooltip content="Agregar Acción" class="pointer"> -->
           <em class="sio-icon ico-agregar" style="font-size: 1.2rem;" aria-hidden="true" (click)="clone()"></em>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
       </div>
       <div class="col-xs"
-        [ngClass]="validated.MANEUVER_OCULTAR_ACCION && typePanel != 'typicalsFlows' ? '' : 'disabledAll'">
-        <ejs-tooltip content="Ocultar Acción" class="pointer">
+        [ngClass]="validated.MANEUVER_OCULTAR_ACCION && typePanel != 'typicalsFlows' ? '' : 'disabledAll'" title="Ocultar Acción">
+        <!-- <ejs-tooltip content="Ocultar Acción" class="pointer"> -->
           <em [ngClass]="(action.hidden) ? 'fa fa-eye-slash' : 'fa fa-eye'" id="hiddenAction{{index}}"
             (click)="hiddenAction(!action.hidden)"></em>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
       </div>
     </div>
   </div>

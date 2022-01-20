@@ -118,12 +118,12 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   idsLockedActions: Array<any> = [];
   links: Array<any> = [];
   sendDataStatusInEdit: { typeStatus: any[]; statusTypeId: string; };
-  @ViewChild(SectionTimesComponent, { static: false }) $sectionTimes: SectionTimesComponent;
-  @ViewChild(DraggableEditComponent, { static: false }) $draggableEdit: DraggableEditComponent;
-  @ViewChild(CloneManeuverComponent, { static: false }) $cloneManeuver: CloneManeuverComponent;
-  @ViewChild(ModalActionsOperativesComponent, { static: false }) $createActionsOperativesModal: ModalActionsOperativesComponent;
-  @ViewChild(ModalValidateActionComponent, { static: false }) modalValidateLinks: ModalValidateActionComponent;
-  @ViewChild(ConsignmentSummaryComponent, { static: false }) $consignmentSummary: ConsignmentSummaryComponent;
+  @ViewChild(SectionTimesComponent) $sectionTimes: SectionTimesComponent;
+  @ViewChild(DraggableEditComponent) $draggableEdit: DraggableEditComponent;
+  @ViewChild(CloneManeuverComponent) $cloneManeuver: CloneManeuverComponent;
+  @ViewChild(ModalActionsOperativesComponent) $createActionsOperativesModal: ModalActionsOperativesComponent;
+  @ViewChild(ModalValidateActionComponent) modalValidateLinks: ModalValidateActionComponent;
+  @ViewChild(ConsignmentSummaryComponent) $consignmentSummary: ConsignmentSummaryComponent;
 
   eventSubscription: any;
 
@@ -355,7 +355,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   getUser() {
-    const user = this.auth.user();
+    const user = this.auth.user() as any;
     this.user.name = user.name;
     this.user.company = user.companies.length > 0 ? user.companies[0].nombre : 'No registra';
   }
@@ -411,6 +411,22 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     });
     this.flow.actions = actions;
     this.actionsServiceEvent.change(this.actions);
+  }
+
+  valuechangeTimesActions(actions: any) {
+    this.actions = actions;
+    this.flow.actions = actions;
+    actions.forEach(action => {
+      let indexAction = this.initialActions.findIndex(itemAction => itemAction.id == action.id);
+      if(indexAction != -1) {
+        this.initialActions[indexAction].instructionTime = action.instructionTime;
+        this.initialActions[indexAction].instructionTimeChecked = action.instructionTimeChecked;
+        this.initialActions[indexAction].occurrenceTime = action.occurrenceTime;
+        this.initialActions[indexAction].occurrenceTimeChecked = action.occurrenceTimeChecked;
+        this.initialActions[indexAction].confirmationTime = action.confirmationTime;
+        this.initialActions[indexAction].confirmationTimeChecked = action.confirmationTimeChecked;
+      }
+    });
   }
 
   disabledButtonSave(event: any) {
@@ -905,7 +921,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                     this.elementsForPersistInDB = [];
                   });
               }
-              this.flowService.update(this.flow)
+
+              this.flowService.update(this.flow, this.validated.USUARIO_CND, this.dateFilter)
                 .then((response) => {
                   const data = { ...response.flow };
                   this.flow = data;
@@ -924,8 +941,23 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.$draggableEdit.checkedAllActions = false;
 
                   if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
-                    this.links = response.noUpdatesActions;
-                    this.modalValidateLinks.open();
+                    const restLinks = response.noUpdatesActions.filter(f => typeof(f) != 'string');
+                    if(restLinks && restLinks.length > 0){
+                      this.links = restLinks;
+                      this.modalValidateLinks.open();                      
+                    }else{
+                      const restCND = response.noUpdatesActions.filter(f => typeof(f) == 'string');
+                      if(restCND && restCND.length > 0){
+                        const successalert = new SioAlertModel(
+                          {
+                            type: "error",
+                            text: restCND[0]
+                          }
+                        );
+    
+                        this.sioAlertService.alert(successalert);              
+                      }
+                    }
                   } else {
                     const successalert = new SioAlertModel(
                       {
@@ -1226,7 +1258,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.sioAlertService.alert(alertquestion).then(result => {
         if (result.value) {
           if (!isNullOrUndefined(url)) {
-            this.router.navigateByUrl("/consignment-report", { state: url });
+            this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
           }
           else
             this.redirectLink(url);
@@ -1234,7 +1266,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       })
     } else {
       if (!isNullOrUndefined(url)) {
-        this.router.navigateByUrl("/consignment-report", { state: url });
+        this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
       }
       else
         this.redirectLink(url);
@@ -1334,16 +1366,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   redirectLink(url?) {
     if (isNullOrUndefined(url)) {
       if (this.typePanel == 'maneuvers' && this.panelDash == null) {
-        this.router.navigate(['/maneuvers']);
+        this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
       }
       if (this.typePanel == 'event' && this.panelDash == null) {
-        this.router.navigate(['/events-panel']);
+        this.router.navigate(['/maniobras/eventos']);
       }
       if (this.panelDash == 'dashboard') {
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/maniobras/dashboard']);
       }
       if (this.typePanel == 'typicalsFlows' && this.panelDash == null) {
-        this.router.navigate(['/typical-flows']);
+        this.router.navigate(['/maniobras/tipicas']);
       }
     }
   }

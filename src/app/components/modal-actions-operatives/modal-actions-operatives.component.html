@@ -21,7 +21,7 @@
                                 <e-column type='checkbox' width='40'></e-column>
                                 <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true'>
                                 </e-column>
-                                <e-column field='scheduledStartDate' headerText='Fecha Promagramada' width='80' [filter]='filter'></e-column>
+                                <e-column field='scheduledStartDate' headerText='Fecha Programada' width='80' [filter]='filter'></e-column>
                                 <e-column field='actionName' headerText='Acción' width='80' [filter]='filter'></e-column>
                                 <e-column field='elementName' headerText='Elemento' width='80' [filter]='filter'></e-column>
                             </e-columns>
@@ -29,7 +29,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer  justify-content-center">
                 <button type="button" class="btn sio-btn-secondary" (click)="createActionsOperatives('cancel')"
                     data-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn sio-btn-primary" [disabled]="selectActions.length == 0"

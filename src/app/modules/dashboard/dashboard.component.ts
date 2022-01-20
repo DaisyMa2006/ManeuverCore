@@ -10,14 +10,14 @@ import { ReceleDashboardComponent } from 'src/app/components/dashboard/recele-da
 @Component({
   selector: 'dashboard',
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css']
+  styleUrls: ['./dashboard.component.css', "../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class DashboardComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('pager', {static: false}) public pager: PagerComponent;
-  @ViewChild(ManeuversDashboardComponent, {static: false}) maneuversDashboardComponent: ManeuversDashboardComponent;
-  @ViewChild(ActionsDashboardComponent, {static: false}) actionsDashboardComponent: ActionsDashboardComponent;
-  @ViewChild(ReceleDashboardComponent, {static: false}) receleDashboardComponent: ReceleDashboardComponent;
+  @ViewChild('pager') public pager: PagerComponent;
+  @ViewChild(ManeuversDashboardComponent) maneuversDashboardComponent: ManeuversDashboardComponent;
+  @ViewChild(ActionsDashboardComponent) actionsDashboardComponent: ActionsDashboardComponent;
+  @ViewChild(ReceleDashboardComponent) receleDashboardComponent: ReceleDashboardComponent;
   flowsForDay: Array<FlowModel> = [];
   flowsForDayView;
   maneuversCollapsed: boolean = false;

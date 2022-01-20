@@ -150,6 +150,10 @@ a-circleRed {
   color: #ff6a13;
 }
 
-.sio-icon-dna-opacity{
+.sio-icon-opacity{
   opacity: 0.5;
+}
+
+.sio-red-nextExcecution{
+  color: #fa0000;
 }

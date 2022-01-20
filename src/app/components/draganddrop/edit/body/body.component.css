@@ -3,6 +3,17 @@
     opacity: 0.8; 
 }
 
+.styleFilecss{
+    background-color: #F1F3F5;  
+   
+}
+
+.styleFilValidatedecss{
+    background: #ECE5F5;
+    border-color: #5417A2;
+    border-radius:14px; 
+}
+
 .deleted{
     opacity: 0.2;
     pointer-events: none;
@@ -198,7 +209,7 @@ div.col{
 } */
 
 .fontSizeButton {
-    font-size: 22px;
+    font-size: 19px;
 }
 
 .paddingCheck {

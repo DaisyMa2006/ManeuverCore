@@ -126,6 +126,22 @@ export default class UtilsSecuences {
     });
   }
 
+  /*Calcula bandera para la columna pre autorizacion de las consignaciones*/
+  calculateFlagPreAuthorization(data) {
+    data.forEach(consignment => {
+      consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationNeither;
+      if(consignment.flows.length > 0) {
+        let preAuthorizationAll = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.statusAuthorizationAll);
+        let preAuthorizationSome = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.statusAuthorizationSome);
+        if(preAuthorizationAll.length == consignment.flows.length) {
+          consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationAll;
+        }else if(preAuthorizationSome.length > 0 || preAuthorizationAll.length > 0) {
+          consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationSome;
+        }
+      }
+    });
+  }
+
   /* Consulta si un estado ya está en la lista de estados posibles */
   isNewStatstus(inpuntStatus: string){
     let response = true;
@@ -189,11 +205,9 @@ export default class UtilsSecuences {
     }
   }
 
-  setDataRealtime(dataGrid, index: number, data: any) {   
+  setDataRealtime(dataGrid, index: number, data: any) {  
     dataGrid[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
     dataGrid[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
-    dataGrid[index].consignmentImpact.lockedAuthorization = data.consignmentImpact.lockedAuthorization;
-    dataGrid[index].consignmentImpact.hasAuthorization = data.consignmentImpact.hasAuthorization;
     dataGrid[index].consignmentImpact.recele = data.consignmentImpact.recele;
     dataGrid[index].consignmentImpact.hasRECELE = data.consignmentImpact.hasRECELE;
     dataGrid[index].flowConsignmentGroup.id = data.flowConsignmentGroup.id;
@@ -214,6 +228,7 @@ export default class UtilsSecuences {
       }
     }
     this.maneuverSecuence(dataGrid);
+    this.calculateFlagPreAuthorization(dataGrid);
     dataGrid = [...dataGrid];
   }
   /**
@@ -242,19 +257,21 @@ export default class UtilsSecuences {
         }
         //Valida los cambios de estado en tiempo real
         if (dataGrid[index].flows.length > 0 && data.flows.length > 0) {
-          dataGrid[index].flows.forEach(dataGrid => {
-            data.flows.forEach(dataFlows => {
-              if (dataGrid.flowId === dataFlows.flowId) {
-                dataGrid.flowId = dataFlows.flowId;
-                dataGrid.flowStatusId = dataFlows.flowStatusId;
-                dataGrid.flowStatusName = dataFlows.flowStatusName;
-                dataGrid.startDate = dataFlows.startDate;
-                dataGrid.endDate = dataFlows.endDate;
-              }
-            });
-          });
+          // dataGrid[index].flows.forEach(dataGrid => {
+          //   data.flows.forEach(dataFlows => {
+          //     if (dataGrid.flowId === dataFlows.flowId) {
+          //       dataGrid.flowId = dataFlows.flowId;
+          //       dataGrid.flowStatusId = dataFlows.flowStatusId;
+          //       dataGrid.flowStatusName = dataFlows.flowStatusName;
+          //       dataGrid.startDate = dataFlows.startDate;
+          //       dataGrid.endDate = dataFlows.endDate;
+          //     }
+          //   });
+          // });
+          dataGrid[index].flows = [...data.flows];
         }
         this.maneuverSecuence(dataGrid);
+        this.calculateFlagPreAuthorization(dataGrid);
         dataGrid = [...dataGrid];
       }
     });
@@ -288,6 +305,7 @@ export default class UtilsSecuences {
       dataGrid[index].statusChangeObservation = data.statusChangeObservation;
       dataGrid[index].flows = this.updateDataFlowConsignment(dataGrid, index, data.flows);
       this.maneuverSecuence(dataGrid);
+      this.calculateFlagPreAuthorization(dataGrid);
       dataGrid = [...dataGrid];
     }
   }
@@ -369,5 +387,16 @@ export default class UtilsSecuences {
       lowerDate = dataAfectations[0].scheduledStartDate;
     }
     return lowerDate != null ? lowerDate : this.utils.convertDate(date).slice(0, 10);
+  }
+
+  updateDataWhenLoadRecele(consignments: Array<any>, dataConsignments: Array<any>, realTimeResult, dateRealTime) {
+    if (realTimeResult === dateRealTime) {
+      consignments.forEach(consignment => {
+        let indexConsignment = dataConsignments.findIndex(itemConsingment => itemConsingment.id == consignment.id);
+        if(indexConsignment != -1) {
+          this.setDataRealtime(dataConsignments, indexConsignment, consignment);
+        }
+      });
+    }
   }
 }

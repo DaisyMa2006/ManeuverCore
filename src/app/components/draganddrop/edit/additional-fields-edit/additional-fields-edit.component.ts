@@ -46,7 +46,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Output() openModalAdditionalFieldsSettled = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
   @ViewChildren('combobox') private $combobox: QueryList<ComboboxComponent>;
-  @ViewChild("numericTextBox", { static: false }) $numericTextBox: NumericTextBox;
+  @ViewChild("numericTextBox") $numericTextBox: NumericTextBox;
 
   actionList: Array<any[4]> = [];
   private sioAlert: any
@@ -108,7 +108,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.loadSuplementarySchemes(this.action.elementId);
+    if(this.action.causeOrigin == environment.type_values.esp) {
+      this.loadSuplementarySchemes(this.action.elementId);
+    }
     this.valuesWereSetted = false;
     this.actionList = [];
     if (this.action.actionTypeId == environment.noOperativo && this.action.system == environment.systemSTR) {
@@ -250,8 +252,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   setTextField(action) {
     let textValue;
-    this.textFields.forEach(item => {
-      let value = this.convertString.lowerCaseFirstLetter(item.fieldName)
+    this.textFields.forEach(item => {      
+      let value = this.convertString.lowerCaseFirstLetter(item.fieldName);
       if (item.label != environment.type_values.numeroRadicado.description) {
         textValue = item.label != environment.type_values.cneZone.description ? action[value] : !action[value] ? 'No' : 'Si';
         this.textFieldsList.push([item, textValue]);
@@ -290,7 +292,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 }));
           }
         })
-
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
         .forEach(itemList => {
 
@@ -347,7 +348,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     });
   }
 
-  updateDataConsignment(action) {
+  updateDataConsignment(action) {    
     let ConsignmentList = this.GroupConsignmentList.filter(consignment => consignment.element == action.elementId);
     let position = this.actionList[3].findIndex(item => item[1].toLowerCase() == environment.type_values.associateConsignment.description.toLowerCase());
     if (position != -1) {
@@ -489,6 +490,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
     else
       action = this.additionalFieldsUtils.clearFieldsInActionTypicalFlows(action);
+    
     this.actions = this.additionalFieldsUtils.equipoCausante(this.actions, this.allElements)
 
     this.aditionalFieldControllerService.index().
@@ -541,30 +543,36 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   loadSuplementarySchemes(elementId, setInAdditionalField?) {
-    this.suplementarySchemes = [];
-    this.elementsService.getSuplementarySchemes(elementId)
-      .then(data => {
-        data.forEach(itemEsp => {
-          let exist = this.suplementarySchemes.findIndex(itemArray => itemArray.id == itemEsp.id);
-
-          if (exist == -1) {
-            this.suplementarySchemes.push({
-              id: itemEsp.id,
-              value: itemEsp.name,
-              description: itemEsp.name,
-              protectedElementId: itemEsp.protectedElementId
-            });
+    return new Promise((resolve) => {
+      this.loadingScreenService.startLoading();
+      this.suplementarySchemes = [];
+      this.elementsService.getSuplementarySchemes(elementId)
+        .then(data => {
+          data.forEach(itemEsp => {
+            let exist = this.suplementarySchemes.findIndex(itemArray => itemArray.id == itemEsp.id);
+  
+            if (exist == -1) {
+              this.suplementarySchemes.push({
+                id: itemEsp.id,
+                value: itemEsp.name,
+                description: itemEsp.name,
+                protectedElementId: itemEsp.protectedElementId
+              });
+            }
+          })
+          // if(setInAdditionalField){
+          if (this.copyActionList.length > 0 && this.actionList.length > 0) {
+            this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes)
+            this.actionList = JSON.parse(JSON.stringify(this.copyActionList));
           }
+          resolve(true);
+          this.loadingScreenService.stopLoading();
         })
-        // if(setInAdditionalField){
-        if (this.copyActionList.length > 0 && this.actionList.length > 0) {
-          this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes)
-          this.actionList = JSON.parse(JSON.stringify(this.copyActionList));
-        }
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+        .catch((error) => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    });
   }
 
   loadAndSetListFields(action) {
@@ -680,21 +688,23 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
 
     let element = document.getElementById(`${id}${position}`)
-    let comboboxDOM = isNullOrUndefined(element) ? null : element.textContent
-    this.$combobox.forEach(combobox => {
-      if (!isNullOrUndefined(combobox.data)) {
-        let found = combobox.data.findIndex(item => item.description == comboboxDOM);
-        if (combobox.combobox.element.textContent == comboboxDOM && found != -1) {
-          if (!isNullOrUndefined(value)) {
-            let valueToSet = combobox.data.find(item => item.id == value)
-            combobox.combobox.text = valueToSet.description
-          }
-          else {
-            combobox.clean();
+    let comboboxDOM = isNullOrUndefined(element) ? null : element.textContent;
+    if (this.$combobox != undefined) {
+      this.$combobox.forEach(combobox => {
+        if (!isNullOrUndefined(combobox.data)) {
+          let found = combobox.data.findIndex(item => item.description == comboboxDOM);
+          if (combobox.combobox.element.textContent == comboboxDOM && found != -1) {
+            if (!isNullOrUndefined(value)) {
+              let valueToSet = combobox.data.find(item => item.id == value)
+              combobox.combobox.text = valueToSet.description
+            }
+            else {
+              combobox.clean();
+            }
           }
         }
-      }
-    });
+      });
+    }
   }
 
   //se guardan los valores de los campos adicionales en cada acción para ser persistida en base de datos (valueChangeNumber(), valueChangeDate(), valueChangeText(), valueChangeList())
@@ -749,8 +759,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.action = this.additionalFieldsUtils.removeEspInAction(this.action);
     let cause = isNullOrUndefined(event.itemData) ? null : event.itemData
     if (!isNullOrUndefined(cause) && this.typePanel != "typicalsFlows") { this.isForceCause(cause.id); }
-    this.list.filter(item => item.label == label)
-      .forEach(field => {
+    
+    var filterData = this.list.filter(item => item.label == label);
+    if (filterData != undefined) {
+      filterData.forEach(field => {
         switch (label) {
           case environment.type_values.associateConsignment.description:
             let value = !isNullOrUndefined(event.itemData) ? event.itemData.description : null
@@ -777,9 +789,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
             }
             if (cause.description == environment.type_values.esp) {
-
-              this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList);
-              this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes);
+              this.loadSuplementarySchemes(this.action.elementId)
+                .then(() => {
+                  this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList);
+                  this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes);
+                  this.actionList = JSON.parse(JSON.stringify(this.copyActionList));
+                });
             }
             else {
               this.copyActionList = this.additionalFieldsUtils.hideEsp(this.copyActionList)
@@ -824,6 +839,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             break;
         }
       });
+    }
     if (label == environment.subSystemField) {
       this.action.subSystemUnavailableAction = event.itemData.value;
     }
@@ -872,6 +888,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.action = this.typePanel != "typicalsFlows" ? this.additionalFieldsUtils.clearFieldsInAction(this.action, false) : this.additionalFieldsUtils.clearFieldsInActionTypicalFlows(this.action, false);
       this.clearValue(this.action.position, "Causadetallada")
     }
+
     let disabledOriginInput;
     let disabledNewAvailability;
     this.listFields = []

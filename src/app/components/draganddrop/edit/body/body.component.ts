@@ -70,9 +70,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Output() updateCneZone = new EventEmitter();
   @Output() selectedOnAction = new EventEmitter();
   @Output() onEditAction = new EventEmitter();
-  @ViewChild(AdditionalFieldsEditComponent, {static: false}) $additionalFieldsEdit: AdditionalFieldsEditComponent;
-  @ViewChild(DraggableFooterErrorsEditComponent, {static: false}) $error: DraggableFooterErrorsEditComponent;
-  @ViewChild('transitions', {static: false}) $comboboxTransitions: ComboboxComponent;
+  @ViewChild(AdditionalFieldsEditComponent) $additionalFieldsEdit: AdditionalFieldsEditComponent;
+  @ViewChild(DraggableFooterErrorsEditComponent) $error: DraggableFooterErrorsEditComponent;
+  @ViewChild('transitions') $comboboxTransitions: ComboboxComponent;
+
   utilities = new Utilities();
   editUtils
   utils;
@@ -107,6 +108,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   agentTooltip: any;
   sioAlert: any;
   statusActionCompare: { inaction: string; ejecutada: string; created: string; approved: string; cancelado: string; };
+  stylefile = false;
+  stylefileValidated = false;
 
   constructor(
     private flowService: FlowService,
@@ -126,11 +129,11 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     let actionSelectect = !isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
     this.selectedAction = !isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
     this.selectedElement = !isNullOrUndefined(this.action.elementName) ? this.action.elementName : 'Seleccione elemento';
-    if(this.selectedAction == 'Seleccione acción') {
+    if (this.selectedAction == 'Seleccione acción') {
       this.action.actionTypeId = '';
     }
     this.setSubscribers();
-    this.statusActionCompare = { 
+    this.statusActionCompare = {
       'inaction': environment.type_values.statusEnEjecucionAction,
       'ejecutada': environment.type_values.statusEjecutadaAction,
       'created': environment.type_values.statusCreateAction,
@@ -138,7 +141,20 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       'cancelado': environment.type_values.statusCanceladoAction
     };
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-   
+    if (this.action.statusTypeId == environment.type_values.statusEnEjecucionAction) {
+      this.stylefile = true;
+      this.stylefileValidated = false;
+    }
+    else if (this.action.statusTypeId == environment.type_values.statusValidatedAction) {
+      this.stylefileValidated = true;
+      this.stylefile = false;
+    }
+    else {
+      this.stylefile = false;
+      this.stylefileValidated = false;
+    }
+
+
   }
   //desusbcrición 
   ngOnDestroy(): void {
@@ -275,9 +291,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
         this.action.elementName = event.item.innerText;
         this.action.elementTypeId = data.typeId;
         this.agentTooltip = this.action.elementCompanyName = data.companyName;
-        this.agent = this.action.elementCompanyShortName = data.companyShortName;        
+        this.agent = this.action.elementCompanyShortName = data.companyShortName;
       })
-      .catch((error) =>{
+      .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
     this.action.elementId = event.itemData != null ? event.itemData.id : null;
@@ -320,10 +336,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   collapseAction(index) {
-      $(`#collapse-body${index}`).toggleClass("hidden-collpase-body");
-      $(`#angle${index}`).toggleClass("rotate");
-      this.actions[index].aditionalFieldIsVisible = isNullOrUndefined(this.actions[index].aditionalFieldIsVisible) ? true : !this.actions[index].aditionalFieldIsVisible;
-      this.$additionalFieldsEdit.actionList = JSON.parse(JSON.stringify(this.$additionalFieldsEdit.actionList));
+    $(`#collapse-body${index}`).toggleClass("hidden-collpase-body");
+    $(`#angle${index}`).toggleClass("rotate");
+    this.actions[index].aditionalFieldIsVisible = isNullOrUndefined(this.actions[index].aditionalFieldIsVisible) ? true : !this.actions[index].aditionalFieldIsVisible;
+    this.$additionalFieldsEdit.actionList = JSON.parse(JSON.stringify(this.$additionalFieldsEdit.actionList));
   }
 
   collapseBody(index) {
@@ -348,7 +364,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       this.actions.forEach(action => {
         let element = this.elements.find(item => item.id == action.elementId)
         //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-        if (!isNullOrUndefined(element)) { action.validationCompany = (this.user['companies'].companiaID == element.companyId)}
+        if (!isNullOrUndefined(element)) { action.validationCompany = (this.user['companies'].companiaID == element.companyId) }
       });
     }
   }
@@ -382,8 +398,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   valueChangeInstructionTime(event) {
-    if (event != undefined)
+    if (event != undefined) {
       this.instructionTime = this.utils.convertDate(event);
+    }
   }
 
   disableInstructionTimeByCause(event) {
@@ -411,13 +428,15 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   valueChangeOcurrenceTime(event) {
-    if (event != undefined)
+    if (event != undefined) {
       this.occurrenceTime = this.utils.convertDate(event);
+    }
   }
 
   valueChangeConfirmationTime(event) {
-    if (event != undefined)
+    if (event != undefined) {
       this.confirmationTime = this.utils.convertDate(event);
+    }
   }
 
   validateInstructionTimeVisible() {
@@ -429,27 +448,33 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   instructionTimeEvent() {
     this.instructionTime = this.instructionTime == undefined ? this.utils.convertDate(new Date()) : this.instructionTime;
     this.instructionTime = this.utils.convertDateFormatServer(this.instructionTime);
-    if(!this.checkValidationTime) {
+    if (!this.checkValidationTime) {
       if (this.instructionTime != undefined || this.hasPermission(environment.permissions.MANEUVER_TIEMPO_INSTRUCCION)) {
+
+        if (Date.parse(this.instructionTime) <= Date.parse(this.utils.convertDate(new Date())) && !this.validated.USUARIO_CND || this.validated.USUARIO_CND) {
           this.action.instructionTime = this.instructionTime;
           if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
-              this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+            this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
           }
           this.cleanErrorTime.emit(true);
-          this.changeInstructionTime.emit({action: this.action, instructionTimeChecked: false});
+          this.changeInstructionTime.emit({ action: this.action, instructionTimeChecked: false });
+        } else {
+
+          this.changeErrorTime.emit({ text: 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
+        }
       }
-    }else {
-      this.changeInstructionTime.emit({action: this.action, dateTimeSelected: this.instructionTime, instructionTimeChecked: false});
+    } else {
+      this.changeInstructionTime.emit({ action: this.action, dateTimeSelected: this.instructionTime, instructionTimeChecked: false });
     }
   }
 
   instructionTimeChecked() {
-    if(this.checkValidationTime) {
-      this.changeInstructionTime.emit({action: this.action, instructionTimeChecked: true})
-    }else {
+    if (this.checkValidationTime) {
+      this.changeInstructionTime.emit({ action: this.action, instructionTimeChecked: true })
+    } else {
       this.action.instructionTimeChecked = true;
-      this.changeInstructionTime.emit({action: this.action, instructionTimeChecked: false});
+      this.changeInstructionTime.emit({ action: this.action, instructionTimeChecked: false });
     }
   }
 
@@ -459,7 +484,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.occurrenceTime = this.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(this.occurrenceTime);
     this.occurrenceTime = this.utils.convertDateFormatServer(this.occurrenceTime);
     if (Date.parse(this.occurrenceTime) >= Date.parse(this.instructionTime)) {
-      if(!this.checkValidationTime) {
+      if (Date.parse(this.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date())) && !this.validated.USUARIO_CND || this.validated.USUARIO_CND) {
+
+        if (!this.checkValidationTime) {
           this.action.occurrenceTimeChecked = true;
           this.action.occurrenceTime = this.occurrenceTime;
           this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
@@ -475,11 +502,15 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.validateInstructionTimeVisible();
           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
-          this.changeOccurrenceTime.emit({action: this.action});
-      }else {
-          this.changeOccurrenceTime.emit({action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false});
+          this.changeOccurrenceTime.emit({ action: this.action });
+        } else {
+          this.changeOccurrenceTime.emit({ action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false });
+        }
+      } else {
+
+        this.changeErrorTime.emit({ text: 'La hora de occurrencia de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
       }
-    }else {
+    } else {
       this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.', type: 3 })
     }
   }
@@ -490,7 +521,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.instructionTime = this.action.instructionTime == null ? '0' : this.action.instructionTime;
     this.occurrenceTime = this.action.occurrenceTime == null ? '0' : this.action.occurrenceTime;
     if (Date.parse(this.confirmationTime) >= Date.parse(this.occurrenceTime) && Date.parse(this.confirmationTime) >= Date.parse(this.instructionTime)) {
-      if(!this.checkValidationTime) {
+
+      if (Date.parse(this.confirmationTime) <= Date.parse(this.utils.convertDate(new Date())) && !this.validated.USUARIO_CND || this.validated.USUARIO_CND) {
+        if (!this.checkValidationTime) {
           this.action.confirmationTimeChecked = true;
           this.action.confirmationTime = this.action.confirmationTime == null ? this.confirmationTime : this.action.confirmationTime;
           this.action.occurrenceTime = this.action.occurrenceTime == null ? this.confirmationTime : this.action.occurrenceTime;
@@ -499,15 +532,18 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.action.occurrenceTimeChecked = this.action.occurrenceTime != null ? true : this.action.occurrenceTimeChecked;
           if (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms) {
-              this.action.statusTypeId = environment.type_values.statusEjecutadaAction; 
+            this.action.statusTypeId = environment.type_values.statusEjecutadaAction;
           }
           this.cleanErrorTime.emit(true);
           this.validateInstructionTimeVisible();
           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-          this.changeConfirmationTime.emit({action: this.action});
-      }else {
-        this.changeConfirmationTime.emit({action: this.action, dateTimeSelected: this.confirmationTime, instructionTimeChecked: false});
+          this.changeConfirmationTime.emit({ action: this.action });
+        } else {
+          this.changeConfirmationTime.emit({ action: this.action, dateTimeSelected: this.confirmationTime, instructionTimeChecked: false });
+        }
+      } else {
+        this.changeErrorTime.emit({ text: 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', type: 3 })
       }
     }
     else
@@ -533,7 +569,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
         if (!isNullOrUndefined(elementsType)) {
           this.action.elementType = elementsType.elementType;
         }
-        if (this.typePanel != "typicalsFlows") 
+        if (this.typePanel != "typicalsFlows")
           this.validateCompanyInit();
       }
     }
@@ -600,8 +636,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.selectedOnAction.emit(this.action);
   }
 
-  editAction() {    
-    if (this.validateCompany() || this.validated.MANEUVER_EDITAR_TIEMPOS) 
-      this.onEditAction.emit(this.index); 
+  editAction() {
+    if (this.validateCompany() || this.validated.MANEUVER_EDITAR_TIEMPOS)
+      this.onEditAction.emit(this.index);
   }
 }

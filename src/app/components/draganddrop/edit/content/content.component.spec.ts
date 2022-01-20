@@ -1,19 +1,20 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DraggableContentEditComponent } from './content.component';
-import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, SimpleChanges } from '@angular/core';
+import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, SimpleChanges, SimpleChange } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
 import { HttpModule } from '@angular/http';
 import { actionsMock } from '@mocks/actionsMock';
 import { elementsMock } from '@mocks/elementsMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { environment } from '@environments/environment';
 
 describe('ContentComponent', () => {
   let component: DraggableContentEditComponent;
   let fixture: ComponentFixture<DraggableContentEditComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         DraggableContentEditComponent 
@@ -43,6 +44,48 @@ describe('ContentComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should call ngOnInit', () => {
+    component.action = actionsMock[0];
+    component.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
+    component.action.hidden = true;
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    fixture.detectChanges();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  it('should call ngOnInit with state validated', () => {
+    component.action = actionsMock[0];
+    component.action.statusTypeId = environment.type_values.statusValidatedAction;
+    component.action.hidden = true;
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    fixture.detectChanges();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  it('should call ngOnChanges', () => {
+    component.actions = actionsMock;
+    component.actions[0].selected = true;
+    spyOn(component, 'ngOnChanges').and.callThrough();
+    component.ngOnChanges({
+      hiddenActionFilter: new SimpleChange(null, null, true)
+    });
+    fixture.detectChanges();
+    expect(component.ngOnChanges).toHaveBeenCalled();
+  });
+
+  it('should call ngOnChanges with value', () => {
+    component.actions = actionsMock;
+    component.actions[0].selected = true;
+    spyOn(component, 'ngOnChanges').and.callThrough();
+    component.ngOnChanges({
+      hiddenActionFilter: new SimpleChange(null, 'any', true)
+    });
+    fixture.detectChanges();
+    expect(component.ngOnChanges).toHaveBeenCalled();
   });
 
   it('should emit valueChangeStartDate', () => {

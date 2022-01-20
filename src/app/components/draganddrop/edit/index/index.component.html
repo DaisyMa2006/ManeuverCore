@@ -13,9 +13,9 @@
         </ul>
     </div>
 </div>
-<div class="row h-95">
+<div class="row h-95" >
     <div class="col-xl">
-        <div class="row panel-row f-11">
+        <div class="row panel-row f-11 mx-0">
             <div class="col-md-1">
                 <span><strong>Programada</strong></span><br>
             </div>
@@ -32,11 +32,11 @@
                 <span><strong>Agente</strong></span><br>
             </div>
             <div class="col-md-1-special"></div>
-            <div class="col-md-1-special">
-                <ejs-tooltip #tooltip content="Seleccionar acciones">
+            <div class="col-md-1-special" title="Seleccionar acciones">
+                <!-- <ejs-tooltip #tooltip content="Seleccionar acciones"> -->
                     <span class="fontSizeButton pointer" (click)="selectOrDeselectAllActions($event)" 
-                        [ngClass]="checkedAllActions ? 'fa color-purple fa-check-square-o' : 'fa color-purple fa-square-o'"></span>
-                </ejs-tooltip>
+                        [ngClass]="checkedAllActions ? 'sio-icon ico-checked color-purple' : 'sio-icon ico-check color-purple'"></span>
+                <!-- </ejs-tooltip> -->
             </div>
             <div class="col-md-1">
                 <span><strong>Instrucción</strong> </span><br>
@@ -48,17 +48,17 @@
                 <span><strong>Confirmación</strong> </span><br>
             </div>
         </div>
-        <div class="row scroll-actions p-relative"
+        <div class="row scroll-actions p-relative" 
             *ngIf="elements != undefined && elements != null && elements.length > 0 && allElements != undefined && allElements != null && allElements.length > 0">
             <div class="col"
                 [ngClass]="(isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((isEditing|| blockComponent || checkValidationTime)?'':'disabledAll'))">
                 <div cdkDropList #actionsedit="cdkDropList" [cdkDropListData]="actions"
-                    (cdkDropListDropped)="drop($event)">
+                    (cdkDropListDropped)="drop($event)" >
                     <div [ngClass]="{
                         'preautorizada': action.withPriorAuthorization === true, 
                         'selectionPositionAction': (action.selected && !action.deleted) === true, 'islocked-class': action.locked, 'isValidated-class': (action.statusTypeId == statusActionCompareStatus) }"
                         *ngFor="let action of actions; let i=index" cdkDragLockAxis="y" cdkDrag
-                        [cdkDragDisabled]="action.disabledAction">
+                        [cdkDragDisabled]="action.disabledAction" >
                         <draggable-content-edit id="{{i}}"
                             [detailedCausesActived]="detailedCausesActived" [detailedCauses]="detailedCauses"
                             [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [action]="action"
@@ -91,7 +91,7 @@
             </div>
         </div>
     </div>
-    <div class="overlapDivElements"
+    <div class="overlapDivElements" 
         *ngIf="openElements && (isCreatedStatus || typePanel == 'typicalsFlows' || isEditing)">
         <div class="card">
             <div class="card-body p-2" id="elementsBody"
@@ -109,7 +109,7 @@
                 </div>
                 <div class="row f-10 mb-2">
                     <div class="col-xl">
-                        <span class="sio-a-primary f-10" data-toggle="modal" data-target="#elementsModal">
+                        <span class="sio-a-primary f-10 pointer" (click)="showModalElementos()">
                             <img alt="Agregar elemento" [src]="'img/iconos/ic_plus.png' | assetUrl" />Agregar elemento
                         </span>
                     </div>
@@ -139,25 +139,10 @@
         </div>
     </div>
 </div>
-<div class="modal fade bd-example-modal-xl" id="elementsModal" tabindex="-1" role="dialog" data-backdrop="static"
-    data-keyboard="false" aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Agregar elementos</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row m-0 col-12">
-                    <elements [allElementsInDB]='allElements' [elementAsociated]='elements'
-                        (addingElements)='changeAditionalElements($event)'></elements>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<elements #modalElementos [allElementsInDB]='allElements' 
+        [elementAsociated]='elements'
+        (addingElements)='changeAditionalElements($event)'>
+</elements>
 
 <div class="modal" data-toggle="modal" id="verificationNoteModal" tabindex="-1"
     role="dialog" data-backdrop="static" data-keyboard="false" aria-hidden="true">

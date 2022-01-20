@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { TypicalComponent } from './typical.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -15,16 +15,19 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TypicalFlowService } from 'src/app/api/services/sio/typical-flow.service';
+import { ConsignamentsMocks } from '@utils/mocks/consignmentsMocks';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
+
 describe('TypicalComponent', () => {
   let component: TypicalComponent;
   let fixture: ComponentFixture<TypicalComponent>;
   let typicalsMock = new historicalsAndTypicalsMock();
   let elementsIndexDb = new elementsMockClass();
   let typicalFlowService: TypicalFlowService;
+  let consignamentsMocks = new ConsignamentsMocks();
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
         TypicalComponent,
@@ -54,7 +57,6 @@ describe('TypicalComponent', () => {
     component = fixture.componentInstance;
     component.element = {id: 'Aso2110'};
     typicalFlowService = TestBed.get(TypicalFlowService);
-    spyOn(typicalFlowService, 'typicalFlowGetByElementId').and.returnValue(Promise.resolve(typicalsMock.loadTypicalsMock().slice()));
     fixture.detectChanges();
   });
 
@@ -62,8 +64,16 @@ describe('TypicalComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should assign event', () => {
+    let event = {itemData: {consecutive: '1'}}
+    component.asignationEvent(event);
+    expect(component.consignmentId).toEqual(event.itemData.consecutive);
+  });
+
   it('show modal typicals', () => {
     $.fn.modal = () => {}
+    component.consignment = consignamentsMocks.loadConsignamentMock().slice();
+    spyOn(typicalFlowService, 'typicalFlowGetByElementId').and.returnValue(Promise.resolve(typicalsMock.loadTypicalsMock().slice()));
     component.show('Beq0376');
     expect(component.typicals).toBeDefined();
   });
@@ -87,5 +97,12 @@ describe('TypicalComponent', () => {
     component.elementsIndexDb = elementsIndexDb.loadElementsIndexDbMock();
     component.typicals = component.allElementsForConsecutive(typicalsMock.loadTypicalsMock());
     expect(component.typicals).toBe(consecutivesTypicals);
+  });
+
+  it('should set selected actions', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
+    component.grid.getSelectedRecords = () => { return [] }
+    component.rowSelectOrDeselect()
+    expect(component.selectedActions.length).toEqual(0);
   });
 });

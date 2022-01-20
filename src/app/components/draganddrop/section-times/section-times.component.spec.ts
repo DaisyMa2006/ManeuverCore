@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { SectionTimesComponent } from './section-times.component';
 import { FormBuilder } from '@angular/forms';
@@ -10,6 +10,7 @@ import { actionsMock } from '@mocks/actionsMock';
 import { environment } from 'src/environments/environment';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 declare var require: any;
 const $ = require('jquery');
@@ -19,14 +20,14 @@ describe('SectionTimesComponent', () => {
   let fixture: ComponentFixture<SectionTimesComponent>;
   let service: AuthenticationService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ SectionTimesComponent ],
       schemas: [
         NO_ERRORS_SCHEMA,
         CUSTOM_ELEMENTS_SCHEMA
       ],
-      imports:[RouterTestingModule.withRoutes([])],
+      imports: [NgbModule, RouterTestingModule.withRoutes([])],
       providers:[FormBuilder,DragManeuverServiceEvent,AuthenticationService,DatePipe,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},]
     })
@@ -135,24 +136,24 @@ describe('SectionTimesComponent', () => {
   });
 
   it('should test changeRealStartDateManeuver method', () => {
-    let event = '2020-12-30T19:55';
+    let event = new Date('2020-12-30T19:55');
     component.changeRealStartDateManeuver(event);
-    //expect(component.realStartDateManeuver).toEqual(event);
+    expect(component.realStartDateManeuver).toEqual(event);
   });
 
-  it('should test changeRealStartDateManeuver method', () => {
-    let event = '2020-12-30T19:55';
+  it('should test changeRealEndDateManeuver method', () => {
+    let event = new Date('2020-12-30T19:55');
     component.changeRealEndDateManeuver(event);
-    //expect(component.realEndDateManeuver).toEqual(event);
+    expect(component.realEndDateManeuver).toEqual(event);
   });
 
-  it('should test changeRealStartDateManeuver method', () => {
+  it('should test clearRealEndDate method', () => {
     component.realEndDateManeuverTemp = new Date('2020-12-30T19:55');
     component.clearRealEndDate();
     expect(component.realEndDateManeuver).toEqual(component.realEndDateManeuverTemp);
   });
 
-  it('should test changeRealStartDateManeuver method', () => {
+  it('should test clearRealStartDate method', () => {
     component.realStartDateManeuverTemp = new Date('2020-12-30T19:55');
     component.clearRealStartDate();
     expect(component.realStartDateManeuver).toEqual(component.realStartDateManeuverTemp);

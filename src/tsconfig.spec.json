@@ -12,7 +12,8 @@
   },
   "files": [
     "test.ts",
-    "polyfills.ts"
+    "polyfills.ts",
+    "../node_modules/@sio/utility-auth/index.ts"
   ],
   "include": [
     "**/*.spec.ts",

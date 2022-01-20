@@ -7,7 +7,7 @@
     padding-right: 0.5em;
 }
 
-.ponter{
+.pointer{
     cursor: pointer;
 }
 
@@ -71,4 +71,29 @@
     max-width: 100%;
     padding-right: 0px;
     padding-left: 15px;
+}
+
+.col-md-2-event-actions{
+    flex: 0 0 16.666667%;
+    max-width: 10.666667%;
+}
+
+.col-md-1-event-actions{
+    flex: 0 0 8.333333%;
+    max-width: 5.333333%;
+}
+
+.col-event-actions{
+    flex: 0 0 16.666667%;
+    max-width: 12.666667%;
+}
+
+/*desabilita secciones div*/
+.disable-div{
+    pointer-events: none;
+    opacity: 0.9; 
+}
+
+.hide-div{
+    visibility: hidden; 
 }

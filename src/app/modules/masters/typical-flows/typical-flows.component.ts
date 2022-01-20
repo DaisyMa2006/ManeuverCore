@@ -35,16 +35,16 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   };
 
   // Grid Elements
-  @ViewChild('gridElements', {static: false}) public gridElements: GridComponent;
+  @ViewChild('gridElements') public gridElements: GridComponent;
   public selectedEventsElements;
   public sortOptionsElements = { columns: [{ field: 'name', direction: 'Ascending' }] };
 
   // Grid Typicals Flows Types
-  @ViewChild('gridTypicalFlowTypes', {static: false}) public gridTypicalFlowTypes: GridComponent;
+  @ViewChild('gridTypicalFlowTypes') public gridTypicalFlowTypes: GridComponent;
   public selectedEventsTypicalFlowTypes;
   public sortOptionsTypicalFlowTypes = { columns: [{ field: 'order', direction: 'Ascending' }] };
 
-  @ViewChild("tooltip", {static: false}) public tooltip: TooltipComponent;
+  @ViewChild("tooltip") public tooltip: TooltipComponent;
   validated: any[];
 
   constructor(private typeValuesService: TypeValuesService,
@@ -65,14 +65,14 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-      this.validated = this.auth.objectPermissions();
+    this.validated = this.auth.objectPermissions();
   }
 
   ngAfterViewInit() {
     this.getElementsTypicalFlow();
   }
 
-  rowSelectedElements(args: RowSelectEventArgs) {
+  rowSelectedElements() {
     this.selectedEventsElements = this.gridElements.getSelectedRecords();
     this.refreshGridTypicalTypes();
   }
@@ -99,7 +99,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
   refreshGridTypicalTypes() {
     this.typicalFlowsByElement = [];
-    if(!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) {this.gridTypicalFlowTypes.refresh()}
+    if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
     // Get Actual Typicals of Element Selected
     this.typicalFlowService.getTypicalFlowByElementId(this.selectedEventsElements[0].id)
       .then((data) => {
@@ -134,7 +134,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
           this.typicalFlowsByElement.push(typicalFlowElement);
         });
-        if(!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) {this.gridTypicalFlowTypes.refresh()}
+        if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -145,6 +145,8 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
    * muestra tooltip segun tipo de elemento in grid
    * @param args obtiene evento mouseover in grid
    */
+
+  /* istanbul ignore next */
   mouseover(args) {
     if (args.target.classList.contains('icono-in-grid')) {
       let tooltipString = args.target.innerHTML.split('-');
@@ -190,11 +192,16 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
     this.typicalFlowService.saveTypicalFlow(this.typicalFlowSave)
       .then((flow) => {
-        this.router.navigate(['/maneuvers-edit/typicalsFlows/' + data.typicalFlowTypeId + '/' + flow.id + '/' + data.elementId]);
+        this.redirectLink(data, flow);
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  /* istanbul ignore next */
+  redirectLink(data, flow) {
+    this.router.navigate(['/maniobras/typicalsFlows/' + data.typicalFlowTypeId + '/' + flow.id + '/' + data.elementId]);
   }
 
   userMessages(type, message) {

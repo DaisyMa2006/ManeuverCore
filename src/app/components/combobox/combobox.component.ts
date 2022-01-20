@@ -15,7 +15,7 @@ import { ComboBox } from "@syncfusion/ej2-dropdowns";
 })
 
 export class ComboboxComponent implements OnInit {
-  @ViewChild("combobox", {static: false}) combobox: ComboBox;
+  @ViewChild("combobox") combobox: ComboBox;
   writeValue(value: any) { }
   propagateChange = (_: any) => { };
 
