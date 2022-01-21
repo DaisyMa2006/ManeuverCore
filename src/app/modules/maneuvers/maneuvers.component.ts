@@ -1428,26 +1428,45 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
     let flows = consignment.flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
     if (flows.length > 0) {
-      let flowsOrder = this.utilsSecuences.orderArray(flows);
-      flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
       this.loadingScreenService.startLoading();
-      let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
-      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder, this.date)
-        .then(() => {
-          this.loadingScreenService.stopLoading();
-          const successalert = new SioAlertModel(
-            {
-              type: "success",
-              text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
-            }
-          );
-          this.sioAlertService.alert(successalert);
-        })
-        .catch((error) => {
-          this.loadingScreenService.stopLoading();
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      if(flagAuthorization != environment.flagsAuthorization.preAuthorizationNeither) {
+        const updatedData = new OperativeImpactLevelModel();
+        updatedData.consignmentId = consignment.id;
+        updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
+        updatedData.preAuthorization = !consignment.consignmentImpact.preAuthorization;
+        this.updateFieldsOfConsignmentImpact(updatedData). then(() => {
+          if(!updatedData.preAuthorization) {
+            let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
+            this.preauthorizationFlows(flows, isPreAuthorization);
+          }else {
+            this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
+            this.loadingScreenService.stopLoading();
+          }
         });
+      }else {
+        this.preauthorizationFlows(flows, true);
+      }
     }
+  }
+
+  preauthorizationFlows(flows, isPreAuthorization) {
+    let flowsOrder = this.utilsSecuences.orderArray(flows);
+    flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
+    this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder, this.date)
+      .then(() => {
+        this.loadingScreenService.stopLoading();
+        const successalert = new SioAlertModel(
+          {
+            type: "success",
+            text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
+          }
+        );
+        this.sioAlertService.alert(successalert);
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
   }
 
   changeLevelImpactEvent(data: any) {
