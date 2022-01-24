@@ -117,3 +117,7 @@
 .pointer{
   cursor: pointer;
 }
+
+.sio-icon-opacity{
+  opacity: 0.5;
+}

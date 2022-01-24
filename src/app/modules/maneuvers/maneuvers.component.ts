@@ -1436,7 +1436,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.preAuthorization = !consignment.consignmentImpact.preAuthorization;
         this.updateFieldsOfConsignmentImpact(updatedData). then(() => {
           if(!updatedData.preAuthorization) {
-            let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
+            let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAllInfo;
             this.preauthorizationFlows(flows, isPreAuthorization);
           }else {
             this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
