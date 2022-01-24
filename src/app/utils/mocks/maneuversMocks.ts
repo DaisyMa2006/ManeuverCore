@@ -289,7 +289,8 @@ const dataConsignamentMock: Array<any> = [
          "date": "0001-01-01T00:00:00",
          "operativeImpact": false,
          "operativeImpactManually": false,
-         "recele": false
+         "recele": false,
+         "preAuthorization": true
       },
       "flowConsignmentGroup": {
          "id": "00000000-0000-0000-0000-000000000000",
