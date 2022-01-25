@@ -95,7 +95,7 @@ export class EventsManeuversComponent implements OnInit {
   causeTypes: string;
   eventTypes: string;
   eventDescription: string;
-  user: object;
+  user: any;
   public dateNow = this.utils.convertDateWithHours(new Date());
   private eventId: string;
   /**
@@ -912,7 +912,34 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedEdit(arrayActions: Array<ActionsTemporaryModel>) {
-    arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+    this.loadingScreenService.startLoading();
+    this.actionsTemporaryService.getActionById(arrayActions[0].id).subscribe(action => 
+      {
+        this.loadingScreenService.stopLoading();
+        if(!isNullOrUndefined(action.userEditing)){
+          if(action.userEditing == this.user.name){
+            arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+          }else{
+            const alertModel = new SioAlertModel(
+              {
+                type: "question",
+                text: "Acción editada por "+ action.userEditing +" ¿Desea editarla de todas formas?" ,
+                showConfirmButton: true
+              });
+            this.sioAlertService.alert(alertModel).then(result => {
+              if (result.value) {
+                this.editionOfUser(arrayActions);
+              }
+            });
+          }
+        }else{
+          this.editionOfUser(arrayActions);
+        }
+      },
+      getActionError =>{
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
+        setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+      })
   }
 
   clickedDelete(dataActions, data) {
@@ -934,10 +961,10 @@ export class EventsManeuversComponent implements OnInit {
               this.addNewActionsInEventSelected(data);
           }
           else { this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.'); }
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
         }, deteleteError => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
         })
       }
     });
@@ -950,6 +977,19 @@ export class EventsManeuversComponent implements OnInit {
       this.saveActionsService(actionsData);
     else 
       this.editActionsService(actionsData);
+  }
+
+  editionOfUser(arrayActions){
+    this.loadingScreenService.startLoading();
+    arrayActions[0].userEditing = arrayActions[1].userEditing =  this.user.name;
+    this.actionsTemporaryService.editActionTemporary(arrayActions).subscribe(() => {
+      arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+    },
+    editionUserError =>{
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(editionUserError));
+      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+    })
   }
 
   saveActionsService(actionsData){
@@ -973,20 +1013,33 @@ export class EventsManeuversComponent implements OnInit {
   editActionsService(actionsData) {
     this.loadingScreenService.startLoading();
     if (this.validateFormBeforeSave(actionsData)) {
-      this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
-        if (resp) {
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-          this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
-          if(this.saveActionsDefault){
-            actionsData.forEach(action => { action.modeEdition = false; });
-            this.saveActionsDefault = false;
+      this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => 
+        {
+          action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
+          if(action.userEditing == this.user.name){
+            this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
+              if (resp) {
+                setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+                this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
+                if(this.saveActionsDefault){
+                  actionsData.forEach(action => { action.modeEdition = false; });
+                  this.saveActionsDefault = false;
+                }
+                this.loadingScreenService.stopLoading();
+              }
+            },
+            error => {
+              this.loadingScreenService.stopLoading();
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            })
+          }else{
+            this.generateMessageSioNotification('info', '', 'No es posible editar la acción, el usuario '+ action.userEditing +' se encuentra en modo edición.', true, true, false);
           }
-        }
-      },
-      error => {
-        this.loadingScreenService.stopLoading();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      })
+        },
+        getActionError =>{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+        })
     } else { this.loadingScreenService.stopLoading(); }
   }
 
