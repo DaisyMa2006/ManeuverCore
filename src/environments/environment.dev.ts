@@ -533,6 +533,7 @@ export const environment = {
 
   defaultCauseConsingment: 'F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3',
   defaultCauseAffectation: 'EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E',
+  defaultCauseAffectationId: 'Cau0163',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
