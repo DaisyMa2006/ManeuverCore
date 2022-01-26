@@ -664,7 +664,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.ScheduledEndDate = this.data[index].affectations[indexAfect].scheduledEndDate;
     this.affectations.RealEndDate = this.data[index].affectations[indexAfect].realEndDate;
     this.affectations.RealStartDate = this.realStartDateElementValue;
-    this.affectations.CauseRealStartDateChangeId = isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealStartDateChangeId) ? environment.defaultCauseConsingment : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
+    this.affectations.CauseRealStartDateChangeId = isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealStartDateChangeId) ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
@@ -738,7 +738,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.RealEndDate = this.realEndDateElementValue;
     this.affectations.RealStartDate = this.data[index].affectations[indexAfect].realStartDate;
     this.affectations.ScheduledEndDate = this.data[index].affectations[indexAfect].scheduledEndDate;
-    this.affectations.CauseRealEndDateChangeId = isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealEndDateChangeId) ? environment.defaultCauseConsingment : this.data[index].affectations[indexAfect].causeRealEndDateChangeId;
+    this.affectations.CauseRealEndDateChangeId = isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealEndDateChangeId) ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealEndDateChangeId;
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
