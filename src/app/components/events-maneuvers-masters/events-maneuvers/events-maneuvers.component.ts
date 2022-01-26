@@ -1092,6 +1092,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   instructionTimeChecked(data: ActionsTemporaryModel, clickedInstruction: boolean) {
+    this.saveActionsDefault = false;
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
     if (!isNullOrUndefined(data.instructionTime)) {
@@ -1107,6 +1108,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   ocurrenceTimeChecked(data: ActionsTemporaryModel, clickedOcurrence: boolean) {
+    this.saveActionsDefault = false;
     data.occurrenceTime = data.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.occurrenceTime);
     data.occurrenceTime = this.utils.convertDateFormatServer(data.occurrenceTime);
     data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.occurrenceTime : this.utils.convertDateFormatServer(data.instructionTime);
@@ -1127,6 +1129,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   confirmationTimeChecked(data: ActionsTemporaryModel, clickedConfirmation: boolean) {
+    this.saveActionsDefault = false;
     data.confirmationTime = data.confirmationTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.confirmationTime);
     data.confirmationTime = data.confirmationTime == null ? this.utils.convertDateFormatServer(data.confirmationTime) : data.confirmationTime;
     data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.confirmationTime : data.instructionTime;
