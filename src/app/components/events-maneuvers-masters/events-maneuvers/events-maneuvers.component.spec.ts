@@ -728,7 +728,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedSave error', () => {
-    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 500 }))
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 400 }))
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
@@ -760,20 +760,21 @@ describe('Test in EventsManeuversComponent: ', () => {
     spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(of());
     component.user = {name: 'SIO_PRUEBAS'};
     let data = actionsTemporaryValidated.slice();
-    component.editionOfUser(data);
+    component.editionOfUser(data, component.user.name, true);
     expect(data[0].modeEdition).toBeTrue();
   })
 
   it('editionOfUser error', () => {
-    spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(throwError({ status: 500 }));
+    spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(throwError({ status: 400 }));
     component.user = {name: 'SIO_PRUEBAS'};
     let data = actionsTemporaryValidated.slice();
     data[0].modeEdition = false;
-    component.editionOfUser(data);
+    component.editionOfUser(data, component.user.name, false);
     expect(data[0].modeEdition).toBeFalse();
   })
 
   it('clickedCancel', () => {
+    component.editionOfUser = () => {};
     component.clickedCancel(actionsTemporaryValidated);
     expect(actionsTemporaryValidated[0].modeEdition).toBeFalse();
   })
