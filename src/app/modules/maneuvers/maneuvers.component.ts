@@ -1438,8 +1438,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           if(!updatedData.preAuthorization) {
             let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAllInfo;
             this.preauthorizationFlows(flows, isPreAuthorization);
-          }else {
-            this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
+          }
+          else {
             this.loadingScreenService.stopLoading();
           }
         });
@@ -1458,7 +1458,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         const successalert = new SioAlertModel(
           {
             type: "success",
-            text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
+            text: isPreAuthorization ? 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.' : 
+                  'Las acciones de los flujos de maniobra ya no se encuentran pre autorizadas.'
           }
         );
         this.sioAlertService.alert(successalert);
