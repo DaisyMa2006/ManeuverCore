@@ -11,4 +11,5 @@ export class OperativeImpactLevelModel extends Deserializable {
     suspencion: boolean;
     npc: boolean;
     dna: boolean;
+    preAuthorization: boolean;
 }
