@@ -360,6 +360,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
     flow.userEditing = flowToClone.userEditing;
     flow.description = flowToClone.description;
     flow.eventId = flowToClone.eventId;
+    flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     flowToClone.actions.forEach(action => {
       const actionsParams = new CreateActionsParams();
       actionsParams.elementId = action.elementId;
