@@ -360,7 +360,6 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
             let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAllInfo;
             this.preauthorizationFlows(flows, isPreAuthorization);
           }else {
-            this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
             this.loadingScreenService.stopLoading();
           }
         });
@@ -379,7 +378,8 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
         const successalert = new SioAlertModel(
           {
             type: "success",
-            text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
+            text: isPreAuthorization ? 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.' : 
+                  'Las acciones de los flujos de maniobra ya no se encuentran pre autorizadas.'
           }
         );
         this.sioAlertService.alert(successalert);
