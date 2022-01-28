@@ -976,19 +976,19 @@ export class EventsManeuversComponent implements OnInit {
     if (actionsData[0].isNew) 
       this.saveActionsService(actionsData);
     else 
-      this.editActionsService(actionsData);
+      this.editActionsService(actionsData,actionsData);
   }
 
   editionOfUser(arrayActions, user, edition: boolean){
     this.loadingScreenService.startLoading();
     arrayActions[0].userEditing = arrayActions[1].userEditing =  user;
-    this.actionsTemporaryService.editActionTemporary(arrayActions).subscribe(() => {
+    this.actionsTemporaryService.editUserInActionTemporary(arrayActions).subscribe(() => {
       arrayActions[0].modeEdition = arrayActions[1].modeEdition = edition;
-      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+      this.loadingScreenService.stopLoading();
     },
     editionUserError =>{
       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(editionUserError));
-      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+      this.loadingScreenService.stopLoading();
     })
   }
 
@@ -1004,19 +1004,20 @@ export class EventsManeuversComponent implements OnInit {
         }
       },
         error => {
-          this.loadingScreenService.stopLoading();
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          this.loadingScreenService.stopLoading();
         })
       } else { this.loadingScreenService.stopLoading(); }
   }
 
-  editActionsService(actionsData) {
+  editActionsService(actionsData, actionsArray) {
     this.loadingScreenService.startLoading();
     if (this.validateFormBeforeSave(actionsData)) {
       this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => 
         {
           action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
           if(action.userEditing == this.user.name){
+            this.setCheckTimeClickedSave(actionsData);
             if(this.saveActionsDefault){actionsData[0].userEditing = actionsData[1].userEditing = null};
             this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
               if (resp) {
@@ -1026,7 +1027,6 @@ export class EventsManeuversComponent implements OnInit {
                   actionsData[0].modeEdition = actionsData[1].modeEdition = false;
                   this.saveActionsDefault = false;
                 }
-                this.loadingScreenService.stopLoading();
               }
             },
             error => {
@@ -1035,13 +1035,13 @@ export class EventsManeuversComponent implements OnInit {
             })
           }else{
             this.generateMessageSioNotification('info', '', 'No es posible guardar. La acción esta siendo editada por el usuario '+ action.userEditing, true, true, false);
-            actionsData[0].modeEdition = actionsData[1].modeEdition = false;
+            actionsArray.forEach(action => { action.modeEdition = false; });
             this.loadingScreenService.stopLoading();
           }
         },
         getActionError =>{
+          this.loadingScreenService.stopLoading();
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
         })
     } else { this.loadingScreenService.stopLoading(); }
   }
@@ -1133,22 +1133,15 @@ export class EventsManeuversComponent implements OnInit {
   }
   onChangeInstructionTime(event, data: ActionsTemporaryModel) {
     data.instructionTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
-    if (!isNullOrUndefined(data.instructionTime))
-      this.instructionTimeChecked(data, false);
   }
   onChangeOcurrenceTime(event, data: ActionsTemporaryModel) {
     data.occurrenceTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
-    if (!isNullOrUndefined(data.occurrenceTime))
-      this.ocurrenceTimeChecked(data, false);
-
   }
   onChangeConfirmationTime(event, data: ActionsTemporaryModel) {
     data.confirmationTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
-    if (!isNullOrUndefined(data.confirmationTime))
-      this.confirmationTimeChecked(data, false);
   }
 
-  instructionTimeChecked(data: ActionsTemporaryModel, clickedInstruction: boolean) {
+  instructionTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedInstruction: boolean) {
     this.saveActionsDefault = false;
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
@@ -1157,14 +1150,13 @@ export class EventsManeuversComponent implements OnInit {
         this.generateMessageSioNotification('error', '', 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
         if (clickedInstruction && !data.isNew){
-          data.instructionTimeChecked = true;
-          this.editActionsService([data]);
+          this.editActionsService([data], actionsArray);
         }
       }
     }
   }
 
-  ocurrenceTimeChecked(data: ActionsTemporaryModel, clickedOcurrence: boolean) {
+  ocurrenceTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedOcurrence: boolean) {
     this.saveActionsDefault = false;
     data.occurrenceTime = data.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.occurrenceTime);
     data.occurrenceTime = this.utils.convertDateFormatServer(data.occurrenceTime);
@@ -1172,9 +1164,7 @@ export class EventsManeuversComponent implements OnInit {
     if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
         if(clickedOcurrence && !data.isNew){
-          data.occurrenceTimeChecked = true;
-          data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
-          this.editActionsService([data]);
+          this.editActionsService([data], actionsArray);
         }
       } else {
         this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
@@ -1182,23 +1172,18 @@ export class EventsManeuversComponent implements OnInit {
     } else {
       this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.', true, true, false);
     }
-
   }
 
-  confirmationTimeChecked(data: ActionsTemporaryModel, clickedConfirmation: boolean) {
+  confirmationTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedConfirmation: boolean) {
     this.saveActionsDefault = false;
     data.confirmationTime = data.confirmationTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.confirmationTime);
     data.confirmationTime = data.confirmationTime == null ? this.utils.convertDateFormatServer(data.confirmationTime) : data.confirmationTime;
     data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.confirmationTime : data.instructionTime;
     data.occurrenceTime = isNullOrUndefined(data.occurrenceTime) ? data.confirmationTime : data.occurrenceTime;
-
     if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
         if (clickedConfirmation && !data.isNew){
-          data.confirmationTimeChecked = true;
-          data.occurrenceTimeChecked = data.occurrenceTime != null ? true : data.occurrenceTimeChecked;
-          data.instructionTimeChecked = data.instructionTime != null ? true : data.instructionTimeChecked;
-          this.editActionsService([data]);
+          this.editActionsService([data], actionsArray);
         }
       } else {
         this.generateMessageSioNotification('error', '', 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
@@ -1211,6 +1196,7 @@ export class EventsManeuversComponent implements OnInit {
   onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].dna = arrayActions[1].dna = Number.parseFloat(event.value).toFixed(2);
   }
+  
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].description = arrayActions[1].description = event.value;
   }

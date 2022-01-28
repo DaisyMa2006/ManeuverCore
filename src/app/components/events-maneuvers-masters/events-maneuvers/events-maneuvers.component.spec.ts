@@ -757,7 +757,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('editionOfUser', () => {
-    spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(of());
+    spyOn(actionsTemporaryService, 'editUserInActionTemporary').and.returnValue(of());
     component.user = {name: 'SIO_PRUEBAS'};
     let data = actionsTemporaryValidated.slice();
     component.editionOfUser(data, component.user.name, true);
@@ -765,7 +765,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('editionOfUser error', () => {
-    spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(throwError({ status: 400 }));
+    spyOn(actionsTemporaryService, 'editUserInActionTemporary').and.returnValue(throwError({ status: 400 }));
     component.user = {name: 'SIO_PRUEBAS'};
     let data = actionsTemporaryValidated.slice();
     data[0].modeEdition = false;
@@ -812,19 +812,40 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
     component.onChangeInstructionTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeOcurrenceTime', () => {
     const date = moment().toDate();
     component.onChangeOcurrenceTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeConfirmationTime', () => {
     const date = moment().toDate();
     component.onChangeConfirmationTime(date, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('instructionTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].instructionTime = moment().toDate();
+    component.instructionTimeChecked(data, data[0], true);
+    expect(data[0].instructionTimeChecked).toBeTrue();
+  })
+
+  it('ocurrenceTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].occurrenceTime = moment().toDate();
+    component.ocurrenceTimeChecked(data, data[0], true);
+    expect(data[0].occurrenceTimeChecked).toBeTrue();
+  })
+
+  it('confirmationTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].confirmationTime = moment().toDate();
+    component.confirmationTimeChecked(data, data[0], true);
+    expect(data[0].confirmationTimeChecked).toBeTrue();
   })
 
   it('onChangePriorAuthorization', () => {
