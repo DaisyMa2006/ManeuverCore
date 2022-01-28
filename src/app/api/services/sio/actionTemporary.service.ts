@@ -15,6 +15,9 @@ export class ActionsTemporaryService {
   editActionTemporary(actions): Observable<any> {
     return this.httpClient.post('actionsTemporary/EditActionTemporary', actions);
   }
+  editUserInActionTemporary(actions): Observable<any> {
+    return this.httpClient.post('actionsTemporary/EditUserInActionTemporary', actions);
+  }
   deleteActionTemporary(actionsId): Observable<any> {
     return this.httpClient.post('actionsTemporary/DeleteActionTemporary', actionsId);
   }
