@@ -912,34 +912,39 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedEdit(arrayActions: Array<ActionsTemporaryModel>) {
-    this.loadingScreenService.startLoading();
-    this.actionsTemporaryService.getActionById(arrayActions[0].id).subscribe(action => 
-      {
-        this.loadingScreenService.stopLoading();
-        if(!isNullOrUndefined(action.userEditing)){
-          if(action.userEditing == this.user.name){
-            arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
-          }else{
-            const alertModel = new SioAlertModel(
-              {
-                type: "question",
-                text: "Acción editada por "+ action.userEditing +" ¿Desea editarla de todas formas?" ,
-                showConfirmButton: true
+    if(!arrayActions[0].isNew){
+      this.loadingScreenService.startLoading();
+      this.actionsTemporaryService.getActionById(arrayActions[0].id).subscribe(action => 
+        {
+          this.loadingScreenService.stopLoading();
+          if(!isNullOrUndefined(action.userEditing)){
+            if(action.userEditing == this.user.name){
+              arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+            }else{
+              const alertModel = new SioAlertModel(
+                {
+                  type: "question",
+                  text: "Acción editada por "+ action.userEditing +" ¿Desea editarla de todas formas?" ,
+                  showConfirmButton: true
+                });
+              this.sioAlertService.alert(alertModel).then(result => {
+                if (result.value) {
+                  this.editionOfUser(arrayActions, this.user.name, true);
+                }
               });
-            this.sioAlertService.alert(alertModel).then(result => {
-              if (result.value) {
-                this.editionOfUser(arrayActions, this.user.name, true);
-              }
-            });
+            }
+          }else{
+            this.editionOfUser(arrayActions, this.user.name, true);
           }
-        }else{
-          this.editionOfUser(arrayActions, this.user.name, true);
-        }
-      },
-      getActionError =>{
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
-        setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-      })
+        },
+        getActionError =>{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+        })
+    }else{
+      arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+    }
+
   }
 
   clickedDelete(dataActions, data) {
@@ -1108,7 +1113,8 @@ export class EventsManeuversComponent implements OnInit {
 
   clickedCancel(arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].modeEdition = arrayActions[1].modeEdition = false;
-    this.editionOfUser(arrayActions, null, false);
+    if(!arrayActions[0].isNew)
+      this.editionOfUser(arrayActions, null, false);
   }
   //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
@@ -1142,7 +1148,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   instructionTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedInstruction: boolean) {
-    this.saveActionsDefault = false;
+    this.changeErrorTime = this.saveActionsDefault = false;
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
     if (!isNullOrUndefined(data.instructionTime)) {
@@ -1157,7 +1163,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   ocurrenceTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedOcurrence: boolean) {
-    this.saveActionsDefault = false;
+    this.changeErrorTime = this.saveActionsDefault = false;
     data.occurrenceTime = data.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.occurrenceTime);
     data.occurrenceTime = this.utils.convertDateFormatServer(data.occurrenceTime);
     data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.occurrenceTime : this.utils.convertDateFormatServer(data.instructionTime);
@@ -1175,7 +1181,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   confirmationTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedConfirmation: boolean) {
-    this.saveActionsDefault = false;
+    this.changeErrorTime = this.saveActionsDefault = false;
     data.confirmationTime = data.confirmationTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.confirmationTime);
     data.confirmationTime = data.confirmationTime == null ? this.utils.convertDateFormatServer(data.confirmationTime) : data.confirmationTime;
     data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.confirmationTime : data.instructionTime;
