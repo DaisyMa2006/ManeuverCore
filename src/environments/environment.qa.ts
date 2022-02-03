@@ -809,7 +809,9 @@ export const environment = {
 
   flagsAuthorization: {
     preAuthorizationAll: 'Todas',
+    preAuthorizationAllInfo: 'Todas Informadas',
     preAuthorizationSome: 'Algunas',
+    preAuthorizationSomeInfo: 'Algunas Informadas',
     preAuthorizationNeither: 'Ninguna'
   },
 

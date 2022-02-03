@@ -348,27 +348,58 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
 
   preAuthorizationFlowsByConsigment(consignment, flagAuthorization) {
     let flows = consignment.flows.filter(flow => flow.flowStatusId == environment.approved || flow.flowStatusId == environment.inaction);
-    if(flows.length > 0) {
-      let flowsOrder = this.utilsSecuences.orderArray(flows);
-      flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
+    if (flows.length > 0) {
       this.loadingScreenService.startLoading();
-      let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAll;
-      this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder, this.dateRealTime)
-        .then(() => {
-          this.loadingScreenService.stopLoading();
-          const successalert = new SioAlertModel(
-            {
-              type: "success",
-              text: 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.'
-            }
-          );
-          this.sioAlertService.alert(successalert);
-        })
-        .catch((error) => {
-          this.loadingScreenService.stopLoading();
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      if(flagAuthorization != environment.flagsAuthorization.preAuthorizationNeither) {
+        const updatedData = new OperativeImpactLevelModel();
+        updatedData.consignmentId = consignment.id;
+        updatedData.date = updatedData.date = moment(this.dateRealTime).format('YYYY-MM-DD');
+        updatedData.preAuthorization = !consignment.consignmentImpact.preAuthorization;
+        this.updateFieldsOfConsignmentImpact(updatedData). then(() => {
+          if(!updatedData.preAuthorization) {
+            let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAllInfo;
+            this.preauthorizationFlows(flows, isPreAuthorization);
+          }else {
+            this.loadingScreenService.stopLoading();
+          }
         });
+      }else {
+        this.preauthorizationFlows(flows, true);
+      }
     }
+  }
+
+  preauthorizationFlows(flows, isPreAuthorization) {
+    let flowsOrder = this.utilsSecuences.orderArray(flows);
+    flowsOrder = flowsOrder.map(flowOrder => flowOrder.flowId);
+    this.flowService.updatePreauthorizationByAction(isPreAuthorization, flowsOrder, this.dateRealTime)
+      .then(() => {
+        this.loadingScreenService.stopLoading();
+        const successalert = new SioAlertModel(
+          {
+            type: "success",
+            text: isPreAuthorization ? 'Las acciones de los flujos de maniobra han sido pre autorizadas con exito.' : 
+                  'Las acciones de los flujos de maniobra ya no se encuentran pre autorizadas.'
+          }
+        );
+        this.sioAlertService.alert(successalert);
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+  updateFieldsOfConsignmentImpact(updatedData) {
+    return new Promise((resolve) => {
+      this.maneuversService.updateFlags(updatedData).subscribe(() => {
+        resolve(true);
+      },
+      () => {
+        this.sioAlert.userMessages('error', "Se ha producido un error al actualizar la consignación " + updatedData.consignmentId);
+        this.loadingScreenService.stopLoading();
+      });
+    });
   }
 
   changeLevelImpactEvent(data: any, dataGrid: any, calendarDate) {

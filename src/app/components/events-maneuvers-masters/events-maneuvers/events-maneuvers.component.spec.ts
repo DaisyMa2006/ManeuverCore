@@ -728,7 +728,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedSave error', () => {
-    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 500 }))
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 400 }))
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
@@ -738,6 +738,9 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('clickedSave in case update actions', () => {
     spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(of(true));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
+    component.user = {name: 'SIO_PRUEBAS'};
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = false;
     data[1].isNew = false;
@@ -746,11 +749,32 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedEdit', () => {
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    component.user = {name: 'SIO_PRUEBAS'};
     component.clickedEdit(actionsTemporaryValidated);
     expect(actionsTemporaryValidated[0].modeEdition).toBeTrue();
   })
 
+  it('editionOfUser', () => {
+    spyOn(actionsTemporaryService, 'editUserInActionTemporary').and.returnValue(of());
+    component.user = {name: 'SIO_PRUEBAS'};
+    let data = actionsTemporaryValidated.slice();
+    component.editionOfUser(data, component.user.name, true);
+    expect(data[0].modeEdition).toBeTrue();
+  })
+
+  it('editionOfUser error', () => {
+    spyOn(actionsTemporaryService, 'editUserInActionTemporary').and.returnValue(throwError({ status: 400 }));
+    component.user = {name: 'SIO_PRUEBAS'};
+    let data = actionsTemporaryValidated.slice();
+    data[0].modeEdition = false;
+    component.editionOfUser(data, component.user.name, false);
+    expect(data[0].modeEdition).toBeFalse();
+  })
+
   it('clickedCancel', () => {
+    component.editionOfUser = () => {};
     component.clickedCancel(actionsTemporaryValidated);
     expect(actionsTemporaryValidated[0].modeEdition).toBeFalse();
   })
@@ -788,19 +812,40 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
     component.onChangeInstructionTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeOcurrenceTime', () => {
     const date = moment().toDate();
     component.onChangeOcurrenceTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeConfirmationTime', () => {
     const date = moment().toDate();
     component.onChangeConfirmationTime(date, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('instructionTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].instructionTime = moment().toDate();
+    component.instructionTimeChecked(data, data[0], true);
+    expect(data[0].instructionTimeChecked).toBeTrue();
+  })
+
+  it('ocurrenceTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].occurrenceTime = moment().toDate();
+    component.ocurrenceTimeChecked(data, data[0], true);
+    expect(data[0].occurrenceTimeChecked).toBeTrue();
+  })
+
+  it('confirmationTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].confirmationTime = moment().toDate();
+    component.confirmationTimeChecked(data, data[0], true);
+    expect(data[0].confirmationTimeChecked).toBeTrue();
   })
 
   it('onChangePriorAuthorization', () => {

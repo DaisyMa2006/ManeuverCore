@@ -150,22 +150,13 @@ describe('TypicalFlowsComponent', () => {
   });
 
   it('shpuld test deleteAllTypicalsFlowByElementId method when service return for the catch', () => {
-    spyOn(typicalFlowService, 'deleteAllTypicalsFlowByElementId').and.returnValue(Promise.reject({status: 500}));
+    spyOn(typicalFlowService, 'deleteAllTypicalsFlowByElementId').and.returnValue(Promise.reject({status: 400}));
     component.deleteAllTypicalsFlowByElementId('');
     expect(typicalFlowService.deleteAllTypicalsFlowByElementId).toHaveBeenCalled();
   });
 
-  //describe('When getElementsTypicalFlow() is called', () => {
-    it('should handle error', () => {
-      //Método Espía spyOn
-      spyOn(component.typicalFlowService, 'getElementsTypicalFlow').and.returnValue(Promise.reject(throwError({ error: 'error' }))); //throwError: Con error
-      component.getElementsTypicalFlow();
-      expect(component.elements).toBeTruthy();//Esperamos que sea verdadero
-    });
-
-    it('should elements is not null', () => {
-      component.getElementsTypicalFlow();
-      expect(component).toBeTruthy();
-    });
-  //});
+  it('should elements is not null', () => {
+    component.getElementsTypicalFlow();
+    expect(component).toBeTruthy();
+  });
 });
