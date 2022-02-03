@@ -2401,3 +2401,30 @@ const dataConsignacionValidate = {
      "flagEndColorId": "blue"
    }
  }
+
+ export const editManeuverModeListener ={
+  "flow":{
+    "flowId": "f93e728c-c2fa-49db-7651-08d7d28299f7",
+    "consignmentId":"C0107138",
+    "flowStatusId": "82dd8017-f5cf-44da-af5a-bf5ea3a1decf",
+    "flowStatusName": "En Ejecución",
+    "startDate": "2020-03-28T00:00:00",
+    "endDate": "2020-03-28T00:00:00",
+    "realStartDate": null,
+    "realEndDate": null,
+    "consecutive": "M0001610",
+    "description": null,
+    "statusType": {
+      "id": "82dd8017-f5cf-44da-af5a-bf5ea3a1decf",
+      "type": null,
+      "typeId": "b012c9bc-7953-4115-b1a9-d4840e751c10",
+      "value": "En Ejecución",
+      "description": "En Ejecución",
+      "order": 3,
+      "disabled": false
+    },
+    "statusTypeId": "82dd8017-f5cf-44da-af5a-bf5ea3a1decf",
+    "classColor": "maneuver-late"
+  },
+  "message": "flujo actualizado desde actions/updateFields"
+ }
