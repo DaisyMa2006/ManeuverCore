@@ -310,6 +310,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.signalRService.broadCastListener("ServerTime", this.callManeuverSecuence, this);
 
     this.signalrRecelePI.broadCastListener("piComparedRecommendations", this.recomendationsPiModeListener, this);
+    // para actualizar estados de maniobras producto de un cambio en las acciones (registro de tiempo)
+    this.signalRService.broadCastListener("DashboardFlow", this.editManeuverModeListener, this);
 
     if (this.route.snapshot.queryParams['updateSuccess']) {
       let message = 'Plantilla actualizada con éxito';
@@ -540,11 +542,27 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
+  editManeuverModeListener(flowEdited){
+    let consigmenteindex = this.data.findIndex(itemConsigment => itemConsigment.id == flowEdited.flow.consignmentId);
+    if(consigmenteindex != -1){
+      let flowIndex = this.data[consigmenteindex].flows.findIndex(flowItem => flowItem.consecutive == flowEdited.flow.consecutive);
+
+      if(flowIndex != -1 && flowEdited.flow.statusTypeId != this.data[consigmenteindex].flows[flowIndex].flowStatusId){       
+        this.data[consigmenteindex].flows[flowIndex].flowStatusName = flowEdited.flow.statusType.description;
+        this.data[consigmenteindex].flows[flowIndex].flowStatusId = flowEdited.flow.statusTypeId;
+        this.data[consigmenteindex].flows[flowIndex].statusType = flowEdited.flow.statusType;        
+        this.utilsSecuences.maneuverSecuence(this.data);
+        this.data = [...this.data];
+      }   
+    } 
+  }
+
   callManeuverSecuence(timeSecuence: any) {
     const seconds = new Date(timeSecuence).getSeconds();
     const minutes = new Date(timeSecuence).getMinutes();
     if (seconds === 0) {
       this.utilsSecuences.maneuverSecuence(this.data);
+      this.data = [...this.data];
     }
     if (minutes === 0 && seconds === 0) {
       this.getReceleConsignmet();

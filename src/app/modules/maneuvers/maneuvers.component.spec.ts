@@ -16,7 +16,7 @@ import { DragManeuverServiceEvent } from 'src/app/events/drag-maneuver.service.E
 import { SessionStorageService } from 'src/app/api/services/session-storage.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { SignalRService } from 'src/app/events/signalr.service';
-import { dataWithValueMockEditListener, maneuversMocksService } from '@mocks/maneuversMocks';
+import { dataWithValueMockEditListener, editManeuverModeListener, maneuversMocksService } from '@mocks/maneuversMocks';
 import 'jquery-ui-dist/jquery-ui';
 import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { ConsignamentsMocks, consignmentsGroupListMocks } from '@mocks/consignmentsMocks';
@@ -1748,6 +1748,20 @@ describe('ManeuversComponent', () => {
     component.getOpenAfectationsAddedConsigments('');
     expect(maneuversService.get).toHaveBeenCalled();
   }); 
+
+  it('edit in real time the data in the grid maneuvers when update a flow from action time registry', () => {
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.data);
+    }       
+    component.dateRealTime = component.realTimeResult = "01/01/2020";
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
+    component.editManeuverModeListener(editManeuverModeListener);
+    expect(component.data[1].flows[0].flowStatusName).toEqual("En Ejecución");
+  });
+
 });
 
 describe('LocalStorage ManeuversComponent', () => {
