@@ -59,7 +59,7 @@
                             <div id="actionsOne" class="row" *ngIf="i == 0">
                                 <div class="col-md-12">
                                   <div class="row">
-                                    <div class="col-md-10" [ngClass]="(detail.modeEdition != false)?'':'disable-div'">
+                                    <div class="col-md-10" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div class="row col-md-12">
                                           <div class="col-event-actions">
                                               <span class="label" *ngIf="detail.modeEdition"><strong>Buscar Elementos</strong></span><br>
@@ -105,9 +105,9 @@
                                                           [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                       </datetimekendo>
                                                   </div>
-                                                  <div class="ml-1 pt-2">
+                                                  <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
                                                       <span class="label"></span><br>
-                                                      <em class="pointer" [ngClass]="true ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;" (click)="instructionTimeChecked(detail)"></em>
+                                                      <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
                                                   </div>
                                               </div>
                                           </div>
@@ -119,9 +119,9 @@
                                                           [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                       </datetimekendo>
                                                   </div>
-                                                  <div class="ml-1 pt-2">
+                                                  <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked ? 'disable-div' : ''">
                                                       <span class="label"></span><br>
-                                                      <em class="pointer" [ngClass]="true ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(detail)"></em>
+                                                      <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
                                                   </div>
                                               </div>
                                           </div>
@@ -133,9 +133,9 @@
                                                           [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                       </datetimekendo>
                                                   </div>
-                                                  <div class="ml-1 pt-2">
+                                                  <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
                                                       <span class="label"></span><br>
-                                                      <em class="pointer" [ngClass]="true ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;" (click)="confirmationTimeChecked(detail)"></em>
+                                                      <em [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
                                                   </div>
                                               </div>
                                           </div>
@@ -157,7 +157,7 @@
                                 </div>
                               </div>
                               <div id="actionsSecond" class="row" *ngIf="i == 1">
-                                  <div class="col-md-12" [ngClass]="(detail.modeEdition != false)?'':'disable-div'">
+                                  <div class="col-md-12" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                       <div class="row">
                                           <div class="col-md-10">
                                               <div class="row col-md-12">
@@ -196,9 +196,9 @@
                                                                   [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                               </datetimekendo>
                                                           </div>
-                                                          <div class="ml-1 pt-2">
+                                                          <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
                                                               <span class="label"></span><br>
-                                                              <em class="pointer" [ngClass]="true ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;" (click)="instructionTimeChecked(detail)"></em>
+                                                              <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>
                                                       </div>
                                                   </div>
@@ -210,9 +210,9 @@
                                                                   [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                               </datetimekendo>
                                                           </div>
-                                                          <div class="ml-1 pt-2">
+                                                          <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked ? 'disable-div' : ''">
                                                               <span class="label"></span><br>
-                                                              <em class="pointer" [ngClass]="true ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(detail)"></em>
+                                                              <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>
                                                       </div>
                                                   </div>
@@ -224,9 +224,9 @@
                                                                   [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                               </datetimekendo>
                                                           </div>
-                                                          <div class="ml-1 pt-2">
+                                                          <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
                                                               <span class="label"></span><br>
-                                                              <em class="pointer" [ngClass]="true ? 'sio-icon ico-enviado' : 'sio-icon ico-recibido-leido color-purple'" style="font-size: 14px;" (click)="confirmationTimeChecked(detail)"></em>
+                                                              <em [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>
                                                       </div>
                                                   </div>
@@ -275,7 +275,7 @@
                         <ng-template #template let-data>
                             <div class="row col-md-12">
                                 <div class="div-secuencias d-inline-flex sio-mt-10">
-                                    <div *ngFor="let flow of data.flows; let i = index">
+                                    <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
                                         <ejs-tooltip *ngIf="i < 4" (mouseover)='openTooltip(flow.description)'>
                                             <ng-template #content>
                                                 <div id="contentTooltip" class="toolbarContainer">
@@ -295,22 +295,26 @@
                                             </div>
                                         </ejs-tooltip>
                                     </div>
+                                    <div class="my-auto"  *ngIf="data.flows.length > 4">
+                                        <ejs-tooltip content="Detalle maniobras">
+                                            <div class="create-container-div">
+                                                <div class="my-2 mx-1 pointer" data-toggle="modal" data-target="#modalFlowsEvents"
+                                                    (click)="modalFlows(data.flows, eventsData, data.consecutive)">
+                                                    <span class="bg-sio-white-gray p-1 rounded text-light"> ...
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </ejs-tooltip>
+                                    </div>
+                                    <div class="my-auto">
+                                        <ejs-tooltip content="Crear secuencia de maniobra"
+                                            *ngIf="(((data.statusType.value == 'Creado' || data.statusType.value == 'En ejecución') && validated.EVENT_CREAR_SECUENCIA_EVENTO_AGENTE) || validated.EVENT_CREAR_SECUENCIA_EVENTO)">
+                                            <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
+                                                <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
+                                            </div>
+                                        </ejs-tooltip>
+                                    </div>
                                 </div>
-                                <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
-                                    <div class="create-container-div">
-                                        <div class="my-2 mx-1 pointer">
-                                            <span class="maneuver-flow bg-sio-white-gray create-maneuvers"
-                                                (click)="modalFlows(data.flows, eventsData, data.consecutive)"
-                                                data-toggle="modal" data-target="#modalFlows"> ... </span>
-                                        </div>
-                                    </div>
-                                </ejs-tooltip>
-                                <ejs-tooltip content="Crear secuencia de maniobra"
-                                    *ngIf="(((data.statusType.value == 'Creado' || data.statusType.value == 'En ejecución') && validated.EVENT_CREAR_SECUENCIA_EVENTO_AGENTE) || validated.EVENT_CREAR_SECUENCIA_EVENTO)">
-                                    <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
-                                        <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
-                                    </div>
-                                </ejs-tooltip>
                             </div>
                         </ng-template>
                     </e-column>

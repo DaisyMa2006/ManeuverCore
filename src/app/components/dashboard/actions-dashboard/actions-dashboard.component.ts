@@ -67,6 +67,10 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
       });
   }
 
+  ngOnDestroy(){
+    this.sioAlertService.closeAlert();
+  }
+  
   editActionsModeListener(actions) {
     actions.forEach(action => {
       let actionFind = this.actions.findIndex(item => item.id == action.id);

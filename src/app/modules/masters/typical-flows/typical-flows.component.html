@@ -9,7 +9,7 @@
                             <ejs-grid #gridElements [sortSettings]='sortOptionsElements' [allowSelection]="true"
                                 [filterSettings]='filterSettings' allowFiltering='true' [allowPaging]="true"
                                 [allowGrouping]="true" [allowSorting]="true" (actionBegin)=begin($event)
-                                [allowFiltering]="true"  [dataSource]='elements' [allowTextWrap]='true'  (rowSelected)='rowSelectedElements($event)'
+                                [allowFiltering]="true"  [dataSource]='elements' [allowTextWrap]='true'  (rowSelected)='rowSelectedElements()'
                                 (mouseover)='mouseover($event)'>
                                 <e-columns>
                                     <e-column field='id' headerText='ElementId' [visible]="false"></e-column>

@@ -37,6 +37,7 @@ import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { of, throwError } from 'rxjs';
 import * as moment from 'moment';
 import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
+import { actionsMock } from '@utils/mocks/actionsMock';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -102,6 +103,7 @@ describe('Test in EventsManeuversComponent: ', () => {
         ElementControllerService,
         SioAlertService,
         DatePipe,
+        ActionsTemporaryService,
         { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ElementControllerService, useClass: ElementControllerServiceHub },
         { provide: DbService, useClass: DbServiceMock },
@@ -601,6 +603,15 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(eventsService.getEventsByDateRange).toHaveBeenCalled();
   });
 
+  it('Should filter elements bi DateRange', () => {
+    component.dateStart = new Date("2020-12-01T05:00:00.000Z");
+    component.dateEnd = new Date("2020-12-02T05:00:00.000Z");
+
+    spyOn(eventsService, 'getEventsByDateRange').and.returnValue(Promise.reject({ status: 400 }))
+    component.getEventsFilterForDateRange();
+    expect(eventsService.getEventsByDateRange).toHaveBeenCalled();
+  });
+
   it('Should test actionBegin refresh action', () => {
     const childComponent = jasmine.createSpyObj('grid', ['clearSelection']);
     component.grid = childComponent;
@@ -718,7 +729,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedSave error', () => {
-    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 500 }))
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 400 }))
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
@@ -728,6 +739,9 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('clickedSave in case update actions', () => {
     spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(of(true));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
+    component.user = {name: 'SIO_PRUEBAS'};
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = false;
     data[1].isNew = false;
@@ -736,11 +750,32 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('clickedEdit', () => {
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    component.user = {name: 'SIO_PRUEBAS'};
     component.clickedEdit(actionsTemporaryValidated);
     expect(actionsTemporaryValidated[0].modeEdition).toBeTrue();
   })
 
+  it('editionOfUser', () => {
+    spyOn(actionsTemporaryService, 'editUserInActionTemporary').and.returnValue(of());
+    component.user = {name: 'SIO_PRUEBAS'};
+    let data = actionsTemporaryValidated.slice();
+    component.editionOfUser(data, component.user.name, true);
+    expect(data[0].modeEdition).toBeTrue();
+  })
+
+  it('editionOfUser error', () => {
+    spyOn(actionsTemporaryService, 'editUserInActionTemporary').and.returnValue(throwError({ status: 400 }));
+    component.user = {name: 'SIO_PRUEBAS'};
+    let data = actionsTemporaryValidated.slice();
+    data[0].modeEdition = false;
+    component.editionOfUser(data, component.user.name, false);
+    expect(data[0].modeEdition).toBeFalse();
+  })
+
   it('clickedCancel', () => {
+    component.editionOfUser = () => {};
     component.clickedCancel(actionsTemporaryValidated);
     expect(actionsTemporaryValidated[0].modeEdition).toBeFalse();
   })
@@ -778,19 +813,40 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
     component.onChangeInstructionTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeOcurrenceTime', () => {
     const date = moment().toDate();
     component.onChangeOcurrenceTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeConfirmationTime', () => {
     const date = moment().toDate();
     component.onChangeConfirmationTime(date, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('YYYY-MM-DDTHH:mm'));
+    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('instructionTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].instructionTime = moment().toDate();
+    component.instructionTimeChecked(data, data[0], true);
+    expect(data[0].instructionTimeChecked).toBeTrue();
+  })
+
+  it('ocurrenceTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].occurrenceTime = moment().toDate();
+    component.ocurrenceTimeChecked(data, data[0], true);
+    expect(data[0].occurrenceTimeChecked).toBeTrue();
+  })
+
+  it('confirmationTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].confirmationTime = moment().toDate();
+    component.confirmationTimeChecked(data, data[0], true);
+    expect(data[0].confirmationTimeChecked).toBeTrue();
   })
 
   it('onChangePriorAuthorization', () => {
@@ -807,14 +863,91 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('TmpFilter', () => {
     const date = new Date().toLocaleDateString();
     localStorage.setItem('TempFilter', date);
+    component.maneuverSecuence = () => {};
+    component.elementObject = () => {};
+    component.utilsSecuences.listSecuences = () => { return []};
+    component.loadObjectActionsTemporary = () => { return []};
+    spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([]));
     component.TempFilter();
     expect(component.TempFilter).toBeTruthy();
   })
 
-  xit('clickedDelete', () => {
-    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+  it('clickedDelete', () => {
     spyOn(actionsTemporaryService, 'deleteActionTemporary').and.returnValue(of(true));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
     component.clickedDelete(actionsTemporaryValidated.slice(), eventActionTemporaryMock.slice()[0]);
-    expect(actionsTemporaryService.deleteActionTemporary).toHaveBeenCalled();
+    expect(sioAlertService.alert).toHaveBeenCalled();
   })
+
+  it('should get permission', () => {
+    let permissions = component.permissions;
+    expect(permissions).toBeDefined();
+  });
+
+  it('should test validateTimeNotNulls when the condicion is the second', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = undefined;
+    component.validateTimeNotNulls(action);
+    expect(component).toBeTruthy();
+  });
+
+  it('should test validateTimeNotNulls when the condicion is the 3', () => {
+    let action = actionsMock.slice()[0];
+    action.occurrenceTime = undefined;
+    component.validateTimeNotNulls(action);
+    expect(component).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 1', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-20T15:05:00";
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 2', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-19T15:05:00";
+    action.occurrenceTime = "2021-02-20T15:05:00";
+    action.confirmationTime = "2021-01-19T15:05:00";
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 3', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-19T15:05:00";
+    action.occurrenceTime = "2021-01-19T15:05:00";
+    action.confirmationTime = moment(moment().add(1, 'day')).format('MM/DD/YYYY HH:mm');
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 4', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-20T15:05:00";
+    action.occurrenceTime = "2021-01-19T15:05:00";
+    action.confirmationTime = undefined;
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 5', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-02-20T15:05:00";
+    action.occurrenceTime = "2021-01-19T15:05:00";
+    action.confirmationTime = undefined;
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test searchContentElement method', () => {
+    let data = eventActionTemporaryMock.slice()[0].actionsTemporary;
+    let id = '0a58aa59-7855-ebc6-3b60-6067d069757a';
+    component.searchElements = 'Lin1038%Aso2110';
+    component.$listElements = JSON.parse(`[]`);
+    component.elementsEvents = [];
+    component.searchContentElement(data, id);
+    expect(component.searchElements).toBeNull();
+  });
 })

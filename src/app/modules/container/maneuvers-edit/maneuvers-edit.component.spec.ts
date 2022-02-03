@@ -64,6 +64,8 @@ describe('ManeuversEditComponent', () => {
   let sioAlertService: SioAlertService;
   let userLogginMock = new UserMocks();
   let actionService: ActionService;
+  let flowServiceEvent: FlowServiceEvent;
+
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ManeuversEditComponent,
@@ -156,6 +158,7 @@ describe('ManeuversEditComponent', () => {
     spyOn(component['actionsServiceEvent'], 'change');
     router = TestBed.get(Router);
     spyOn(router, 'navigate');
+    flowServiceEvent = TestBed.get(FlowServiceEvent);
   });
 
   it('should create ManeuversEditComponent', () => {
@@ -223,6 +226,15 @@ describe('ManeuversEditComponent', () => {
     component.actions = flows.loadFlowMock().actions;
     component.valueChangeActions(component.actions);
     expect(component.flow.actions).toEqual(component.actions);
+  });
+
+  it('should change value in times action', () => {
+    let actions = actionsMock.slice();
+    component.initialActions = actions;
+    let flows = new FlowsMocks();
+    component.flow = flows.loadFlowMock();
+    component.valuechangeTimesActions(actions);
+    expect(component.initialActions.length).toEqual(actions.length);
   });
 
   it('disabledButtonSave in maneuvers edit', () => {
@@ -360,6 +372,8 @@ describe('ManeuversEditComponent', () => {
     const childComponent = jasmine.createSpyObj('$draggableEdit', ['currentElements']);
     component.$draggableEdit = childComponent;
     component.$draggableEdit.actions = component.actions;
+    flowServiceEvent.changeStatusTypeId = () => {};
+    component.getTransitions = () => {};
     component.updateTypicalFlow();
     expect(component.changeFlow).toEqual(true);
   });
@@ -502,6 +516,15 @@ describe('ManeuversEditComponent', () => {
   //   component.getSubsystems();
   //   expect(eventsService.getEventById).toHaveBeenCalled();
   // });
+
+  it('should test setElementsInCurrentElements method', () => {
+    component.partnersElements = [];
+    component.$draggableEdit = jasmine.createSpyObj('$draggableEdit', ['currentElements']);
+    component.$draggableEdit.currentElements = () => {}
+    spyOn(component.$draggableEdit, 'currentElements');
+    component.setElementsInCurrentElements();
+    expect(component.$draggableEdit.currentElements).toHaveBeenCalled();
+  });
 
   it('should test getTransitionByAction method', () => {
     let dataActions = [{ transitions: {} }];

@@ -10,13 +10,13 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { ClockServiceEvent } from 'src/app/events/clock.service.Event';
 import { DateTimeServiceEvent } from 'src/app/events/datetime.service.Event';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { DragManeuverServiceEvent } from 'src/app/events/drag-maneuver.service.Event';
 import { SessionStorageService } from 'src/app/api/services/session-storage.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { SignalRService } from 'src/app/events/signalr.service';
-import { dataWithValueMockEditListener, maneuversMocksService } from '@mocks/maneuversMocks';
+import { dataWithValueMockEditListener, editManeuverModeListener, maneuversMocksService } from '@mocks/maneuversMocks';
 import 'jquery-ui-dist/jquery-ui';
 import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { ConsignamentsMocks, consignmentsGroupListMocks } from '@mocks/consignmentsMocks';
@@ -1637,10 +1637,24 @@ describe('ManeuversComponent', () => {
     expect(maneuversService.updateFlags).toHaveBeenCalled();
   });
 
+  it('should test service when the service return error', () => {
+    spyOn(maneuversService, 'updateFlags').and.returnValue(throwError({ status: 404, error: { msg: 'ERROR TEST' } }));
+    component.updateFieldsOfConsignmentImpact({});
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
+  });
+
   it('should enable button for pre authorization flows', () => {
     let flows = flowsMock.slice();
     component.enablePreAuthorization(flows);
     expect(component.enableRowPreAuthorization).toBeTruthy();
+  });
+
+  it('should pre authorization all flows of the consignment', () => {
+    let consignment = dataConsignamet.loadConsignamentMock().slice()[1];
+    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.resolve());
+    spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));
+    component.preAuthorizationFlowsByConsigment(consignment, 'Todas Informadas');
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
   });
 
   it('should pre authorization all flows of the consignment', () => {
@@ -1708,6 +1722,46 @@ describe('ManeuversComponent', () => {
     component.definedShowComponent();
     expect(component.showAffectationsView).toBeTruthy();
   });
+
+  it('should test changeReplicate method', () => {
+    component.isReplicate = false;
+    component.changeReplicate();
+    expect(component.isReplicate).toBeTruthy();
+  });
+
+  it('should test openAffectationEmit method', () => {
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    let args = [{consignmentId: '1'}, {consignmentId: 'C0176764'}]
+    spyOn(maneuversService, 'get').and.returnValue(Promise.resolve(dataConsignamet.loadConsignamentMock().slice()));
+    component.counterAddedList = 0;
+    component.consigmentIdAddedList = [];
+    component.utilsSecuences.maneuverSecuence = () => {};
+    component.utilsSecuences.asignationStructFlag = () => {};
+    component.grid = jasmine.createSpyObj('grid', ['clearFiltering', 'searchSettings'])
+    component.modalOpenAffectationsComponent = jasmine.createSpyObj('modalOpenAffectationsComponent', ['closeModal'])
+    component.openAffectationEmit(args);
+    expect(maneuversService.get).toHaveBeenCalled();
+  });
+
+  it('should test the service when this return for the catch', () => {
+    spyOn(maneuversService, 'get').and.returnValue(Promise.reject({status: 400}));
+    component.getOpenAfectationsAddedConsigments('');
+    expect(maneuversService.get).toHaveBeenCalled();
+  }); 
+
+  it('edit in real time the data in the grid maneuvers when update a flow from action time registry', () => {
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.data);
+    }       
+    component.dateRealTime = component.realTimeResult = "01/01/2020";
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
+    component.showAffectations.affectationsView = () => { };
+    component.editManeuverModeListener(editManeuverModeListener);
+    expect(component.data[1].flows[0].flowStatusName).toEqual("En Ejecución");
+  });
+
 });
 
 describe('LocalStorage ManeuversComponent', () => {

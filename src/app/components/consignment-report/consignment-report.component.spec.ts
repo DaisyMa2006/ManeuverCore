@@ -23,6 +23,7 @@ import { FlowService } from '@services/sio/flow.service';
 import { flowsMock } from '@utils/mocks/eventsMock';
 import { maneuversMocksService } from '@utils/mocks/maneuversMocks';
 import { ReceleService } from '@services/sio/recele.service';
+import { of } from 'rxjs';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -73,6 +74,7 @@ describe('ConsignmentReportComponent', () => {
     flowService = TestBed.get(FlowService);
     component = fixture.componentInstance;
     component.utilsSecuences = new UtilsSecuences();
+    component.realTimeResult = new Date();
     const serviceSignal: SignalRService = TestBed.get(SignalRService);
     receleService = TestBed.get(ReceleService);
     serviceSignal.broadCastListener = function (any, callback, component) {
@@ -131,6 +133,7 @@ describe('ConsignmentReportComponent', () => {
     }
     component.dateRealTime = component.realTimeResult = "01/01/2020";
     component.dataGridReport = dataConsignamet.loadConsignamentMock().slice();
+    component.realTimeResult = new Date();
     component.utilsSecuences.editConsigmentModeListener = () => {}
     component.editConsigmentModeListener(dataConsignamet.loadEditConsignamentMock());
     expect(component.dataGridReport[0]).toBeDefined();
@@ -303,6 +306,14 @@ describe('ConsignmentReportComponent', () => {
     let flows = flowsMock.slice();
     component.enablePreAuthorization(flows);
     expect(component.enableRowPreAuthorization).toBeTruthy();
+  });
+
+  it('should pre authorization all flows of the consignment', () => {
+    let consignment = dataConsignamet.loadConsignamentMock().slice()[1];
+    spyOn(flowService, 'updatePreauthorizationByAction').and.returnValue(Promise.resolve());
+    spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));
+    component.preAuthorizationFlowsByConsigment(consignment, 'Todas Informadas');
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
   });
 
   it('should pre authorization all flows of the consignment', () => {

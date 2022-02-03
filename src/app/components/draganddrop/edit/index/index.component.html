@@ -15,7 +15,7 @@
 </div>
 <div class="row h-95" >
     <div class="col-xl">
-        <div class="row panel-row f-11">
+        <div class="row panel-row f-11 mx-0">
             <div class="col-md-1">
                 <span><strong>Programada</strong></span><br>
             </div>
@@ -32,11 +32,11 @@
                 <span><strong>Agente</strong></span><br>
             </div>
             <div class="col-md-1-special"></div>
-            <div class="col-md-1-special">
-                <ejs-tooltip #tooltip content="Seleccionar acciones">
+            <div class="col-md-1-special" title="Seleccionar acciones">
+                <!-- <ejs-tooltip #tooltip content="Seleccionar acciones"> -->
                     <span class="fontSizeButton pointer" (click)="selectOrDeselectAllActions($event)" 
                         [ngClass]="checkedAllActions ? 'sio-icon ico-checked color-purple' : 'sio-icon ico-check color-purple'"></span>
-                </ejs-tooltip>
+                <!-- </ejs-tooltip> -->
             </div>
             <div class="col-md-1">
                 <span><strong>Instrucción</strong> </span><br>

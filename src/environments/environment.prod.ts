@@ -3,7 +3,7 @@ export const environment = {
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://apps07-sio-back-maneuver-core-prd.azurewebsites.net/',
   base_host_RecelePI: 'https://apps05-sio-back-maneuver-recele-prd.azurewebsites.net/', 
-  base_hostweb: 'https://apps12-sio-web-login-prd.azurewebsites.net/',
+  base_hostweb: 'https://appf-sio-login-prd-02.azurewebsites.net/',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
@@ -533,6 +533,7 @@ export const environment = {
 
   defaultCauseConsingment: 'F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3',
   defaultCauseAffectation: 'EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E',
+  defaultCauseAffectationId: 'Cau0163',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
@@ -808,7 +809,9 @@ export const environment = {
 
   flagsAuthorization: {
     preAuthorizationAll: 'Todas',
+    preAuthorizationAllInfo: 'Todas Informadas',
     preAuthorizationSome: 'Algunas',
+    preAuthorizationSomeInfo: 'Algunas Informadas',
     preAuthorizationNeither: 'Ninguna'
   },
 

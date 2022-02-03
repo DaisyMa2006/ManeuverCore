@@ -81,7 +81,7 @@ describe('OptionComponent', () => {
 
   it('should emit data action when delete action', () => {
     spyOn(component.onDeleteAction, 'emit');
-    component.tooltip.close = function() {};
+    // component.tooltip.close = function() {};
     component.deleteAction();
     expect(component.onDeleteAction.emit).toHaveBeenCalledWith(component.action);
   });
