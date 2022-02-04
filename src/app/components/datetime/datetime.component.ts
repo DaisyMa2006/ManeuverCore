@@ -1,6 +1,7 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, ViewChild } from '@angular/core';
 import utils from '../../utils/utils';
 import { L10n, loadCldr } from '@syncfusion/ej2-base';
+import { DateTimePicker } from '@syncfusion/ej2-angular-calendars';
 loadCldr(require("cldr-data/main/es-CO/numbers.json"),
   require("cldr-data/main/es-CO/ca-gregorian.json"),
   require("cldr-data/main/es-CO/timeZoneNames.json"));
@@ -27,6 +28,9 @@ export class DatetimeComponent implements OnInit {
 
   @Output() valueChange = new EventEmitter();
 
+  @ViewChild('calendar')
+  public datetimepicker: DateTimePicker;
+
   public dateValue: Date;
   public minDate: Date;
   public maxDate: Date = new Date(2099, 12, 31, 23, 59);
@@ -45,6 +49,11 @@ export class DatetimeComponent implements OnInit {
     }
   }
   
+  setValue(newValue: Date) {
+    this.date = newValue;
+    this.datetimepicker.value = newValue;
+  }
+
   public loadComponent() {
     L10n.load({
       'es-CO': {
