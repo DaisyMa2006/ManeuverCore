@@ -51,7 +51,8 @@
 }
 
 .rowHeight {
-    height: 20px;
+    max-height: 90px;
+    overflow: auto;
 }
 
 .disabledAll{

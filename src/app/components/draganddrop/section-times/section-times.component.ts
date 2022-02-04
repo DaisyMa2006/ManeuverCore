@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, Output, EventEmitter, Input, OnChanges, SimpleChanges, AfterContentInit, AfterViewChecked } from '@angular/core';
 import { FormGroup, FormBuilder } from '@angular/forms';
 import Utils from 'src/app/utils/utils';
 import { ActionsModel } from 'src/app/model/Actions.model';
@@ -18,13 +18,13 @@ var $ = require('jquery');
   templateUrl: './section-times.component.html',
   styleUrls: ['./section-times.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
-export class SectionTimesComponent implements OnInit {
+export class SectionTimesComponent implements OnInit{
   statusTemplate = environment.initialStatusTemplate;
   flow = new FlowModel();
   maneuverStatus = [];
   actualstatus: string;
-  startDateManeuver: string;
-  endDateManeuver: string;
+  startDateManeuver: Date;
+  endDateManeuver: Date = null;
   flowDescription: string;
   typePanel: string;
   panelDash: string;
@@ -56,6 +56,10 @@ export class SectionTimesComponent implements OnInit {
   @Output() actualstatusEmit = new EventEmitter();
   @ViewChild('dateRealStart') public dateRealStart: DatetimeComponent;
   @ViewChild('dateRealEnd') public dateRealEnd: DatetimeComponent;
+
+  @ViewChild('startDateDateTimePicker') public startDateDateTimePicker: DatetimeComponent;
+  @ViewChild('endDateDateTimePicker') public endDateDateTimePicker: DatetimeComponent;
+
   statusByOperator: string;
   statusvalidate: string;
   lastStatus: string;
@@ -68,6 +72,7 @@ export class SectionTimesComponent implements OnInit {
   ) {
     this.utils = new Utils();
   }
+
   ngOnInit() {
     this.onChangeScheduledStartDate();
     this.onChangeScheduledEndDate();
@@ -84,6 +89,7 @@ export class SectionTimesComponent implements OnInit {
    */
   setStartDates(event) {
     this.startDateManeuver = this.endDateManeuver = event;
+    this.startDateDateTimePicker.setValue(this.startDateManeuver);
     this.sendDatesInitials.emit(this.startDateManeuver);
   }
   /**
@@ -91,8 +97,10 @@ export class SectionTimesComponent implements OnInit {
    * @param event contiene fecha inicial para los campos Inicial y Final
    */
   setStartDatesInEdit(event) {
-    this.startDateManeuver = event.startDateManeuver;
-    this.endDateManeuver = event.endDateManeuver;
+    this.startDateManeuver = moment(event.startDateManeuver).toDate();
+    this.endDateManeuver = moment(event.endDateManeuver).toDate();  
+    this.startDateDateTimePicker.setValue(this.startDateManeuver);
+    this.endDateDateTimePicker.setValue(this.endDateManeuver);
     this.realStartDateManeuver = event.realStartDate;
     this.realEndDateManeuver = event.realEndDate;
     this.functionflagDate();
@@ -102,7 +110,7 @@ export class SectionTimesComponent implements OnInit {
    * @param event contiene fecha final real
    */
   setChangeEndDate(event) {
-    this.endDateManeuver = this.utils.convertDate(event);
+    this.endDateManeuver = moment(event).toDate();
     let dates = { "startDateManeuver": this.startDateManeuver, "endDateManeuver": this.endDateManeuver }
     this.sendChangeDates.emit(dates);
   }
@@ -119,8 +127,10 @@ export class SectionTimesComponent implements OnInit {
   onChangeScheduledStartDate() {
     this.dragManeuverServiceEvent.onDateChangeScheduleStart.subscribe({
       next: (date: any) => {
-        this.startDateManeuver = this.utils.convertDate(date);
-        this.endDateManeuver =  moment(this.endDateManeuver).diff(this.startDateManeuver,'m') < 5 ? moment(this.startDateManeuver).add(5,'m').format('MM/DD/YYYY HH:mm:ss') : this.endDateManeuver;
+        this.startDateManeuver = moment(date).toDate();
+        this.endDateManeuver = moment(this.endDateManeuver).diff(this.startDateManeuver, 'm') < 5 ? moment(this.startDateManeuver).add(5, 'm').toDate() : moment(this.endDateManeuver).toDate();
+        this.startDateDateTimePicker.setValue(this.startDateManeuver);
+        this.endDateDateTimePicker.setValue(this.endDateManeuver);
       }
     });
   }
@@ -128,7 +138,7 @@ export class SectionTimesComponent implements OnInit {
   onChangeScheduledEndDate() {
     this.dragManeuverServiceEvent.onDateChangeScheduleEnd.subscribe({
       next: (date: any) => {
-        this.endDateManeuver = this.utils.convertDate(date);
+        this.endDateManeuver = moment(date).toDate();
       }
     });
   }
@@ -137,11 +147,11 @@ export class SectionTimesComponent implements OnInit {
     let date = this.utils.convertDate(event);
     this.formPlantillaManiobras.value.ScheduledStartDate = date;
     this.startDateManeuver = event;
-    this.endDateManeuver = this.equalsChangeDates(event, this.endDateManeuver) ?  moment(this.startDateManeuver).add(5,'m').format('MM/DD/YYYY HH:mm:ss') : this.endDateManeuver;
+    this.endDateManeuver = this.equalsChangeDates(event, this.endDateManeuver) ? moment(this.startDateManeuver).add(5, 'm').toDate() : moment(this.endDateManeuver).toDate();
     this.functionflagDate();
     let dates = { "startDateManeuver": date, "endDateManeuver": this.endDateManeuver }
     this.sendChangeDates.emit(dates);
-    if (this.actions.length > 0) {
+    if (this.actions != undefined && this.actions.length > 0) {
       this.actions[0].scheduledStartDate = date;
       this.valueChangeStartDate.emit(this.actions[0]);
     } else {
@@ -151,12 +161,10 @@ export class SectionTimesComponent implements OnInit {
   }
 
   changeEndDateManeuver(event) {
-    this.endDateManeuver = event;
     let endDate = this.utils.convertDateToNumber(event)
     let startDate = this.utils.convertDateToNumber(this.startDateManeuver)
     endDate < startDate ? this.alertDate = true : this.alertDate = false;
-    let date = this.utils.convertDate(event);
-    let dates = { "startDateManeuver": this.startDateManeuver, "endDateManeuver": date }
+    let dates = { "startDateManeuver": this.startDateManeuver, "endDateManeuver": event }
     this.sendChangeDates.emit(dates);
     this.changeEndDateTemplateEmit.emit();
     this.functionflagDate();
@@ -279,7 +287,16 @@ export class SectionTimesComponent implements OnInit {
  */
   collapseCardFilter(): void {
     this.cardFiltersCollapsed = !this.cardFiltersCollapsed;
+
+    if (!this.cardFiltersCollapsed) {
+      setTimeout(() => {
+        this.startDateDateTimePicker.setValue(this.startDateManeuver);
+        this.endDateDateTimePicker.setValue(this.endDateManeuver);
+      }, 100);
+    }
   }
+ 
+
   //Valida roles, permisos y obtiene los permisos logeados
   get permissions() {
     return environment.permissions

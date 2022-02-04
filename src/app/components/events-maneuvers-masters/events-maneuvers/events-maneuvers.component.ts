@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -39,6 +39,7 @@ import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.com
 import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
+import { BehaviorSubject } from 'rxjs';
 
 declare var require: any;
 const $ = require('jquery');
@@ -193,6 +194,7 @@ export class EventsManeuversComponent implements OnInit {
     private ngZone: NgZone,
     @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    
   }
 
   ngOnInit() {
@@ -327,7 +329,7 @@ export class EventsManeuversComponent implements OnInit {
    */
   disable() {
     const arg = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) &&
-      this.hasPermission(environment.permissions.EVENT_CREAR_EVENTO) && this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))
+    this.hasPermission(environment.permissions.EVENT_CREAR_EVENTO) && this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))
     if (!arg) {
       this.grid.editSettings.allowAdding = false;
       this.grid.editSettings.allowEditing = false;
@@ -702,14 +704,14 @@ export class EventsManeuversComponent implements OnInit {
     if (event) this.grid.clearSelection();
   }
 
-  changeStartDateManeuver(event) {
-    this.dateStart = new Date(event);
-    this.minDateFilter = new Date(this.dateStart);
+  changeStartDateManeuver(event){
+    this.dateStart = event
+    this.minDateFilter = event
   }
 
-  changeEndDateManeuver(event) {
-    this.dateEnd = new Date(event);
-    this.maxDateFilter = new Date(this.dateEnd);
+  changeEndDateManeuver(event){
+    this.dateEnd = event
+    this.maxDateFilter = event;
   }
 
   //filtra por fecha

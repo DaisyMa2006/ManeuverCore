@@ -39,6 +39,7 @@ describe('CloneManeuverComponent', () => {
   let flows = new FlowsMocks();
   let consignamentsMocks = new ConsignamentsMocks();
   let sioAlertService: SioAlertService;
+  let childCalendarComponent;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -74,6 +75,8 @@ describe('CloneManeuverComponent', () => {
     flowService = TestBed.get(FlowService);
     actionService = TestBed.get(ActionService);
     sioAlertService = TestBed.get(SioAlertService);
+    childCalendarComponent = jasmine.createSpyObj('CalendarComponent', ['writeValue']);
+
     fixture.detectChanges();
   });
 
@@ -124,32 +127,11 @@ describe('CloneManeuverComponent', () => {
   });
 
   it('should test when select a date', () => {
-    let dateSelect = new Date(2021, 3, 10);
+    component.calendar = childCalendarComponent;
+    component.calendar.values = [new Date(2021, 3, 10), new Date(2021, 4, 10)];
     component.datesForClone.push({'dateSelectedWithFormat': '09/03/2021'});
-    component.valueChangeDate(dateSelect);
+    component.valueChangeDate(null);
     expect(component.datesForClone.length).toEqual(2);
-  });
-
-  it('should test when select a date 1', () => {
-    let dateSelect = new Date("2021-03-10");
-    component.datesForClone.push({'dateSelectedWithFormat': '09/03/2021'});
-    component.valueChangeDate(dateSelect);
-    expect(component.datesForClone.length).toEqual(0);
-  });
-
-  it('should set dateValue in null', () => {
-    component.dateClick();
-    expect(component.dateValue).toBeNull();
-  });
-
-  it('should order the dates to show', () => {
-    let datesForClone:Array<any> = [
-      {'dateSelectedWithFormat': '09/03/2021', dateSelected: new Date('2021-3-9')},
-      {'dateSelectedWithFormat': '10/03/2021', dateSelected: new Date('2021-3-10')},
-      {'dateSelectedWithFormat': '11/03/2021', dateSelected: new Date('2021-3-11')},
-    ];
-    component.orderDatesToShow(datesForClone);
-    expect(component.datesToShow.length).toEqual(2);
   });
 
   it('should test the check event in grid of maneuvers when the consecutive is not present in array', () => {

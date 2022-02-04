@@ -17,7 +17,7 @@ import {
   ExcelExportService, SearchService
 } from '@syncfusion/ej2-angular-grids';
 import { AccordionModule } from '@syncfusion/ej2-angular-navigations';
-import { DateTimePickerModule, CalendarModule } from '@syncfusion/ej2-angular-calendars';
+import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { SwitchComponent, SwitchModule } from '@syncfusion/ej2-angular-buttons';
 import { TabAllModule } from '@syncfusion/ej2-angular-navigations';
 import { TabModule } from '@syncfusion/ej2-angular-navigations';
@@ -100,7 +100,6 @@ import { HistoricalComponent } from './components/historical/historical.componen
 import { TypicalComponent } from './components/typical/typical.component';
 import { SubsystemComponent } from './components/subsystem/subsystem.component';
 import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
-import { DateInputsModule } from '@progress/kendo-angular-dateinputs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AssetUrlPipe } from './asset-url.pipe';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
@@ -178,6 +177,7 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
 
     // modules:business rules
     ManeuversComponent,
+    EventsManeuversComponent,
     ConnecteduserComponent,
     DraggableEditComponent,
     DraggableContentEditComponent,
@@ -187,7 +187,6 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     DraggableElementsEditComponent,
     TimeAutomaticComponent,
     TypicalFlowsComponent,
-    EventsManeuversComponent,
     HistoricalComponent,
     TypicalComponent,
     SubsystemComponent,
@@ -248,20 +247,20 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     AccordionModule,
     DropDownListAllModule,
     SwitchModule,
-    DateTimePickerModule,
     CalendarModule,
-    DatePickerModule,
     MaskedTextBoxModule,
     TooltipModule,
     CheckBoxModule,
     SidebarModule,
     DialogModule,
-    DateInputsModule,
     BrowserAnimationsModule,
     TabAllModule,
     TabModule,
     DragDropModule,
-    NgbModule
+    NgbModule,
+    DateTimePickerModule,
+    DatePickerModule,
+    TimePickerModule
   ],
   exports: [
     SwitchComponent,
