@@ -48,7 +48,7 @@
             <ejs-grid #grid id='Grid' [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
                 [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings"
                 [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
-                [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='dataListSubject | async'
+                [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsData'
                 [allowTextWrap]='true' [editSettings]='editSettings' [toolbar]='toolbar' (detailDataBound)="loadDataActionSelect($event)"
                 (toolbarClick)='clickHandler($event)' (actionBegin)='actionBegin($event)' (load)='onLoad()'
                 (rowSelected)='rowSelected($event)' (rowDeselected)='rowDeselected($event)'
