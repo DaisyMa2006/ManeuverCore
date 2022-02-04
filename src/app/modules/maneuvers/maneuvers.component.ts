@@ -419,7 +419,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   //Fin de roles,permisos
   dragModal() {
     $('#startRealDateElementModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
-    $('#startRealDateModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
+    //$('#startRealDateModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#endRealDateModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#endRealDateElementModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#levelImpactModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
