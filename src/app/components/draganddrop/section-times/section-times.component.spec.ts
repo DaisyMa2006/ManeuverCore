@@ -11,6 +11,7 @@ import { environment } from 'src/environments/environment';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { DatetimeComponent } from '@components/datetime/datetime.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -19,6 +20,7 @@ describe('SectionTimesComponent', () => {
   let component: SectionTimesComponent;
   let fixture: ComponentFixture<SectionTimesComponent>;
   let service: AuthenticationService;
+  let dateTimeComponent: DatetimeComponent;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -42,6 +44,7 @@ describe('SectionTimesComponent', () => {
     fixture = TestBed.createComponent(SectionTimesComponent);
     component = fixture.componentInstance;
     component.validated = [];
+    dateTimeComponent = jasmine.createSpyObj('DatetimeComponent', ['setValue']);
     fixture.detectChanges();
   });
 
@@ -52,6 +55,7 @@ describe('SectionTimesComponent', () => {
   it('should set start date', () => {
     spyOn(component.sendDatesInitials, 'emit');
     let event = new Date('30/12/2020 15:30');
+    component.startDateDateTimePicker = dateTimeComponent;
     component.setStartDates(event);
     expect(component.startDateManeuver && component.endDateManeuver).toEqual(event);
     expect(component.sendDatesInitials.emit).toHaveBeenCalled();
@@ -65,6 +69,8 @@ describe('SectionTimesComponent', () => {
       realEndDate: '31/12/2020 16:30'
     };
     spyOn(component, 'functionflagDate');
+    component.startDateDateTimePicker = dateTimeComponent;
+    component.endDateDateTimePicker = dateTimeComponent;
     component.setStartDatesInEdit(event);
     expect(component.functionflagDate).toHaveBeenCalled();
   });

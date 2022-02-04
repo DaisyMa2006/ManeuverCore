@@ -705,13 +705,13 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   changeStartDateManeuver(event){
-    this.dateStart = event.value
-    this.minDateFilter = event.value
+    this.dateStart = event
+    this.minDateFilter = event
   }
 
   changeEndDateManeuver(event){
-    this.dateEnd = event.value
-    this.maxDateFilter = event.value;
+    this.dateEnd = event
+    this.maxDateFilter = event;
   }
 
   //filtra por fecha

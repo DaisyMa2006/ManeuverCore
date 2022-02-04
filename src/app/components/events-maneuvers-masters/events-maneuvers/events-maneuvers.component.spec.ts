@@ -578,14 +578,14 @@ describe('Test in EventsManeuversComponent: ', () => {
   });
 
   it('Should setted dateStart Value', () => {
-    const event = "2020-12-01T05:00:00.000Z";
+    const event = moment("2020-12-01T05:00:00.000Z").toDate();
     spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.changeStartDateManeuver(event);
     expect(component.dateStart).toEqual(new Date("2020-12-01T05:00:00.000Z"));
   });
 
   it('Should setted dateEnd Value', () => {
-    const event = "2020-12-01T05:00:00.000Z";
+    const event = moment("2020-12-01T05:00:00.000Z").toDate();
     spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.changeEndDateManeuver(event);
     expect(component.dateEnd).toEqual(new Date("2020-12-01T05:00:00.000Z"));

@@ -29,7 +29,8 @@ describe('DatetimeComponent', () => {
 
   it('should test change', () => {
     spyOn(component.valueChange, 'emit');
-    component.change({});
-    expect(component.valueChange.emit).toHaveBeenCalledWith({});
+    var newDate = new Date();
+    component.change(newDate);
+    expect(component.valueChange.emit).toHaveBeenCalled();
   });
 });
