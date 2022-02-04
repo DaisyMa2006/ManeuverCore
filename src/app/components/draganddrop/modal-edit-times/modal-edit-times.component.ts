@@ -84,7 +84,7 @@ export class ModalEditTimesComponent implements OnInit {
   valueChangeInstructionTime(event: any) {
     var newValueComponent = null; 
     if (!isNullOrUndefined(event)) {
-      newValueComponent = event.value; 
+      newValueComponent = event; 
       if (newValueComponent != null) {
         this.showAlert = false;
         if (!isNullOrUndefined(this.ocurrenceTime)) {
@@ -107,7 +107,7 @@ export class ModalEditTimesComponent implements OnInit {
   valueChangeOcurrenceTime(event: any) {
     var newValueComponent = null; 
     if (!isNullOrUndefined(event)) {
-      newValueComponent = event.value;
+      newValueComponent = event;
       var instructionTimeConverted = moment(this.instructionTime).toDate();
       var confirmationTimeConverted = moment(this.confirmationTime).toDate();
       
@@ -143,7 +143,7 @@ export class ModalEditTimesComponent implements OnInit {
   valueChangeConfirmationTime(event: any) {
     var newValueComponent = null; 
     if (!isNullOrUndefined(event)) {
-      newValueComponent = event.value;
+      newValueComponent = event;
 
       this.ocurrenceTime = isNullOrUndefined(this.ocurrenceTime) ? this.confirmationTime : this.ocurrenceTime;
       this.instructionTime = isNullOrUndefined(this.instructionTime) ? this.confirmationTime : this.instructionTime;

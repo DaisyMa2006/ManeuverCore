@@ -57,6 +57,9 @@ export class SectionTimesComponent implements OnInit {
   @ViewChild('dateRealStart') public dateRealStart: DatetimeComponent;
   @ViewChild('dateRealEnd') public dateRealEnd: DatetimeComponent;
 
+  @ViewChild('startDateDateTimePicker') public startDateDateTimePicker: DatetimeComponent;
+  @ViewChild('endDateDateTimePicker') public endDateDateTimePicker: DatetimeComponent;
+
   statusByOperator: string;
   statusvalidate: string;
   lastStatus: string;
@@ -86,6 +89,7 @@ export class SectionTimesComponent implements OnInit {
    */
   setStartDates(event) {
     this.startDateManeuver = this.endDateManeuver = event;
+    this.startDateDateTimePicker.setValue(this.startDateManeuver);
     this.sendDatesInitials.emit(this.startDateManeuver);
   }
   /**
@@ -94,7 +98,9 @@ export class SectionTimesComponent implements OnInit {
    */
   setStartDatesInEdit(event) {
     this.startDateManeuver = moment(event.startDateManeuver).toDate();
-    this.endDateManeuver = moment(event.endDateManeuver).toDate();      
+    this.endDateManeuver = moment(event.endDateManeuver).toDate();  
+    this.startDateDateTimePicker.setValue(this.startDateManeuver);
+    this.endDateDateTimePicker.setValue(this.endDateManeuver);
     this.realStartDateManeuver = event.realStartDate;
     this.realEndDateManeuver = event.realEndDate;
     this.functionflagDate();
@@ -123,6 +129,8 @@ export class SectionTimesComponent implements OnInit {
       next: (date: any) => {
         this.startDateManeuver = moment(date).toDate();
         this.endDateManeuver = moment(this.endDateManeuver).diff(this.startDateManeuver, 'm') < 5 ? moment(this.startDateManeuver).add(5, 'm').toDate() : moment(this.endDateManeuver).toDate();
+        this.startDateDateTimePicker.setValue(this.startDateManeuver);
+        this.endDateDateTimePicker.setValue(this.endDateManeuver);
       }
     });
   }
@@ -136,7 +144,7 @@ export class SectionTimesComponent implements OnInit {
   }
 
   changeStartDateManeuver(event) {
-    let date = this.utils.convertDate(event);
+    let date = this.utils.convertDate(event.value);
     this.formPlantillaManiobras.value.ScheduledStartDate = date;
     this.startDateManeuver = event;
     this.endDateManeuver = this.equalsChangeDates(event, this.endDateManeuver) ? moment(this.startDateManeuver).add(5, 'm').toDate() : moment(this.endDateManeuver).toDate();
