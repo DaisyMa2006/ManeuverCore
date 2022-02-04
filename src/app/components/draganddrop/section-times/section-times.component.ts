@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Output, EventEmitter, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, ViewChild, Output, EventEmitter, Input, OnChanges, SimpleChanges, AfterContentInit, AfterViewChecked } from '@angular/core';
 import { FormGroup, FormBuilder } from '@angular/forms';
 import Utils from 'src/app/utils/utils';
 import { ActionsModel } from 'src/app/model/Actions.model';
@@ -18,7 +18,7 @@ var $ = require('jquery');
   templateUrl: './section-times.component.html',
   styleUrls: ['./section-times.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
-export class SectionTimesComponent implements OnInit {
+export class SectionTimesComponent implements OnInit{
   statusTemplate = environment.initialStatusTemplate;
   flow = new FlowModel();
   maneuverStatus = [];
@@ -144,7 +144,7 @@ export class SectionTimesComponent implements OnInit {
   }
 
   changeStartDateManeuver(event) {
-    let date = this.utils.convertDate(event.value);
+    let date = this.utils.convertDate(event);
     this.formPlantillaManiobras.value.ScheduledStartDate = date;
     this.startDateManeuver = event;
     this.endDateManeuver = this.equalsChangeDates(event, this.endDateManeuver) ? moment(this.startDateManeuver).add(5, 'm').toDate() : moment(this.endDateManeuver).toDate();
@@ -287,7 +287,16 @@ export class SectionTimesComponent implements OnInit {
  */
   collapseCardFilter(): void {
     this.cardFiltersCollapsed = !this.cardFiltersCollapsed;
+
+    if (!this.cardFiltersCollapsed) {
+      setTimeout(() => {
+        this.startDateDateTimePicker.setValue(this.startDateManeuver);
+        this.endDateDateTimePicker.setValue(this.endDateManeuver);
+      }, 100);
+    }
   }
+ 
+
   //Valida roles, permisos y obtiene los permisos logeados
   get permissions() {
     return environment.permissions
