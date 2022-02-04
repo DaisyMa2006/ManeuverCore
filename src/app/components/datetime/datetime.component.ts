@@ -45,7 +45,7 @@ export class DatetimeComponent implements OnInit {
 
   change(event: any) {
     if (event != undefined && event != null) {
-      this.valueChange.emit(event);
+      this.valueChange.emit(event.value);
     }
   }
   
