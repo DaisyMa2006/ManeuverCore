@@ -97,6 +97,7 @@ export default class UtilsSecuences {
     const timeDay = timeServer.substring(11, 19);
     let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
     const dateConsult = moment((dateCurrent + ' ' + timeDay).toString()).format('YYYY/MM/DD HH:mm:ss');
+    const canceledStates = ["Cancelada","Reprogramada","Ejec.Suspendida"]
     data.forEach(flowmaneuver => {
       flowmaneuver.param = '';
       flowmaneuver.receleError = false;
@@ -117,7 +118,7 @@ export default class UtilsSecuences {
               secuenceManeuver.flowStatusName === 'Aprobada' ? 'maneuver-approved' :
                 secuenceManeuver.flowStatusName === 'Solicitada' ? 'maneuver-solicitada' :
                   secuenceManeuver.flowStatusName === 'En Ejecución' ? 'maneuver-inaction' :
-                    secuenceManeuver.flowStatusName === 'Cancelada' ? 'maneuver-canceled' :
+                  canceledStates.find(statusName => statusName === secuenceManeuver.flowStatusName) ? 'maneuver-inconsistency' :
                       secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
           }
         });
