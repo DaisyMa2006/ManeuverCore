@@ -157,3 +157,7 @@ a-circleRed {
 .sio-red-nextExcecution{
   color: #fa0000;
 }
+
+.maneuver-inconsistency{
+  background-color: #e96729;
+}
