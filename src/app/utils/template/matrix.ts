@@ -1,4 +1,3 @@
-import { ActionsModel } from '../../model/Actions.model'
 import { filter } from 'lodash'
 
 export default class MatrixUtil {

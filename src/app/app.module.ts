@@ -1,13 +1,12 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { LOCALE_ID, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe, registerLocaleData } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { Http, HttpModule, JsonpModule, RequestOptions } from '@angular/http';
-import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { Http, HttpModule, JsonpModule } from '@angular/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
-import { APP_BASE_HREF } from '@angular/common';
 import { SharedModule } from './shared/shared.module';
 
 // External Modules
@@ -53,7 +52,6 @@ import { MessageComponent } from './components/message/message.component';
 import { ElementsComponent } from './components/elements/elements.component';
 import { DateComponent } from './components/date/date.component';
 import { ComboboxComponent } from './components/combobox/combobox.component';
-import { LoadingScreenInterceptor } from './utils/loading-interceptor';
 import { AdditionalFieldsEditComponent } from './components/draganddrop/edit/additional-fields-edit/additional-fields-edit.component';
 import { UploaderModule } from '@syncfusion/ej2-angular-inputs';
 import { LockedEditComponent } from './components/draganddrop/edit/locked-edit/locked-edit.component'

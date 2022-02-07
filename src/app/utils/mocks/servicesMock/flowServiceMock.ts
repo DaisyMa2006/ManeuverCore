@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Http} from '@angular/http';
 import { FlowModel } from '../../../model/Flow.model';
-import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { FlowsMocks } from '@mocks/flowMock';
 import { DashboardMocks } from '@mocks/dashboardMock';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable()
 

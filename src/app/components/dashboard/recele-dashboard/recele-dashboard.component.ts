@@ -9,7 +9,6 @@ import { SioNotification } from 'src/app/shared/interface/notification.interface
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { Router } from '@angular/router';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
-import { PageSettingsModel } from '@syncfusion/ej2-grids';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 declare var require: any;
 const $ = require('jquery');
