@@ -322,6 +322,10 @@ export class EventsManeuversComponent implements OnInit {
     this.signalRService.broadCastListener("AddEvent", this.addEventModeListener, this);
     this.signalRService.broadCastListener('EditEvent_', this.editEventModeListener, this);
     this.signalRService.broadCastListener("DeleteEvent", this.deleteEventModeListener, this);
+    this.signalRService.broadCastListener("actionsTemporary", this.updateActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener("newActionsTemporary", this.newActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener("userActionsTemporary", this.updateUserAtionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener("deleteActionsTemporary", this.deleteActionsTemporaryModeListener, this);
     this.disable();
     $('#modalFlows').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     this.user = this.auth.user();//obtiene la información de loggin del usuario
@@ -366,6 +370,65 @@ export class EventsManeuversComponent implements OnInit {
       this.eventsData = this.eventsData.filter(item => item.id != id);
       this.maneuverSecuence(this.eventsData);
     }
+  }
+  /**
+   * trigger event real time in new actionsTemporary
+   * @param actionsTemporary 
+   */
+  newActionsTemporaryModeListener(actionsTemporary){
+    let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
+    if(indexEvent != -1){
+      let indexAction = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+      if(indexAction == -1){
+        actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
+        this.eventsData[indexEvent].actionsTemporary.push(actionsTemporary);
+      }else{
+        this.eventsData[indexEvent].actionsTemporary[indexAction].forEach(action => { action.isNew = false; action.modeEdition = false; });
+      }
+    }
+  }
+  /**
+   * trigger event real time in update actionsTemporary
+   * @param actionsTemporary 
+   */
+  updateActionsTemporaryModeListener(actionsTemporary){
+    let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
+    if(indexEvent != -1){
+      let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+      if(indexActions != -1 && actionsTemporary.length == 2)
+        this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actionsTemporary];
+      else
+        if(indexActions != -1 && actionsTemporary.length == 1){
+          let indexAction = this.eventsData[indexEvent].actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
+          this.eventsData[indexEvent].actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+        }
+    }
+  }
+  /**
+   * trigger event real time in delete actionsTemporary
+   * @param actionsTemporary 
+   */
+  deleteActionsTemporaryModeListener(actionsId){
+    this.eventsData.forEach(event =>{
+      let indexAction = event.actionsTemporary.findIndex(action => action[0].id == actionsId[0]);
+      if(indexAction != -1){
+        event.actionsTemporary.splice(indexAction,1);
+        if (event.actionsTemporary.length == 0)
+          this.addNewActionsInEventSelected(event);
+      }
+    });
+  }
+  /**
+   * trigger event real time in update user in actionsTemporary
+   * @param actionsTemporary 
+   */
+  updateUserAtionsTemporaryModeListener(actionsTemporary){
+    // let dataTemporary = [...this.eventsData];
+    // dataTemporary.forEach(event =>{
+    //   let indexAction = event.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+    //   if(indexAction != -1)
+    //     event.actionsTemporary[indexAction] = [...actionsTemporary];
+    // });
   }
   /**
    * trigger event real time in update
@@ -895,18 +958,19 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   addNewActionsInEventSelected(data) {
-    data.actionsTemporary.push([new ActionsTemporaryModel(), new ActionsTemporaryModel()]);
-    data.actionsTemporary.forEach(actionsPar => {
-      let guidId = Guid.create().toString();
-      actionsPar.forEach((action, index) => {
-        action.id = Guid.create().toString();
-        action.eventId = data.id;
-        action.actionObjectId = guidId;
-        action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
-        action.isNew = true;
-        action.modeEdition = true;
-      });
-    });
+    let guidId = Guid.create().toString();
+    data.actionsTemporary.push([this.setModelActionsTemporary(data,guidId,0), this.setModelActionsTemporary(data,guidId,1)]);
+  }
+
+  setModelActionsTemporary(data,guidId,index){
+    let action = new ActionsTemporaryModel();
+    action.id = Guid.create().toString();
+    action.eventId = data.id;
+    action.actionObjectId = guidId;
+    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.isNew = true;
+    action.modeEdition = true;
+    return action;
   }
 
   onLoad(): void {
@@ -971,13 +1035,8 @@ export class EventsManeuversComponent implements OnInit {
       if (result.value) {
         this.loadingScreenService.startLoading();
         this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id, dataActions[1].id]).subscribe(deleteResp => {
-          if (deleteResp) {
-            const indexNextListElement = data.actionsTemporary.findIndex(at => at[0].actionObjectId == dataActions[0].actionObjectId);
-            data.actionsTemporary.splice(indexNextListElement, 1);
+          if (deleteResp) 
             this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
-            if (data.actionsTemporary.length == 0)
-              this.addNewActionsInEventSelected(data);
-          }
           else { this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.'); }
           setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
         }, deteleteError => {
@@ -1016,7 +1075,6 @@ export class EventsManeuversComponent implements OnInit {
       this.setCheckTimeClickedSave(actionsData);
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
         if (resp) {
-          actionsData.forEach(action => { action.isNew = false; action.modeEdition = false; });
           setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
           this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
         }
