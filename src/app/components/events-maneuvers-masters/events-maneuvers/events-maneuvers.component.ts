@@ -39,7 +39,7 @@ import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.com
 import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
-import { BehaviorSubject } from 'rxjs';
+import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -98,7 +98,15 @@ export class EventsManeuversComponent implements OnInit {
   eventDescription: string;
   user: any;
   public dateNow = this.utils.convertDateWithHours(new Date());
-  private eventId: string;
+  /**
+   * Viewchilds de componentes fecha 
+   */
+  @ViewChild('#instruction') public $instruction: DatetimeKendoComponent;
+  @ViewChild('#occurence') public $occurence: DatetimeKendoComponent;
+  @ViewChild('#confirmation') public $confirmation: DatetimeKendoComponent;
+  @ViewChild('#instructionTwo') public $instructionTwo: DatetimeKendoComponent;
+  @ViewChild('#occurenceTwo') public $occurenceTwo: DatetimeKendoComponent;
+  @ViewChild('#confirmationTwo') public $confirmationTwo: DatetimeKendoComponent;
   /**
    * Carga datos grid
    */
@@ -1060,25 +1068,27 @@ export class EventsManeuversComponent implements OnInit {
   validateFormBeforeSave(actionsData) {
     actionsData.forEach((action, index) => {
       action.errorElement = isNullOrUndefined(action.elementId);
-      action.errorActionsOne = (index == 0 && isNullOrUndefined(action.actionTypeId));
-      action.errorActionsTwo = (index == 1 && isNullOrUndefined(action.actionTypeId));
       if (action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
       //Valida tiempos llenos para asignaci+ón de valores a nulos
       this.validateTimeNotNulls(action);
       //Validación de tiempos
       this.validateTimesOfaction(action);
     });
-    let result = actionsData.length == 2 ? !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[1].errorActionsTwo || this.changeErrorTime) : !(actionsData[0].errorElement || actionsData[0].errorActionsOne || actionsData[0].errorActionsTwo || this.changeErrorTime);
+    let result = actionsData.length == 2 ? !(actionsData[0].errorElement || this.changeErrorTime) : !(actionsData[0].errorElement || this.changeErrorTime);
     return result;
   }
 
   validateTimeNotNulls(action) {
-    if (isNullOrUndefined(action.instructionTime) && isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime))
+    if(action.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' || action.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'){
+      if (isNullOrUndefined(action.instructionTime) && isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime))
       action.instructionTime = action.occurrenceTime = action.confirmationTime;
     if (isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime))
       action.instructionTime = action.occurrenceTime;
     if (isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime))
       action.occurrenceTime = action.confirmationTime;
+    }else{
+      action.instructionTime = action.confirmationTime = action.occurrenceTime;
+    }
   }
 
   validateTimesOfaction(action) {
@@ -1137,8 +1147,26 @@ export class EventsManeuversComponent implements OnInit {
   onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
     if (!event.isInteracted) { return; }
     data.actionTypeId = event.value;
+    if(isNullOrUndefined(data.actionTypeId)){
+      // this.instruction.date = this.occurence.date = this.confirmation.dateValue = undefined;
+      this.$instruction;
+      this.$occurence;
+      this.$confirmation;
+      data.instructionTime = data.occurrenceTime = data.confirmationTime = undefined;
+      data.instructionTimeChecked = data.occurrenceTimeChecked = data.confirmationTimeChecked = false;
+    }
     if (order == 1 && !isNullOrUndefined(data.actionTypeId)) data.errorActionsOne = false;
     if (order == 2 && !isNullOrUndefined(data.actionTypeId)) data.errorActionsTwo = false;
+
+    // this.eventsData.map(e =>{
+    //   // e.actionsTemporary.forEach(at =>{
+    //   //   if(at[0].id == data.id || at[1].id == data.id){
+    //   //     e.actionsTemporary = [...e.actionsTemporary];
+    //   //   }
+    //   // })
+    //   e.actionsTemporary = [...e.actionsTemporary];
+    //   return e; 
+    // })
   }
   onChangePriorAuthorization(event, data) {
     data.withPriorAuthorization = event.checked;

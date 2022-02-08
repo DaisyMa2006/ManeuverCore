@@ -101,8 +101,8 @@
                                               <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                   <div>
                                                       <span class="label"><strong>Instrucción</strong></span><br>
-                                                      <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
-                                                          [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                      <datetimekendo #instruction class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
+                                                          [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                       </datetimekendo>
                                                   </div>
                                                   <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
@@ -115,11 +115,11 @@
                                               <div class="row">
                                                   <div>
                                                       <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                      <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
-                                                          [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                      <datetimekendo #occurence class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                                          [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                       </datetimekendo>
                                                   </div>
-                                                  <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked ? 'disable-div' : ''">
+                                                  <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
                                                       <span class="label"></span><br>
                                                       <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
                                                   </div>
@@ -129,8 +129,8 @@
                                               <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                   <div>
                                                       <span class="label"><strong>Confirmación</strong></span><br>
-                                                      <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
-                                                          [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                      <datetimekendo #confirmation class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
+                                                          [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                       </datetimekendo>
                                                   </div>
                                                   <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
@@ -192,8 +192,8 @@
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                           <div>
                                                               <span class="label"><strong>Instrucción</strong></span><br>
-                                                              <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
-                                                                  [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                              <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
+                                                                  [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                               </datetimekendo>
                                                           </div>
                                                           <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
@@ -206,11 +206,11 @@
                                                       <div class="row">
                                                           <div>
                                                               <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                              <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
-                                                                  [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                              <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                                                  [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                               </datetimekendo>
                                                           </div>
-                                                          <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked ? 'disable-div' : ''">
+                                                          <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
                                                               <span class="label"></span><br>
                                                               <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>
@@ -220,8 +220,8 @@
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                           <div>
                                                               <span class="label"><strong>Confirmación</strong></span><br>
-                                                              <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
-                                                                  [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                              <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
+                                                                  [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                               </datetimekendo>
                                                           </div>
                                                           <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
