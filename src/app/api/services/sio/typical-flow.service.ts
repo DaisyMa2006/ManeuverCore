@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
 import { TypicalFlowsModel } from 'src/app/model/TypicalFlows.model';
-import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 

@@ -8,7 +8,6 @@ import {
   ViewChild,
   Output,
   OnDestroy,
-  AfterContentInit,
 } from '@angular/core';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';

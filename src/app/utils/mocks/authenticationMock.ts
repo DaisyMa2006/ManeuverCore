@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { environment } from '@environments/environment';
-import { existPermission, getUser, permissionByUserList } from '@sio/utility-auth';
 
 @Injectable()
 export class AuthenticationMock {

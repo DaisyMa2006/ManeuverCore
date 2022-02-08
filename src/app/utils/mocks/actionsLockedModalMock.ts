@@ -1,5 +1,4 @@
 import { ActionsModel } from 'src/app/model/Actions.model';
-import { TypeValueModel } from 'src/app/model/TypeValue';
 export const actionsLockedModalMock: Array<ActionsModel> = JSON.parse(`[
   {
     "completed": true,

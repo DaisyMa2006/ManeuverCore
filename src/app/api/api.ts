@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BaseRequestOptions, RequestOptions, RequestOptionsArgs,Headers } from '@angular/http';
+import { BaseRequestOptions, RequestOptions, RequestOptionsArgs } from '@angular/http';
 import {environment} from '../../environments/environment'
 
 @Injectable()

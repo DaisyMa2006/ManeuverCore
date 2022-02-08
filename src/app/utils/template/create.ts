@@ -326,6 +326,7 @@ export default class CreateUtil {
     changeScheduleStartDateOtherActions(actions: Array<ActionsModel>, action: ActionsModel) {
         let dateToCompare = this.utils.convertDateToNumber(action.scheduledStartDate)
         return new Promise((resolve) => {
+            debugger
             actions[action.index].dateMin = action.scheduledStartDate
             const nextActiveAction = actions.findIndex(item => item.active && item.index > action.index);
             if (action.index < actions.length - 1) {
