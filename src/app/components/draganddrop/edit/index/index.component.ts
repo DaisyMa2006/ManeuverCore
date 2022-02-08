@@ -430,6 +430,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (event.index === 0) {
       this.valueChangeScheduledStartDateFirstAction(event);
     }
+    let actionsSelected = this.actions.filter(f => f.selected) || [];
+    if (actionsSelected && actionsSelected.length > 0) {
+      actionsSelected.forEach(action => action.scheduledStartDate = event.scheduledStartDate);
+    }
+
     this.createUtils.changeScheduleStartDateOtherActions(this.actions, event)
       .then((otherActions: any) => {
         this.actions = otherActions;
@@ -446,6 +451,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
               this.setElementCausingByAction();
             }
             this.actionsServiceEvent.aditionalFields(index);
+            this.actions = [...this.actions];
           })
       })
   }
@@ -1289,6 +1295,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeInstructionTime(event) {
+    debugger
     if (this.checkValidationTime) {
       let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
       this.setTimesActions(positionActionInArray, event, 'instructionTime');

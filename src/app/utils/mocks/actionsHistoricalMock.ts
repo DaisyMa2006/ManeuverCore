@@ -1,4 +1,3 @@
-import { Action } from 'rxjs/internal/scheduler/Action';
 import { ActionsModel } from 'src/app/model/Actions.model';
 
 export const actionsHistoricals: Array<ActionsModel> = JSON.parse(`

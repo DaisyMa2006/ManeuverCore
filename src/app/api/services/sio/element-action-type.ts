@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
-import { ActionTypeModel } from '../../../model/action-type.model';
 
 @Injectable({
     providedIn: 'root'

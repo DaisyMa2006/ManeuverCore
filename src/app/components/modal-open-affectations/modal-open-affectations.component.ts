@@ -1,8 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
-import { environment } from 'src/environments/environment';
-import * as moment from 'moment';
-import { GridComponent, PageSettingsModel, RowSelectEventArgs, SelectionSettingsModel, ToolbarItems } from '@syncfusion/ej2-angular-grids';
+import { GridComponent, RowSelectEventArgs, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
@@ -10,7 +8,6 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import Utilities from 'src/app/utils/utilities';
 import { DatePipe } from '@angular/common';
 import { AffectationModel } from 'src/app/model/Affectations.model';
-import { RouterLink } from '@angular/router';
 import { isNullOrUndefined } from 'util';
 
 

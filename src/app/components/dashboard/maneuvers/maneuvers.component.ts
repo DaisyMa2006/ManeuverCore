@@ -3,7 +3,6 @@ import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { FlowService } from '../../../api/services/sio/flow.service';
 import { environment } from '../../../../environments/environment';
 import Utils from '../../../utils/utils';
-import { FlowModel } from 'src/app/model/Flow.model';
 import { DatePipe } from '@angular/common';
 import { isNullOrUndefined } from 'util';
 import { Router } from '@angular/router';

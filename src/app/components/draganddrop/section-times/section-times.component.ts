@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Output, EventEmitter, Input, OnChanges, SimpleChanges, AfterContentInit, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
 import { FormGroup, FormBuilder } from '@angular/forms';
 import Utils from 'src/app/utils/utils';
 import { ActionsModel } from 'src/app/model/Actions.model';

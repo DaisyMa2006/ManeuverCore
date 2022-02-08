@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 
 declare var require: any;
 var $ = require('jquery');
@@ -8,7 +8,7 @@ var $ = require('jquery');
   templateUrl: './datetime.component.html',
   styleUrls: ['./datetime.component.css']
 })
-export class DatetimeKendoComponent implements OnInit {
+export class DatetimeKendoComponent implements OnInit, OnChanges {
 
   @Input() date: any;
   @Input() enableEdit = true;
@@ -36,8 +36,14 @@ export class DatetimeKendoComponent implements OnInit {
   constructor() {
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if(changes.date && changes.date.currentValue){
+      this.refreshDateValue();
+    }
+  }
+
   ngOnInit(): void {
-    this.dateValue = this.date !== null && this.date !== undefined ? new Date(this.date) : null;
+    this.refreshDateValue();
     this.minDate = this.min !== null && this.min !== undefined ? new Date(this.min) : null;
   }
 
@@ -50,5 +56,9 @@ export class DatetimeKendoComponent implements OnInit {
       this.dateValue = new Date();
       this.change(this.dateValue);
     }
+  }
+
+  refreshDateValue(){
+    this.dateValue = this.date !== null && this.date !== undefined ? new Date(this.date) : null;
   }
 }
