@@ -902,7 +902,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     let action = actionsMock.slice()[0];
     action.instructionTime = "2021-01-20T15:05:00";
     component.validateTimesOfaction(action);
-    expect(component.changeErrorTime).toBeTruthy();
+    expect(component.validateTimesOfaction).toBeTruthy();
   });
 
   it('should test validateTimesOfaction when the condicion is the 2', () => {
