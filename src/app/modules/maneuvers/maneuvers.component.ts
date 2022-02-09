@@ -1925,8 +1925,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.flow.startDate = this.utilsSecuences.getLowerDate(data, this.date, this.data);
     this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
-    this.flow.statusTypeId = this.validated['CREAR_MANIOBRA'] ? environment.approved : environment.created;
-    this.flow.userEditing = this.validated['CREAR_MANIOBRA'] ? this.user['name'] : '';
+    this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.requested : environment.created;
+    this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
