@@ -24,4 +24,7 @@ export class ActionsTemporaryService {
   getActionById(actionId): Observable<any> {
     return this.httpClient.get(`actionsTemporary/GetActionById?id=${actionId}`, actionId);
   }
+  GetActionObjectId(actionObjectId): Observable<any> {
+    return this.httpClient.get(`actionsTemporary/GetActionObjectId?actionObjectId=${actionObjectId}`, actionObjectId);
+  }
 }
