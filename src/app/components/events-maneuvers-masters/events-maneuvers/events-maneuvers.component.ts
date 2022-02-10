@@ -395,10 +395,13 @@ export class EventsManeuversComponent implements OnInit {
     let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
     if(indexEvent != -1){
       let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      if(indexActions != -1 && actionsTemporary.length == 2)
+      if(indexActions != -1 && actionsTemporary.length == 2){
+        actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = !this.saveActionsDefault;
         this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actionsTemporary];
+      }
       else
         if(indexActions != -1 && actionsTemporary.length == 1){
+          actionsTemporary[0].modeEdition = !this.saveActionsDefault;
           let indexAction = this.eventsData[indexEvent].actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
           this.eventsData[indexEvent].actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
         }
@@ -1185,8 +1188,19 @@ export class EventsManeuversComponent implements OnInit {
 
   clickedCancel(arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].modeEdition = arrayActions[1].modeEdition = false;
-    if (!arrayActions[0].isNew)
+    if (!arrayActions[0].isNew){
       this.editionOfUser(arrayActions, null, false);
+      this.actionsTemporaryService.GetActionObjectId(arrayActions[0].actionObjectId).subscribe(actions =>{
+        let indexEvent = this.eventsData.findIndex(action => action.id == actions[0].eventId);
+        if(indexEvent != -1){
+          let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actions[0].actionObjectId);
+          this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actions];
+        }
+      },
+      errorActions =>{
+        this.utilities.parseMessageServerInMessageUser(errorActions);
+      })
+    }
   }
   //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
