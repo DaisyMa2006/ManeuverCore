@@ -51,7 +51,11 @@
                 </div>
               </ng-template>
             </e-column>
-            <e-column field='actualStatusId' headerText='Estado' width='90'></e-column>
+            <e-column field='actualStatusId' headerText='Estado' width='90'>
+              <ng-template #template let-data>
+                <span [ngClass]="data.actualStatusId == 'Cancelada' || data.actualStatusId == 'Reprogramada' || data.actualStatusId == 'Ejec.Suspendida' ? 'colorFontModify' : ''">{{data.actualStatusId}}</span>
+              </ng-template>
+            </e-column>
             <e-column field='entryTypeId' headerText='Ingreso' width='90'></e-column>
             <e-column field='maintenanceOrigin' headerText='Origen' width='90'></e-column>
             <e-column field='consignmentImpact.dna' headerText='DNA' width='80' [visible]='false' textAlign='center'>
