@@ -1127,7 +1127,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveChangeConsignment(consigmentData: ConsignacionesModel) {
     this.loadingScreenService.startLoading();
     const dateService = moment(this.date).format('YYYY-MM-DD');
-    this.maneuversService.updateFields(consigmentData, dateService)
+    this.maneuversService.updateFields(consigmentData, dateService, this.user['name'])
       .then(() => {
         this.hideModals();
         this.loadingScreenService.stopLoading();
