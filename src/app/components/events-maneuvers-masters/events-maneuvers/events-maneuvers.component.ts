@@ -263,10 +263,7 @@ export class EventsManeuversComponent implements OnInit {
 
   loadEnableDeafult() {
     this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
-    this.actionsEvents.map(act => {
-      if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'
-      return act;
-    });
+    this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
 
   loadEventCategories() {
@@ -378,7 +375,7 @@ export class EventsManeuversComponent implements OnInit {
   newActionsTemporaryModeListener(actionsTemporary){
     let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
     if(indexEvent != -1){
-      let indexAction = this.eventsData[indexEvent].actionsTemporary.findIndex(action => {action[0].actionObjectId == actionsTemporary[0].actionObjectId});
+      let indexAction = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
       if(indexAction == -1){
         actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
         this.eventsData[indexEvent].actionsTemporary.push(actionsTemporary);
@@ -1125,7 +1122,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   validateFormBeforeSave(actionsData) {
-    actionsData.forEach((action, index) => {
+    actionsData.forEach(action => {
       action.errorElement = isNullOrUndefined(action.elementId);
       if (action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
       //Valida tiempos llenos para asignaci+ón de valores a nulos
@@ -1133,8 +1130,7 @@ export class EventsManeuversComponent implements OnInit {
       //Validación de tiempos
       this.validateTimesOfaction(action);
     });
-    let result = actionsData.length == 2 ? !(actionsData[0].errorElement || this.changeErrorTime) : !(actionsData[0].errorElement || this.changeErrorTime);
-    return result;
+    return !(actionsData[0].errorElement || this.changeErrorTime);
   }
 
   validateTimeNotNulls(action) {
