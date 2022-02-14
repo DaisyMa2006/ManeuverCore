@@ -14,6 +14,9 @@ import Utilities from 'src/app/utils/utilities';
 import { EventsMastersModel } from 'src/app/model/event-master.model';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { MasterEventAditionalInfoModel } from 'src/app/model/events-masters-additionalInfo.model';
+import { MarketService } from '@services/sio/market.service';
+import { CreateEventMasterEnsRegistryModalComponent } from '../create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
+import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
 
 @Component({
   selector: 'create-event-master',
@@ -41,6 +44,8 @@ export class CreateEventMasterComponent implements OnInit {
   /**viewChilds y Configuración grid de elementos */
   @ViewChild('endDateCreateZone', { static: false }) public endDateCreateZone: DatetimeComponent;
   @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('modalENS', { static: false }) public modalCreateOrEditEnsRegistry: CreateEventMasterEnsRegistryModalComponent;
+  
   pageSettings: PageSettingsModel;
   public toolbar: (ToolbarItems | ItemModel)[];
 
@@ -67,17 +72,28 @@ export class CreateEventMasterComponent implements OnInit {
   createOrEdit: boolean = true;
   utilities = new Utilities();
   defaultAgentShorName = '';
-  private sioAlert: any
+  private sioAlert: any;  
+
+  /** ENS GRID */
+  marketList: Array<any> = [];
+  typeList: Array<any> = [];
+  periodList: Array<any> = [];
+  public ensToolbar: (ToolbarItems | ItemModel)[];
+  ensAllRecords: Array<MasterEventsEnergyNotSupplied> = [];
   
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
-    private sioAlertService: SioAlertService) { 
+    private sioAlertService: SioAlertService,
+    private marketService: MarketService) { 
       this.sioAlert = new sioAlertMessage(sioAlertService)
     }
 
   ngOnInit() {
     this.pageSettings = { pageSizes: false, pageSize: 5 }
     this.toolbar = [{ text: '', tooltipText: 'Añadir acciones', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewActions' }];
+    this.ensToolbar = [{ text: '', tooltipText: 'Añadir acciones', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
+    this.getMarketList();
+    this.getPeriodList();
   }
 
   showModal() {
@@ -95,6 +111,14 @@ export class CreateEventMasterComponent implements OnInit {
     }
   }
 
+  ensDataBound() {
+    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
+      this.grid.toolbarModule.enableItems(['btnNewENS'], false); 
+    }else {
+      this.grid.toolbarModule.enableItems(['btnNewENS'], true);
+    }
+  }
+
   onChangeStartDate(event) {
     if(!isNullOrUndefined(event)) {
       this.startDateEvent = moment(event).format('MM/DD/YYYY HH:mm');
@@ -105,7 +129,7 @@ export class CreateEventMasterComponent implements OnInit {
     }
   }
 
-  onChangeEndDate(event) {
+  onChangeEndDate(event) {    
     if(!isNullOrUndefined(event)) {
       let endDate = moment(event).format('MM/DD/YYYY HH:mm');
       this.endDateMessage = '';
@@ -196,6 +220,12 @@ export class CreateEventMasterComponent implements OnInit {
     if(args.item.id == 'btnNewActions') {
       //mostrar modal para agregar acciones
       // this.showModalElements.emit({callModal: 'temporary', elementsSelected: this.elementsSelected});
+    }
+  }
+
+  ensclickHandler(args: any): void {
+    if(args.item.id == 'btnNewENS') {      
+      this.modalCreateOrEditEnsRegistry.showModal(this.marketList,this.typeList, this.periodList);
     }
   }
 
@@ -308,4 +338,21 @@ export class CreateEventMasterComponent implements OnInit {
     this.modalEventsMaster.hide();
   }
 
+  getMarketList(){ 
+    this.marketService.getAllMarketList()
+      .then((data) => {        
+        this.marketList = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });      
+  } 
+  
+  getPeriodList() {
+    if (this.periodList.length == 0){  
+      for (let i = 1; i < 25; i++) {
+        this.periodList.push({ "description": i, "value": i });
+      }
+    }    
+  }
 }

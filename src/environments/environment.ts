@@ -1,8 +1,8 @@
 export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
-  base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
-  // base_host: 'http://localhost:55504/',
+  //base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
+  base_host: 'http://localhost:55504/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/',
   base_hostweb: 'http://localhost:4200/',
   menu_url: '/proyectos/operaciones',
@@ -31,6 +31,7 @@ export const environment = {
     elementsType:'Tipo Elemento',
     statusAction: 'Estado de Acciones de Maniobra', 
     causeToHide: 'Instrucción CND',
+    ensTypes:'Tipos de ENS',
     statusCreateAction: '6e8b871a-df99-4ef3-840f-1647f23a1ac5',
     statusApprovedAction: '3b606bb9-8edd-408d-89ff-4995699241c6',
     statusCanceladoAction: '51be3d12-b830-4edd-8bec-c221afa1117c',
