@@ -15,7 +15,7 @@ import { EventsService } from 'src/app/api/services/sio/events.service';
 import { EventsManeuversComponent } from './events-maneuvers.component';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
-import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventActionTemporaryMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
+import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventActionTemporaryMock, eventDomainMock, eventMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
@@ -949,5 +949,26 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.elementsEvents = [];
     component.searchContentElement(data, id);
     expect(component.searchElements).toBeNull();
+  });
+  
+  it('newActionsTemporaryModeListener', () => {
+    let data = actionsTemporaryValidated.slice();
+    component.eventsData = eventMock.slice();
+    component.newActionsTemporaryModeListener(data);
+    expect(component).toBeTruthy();
+  });
+
+  it('updateActionsTemporaryModeListener', () => {
+    let data = actionsTemporaryValidated.slice();
+    component.eventsData = eventMock.slice();
+    component.updateActionsTemporaryModeListener(data);
+    expect(component).toBeTruthy();
+  });
+
+  it('deleteActionsTemporaryModeListener', () => {
+    let data = actionsTemporaryValidated.slice();
+    component.eventsData = eventMock.slice();
+    component.deleteActionsTemporaryModeListener([data[0].id, data[1].id]);
+    expect(component).toBeTruthy();
   });
 })
