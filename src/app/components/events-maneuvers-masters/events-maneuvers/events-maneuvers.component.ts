@@ -1187,6 +1187,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedCancel(arrayActions: Array<ActionsTemporaryModel>) {
+    const eventId = arrayActions[0].eventId;
     arrayActions[0].modeEdition = arrayActions[1].modeEdition = false;
     if (!arrayActions[0].isNew){
       this.editionOfUser(arrayActions, null, false);
@@ -1200,7 +1201,18 @@ export class EventsManeuversComponent implements OnInit {
       errorActions =>{
         this.utilities.parseMessageServerInMessageUser(errorActions);
       })
-    }
+    }else{
+      //Crea nuevo modelo de acciones para restaurar al modo inicial
+      const id = Guid.create().toString();
+      let actionsTemporaryForDefault =[this.setModelActionsTemporary({"id":eventId},id,0),this.setModelActionsTemporary({"id":eventId},id,1)];
+      actionsTemporaryForDefault[0].modeEdition = actionsTemporaryForDefault[1].modeEdition = false;
+      //Busqueda de posiciones de evento y acciones
+      let indexEvent = this.eventsData.findIndex(action => action.id == arrayActions[0].eventId);
+      if(indexEvent != -1){
+        let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == arrayActions[0].actionObjectId);
+        this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actionsTemporaryForDefault];
+      }
+     }
   }
   //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
