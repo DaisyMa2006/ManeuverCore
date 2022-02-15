@@ -1,5 +1,6 @@
 import { Deserializable } from "./deserializable";
 import { ElementModel } from "./element.model";
+import { MasterEventsEnergyNotSupplied } from "./event-master-EnergyNotSupplied.model";
 import { MasterEventAditionalInfoModel } from "./events-masters-additionalInfo.model";
 import { TypeValuesModel } from "./type-values.model";
 
@@ -18,4 +19,5 @@ export class EventsMastersModel extends Deserializable {
     cndClassification: TypeValuesModel;
     ensValue: string; // se debe mapear el sprint siguiente
     masterEventAditionalInfo: MasterEventAditionalInfoModel;
+    masterEventsEnergyNotSupplied : Array<MasterEventsEnergyNotSupplied>;
 }

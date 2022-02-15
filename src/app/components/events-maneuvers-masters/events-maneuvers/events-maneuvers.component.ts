@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren, DoCheck, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren} from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
@@ -263,10 +263,7 @@ export class EventsManeuversComponent implements OnInit {
 
   loadEnableDeafult() {
     this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
-    this.actionsEvents.map(act => {
-      if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'
-      return act;
-    });
+    this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
 
   loadEventCategories() {
@@ -1125,7 +1122,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   validateFormBeforeSave(actionsData) {
-    actionsData.forEach((action, index) => {
+    actionsData.forEach(action => {
       action.errorElement = isNullOrUndefined(action.elementId);
       if (action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
       //Valida tiempos llenos para asignaci+ón de valores a nulos
@@ -1133,8 +1130,7 @@ export class EventsManeuversComponent implements OnInit {
       //Validación de tiempos
       this.validateTimesOfaction(action);
     });
-    let result = actionsData.length == 2 ? !(actionsData[0].errorElement || this.changeErrorTime) : !(actionsData[0].errorElement || this.changeErrorTime);
-    return result;
+    return !(actionsData[0].errorElement || this.changeErrorTime);
   }
 
   validateTimeNotNulls(action) {
@@ -1187,6 +1183,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   clickedCancel(arrayActions: Array<ActionsTemporaryModel>) {
+    const eventId = arrayActions[0].eventId;
     arrayActions[0].modeEdition = arrayActions[1].modeEdition = false;
     if (!arrayActions[0].isNew){
       this.editionOfUser(arrayActions, null, false);
@@ -1200,7 +1197,18 @@ export class EventsManeuversComponent implements OnInit {
       errorActions =>{
         this.utilities.parseMessageServerInMessageUser(errorActions);
       })
-    }
+    }else{
+      //Crea nuevo modelo de acciones para restaurar al modo inicial
+      const id = Guid.create().toString();
+      let actionsTemporaryForDefault =[this.setModelActionsTemporary({"id":eventId},id,0),this.setModelActionsTemporary({"id":eventId},id,1)];
+      actionsTemporaryForDefault[0].modeEdition = actionsTemporaryForDefault[1].modeEdition = false;
+      //Busqueda de posiciones de evento y acciones
+      let indexEvent = this.eventsData.findIndex(action => action.id == arrayActions[0].eventId);
+      if(indexEvent != -1){
+        let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == arrayActions[0].actionObjectId);
+        this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actionsTemporaryForDefault];
+      }
+     }
   }
   //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
