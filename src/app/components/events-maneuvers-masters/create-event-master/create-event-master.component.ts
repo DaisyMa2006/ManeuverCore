@@ -81,6 +81,7 @@ export class CreateEventMasterComponent implements OnInit {
   periodList: Array<any> = [];
   public ensToolbar: (ToolbarItems | ItemModel)[];
   ensAllRecords: Array<MasterEventsEnergyNotSupplied> = [];
+  showEnsGrid: boolean = false;
   
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
@@ -92,8 +93,8 @@ export class CreateEventMasterComponent implements OnInit {
 
   ngOnInit() {
     this.pageSettings = { pageSizes: false, pageSize: 5 }
-    this.toolbar = [{ text: '', tooltipText: 'Añadir acciones', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewActions' }];
-    this.ensToolbar = [{ text: '', tooltipText: 'Añadir acciones', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
+    this.toolbar = [{ text: '', tooltipText: 'Añadir eventos', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewActions' }];
+    this.ensToolbar = [{ text: '', tooltipText: 'Añadir ENS', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
     this.getMarketList();
     this.getPeriodList();
     this.getTypeEnsList();
@@ -157,6 +158,8 @@ export class CreateEventMasterComponent implements OnInit {
 
   onChangeStatus(event) {
     this.defaultStatus = event.itemData.id;
+    this.showEnsGrid = event.itemData.id == environment.statusForEventMaster.validated;
+    this.clearEnsRecords(this.showEnsGrid);
   }
 
   onChangeDescription(event) {
@@ -197,8 +200,7 @@ export class CreateEventMasterComponent implements OnInit {
       this.defaultClassification = event.itemData.id;
       this.classificationMessage = '';
       this.checkCNO = !isNullOrUndefined(environment.classificationsForActiveCheckCNO.find(itemClassification => itemClassification == event.itemData.id));
-      this.checkENS = !this.checkCNO;
-      this.clearEnsRecords(this.checkENS);
+      this.checkENS = !this.checkCNO;      
       this.checksMessage = '';
     }
   }
@@ -211,15 +213,13 @@ export class CreateEventMasterComponent implements OnInit {
   onChangeENS(event) {
     this.checkENS = event.checked;
     this.checkCNO = this.checkENS ? !this.checkENS : this.checkCNO;
-    this.checksMessage = '';
-    this.clearEnsRecords(this.checkENS);
+    this.checksMessage = '';   
   }
 
   onChangeCNO(event) {
     this.checkCNO = event.checked;
     this.checkENS = !this.checkCNO;
     this.checksMessage = '';
-    this.clearEnsRecords(this.checkENS);
   }
 
   clickHandler(args: any): void {
@@ -244,7 +244,6 @@ export class CreateEventMasterComponent implements OnInit {
     this.causeMessage = (isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
     this.classificationMessage = (isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
     this.checksMessage = !this.checkDNA && !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
-    this.clearEnsRecords(this.checkENS);
     if (this.startDateMessage != '' || this.endDateMessage != '' || this.agentMessage != '' || this.descriptionMessage != '' ||
         this.causeMessage != '' || this.classificationMessage != '' || this.checksMessage != '') {
       return false;
@@ -403,8 +402,8 @@ export class CreateEventMasterComponent implements OnInit {
     }    
   }
 
-  clearEnsRecords(checkENS: boolean){
-    if(!checkENS){
+  clearEnsRecords(showEndGrid: boolean){
+    if(!showEndGrid){
       this.ensAllRecords = [];
     }
   }

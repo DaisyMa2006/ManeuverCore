@@ -40,7 +40,7 @@
                     <div class="col-md-4 col-sm-12">
                         <label class="title">PENS<span class="sio-required">*</span></label>
                         <ejs-numerictextbox id="valuePENS" [showSpinButton]='false' decimals='4' format='n4'  floatLabelType= 'Auto' [value]="pensValue" min="0"
-                            max="999999999999999999" (change)="changePENSValue($event)">
+                            max="100" (change)="changePENSValue($event)">
                         </ejs-numerictextbox>
                         <span class="m-1 sio-message-error" *ngIf="pensMessage != ''">{{ pensMessage }}</span>
                     </div>

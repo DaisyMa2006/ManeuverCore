@@ -15,12 +15,14 @@ import { EventsMastersService } from 'src/app/api/services/sio/events-masters.se
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { EventsMastersModel } from 'src/app/model/event-master.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TypeValuesService } from '@services/sio/type-values.service';
 
 describe('CreateEventMasterComponent', () => {
   let component: CreateEventMasterComponent;
   let fixture: ComponentFixture<CreateEventMasterComponent>;
   let eventsMastersService: EventsMastersService;
-  let sioAlertService: SioAlertService
+  let sioAlertService: SioAlertService;
+  let typeValuesService: TypeValuesService;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -36,6 +38,7 @@ describe('CreateEventMasterComponent', () => {
       providers: [
         AuthenticationService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        TypeValuesService
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -49,6 +52,7 @@ describe('CreateEventMasterComponent', () => {
     fixture = TestBed.createComponent(CreateEventMasterComponent);
     eventsMastersService = TestBed.get(EventsMastersService);
     sioAlertService = TestBed.get(SioAlertService);
+    typeValuesService = TestBed.get(TypeValuesService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
