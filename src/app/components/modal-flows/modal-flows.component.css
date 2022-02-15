@@ -29,3 +29,14 @@
     flex: 0 0 90%;
     max-width: 40%;
 }
+
+.maneuver-inconsistency{
+  /* #e96729 */
+  color: #ffffff;
+  border: 2px solid #ff6a13;
+  background-color: #ff6a13;
+  padding: 9px 7px !important;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 10px;
+}
