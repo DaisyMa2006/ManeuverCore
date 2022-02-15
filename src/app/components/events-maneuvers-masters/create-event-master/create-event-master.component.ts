@@ -43,6 +43,7 @@ export class CreateEventMasterComponent implements OnInit {
   public titleModal = 'Evento Maestro';
 
   /**viewChilds y Configuración grid de elementos */
+  @ViewChild('startDateCreateZone', { static: false }) public startDateCreateZone: DatetimeComponent;
   @ViewChild('endDateCreateZone', { static: false }) public endDateCreateZone: DatetimeComponent;
   @ViewChild('grid', { static: false }) public grid: GridComponent;
   @ViewChild('modalENS', { static: false }) public modalCreateOrEditEnsRegistry: CreateEventMasterEnsRegistryModalComponent;
@@ -124,7 +125,8 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   onChangeStartDate(event) {
-    if(!isNullOrUndefined(event)) {
+    if (!isNullOrUndefined(event)) {
+      this.startDateCreateZone.setValue(event);
       this.startDateEvent = moment(event).format('MM/DD/YYYY HH:mm');
       this.endDateEvent = this.startDateEvent > this.endDateEvent ? this.startDateEvent : this.endDateEvent;
       this.startDateMessage = '';
@@ -320,8 +322,15 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   clearForm() {
-    this.startDateEvent = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY HH:mm');
-    this.endDateEvent = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY HH:mm');
+    const actualDay = new Date();
+    const dayMinusThree = moment(moment(actualDay).subtract(3, 'day'));
+
+    this.startDateEvent = dayMinusThree.format('MM/DD/YYYY HH:mm');
+    this.startDateCreateZone.setValue(dayMinusThree.toDate());
+
+    this.endDateEvent = dayMinusThree.format('MM/DD/YYYY HH:mm');
+    this.endDateCreateZone.setValue(dayMinusThree.toDate());
+
     this.defaultAgent = this.loginAgent;
     this.defaultStatus = environment.statusForEventMaster.created;
     this.valueDescription = '';
