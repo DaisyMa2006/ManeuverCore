@@ -1,9 +1,10 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
+import { MarketModel } from '@models/market.model';
 import { TypeValuesModel } from '@models/type-values.model';
 import { NumericTextBoxAllModule } from '@syncfusion/ej2-angular-inputs';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
-import { isNullOrUndefined } from '@syncfusion/ej2-base';
+import { isNullOrUndefined } from 'util';
 
 @Component({
   selector: 'create-event-master-ens-registry-modal',
@@ -21,18 +22,18 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   public titleModal = 'Energía No Suministrada';
 
   flagIsCreatingENS : boolean = true;
-  marketList: Array<any> = [];
+  marketList: Array<MarketModel> = [];
   typeList: Array<any> = [];
   periodList: Array<any> = [];
 
   /** Form Values */
   masterEnsToEditing: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();  
-  marketSelectedId: string;
-  marketSelectedCompania: string;
-  marketSelectedSigla: string;
-  typeSelectedId: string;
+  marketSelectedId: string = '';
+  marketSelectedCompania: string = '';
+  marketSelectedSigla: string = '';
+  typeSelectedId: string = '';
   typeSelectedValue: TypeValuesModel;
-  periodSelectedId: string;
+  periodSelectedId: string = '';
   ensValue: number;
   pensValue: number;
   marketMessage = '';
@@ -51,19 +52,14 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   }
 
   showModal(marketList, typeList, periodList ) {
-    if(this.flagIsCreatingENS) {
-      this.clearForm();  
-      this.marketList = marketList;
-      this.typeList = typeList;
-      this.periodList = periodList;    
-    } 
-    else{
-      this.marketList = marketList;
-      this.typeList = typeList;
-      this.periodList = periodList;
+    this.clearForm();  
+    this.marketList = marketList;
+    this.typeList = typeList;
+    this.periodList = periodList;
+
+    if(!this.flagIsCreatingENS) {
       this.loadEnsRegistryToEdit();
-    }
-    
+    }        
     this.modalENSEventsMaster.show();
   }
 
@@ -123,11 +119,11 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   }
 
   validateForm() {
-    this.marketMessage = (isNullOrUndefined(this.marketSelectedId)) ? 'El campo Mercado es obligatorio.' : '';
-    this.typeMessage = (isNullOrUndefined(this.typeSelectedId)) ? 'El campo Tipo es obligatorio.': '';
+    this.marketMessage = (isNullOrUndefined(this.marketSelectedId) || this.marketSelectedId == '') ? 'El campo Mercado es obligatorio.' : '';
+    this.typeMessage = (isNullOrUndefined(this.typeSelectedId) || this.typeSelectedId == '') ? 'El campo Tipo es obligatorio.': '';
     this.ensMessage = (isNullOrUndefined(this.ensValue)) ? 'El campo ENS es obligatorio.' : '';
     this.pensMessage = (isNullOrUndefined(this.pensValue)) ? 'El campo PENS es obligatorio.' : '';
-    this.periodMessage = (isNullOrUndefined(this.periodSelectedId)) ? 'El campo Periodo es obligatorio.' : '';
+    this.periodMessage = (isNullOrUndefined(this.periodSelectedId)|| this.periodSelectedId == '') ? 'El campo Periodo es obligatorio.' : '';
     
     if (this.marketMessage != '' || this.typeMessage != '' || this.ensMessage != '' || this.pensMessage != '' || this.periodMessage != '') {
       return false;
@@ -140,9 +136,9 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
     this.marketList = [];
     this.typeList = [];
     this.periodList = [];
-    this.marketSelectedId = undefined;
-    this.typeSelectedId = undefined;
-    this.periodSelectedId = undefined;
+    this.marketSelectedId = '';
+    this.typeSelectedId = '';
+    this.periodSelectedId = '';
     this.ensValue= undefined;
     this.pensValue= undefined;
     this.marketMessage = '';
