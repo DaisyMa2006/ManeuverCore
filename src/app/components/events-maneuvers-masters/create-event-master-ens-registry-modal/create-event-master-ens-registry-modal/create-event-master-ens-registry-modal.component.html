@@ -1,0 +1,68 @@
+<div class="control-section">
+    <ejs-dialog #modalENSEventsMaster
+        [width]='widthModalENSEventsMaster'
+        [animationSettings]='animationSettingsENSEventsMaster'
+        [showCloseIcon]='showCloseIconENSEventsMaster'
+        [position]='position'
+        [visible]='false'
+        [isModal]='true'
+        allowDragging='false'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row">
+                    <div class="col-md-4 col-sm-12">
+                        <label class="title">Mercado <span class="sio-required">*</span></label>
+                        <dropdownlist [data]="marketList" [text]="'Seleccione mercado'" [defaultValue]="marketSelectedId" (valueChange)="changeMarket($event)"
+                            [value]="'objID1'" [description]="'sigla'" [enableClear]="false">
+                        </dropdownlist>
+                        <span class="m-1 sio-message-error" *ngIf="marketMessage != ''">{{ marketMessage }}</span>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <label class="title">Tipo <span class="sio-required">*</span></label>
+                        <dropdownlist [data]="typeList" [text]="'Seleccione tipo'" [defaultValue]="typeSelectedId" (valueChange)="changeType($event)"
+                            [value]="'id'" [description]="'value'" [enableClear]="false">
+                        </dropdownlist>
+                        <span class="m-1 sio-message-error" *ngIf="typeMessage != ''">{{ typeMessage }}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-4 col-sm-12 ">
+                        <label class="title">ENS[MWh]<span class="sio-required">*</span></label>
+                        <ejs-numerictextbox id="valueENS" [showSpinButton]='false' decimals='4' format='n4'  floatLabelType= 'Auto'  [value]="ensValue" min="0"
+                            max="999999999999999999" (change)="changeENSnValue($event)">
+                        </ejs-numerictextbox>
+                        <span class="m-1 sio-message-error" *ngIf="ensMessage != ''">{{ ensMessage }}</span>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <label class="title">PENS<span class="sio-required">*</span></label>
+                        <ejs-numerictextbox id="valuePENS" [showSpinButton]='false' decimals='4' format='n4'  floatLabelType= 'Auto' [value]="pensValue" min="0"
+                            max="999999999999999999" (change)="changePENSValue($event)">
+                        </ejs-numerictextbox>
+                        <span class="m-1 sio-message-error" *ngIf="pensMessage != ''">{{ pensMessage }}</span>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <label class="title">Periodo <span class="sio-required">*</span></label>
+                        <dropdownlist [data]="periodList" [text]="'Seleccione periodo'" [defaultValue]="periodSelectedId" (valueChange)="changePeriod($event)"
+                            [value]="'value'" [description]="'description'" [enableClear]="false">                            
+                        </dropdownlist>
+                        <span class="m-1 sio-message-error" *ngIf="periodMessage != ''">{{ periodMessage }}</span>
+                    </div>
+                </div>  
+            </div>
+            
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"data-dismiss="modal">
+                Cancelar
+            </button>
+            <button type="button" (click)="createOrEditENSRegistry()" class="btn sio-btn-primary m-1">
+                Guardar
+            </button>
+        </ng-template>
+    </ejs-dialog>
+</div>
+

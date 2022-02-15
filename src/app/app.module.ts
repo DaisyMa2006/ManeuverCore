@@ -143,6 +143,7 @@ import { OpenAffectationsComponent } from './components/modal-open-affectations/
 import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
 import { RouteService } from './services/route.service';
 import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
+import { CreateEventMasterEnsRegistryModalComponent } from './components/events-maneuvers-masters/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
 
 @NgModule({
   declarations: [
@@ -217,6 +218,7 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     OpenAffectationsComponent,
     ManeuversListComponent,
     AffectationsViewComponent,
+    CreateEventMasterEnsRegistryModalComponent,
   ],
   entryComponents: [
     MessageComponent
