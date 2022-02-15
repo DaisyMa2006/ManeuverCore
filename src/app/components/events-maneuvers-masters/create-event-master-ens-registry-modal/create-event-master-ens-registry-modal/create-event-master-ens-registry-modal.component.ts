@@ -1,4 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
+import { TypeValuesModel } from '@models/type-values.model';
 import { NumericTextBoxAllModule } from '@syncfusion/ej2-angular-inputs';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
@@ -24,10 +26,12 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   periodList: Array<any> = [];
 
   /** Form Values */
+  masterEnsToEditing: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();  
   marketSelectedId: string;
   marketSelectedCompania: string;
   marketSelectedSigla: string;
   typeSelectedId: string;
+  typeSelectedValue: TypeValuesModel;
   periodSelectedId: string;
   ensValue: number;
   pensValue: number;
@@ -37,6 +41,9 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   pensMessage = '';
   periodMessage = '';
 
+  @Output() addOrEditENSRegistry = new EventEmitter();
+
+
   constructor() { }
 
   ngOnInit(): void {
@@ -45,11 +52,18 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
 
   showModal(marketList, typeList, periodList ) {
     if(this.flagIsCreatingENS) {
-      this.clearForm();
+      this.clearForm();  
+      this.marketList = marketList;
+      this.typeList = typeList;
+      this.periodList = periodList;    
+    } 
+    else{
       this.marketList = marketList;
       this.typeList = typeList;
       this.periodList = periodList;
-    } 
+      this.loadEnsRegistryToEdit();
+    }
+    
     this.modalENSEventsMaster.show();
   }
 
@@ -69,8 +83,13 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
 
   changeType(event) {    
     if(event.isInteracted){ 
-      this.typeSelectedId = event.itemData.Id;
+      this.typeSelectedId = event.itemData.id;
       this.typeMessage = '';
+      let type = new TypeValuesModel();
+      type.id = event.itemData.id;
+      type.value = event.itemData.value;
+      type.description = event.itemData.description;
+      this.typeSelectedValue = type;
     }
   }
 
@@ -88,7 +107,7 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
     }
   }
 
-  changePENSnValue(event){
+  changePENSValue(event){
     if(event.isInteracted){ 
       this.pensValue = event.value;
       this.pensMessage = '';
@@ -96,12 +115,10 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   }
 
   createOrEditENSRegistry(){
-    if(this.validateForm()) {
-      if(this.flagIsCreatingENS) {
-       
-      }else {
-        
-      }
+    if(this.validateForm()) {     
+      let dataToSend = this.createEnsObject();
+      this.addOrEditENSRegistry.emit(dataToSend);
+      this.closeModal();      
     }
   }
 
@@ -133,6 +150,37 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
     this.ensMessage = '';
     this.pensMessage = '';
     this.periodMessage = '';
+  }
+
+  createEnsObject(){
+    let masterEventsEnergyNotSupplied: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();
+    masterEventsEnergyNotSupplied.id = this.flagIsCreatingENS ? this.generateNewGuid() : this.masterEnsToEditing.id;
+    masterEventsEnergyNotSupplied.marketId = this.marketSelectedId;
+    masterEventsEnergyNotSupplied.marketInitials = this.marketSelectedSigla;
+    masterEventsEnergyNotSupplied.marketName = this.marketSelectedCompania;
+    masterEventsEnergyNotSupplied.ensTypeId = this.typeSelectedId;
+    masterEventsEnergyNotSupplied.ensType = this.typeSelectedValue;
+    masterEventsEnergyNotSupplied.ensValue = this.ensValue;
+    masterEventsEnergyNotSupplied.pensValue = this.pensValue;
+    masterEventsEnergyNotSupplied.period = this.periodSelectedId; 
+    return masterEventsEnergyNotSupplied;
+  }
+
+  loadEnsRegistryToEdit(){
+    this.marketSelectedId = this.masterEnsToEditing.marketId;
+    this.marketSelectedSigla = this.masterEnsToEditing.marketInitials;
+    this.marketSelectedCompania = this.masterEnsToEditing.marketName;
+    this.typeSelectedId = this.masterEnsToEditing.ensTypeId;
+    this.typeSelectedValue = this.masterEnsToEditing.ensType
+    this.ensValue = this.masterEnsToEditing.ensValue
+    this.pensValue = this.masterEnsToEditing.pensValue
+    this.periodSelectedId = this.masterEnsToEditing.period
+  }
+
+  generateNewGuid(){
+    let u = Date.now().toString(16) + Math.random().toString(16) + '0'.repeat(16);
+    let guid = [u.substr(0,8), u.substr(8,4), '4000-8' + u.substr(13,3), u.substr(16,12)].join('-');
+    return guid;
   }
 
 }

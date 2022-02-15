@@ -10,6 +10,7 @@ export class MasterEventsEnergyNotSupplied extends Deserializable {
     period: string;
     ensValue: number;
     pensValue: number;
+    marketId: string
     marketInitials: string;
     marketName: string;
     ensType: TypeValuesModel;

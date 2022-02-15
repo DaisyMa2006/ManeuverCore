@@ -19,5 +19,5 @@ export class EventsMastersModel extends Deserializable {
     cndClassification: TypeValuesModel;
     ensValue: string; // se debe mapear el sprint siguiente
     masterEventAditionalInfo: MasterEventAditionalInfoModel;
-    masterEventsEnergyNotSupplied : MasterEventsEnergyNotSupplied
+    masterEventsEnergyNotSupplied : Array<MasterEventsEnergyNotSupplied>;
 }

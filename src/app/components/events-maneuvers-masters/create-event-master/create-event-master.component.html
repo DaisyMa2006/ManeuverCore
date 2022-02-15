@@ -134,7 +134,7 @@
                     </div>                   
                     <div class="col-md-12 col-sm-12">                        
                         <ejs-grid #grid [dataSource]='ensAllRecords' [allowPaging]="true" [enableHover]="false" [allowTextWrap]='true'
-                            [allowGrouping]="false"[allowSelection]="true" [allowFiltering]="false" [pageSettings]="pageSettings" 
+                            [allowGrouping]="false"[allowSelection]="false" [allowFiltering]="false" [pageSettings]="pageSettings" 
                             [toolbar]='ensToolbar' (toolbarClick)='ensclickHandler($event)' (dataBound)='ensDataBound()'>
                             <e-columns>
                                 <e-column field='id' headerText='id' [visible]="false" isPrimaryKey='true'></e-column>
@@ -143,18 +143,16 @@
                                 <e-column field='ensValue' headerText='ENS' width='30'></e-column>
                                 <e-column field='pensValue' headerText='PENS' width='30'></e-column>
                                 <e-column field='period' headerText='Periodo' width='20'></e-column>
-                                <e-column field='elementId' headerText='Acciones' width='40'>
-                                    <ng-template #template let-elementOfZone>
+                                <e-column field='id' headerText='Acciones' width='40'>
+                                    <ng-template #template let-ensRegistry>
                                         <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
-                                            (click)="deleteENSRegistry(id)"></button>
+                                            (click)="deleteENSRegistry(ensRegistry)"></button>
                                         <button type="reset" class="btn sio-icon ico-editar px-1 f-16" title="Eliminar"
-                                            (click)="editENSRegistry(id)"></button>                                            
+                                            (click)="editENSRegistry(ensRegistry)"></button>                                            
                                     </ng-template>
-                                </e-column>
-                                
+                                </e-column>                                
                             </e-columns>
-                        </ejs-grid>
-                        <span class="m-1 sio-message-error" *ngIf="elementsMessage != ''">{{ elementsMessage }}</span>
+                        </ejs-grid>                        
                     </div>
                 </div>
             </div>
@@ -168,6 +166,6 @@
     </ejs-dialog>
 </div>
 
-<create-event-master-ens-registry-modal #modalENS>
+<create-event-master-ens-registry-modal #modalENS (addOrEditENSRegistry)="addOrEditENSRegistryEvent($event)">
 
 </create-event-master-ens-registry-modal>

@@ -17,6 +17,7 @@ import { MasterEventAditionalInfoModel } from 'src/app/model/events-masters-addi
 import { MarketService } from '@services/sio/market.service';
 import { CreateEventMasterEnsRegistryModalComponent } from '../create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
 import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
+import { TypeValuesService } from '@services/sio/type-values.service';
 
 @Component({
   selector: 'create-event-master',
@@ -84,7 +85,8 @@ export class CreateEventMasterComponent implements OnInit {
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
     private sioAlertService: SioAlertService,
-    private marketService: MarketService) { 
+    private marketService: MarketService,
+    private typeValuesService: TypeValuesService) { 
       this.sioAlert = new sioAlertMessage(sioAlertService)
     }
 
@@ -94,6 +96,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.ensToolbar = [{ text: '', tooltipText: 'Añadir acciones', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
     this.getMarketList();
     this.getPeriodList();
+    this.getTypeEnsList();
   }
 
   showModal() {
@@ -195,6 +198,7 @@ export class CreateEventMasterComponent implements OnInit {
       this.classificationMessage = '';
       this.checkCNO = !isNullOrUndefined(environment.classificationsForActiveCheckCNO.find(itemClassification => itemClassification == event.itemData.id));
       this.checkENS = !this.checkCNO;
+      this.clearEnsRecords(this.checkENS);
       this.checksMessage = '';
     }
   }
@@ -208,12 +212,14 @@ export class CreateEventMasterComponent implements OnInit {
     this.checkENS = event.checked;
     this.checkCNO = this.checkENS ? !this.checkENS : this.checkCNO;
     this.checksMessage = '';
+    this.clearEnsRecords(this.checkENS);
   }
 
   onChangeCNO(event) {
     this.checkCNO = event.checked;
     this.checkENS = !this.checkCNO;
     this.checksMessage = '';
+    this.clearEnsRecords(this.checkENS);
   }
 
   clickHandler(args: any): void {
@@ -224,7 +230,8 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   ensclickHandler(args: any): void {
-    if(args.item.id == 'btnNewENS') {      
+    if(args.item.id == 'btnNewENS') {    
+      this.modalCreateOrEditEnsRegistry.flagIsCreatingENS = true;  
       this.modalCreateOrEditEnsRegistry.showModal(this.marketList,this.typeList, this.periodList);
     }
   }
@@ -237,7 +244,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.causeMessage = (isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
     this.classificationMessage = (isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
     this.checksMessage = !this.checkDNA && !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
-    
+    this.clearEnsRecords(this.checkENS);
     if (this.startDateMessage != '' || this.endDateMessage != '' || this.agentMessage != '' || this.descriptionMessage != '' ||
         this.causeMessage != '' || this.classificationMessage != '' || this.checksMessage != '') {
       return false;
@@ -259,6 +266,7 @@ export class CreateEventMasterComponent implements OnInit {
     eventMaster.masterEventAditionalInfo.hasDNA = this.checkDNA;
     eventMaster.masterEventAditionalInfo.hasENS = this.checkENS;
     eventMaster.masterEventAditionalInfo.hasCNO = this.checkCNO;
+    eventMaster.masterEventsEnergyNotSupplied = this.ensAllRecords;
     return eventMaster;
   }
 
@@ -332,6 +340,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.classificationMessage = '';
     this.checksMessage = '';
     this.createOrEdit = true;
+    this.ensAllRecords = [];
   }
 
   closeModal() {
@@ -354,5 +363,49 @@ export class CreateEventMasterComponent implements OnInit {
         this.periodList.push({ "description": i, "value": i });
       }
     }    
+  }
+
+  getTypeEnsList(){
+    this.typeValuesService.getbytype(environment.type_values.ensTypes)
+      .then((data) =>{
+        this.typeList = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+  addOrEditENSRegistryEvent(event){
+    let index = this.ensAllRecords.findIndex(s => s.id== event.id);
+    if (index != -1){
+      this.ensAllRecords.splice(index,1,event);
+    }
+    else{
+      this.ensAllRecords.push(event);      
+    }   
+    this.ensAllRecords = [...this.ensAllRecords];
+  }
+
+  deleteENSRegistry(data){   
+    let index = this.ensAllRecords.findIndex(s => s.id== data.id);
+    if (index != -1){
+      this.ensAllRecords.splice(index,1);
+      this.ensAllRecords = [...this.ensAllRecords];
+    }         
+  }
+
+  editENSRegistry(data){    
+    let index = this.ensAllRecords.findIndex(s => s.id== data.id);
+    if (index != -1){
+      this.modalCreateOrEditEnsRegistry.flagIsCreatingENS = false;
+      this.modalCreateOrEditEnsRegistry.masterEnsToEditing = this.ensAllRecords[index];
+      this.modalCreateOrEditEnsRegistry.showModal(this.marketList,this.typeList, this.periodList);    
+    }    
+  }
+
+  clearEnsRecords(checkENS: boolean){
+    if(!checkENS){
+      this.ensAllRecords = [];
+    }
   }
 }
