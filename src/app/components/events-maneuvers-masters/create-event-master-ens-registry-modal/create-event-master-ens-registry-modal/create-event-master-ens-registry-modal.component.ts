@@ -15,7 +15,7 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
 
   /**Define propiedades en modal */
   @ViewChild('modalENSEventsMaster', { static: false }) public modalENSEventsMaster: DialogComponent;
-  public widthModalENSEventsMaster = '35%';
+  public widthModalENSEventsMaster = '50%';
   public animationSettingsENSEventsMaster = { effect: 'None' };
   public showCloseIconENSEventsMaster = true;
   public position: object = { X: 'center', Y: 'center' }; 
