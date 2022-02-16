@@ -15,13 +15,16 @@
                 <div class="row m-0">
                     <div class="col-md-3">
                         <label class="title">Fecha / Hora inicio <span class="sio-required">*</span></label>
-                        <datetime #startDateCreateZone [date]='startDateEvent' (valueChange)="onChangeStartDate($event)"
+                        <datetime #startDateCreateZone
+                            (valueChange)="onChangeStartDate($event)"
                             [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></datetime>
                         <span class="m-1 sio-message-error" *ngIf="startDateMessage != ''">{{ startDateMessage }}</span>
                     </div>
                     <div class="col-md-3">
                         <label class="title">Fecha / Hora fin <span class="sio-required">*</span></label>
-                        <datetime #endDateCreateZone [date]='endDateEvent' (valueChange)="onChangeEndDate($event)" [min]="startDateEvent"
+                        <datetime #endDateCreateZone
+                            (valueChange)="onChangeEndDate($event)" 
+                            [min]="startDateEvent"
                             [enabled]="validated.EVM_CREAR_EVENTO_MAESTRO"></datetime>
                         <span class="m-1 sio-message-error" *ngIf="endDateMessage != ''">{{ endDateMessage }}</span>
                     </div>
@@ -126,6 +129,35 @@
                         <span class="m-1 sio-message-error" *ngIf="elementsMessage != ''">{{ elementsMessage }}</span>
                     </div>
                 </div>
+                <br>
+                
+                <div class="row m-0" *ngIf="showEnsGrid"> 
+                    <div class="col-md-12 col-sm-12 mb-2" >
+                        <span class="mt-1 ens-label">ENS</span>                        
+                    </div>                   
+                    <div class="col-md-12 col-sm-12">                        
+                        <ejs-grid #grid [dataSource]='ensAllRecords' [allowPaging]="true" [enableHover]="false" [allowTextWrap]='true'
+                            [allowGrouping]="false"[allowSelection]="false" [allowFiltering]="false" [pageSettings]="pageSettings" 
+                            [toolbar]='ensToolbar' (toolbarClick)='ensclickHandler($event)' (dataBound)='ensDataBound()'>
+                            <e-columns>
+                                <e-column field='id' headerText='id' [visible]="false" isPrimaryKey='true'></e-column>
+                                <e-column field='marketInitials' headerText='Mercado' width='30'></e-column>
+                                <e-column field='ensType.value' headerText='Tipo' width='30'></e-column>
+                                <e-column field='ensValue' headerText='ENS' width='30'></e-column>
+                                <e-column field='pensValue' headerText='PENS' width='30'></e-column>
+                                <e-column field='period' headerText='Periodo' width='20'></e-column>
+                                <e-column field='id' headerText='Acciones' width='40'>
+                                    <ng-template #template let-ensRegistry>
+                                        <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
+                                            (click)="deleteENSRegistry(ensRegistry)"></button>
+                                        <button type="reset" class="btn sio-icon ico-editar px-1 f-16" title="Eliminar"
+                                            (click)="editENSRegistry(ensRegistry)"></button>                                            
+                                    </ng-template>
+                                </e-column>                                
+                            </e-columns>
+                        </ejs-grid>                        
+                    </div>
+                </div>
             </div>
         </ng-template>
         <ng-template #footerTemplate>
@@ -136,3 +168,7 @@
         </ng-template>
     </ejs-dialog>
 </div>
+
+<create-event-master-ens-registry-modal #modalENS (addOrEditENSRegistry)="addOrEditENSRegistryEvent($event)">
+
+</create-event-master-ens-registry-modal>
