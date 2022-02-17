@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { GridComponent, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
+import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { TypicalFlowElementModel } from 'src/app/model/typicalflow-element.model';
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups';

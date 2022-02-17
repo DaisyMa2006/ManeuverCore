@@ -1141,6 +1141,7 @@ describe('ManeuversComponent', () => {
     const arg = new ConsignacionesModel()
     component.hideModals = () => { }
     spyOn(maneuversService, 'updateFields').and.returnValue(Promise.resolve());
+    component.user = {name: 'Sio-pruebas01'};
     component.saveChangeConsignment(arg);
     expect(maneuversService.updateFields).toHaveBeenCalled();
   })
@@ -1149,6 +1150,7 @@ describe('ManeuversComponent', () => {
     const arg = new ConsignacionesModel();
     component.hideModals = () => { }
     spyOn(maneuversService, 'updateFields').and.returnValue(Promise.reject({ status: 400 }));
+    component.user = {name: 'Sio-pruebas01'};
     component.saveChangeConsignment(arg);
     expect(maneuversService.updateFields).toHaveBeenCalled();
   })

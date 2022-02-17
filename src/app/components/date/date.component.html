@@ -1,16 +1,12 @@
-<kendo-datepicker 
-    [value]="dateValue" 
-    (valueChange)="change($event)" 
-    [placeholder]="format" 
-    [format]='format' 
-    [min]='minDate' 
-    [max]='maxDate' 
-    [readonly]="!enableEdit" 
-    [disabled]="!enabled"  
-    [readOnlyInput]="readOnly">
-  <kendo-datepicker-messages
-                      today="Hoy"
-                      now="Ahora"
-                      toggle="Cambiar calendario"
-                ></kendo-datepicker-messages>
-</kendo-datepicker>
+<ejs-datepicker ngControlDefault 
+  locale="es-CO" 
+  [value]="dateValue" 
+  [placeholder]="format" 
+  [enabled]="enabled"
+  [readonly]="readOnly" 
+  [min]="min" 
+  [max]="max" 
+  [format]="format" 
+  [showClearButton]="showClearButton"
+  (change)="change($event)">
+</ejs-datepicker>

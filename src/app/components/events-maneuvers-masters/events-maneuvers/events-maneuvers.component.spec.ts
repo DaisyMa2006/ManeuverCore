@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { GridModule, GridAllModule, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
-import { DatePickerModule, DateTimePickerModule } from '@progress/kendo-angular-dateinputs';
 import { DatePipe } from '@angular/common';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TooltipModule } from '@syncfusion/ej2-angular-popups';
@@ -16,7 +15,7 @@ import { EventsService } from 'src/app/api/services/sio/events.service';
 import { EventsManeuversComponent } from './events-maneuvers.component';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
-import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventActionTemporaryMock, eventDomainMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
+import { actionsTemporaryValidated, dataAfterListSecuencesMock, dataFlowMock, eventActionTemporaryMock, eventDomainMock, eventMock, eventsArrayMock, eventsListGridMock, eventsMock, eventUpdatedMock, flowsEventMock, flowsMock, flowToSaveMock, mocksEventsService, modalFlowDataMock, rowSelectedMock } from '@mocks/eventsMock';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
@@ -37,6 +36,7 @@ import { elementsMockClass } from '@utils/mocks/elementsMock';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { of, throwError } from 'rxjs';
 import * as moment from 'moment';
+import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { actionsMock } from '@utils/mocks/actionsMock';
 
 describe('Test in EventsManeuversComponent: ', () => {
@@ -84,13 +84,14 @@ describe('Test in EventsManeuversComponent: ', () => {
         HttpClientTestingModule,
         GridModule,
         GridAllModule,
-        DatePickerModule,
         RouterTestingModule,
         TooltipModule,
         FormsModule,
         ReactiveFormsModule,
+        NgbModule,
         DateTimePickerModule,
-        NgbModule
+        CalendarModule,
+        TimePickerModule
       ],
       providers: [
         EventsService,
@@ -577,14 +578,14 @@ describe('Test in EventsManeuversComponent: ', () => {
   });
 
   it('Should setted dateStart Value', () => {
-    const event = "2020-12-01T05:00:00.000Z";
+    const event = moment("2020-12-01T05:00:00.000Z").toDate();
     spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.changeStartDateManeuver(event);
     expect(component.dateStart).toEqual(new Date("2020-12-01T05:00:00.000Z"));
   });
 
   it('Should setted dateEnd Value', () => {
-    const event = "2020-12-01T05:00:00.000Z";
+    const event = moment("2020-12-01T05:00:00.000Z").toDate();
     spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.changeEndDateManeuver(event);
     expect(component.dateEnd).toEqual(new Date("2020-12-01T05:00:00.000Z"));
@@ -901,7 +902,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     let action = actionsMock.slice()[0];
     action.instructionTime = "2021-01-20T15:05:00";
     component.validateTimesOfaction(action);
-    expect(component.changeErrorTime).toBeTruthy();
+    expect(component.validateTimesOfaction).toBeTruthy();
   });
 
   it('should test validateTimesOfaction when the condicion is the 2', () => {
@@ -948,5 +949,26 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.elementsEvents = [];
     component.searchContentElement(data, id);
     expect(component.searchElements).toBeNull();
+  });
+  
+  it('newActionsTemporaryModeListener', () => {
+    let data = actionsTemporaryValidated.slice();
+    component.eventsData = eventMock.slice();
+    component.newActionsTemporaryModeListener(data);
+    expect(component).toBeTruthy();
+  });
+
+  it('updateActionsTemporaryModeListener', () => {
+    let data = actionsTemporaryValidated.slice();
+    component.eventsData = eventMock.slice();
+    component.updateActionsTemporaryModeListener(data);
+    expect(component).toBeTruthy();
+  });
+
+  it('deleteActionsTemporaryModeListener', () => {
+    let data = actionsTemporaryValidated.slice();
+    component.eventsData = eventMock.slice();
+    component.deleteActionsTemporaryModeListener([data[0].id, data[1].id]);
+    expect(component).toBeTruthy();
   });
 })

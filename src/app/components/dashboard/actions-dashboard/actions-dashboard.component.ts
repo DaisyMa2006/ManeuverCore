@@ -61,7 +61,6 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
     this.getDataGrid()
       .then((actions: Array<any>) => {
         this.actions = actions;
-        console.log(this.actions);
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));

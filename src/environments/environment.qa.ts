@@ -30,6 +30,7 @@ export const environment = {
     elementsType:'Tipo Elemento',
     statusAction: 'Estado de Acciones de Maniobra', 
     causeToHide: 'Instrucción CND',
+    ensTypes:'Tipos de ENS',
     statusCreateAction: '6e8b871a-df99-4ef3-840f-1647f23a1ac5',
     statusApprovedAction: '3b606bb9-8edd-408d-89ff-4995699241c6',
     statusCanceladoAction: '51be3d12-b830-4edd-8bec-c221afa1117c',

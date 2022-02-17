@@ -248,28 +248,17 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
 
   afectationOcult(data: Array<any>) {
-    const dateConvert = this.datePipe.transform(this.dateFilter, 'yyyy-MM-dd');
+    const dateConvert = moment(this.dateFilter).format('yyyy-MM-dd');
     // const dateConvert = this.datePipe.transform(this.dateConsignment, 'yyyy-MM-dd');
     let affectationArray = [];
     data.forEach((consigmentAfectation) => {
       affectationArray = [];
       consigmentAfectation.affectations.forEach((affectation) => {
-        const scheduledStartDate = this.datePipe.transform(
-          affectation.scheduledStartDate,
-          'yyyy-MM-dd'
-        );
-        const scheduledEndDate = this.datePipe.transform(
-          affectation.scheduledEndDate,
-          'yyyy-MM-dd'
-        );
-        const realStartDate =
-          affectation.realStartDate !== null
-            ? this.datePipe.transform(affectation.realStartDate, 'yyyy-MM-dd')
-            : affectation.realStartDate;
-        const realEndDate =
-          affectation.realEndDate !== null
-            ? this.datePipe.transform(affectation.realEndDate, 'yyyy-MM-dd')
-            : affectation.realEndDate;
+        const scheduledStartDate = moment(affectation.scheduledStartDate).format('yyyy-MM-dd');
+        const scheduledEndDate = moment(affectation.scheduledEndDate).format('yyyy-MM-dd');
+        const realStartDate = affectation.realStartDate !== null? moment(affectation.realStartDate).format('yyyy-MM-dd'): null;
+        const realEndDate = affectation.realEndDate !== null ? moment(affectation.realEndDate).format('yyyy-MM-dd'): null;
+        
         if (
           scheduledStartDate <= dateConvert &&
           !(scheduledEndDate < dateConvert && realStartDate == null) &&
@@ -358,9 +347,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
   //Carga la lista de elementos de consignaciones, afectaciones y acciones
   setAsociatedElementsAndAffectations(Flow: any) {
-    this.consignmentGroupData.ScheduledStartDate = this.utils.setYearMonthDayInDate(
-      this.dateFilter
-    );
+    this.consignmentGroupData.ScheduledStartDate = moment(this.dateFilter).format("YYYY-MM-DD");
     this.consignmentGroupData.Id = this.consignmentId;
     this.consignmentGroupData.ConsignmentGroup = this.consignmentGroup;
 

@@ -427,9 +427,15 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeStartDate(event: any, index: any) {
+    let actionsSelected = this.actions.filter(f => f.selected) || [];
+    if (actionsSelected && actionsSelected.length > 0) {
+      actionsSelected.forEach(action => action.scheduledStartDate = event.scheduledStartDate);
+    }
+
     if (event.index === 0) {
       this.valueChangeScheduledStartDateFirstAction(event);
     }
+
     this.createUtils.changeScheduleStartDateOtherActions(this.actions, event)
       .then((otherActions: any) => {
         this.actions = otherActions;
@@ -446,6 +452,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
               this.setElementCausingByAction();
             }
             this.actionsServiceEvent.aditionalFields(index);
+            this.actions = [...this.actions];
           })
       })
   }
@@ -1803,37 +1810,39 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getLastActionsByElements(valueChangeOfParam) {
-    let elementsForDateConsult = [];
-    if ((!isNullOrUndefined(this.actions) && this.actions.length > 0) && (!isNullOrUndefined(this.elements) && this.elements.length > 0)) {
-      let elements: Array<any> = this.elements;
-      this.actions.forEach(actionItem => {
-        if (!isNullOrUndefined(actionItem.elementId)) {
-          const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.utils.convertDate(actionItem.scheduledStartDate));
-          elements = elements.filter(element => element.elementId != actionItem.elementId);
-          if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
-            if (isNullOrUndefined(elementsForDateConsult[elementForDateConsult].elements.find(itemElement => itemElement == actionItem.elementId))) {
-              elementsForDateConsult[elementForDateConsult].elements.push(actionItem.elementId);
+    if (this.typePanel != "typicalsFlows") {
+      let elementsForDateConsult = [];
+      if ((!isNullOrUndefined(this.actions) && this.actions.length > 0) && (!isNullOrUndefined(this.elements) && this.elements.length > 0)) {
+        let elements: Array<any> = this.elements;
+        this.actions.forEach(actionItem => {
+          if (!isNullOrUndefined(actionItem.elementId)) {
+            const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.utils.convertDate(actionItem.scheduledStartDate));
+            elements = elements.filter(element => element.elementId != actionItem.elementId);
+            if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
+              if (isNullOrUndefined(elementsForDateConsult[elementForDateConsult].elements.find(itemElement => itemElement == actionItem.elementId))) {
+                elementsForDateConsult[elementForDateConsult].elements.push(actionItem.elementId);
+              }
+            } else {
+              elementsForDateConsult.push({ 'elements': [actionItem.elementId], 'dateForConsult': this.utils.convertDate(actionItem.scheduledStartDate) });
             }
-          } else {
-            elementsForDateConsult.push({ 'elements': [actionItem.elementId], 'dateForConsult': this.utils.convertDate(actionItem.scheduledStartDate) });
-          }
-        }
-      });
-
-      if (!isNullOrUndefined(elements) && elements.length > 0) {
-        elements.forEach(element => {
-          const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.date);
-          if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
-            elementsForDateConsult[elementForDateConsult].elements.push(element.elementId);
-          } else {
-            elementsForDateConsult.push({ 'elements': [element.elementId], 'dateForConsult': this.date });
           }
         });
+  
+        if (!isNullOrUndefined(elements) && elements.length > 0) {
+          elements.forEach(element => {
+            const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.date);
+            if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
+              elementsForDateConsult[elementForDateConsult].elements.push(element.elementId);
+            } else {
+              elementsForDateConsult.push({ 'elements': [element.elementId], 'dateForConsult': this.date });
+            }
+          });
+        }
+        this.getLastActionsByElementsDb(elementsForDateConsult, valueChangeOfParam);
+      } else if (!isNullOrUndefined(this.elements) && this.elements.length > 0) {
+        elementsForDateConsult = [{ "elements": this.elements.map(item => item.elementId), "dateForConsult": this.date }];
+        this.getLastActionsByElementsDb(elementsForDateConsult, valueChangeOfParam);
       }
-      this.getLastActionsByElementsDb(elementsForDateConsult, valueChangeOfParam);
-    } else if (!isNullOrUndefined(this.elements) && this.elements.length > 0) {
-      elementsForDateConsult = [{ "elements": this.elements.map(item => item.elementId), "dateForConsult": this.date }];
-      this.getLastActionsByElementsDb(elementsForDateConsult, valueChangeOfParam);
     }
   }
 

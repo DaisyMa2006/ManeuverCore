@@ -41,7 +41,8 @@
             </div>
             <div class="flex-shrink-1 bd-highlight div-date w-100">
               <label class="title">Fecha inicial <span class="sio-required">*</span></label>
-              <datetime [date]='startDateManeuver' (valueChange)="changeStartDateManeuver($event)"
+              <datetime #startDateDateTimePicker
+                (valueChange)="changeStartDateManeuver($event)"
                 [enabled]="(validated.MANEUVER_MODIFICAR_FECHA_INICIAL ? true : (validated.MANEUVER_MODIFICAR_FECHA_INICIAL_AGENTE && (statusvalidate == statusByOperator)))">
               </datetime>
             </div>
@@ -74,7 +75,9 @@
             </div>
             <div class="flex-shrink-1 bd-highlight div-date w-100">
               <label class="title">Fecha final <span class="sio-required">*</span></label>
-              <datetime [alert]="alertDate" [date]='endDateManeuver' (valueChange)="changeEndDateManeuver($event)"
+              <datetime #endDateDateTimePicker
+                [alert]="alertDate"
+                (valueChange)="changeEndDateManeuver($event)"
                 [min]="startDateManeuver"
                 [enabled]="(validated.MANEUVER_MODIFICAR_FECHA_FINAL ? true : (validated.MANEUVER_MODIFICAR_FECHA_FINAL_AGENTE && (statusvalidate == statusByOperator)))">
               </datetime>

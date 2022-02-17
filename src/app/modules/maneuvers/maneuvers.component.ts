@@ -419,7 +419,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   //Fin de roles,permisos
   dragModal() {
     $('#startRealDateElementModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
-    $('#startRealDateModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
+    //$('#startRealDateModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#endRealDateModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#endRealDateElementModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
     $('#levelImpactModal').draggable({ handle: '.modal-header' }); // Acciona drag a modal
@@ -1127,7 +1127,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveChangeConsignment(consigmentData: ConsignacionesModel) {
     this.loadingScreenService.startLoading();
     const dateService = moment(this.date).format('YYYY-MM-DD');
-    this.maneuversService.updateFields(consigmentData, dateService)
+    this.maneuversService.updateFields(consigmentData, dateService, this.user['name'])
       .then(() => {
         this.hideModals();
         this.loadingScreenService.stopLoading();

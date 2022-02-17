@@ -171,6 +171,9 @@ describe('ModalEditTimesComponent', () => {
     component.instructionTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
     component.ocurrenceTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
     component.confirmationTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
+    component.instructionTimeDateTime.ngOnInit = () => { };
+    component.ocurrenceTimeDateTime.ngOnInit = () => { };
+    component.confirmationTimeDateTime.ngOnInit = () => { };
     component.action = actionsMock.slice()[0];
     component.action.disabledInstructionTime = false;
     component.restartOnInitDateTimeComponents();
@@ -184,7 +187,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test errorTime method when time is Confirmacion', () => {
-    component.validated = [{USUARIO_CND: false}];
+    component.validated = [{ USUARIO_CND: false }];
     component.startDateToValidate = moment().add(2, 'day');
     let date = moment().add(1, 'day');
     component.errorTime(date, 'confirmación');
@@ -192,7 +195,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test errorTime method when time is Ocurrencia', () => {
-    component.validated = [{USUARIO_CND: false}];
+    component.validated = [{ USUARIO_CND: false }];
     component.startDateToValidate = moment().add(2, 'day');
     let date = moment().add(1, 'day');
     component.errorTime(date, 'instrucción');
@@ -200,7 +203,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test errorTime method when time is Instruccion', () => {
-    component.validated = [{USUARIO_CND: false}];
+    component.validated = [{ USUARIO_CND: false }];
     component.startDateToValidate = moment().add(2, 'day');
     let date = moment().add(1, 'day');
     component.errorTime(date, 'ocurrencia');
@@ -208,7 +211,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test closeModal method', () => {
-    component.restartOnInitDateTimeComponents = () => {}
+    component.restartOnInitDateTimeComponents = () => { }
     component.closeModal();
     expect(component.showAlert).toBeFalsy();
   });

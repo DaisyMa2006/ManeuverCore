@@ -75,13 +75,13 @@ describe('AdditionalFieldsSettledComponent', () => {
     expect(component.dataSelected.number).toEqual(settledMock[0].number);
   });
 
-  // it('should set settledNumber in dataSelected when it have diferent number', () => {
-  //   let settledMock = additionalFieldMock.loadSettledMock();
-  //   component.settledNumbers = settledMock;
-  //   component.dataSelected = settledMock[3];
-  //   component.onchangeCheckSettledNumber(settledMock[1]);
-  //   expect(component.dataSelected.number).toEqual(settledMock[1].number);
-  // });
+  it('should set settledNumber in dataSelected when it have diferent number', () => {
+    let settledMock = additionalFieldMock.loadSettledMock();
+    component.settledNumbers = settledMock;
+    component.dataSelected = settledMock[3];
+    component.onchangeCheckSettledNumber(settledMock[1]);
+    expect(component.dataSelected.number).toEqual(settledMock[1].number);
+  });
 
   it('should set dataSelected in undefined when dataSelected and settledNumber are equals', () => {
     let settledMock = additionalFieldMock.loadSettledMock();
@@ -182,5 +182,20 @@ describe('AdditionalFieldsSettledComponent', () => {
     component.cardFiltersCollapsed = true;
     component.collapseCardFilter();
     expect(component.cardFiltersCollapsed).toBeFalsy();
+  });
+
+  it('should begin', () => {
+    let args = {
+      requestType: 'filtering',
+      currentFilteringColumn: 'current',
+      columns: [
+        {
+          operator: '',
+          field: 'typeId'
+        }
+      ]
+    }
+    component.begin(args);
+    expect(args.columns[0].operator).toEqual('startswith');
   });
 });

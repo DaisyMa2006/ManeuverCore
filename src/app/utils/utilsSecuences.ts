@@ -1,4 +1,3 @@
-import { flow } from 'lodash';
 import * as moment from 'moment'
 import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
@@ -110,16 +109,17 @@ export default class UtilsSecuences {
           }         
           const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
           const dateProgFin = moment((new Date(secuenceManeuver.endDate).getTime() - (minDelayed))).format('YYYY/MM/DD HH:mm:ss');
-          if ((secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) 
+          if(!isNullOrUndefined(canceledStates.find(statusName => statusName == flowmaneuver.actualStatusId))) {
+            secuenceManeuver['classColor'] = 'maneuver-inconsistency';
+          }else if ((secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) 
                 || (secuenceManeuver.flowStatusId === environment.inaction && (dateConsult >= dateProgFin))) {
             secuenceManeuver['classColor'] = 'maneuver-late';
-          } else {
+          }else {
             secuenceManeuver['classColor'] = secuenceManeuver.flowStatusName === 'Creada' ? 'maneuver-create' :
               secuenceManeuver.flowStatusName === 'Aprobada' ? 'maneuver-approved' :
                 secuenceManeuver.flowStatusName === 'Solicitada' ? 'maneuver-solicitada' :
                   secuenceManeuver.flowStatusName === 'En Ejecución' ? 'maneuver-inaction' :
-                  canceledStates.find(statusName => statusName === secuenceManeuver.flowStatusName) ? 'maneuver-inconsistency' :
-                      secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
+                    secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
           }
         });
       } else {
