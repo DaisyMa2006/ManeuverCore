@@ -37,6 +37,8 @@ export class SuspensionModalComponent implements OnInit {
   dataGridSelect: any;
   date: any;
   sioAlert: any;
+  saveSuspensionLocal: any = [];
+  deleteSuspensionLocal: any = [];
   constructor(private maneuversService: ManeuversService,
               private typeValuesService: TypeValuesService,
               private loadingScreenService: LoadingScreenService,
@@ -47,7 +49,6 @@ export class SuspensionModalComponent implements OnInit {
   ngOnInit(): void {
     this.typeValuesService.getbytype(environment.type_values.causeChangeSuspension).then((data => {
       this.causesSuspension = data;
-      debugger
     }))
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -79,8 +80,9 @@ export class SuspensionModalComponent implements OnInit {
     this.$suspensionModal.hide();
   }
 
-  clickedSave(){
-
+  clickedSave(data){
+    this.saveSuspensionLocal.push(data);
+    this.clickedCancel(data);
   }
 
   clickedEdit(data){
@@ -90,7 +92,10 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clickedDelete(data){
-
+    this.deleteSuspensionLocal.push(data);
+    this.data.splice(this.data.findIndex(s => s.id == data.id),1);
+    this.data = [...this.data];
+    this.clickedCancel(data);
   }
 
   clickedCancel(data){
@@ -116,6 +121,7 @@ export class SuspensionModalComponent implements OnInit {
     updatedData.npc = this.dataGridSelect.consignmentImpact.npc;
     updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
     this.maneuversService.updateFlags(updatedData).subscribe(() => {
+      this.closeModal();
       this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
       this.loadingScreenService.stopLoading();
     },
@@ -124,9 +130,5 @@ export class SuspensionModalComponent implements OnInit {
       this.loadingScreenService.stopLoading();
     });
   }
-
-}
-function input() {
-  throw new Error('Function not implemented.');
 }
 

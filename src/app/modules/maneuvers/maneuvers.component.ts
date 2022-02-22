@@ -389,11 +389,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let consigmentId = this.route.snapshot.paramMap.get('consigmentId');
     if (this.showGrid) {
       if (consigmentId == null) {
-        // this.searchConsignments();
+        this.searchConsignments();
       }
       else {
         this.search.text = consigmentId;
-        // this.searchByConsecutive();
+        this.searchByConsecutive();
       }
     }
   }

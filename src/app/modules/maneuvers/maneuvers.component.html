@@ -107,11 +107,6 @@
                         {{dateRealConsult | DDMMYYYY}}</h2>
                 </div>
                 <div class="col-md-7 text-right">
-                    <a (click)="updateSuspension({}, date)">
-                        <em class="sio-icon ico-apertura-continua"></em>
-                        Suspensión
-                    </a>
-                    &nbsp;
                     <a (click)="continuousAfectation()" class="sio-a-primary item-toolbar f-12 pointer"
                         *ngIf="validated.OCULTAR_AFECTACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <em class="sio-icon ico-apertura-continua"></em>
