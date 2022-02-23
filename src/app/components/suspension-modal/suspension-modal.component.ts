@@ -57,7 +57,7 @@ export class SuspensionModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.typeValuesService.getbytype(environment.type_values.causeChangeSuspension).then((data => {
-      this.causesSuspension = data;
+      this.causeList = this.causesSuspension = data;
     }))
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -68,9 +68,9 @@ export class SuspensionModalComponent implements OnInit {
   configGrid(): void{
     this.data = [
                   {"id":1,"startDate":moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-02-11 15:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
-                  {"id":2,"startDate":moment('2018-02-08 10:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2018-02-10 19:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
+                  {"id":2,"startDate":moment('2018-02-08 10:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2018-02-10 19:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'b8c13d48-7057-4a2a-b211-b976f6e281a6', "causeValue": "Riesgo de vida humana","observationSuspension":"Lluvias en la zona","modeEdition": false},
                   {"id":3,"startDate":moment('2013-05-08 18:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-05-12 23:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
-                  {"id":4,"startDate":moment('2020-02-08 16:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2020-02-08 22:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
+                  {"id":4,"startDate":moment('2020-02-08 16:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2020-02-08 22:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'b8c13d48-7057-4a2a-b211-b976f6e281a6', "causeValue": "Riesgo de vida humana","observationSuspension":"Lluvias en la zona","modeEdition": false},
                   {"id":5,"startDate":moment('2021-11-08 11:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2021-11-09 11:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
                   {"id":6,"startDate":moment('2022-02-21 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":null,"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false}
                 ];
@@ -99,6 +99,8 @@ export class SuspensionModalComponent implements OnInit {
     this.clearForm();
     this.startDate = data.startDate;
     this.endDate = data.endDate;
+    data.element
+    this.causeList = this.dataGridSelect.element.system == environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     const indexData = this.data.findIndex(s => s.id == data.id);
     this.data.forEach(item => { item.id != this.data[indexData].id ? item.modeEdition = false : item.modeEdition = true; });
     this.data = [...this.data];

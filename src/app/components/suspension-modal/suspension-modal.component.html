@@ -41,7 +41,7 @@
                         </div>
                         <ng-template #causeSuspensionEdit>
                             <div>
-                                <dropdownlist [data]="causesSuspension" [text]="'Seleccione causa'"
+                                <dropdownlist [data]="causeList" [text]="'Seleccione causa'"
                                 (valueChange)="changeCause($event)" [value]="'id'" [description]="'value'"
                                 [defaultValue]="data.causeId" [enableClear]="false"></dropdownlist>
                             </div>

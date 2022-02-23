@@ -73,6 +73,8 @@ describe('SuspensionModalComponent', () => {
 
   it('clickedEdit', () => {
     component.data = dataSuspension.slice();
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    component.causesSuspension = [{id:'b8c13d48-7057-4a2a-b211-b976f6e281a6', value: 'Riesgo de vida'},{id:'b8c13d48-7057-4a2a-b211-b976f6e281a6', value: 'Relativo al agente'}]
     component.clickedEdit(dataSuspension[0]);
     expect(dataSuspension[0].modeEdition).toBeTrue();
   });
