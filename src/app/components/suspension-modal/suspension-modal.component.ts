@@ -47,6 +47,7 @@ export class SuspensionModalComponent implements OnInit {
   causeValueSelect: any;
   errorStartDate: boolean = false;
   errorEndDate: boolean = false;
+  dataGrid: any;
   constructor(private maneuversService: ManeuversService,
               private typeValuesService: TypeValuesService,
               private loadingScreenService: LoadingScreenService,
@@ -78,7 +79,8 @@ export class SuspensionModalComponent implements OnInit {
     this.sortOptions = { columns: [{ field: 'startDate', direction: 'Ascending' }] };
   }
 
-  showModal(dataGridSelect, date){
+  showModal(dataGrid, dataGridSelect, date){
+    this.dataGrid = dataGrid;
     this.dataGridSelect = dataGridSelect;
     this.date = date;
     this.$suspensionModal.show();
@@ -183,6 +185,16 @@ export class SuspensionModalComponent implements OnInit {
     updatedData.npc = this.dataGridSelect.consignmentImpact.npc;
     updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
     this.maneuversService.updateFlags(updatedData).subscribe(() => {
+      if(this.dataGrid.length > 0){
+        let indexConsignment = this.dataGrid.findIndex(consignment => consignment.id == updatedData.consignmentId);
+        if (indexConsignment != -1) {
+          this.dataGrid[indexConsignment].consignmentImpact.dna = updatedData.dna;
+          this.dataGrid[indexConsignment].consignmentImpact.suspencion = updatedData.suspencion;
+          this.dataGrid[indexConsignment].consignmentImpact.hasSuspencion = updatedData.suspencion ? 'Si':'No';
+          this.dataGrid[indexConsignment].consignmentImpact.npc = updatedData.npc;
+          this.dataGrid[indexConsignment].consignmentImpact.hasNPC = updatedData.npc ? 'Si':'No';
+        }
+      }
       this.closeModal();
       this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
       this.loadingScreenService.stopLoading();

@@ -2117,7 +2117,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   updateSuspension(dataGridSelect, date){
-    this.$suspensionModal.showModal(dataGridSelect, date);
+    this.$suspensionModal.showModal([], dataGridSelect, date);
   }
 
   updateFieldsOfConsignmentImpact(updatedData) {

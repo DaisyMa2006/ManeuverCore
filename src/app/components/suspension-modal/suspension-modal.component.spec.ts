@@ -61,7 +61,7 @@ describe('SuspensionModalComponent', () => {
   it('showModal', () => {
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);;
     let consigment = consignamentsMocks.loadConsignamentMock().slice();
-    component.showModal(consigment[0], moment().toDate());
+    component.showModal(consigment, consigment[0], moment().toDate());
     expect(component.$suspensionModal.show).toHaveBeenCalled();
   });
 
