@@ -11,6 +11,7 @@ export const environment = {
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
     StatusCauses: 'Causas cambio estado',
+    causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
@@ -772,7 +773,7 @@ export const environment = {
     inExecution: "EnEjecucion",
     inExecutionSuspended: "Ejecucion_Suspendida"
   },
-
+  riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
   subSystemField: 'Subsistema',
   recomendationMaintenceValue: "MANTENIMIENTOS",

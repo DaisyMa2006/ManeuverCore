@@ -44,6 +44,7 @@ import { OpenAffectationsComponent } from 'src/app/components/modal-open-affecta
 
 import 'bootstrap';
 import { AffectationsViewComponent } from '@components/affectations-view/affectations-view.component';
+import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -62,6 +63,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('startRealDateModal') public startRealDateModal: DialogComponent;
   @ViewChild('endRealDateModal') public endRealDateModal: DialogComponent;
   @ViewChild('actualStatusModal') public actualStatusModal: DialogComponent;
+  @ViewChild('suspensionModal') public $suspensionModal: SuspensionModalComponent;
   public heinghModalConsigment = '30%';
   public widthModalConsigment = '32%';
   public widthModalAffConsigment = '40%';
@@ -2094,11 +2096,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
         updatedData.npc = dataGridSelect.consignmentImpact.npc;
         break;
-      case 2:
-        updatedData.dna = dataGridSelect.consignmentImpact.dna;
-        updatedData.suspencion = !dataGridSelect.consignmentImpact.suspencion;
-        updatedData.npc = dataGridSelect.consignmentImpact.npc;
-        break;
       case 3:
         updatedData.dna = dataGridSelect.consignmentImpact.dna;
         updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
@@ -2117,6 +2114,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
       this.loadingScreenService.stopLoading();
     });
+  }
+
+  updateSuspension(dataGridSelect, date){
+    this.$suspensionModal.showModal([], dataGridSelect, date);
   }
 
   updateFieldsOfConsignmentImpact(updatedData) {

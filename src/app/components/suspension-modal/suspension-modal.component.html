@@ -1,0 +1,84 @@
+<ejs-dialog #suspensionModal allowDragging='true' [width]='widthModalCopyConsigment'
+[animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
+[position]='position' [visible]='false' [isModal]='true'>
+<ng-template #header>
+    <div class="e-dlg-header">{{titleModal}}</div>
+</ng-template>
+<ng-template #content>
+<div class="dialogContent modal-docs">
+    <div class="control-section">
+        <ejs-grid [dataSource]='data'  height=200 [allowPaging]="true" [pageSettings]='pageSettings' [editSettings]='editSettings' [allowSorting]="true" [sortSettings]='sortOptions'>
+            <e-columns>
+                <e-column field='id' headerText='Id' [visible]="false"></e-column>
+                <e-column field='startDate' headerText='Fecha inicio' [filter]='filter' width='140'>
+                    <ng-template #template let-data>
+                        <div *ngIf="!data.modeEdition; else startDateEdit">
+                            {{data.startDate | ddMMyyyy}}
+                        </div>
+                        <ng-template #startDateEdit>
+                            <div>
+                                <datetime [date]="data.startDate" (valueChange)="changeStartDate($event)"></datetime>
+                            </div>
+                        </ng-template>
+                    </ng-template>
+                </e-column>
+                <e-column field='endDate' headerText='Fecha fin' width='140'>
+                    <ng-template #template let-data>
+                        <div *ngIf="!data.modeEdition; else endDateEdit">
+                            {{data.endDate | ddMMyyyy}}
+                        </div>
+                        <ng-template #endDateEdit>
+                            <div>
+                                <datetime [date]="data.endDate" (valueChange)="changeEndtDate($event)"></datetime>
+                            </div>
+                        </ng-template>
+                    </ng-template>
+                </e-column>
+                <e-column field='causeSuspension' headerText='Causa' width='150'>
+                    <ng-template #template let-data>
+                        <div *ngIf="!data.modeEdition; else causeSuspensionEdit">
+                            {{data.causeValue}}
+                        </div>
+                        <ng-template #causeSuspensionEdit>
+                            <div>
+                                <dropdownlist [data]="causeList" [text]="'Seleccione causa'"
+                                (valueChange)="changeCause($event)" [value]="'id'" [description]="'value'"
+                                [defaultValue]="data.causeId" [enableClear]="false"></dropdownlist>
+                            </div>
+                        </ng-template>
+                    </ng-template>
+                </e-column>
+                <e-column field='observationSuspension' headerText='Observaciones' width='140'>
+                    <ng-template #template let-data>
+                        <div *ngIf="!data.modeEdition; else observationEdit">
+                            {{data.observationSuspension}}
+                        </div>
+                        <ng-template #observationEdit>
+                            <div>
+                                <input class="e-input" type="text" value="{{data.observationSuspension}}" (input)="changeObservation($event.target)" maxlength="50"/>
+                            </div>
+                        </ng-template>
+                    </ng-template>
+                </e-column>
+                <e-column  headerText='Acciones' width='90'>
+                    <ng-template #template let-data>
+                        <span (click)="clickedEdit(data)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition">                
+                        </span>
+                        <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
+                        </span>
+                        <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar">                
+                        </span>
+                        <span (click)="clickedCancel(data)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="data.modeEdition">                
+                        </span>
+                    </ng-template>
+                </e-column>
+            </e-columns>
+        </ejs-grid>
+    </div>
+</div>
+</ng-template>
+<ng-template #footerTemplate>
+    <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar </button>
+    <button type="submit" [disabled]="false" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
+</ng-template>
+</ejs-dialog>
