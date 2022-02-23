@@ -70,7 +70,7 @@
             </e-column>
             <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' width='110' [visible]='false' textAlign='center'>
               <ng-template #template let-data>
-                <span  class="ponter" (click)="changeConsignmentFlags(data, 2)">
+                <span  class="ponter" (click)="updateSuspension(data, dateFilter)">
                     <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
                         class="sio-icon ico-suspendida"></em>
                 </span>
@@ -89,3 +89,5 @@
       </div>
     </div>
   </div>
+  <!--Modal Suspension-->
+<suspension-modal #suspensionModal></suspension-modal>
