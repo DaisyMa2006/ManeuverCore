@@ -1,25 +1,164 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpModule } from '@angular/http';
+import { RouterTestingModule } from '@angular/router/testing';
+import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
+import { LoadingScreenService } from '@services/sio/loading-screen.service';
+import { ManeuversService } from '@services/sio/maneuvers.service';
+import { TypeValuesService } from '@services/sio/type-values.service';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
+import { ConsignamentsMocks } from '@utils/mocks/consignmentsMocks';
+import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
+import * as moment from 'moment';
+import { of, throwError } from 'rxjs';
 
 import { SuspensionModalComponent } from './suspension-modal.component';
 
 describe('SuspensionModalComponent', () => {
   let component: SuspensionModalComponent;
   let fixture: ComponentFixture<SuspensionModalComponent>;
-
+  let maneuversService: ManeuversService;
+  let consignamentsMocks = new ConsignamentsMocks();
+  let dataSuspension = [
+    {"id":1,"startDate":moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-02-11 15:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
+    {"id":2,"startDate":moment('2022-02-21 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":null,"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false}
+  ];
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SuspensionModalComponent ]
+      declarations: [ SuspensionModalComponent ],
+      imports: [
+        HttpModule,
+        RouterTestingModule,
+        HttpClientTestingModule,
+      ],
+      providers: [
+        ManeuversService,
+        TypeValuesService,
+        SioAlertService,
+        LoadingScreenService,
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+      ],
+      schemas: [
+        NO_ERRORS_SCHEMA,
+        CUSTOM_ELEMENTS_SCHEMA
+      ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SuspensionModalComponent);
+    maneuversService = TestBed.get(ManeuversService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('showModal', () => {
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);;
+    let consigment = consignamentsMocks.loadConsignamentMock().slice();
+    component.showModal(consigment[0], moment().toDate());
+    expect(component.$suspensionModal.show).toHaveBeenCalled();
+  });
+
+  it('closeModal', () => {
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.closeModal();
+    expect(component.$suspensionModal.hide).toHaveBeenCalled();
+  });
+
+  it('clickedEdit', () => {
+    component.data = dataSuspension.slice();
+    component.clickedEdit(dataSuspension[0]);
+    expect(dataSuspension[0].modeEdition).toBeTrue();
+  });
+  it('clickedSave', () => {
+    component.data = dataSuspension.slice();
+    component.clickedSave(dataSuspension[0]);
+    expect(dataSuspension[0].modeEdition).toBeFalse();
+  });
+
+  it('clickedDelete', () => {
+    component.data = dataSuspension.slice();
+    component.clickedDelete(dataSuspension[0]);
+    expect(component.data.length).toBeLessThan(dataSuspension.slice().length);
+  });
+
+  it('changeStartDate', () => {
+    component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
+    component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
+    component.changeStartDate(moment('2013-02-12 09:30').toDate());
+    expect(component.startDate).toBeDefined();
+  });
+
+  it('changeStartDate for dates Error', () => {
+    component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
+    component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
+    component.changeStartDate(moment('2013-08-12 09:30').toDate());
+    expect(component.errorStartDate).toBeTrue();
+  });
+
+  it('changeStartDate Error', () => {
+    component.changeStartDate(null);
+    expect(component.errorStartDate).toBeTrue();
+  });
+
+  it('changeEndDate', () => {
+    component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
+    component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
+    component.changeEndDate(moment('2013-02-25 09:30').toDate());
+    expect(component.startDate).toBeDefined();
+  });
+
+  it('changeEndDate for dates Error', () => {
+    component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
+    component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
+    component.changeEndDate(moment('2012-02-25 09:30').toDate());
+    expect(component.errorEndDate).toBeTrue();
+  });
+
+  it('changeEndDate for endaDate null', () => {
+    component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
+    component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
+    component.changeEndDate(null);
+    expect(component.endDate).toBeDefined();
+  });
+
+  it('changeEndDate with startDate null', () => {
+    component.startDate = null;
+    component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
+    component.changeEndDate(moment('2013-03-24 09:30').toDate());
+    expect(component.endDate).toBeDefined();
+  });
+
+  it('changeCause', () => {
+    const event = {itemData: {id:'id1', value: 'valor 1'}};
+    component.changeCause(event);
+    expect(component.causeIdSelect && component.causeValueSelect).toBeDefined();
+  });
+
+  it('changeObservation', () => {
+    const event = {value: 'valor 1'};
+    component.changeObservation(event);
+    expect(component.observation).toBeDefined();
+  });
+
+  it('saveSuspension', () => {
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));
+    component.saveSuspension();
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
+  });
+
+  it('saveSuspension Error', () => {
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    spyOn(maneuversService, 'updateFlags').and.returnValue(throwError({ status: 404, error: { msg: 'ERROR TEST' } }));
+    component.saveSuspension();
+    expect(maneuversService.updateFlags).toHaveBeenCalled();
   });
 });

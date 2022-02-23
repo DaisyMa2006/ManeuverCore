@@ -122,15 +122,16 @@ export class SuspensionModalComponent implements OnInit {
       this.errorStartDate = true;
   }
 
-  changeEndtDate(event){
+  changeEndDate(event){
     this.endDate = this.validateDates(this.startDate, event, 'end');
   }
 
   validateDates(dateOld, dateNew, type){
+    let dateReturn = null;
       if(type == 'start'){
         if(!isNullOrUndefined(dateOld)){
           if(moment(dateOld).toDate() > dateNew){
-            dateOld = dateNew;
+            dateReturn = dateNew;
             this.errorStartDate = false;
           }
           else{
@@ -143,19 +144,19 @@ export class SuspensionModalComponent implements OnInit {
         if(!isNullOrUndefined(dateOld)){
           if(!isNullOrUndefined(dateNew)){
             if(moment(dateOld).toDate() < dateNew){
-              dateOld = dateNew;
+              dateReturn = dateNew;
               this.errorEndDate = false;
             }
             else{
               this.errorEndDate = true;
               return;
             }
-          }else dateOld = dateNew;
+          }else dateReturn = dateNew;
         }else {
-          dateOld = dateNew;
+          dateReturn = dateNew;
         }
       }
-    return dateOld;
+    return dateReturn;
   }
 
   changeCause(event){
