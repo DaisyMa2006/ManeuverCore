@@ -74,7 +74,8 @@ export class CreateEventMasterComponent implements OnInit {
   createOrEdit: boolean = true;
   utilities = new Utilities();
   defaultAgentShorName = '';
-  private sioAlert: any;  
+  private sioAlert: any;
+  dataEditEvent: EventsMastersModel;
 
   /** ENS GRID */
   marketList: Array<any> = [];
@@ -101,10 +102,38 @@ export class CreateEventMasterComponent implements OnInit {
     this.getTypeEnsList();
   }
 
-  showModal() {
+  showModal(dataEditEvent?) {
     this.clearForm();
-    this.modalEventsMaster.width = '800px';
-    this.modalEventsMaster.show();
+    if(!isNullOrUndefined(dataEditEvent)) {
+      this.modalEventsMaster.width = '800px';
+      this.modalEventsMaster.show();
+      this.dataEditEvent = dataEditEvent
+      this.setDataToEdit(dataEditEvent);
+    }else {
+      this.modalEventsMaster.width = '800px';
+      this.modalEventsMaster.show();
+    }
+  }
+  setDataToEdit(dataEditEvent: any) {
+    console.log("data edit", dataEditEvent);
+    this.startDateCreateZone.setValue(moment(moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm')).toDate());
+    this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
+    this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
+    
+    //retirar las siguientes dos lienas al subir el back
+    // this.agentList = [{id: '1', value: 'XM'}];
+    // this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
+    
+    this.defaultStatus = dataEditEvent.statusTypeId;
+    this.valueDescription = dataEditEvent.description;
+    this.defaultCause = dataEditEvent.causeTypeId;
+    this.defaultClassification = dataEditEvent.cndClassificationId;
+    this.checkDNA = dataEditEvent.masterEventAditionalInfo.hasDNA;
+    this.checkENS = dataEditEvent.masterEventAditionalInfo.hasENS;
+    this.checkCNO = dataEditEvent.masterEventAditionalInfo.hasCNO;
+    this.ensAllRecords = dataEditEvent.masterEventsEnergyNotSupplied;
+    this.createOrEdit = false;
+    this.calculateClassifications(this.defaultCause);
   }
 
   /* istanbul ignore next */
@@ -173,19 +202,23 @@ export class CreateEventMasterComponent implements OnInit {
     if(!isNullOrUndefined(event.itemData)) {
       this.defaultCause = event.itemData.id;
       this.causeMessage = '';
-      switch (event.itemData.id) {
-        case environment.causeTypeElementMaster.eventInStn:
-          this.setClassificationList(environment.classificationsForSTNEvent);
-          break;
-        case environment.causeTypeElementMaster.eventInStr:
-          this.setClassificationList(environment.classificationsForSTREvent);
-          break;
-        default:
-          if(event.itemData.id == environment.causeTypeElementMaster.eventInSdl || event.itemData.id == environment.causeTypeElementMaster.others) {
-            this.setClassificationList(environment.classificationsForSDLAndOthers);
-          }
-          break;
-      }
+      this.calculateClassifications(event.itemData.id);
+    }
+  }
+
+  calculateClassifications(causeTypeId) {
+    switch (causeTypeId) {
+      case environment.causeTypeElementMaster.eventInStn:
+        this.setClassificationList(environment.classificationsForSTNEvent);
+        break;
+      case environment.causeTypeElementMaster.eventInStr:
+        this.setClassificationList(environment.classificationsForSTREvent);
+        break;
+      default:
+        if(causeTypeId == environment.causeTypeElementMaster.eventInSdl || causeTypeId == environment.causeTypeElementMaster.others) {
+          this.setClassificationList(environment.classificationsForSDLAndOthers);
+        }
+        break;
     }
   }
 
@@ -271,6 +304,23 @@ export class CreateEventMasterComponent implements OnInit {
     return eventMaster;
   }
 
+  editEventMasterModel() {
+    this.dataEditEvent.date = this.startDateEvent;
+    this.dataEditEvent.statusTypeId = this.defaultStatus;
+    this.dataEditEvent.description = this.valueDescription;
+    this.dataEditEvent.causeTypeId = this.defaultCause;
+    this.dataEditEvent.cndClassificationId = this.defaultClassification;
+
+    this.dataEditEvent.masterEventAditionalInfo.endDate = this.endDateEvent;
+    this.dataEditEvent.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
+    this.dataEditEvent.masterEventAditionalInfo.hasDNA = this.checkDNA;
+    this.dataEditEvent.masterEventAditionalInfo.hasENS = this.checkENS;
+    this.dataEditEvent.masterEventAditionalInfo.hasCNO = this.checkCNO;
+
+    this.dataEditEvent.masterEventsEnergyNotSupplied = this.ensAllRecords;
+    return this.dataEditEvent;
+  }
+
   createOrEditEventMaster() {
     if(this.validateForm()) {
       if(this.createOrEdit) {
@@ -295,7 +345,15 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   editEventMaster() {
-    //implementar ediciion de eventos maestros
+    let eventMaster = this.editEventMasterModel();
+    this.loadingScreenService.startLoading();
+    this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
+        this.createOrEditThen('edit');
+      },
+      (error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
   }
 
   createOrEditThen(callMethod) {
@@ -368,7 +426,7 @@ export class CreateEventMasterComponent implements OnInit {
   getPeriodList() {
     if (this.periodList.length == 0){  
       for (let i = 1; i < 25; i++) {
-        this.periodList.push({ "description": i, "value": i });
+        this.periodList.push({ "id": i.toString(), "value": i.toString() });
       }
     }    
   }

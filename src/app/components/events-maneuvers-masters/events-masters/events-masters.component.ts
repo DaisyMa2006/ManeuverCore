@@ -17,6 +17,7 @@ import { EventsMastersService } from 'src/app/api/services/sio/events-masters.se
 import { FiltersEventsMasters } from 'src/app/model/filtersEventsMaster.model';
 import { EventsMastersModel } from 'src/app/model/event-master.model';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { SioAlertModel } from '@shared/model/sio-alert.model';
 
 @Component({
   selector: 'events-masters',
@@ -208,7 +209,26 @@ export class EventsMastersComponent implements OnInit {
   toolbarClick(args: any): void {
     if (args.item.id.includes('btnNewEventsMasters')) {
       this.modalCreateOrEditEventsMaster.showModal();
+    }else if(args.item.id.includes('btnEditEventsMasters')) {
+      let dataToEdit = this.grid.getSelectedRecords();
+      if(dataToEdit.length == 1) {
+        this.modalCreateOrEditEventsMaster.showModal(dataToEdit[0]);
+      }else {
+        this.sioAlertService.alert(this.questionNotification('info', '', 'Debe seleccionar un evento para editarlo', false));
+      }
     }
+  }
+
+  questionNotification(notification, textTittle, message, confirmation) {
+    const alertModel = new SioAlertModel(
+      {
+        type: notification,
+        title: textTittle,
+        text: message,
+        showConfirmButton: confirmation
+      }
+    );
+    return alertModel;
   }
 
   rowSelectOrDeselect(args: any) {

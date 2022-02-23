@@ -1,5 +1,7 @@
+import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Http, Response } from "@angular/http";
+import { Observable } from "rxjs";
 import { EventsMastersModel } from "src/app/model/event-master.model";
 import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
 
@@ -7,7 +9,7 @@ import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
     providedIn: 'root'
   })
   export class EventsMastersService {
-    constructor(private http: Http) { } 
+    constructor(private http: Http, private httpClient: HttpClient) { } 
 
     getEventsMastersByFilters(filters: FiltersEventsMasters): Promise<any>{
         return this.http
@@ -23,6 +25,10 @@ import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
         .toPromise()
         .then(this.extractDataResponse)
         .catch(this.handleError);
+    }
+
+    updateEvent(Event: EventsMastersModel): Observable<any> {
+        return this.httpClient.post('masterEvent/update', Event)
     }
 
     private extractArrayData(res: Response) {
