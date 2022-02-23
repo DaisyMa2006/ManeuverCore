@@ -9,6 +9,7 @@ import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import Utilities from 'src/app/utils/utilities';
 import * as moment from 'moment';
+import { isNullOrUndefined } from '@syncfusion/ej2-base';
 
 @Component({
   selector: 'suspension-modal',
@@ -39,6 +40,13 @@ export class SuspensionModalComponent implements OnInit {
   sioAlert: any;
   saveSuspensionLocal: any = [];
   deleteSuspensionLocal: any = [];
+  observation: any = '';
+  startDate: any;
+  endDate: any;
+  causeIdSelect: any;
+  causeValueSelect: any;
+  errorStartDate: boolean = false;
+  errorEndDate: boolean = false;
   constructor(private maneuversService: ManeuversService,
               private typeValuesService: TypeValuesService,
               private loadingScreenService: LoadingScreenService,
@@ -86,8 +94,11 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clickedEdit(data){
-    data.modeEdition = true;
-    this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
+    this.clearForm();
+    this.startDate = data.startDate;
+    this.endDate = data.endDate;
+    const indexData = this.data.findIndex(s => s.id == data.id);
+    this.data.forEach(item => { item.id != this.data[indexData].id ? item.modeEdition = false : item.modeEdition = true; });
     this.data = [...this.data];
   }
 
@@ -104,12 +115,62 @@ export class SuspensionModalComponent implements OnInit {
     this.data = [...this.data];
   }
 
-  changeCause(event){
-
+  changeStartDate(event){
+    if(!isNullOrUndefined(event))
+      this.startDate = this.validateDates(this.endDate, event, 'start');
+    else
+      this.errorStartDate = true;
   }
 
-  changeObservation(){
+  changeEndtDate(event){
+    this.endDate = this.validateDates(this.startDate, event, 'end');
+  }
 
+  validateDates(dateOld, dateNew, type){
+      if(type == 'start'){
+        if(!isNullOrUndefined(dateOld)){
+          if(moment(dateOld).toDate() > dateNew){
+            dateOld = dateNew;
+            this.errorStartDate = false;
+          }
+          else{
+            this.errorStartDate = true;
+            return;
+          }
+        }
+      }
+      if(type == 'end'){
+        if(!isNullOrUndefined(dateOld)){
+          if(!isNullOrUndefined(dateNew)){
+            if(moment(dateOld).toDate() < dateNew){
+              dateOld = dateNew;
+              this.errorEndDate = false;
+            }
+            else{
+              this.errorEndDate = true;
+              return;
+            }
+          }else dateOld = dateNew;
+        }else {
+          dateOld = dateNew;
+        }
+      }
+    return dateOld;
+  }
+
+  changeCause(event){
+    this.causeIdSelect = event.itemData.id;
+    this.causeValueSelect = event.itemData.value;
+  }
+
+  changeObservation(event){
+    this.observation = event.value;
+  }
+
+  clearForm(){
+    this.startDate = this.endDate = this.causeIdSelect = this.causeValueSelect = null;
+    this.errorStartDate = this.errorEndDate = false;
+    this.observation = '';
   }
 
   saveSuspension(){

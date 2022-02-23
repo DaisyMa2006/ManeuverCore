@@ -17,7 +17,7 @@
                         </div>
                         <ng-template #startDateEdit>
                             <div>
-                                <datetime [date]="data.startDate"></datetime>
+                                <datetime [date]="data.startDate" (valueChange)="changeStartDate($event)"></datetime>
                             </div>
                         </ng-template>
                     </ng-template>
@@ -29,7 +29,7 @@
                         </div>
                         <ng-template #endDateEdit>
                             <div>
-                                <datetime [date]="data.endDate"></datetime>
+                                <datetime [date]="data.endDate" (valueChange)="changeEndtDate($event)"></datetime>
                             </div>
                         </ng-template>
                     </ng-template>
@@ -55,7 +55,7 @@
                         </div>
                         <ng-template #observationEdit>
                             <div>
-                                <input class="e-input" type="text" value="{{data.observationSuspension}}" (blur)="changeObservation($event.target)" maxlength="50"/>
+                                <input class="e-input" type="text" value="{{data.observationSuspension}}" (input)="changeObservation($event.target)" maxlength="50"/>
                             </div>
                         </ng-template>
                     </ng-template>
@@ -64,7 +64,7 @@
                     <ng-template #template let-data>
                         <span (click)="clickedEdit(data)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition">                
                         </span>
-                        <span (click)="clickedSave(data)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
+                        <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
                         </span>
                         <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar">                
                         </span>
