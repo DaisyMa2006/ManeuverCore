@@ -11,6 +11,7 @@ export const environment = {
     levelImpact: 'Nivel Impacto',
     StatusCauses: 'Causas cambio estado',
     detailedCauses: 'Causa Cambio Disponibilidad',
+    causeChangeSuspension: 'Causa cambio suspension',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
