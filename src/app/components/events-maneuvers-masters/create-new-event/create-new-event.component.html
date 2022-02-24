@@ -9,18 +9,19 @@
             <div class="row">
                 <div class="col-md-4">
                     <span class="label"><strong>Fecha / Hora *</strong></span><br>
-                    <datetime [date]='date' (valueChange)="onChangeDate($event)" #dateTime></datetime>
+                    <datetime [date]='event.date' (valueChange)="onChangeDate($event)" #dateTime></datetime>
+                    <span class="mt-1 sio-message-error">{{ messageError }}</span>
                 </div>
                 <div class="col-md-4">
                     <span class="label"><strong>Tipo *</strong></span>
                     <div class="mt-1">
-                        <ejs-radiobutton label="Evento red de transporte" name="typeEvent" value="typeEvent"></ejs-radiobutton>
+                        <ejs-radiobutton #radioButtonOne label="{{eventsTypes[0].value}}" name="typeEvent" value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)"></ejs-radiobutton>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <span class="label"></span><br>
                     <div class="mt-1">
-                        <ejs-radiobutton class="marginTop" label="Maniobra operativa" name="typeEvent" value="typeEvent"></ejs-radiobutton>
+                        <ejs-radiobutton #radioButtonTwo class="marginTop" label="{{eventsTypes[1].value}}" name="typeEvent" value="{{eventsTypes[1].id}}" (click)="onChangeEventType($event.target)"></ejs-radiobutton>
                     </div>
                 </div>
             </div>
@@ -28,14 +29,14 @@
                 <div class="col-12">
                     <span class="label"><strong>Descripción</strong></span><br>
                     <ejs-textbox #descriptionTexBox [multiline]='true' placeholder='Descripción' maxlength='200'
-                        (input)='descriptionHandler($event)' [value]=''></ejs-textbox>
+                        (input)='descriptionHandler($event)' [value]='event.description'></ejs-textbox>
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-3">
-                    <span class="label"><strong>Buscar Elementos</strong></span><br>
-                    <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
-                    </ejs-textbox>
+                <div class="col-md-5">
+                        <span class="label"><strong>Buscar Elementos</strong></span><br>
+                        <ejs-textbox #textbox class="mt-0 mr-0" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
+                        </ejs-textbox>
                 </div>
                 <div class="flex-shrink-1 m-auto">
                     <ejs-tooltip #tooltip content="Buscar Elementos">
@@ -44,11 +45,12 @@
                         </span>
                     </ejs-tooltip>
                 </div>
-                  <div class="col-md-5">
-                    <span class="label"><strong>Elemento *</strong></span><br>
-                    <dropdownlist #listElements [data]="listFilteredElements" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event)" 
-                    [value]="'id'" [description]="'name'" [enableClear]="false">
-                    </dropdownlist>
+                  <div class="col-md-6">
+                    <span class="label"><strong>Elemento </strong></span><br>
+                    <ejs-multiselect id='multiselect-checkbox' #checkbox [dataSource]='listFilteredElements'
+                    [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected' [mode]='"CheckBox"'
+                    [showDropDownIcon]='true' showSelectAll='true' [filterBarPlaceholder]='"Busqueda de elementos"'
+                    (change)="onChangeSelectElement($event)" [enableSelectionOrder]='false'></ejs-multiselect>
                   </div>
             </div>
         </div>
