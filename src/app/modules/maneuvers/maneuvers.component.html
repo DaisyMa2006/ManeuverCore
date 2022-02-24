@@ -337,7 +337,7 @@
                             width='85' textAlign="center">
                             <ng-template #template let-data>
                                 <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
-                                    (click)="changeConsignmentFlags(data, 2)"
+                                    (click)="updateSuspension(data, date)"
                                     class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
                             </ng-template>
                         </e-column>
@@ -1046,3 +1046,5 @@
         [width]='widthModal' [animationSettings]='animationSettings' [showCloseIcon]='showCloseIcon' [visible]='false'
         [content]='messageNotification' [isModal]='isModal'> </ejs-dialog>
 </div>
+<!--Modal Suspension-->
+<suspension-modal #suspensionModal></suspension-modal>

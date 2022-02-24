@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ToolbarItems } from '@syncfusion/ej2-grids';
 import * as moment from 'moment';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
@@ -8,12 +8,14 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
+import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
 @Component({
   selector: 'consignment-summary',
   templateUrl: './consignment-summary.component.html',
   styleUrls: ['./consignment-summary.component.scss', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class ConsignmentSummaryComponent implements OnInit {
+  @ViewChild('suspensionModal') public $suspensionModal: SuspensionModalComponent;
   dataListConsigment: any;
   @Input() validated: any;
   @Input() flow;
@@ -111,6 +113,10 @@ export class ConsignmentSummaryComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar la consignación " + updatedData.consignmentId));
         this.loadingScreenService.stopLoading();
       });
+  }
+
+  updateSuspension(dataGridSelect, date){
+    this.$suspensionModal.showModal(this.dataListConsigment, dataGridSelect, date);
   }
 
   /**
