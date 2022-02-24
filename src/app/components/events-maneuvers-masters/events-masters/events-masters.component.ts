@@ -216,6 +216,15 @@ export class EventsMastersComponent implements OnInit {
       }else {
         this.sioAlertService.alert(this.questionNotification('info', '', 'Debe seleccionar un evento para editarlo', false));
       }
+    }else if(args.item.id.includes('btnDeleteEventsMasters')) {
+      this.sioAlertService.alert(this.questionNotification('question', '', '¿Desea eliminar los eventos maestros seleccionados?', true))
+        .then(result => {
+          if (result.value) {
+            this.deleteEvents();
+          }
+        });
+    }else if(args.item.id.includes('btnValidateSelected')) {
+      this.validateEvents();
     }
   }
 
@@ -266,4 +275,45 @@ export class EventsMastersComponent implements OnInit {
     this.searchEventsMasters();
   }
 
+  deleteEvents() {
+    let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
+    if(eventsSelected.length > 0) {
+      this.loadingScreenService.startLoading();
+      this.eventsMastersService.deleteEvents(eventsSelected).subscribe(() => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlertService.alert(this.questionNotification('success', '', 'Los eventos seleccionados en estado Creado fueron eliminados con éxito.', false))
+          .then(() => {
+            this.grid.clearSelection();
+            this.searchEventsMasters();
+          });
+      },
+      (error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    }else {
+      this.sioAlertService.alert(this.questionNotification('info', '', 'No se permite borrar eventos en estado validado.', false));
+    }
+  }
+
+  validateEvents() {
+    let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
+    if(eventsSelected.length > 0) {
+      this.loadingScreenService.startLoading();
+      this.eventsMastersService.validateEvents(eventsSelected).subscribe(() => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlertService.alert(this.questionNotification('success', '', 'Los eventos seleccionados en estado Creado fueron validados con éxito.', false))
+          .then(() => {
+            this.grid.clearSelection();
+            this.searchEventsMasters();
+          });
+      },
+      (error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    }else {
+      this.sioAlertService.alert(this.questionNotification('info', '', 'No se encontrarón eventos en estado Creado para validar.', false));
+    }
+  }
 }

@@ -31,6 +31,14 @@ import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
         return this.httpClient.post('masterEvent/update', Event)
     }
 
+    deleteEvents(EventsToDelete: Array<any>): Observable<any> {
+        return this.httpClient.post('masterEvent/delete', EventsToDelete)
+    }
+
+    validateEvents(EventsToDelete: Array<any>): Observable<any> {
+        return this.httpClient.post('masterEvent/validateEvents', EventsToDelete)
+    }
+
     private extractArrayData(res: Response) {
         let body = res.json();
         return body ||  [];
