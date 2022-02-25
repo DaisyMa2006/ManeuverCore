@@ -18,6 +18,12 @@ import { MarketService } from '@services/sio/market.service';
 import { CreateEventMasterEnsRegistryModalComponent } from '../create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
 import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
 import { TypeValuesService } from '@services/sio/type-values.service';
+import { UnavailabilityAssociatedComponent } from '../create-event-master-unavailability-associated/unavailability-associated/unavailability-associated.component';
+import { ElementsService } from '@services/sio/elements.service';
+import { ActionService } from '@services/sio/action.service';
+import { MasterEventsAction } from '@models/event-master-actions.model';
+import { FiltersZoneModel } from '@models/filters-zone.model';
+import { CneZoneService } from '@services/sio/cne-zone.service';
 
 @Component({
   selector: 'create-event-master',
@@ -47,9 +53,11 @@ export class CreateEventMasterComponent implements OnInit {
   @ViewChild('endDateCreateZone', { static: false }) public endDateCreateZone: DatetimeComponent;
   @ViewChild('grid', { static: false }) public grid: GridComponent;
   @ViewChild('modalENS', { static: false }) public modalCreateOrEditEnsRegistry: CreateEventMasterEnsRegistryModalComponent;
+  @ViewChild('modalUnavailability', { static: false }) public unavailabilityAssociatedComponent: UnavailabilityAssociatedComponent;
   
   pageSettings: PageSettingsModel;
   public toolbar: (ToolbarItems | ItemModel)[];
+  public formatoptions: Object;
 
   /**variables globales */
   startDateEvent: string;
@@ -62,8 +70,7 @@ export class CreateEventMasterComponent implements OnInit {
   defaultClassification: string = '';
   checkDNA:boolean = false;
   checkENS:boolean = true;
-  checkCNO:boolean = false;
-  actionsEvent: Array<any> = [];
+  checkCNO:boolean = false;  
   startDateMessage: string = '';
   endDateMessage: string = '';
   agentMessage: string = '';
@@ -81,24 +88,34 @@ export class CreateEventMasterComponent implements OnInit {
   typeList: Array<any> = [];
   periodList: Array<any> = [];
   public ensToolbar: (ToolbarItems | ItemModel)[];
-  ensAllRecords: Array<MasterEventsEnergyNotSupplied> = [];
-  showEnsGrid: boolean = false;
+  ensAllRecords: Array<MasterEventsEnergyNotSupplied> = [];  
+  showEnsGrid: boolean = false;  
+
+  /**Actions GRID */
+  allCneZones:  Array<any> = [];
+  actionsEvent: Array <MasterEventsAction> = [];
+  allElements:  Array<any> = [];
   
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
     private sioAlertService: SioAlertService,
     private marketService: MarketService,
-    private typeValuesService: TypeValuesService) { 
+    private typeValuesService: TypeValuesService,
+    private elementsService: ElementsService,
+    private actionService: ActionService,
+    private cneZoneService: CneZoneService) { 
       this.sioAlert = new sioAlertMessage(sioAlertService)
     }
 
   ngOnInit() {
-    this.pageSettings = { pageSizes: false, pageSize: 5 }
+    this.pageSettings = { pageSizes: false, pageSize: 3 }
     this.toolbar = [{ text: '', tooltipText: 'Añadir eventos', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewActions' }];
+    this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
     this.ensToolbar = [{ text: '', tooltipText: 'Añadir ENS', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
     this.getMarketList();
     this.getPeriodList();
     this.getTypeEnsList();
+    this.getCneZoneList();
   }
 
   showModal() {
@@ -128,7 +145,7 @@ export class CreateEventMasterComponent implements OnInit {
     if (!isNullOrUndefined(event)) {
       this.startDateCreateZone.setValue(event);
       this.startDateEvent = moment(event).format('MM/DD/YYYY HH:mm');
-      this.endDateEvent = this.startDateEvent > this.endDateEvent ? this.startDateEvent : this.endDateEvent;
+      this.endDateEvent = moment(this.endDateEvent).isSameOrBefore(moment(this.startDateEvent)) ? this.startDateEvent : this.endDateEvent;
       this.startDateMessage = '';
     }else {
       this.startDateEvent = undefined;
@@ -226,8 +243,7 @@ export class CreateEventMasterComponent implements OnInit {
 
   clickHandler(args: any): void {
     if(args.item.id == 'btnNewActions') {
-      //mostrar modal para agregar acciones
-      // this.showModalElements.emit({callModal: 'temporary', elementsSelected: this.elementsSelected});
+      this.showModalUnavailableActions();
     }
   }
 
@@ -268,6 +284,7 @@ export class CreateEventMasterComponent implements OnInit {
     eventMaster.masterEventAditionalInfo.hasENS = this.checkENS;
     eventMaster.masterEventAditionalInfo.hasCNO = this.checkCNO;
     eventMaster.masterEventsEnergyNotSupplied = this.ensAllRecords;
+    eventMaster.masterEventsActions = this.actionsEvent;
     return eventMaster;
   }
 
@@ -373,6 +390,23 @@ export class CreateEventMasterComponent implements OnInit {
     }    
   }
 
+  getCneZoneList() {  
+    this.loadingScreenService.startLoading();  
+    let filtersExcludedZones: FiltersZoneModel = new FiltersZoneModel();
+    filtersExcludedZones.dateFrom = moment("2021/01/01").format('YYYY/MM/DD HH:mm');
+    filtersExcludedZones.dateTo = this.endDateEvent;    
+    filtersExcludedZones.statusExclude = [environment.statusCreated, environment.statusApprobed, environment.statusFinished];
+    this.cneZoneService.filterZones(filtersExcludedZones)
+      .then((data) => {
+        this.allCneZones = data;
+        this.loadingScreenService.stopLoading();
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
+      });
+  }  
+
   getTypeEnsList(){
     this.typeValuesService.getbytype(environment.type_values.ensTypes)
       .then((data) =>{
@@ -380,6 +414,13 @@ export class CreateEventMasterComponent implements OnInit {
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+  setElements() {
+    this.elementsService.getAllElements()
+      .then((data) => {        
+        this.allElements = data;
       });
   }
 
@@ -415,5 +456,88 @@ export class CreateEventMasterComponent implements OnInit {
     if(!showEndGrid){
       this.ensAllRecords = [];
     }
+  }
+
+  showModalUnavailableActions() {
+    const actualDay = new Date();
+    const dayMinusThree = moment(moment(actualDay).subtract(3, 'day'));
+    let startDate = dayMinusThree.toDate();
+
+    const daySumThree = moment(moment(actualDay).subtract(3, 'day'));
+    let endDate = daySumThree.toDate();    
+
+    this.unavailabilityAssociatedComponent.showModal(startDate, endDate);
+  }
+
+  addActionUnavailableEvent(event) {
+    if(!isNullOrUndefined(event.endDate)){
+      let endDate = moment(event.endDate);
+      if(moment(this.endDateEvent).isSameOrBefore(endDate)) {
+        this.endDateCreateZone.setValue(endDate.toDate());
+        this.endDateEvent = endDate.format('MM/DD/YYYY HH:mm');
+      }
+    }
+    const request = this.getActionRequestObject(event.elementId);
+    this.getActionsByDates(request);
+  }
+
+  getActionRequestObject(elementId : string){
+    const dataSearch = {
+      'dateFrom': moment(this.startDateEvent).format('MM/DD/YYYY HH:mm'),
+      'dateTo': moment(this.endDateEvent).format('MM/DD/YYYY HH:mm'),
+      'elementIds':[
+        elementId
+      ],
+      'actionTypeIds': [
+        environment.indisponible,
+        environment.finalizaCambioDisponibilidad,
+        environment.noOperativo,
+        environment.operativo   
+      ],
+      'limitTo': 10000
+    };
+    return dataSearch;
+  }
+
+  getActionsByDates(filtersToSearch) {
+    this.loadingScreenService.startLoading();
+    this.actionService.filterActions(filtersToSearch)
+    .then((data) => {      
+      this.actionsEvent = this.mapElementsUnavailable(data);
+      this.loadingScreenService.stopLoading();
+    })
+    .catch((error) => {
+      this.loadingScreenService.stopLoading();
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));      
+    });
+  }
+
+  deleteActionOfZone(event){
+    let index = this.actionsEvent.findIndex(s => s.id== event.id);
+    if (index != -1){
+      this.actionsEvent.splice(index,1);
+      this.actionsEvent = [...this.actionsEvent];
+    }    
+  }
+
+  mapElementsUnavailable(data) {    
+    let actionsGrid = data.map(action => {        
+      let currentAction : MasterEventsAction = new MasterEventsAction ();
+      currentAction.id = this.generateNewGuid();
+      currentAction.actionId = action.id;
+      currentAction.actionTypeName= action.actionType.value;
+      currentAction.causeOrigin = action.causeOrigin;
+      currentAction.occurrenceTime = action.occurrenceTime
+      currentAction.elementId = action.elementId;
+      currentAction.companyShortName = action.elementCompanyShortName;     
+      return currentAction;
+    });
+    return actionsGrid;
+  }
+
+  generateNewGuid(){
+    let u = Date.now().toString(16) + Math.random().toString(16) + '0'.repeat(16);
+    let guid = [u.substr(0,8), u.substr(8,4), '4000-8' + u.substr(13,3), u.substr(16,12)].join('-');
+    return guid;
   }
 }
