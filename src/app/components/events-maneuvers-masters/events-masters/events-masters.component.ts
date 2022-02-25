@@ -339,6 +339,7 @@ export class EventsMastersComponent implements OnInit {
     }
   }
 
+  /* istanbul ignore next */
   exportQueryToExcel() {
     this.getDataToExcelExport(this.eventsMaters)
       .then((dataExportObject: any) => {

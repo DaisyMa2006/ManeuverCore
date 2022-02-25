@@ -2,7 +2,6 @@ import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/cor
 import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
 import { MarketModel } from '@models/market.model';
 import { TypeValuesModel } from '@models/type-values.model';
-import { NumericTextBoxAllModule } from '@syncfusion/ej2-angular-inputs';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { isNullOrUndefined } from 'util';
 
