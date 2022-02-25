@@ -1,8 +1,8 @@
 export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
-  base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
-  //base_host: 'http://localhost:55504/',
+  //base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
+  base_host: 'http://localhost:55504/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/',
   base_hostweb: 'http://localhost:4200/',
   menu_url: '/proyectos/operaciones',
@@ -819,5 +819,7 @@ export const environment = {
 
   filtersAffectationsView: ["(RD)", "(SpVision)", "(TDC)"],
 
-  statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5"
+  statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
+  statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
+  statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501"
 };
