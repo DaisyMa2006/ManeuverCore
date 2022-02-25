@@ -4781,7 +4781,49 @@ export const eventMasters = JSON.parse(`[
         "hasDNA": false,
         "hasCNO": true,
         "hasENS": false
-      }
+      },
+      "masterEventsEnergyNotSupplied": [
+         {
+            "id": "17f2dc75-59b0-4000-8404-7bcd6a577c00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "3",
+            "ensValue": 15.21,
+            "pensValue": 21.2,
+            "marketId": "Cia0084",
+            "marketInitials": "BAJO PUTUMAYO ",
+            "marketName": "EMPRESA DE ENERGIA DEL BAJO PUTUMAYO S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         },
+         {
+            "id": "17f2dc7e-e100-4000-802d-9347e997af00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "13",
+            "ensValue": 963,
+            "pensValue": 100,
+            "marketId": "Cia0002",
+            "marketInitials": "CHEC",
+            "marketName": "CENTRAL HIDROELECTRICA DE CALDAS S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         }
+      ]
     },
     {
       "id": "1f72bd7e-75b2-4258-7d08-08d96c80321f",
@@ -4836,7 +4878,49 @@ export const eventMasters = JSON.parse(`[
         "hasDNA": false,
         "hasCNO": true,
         "hasENS": false
-      }
+      },
+      "masterEventsEnergyNotSupplied": [
+         {
+            "id": "17f2dc75-59b0-4000-8404-7bcd6a577c00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "3",
+            "ensValue": 15.21,
+            "pensValue": 21.2,
+            "marketId": "Cia0084",
+            "marketInitials": "BAJO PUTUMAYO ",
+            "marketName": "EMPRESA DE ENERGIA DEL BAJO PUTUMAYO S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         },
+         {
+            "id": "17f2dc7e-e100-4000-802d-9347e997af00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "13",
+            "ensValue": 963,
+            "pensValue": 100,
+            "marketId": "Cia0002",
+            "marketInitials": "CHEC",
+            "marketName": "CENTRAL HIDROELECTRICA DE CALDAS S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         }
+      ]
     }
 ]`)
 export class mocksEventsService {
