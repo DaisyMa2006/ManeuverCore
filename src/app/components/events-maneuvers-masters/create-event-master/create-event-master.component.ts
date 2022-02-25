@@ -125,6 +125,8 @@ export class CreateEventMasterComponent implements OnInit {
     // this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
     
     this.defaultStatus = dataEditEvent.statusTypeId;
+    this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
+    this.clearEnsRecords(this.showEnsGrid);
     this.valueDescription = dataEditEvent.description;
     this.defaultCause = dataEditEvent.causeTypeId;
     this.defaultClassification = dataEditEvent.cndClassificationId;
@@ -189,8 +191,6 @@ export class CreateEventMasterComponent implements OnInit {
 
   onChangeStatus(event) {
     this.defaultStatus = event.itemData.id;
-    this.showEnsGrid = event.itemData.id == environment.statusForEventMaster.validated;
-    this.clearEnsRecords(this.showEnsGrid);
   }
 
   onChangeDescription(event) {
