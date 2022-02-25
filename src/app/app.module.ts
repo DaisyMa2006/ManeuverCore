@@ -145,6 +145,7 @@ import { RouteService } from './services/route.service';
 import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
 import { CreateEventMasterEnsRegistryModalComponent } from './components/events-maneuvers-masters/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
 import { UnavailabilityAssociatedComponent } from './components/events-maneuvers-masters/create-event-master-unavailability-associated/unavailability-associated/unavailability-associated.component';
+import { SuspensionModalComponent } from './components/suspension-modal/suspension-modal.component';
 
 @NgModule({
   declarations: [
@@ -221,6 +222,7 @@ import { UnavailabilityAssociatedComponent } from './components/events-maneuvers
     AffectationsViewComponent,
     CreateEventMasterEnsRegistryModalComponent,
     UnavailabilityAssociatedComponent,
+    SuspensionModalComponent,
   ],
   entryComponents: [
     MessageComponent

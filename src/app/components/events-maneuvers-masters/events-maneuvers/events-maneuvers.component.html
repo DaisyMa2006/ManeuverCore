@@ -112,7 +112,7 @@
                                               </div>
                                           </div>
                                           <div class="col-md-2-event-actions">
-                                              <div class="row">
+                                              <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                   <div>
                                                       <span class="label"><strong>Ocurrencia</strong></span><br>
                                                       <datetimekendo #occurence class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
@@ -203,7 +203,7 @@
                                                       </div>
                                                   </div>
                                                   <div class="col-md-2-event-actions">
-                                                      <div class="row">
+                                                      <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                           <div>
                                                               <span class="label"><strong>Ocurrencia</strong></span><br>
                                                               <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
