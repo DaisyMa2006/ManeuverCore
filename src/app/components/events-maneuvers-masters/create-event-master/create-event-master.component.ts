@@ -183,7 +183,7 @@ export class CreateEventMasterComponent implements OnInit {
     }
   }
 
-  onChangeEndDate(event) {    
+  onChangeEndDate(event) { 
     if(!isNullOrUndefined(event)) {
       let endDate = moment(event).format('MM/DD/YYYY HH:mm');
       this.endDateMessage = '';
@@ -424,6 +424,8 @@ export class CreateEventMasterComponent implements OnInit {
     this.checksMessage = '';
     this.createOrEdit = true;
     this.ensAllRecords = [];
+    this.showEnsGrid = false;
+    this.actionsEvent = [];
   }
 
   closeModal() {
