@@ -150,6 +150,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.checkDNA = dataEditEvent.masterEventAditionalInfo.hasDNA;
     this.checkENS = dataEditEvent.masterEventAditionalInfo.hasENS;
     this.checkCNO = dataEditEvent.masterEventAditionalInfo.hasCNO;
+    this.actionsEvent = [...dataEditEvent.masterEventsActions];
     this.ensAllRecords = [...dataEditEvent.masterEventsEnergyNotSupplied];
     this.createOrEdit = false;
     this.calculateClassifications(this.defaultCause);

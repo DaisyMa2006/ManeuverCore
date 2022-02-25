@@ -202,12 +202,25 @@ export class EventsMastersComponent implements OnInit {
     this.eventsMastersService.getEventsMastersByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
-        this.eventsMaters = this.orderEventsByLessDate(dataEventsMasters);
+        this.eventsMaters = this.setEnsAndSortByDate(dataEventsMasters);
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
+    let dataSort = this.orderEventsByLessDate(dataEventsMasters);
+    dataSort.forEach(item => {
+      let ensTotal = 0;
+      item.masterEventsEnergyNotSupplied.forEach(masterEventsEnergy => {
+        ensTotal = ensTotal + masterEventsEnergy.ensValue;
+      });
+      item.ensValue = ensTotal;
+    });
+
+    return dataSort;
   }
 
   orderEventsByLessDate(array) {
