@@ -1,3 +1,4 @@
+import { environment } from '@environments/environment';
 import { isNullOrUndefined } from 'util';
 import { SioNotification } from '../shared/interface/notification.interface';
 import Utils from './utils';
@@ -54,5 +55,37 @@ export default class convertString {
                 break;
         }
         return message;
+    }
+    
+    filterActions(actions: Array<any>, allElements, callMethod: string) {
+        let actionsFilter = [];
+        actions.forEach(action => {
+            let elementAction = allElements.find(itemElement => itemElement.id == action.elementId);
+            if (callMethod == "opening") {
+                if (action.causeOperationalId == environment.cndInstruction && elementAction.system == environment.systemSTR) {
+                    actionsFilter.push(action);
+                }
+            } else {
+                if (action.causeOperationalId == environment.eventCause && elementAction.system == environment.systemSTR) {
+                    if (action.actionTypeId == environment.type_values.disponible || (action.actionTypeId == environment.indisponible && 
+                        (action.causeOrigin == environment.type_values.catastrofeNatural.description || 
+                            action.causeOrigin == environment.type_values.ActoTerrorismo.description ||
+                            action.causeOrigin == environment.type_values.riesgoVidaHumana.description))) {
+                        actionsFilter.push(action);
+                    }
+                }
+            }
+        });
+        return this.sortingByLessDate(actionsFilter);
+    }
+
+    sortingByLessDate(actions) {
+        let utils = new Utils();
+        actions.sort(function (a, b) {
+            a = utils.convertDateToNumberWithHour(utils.convertDate(a.scheduledStartDate));
+            b = utils.convertDateToNumberWithHour(b.scheduledStartDate);
+            return a - b;
+        });
+        return actions;
     }
 }

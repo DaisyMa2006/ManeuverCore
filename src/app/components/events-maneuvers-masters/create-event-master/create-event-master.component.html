@@ -111,17 +111,18 @@
                 <div class="row m-0">
                     <div class="col-md-12 col-sm-12">
                         <ejs-grid #grid [dataSource]='actionsEvent' [allowPaging]="true" [enableHover]="false" [allowTextWrap]='true'
-                            [allowGrouping]="false"[allowSelection]="true" [allowFiltering]="false" [pageSettings]="pageSettings" 
+                            [allowGrouping]="false"[allowSelection]="false" [allowFiltering]="false" [pageSettings]="pageSettings" 
                             [toolbar]='toolbar' (toolbarClick)='clickHandler($event)' (dataBound)='dataBound()'>
                             <e-columns>
-                                <e-column field='element' headerText='Fecha Ocurrencia' width='40'></e-column>
-                                <e-column field='subAreaName' headerText='Agente' width='30'></e-column>
-                                <e-column field='subAreaName' headerText='Acción' width='40'></e-column>
-                                <e-column field='subAreaName' headerText='Detalle' width='40'></e-column>
-                                <e-column field='elementId' headerText='Acciones' width='20'>
-                                    <ng-template #template let-elementOfZone>
+                                <e-column field='id' headerText='id' [visible]="false" isPrimaryKey='true'></e-column>
+                                <e-column field='occurrenceTime' headerText='Fecha Ocurrencia' width='40'type='dateTime' [format]='formatoptions'></e-column>
+                                <e-column field='companyShortName' headerText='Agente' width='30'></e-column>
+                                <e-column field='actionTypeName' headerText='Acción' width='40'></e-column>
+                                <e-column field='causeOrigin' headerText='Detalle' width='40'></e-column>
+                                <e-column field='id' headerText='Acciones' width='20'>
+                                    <ng-template #template let-actionOfZone>
                                         <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
-                                            (click)="deleteElementOfZone(elementOfZone)"></button>
+                                            (click)="deleteActionOfZone(actionOfZone)"></button>
                                     </ng-template>
                                 </e-column>
                             </e-columns>
@@ -172,3 +173,7 @@
 <create-event-master-ens-registry-modal #modalENS (addOrEditENSRegistry)="addOrEditENSRegistryEvent($event)">
 
 </create-event-master-ens-registry-modal>
+
+<unavailability-associated #modalUnavailability [allElements]="allElements" [allCneZones] = "allCneZones" (addActionUnavailable)="addActionUnavailableEvent($event)">
+
+</unavailability-associated>
