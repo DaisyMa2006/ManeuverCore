@@ -12,6 +12,8 @@ import { MultiSelectComponent, CheckBoxSelectionService} from '@syncfusion/ej2-a
 import { environment } from '@environments/environment';
 import { RadioButtonComponent } from '@syncfusion/ej2-angular-buttons';
 import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
+import { Guid } from 'guid-typescript';
+import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 
 
 @Component({
@@ -50,6 +52,7 @@ export class CreateNewEventComponent implements OnInit {
   messageError: string;
   filter: string = '';
   optionOne: boolean = true;
+  actionsTemporary: any[];
 
   constructor(private loadingScreenService: LoadingScreenService,
               private eventManerversControllerService: EventsService,
@@ -148,14 +151,37 @@ export class CreateNewEventComponent implements OnInit {
   }
 
   saveEvent(event) {
+    this.actionsTemporary = [];
     this.viewElementForEvent();
     this.loadingScreenService.startLoading();
-      this.eventManerversControllerService.createEvent(event).then(() => {
+      this.eventManerversControllerService.createEvent(event).then(data => {
+        let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
+        if(elements.length > 0){
+          elements.forEach(element => { this.addNewActionsInEventCreated(data,element); });
+        }
         this.clearForm();
         this.closeModal();
         this.loadingScreenService.stopLoading();
       })
       .catch(error => {});
+  }
+
+  addNewActionsInEventCreated(data, element) {
+    let guidId = Guid.create().toString();
+    this.actionsTemporary.push([this.setModelActionsTemporary(data,guidId,0,element), this.setModelActionsTemporary(data,guidId,1,element)]);
+  }
+
+  setModelActionsTemporary(data,guidId,index, element){
+    let action = new ActionsTemporaryModel();
+    action.id = Guid.create().toString();
+    action.eventId = data.id;
+    action.actionObjectId = guidId;
+    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.elementId = element.id; 
+    action.elementTypeId = element.typeId; 
+    action.elementCompanyName = element.companyName; 
+    action.elementCompanyShortName = element.companyShortName; 
+    return action;
   }
 
   clearForm(){
