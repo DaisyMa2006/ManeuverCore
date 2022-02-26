@@ -10,12 +10,13 @@ import * as moment from 'moment';
 
 import { CreateEventMasterComponent } from './create-event-master.component';
 import { environment } from 'src/environments/environment';
-import { classificationListMock } from '@mocks/eventsMock';
+import { classificationListMock, eventMasters } from '@mocks/eventsMock';
 import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { EventsMastersModel } from 'src/app/model/event-master.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TypeValuesService } from '@services/sio/type-values.service';
+import { of, throwError } from 'rxjs';
 
 describe('CreateEventMasterComponent', () => {
   let component: CreateEventMasterComponent;
@@ -61,13 +62,26 @@ describe('CreateEventMasterComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should show modal', () => {
+  it('should show modal when the eventType is create', () => {
     component.modalEventsMaster = jasmine.createSpyObj('modalEventsMaster', ['show']);
+    component.startDateCreateZone = jasmine.createSpyObj('startDateCreateZone', ['setValue']);
+    component.endDateCreateZone = jasmine.createSpyObj('endDateCreateZone', ['setValue']);
     component.showModal();
     expect(component.modalEventsMaster.show).toHaveBeenCalled();
   });
 
+  it('should show modal when the eventType is edit', () => {
+    component.modalEventsMaster = jasmine.createSpyObj('modalEventsMaster', ['show']);
+    component.startDateCreateZone = jasmine.createSpyObj('startDateCreateZone', ['setValue']);
+    component.endDateCreateZone = jasmine.createSpyObj('endDateCreateZone', ['setValue']);
+    component.agentList = [{id: '1', value: 'AURES BAJO'}];
+    component.calculateClassifications = () => {}
+    component.showModal(eventMasters.slice()[0]);
+    expect(component.modalEventsMaster.show).toHaveBeenCalled();
+  });
+
   it('should change startDate when exist date', () => {
+    component.startDateCreateZone = jasmine.createSpyObj('startDateCreateZone', ['setValue']);
     component.onChangeStartDate(new Date("08/31/2021 15:21"));
     expect(component.startDateEvent).toEqual(moment(new Date("08/31/2021 15:21")).format('MM/DD/YYYY HH:mm'));
   });
@@ -216,5 +230,39 @@ describe('CreateEventMasterComponent', () => {
     component.createEventMasterModel = () => {return new EventsMastersModel()}
     component.createEventMaster();
     expect(eventsMastersService.createEvent).toHaveBeenCalled();
+  });
+
+  it('should edit event master', () => {
+    component.startDateEvent = "08/31/2021 15:21";
+    component.endDateEvent = "08/31/2021 15:21";
+    component.defaultAgent = "XM";
+    component.valueDescription = "Prueba";
+    component.defaultCause = "bcafd0ba-0795-4df3-aec1-6d7c1c19586f";
+    component.defaultClassification = "cba2db6b-e8e5-48b8-b8de-5017533609aa";
+    component.checkDNA = true;
+    component.checkENS = false;
+    component.checkCNO = true;
+    component.dataEditEvent = eventMasters.slice()[0];
+    spyOn(eventsMastersService, 'updateEvent').and.returnValue(of(true));
+    component.createOrEditThen = () => {}
+    component.editEventMaster();
+    expect(eventsMastersService.updateEvent).toHaveBeenCalled();
+  });
+
+  it('should edit event master', () => {
+    component.startDateEvent = "08/31/2021 15:21";
+    component.endDateEvent = "08/31/2021 15:21";
+    component.defaultAgent = "XM";
+    component.valueDescription = "Prueba";
+    component.defaultCause = "bcafd0ba-0795-4df3-aec1-6d7c1c19586f";
+    component.defaultClassification = "cba2db6b-e8e5-48b8-b8de-5017533609aa";
+    component.checkDNA = true;
+    component.checkENS = false;
+    component.checkCNO = true;
+    component.dataEditEvent = eventMasters.slice()[0];
+    spyOn(eventsMastersService, 'updateEvent').and.returnValue(throwError({ status: 400 }));
+    component.createOrEditThen = () => {}
+    component.editEventMaster();
+    expect(eventsMastersService.updateEvent).toHaveBeenCalled();
   });
 });
