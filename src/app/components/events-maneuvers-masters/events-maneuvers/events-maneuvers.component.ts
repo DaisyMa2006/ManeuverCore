@@ -680,14 +680,6 @@ export class EventsManeuversComponent implements OnInit {
     this.grid.search(searchConsecutive);
   }
 
-  // onRefreshGrid(event) {
-  //   const position = this.eventsData.findIndex(item => item.id == event.id);
-  //   let elementObjectTemp = this.eventsData[position].elementObject;
-  //   this.eventsData[position] = event;
-  //   this.eventsData[position].elementObject = elementObjectTemp;
-  //   this.eventsData = JSON.parse(JSON.stringify(this.eventsData));
-  // }
-
   /**
    * metodo del grid. obtiene los registros seleccionados del grid
    * @param args:
@@ -745,30 +737,6 @@ export class EventsManeuversComponent implements OnInit {
       this.grid.editSettings.allowDeleting = (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE) && (event.statusTypeId == environment.statusEventInCreated))) ? true : false;
     });
   }
-  // /**
-  //  * petición del guardado
-  //  */
-  // async peticionDateEvent() {
-  //   const rpt = await this.eventManerversControllerService.createEvent(this.eventManeuvers)
-  //     .then((data) => {
-  //       this.eventManeuverServiceEvent.addEvent(true);
-  //     })
-  //     .catch((error) => {
-  //       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-  //     });
-  //   return rpt;
-  // }
-  // /**
-  //  * Edición
-  //  */
-  // async peticionEditDateEvent() {
-  //   const rpt = await this.eventManerversControllerService.updateEvent(this.eventManeuvers)
-  //     .then((data) => { })
-  //     .catch((error) => {
-  //       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-  //     });
-  //   return rpt;
-  // }
 
   getEventsByDate(data) {
     this.elementObject(data);

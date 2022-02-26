@@ -4,7 +4,6 @@ import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import utils from '@utils/utils';
 import Utilities from 'src/app/utils/utilities';
-import { EventManeuverServiceEvent } from 'src/app/events/events-maneuver.service.Event';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
 import { EventsModel } from '@models/events.model';
 import * as moment from 'moment';
@@ -14,6 +13,9 @@ import { RadioButtonComponent } from '@syncfusion/ej2-angular-buttons';
 import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
 import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
+import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
+import sioAlertMessage from '@utils/template/sioAlertMessage';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
 
 
 @Component({
@@ -41,6 +43,7 @@ export class CreateNewEventComponent implements OnInit {
   @ViewChild('radioButtonOne') public radioButtonOne: RadioButtonComponent;
   @ViewChild('radioButtonTwo') public radioButtonTwo: RadioButtonComponent;
   @ViewChild('textbox') public textbox: TextBoxComponent;
+  private sioAlert: any
   utils = new utils();
   utilities = new Utilities();
   eventsTypes = environment.typesNewEvent;
@@ -55,8 +58,11 @@ export class CreateNewEventComponent implements OnInit {
   actionsTemporary: any[];
 
   constructor(private loadingScreenService: LoadingScreenService,
+              private sioAlertService: SioAlertService,
               private eventManerversControllerService: EventsService,
-              private eventManeuverServiceEvent: EventManeuverServiceEvent,) {}
+              private actionsTemporaryService: ActionsTemporaryService) {
+                this.sioAlert = new sioAlertMessage(sioAlertService);
+              }
 
   ngOnInit(): void {
 
@@ -158,12 +164,28 @@ export class CreateNewEventComponent implements OnInit {
         let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
         if(elements.length > 0){
           elements.forEach(element => { this.addNewActionsInEventCreated(data,element); });
+          this.actionsTemporary.forEach((action, index) =>{
+            this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
+              if (resp) {
+                if(this.actionsTemporary.length == (index +1)){
+                  this.loadingScreenService.stopLoading();
+                  this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+                }
+              }
+            },
+              error => {
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                this.loadingScreenService.stopLoading();
+              })
+          });
+          this.clearForm();
+          this.closeModal();
         }
-        this.clearForm();
-        this.closeModal();
-        this.loadingScreenService.stopLoading();
       })
-      .catch(error => {});
+      .catch(error => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
+      });
   }
 
   addNewActionsInEventCreated(data, element) {
