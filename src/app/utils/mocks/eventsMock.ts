@@ -4823,7 +4823,19 @@ export const eventMasters = JSON.parse(`[
                "disabled": false
             }
          }
-      ]
+      ],
+      "masterEventsActions": [
+			{
+				"id": "17f41b9f-b730-4000-88a0-c10f34a6f800",
+				"eventId": "3503257e-fadb-49cf-34c9-08d9faf2f77d",
+				"actionId": "d72e4fb1-53bb-eb14-0ba1-8838c661d4fa",
+				"elementId": "Unh0022",
+				"companyShortName": "EMGESA S.A.",
+				"actionTypeName": "Indisponible",
+				"causeOrigin": "Causa forzado",
+				"occurrenceTime": "2022-01-24T13:59:00"
+			}
+		]
     },
     {
       "id": "1f72bd7e-75b2-4258-7d08-08d96c80321f",
@@ -4920,7 +4932,19 @@ export const eventMasters = JSON.parse(`[
                "disabled": false
             }
          }
-      ]
+      ],
+      "masterEventsActions": [
+			{
+				"id": "17f41b9f-b730-4000-88a0-c10f34a6f800",
+				"eventId": "3503257e-fadb-49cf-34c9-08d9faf2f77d",
+				"actionId": "d72e4fb1-53bb-eb14-0ba1-8838c661d4fa",
+				"elementId": "Unh0022",
+				"companyShortName": "EMGESA S.A.",
+				"actionTypeName": "Indisponible",
+				"causeOrigin": "Causa forzado",
+				"occurrenceTime": "2022-01-24T13:59:00"
+			}
+		]
     }
 ]`)
 export class mocksEventsService {

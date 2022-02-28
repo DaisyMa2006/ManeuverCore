@@ -18,8 +18,8 @@ export class EventsMastersModel extends Deserializable {
     causeType:TypeValuesModel;
     cndClassificationId: string;
     cndClassification: TypeValuesModel;
-    ensValue: string; // se debe mapear el sprint siguiente
+    ensValue: number;
     masterEventAditionalInfo: MasterEventAditionalInfoModel;
     masterEventsEnergyNotSupplied : Array<MasterEventsEnergyNotSupplied>;
-    masterEventsActions : Array <MasterEventsAction>;
+    masterEventsActions : Array<MasterEventsAction>;
 }

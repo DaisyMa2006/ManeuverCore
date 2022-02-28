@@ -181,8 +181,9 @@ describe('CreateEventMasterComponent', () => {
 
   it('should test clickHandler method', () => {
     let args = {item: {id: 'btnNewActions'}};
+    component.unavailabilityAssociatedComponent = jasmine.createSpyObj('unavailabilityAssociatedComponent', ['showModal']);
     component.clickHandler(args);
-    expect(component).toBeTruthy();
+    expect(component.unavailabilityAssociatedComponent.showModal).toHaveBeenCalled();
   });
 
   it('should return false when all fields are undefined', () => {
