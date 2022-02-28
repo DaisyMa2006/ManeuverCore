@@ -162,13 +162,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     componentModal = fixtureModal.componentInstance;
   });
 
-  it('Should test refreshGrid function', () => {
-    component.eventsData = eventsListGridMock;
-    component.onRefreshGrid(eventUpdatedMock);
-    expect(component.eventsData[0].description).toEqual('test')
-    expect(component.eventsData[0].hasDNA).toEqual(true)
-  })
-
   it('should load data evensData in grid of events', () => {
     serviceSignal = TestBed.get(SignalRService);
     serviceSignal.broadCastListener = function (any, callback) {
@@ -552,30 +545,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.onModalClosed(true)
     expect(component.grid.clearSelection).toHaveBeenCalled()
   })
-
-  it('should test method peticionDateEvent when the service return for the then', () => {
-    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
-    component.peticionDateEvent();
-    expect(eventsService.createEvent).toHaveBeenCalled();
-  });
-
-  it('should test method peticionDateEvent when the service return for the catch', () => {
-    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({ status: 400 }))
-    component.peticionDateEvent();
-    expect(eventsService.createEvent).toHaveBeenCalled();
-  });
-
-  it('should test method peticionEditDateEvent when the service return for the then', () => {
-    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
-    component.peticionEditDateEvent();
-    expect(eventsService.updateEvent).toHaveBeenCalled();
-  });
-
-  it('should test method peticionEditDateEvent when the service return for the catch', () => {
-    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.reject({ status: 400 }))
-    component.peticionEditDateEvent();
-    expect(eventsService.updateEvent).toHaveBeenCalled();
-  });
 
   it('Should setted dateStart Value', () => {
     const event = moment("2020-12-01T05:00:00.000Z").toDate();

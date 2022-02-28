@@ -21,5 +21,5 @@ export class EventsMastersModel extends Deserializable {
     ensValue: number;
     masterEventAditionalInfo: MasterEventAditionalInfoModel;
     masterEventsEnergyNotSupplied : Array<MasterEventsEnergyNotSupplied>;
-    masterEventsActions : Array <MasterEventsAction>;
+    masterEventsActions : Array<MasterEventsAction>;
 }
