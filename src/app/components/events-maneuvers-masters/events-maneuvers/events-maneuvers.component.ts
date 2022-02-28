@@ -40,6 +40,7 @@ import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
+import { CreateNewEventComponent } from '../create-new-event/create-new-event.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -52,6 +53,9 @@ const $ = require('jquery');
 export class EventsManeuversComponent implements OnInit {
   @Input() statusEvent;
   utils = new utils();
+  /**Define modal de creación de eventos */
+  @ViewChild('newEventModal') $newEventModal: CreateNewEventComponent;
+
   /**
    * Define formulario de acciones en eventos
    */
@@ -538,9 +542,7 @@ export class EventsManeuversComponent implements OnInit {
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        this.$createEventModal.titleModal = 'Nuevo reporte';
-        this.$createEventModal.clearForm();
-        this.$createEventModal.showModal('modalNewEvents', true);
+        this.$newEventModal.showModal();
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
@@ -678,14 +680,6 @@ export class EventsManeuversComponent implements OnInit {
     this.grid.search(searchConsecutive);
   }
 
-  onRefreshGrid(event) {
-    const position = this.eventsData.findIndex(item => item.id == event.id);
-    let elementObjectTemp = this.eventsData[position].elementObject;
-    this.eventsData[position] = event;
-    this.eventsData[position].elementObject = elementObjectTemp;
-    this.eventsData = JSON.parse(JSON.stringify(this.eventsData));
-  }
-
   /**
    * metodo del grid. obtiene los registros seleccionados del grid
    * @param args:
@@ -742,30 +736,6 @@ export class EventsManeuversComponent implements OnInit {
     rowSelects.forEach(event => {
       this.grid.editSettings.allowDeleting = (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE) && (event.statusTypeId == environment.statusEventInCreated))) ? true : false;
     });
-  }
-  /**
-   * petición del guardado
-   */
-  async peticionDateEvent() {
-    const rpt = await this.eventManerversControllerService.createEvent(this.eventManeuvers)
-      .then((data) => {
-        this.eventManeuverServiceEvent.addEvent(true);
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    return rpt;
-  }
-  /**
-   * Edición
-   */
-  async peticionEditDateEvent() {
-    const rpt = await this.eventManerversControllerService.updateEvent(this.eventManeuvers)
-      .then((data) => { })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    return rpt;
   }
 
   getEventsByDate(data) {
