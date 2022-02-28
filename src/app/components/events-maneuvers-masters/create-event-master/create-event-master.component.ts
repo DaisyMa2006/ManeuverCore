@@ -532,27 +532,21 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   addActionUnavailableEvent(event) {
-    if(!isNullOrUndefined(event.endDate)){
-      let endDate = moment(event.endDate);
-      if(moment(this.endDateEvent).isSameOrBefore(endDate)) {
-        this.endDateCreateZone.setValue(endDate.toDate());
-        this.endDateEvent = endDate.format('MM/DD/YYYY HH:mm');
-      }
+    if(!isNullOrUndefined(event[0].endDate)){
+      let endDate = moment(event[0].endDate);      
+      this.endDateCreateZone.setValue(endDate.toDate());
+      this.endDateEvent = endDate.format('MM/DD/YYYY HH:mm');      
     }
-    const request = this.getActionRequestObject(event.elementId);
+    this.mapElementsUnavailableFromEmit(event);
+    const request = this.getActionRequestObject();
     this.getActionsByDates(request);
   }
 
-  getActionRequestObject(elementId : string){
+  getActionRequestObject(){
     const dataSearch = {
       'dateFrom': moment(this.startDateEvent).format('MM/DD/YYYY HH:mm'),
       'dateTo': moment(this.endDateEvent).format('MM/DD/YYYY HH:mm'),
-      'elementIds':[
-        elementId
-      ],
-      'actionTypeIds': [
-        environment.indisponible,
-        environment.finalizaCambioDisponibilidad,
+      'actionTypeIds': [       
         environment.noOperativo,
         environment.operativo   
       ],
@@ -565,7 +559,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.loadingScreenService.startLoading();
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {      
-      this.actionsEvent = this.mapElementsUnavailable(data);
+      this.actionsEvent = this.actionsEvent.concat(this.mapElementsUnavailable(data));
       this.loadingScreenService.stopLoading();
     })
     .catch((error) => {
@@ -588,13 +582,27 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.id = this.generateNewGuid();
       currentAction.actionId = action.id;
       currentAction.actionTypeName= action.actionType.value;
-      currentAction.causeOrigin = action.causeOrigin;
+      currentAction.causeOrigin = isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin;
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId = action.elementId;
       currentAction.companyShortName = action.elementCompanyShortName;     
       return currentAction;
     });
     return actionsGrid;
+  }
+
+  mapElementsUnavailableFromEmit(toMap){
+    toMap.forEach(action => {
+      let currentAction : MasterEventsAction = new MasterEventsAction ();
+      currentAction.id = this.generateNewGuid();
+      currentAction.actionId = action.id;
+      currentAction.actionTypeName= action.actionTypeName;
+      currentAction.causeOrigin = action.detail;
+      currentAction.occurrenceTime = action.occurrenceTime
+      currentAction.elementId =  action.elementId;
+      currentAction.companyShortName =  action.elementCompanyShortName;
+      this.actionsEvent.push(currentAction); 
+    }); 
   }
 
   generateNewGuid(){
