@@ -150,6 +150,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('saveSuspension', () => {
+    component.dataGrid = consignamentsMocks.loadConsignamentMock().slice();
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
     component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
     spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));

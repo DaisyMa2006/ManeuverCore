@@ -19,6 +19,7 @@ import { UserServiceEvent } from 'src/app/events/user.service.Event';
 import { UserModel } from 'src/app/model/user.model';
 import { AuthenticationService } from '@auth/authentication.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
 
 declare var require: any;
 const $ = require('jquery');
@@ -102,8 +103,8 @@ describe('CreateEventModalComponent', () => {
     component.categoryCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.detailedCauseCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.setComboPrivateProperty = () => { }
-    component.classificationList = classificationListMock;
-    component.detailedCauses = detailedCausesMock;
+    component.classificationList = classificationListMock.slice();
+    component.detailedCauses = detailedCausesMock.slice();
     component.setAllCombobox(eventAllDataMock);
     expect(component.typeCombo.defaultValue).toEqual('Reporte DNA')
     expect(component.elementsCombo.defaultValue).toEqual('ABONADO PUNTO A PUNTO XM  EBSA SOGAMOSO')
@@ -298,7 +299,7 @@ describe('CreateEventModalComponent', () => {
   it('Should set a cause in event', () => {
     const event = { itemData: "Cableado secundario AC o DC", isInteracted: true }
     component.causeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.detailedCauses = detailedCausesMock;
+    component.detailedCauses = detailedCausesMock.slice();
     component.onChangeCategory(event);
     expect(component.detailedCausesByCategory.length).toEqual(8)
   })
@@ -306,7 +307,7 @@ describe('CreateEventModalComponent', () => {
   it('Should remove cause from event', () => {
     const event = { itemData: "Cableado secundario AC o DC", isInteracted: true };
     component.causeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.detailedCauses = detailedCausesMock;
+    component.detailedCauses = detailedCausesMock.slice();
     component.onChangeCategory(event);
     expect(component.causeCombo.defaultValue).toBeUndefined()
     expect(component.event.causeType).toBeUndefined()
@@ -401,12 +402,14 @@ describe('CreateEventModalComponent', () => {
   it('Should test if is not interacted (onChangeCategory)', () => {
     component.causeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
     const event = { itemData: 'a', isInteracted: false }
-    component.detailedCauses = detailedCausesMock;
+    component.detailedCauses = detailedCausesMock.slice();
     component.onChangeCategory(event)
     expect(component).toBeTruthy();
   })
 
   it('Should call update service', () => {
+    component.callAfterThen = () => { }
+    component.callAfterCatch = () => { };
     component.createEventMode = false;
     spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.saveEvent({});
@@ -432,6 +435,7 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should call callAfterCatch', () => {
+    component.descriptionTexBox = jasmine.createSpyObj(TextBoxComponent, ['ngOnInit']);
     component.clearForm = () => true;
     component.callAfterCatch({});
     expect(component.callAfterCatch).toBeTruthy()
@@ -439,6 +443,7 @@ describe('CreateEventModalComponent', () => {
 
   it('Should call callAfterThen', () => {
     component.createEventModal = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.descriptionTexBox = jasmine.createSpyObj(TextBoxComponent, ['ngOnInit']);
     component.clearForm = () => true;
     component.callAfterThen();
     expect(component.callAfterThen).toBeTruthy()

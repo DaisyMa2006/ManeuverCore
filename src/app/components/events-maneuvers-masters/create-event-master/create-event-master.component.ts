@@ -132,7 +132,6 @@ export class CreateEventMasterComponent implements OnInit {
     }
   }
   setDataToEdit(dataEditEvent: any) {
-    console.log("data edit", dataEditEvent);
     this.startDateCreateZone.setValue(moment(moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm')).toDate());
     this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
     this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
