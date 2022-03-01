@@ -53,7 +53,8 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   dataGridAction: any;
   utilities = new Utilities();
   sioAlert: any;  
-  public editSettings: Object;  
+  public editSettings: Object; 
+  availableActionsByElement: Array<any> = [];
 
   constructor(
     private loadingScreenService: LoadingScreenService,
@@ -74,7 +75,8 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.startSearchDate = starZone;
     this.endSearchDate = endDate;
     const dataSearch = this.calculateFilters("showModal");
-    this.getActionsByDates(dataSearch);    
+    this.getActionsByDates(dataSearch); 
+    this.modalAddUnavailability.width = '1140px';   
     this.modalAddUnavailability.show();
   }
 
@@ -94,7 +96,8 @@ export class UnavailabilityAssociatedComponent implements OnInit {
         environment.type_values.statusValidatedAction
       ],
       'actionTypeIds': [
-        environment.indisponible        
+        environment.indisponible,   
+        environment.type_values.disponible    
       ],
       'limitTo': 10000
     };
@@ -122,22 +125,32 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       if(availableActions.length > 0) {
         let dateFilter = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
         actionEndDateItem = availableActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == action.elementId);
+        if (!isNullOrUndefined(actionEndDateItem)){
+          this.availableActionsByElement.push({idUnavailableAction : action.id, availableAction: actionEndDateItem});
+        }       
       }
-      let actionsIndisponibles = {
-        id: action.id,
-        startDate: !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate, 
-        endDate: !isNullOrUndefined(actionEndDateItem) ? !isNullOrUndefined(actionEndDateItem.occurrenceTime) ? actionEndDateItem.occurrenceTime :  action.scheduledStartDate : null, 
-        elementName: action.elementName,
-        elementId: action.elementId,
-        elementTypeId: action.elementTypeId,
-        detail: action.causeOrigin, 
-        statusValue: action.statusType.value, 
-        statusId: action.statusTypeId
-      };
+      let actionsIndisponibles = this.mapToActionModel(action, actionEndDateItem);
       
       return actionsIndisponibles;
     });
     return actionsGrid;
+  }
+
+  mapToActionModel(action, actionEndDateItem){
+    return  {
+      id: action.id,
+      startDate: !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate, 
+      endDate: !isNullOrUndefined(actionEndDateItem) ? !isNullOrUndefined(actionEndDateItem.occurrenceTime) ? actionEndDateItem.occurrenceTime :  action.scheduledStartDate : null, 
+      elementName: action.elementName,
+      elementId: action.elementId,
+      elementTypeId: action.elementTypeId,
+      detail: isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin, 
+      statusValue: action.statusType.value, 
+      statusId: action.statusTypeId,
+      actionTypeName: action.actionType.value,
+      elementCompanyShortName : action.elementCompanyShortName,
+      occurrenceTime : action.occurrenceTime
+    };
   }
 
   valueChangeStartDate(event) {
@@ -190,7 +203,13 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   addAction() {
-    this.addActionUnavailable.emit(this.dataGridAction);
+    let availableAction = this.availableActionsByElement.find(item => item.idUnavailableAction == this.dataGridAction.id); 
+    let actionToemit = [this.dataGridAction];
+    if (!isNullOrUndefined(availableAction)){
+      let action = this.mapToActionModel(availableAction.availableAction,null);
+      actionToemit.push(action);
+    }
+    this.addActionUnavailable.emit(actionToemit);
     this.closeModal();
   }
 
@@ -202,6 +221,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.disabledButtonSearch = true;
     this.actionsUnavailable = [];
     this.dataGridAction = undefined;
+    this.availableActionsByElement = [];
   }
 
   closeModal() {
