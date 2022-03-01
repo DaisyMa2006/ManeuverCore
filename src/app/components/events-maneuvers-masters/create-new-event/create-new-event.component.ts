@@ -111,7 +111,7 @@ export class CreateNewEventComponent implements OnInit {
   }
 
   onChangeSelectElement(event){
-    this.elementsFind = this.elementsSelected = [];
+    this.elementsForEvent = this.elementsFind = this.elementsSelected = [];
     event.value.forEach(selected => {
       let elementFind = this.listFilteredElements.find(e => e.id == selected);
       if(!isNullOrUndefined(elementFind)){

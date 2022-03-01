@@ -38,6 +38,7 @@ import { of, throwError } from 'rxjs';
 import * as moment from 'moment';
 import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { actionsMock } from '@utils/mocks/actionsMock';
+import { CreateNewEventComponent } from '../create-new-event/create-new-event.component';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -475,12 +476,12 @@ describe('Test in EventsManeuversComponent: ', () => {
         id: 'btnNewEvents'
       }
     }
-    const childComponent = jasmine.createSpyObj('$createEventModal', ['clearForm', 'showModal']);
-    component.$createEventModal = childComponent;
-    component.$createEventModal.clearForm = () => { }
-    component.$createEventModal.showModal = () => { }
+    component.$newEventModal = jasmine.createSpyObj(CreateNewEventComponent, ['showModal']);
+    component.$createEventModal = jasmine.createSpyObj('$createEventModal', ['clearForm', 'showModal']);
+    component.$createEventModal.clearForm = () => { };
+    component.$createEventModal.showModal = () => { };
     component.clickHandler(args);
-    expect(component.$createEventModal.titleModal).toEqual('Nuevo reporte')
+    expect(component.$newEventModal.showModal).toHaveBeenCalled();
   })
 
   it('Should set modal edit event', () => {
