@@ -406,13 +406,6 @@ describe('CreateEventModalComponent', () => {
     expect(component).toBeTruthy();
   })
 
-  it('Should call save service', () => {
-    component.createEventMode = true;
-    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
-    component.saveEvent({});
-    expect(eventsService.createEvent).toHaveBeenCalled();
-  })
-
   it('Should call update service', () => {
     component.createEventMode = false;
     spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
@@ -433,9 +426,9 @@ describe('CreateEventModalComponent', () => {
     component.callAfterThen = () => { };
     component.callAfterCatch = () => { };
     component.createEventMode = true;
-    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({ status: 500 }));
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.reject({ status: 400 }));
     component.saveEvent({});
-    expect(eventsService.createEvent).toHaveBeenCalled();
+    expect(eventsService.updateEvent).toHaveBeenCalled();
   })
 
   it('Should call callAfterCatch', () => {
