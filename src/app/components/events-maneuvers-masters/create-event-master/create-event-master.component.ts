@@ -177,7 +177,10 @@ export class CreateEventMasterComponent implements OnInit {
     if (!isNullOrUndefined(event)) {
       this.startDateCreateZone.setValue(event);
       this.startDateEvent = moment(event).format('MM/DD/YYYY HH:mm');
-      this.endDateEvent = moment(this.endDateEvent).isSameOrBefore(moment(this.startDateEvent)) ? this.startDateEvent : this.endDateEvent;
+      if(moment(this.endDateEvent).isSameOrBefore(moment(this.startDateEvent))){
+        this.endDateEvent = this.startDateEvent;
+        this.endDateCreateZone.setValue(event);
+      }
       this.startDateMessage = '';
     }else {
       this.startDateEvent = undefined;

@@ -82,10 +82,10 @@ export class UnavailabilityAssociatedComponent implements OnInit {
 
   calculateFilters(callMethod) {
     if(callMethod =="showModal") {
-      this.startDateFilter = moment(this.startSearchDate).format('MM/DD/YYYY') +  ' 00:00';
-      this.endDateFilter = moment(this.endSearchDate).format('MM/DD/YYYY') + ' 23:59';
-      this.dateRealStart.setValue(this.startDateFilter);
-      this.dateRealEnd.setValue(this.endDateFilter);
+      this.startDateFilter = moment(moment(this.startSearchDate).format('MM/DD/YYYY') +  ' 00:00');
+      this.endDateFilter = moment(moment(this.endSearchDate).format('MM/DD/YYYY') + ' 23:59');
+      this.dateRealStart.setValue(this.startDateFilter.toDate());
+      this.dateRealEnd.setValue(this.endDateFilter.toDate());
     }
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
     
@@ -156,13 +156,19 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   valueChangeStartDate(event) {
     if (!isNullOrUndefined(event)) {
     this.startDateFilter = event;
+    this.dateRealStart.setValue(event);
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter);
+    if(moment(this.endDateFilter).isSameOrBefore(moment(this.startDateFilter))){
+      this.endDateFilter = this.dateRealStart;
+      this.dateRealEnd.setValue(event);
+    }
     }
   }
 
   valueChangeEndDate(event) {
     if (!isNullOrUndefined(event)) {
     this.endDateFilter = event;
+    this.dateRealEnd.setValue(event);
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter);
     }
   }
