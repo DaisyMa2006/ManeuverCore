@@ -373,29 +373,23 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   loadInitial(flow) {
-    this.actionsServiceEvent.onchangeTransitionsActions.subscribe({
-      next: (data: any) => {
-        if (data == 'getAllTransitions') {
-          this.actions = JSON.parse(JSON.stringify(flow.actions));
-          this.getMatrixByCollectionIndexWithTargets()
-          this.setTransitionWhenLoadActions()
-          if (this.typePanel != "typicalsFlows") {
-            this.signalRService.broadCastListener(`EditActions_${this.flowId}`, this.editModeListenerAction, this);
-            this.signalRService.broadCastListener(`UnlockedActions`, this.searchLockedActions, this);
-            this.actions.forEach((action, i) => {
-              action.position = i.toString();
-            })
-            this.actions = this.disabledDragActions ? this.actions.map(item => { item.disabledAction = true; return item }) : this.actions;
-          }
-          setTimeout(() => {
-            let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
-            this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
-            this.initialActions = JSON.parse(JSON.stringify(this.actions));
-            this.originalActions.emit(this.initialActions);
-          }, 100);
-        }
-      }
-    });
+    this.actions = JSON.parse(JSON.stringify(flow.actions));
+    this.getMatrixByCollectionIndexWithTargets()
+    this.setTransitionWhenLoadActions()
+    if (this.typePanel != "typicalsFlows") {
+      this.signalRService.broadCastListener(`EditActions_${this.flowId}`, this.editModeListenerAction, this);
+      this.signalRService.broadCastListener(`UnlockedActions`, this.searchLockedActions, this);
+      this.actions.forEach((action, i) => {
+        action.position = i.toString();
+      })
+      this.actions = this.disabledDragActions ? this.actions.map(item => { item.disabledAction = true; return item }) : this.actions;
+    }
+    setTimeout(() => {
+      let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+      this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
+      this.initialActions = JSON.parse(JSON.stringify(this.actions));
+      this.originalActions.emit(this.initialActions);
+    }, 100);
   }
 
   searchLockedActions(data: any) {
@@ -416,14 +410,24 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   setTransitionWhenLoadActions() {
-    this.actions.forEach(action => {
-      if (!isNullOrUndefined(action.elementId) || !isNullOrUndefined(action.actionTypeId)) {
-        let transitions = this.getTransitionsByAction(action.elementTypeId, action.actionType.typeId);
-        if (transitions !== undefined) {
-          action.transitions = transitions;
+    this.actionsServiceEvent.onchangeTransitionsActions.subscribe({
+      next: (data: any) => {
+        if (data == 'getAllTransitions') {
+          this.actions.forEach(action => {
+            if (!isNullOrUndefined(action.elementId) || !isNullOrUndefined(action.actionTypeId)) {
+              let transitions = this.getTransitionsByAction(action.elementTypeId, action.actionType.typeId);
+              if (transitions !== undefined) {
+                action.transitions = transitions;
+              }
+            }
+          });
         }
       }
     });
+    
+    if(this.allTransitions.length > 0) {
+      this.actionsServiceEvent.transitionsActions('getAllTransitions');
+    }
   }
 
   valueChangeStartDate(event: any, index: any) {
