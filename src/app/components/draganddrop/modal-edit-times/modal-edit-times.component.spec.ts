@@ -76,6 +76,9 @@ describe('ModalEditTimesComponent', () => {
     let selectedActions = actionsMock.slice();
     $.fn.modal = () => { }
     component.modalOptions.show = () => { }
+    component.instructionTimeDateTime = jasmine.createSpyObj('instructionTimeDateTime', ['setValue']);
+    component.ocurrenceTimeDateTime = jasmine.createSpyObj('ocurrenceTimeDateTime', ['setValue']);
+    component.confirmationTimeDateTime = jasmine.createSpyObj('confirmationTimeDateTime', ['setValue']);
     component.showModal(action, selectedActions);
     expect(component.action).toEqual(action);
   });

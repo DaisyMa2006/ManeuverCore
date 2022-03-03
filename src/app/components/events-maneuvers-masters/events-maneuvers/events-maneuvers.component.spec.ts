@@ -38,6 +38,7 @@ import { of, throwError } from 'rxjs';
 import * as moment from 'moment';
 import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { actionsMock } from '@utils/mocks/actionsMock';
+import { CreateNewEventComponent } from '../create-new-event/create-new-event.component';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -161,13 +162,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     component = fixture.componentInstance;
     componentModal = fixtureModal.componentInstance;
   });
-
-  it('Should test refreshGrid function', () => {
-    component.eventsData = eventsListGridMock;
-    component.onRefreshGrid(eventUpdatedMock);
-    expect(component.eventsData[0].description).toEqual('test')
-    expect(component.eventsData[0].hasDNA).toEqual(true)
-  })
 
   it('should load data evensData in grid of events', () => {
     serviceSignal = TestBed.get(SignalRService);
@@ -482,12 +476,12 @@ describe('Test in EventsManeuversComponent: ', () => {
         id: 'btnNewEvents'
       }
     }
-    const childComponent = jasmine.createSpyObj('$createEventModal', ['clearForm', 'showModal']);
-    component.$createEventModal = childComponent;
-    component.$createEventModal.clearForm = () => { }
-    component.$createEventModal.showModal = () => { }
+    component.$newEventModal = jasmine.createSpyObj(CreateNewEventComponent, ['showModal']);
+    component.$createEventModal = jasmine.createSpyObj('$createEventModal', ['clearForm', 'showModal']);
+    component.$createEventModal.clearForm = () => { };
+    component.$createEventModal.showModal = () => { };
     component.clickHandler(args);
-    expect(component.$createEventModal.titleModal).toEqual('Nuevo reporte')
+    expect(component.$newEventModal.showModal).toHaveBeenCalled();
   })
 
   it('Should set modal edit event', () => {
@@ -552,30 +546,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.onModalClosed(true)
     expect(component.grid.clearSelection).toHaveBeenCalled()
   })
-
-  it('should test method peticionDateEvent when the service return for the then', () => {
-    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
-    component.peticionDateEvent();
-    expect(eventsService.createEvent).toHaveBeenCalled();
-  });
-
-  it('should test method peticionDateEvent when the service return for the catch', () => {
-    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({ status: 400 }))
-    component.peticionDateEvent();
-    expect(eventsService.createEvent).toHaveBeenCalled();
-  });
-
-  it('should test method peticionEditDateEvent when the service return for the then', () => {
-    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
-    component.peticionEditDateEvent();
-    expect(eventsService.updateEvent).toHaveBeenCalled();
-  });
-
-  it('should test method peticionEditDateEvent when the service return for the catch', () => {
-    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.reject({ status: 400 }))
-    component.peticionEditDateEvent();
-    expect(eventsService.updateEvent).toHaveBeenCalled();
-  });
 
   it('Should setted dateStart Value', () => {
     const event = moment("2020-12-01T05:00:00.000Z").toDate();
