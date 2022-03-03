@@ -215,7 +215,7 @@ export class EventsMastersComponent implements OnInit {
     dataSort.forEach(item => {
       let ensTotal = 0;
       item.masterEventsEnergyNotSupplied.forEach(masterEventsEnergy => {
-        ensTotal = ensTotal + masterEventsEnergy.ensValue;
+        ensTotal = Math.round((ensTotal + masterEventsEnergy.ensValue) * 100) / 100;
       });
       item.ensValue = ensTotal;
     });
@@ -348,7 +348,7 @@ export class EventsMastersComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
     }else {
-      this.sioAlertService.alert(this.questionNotification('info', '', 'No se encontrarón eventos en estado Creado para validar.', false));
+      this.sioAlertService.alert(this.questionNotification('info', '', 'No se encontraron eventos en estado Creado para validar.', false));
     }
   }
 
