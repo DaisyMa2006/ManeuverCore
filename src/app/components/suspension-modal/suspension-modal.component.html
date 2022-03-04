@@ -51,11 +51,11 @@
                 <e-column field='observationSuspension' headerText='Observaciones' width='140'>
                     <ng-template #template let-data>
                         <div *ngIf="!data.modeEdition; else observationEdit">
-                            {{data.observationSuspension}}
+                            {{data.observation}}
                         </div>
                         <ng-template #observationEdit>
                             <div>
-                                <input class="e-input" type="text" value="{{data.observationSuspension}}" (input)="changeObservation($event.target)" maxlength="50"/>
+                                <input class="e-input" type="text" value="{{data.observation}}" (input)="changeObservation($event.target)" maxlength="50"/>
                             </div>
                         </ng-template>
                     </ng-template>
