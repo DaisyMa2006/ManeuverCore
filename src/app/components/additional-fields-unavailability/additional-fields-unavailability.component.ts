@@ -71,9 +71,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   calculateFilters(callMethod) {
     if(callMethod =="showModal") {
       this.startDateFilter = new Date(this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00');
-      // this.startDateFilter = this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00';
       this.endDateFilter = this.maxDate = !isNullOrUndefined(this.action.occurrenceTime) ? new Date(this.utils.convertDate(this.action.occurrenceTime)) : new Date(this.utils.convertDate(this.action.scheduledStartDate));
-      // this.endDateFilter = this.maxDate = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
     }
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
     
