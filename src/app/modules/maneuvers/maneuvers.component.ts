@@ -44,6 +44,7 @@ import { OpenAffectationsComponent } from 'src/app/components/modal-open-affecta
 
 import 'bootstrap';
 import { AffectationsViewComponent } from '@components/affectations-view/affectations-view.component';
+import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -62,6 +63,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('startRealDateModal') public startRealDateModal: DialogComponent;
   @ViewChild('endRealDateModal') public endRealDateModal: DialogComponent;
   @ViewChild('actualStatusModal') public actualStatusModal: DialogComponent;
+  @ViewChild('suspensionModal') public $suspensionModal: SuspensionModalComponent;
   public heinghModalConsigment = '30%';
   public widthModalConsigment = '32%';
   public widthModalAffConsigment = '40%';
@@ -237,7 +239,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   lockValidate: any;
   utilities = new Utilities();
   sioAlert
-  dateChangeValue: number;
+  dateChangeValue: Date;
   messageError: boolean = false;
   updateDateService: any;
   saveAuthorization: boolean;
@@ -799,8 +801,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.updateDateService = this.model.UpdateDate = data.updateDate;
     this.model.UpdateRealDate = data.updateRealDate;
     this.statusCauseValue = isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
-    this.dateChangeValue = new Date().getTime();
-    this.timeValid(this.dateChangeValue, new Date(this.model.UpdateDate));
+    this.dateChangeValue = new Date();
+    this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
     this.actualStatusModal.show();
   }
@@ -2094,11 +2096,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
         updatedData.npc = dataGridSelect.consignmentImpact.npc;
         break;
-      case 2:
-        updatedData.dna = dataGridSelect.consignmentImpact.dna;
-        updatedData.suspencion = !dataGridSelect.consignmentImpact.suspencion;
-        updatedData.npc = dataGridSelect.consignmentImpact.npc;
-        break;
       case 3:
         updatedData.dna = dataGridSelect.consignmentImpact.dna;
         updatedData.suspencion = dataGridSelect.consignmentImpact.suspencion;
@@ -2117,6 +2114,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
       this.loadingScreenService.stopLoading();
     });
+  }
+
+  updateSuspension(dataGridSelect, date){
+    this.$suspensionModal.showModal([], dataGridSelect, date);
   }
 
   updateFieldsOfConsignmentImpact(updatedData) {

@@ -17,6 +17,9 @@ import { EventsMastersService } from 'src/app/api/services/sio/events-masters.se
 import { FiltersEventsMasters } from 'src/app/model/filtersEventsMaster.model';
 import { EventsMastersModel } from 'src/app/model/event-master.model';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
+import { SioAlertModel } from '@shared/model/sio-alert.model';
+import * as XLSX from 'xlsx';
+import Utils from '@utils/utils';
 
 @Component({
   selector: 'events-masters',
@@ -63,6 +66,7 @@ export class EventsMastersComponent implements OnInit {
   loginAgent: string = '';
   user: any;
   agents: Array<any> = [];
+  utils: any;
   private sioAlert: any
 
   constructor(private actionService: ActionService,
@@ -72,6 +76,7 @@ export class EventsMastersComponent implements OnInit {
     private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.utils = new Utils;
   }
 
   ngOnInit() {
@@ -197,7 +202,7 @@ export class EventsMastersComponent implements OnInit {
     this.eventsMastersService.getEventsMastersByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
-        this.eventsMaters = dataEventsMasters;
+        this.eventsMaters = this.setEnsAndSortByDate(dataEventsMasters);
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
@@ -205,10 +210,69 @@ export class EventsMastersComponent implements OnInit {
       });
   }
 
+  setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
+    let dataSort = this.orderEventsByLessDate(dataEventsMasters);
+    dataSort.forEach(item => {
+      let ensTotal = 0;
+      item.masterEventsEnergyNotSupplied.forEach(masterEventsEnergy => {
+        ensTotal = Math.round((ensTotal + masterEventsEnergy.ensValue) * 100) / 100;
+      });
+      item.ensValue = ensTotal;
+    });
+
+    return dataSort;
+  }
+
+  orderEventsByLessDate(array) {
+    let utils = this.utils;
+    array.sort(function (a, b) {
+      a = utils.convertDateToNumberWithHour(a.date);
+      b = utils.convertDateToNumberWithHour(b.date);
+      return a - b;
+    });
+    return array;
+  }
+
   toolbarClick(args: any): void {
-    if (args.item.id.includes('btnNewEventsMasters')) {
-      this.modalCreateOrEditEventsMaster.showModal();
+    switch(args.item.id) {
+      case 'btnNewEventsMasters':
+        this.modalCreateOrEditEventsMaster.showModal();
+        break;
+      case 'btnEditEventsMasters':
+        let dataToEdit = this.grid.getSelectedRecords();
+        if(dataToEdit.length == 1) {
+          this.modalCreateOrEditEventsMaster.showModal(dataToEdit[0]);
+        }else {
+          this.sioAlertService.alert(this.questionNotification('info', '', 'Debe seleccionar un evento para editarlo', false));
+        }
+        break;
+      case 'btnDeleteEventsMasters':
+        this.sioAlertService.alert(this.questionNotification('question', '', '¿Desea eliminar los eventos maestros seleccionados?', true))
+        .then(result => {
+          if (result.value) {
+            this.deleteEvents();
+          }
+        });
+        break;
+      case 'btnValidateSelected':
+        this.validateEvents();
+        break;
+      case 'btnExcelExport':
+        this.exportQueryToExcel();
+        break;
     }
+  }
+
+  questionNotification(notification, textTittle, message, confirmation) {
+    const alertModel = new SioAlertModel(
+      {
+        type: notification,
+        title: textTittle,
+        text: message,
+        showConfirmButton: confirmation
+      }
+    );
+    return alertModel;
   }
 
   rowSelectOrDeselect(args: any) {
@@ -246,4 +310,115 @@ export class EventsMastersComponent implements OnInit {
     this.searchEventsMasters();
   }
 
+  deleteEvents() {
+    let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
+    if(eventsSelected.length > 0) {
+      this.loadingScreenService.startLoading();
+      this.eventsMastersService.deleteEvents(eventsSelected).subscribe(() => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlertService.alert(this.questionNotification('success', '', 'Los eventos seleccionados en estado Creado fueron eliminados con éxito.', false))
+          .then(() => {
+            this.grid.clearSelection();
+            this.searchEventsMasters();
+          });
+      },
+      (error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    }else {
+      this.sioAlertService.alert(this.questionNotification('info', '', 'No se permite borrar eventos en estado validado.', false));
+    }
+  }
+
+  validateEvents() {
+    let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
+    if(eventsSelected.length > 0) {
+      this.loadingScreenService.startLoading();
+      this.eventsMastersService.validateEvents(eventsSelected).subscribe(() => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlertService.alert(this.questionNotification('success', '', 'Los eventos seleccionados en estado Creado fueron validados con éxito.', false))
+          .then(() => {
+            this.grid.clearSelection();
+            this.searchEventsMasters();
+          });
+      },
+      (error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    }else {
+      this.sioAlertService.alert(this.questionNotification('info', '', 'No se encontraron eventos en estado Creado para validar.', false));
+    }
+  }
+
+  /* istanbul ignore next */
+  exportQueryToExcel() {
+    this.getDataToExcelExport(this.eventsMaters)
+      .then((dataExportObject: any) => {
+        const wb = XLSX.utils.book_new();
+        const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportObject.dataToExport);
+
+        ws["!cols"] = dataExportObject.colsLength;
+        XLSX.utils.book_append_sheet(wb, ws, 'Eventos Maestros');
+        XLSX.writeFile(wb, 'Eventos Maestros.xlsx');
+      })
+      .catch((error) => {
+        console.error('error in method getDataToExcelExport', error);
+      });
+  }
+
+  getDataToExcelExport(dataExportSort) {
+    return new Promise((resolve) => {
+      let dataToExport: Array<any> = [];
+      let colsLength: Array<any> = [];
+      let colsWidth = {
+        'Consecutivo': { width: 0 },
+        'Fecha inicio / hora': { width: 0 },
+        'Fecha fin / hora': { width: 0 },
+        'Estado': { width: 0 },
+        'Clasificación': { width: 0 },
+        'Agente': { width: 0 },
+        'Descripción': { width: 0 },
+        'Valor ENS': { width: 0 },
+      };
+
+      dataExportSort.forEach((eventMaster: any) => {
+        dataToExport.push({
+          'Consecutivo': this.setColumnWidth(colsWidth, 'Consecutivo', eventMaster.consecutive),
+          'Fecha inicio / hora': this.setColumnWidth(colsWidth, 'Fecha inicio / hora', moment(eventMaster.date).format('DD/MM/YYYY HH:mm')),
+          'Fecha fin / hora': this.setColumnWidth(colsWidth, 'Fecha fin / hora', moment(eventMaster.masterEventAditionalInfo.endDate).format('DD/MM/YYYY HH:mm')),
+          'Estado': this.setColumnWidth(colsWidth, 'Estado', eventMaster.statusType.value),
+          'Clasificación': this.setColumnWidth(colsWidth, 'Clasificación', eventMaster.cndClassification.value),
+          'Agente': this.setColumnWidth(colsWidth, 'Agente', eventMaster.masterEventAditionalInfo.companyShortName),
+          'Descripción': this.setColumnWidth(colsWidth, 'Descripción', eventMaster.description),
+          'Valor ENS': this.setColumnWidth(colsWidth, 'Valor ENS', eventMaster.ensValue),
+        });
+      });
+
+      Object.keys(colsWidth).forEach(key => {
+        colsLength.push({ wch: colsWidth[key].width + 2 });
+      })
+
+      resolve({ "dataToExport": dataToExport, "colsLength": colsLength });
+    });
+
+  }
+
+  setColumnWidth(columns: any, columnId: string, valueToValidate: any) {
+
+    columns = isNullOrUndefined(columns) ? {} : columns;
+
+    if (columns[columnId].width <= 0) {
+      columns[columnId].width = columnId.length;
+    }
+
+    if (!isNullOrUndefined(valueToValidate)) {
+      if (valueToValidate.toString().length > columns[columnId].width) {
+        columns[columnId].width = valueToValidate.toString().length;
+      }
+    }
+
+    return valueToValidate;
+  }
 }

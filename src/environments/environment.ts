@@ -11,6 +11,7 @@ export const environment = {
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
     StatusCauses: 'Causas cambio estado',
+    causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
@@ -772,7 +773,7 @@ export const environment = {
     inExecution: "EnEjecucion",
     inExecutionSuspended: "Ejecucion_Suspendida"
   },
-
+  riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
   subSystemField: 'Subsistema',
   recomendationMaintenceValue: "MANTENIMIENTOS",
@@ -819,5 +820,7 @@ export const environment = {
 
   filtersAffectationsView: ["(RD)", "(SpVision)", "(TDC)"],
 
-  statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5"
+  statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
+  statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
+  statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501"
 };
