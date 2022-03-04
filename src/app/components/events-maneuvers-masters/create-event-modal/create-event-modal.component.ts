@@ -386,23 +386,11 @@ export class CreateEventModalComponent implements OnInit {
   saveEvent(event) {
     this.loadingScreenService.startLoading();
     this.blockButtonSave = true;
-    if (this.createEventMode) {
-      this.eventManerversControllerService.createEvent(event)
-        .then(() => {
-          this.callAfterThen();
-          /* istanbul ignore next */
-          this.eventManeuverServiceEvent.addEvent(true);
-        })
-        .catch(error => this.callAfterCatch(error));
-    }
-    else {
-      this.eventManerversControllerService.updateEvent(event)
-        .then(() => {
-          this.refreshGrid.emit(event);
-          this.callAfterThen()
-        })
-        .catch(error => this.callAfterCatch(error));
-    }
+    this.eventManerversControllerService.updateEvent(event)
+      .then(() => {
+        this.callAfterThen()
+      })
+      .catch(error => this.callAfterCatch(error));
   }
 
   showModalElementos() {

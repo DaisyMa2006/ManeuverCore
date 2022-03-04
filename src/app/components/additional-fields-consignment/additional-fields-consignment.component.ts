@@ -1,6 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { SelectionSettingsModel } from '@syncfusion/ej2-grids';
+import * as moment from 'moment';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
@@ -28,6 +29,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   utils: any;
   startDateFilter: any;
   endDateFilter: any;
+  minStartDate: any;
   action: ActionsModel;
   cardFiltersCollapsed: boolean = false;
   messageError = null;
@@ -69,6 +71,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
     let startDate = new Date(dateConsult);
     let endDate = new Date(dateConsult);
     this.startDateFilter = new Date(startDate.setDate(startDate.getDate() - 1));
+    this.minStartDate = moment(moment(this.startDateFilter).subtract('1', 'month')).format('MM/01/YYYY 00:00');
     this.endDateFilter = new Date(endDate.setDate(endDate.getDate() + 1));
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
     
@@ -143,7 +146,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   }
 
   valueChangeStartDate(event) {
-    this.startDateFilter = event;
+    this.startDateFilter = moment(event).isBefore(this.minStartDate) ? new Date(this.minStartDate) : event;
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
   }
 
@@ -180,6 +183,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
     this.action = new ActionsModel();
     this.startDateFilter = null;
     this.endDateFilter = null;
+    this.minStartDate = null;
     this.consignments = [];
     this.dataGridConsignment = undefined;
     this.messageError = null;

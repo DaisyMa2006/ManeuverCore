@@ -47,7 +47,7 @@
                     <div class="col-md-4 col-sm-12">
                         <label class="title">Periodo <span class="sio-required">*</span></label>
                         <dropdownlist [data]="periodList" [text]="'Seleccione periodo'" [defaultValue]="periodSelectedId" (valueChange)="changePeriod($event)"
-                            [value]="'value'" [description]="'description'" [enableClear]="false">                            
+                            [value]="'id'" [description]="'value'" [enableClear]="false">                            
                         </dropdownlist>
                         <span class="m-1 sio-message-error" *ngIf="periodMessage != ''">{{ periodMessage }}</span>
                     </div>

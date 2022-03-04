@@ -144,6 +144,9 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
 import { RouteService } from './services/route.service';
 import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
 import { CreateEventMasterEnsRegistryModalComponent } from './components/events-maneuvers-masters/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
+import { CreateNewEventComponent } from './components/events-maneuvers-masters/create-new-event/create-new-event.component';
+import { UnavailabilityAssociatedComponent } from './components/events-maneuvers-masters/create-event-master-unavailability-associated/unavailability-associated/unavailability-associated.component';
+import { SuspensionModalComponent } from './components/suspension-modal/suspension-modal.component';
 
 @NgModule({
   declarations: [
@@ -219,6 +222,9 @@ import { CreateEventMasterEnsRegistryModalComponent } from './components/events-
     ManeuversListComponent,
     AffectationsViewComponent,
     CreateEventMasterEnsRegistryModalComponent,
+    CreateNewEventComponent,
+    UnavailabilityAssociatedComponent,
+    SuspensionModalComponent,
   ],
   entryComponents: [
     MessageComponent
