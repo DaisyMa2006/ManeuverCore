@@ -70,8 +70,10 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
 
   calculateFilters(callMethod) {
     if(callMethod =="showModal") {
-      this.startDateFilter = this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00';
-      this.endDateFilter = this.maxDate = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
+      this.startDateFilter = new Date(this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00');
+      // this.startDateFilter = this.datePipe.transform(this.action.scheduledStartDate, 'MM/dd/yyyy') + ' 00:00';
+      this.endDateFilter = this.maxDate = !isNullOrUndefined(this.action.occurrenceTime) ? new Date(this.utils.convertDate(this.action.occurrenceTime)) : new Date(this.utils.convertDate(this.action.scheduledStartDate));
+      // this.endDateFilter = this.maxDate = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : this.utils.convertDate(this.action.scheduledStartDate);
     }
     this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
     
@@ -98,7 +100,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     this.loadingScreenService.startLoading();
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {
-      let dataConvertDates = this.sortingByLessDate(data.filter(action => action.causeOperationalId == environment.eventCause));
+      let dataConvertDates = this.sortingByLessDate(data);
       this.actionsUnavailable = this.mapElementsUnavailable(dataConvertDates)
       this.loadingScreenService.stopLoading();
     })
