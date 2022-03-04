@@ -239,7 +239,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   lockValidate: any;
   utilities = new Utilities();
   sioAlert
-  dateChangeValue: number;
+  dateChangeValue: Date;
   messageError: boolean = false;
   updateDateService: any;
   saveAuthorization: boolean;
@@ -801,8 +801,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.updateDateService = this.model.UpdateDate = data.updateDate;
     this.model.UpdateRealDate = data.updateRealDate;
     this.statusCauseValue = isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
-    this.dateChangeValue = new Date().getTime();
-    this.timeValid(this.dateChangeValue, new Date(this.model.UpdateDate));
+    this.dateChangeValue = new Date();
+    this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
     this.actualStatusModal.show();
   }
