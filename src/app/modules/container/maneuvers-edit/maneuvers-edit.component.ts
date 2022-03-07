@@ -1121,6 +1121,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       if (action.isNew) {
         action.id = '00000000-0000-0000-0000-000000000000';
       }
+      action.system = isNullOrUndefined(action.system) ? 
+        this.allElements.find(itemElement => itemElement.id == action.elementId).system : action.system;
       return action;
     })
     return actions;
