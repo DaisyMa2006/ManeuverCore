@@ -29,7 +29,7 @@
                         </div>
                         <ng-template #endDateEdit>
                             <div>
-                                <datetime [date]="data.endDate" (valueChange)="changeEndtDate($event)"></datetime>
+                                <datetime [date]="data.endDate" (valueChange)="changeEndDate($event)"></datetime>
                             </div>
                         </ng-template>
                     </ng-template>
@@ -66,7 +66,7 @@
                         </span>
                         <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
                         </span>
-                        <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar">                
+                        <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!data.modeEdition">                
                         </span>
                         <span (click)="clickedCancel(data)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="data.modeEdition">                
                         </span>

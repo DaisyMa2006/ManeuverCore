@@ -17,9 +17,12 @@ export class SuspensionsService {
     return this.httpClient.get(`Suspensions/GetSuspensionsByConsignment?consignmentId=${consignmentId}`, consignmentId);
   }
   // editActionTemporary(actions): Observable<any> {
-  //   return this.httpClient.post('actionsTemporary/EditActionTemporary', actions);
+  //   return this.httpClient.post('Suspensions/EditActionTemporary', actions);
   // }
   // deleteActionTemporary(actionsId): Observable<any> {
-  //   return this.httpClient.post('actionsTemporary/DeleteActionTemporary', actionsId);
+  //   return this.httpClient.post('Suspensions/DeleteActionTemporary', actionsId);
   // }
+  managementSuspensions(suspensions): Observable<any> {
+    return this.httpClient.post('Suspensions/ManagementSuspensions', suspensions);
+  }
 }
