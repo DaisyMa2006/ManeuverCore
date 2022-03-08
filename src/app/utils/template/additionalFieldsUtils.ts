@@ -370,12 +370,14 @@ export default class additionalFieldsUtils {
     return {validActions, invalidActions}
   }
 
-  filterActionsWithoutCauses(actions: Array<ActionsModel>) {
+  filterActionsWithoutCauses(actions: Array<ActionsModel>, additionalFieldsByAction: Array<any>) {
     let validation: boolean;
     let invalidActions: Array<any> = []
     let validActions = actions.filter(item => {
-      validation = item.causeOperationalId != null;
-      if(!validation) invalidActions.push({action: item, msg:'La causa no puede ser nula'})
+      let hasAdditionalFields = additionalFieldsByAction.find(itemAction => itemAction.actionId == item.id);
+      validation = item.causeOperationalId != null || !hasAdditionalFields.additionalFields;
+      if(!validation && hasAdditionalFields.additionalFields)
+        invalidActions.push({action: item, msg:'La causa no puede ser nula'})
       return validation
     })
     return {validActions, invalidActions}
@@ -503,7 +505,7 @@ export default class additionalFieldsUtils {
     return {validActions, invalidActions}
   }
 
-  validateActions(actions: Array<ActionsModel>) {
+  validateActions(actions: Array<ActionsModel>, additionalFieldsByAction: Array<any>) {
     let statusToFilter = [environment.type_values.statusEditAction, environment.type_values.statusEjecutadaAction, environment.type_values.statusValidatedAction]
     let invalidActionsArray: Array<any> = []
 
@@ -511,7 +513,7 @@ export default class additionalFieldsUtils {
     invalidActionsArray.push(resultObject.invalidActions);
     resultObject = this.filterByElementAndActionDifferentToNull(resultObject.validActions);
     invalidActionsArray.push(resultObject.invalidActions);
-    resultObject = this.filterActionsWithoutCauses(resultObject.validActions);
+    resultObject = this.filterActionsWithoutCauses(resultObject.validActions, additionalFieldsByAction);
     invalidActionsArray.push(resultObject.invalidActions);
     resultObject = this.filterActionsWithoutConsignment(resultObject.validActions);
     invalidActionsArray.push(resultObject.invalidActions);

@@ -670,6 +670,8 @@ describe('ManeuversEditComponent', () => {
   it('should create new action', () => {
     let actionsToCreate = actionsMock.slice();
     actionsToCreate[0].isNew = true;
+    actionsToCreate = actionsToCreate.map(itemAction => {itemAction.elementId = "Bah0326"; return itemAction});
+    component.allElements = [{id: 'Bah0326', system: 'Prueba 1'}];
     let actions = component.createNewActions(actionsToCreate);
     expect(actions.length).toBeGreaterThanOrEqual(0);
   });
@@ -956,6 +958,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
   it('validate Action single', () => {
     let actionEvent = actionsMock.slice();
     component.$draggableEdit = jasmine.createSpyObj('$draggableEdit', ['updateFieldsService']);
+    component.setAdditionalFieldsList = () => { return []}
     component.$draggableEdit.indexActionForChangeCnd = -1;
     component.validateAction(actionEvent[0]);
     expect(component.$draggableEdit.updateFieldsService).not.toHaveBeenCalled();
@@ -964,6 +967,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
   it('Not validate Action single', () => {
     component.$draggableEdit = jasmine.createSpyObj('$draggableEdit', ['updateFieldsService']);
     component.$draggableEdit.indexActionForChangeCnd = -1;
+    component.setAdditionalFieldsList = () => { return []}
     component.validateAction(actionValidate);
     expect(component.$draggableEdit.updateFieldsService).toHaveBeenCalled();
   });

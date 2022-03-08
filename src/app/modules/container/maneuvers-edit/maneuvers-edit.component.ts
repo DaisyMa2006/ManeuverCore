@@ -1000,7 +1000,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   statusValidateInActionsBeforeSave(actions: Array<any>){
     let lastChar;
-    let respValidate = this.additionalFieldsUtils.validateActions(actions);
+    let additionalFieldsByAction = this.setAdditionalFieldsList(actions);
+    let respValidate = this.additionalFieldsUtils.validateActions(actions, additionalFieldsByAction);
     //Valida si cumple o no reglas de campos adicionales
     let messageStatus = '';
     let messageField = '';
@@ -1048,6 +1049,20 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       this.flow.actions[this.$draggableEdit.indexActionForChangeCnd].statusTypeId = environment.type_values.statusEditAction;
     }
     return true;
+  }
+
+  setAdditionalFieldsList(actions: Array<any>) {
+    let additionalFieldsByAction = [];
+    this.$draggableEdit.$content.forEach(content => {
+      if(!isNullOrUndefined(content.$body.$additionalFieldsEdit.actionList)) {
+        additionalFieldsByAction.push({ 
+          actionId: content.action.id, 
+          additionalFields: content.$body.$additionalFieldsEdit.actionList.some(itemAdditionalField => itemAdditionalField.length > 0)
+        });
+      }
+    });
+
+    return additionalFieldsByAction;
   }
 
   updateTypicalFlow() {
