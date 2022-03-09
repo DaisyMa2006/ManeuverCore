@@ -170,6 +170,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   private ce = environment.ce;
   private co = environment.co;
   private ms = environment.ms;
+  private pvq = environment.pvq;
+  private cop = environment.cop;
+  private verification_action = environment.verification_action;
+  private showInstructionTime = environment.event;
   private c = environment.c;
 
   public type: string = 'Over';
@@ -1430,7 +1434,27 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   editAction(index: any) {
+    var actionTemp = this.actions[index];
     let selectedActions = this.actions.filter(actionSelected => actionSelected.selected && actionSelected.id != this.actions[index].id);
+    
+    this.actions[index]["withInstructionTime"] = (!actionTemp.deleted) &&
+        (actionTemp.actionType.typeId==this.co || 
+          actionTemp.actionType.typeId==this.ms || 
+          actionTemp.actionType.typeId==this.pvq || 
+          actionTemp.actionType.typeId==this.cop) && 
+        (actionTemp.actionTypeId!=this.verification_action &&
+         !(actionTemp.causeOperationalId == this.showInstructionTime && this.typePanel == 'event') &&
+        !(actionTemp.withPriorAuthorization));
+
+    this.actions[index]["whithConfirmationTime"] =(!actionTemp.deleted) &&
+      (actionTemp.actionType.typeId==this.co || 
+        actionTemp.actionType.typeId==this.ms || 
+        actionTemp.actionType.typeId==this.pvq || 
+        actionTemp.actionType.typeId==this.cop) && 
+      (actionTemp.actionTypeId!=this.verification_action);
+
+      this.actions[index]["withOccurrencesTime"] =(!actionTemp.deleted);
+
     this.$timeActionModal.showModal(this.actions[index], selectedActions);
   }
 
