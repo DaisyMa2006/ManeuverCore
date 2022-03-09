@@ -12,6 +12,7 @@ import Utilities from 'src/app/utils/utilities';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import * as moment from 'moment';
+moment.locale('es');
 @Component({
   selector: 'modal-edit-times',
   templateUrl: './modal-edit-times.component.html',
@@ -85,14 +86,15 @@ export class ModalEditTimesComponent implements OnInit {
   }
 
   valueChangeInstructionTime(event: any) {
+    
     var newValueComponent = null; 
     if (!isNullOrUndefined(event)) {
       newValueComponent = event; 
       if (newValueComponent != null) {
         this.showAlert = false;
         if (!isNullOrUndefined(this.ocurrenceTime)) {
-          var ocurrenceTimeConverted = moment(this.ocurrenceTime).toDate();
-          newValueComponent <= ocurrenceTimeConverted ? this.showAlert1 = false : this.showAlert = true;
+          var ocurrenceTimeConverted = moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();
+          newValueComponent >= ocurrenceTimeConverted ? this.showAlert1 = false : this.showAlert = true;
           if (!this.showAlert) {
             this.instructionTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
           }
@@ -111,8 +113,8 @@ export class ModalEditTimesComponent implements OnInit {
     var newValueComponent = null; 
     if (!isNullOrUndefined(event)) {
       newValueComponent = event;
-      var instructionTimeConverted = moment(this.instructionTime).toDate();
-      var confirmationTimeConverted = moment(this.confirmationTime).toDate();
+      var instructionTimeConverted = moment(this.instructionTime, 'DD/MM/YYYY HH:mm').toDate();
+      var confirmationTimeConverted = moment(this.confirmationTime, 'DD/MM/YYYY HH:mm').toDate();
       this.showAlert1 = false;
       this.showAlert2 = false;      
       this.setDisabledTimeValues();
@@ -152,8 +154,8 @@ export class ModalEditTimesComponent implements OnInit {
 
       this.showAlert3 = false;
       if (this.withOccurrencesTime) {
-        var instructionTimeConverted = moment(this.instructionTime).toDate();
-        var ocurrenceTimeConverted = moment(this.ocurrenceTime).toDate();        
+        var instructionTimeConverted = moment(this.instructionTime, 'DD/MM/YYYY HH:mm').toDate();
+        var ocurrenceTimeConverted =  moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();        
         newValueComponent >= ocurrenceTimeConverted ? this.showAlert2 = false : this.showAlert3 = true;
         this.showAlert = ocurrenceTimeConverted < instructionTimeConverted;
       }
