@@ -11,6 +11,7 @@ import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
 declare var require: any
 var $ = require('jquery');
+moment.locale('es');
 
 @Component({
   selector: 'modal-create-maneuvers',
@@ -52,7 +53,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;
-    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date, this.dataGridReport);
+    this.startDateEvent = moment(this.utilsSecuences.getLowerDate(this.dataConsignment, this.date, this.dataGridReport), 'MM/DD/YYYY HH:mm').toDate();
     this.valueDescription = dataConsignment.element.name.length > 50 ? dataConsignment.element.name.slice(0,50) :  dataConsignment.element.name;
     this.position = { X: 'center', Y: 'top' };
     this.modalManeuvers.show();
