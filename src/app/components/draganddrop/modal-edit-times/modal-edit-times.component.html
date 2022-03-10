@@ -20,6 +20,7 @@
                 <div class="col-10">
                   <label class="title">Instrucción</label>
                   <datetime #instructionTimeDateTime 
+                    [date]="instructionTime" 
                     (valueChange)="valueChangeInstructionTime($event)">
                   </datetime>                   
                 </div>
@@ -52,7 +53,8 @@
             <div class="row no-gutters">
               <div class="col-10">
                 <label class="title">Ocurrencia</label>
-                <datetime #ocurrenceTimeDateTime 
+                <datetime #ocurrenceTimeDateTime
+                  [date]="ocurrenceTime" 
                   (valueChange)="valueChangeOcurrenceTime($event)">
                 </datetime>
               </div>
@@ -91,6 +93,7 @@
               <div class="col-10">
                 <label class="title">Confirmación</label>
                 <datetime #confirmationTimeDateTime
+                  [date]="confirmationTime" 
                   (valueChange)="valueChangeConfirmationTime($event)">
                 </datetime>               
               </div>
