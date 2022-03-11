@@ -12,6 +12,7 @@ import Utilities from 'src/app/utils/utilities';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import * as moment from 'moment';
+moment.locale('es');
 @Component({
   selector: 'modal-edit-times',
   templateUrl: './modal-edit-times.component.html',
@@ -31,7 +32,7 @@ export class ModalEditTimesComponent implements OnInit {
 
   @ViewChild('modalOptions')
   public modalOptions: DialogComponent;
-  public widthModalCopyConsigment = '45%';
+  public widthModalCopyConsigment = '720px';
   public animationSettingsCopyConsigments = { effect: 'None' };
   public showCloseIconCopyConsigment = true;
   public position: object = { X: 'center', Y: 'top' };
@@ -44,6 +45,9 @@ export class ModalEditTimesComponent implements OnInit {
   showAlert1 = false;
   showAlert2 = false;
   showAlert3 = false;
+  withInstructionTime = true;
+  whithConfirmationTime = true;
+  withOccurrencesTime = true;
   startDateToValidate;
   messageErrorSystemDateOccurrencia: string;
   messageErrorSystemDateConfirmacion: string;
@@ -82,16 +86,17 @@ export class ModalEditTimesComponent implements OnInit {
   }
 
   valueChangeInstructionTime(event: any) {
+    
     var newValueComponent = null; 
     if (!isNullOrUndefined(event)) {
       newValueComponent = event; 
       if (newValueComponent != null) {
         this.showAlert = false;
         if (!isNullOrUndefined(this.ocurrenceTime)) {
-          var ocurrenceTimeConverted = moment(this.ocurrenceTime).toDate();
-          newValueComponent <= ocurrenceTimeConverted ? this.showAlert1 = false : this.showAlert = true;
+          var ocurrenceTimeConverted = moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();
+          newValueComponent >= ocurrenceTimeConverted ? this.showAlert1 = false : this.showAlert = true;
           if (!this.showAlert) {
-            this.instructionTime = this.utils.convertDate(newValueComponent);
+            this.instructionTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
           }
         }
         this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
@@ -108,26 +113,25 @@ export class ModalEditTimesComponent implements OnInit {
     var newValueComponent = null; 
     if (!isNullOrUndefined(event)) {
       newValueComponent = event;
-      var instructionTimeConverted = moment(this.instructionTime).toDate();
-      var confirmationTimeConverted = moment(this.confirmationTime).toDate();
-      
+      var instructionTimeConverted = moment(this.instructionTime, 'DD/MM/YYYY HH:mm').toDate();
+      var confirmationTimeConverted = moment(this.confirmationTime, 'DD/MM/YYYY HH:mm').toDate();
       this.showAlert1 = false;
       this.showAlert2 = false;      
       this.setDisabledTimeValues();
 
-      if (!isNullOrUndefined(this.instructionTime)) {
+      if (this.withInstructionTime) {
         newValueComponent >= instructionTimeConverted? this.showAlert = false : this.showAlert1 = true;
       } else {
         this.showAlert = false;
       }
-      if (!isNullOrUndefined(this.confirmationTime)) {
+      if (this.whithConfirmationTime) {
         newValueComponent <= confirmationTimeConverted ? this.showAlert3 = false : this.showAlert2 = true;
       } else {
         this.showAlert3 = false;
       }
 
       if (!this.showAlert1 && !this.showAlert2) {
-        this.ocurrenceTime = this.utils.convertDate(newValueComponent);
+        this.ocurrenceTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
       }
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
 
@@ -149,15 +153,15 @@ export class ModalEditTimesComponent implements OnInit {
       this.instructionTime = isNullOrUndefined(this.instructionTime) ? this.confirmationTime : this.instructionTime;
 
       this.showAlert3 = false;
-      if (!isNullOrUndefined(this.ocurrenceTime)) {
-        var instructionTimeConverted = moment(this.instructionTime).toDate();
-        var ocurrenceTimeConverted = moment(this.ocurrenceTime).toDate();        
+      if (this.withOccurrencesTime) {
+        var instructionTimeConverted = moment(this.instructionTime, 'DD/MM/YYYY HH:mm').toDate();
+        var ocurrenceTimeConverted =  moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();        
         newValueComponent >= ocurrenceTimeConverted ? this.showAlert2 = false : this.showAlert3 = true;
         this.showAlert = ocurrenceTimeConverted < instructionTimeConverted;
       }
 
       if (!this.showAlert3) {
-        this.confirmationTime = this.utils.convertDate(newValueComponent);
+        this.confirmationTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
       }
 
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
@@ -378,17 +382,20 @@ export class ModalEditTimesComponent implements OnInit {
     this.startDateToValidate = action.scheduledStartDate;
     this.clonedAction = Object.assign({}, action);
     this.formatOptions = { type: 'date', format: 'HH:mm' };
-    this.action = action;
+    this.action = {...action};
     this.selectedActions = selectedActions;
+    this.restartOnInitDateTimeComponents(); 
     
     setTimeout(() => {
-      this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? this.utils.convertDate(this.action.instructionTime) : null;
-      this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ? this.utils.convertDate(this.action.occurrenceTime) : null;
-      this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ? this.utils.convertDate(this.action.confirmationTime) : null;
-
-      this.instructionTimeDateTime.setValue(moment(this.instructionTime).toDate());
-      this.ocurrenceTimeDateTime.setValue(moment(this.ocurrenceTime).toDate());
-      this.confirmationTimeDateTime.setValue(moment(this.confirmationTime).toDate());
+      this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? moment(this.action.instructionTime).format('DD/MM/YYYY HH:mm') : null;
+      this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ?  moment(this.action.occurrenceTime).format('DD/MM/YYYY HH:mm') : null;
+      this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ?  moment(this.action.confirmationTime).format('DD/MM/YYYY HH:mm') : null;
+      this.whithConfirmationTime = this.action.whithConfirmationTime;
+      this.withInstructionTime = this.action.withInstructionTime;
+      this.withOccurrencesTime = this.action.withOccurrencesTime;
+      if(this.instructionTimeDateTime != undefined) this.instructionTimeDateTime.setValue(moment(this.instructionTime).toDate());
+      if(this.ocurrenceTimeDateTime != undefined) this.ocurrenceTimeDateTime.setValue(moment(this.ocurrenceTime).toDate());
+      if(this.confirmationTimeDateTime != undefined) this.confirmationTimeDateTime.setValue(moment(this.confirmationTime).toDate());
 
     }, 200);
     this.modalOptions.show();
