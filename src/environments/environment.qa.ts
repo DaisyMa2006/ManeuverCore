@@ -419,7 +419,11 @@ export const environment = {
     },
     statusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
     statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
-    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
+    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102",
+    relativoAgente :{
+      id:'D833EF4F-224E-485A-86E5-3A1C6830EADA',
+      value:'Relativo al agente'
+    }
   },
 
   fieldsTypeNumber: [
