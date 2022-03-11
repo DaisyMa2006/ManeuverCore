@@ -2,7 +2,6 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { environment } from '@environments/environment';
 import { OperativeImpactLevelModel } from '@models/operativeImpactLevel.model';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
-import { ManeuversService } from '@services/sio/maneuvers.service';
 import { TypeValuesService } from '@services/sio/type-values.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
@@ -55,8 +54,8 @@ export class SuspensionModalComponent implements OnInit {
   errorStartDate: boolean = false;
   errorEndDate: boolean = false;
   dataGrid: any;
-  constructor(private maneuversService: ManeuversService,
-              private suspensionsService: SuspensionsService,
+  dataOld: any[];
+  constructor(private suspensionsService: SuspensionsService,
               private typeValuesService: TypeValuesService,
               private loadingScreenService: LoadingScreenService,
               private readonly sioAlertService: SioAlertService) {
@@ -89,10 +88,12 @@ export class SuspensionModalComponent implements OnInit {
         const newSuspension = resp.filter(suspension => isNullOrUndefined(suspension.endDate)).length;
         if(newSuspension == 0){
           this.data = [...resp];
+          this.dataOld = [...resp];
           this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
           this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
         }else{
           this.data = [...resp];
+          this.dataOld = [...resp];
         }
       }else{
         this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
@@ -271,11 +272,18 @@ export class SuspensionModalComponent implements OnInit {
 
   saveSuspension(){
     this.loadingScreenService.startLoading();
-    this.suspensionsService.managementSuspensions(this.createObjectForsaveSuspensions()).subscribe(resp =>{
+    var objectSaveSuspension = this.createObjectForsaveSuspensions();
+    this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
       if(resp){
-        this.closeModal();
-        this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
-        this.loadingScreenService.stopLoading();
+        this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
+          this.closeModal();
+          this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
+          this.loadingScreenService.stopLoading();
+        },
+        () => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar las suspensiones de la cosignación."));
+          this.loadingScreenService.stopLoading();
+        });
       }
     },
     errorSuspensions =>{
@@ -284,33 +292,33 @@ export class SuspensionModalComponent implements OnInit {
     })
   }
 
-  // saveSuspension(){
-  //   this.loadingScreenService.startLoading();
-  //   const updatedData = new OperativeImpactLevelModel();
-  //   updatedData.consignmentId = this.dataGridSelect.id;
-  //   updatedData.dna = this.dataGridSelect.consignmentImpact.dna;
-  //   updatedData.suspencion = !this.dataGridSelect.consignmentImpact.suspencion;
-  //   updatedData.npc = this.dataGridSelect.consignmentImpact.npc;
-  //   updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
-  //   this.maneuversService.updateFlags(updatedData).subscribe(() => {
-  //     if(this.dataGrid.length > 0){
-  //       let indexConsignment = this.dataGrid.findIndex(consignment => consignment.id == updatedData.consignmentId);
-  //       if (indexConsignment != -1) {
-  //         this.dataGrid[indexConsignment].consignmentImpact.dna = updatedData.dna;
-  //         this.dataGrid[indexConsignment].consignmentImpact.suspencion = updatedData.suspencion;
-  //         this.dataGrid[indexConsignment].consignmentImpact.hasSuspencion = updatedData.suspencion ? 'Si':'No';
-  //         this.dataGrid[indexConsignment].consignmentImpact.npc = updatedData.npc;
-  //         this.dataGrid[indexConsignment].consignmentImpact.hasNPC = updatedData.npc ? 'Si':'No';
-  //       }
-  //     }
-  //     this.closeModal();
-  //     this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
-  //     this.loadingScreenService.stopLoading();
-  //   },
-  //   () => {
-  //     this.sioAlert.userMessages('error', "Se ha producido un error al actualizar la consignación " + updatedData.consignmentId);
-  //     this.loadingScreenService.stopLoading();
-  //   });
-  // }
+  createObjectForService(newData, oldData){
+    oldData.forEach(nd => {
+        let indexData = newData.findIndex(d => d.date == nd.date);
+        if(indexData == -1){
+          nd.suspencion = false;
+          newData.push(nd)
+        }
+    });
+    return newData;
+  }
+
+  createObjectFlagSuspension(data){
+    const updatedSuspension = new OperativeImpactLevelModel();
+    updatedSuspension.consignmentId = data.consignmentId;
+    updatedSuspension.date = moment(data.startDate).format('YYYY-MM-DD');
+    updatedSuspension.dna = this.dataGridSelect.consignmentImpact.dna;
+    updatedSuspension.suspencion = true;
+    updatedSuspension.npc = this.dataGridSelect.consignmentImpact.npc;
+    return updatedSuspension;
+  }
+
+  createObjectDataOldSuspension(data){
+    var returnOldObject = [];
+    data.forEach(old => {
+      returnOldObject.push(this.createObjectFlagSuspension(old));
+    });
+    return returnOldObject;
+  }
 }
 

@@ -13,15 +13,22 @@ export class SuspensionsService {
     return this.httpClient.post('Suspensions/CreateActionTemporary', suspension);
   }
 
+  editActionTemporary(suspension): Observable<any> {
+    return this.httpClient.post('Suspensions/EditActionTemporary', suspension);
+  }
+
+  deleteActionTemporary(suspension): Observable<any> {
+    return this.httpClient.post('Suspensions/DeleteActionTemporary', suspension);
+  }
+
   getSuspensionsByConsignment(consignmentId): Observable<any> {
     return this.httpClient.get(`Suspensions/GetSuspensionsByConsignment?consignmentId=${consignmentId}`, consignmentId);
   }
-  // editActionTemporary(actions): Observable<any> {
-  //   return this.httpClient.post('Suspensions/EditActionTemporary', actions);
-  // }
-  // deleteActionTemporary(actionsId): Observable<any> {
-  //   return this.httpClient.post('Suspensions/DeleteActionTemporary', actionsId);
-  // }
+  
+  updateFlagSuspension(suspensions): Observable<any> {
+    return this.httpClient.post('Suspensions/UpdateFlagSuspension', suspensions);
+  }
+
   managementSuspensions(suspensions): Observable<any> {
     return this.httpClient.post('Suspensions/ManagementSuspensions', suspensions);
   }
