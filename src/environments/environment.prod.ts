@@ -421,7 +421,7 @@ export const environment = {
     statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
     statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102",
     relativoAgente :{
-      id:'ace1d389-8c4b-4197-a9a1-151b30a0c411',
+      id:'d8494177-e770-4dc7-8ef3-9042a26a8ead',
       value:'Relativo al agente'
     }
   },
