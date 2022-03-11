@@ -81,6 +81,6 @@
 </ng-template>
 <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar </button>
-    <button type="submit" [disabled]="false" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
+    <button type="submit" [disabled]="!validated.CRUD_MODAL_SUSPENSIONES" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
 </ng-template>
 </ejs-dialog>

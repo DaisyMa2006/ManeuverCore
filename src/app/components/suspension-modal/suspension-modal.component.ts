@@ -88,15 +88,19 @@ export class SuspensionModalComponent implements OnInit {
         if(newSuspension == 0){
           this.data = [...resp];
           this.dataOld = [...resp];
-          this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
-          this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
+          if(this.validated.CRUD_MODAL_SUSPENSIONES){
+            this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
+            this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
+          }
         }else{
           this.data = [...resp];
           this.dataOld = [...resp];
         }
       }else{
-        this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
-        this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
+        if(this.validated.CRUD_MODAL_SUSPENSIONES){
+          this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
+          this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
+        }
       }
       this.loadingScreenService.stopLoading();
     },
@@ -262,9 +266,9 @@ export class SuspensionModalComponent implements OnInit {
     this.loadingScreenService.startLoading();
     var objectSaveSuspension = this.createObjectForsaveSuspensions();
     this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
-      this.closeModal();
       if(resp){
         this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
+          this.closeModal();
           this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
           this.loadingScreenService.stopLoading();
         },

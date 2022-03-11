@@ -336,9 +336,19 @@
                         <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
-                                <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
-                                    (click)="updateSuspension(data, date)"
-                                    class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
+                                <div (mouseover)="SuspensionValidation(data)">
+                                    <span *ngIf="agentSuspension; else notShowModal">
+                                        <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
+                                        (click)="updateSuspension(data, date)"
+                                        class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
+                                    </span>
+                                </div>
+                                <ng-template #notShowModal>
+                                    <span>
+                                        <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'" 
+                                        class="sio-icon ico-suspendida sio-icon-auth"></em>
+                                    </span>
+                                </ng-template>
                             </ng-template>
                         </e-column>
                         <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter'
