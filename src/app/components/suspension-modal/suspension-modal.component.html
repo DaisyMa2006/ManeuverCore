@@ -62,14 +62,16 @@
                 </e-column>
                 <e-column  headerText='Acciones' width='90'>
                     <ng-template #template let-data>
-                        <span (click)="clickedEdit(data)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition">                
-                        </span>
-                        <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
-                        </span>
-                        <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!data.modeEdition">                
-                        </span>
-                        <span (click)="clickedCancel(data)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="data.modeEdition">                
-                        </span>
+                        <div [ngClass]="{'disabled': !validated.CRUD_MODAL_SUSPENSIONES}">
+                            <span (click)="clickedEdit(data)"  class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition">                
+                            </span>
+                            <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
+                            </span>
+                            <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!data.modeEdition">                
+                            </span>
+                            <span (click)="clickedCancel(data)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="data.modeEdition">                
+                            </span>
+                        </div>
                     </ng-template>
                 </e-column>
             </e-columns>

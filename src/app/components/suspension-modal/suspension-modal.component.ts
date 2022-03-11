@@ -12,8 +12,6 @@ import { isNullOrUndefined } from '@syncfusion/ej2-base';
 import { SuspensionsService } from '@services/sio/suspensions.service';
 import { SuspensionsModel } from '@models/Suspensions.model';
 import { Guid } from 'guid-typescript';
-import { create } from 'lodash';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 @Component({
   selector: 'suspension-modal',
@@ -21,7 +19,7 @@ import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
   styleUrls: ['./suspension-modal.component.scss']
 })
 export class SuspensionModalComponent implements OnInit {
-  @Input() causesSuspension;
+  @Input() validated;
   /**Propiedades Grid */
   public data: any[] = [];
   public editSettings: Object;
@@ -39,10 +37,11 @@ export class SuspensionModalComponent implements OnInit {
   /**Global */
   utilities = new Utilities();
   suspensionModel = new SuspensionsModel();
+  causesSuspension = [];
   createSuspensions = [];
   updateSuspensions = [];
   deleteSuspensions = [];
-  causeList: any[] = [{"id": 1, "value": "Causa 1"},{"id": 2, "value": "Causa 2"}];
+  causeList = [];
   dataGridSelect: any;
   date: any;
   sioAlert: any;
@@ -212,39 +211,28 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   validateDates(dateOld, dateNew, type){
-    let dateReturn = null;
+    this.errorStartDate = false;
+    this.errorEndDate = false;
       if(type == 'start'){
         if(!isNullOrUndefined(dateOld)){
-          if(moment(dateOld).toDate() > dateNew){
-            dateReturn = dateNew;
+          if(moment(dateOld).toDate() >= dateNew)
             this.errorStartDate = false;
-          }
-          else{
+          else
             this.errorStartDate = true;
-            return;
-          }
-        }else{
-          dateReturn = dateNew;
+        }else
           this.errorStartDate = false;
-        }
       }
       if(type == 'end'){
         if(!isNullOrUndefined(dateOld)){
           if(!isNullOrUndefined(dateNew)){
-            if(moment(dateOld).toDate() < dateNew){
-              dateReturn = dateNew;
+            if(moment(dateOld).toDate() <= dateNew)
               this.errorEndDate = false;
-            }
-            else{
+            else
               this.errorEndDate = true;
-              return;
-            }
-          }else dateReturn = dateNew;
-        }else {
-          dateReturn = dateNew;
+          }
         }
       }
-    return dateReturn;
+    return dateNew;
   }
 
   changeCause(event){
@@ -274,14 +262,14 @@ export class SuspensionModalComponent implements OnInit {
     this.loadingScreenService.startLoading();
     var objectSaveSuspension = this.createObjectForsaveSuspensions();
     this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
+      this.closeModal();
       if(resp){
         this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
-          this.closeModal();
           this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
           this.loadingScreenService.stopLoading();
         },
         () => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar las suspensiones de la cosignación."));
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
           this.loadingScreenService.stopLoading();
         });
       }
