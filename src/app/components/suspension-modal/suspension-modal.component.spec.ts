@@ -5,7 +5,7 @@ import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
-import { ManeuversService } from '@services/sio/maneuvers.service';
+import { SuspensionsService } from '@services/sio/suspensions.service';
 import { TypeValuesService } from '@services/sio/type-values.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { ConsignamentsMocks } from '@utils/mocks/consignmentsMocks';
@@ -18,11 +18,11 @@ import { SuspensionModalComponent } from './suspension-modal.component';
 describe('SuspensionModalComponent', () => {
   let component: SuspensionModalComponent;
   let fixture: ComponentFixture<SuspensionModalComponent>;
-  let maneuversService: ManeuversService;
+  let suspensionsService: SuspensionsService;
   let consignamentsMocks = new ConsignamentsMocks();
   let dataSuspension = [
-    {"id":1,"startDate":moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-02-11 15:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
-    {"id":2,"startDate":moment('2022-02-21 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":null,"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false}
+    {"id":1,"startDate":moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-02-11 15:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observation":"Lluvias en la zona","modeEdition": false},
+    {"id":2,"startDate":moment('2022-02-21 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-02-11 15:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observation":"Lluvias en la zona","modeEdition": false}
   ];
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -33,7 +33,7 @@ describe('SuspensionModalComponent', () => {
         HttpClientTestingModule,
       ],
       providers: [
-        ManeuversService,
+        SuspensionsService,
         TypeValuesService,
         SioAlertService,
         LoadingScreenService,
@@ -49,7 +49,7 @@ describe('SuspensionModalComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SuspensionModalComponent);
-    maneuversService = TestBed.get(ManeuversService);
+    suspensionsService = TestBed.get(SuspensionsService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -59,7 +59,36 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('showModal', () => {
-    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);;
+    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true };
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
+    spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of(dataSuspension));
+    let consigment = consignamentsMocks.loadConsignamentMock().slice();
+    component.showModal(consigment, consigment[0], moment().toDate());
+    expect(component.$suspensionModal.show).toHaveBeenCalled();
+  });
+
+  it('showModal', () => {
+    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true };
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
+    spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of([]));
+    let consigment = consignamentsMocks.loadConsignamentMock().slice();
+    component.showModal(consigment, consigment[0], moment().toDate());
+    expect(component.$suspensionModal.show).toHaveBeenCalled();
+  });
+
+  it('showModal with endDate null', () => {
+    let data = dataSuspension.slice();
+    data[1].endDate = null;
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
+    spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of(data));
+    let consigment = consignamentsMocks.loadConsignamentMock().slice();
+    component.showModal(consigment, consigment[0], moment().toDate());
+    expect(component.$suspensionModal.show).toHaveBeenCalled();
+  });
+
+  it('showModal with getSuspensionsByConsignment in error', () => {
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
+    spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(throwError({status: 400}));
     let consigment = consignamentsMocks.loadConsignamentMock().slice();
     component.showModal(consigment, consigment[0], moment().toDate());
     expect(component.$suspensionModal.show).toHaveBeenCalled();
@@ -78,9 +107,25 @@ describe('SuspensionModalComponent', () => {
     component.clickedEdit(dataSuspension[0]);
     expect(dataSuspension[0].modeEdition).toBeTrue();
   });
-  it('clickedSave', () => {
+
+  it('clickedSave add new suspension for edit in setDataBeforeUpdate', () => {
     component.data = dataSuspension.slice();
     component.clickedSave(dataSuspension[0]);
+    expect(dataSuspension[0].modeEdition).toBeFalse();
+  });
+
+  it('clickedSave edit suspension in setDataBeforeUpdate', () => {
+    component.data = dataSuspension.slice();
+    component.updateSuspensions = dataSuspension;
+    component.clickedSave(dataSuspension[0]);
+    expect(dataSuspension[0].modeEdition).toBeFalse();
+  });
+
+  it('clickedSave new suspension in setDataBeforeCreate', () => {
+    component.data = dataSuspension.slice();
+    component.data[0].isNew = true;
+    component.createSuspensions = [component.data[0]];
+    component.clickedSave(component.data[0]);
     expect(dataSuspension[0].modeEdition).toBeFalse();
   });
 
@@ -150,18 +195,32 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('saveSuspension', () => {
-    component.dataGrid = consignamentsMocks.loadConsignamentMock().slice();
-    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
-    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
-    spyOn(maneuversService, 'updateFlags').and.returnValue(of(true));
+    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
+    spyOn(suspensionsService, 'managementSuspensions').and.returnValue(of(true));
+    spyOn(suspensionsService, 'updateFlagSuspension').and.returnValue(of(true));
     component.saveSuspension();
-    expect(maneuversService.updateFlags).toHaveBeenCalled();
+    expect(suspensionsService.managementSuspensions).toHaveBeenCalled();
   });
 
   it('saveSuspension Error', () => {
-    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
-    spyOn(maneuversService, 'updateFlags').and.returnValue(throwError({ status: 404, error: { msg: 'ERROR TEST' } }));
+    component.data = [{date: moment('2013-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2015-02-08 09:30').format('YYYY-MM-DD')}];
+    component.dataOld = [{date: moment('2018-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2016-02-08 09:30').format('YYYY-MM-DD')}];
+    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
+    component.createObjectForsaveSuspensions = () => { return {createSuspensions: component.createSuspensions,updateSuspensions: component.updateSuspensions,deleteSuspensions: component.deleteSuspensions}}
+    spyOn(suspensionsService, 'managementSuspensions').and.returnValue(throwError({status: 400}));
     component.saveSuspension();
-    expect(maneuversService.updateFlags).toHaveBeenCalled();
+    expect(suspensionsService.managementSuspensions).toHaveBeenCalled();
+  });
+
+  it('createObjectDataOldSuspension', () => {
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    let dataResult = component.createObjectDataOldSuspension(dataSuspension.slice());
+    expect(dataResult).toBeDefined();
+  });
+
+  it('createObjectForService', () => {
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    let dataResult = component.createObjectForService([{date: moment('2013-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2015-02-08 09:30').format('YYYY-MM-DD')}],[{date: moment('2018-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2016-02-08 09:30').format('YYYY-MM-DD')}]);
+    expect(dataResult).toBeDefined();
   });
 });
