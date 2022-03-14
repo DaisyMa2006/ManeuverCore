@@ -623,18 +623,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(eventsService.deleteEvent).toHaveBeenCalled();
   })
 
-  it('Should test setDataEvent', () => {
-    component.eventsData = eventsArrayMock;
-    component.setDataEvent(eventDomainMock, 1)
-    expect(component.eventsData[1].flowId).toBeUndefined()
-  })
-
-  it('Should test setDataEvent', () => {
-    component.eventsData = eventsArrayMock;
-    component.setDataEvent(eventDomainMock, 1)
-    expect(component.eventsData[1].flowId).toBeUndefined()
-  })
-
   it('Should call sioAlertService', () => {
     spyOn(sioAlertService, 'alert').and.callThrough()
     component.messageSio();
@@ -650,27 +638,6 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('Should return hasRole true', () => {
     let result = component.hasRole('');
     expect(result).toBeTruthy();
-  })
-
-  it('Should test ternary operator in setDataEvent', () => {
-    component.eventsData = eventsArrayMock;
-    let eventDomainCopyMock = eventDomainMock;
-    eventDomainCopyMock['element'] = {
-      company: "INTERCOLOMBIA",
-      description: "BARRA CHIVOR 230 KV",
-      elementId: "Beq0376",
-      elementType: "BarraEquivalente",
-      id: "Beq0376",
-      value: "BARRA CHIVOR 230 KV"
-    }
-    component.setDataEvent(eventDomainCopyMock, 1)
-    expect(component.eventsData[1].elementObject.id).toEqual('Beq0376');
-  })
-
-  it('Should test delete real time', () => {
-    component.eventsData = eventsArrayMock;
-    component.setDataEvent(eventDomainMock, 0);
-    expect(component.eventsData[1].flows[0].id).toEqual('1')
   })
 
   it('loadObjectActionsTemporary', () => {
