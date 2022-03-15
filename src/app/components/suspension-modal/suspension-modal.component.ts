@@ -93,6 +93,11 @@ export class SuspensionModalComponent implements OnInit {
             this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
           }
         }else{
+          const suspensionIndex = resp.findIndex(s => isNullOrUndefined(s.endDate));
+          if(suspensionIndex != -1){
+            resp[suspensionIndex].endDate = moment().format('YYYY-MM-DDTHH:mm');
+            this.updateSuspensions = [...this.updateSuspensions,resp[suspensionIndex]];
+          }
           this.data = [...resp];
           this.dataOld = [...resp];
         }
