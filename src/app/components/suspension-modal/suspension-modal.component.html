@@ -7,7 +7,7 @@
 <ng-template #content>
 <div class="dialogContent modal-docs">
     <div class="control-section">
-        <ejs-grid [dataSource]='data'  height=200 [allowPaging]="true" [pageSettings]='pageSettings' [editSettings]='editSettings' [allowSorting]="true" [sortSettings]='sortOptions'>
+        <ejs-grid [dataSource]='data'  height=200 [allowPaging]="true" [pageSettings]="pageSettings" [editSettings]="editSettings" allowTextWrap="true" [allowSorting]="true" [sortSettings]="sortOptions">
             <e-columns>
                 <e-column field='id' headerText='Id' [visible]="false"></e-column>
                 <e-column field='startDate' headerText='Fecha inicio' [filter]='filter' width='140'>

@@ -386,6 +386,7 @@ export class CreateEventModalComponent implements OnInit {
   saveEvent(event) {
     this.loadingScreenService.startLoading();
     this.blockButtonSave = true;
+    event.actionsTemporary = [];
     this.eventManerversControllerService.updateEvent(event)
       .then(() => {
         this.callAfterThen()

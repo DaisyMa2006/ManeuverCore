@@ -440,73 +440,10 @@ export class EventsManeuversComponent implements OnInit {
    */
   editEventModeListener(eventDomain) {
     if (isNullOrUndefined(this.dateFilter)) {
-      const index = this.eventsData.findIndex(item => item.id == eventDomain.id);
-      if (index != -1) {
-        this.setDataEvent(eventDomain, index);
-      }
+      this.listEventInit();
     }
   }
-  /**
-   * Se asigna nuevos valores según realtime
-   * @param eventDomain 
-   * @param index 
-   */
-  setDataEvent(eventDomain, index) {
-    this.eventsData[index].date = eventDomain.date;
-    this.eventsData[index].infoAditional.description = eventDomain.description;
-    this.eventsData[index].statusTypeId = eventDomain.actualStatusId;
-    this.eventsData[index].statusType.id = eventDomain.statusType.id;
-    this.eventsData[index].statusType.value = eventDomain.statusType.value;
-    this.eventsData[index].statusType.description = eventDomain.statusType.description;
-    this.eventsData[index].elementObject.id = isNullOrUndefined(eventDomain.element) ? eventDomain.elementId : eventDomain.element.id;
-    this.eventsData[index].elementObject.name = isNullOrUndefined(eventDomain.element) ? eventDomain.elementName : eventDomain.element.name;
-    this.eventsData[index].elementObject.subareaName = isNullOrUndefined(eventDomain.element) ? eventDomain.elementSubareaName : eventDomain.element.subareaName;
-
-    if (!isNullOrUndefined(eventDomain.causeType)) {
-      this.eventsData[index].causeTypeId = eventDomain.causeTypeId;
-      this.eventsData[index].causeType.id = eventDomain.causeType.id;
-      this.eventsData[index].causeType.value = eventDomain.causeType.value;
-      this.eventsData[index].causeType.description = eventDomain.causeType.description;
-    }
-    if (!isNullOrUndefined(eventDomain.flows)) {
-      //Agrega nuevas maniobras en tiempo real
-      if (this.eventsData[index].flows.length < eventDomain.flows.length) {
-        let flowsNew = Math.max(this.eventsData[index].flows.length, eventDomain.flows.length);
-        for (let item = 0; item < flowsNew; item++) {
-          this.eventsData[index].flows[item] = eventDomain.flows[item];
-        }
-      }
-      //Elimina maniobras en tiempo real
-      if (this.eventsData[index].flows.length > eventDomain.flows.length) {
-        let itemLess = 0;
-        const flowsLength = this.eventsData[index].flows.length;
-        for (let item = 0; item < flowsLength; item++) {
-          if (!isNullOrUndefined(eventDomain.flows[item])) {
-            this.eventsData[index].flows[item] = eventDomain.flows[item];
-          }
-          else {
-            this.eventsData[index].flows.splice(item - itemLess, 1);
-            itemLess++;
-          }
-        }
-      }
-      //Valida los cambios de estado en tiempo real
-      if (this.eventsData[index].flows.length > 0 && eventDomain.flows.length > 0) {
-        this.eventsData[index].flows.forEach(dataGrid => {
-          eventDomain.flows.forEach(dataFlows => {
-            if (dataGrid.flowId === dataFlows.flowId) {
-              dataGrid.flowId = dataFlows.flowId;
-              dataGrid.flowStatusId = dataFlows.flowStatusId;
-              dataGrid.flowStatusName = dataFlows.flowStatusName;
-              dataGrid.startDate = dataFlows.startDate;
-              dataGrid.endDate = dataFlows.endDate;
-            }
-          });
-        });
-      }
-    }
-    this.maneuverSecuence(this.eventsData);
-  }
+  
   /**
    * Carga de todos lo elementos en indexDB
    */
