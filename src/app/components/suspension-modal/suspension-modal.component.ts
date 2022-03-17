@@ -2,7 +2,6 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { environment } from '@environments/environment';
 import { OperativeImpactLevelModel } from '@models/operativeImpactLevel.model';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
-import { ManeuversService } from '@services/sio/maneuvers.service';
 import { TypeValuesService } from '@services/sio/type-values.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
@@ -10,6 +9,9 @@ import sioAlertMessage from '@utils/template/sioAlertMessage';
 import Utilities from 'src/app/utils/utilities';
 import * as moment from 'moment';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
+import { SuspensionsService } from '@services/sio/suspensions.service';
+import { SuspensionsModel } from '@models/Suspensions.model';
+import { Guid } from 'guid-typescript';
 
 @Component({
   selector: 'suspension-modal',
@@ -17,9 +19,9 @@ import { isNullOrUndefined } from '@syncfusion/ej2-base';
   styleUrls: ['./suspension-modal.component.scss']
 })
 export class SuspensionModalComponent implements OnInit {
-  @Input() causesSuspension;
+  @Input() validated;
   /**Propiedades Grid */
-  public data: any[];
+  public data: any[] = [];
   public editSettings: Object;
   public editparams: Object;
   public pageSettings: Object;
@@ -34,12 +36,15 @@ export class SuspensionModalComponent implements OnInit {
   public titleModal = 'Suspensiones de la consignación';
   /**Global */
   utilities = new Utilities();
-  causeList: any[] = [{"id": 1, "value": "Causa 1"},{"id": 2, "value": "Causa 2"}];
+  suspensionModel = new SuspensionsModel();
+  causesSuspension = [];
+  createSuspensions = [];
+  updateSuspensions = [];
+  deleteSuspensions = [];
+  causeList = [];
   dataGridSelect: any;
   date: any;
   sioAlert: any;
-  saveSuspensionLocal: any = [];
-  deleteSuspensionLocal: any = [];
   observation: any = '';
   startDate: any;
   endDate: any;
@@ -48,7 +53,8 @@ export class SuspensionModalComponent implements OnInit {
   errorStartDate: boolean = false;
   errorEndDate: boolean = false;
   dataGrid: any;
-  constructor(private maneuversService: ManeuversService,
+  dataOld: any[];
+  constructor(private suspensionsService: SuspensionsService,
               private typeValuesService: TypeValuesService,
               private loadingScreenService: LoadingScreenService,
               private readonly sioAlertService: SioAlertService) {
@@ -56,50 +62,133 @@ export class SuspensionModalComponent implements OnInit {
                }
 
   ngOnInit(): void {
-    this.typeValuesService.getbytype(environment.type_values.causeChangeSuspension).then((data => {
-      this.causeList = this.causesSuspension = data;
-    }))
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    this.serviceInit();
     this.configGrid();
   }
 
+  serviceInit(){
+    this.typeValuesService.getbytype(environment.type_values.causeChangeSuspension).then(
+    (data => { this.causeList = this.causesSuspension = data; }))
+    .catch((error) => { this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)); });
+  }
+
   configGrid(): void{
-    this.data = [
-                  {"id":1,"startDate":moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-02-11 15:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
-                  {"id":2,"startDate":moment('2018-02-08 10:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2018-02-10 19:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'b8c13d48-7057-4a2a-b211-b976f6e281a6', "causeValue": "Riesgo de vida humana","observationSuspension":"Lluvias en la zona","modeEdition": false},
-                  {"id":3,"startDate":moment('2013-05-08 18:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-05-12 23:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
-                  {"id":4,"startDate":moment('2020-02-08 16:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2020-02-08 22:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'b8c13d48-7057-4a2a-b211-b976f6e281a6', "causeValue": "Riesgo de vida humana","observationSuspension":"Lluvias en la zona","modeEdition": false},
-                  {"id":5,"startDate":moment('2021-11-08 11:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2021-11-09 11:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false},
-                  {"id":6,"startDate":moment('2022-02-21 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":null,"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observationSuspension":"Lluvias en la zona","modeEdition": false}
-                ];
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Normal', allowEditOnDblClick: false };
     this.pageSettings = {pageSizes: true ,pageSize: 5};
     this.sortOptions = { columns: [{ field: 'startDate', direction: 'Ascending' }] };
   }
 
   showModal(dataGrid, dataGridSelect, date){
+    this.clearForm();
+    this.clearAfterSave();
+    this.loadingScreenService.startLoading();
+    this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
+      if(resp.length > 0){
+        const newSuspension = resp.filter(suspension => isNullOrUndefined(suspension.endDate)).length;
+        if(newSuspension == 0){
+          this.data = [...resp];
+          this.dataOld = [...resp];
+          if(this.validated.CRUD_MODAL_SUSPENSIONES){
+            this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
+            this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
+          }
+        }else{
+          const suspensionIndex = resp.findIndex(s => isNullOrUndefined(s.endDate));
+          if(suspensionIndex != -1){
+            resp[suspensionIndex].endDate = moment().format('YYYY-MM-DDTHH:mm');
+            this.updateSuspensions = [...this.updateSuspensions,resp[suspensionIndex]];
+          }
+          this.data = [...resp];
+          this.dataOld = [...resp];
+        }
+      }else{
+        if(this.validated.CRUD_MODAL_SUSPENSIONES){
+          this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
+          this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
+        }
+      }
+      this.loadingScreenService.stopLoading();
+    },
+    errorGetSuspensions => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorGetSuspensions));
+      this.loadingScreenService.stopLoading();
+    })
     this.dataGrid = dataGrid;
     this.dataGridSelect = dataGridSelect;
     this.date = date;
     this.$suspensionModal.show();
   }
 
+  definedModelSuspension(dataGridSelect): SuspensionsModel{
+    this.suspensionModel.id = Guid.create().toString();
+    this.suspensionModel.consignmentId = dataGridSelect.id;
+    this.startDate = this.suspensionModel.startDate = moment().format('YYYY-MM-DDTHH:mm');
+    this.suspensionModel.endDate = null;
+    this.causeIdSelect = this.suspensionModel.causeId = environment.type_values.relativoAgente.id;
+    this.causeValueSelect = this.suspensionModel.causeValue = environment.type_values.relativoAgente.value;
+    this.observation = this.suspensionModel.observation = 'Lluvias en la zona';
+    this.suspensionModel.isNew = true;
+    this.suspensionModel.modeEdition = true;
+    return this.suspensionModel;
+  }
+
   closeModal(){
+    this.clearForm();
+    this.clearAfterSave();
     this.$suspensionModal.hide();
   }
 
   clickedSave(data){
-    this.saveSuspensionLocal.push(data);
+    isNullOrUndefined(data.isNew) ? this.setDataBeforeUpdate(data) : this.setDataBeforeCreate(data);
     this.clickedCancel(data);
+  }
+
+  setDataBeforeCreate(data){
+    const indexSave = this.createSuspensions.findIndex(s => s.id == data.id);
+    if(indexSave != -1){
+      data.startDate = this.createSuspensions[indexSave].startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
+      data.endDate = this.createSuspensions[indexSave].endDate = isNullOrUndefined(this.endDate) ? this.endDate : moment(this.endDate).format('YYYY-MM-DDTHH:mm');
+      data.causeId = this.createSuspensions[indexSave].causeId = this.causeIdSelect;
+      data.causeValue = this.createSuspensions[indexSave].causeValue = this.causeValueSelect;
+      data.observation = this.createSuspensions[indexSave].observation = this.observation;
+      this.createSuspensions = [...this.createSuspensions];
+    }
+  }
+  setDataBeforeUpdate(data){
+    const indexEdit = this.updateSuspensions.findIndex(s => s.id == data.id);
+    if(indexEdit != -1){
+      data.startDate = this.updateSuspensions[indexEdit].startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
+      data.endDate = this.updateSuspensions[indexEdit].endDate = isNullOrUndefined(this.endDate) ? this.endDate : moment(this.endDate).format('YYYY-MM-DDTHH:mm');
+      data.causeId = this.updateSuspensions[indexEdit].causeId = this.causeIdSelect;
+      data.causeValue = this.updateSuspensions[indexEdit].causeValue = this.causeValueSelect;
+      data.observation = this.updateSuspensions[indexEdit].observation = this.observation;
+      this.updateSuspensions = [...this.updateSuspensions];
+    }else{
+      data.startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
+      data.endDate = isNullOrUndefined(this.endDate) ? this.endDate : moment(this.endDate).format('YYYY-MM-DDTHH:mm');
+      data.causeId = this.causeIdSelect;
+      data.causeValue = this.causeValueSelect;
+      data.observation = this.observation;
+      this.updateSuspensions = [...this.updateSuspensions, data];
+    }
+  }
+
+  createObjectForsaveSuspensions(){
+    var objectCrudSuspensions = {
+      createSuspensions: this.createSuspensions,
+      updateSuspensions: this.updateSuspensions,
+      deleteSuspensions: this.deleteSuspensions
+    }
+    return objectCrudSuspensions;
   }
 
   clickedEdit(data){
     this.clearForm();
     this.startDate = data.startDate;
     this.endDate = data.endDate;
-    data.element
+    this.causeIdSelect = data.causeId;
+    this.causeValueSelect = data.causeValue;
+    this.observation = data.observation;
     this.causeList = this.dataGridSelect.element.system == environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     const indexData = this.data.findIndex(s => s.id == data.id);
     this.data.forEach(item => { item.id != this.data[indexData].id ? item.modeEdition = false : item.modeEdition = true; });
@@ -107,7 +196,7 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clickedDelete(data){
-    this.deleteSuspensionLocal.push(data);
+    this.deleteSuspensions.push(data);
     this.data.splice(this.data.findIndex(s => s.id == data.id),1);
     this.data = [...this.data];
     this.clickedCancel(data);
@@ -131,36 +220,28 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   validateDates(dateOld, dateNew, type){
-    let dateReturn = null;
+    this.errorStartDate = false;
+    this.errorEndDate = false;
       if(type == 'start'){
         if(!isNullOrUndefined(dateOld)){
-          if(moment(dateOld).toDate() > dateNew){
-            dateReturn = dateNew;
+          if(moment(dateOld).toDate() >= dateNew)
             this.errorStartDate = false;
-          }
-          else{
+          else
             this.errorStartDate = true;
-            return;
-          }
-        }
+        }else
+          this.errorStartDate = false;
       }
       if(type == 'end'){
         if(!isNullOrUndefined(dateOld)){
           if(!isNullOrUndefined(dateNew)){
-            if(moment(dateOld).toDate() < dateNew){
-              dateReturn = dateNew;
+            if(moment(dateOld).toDate() <= dateNew)
               this.errorEndDate = false;
-            }
-            else{
+            else
               this.errorEndDate = true;
-              return;
-            }
-          }else dateReturn = dateNew;
-        }else {
-          dateReturn = dateNew;
+          }
         }
       }
-    return dateReturn;
+    return dateNew;
   }
 
   changeCause(event){
@@ -173,38 +254,68 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clearForm(){
+    this.suspensionModel = new SuspensionsModel();
     this.startDate = this.endDate = this.causeIdSelect = this.causeValueSelect = null;
     this.errorStartDate = this.errorEndDate = false;
     this.observation = '';
   }
+  clearAfterSave(){
+    this.suspensionModel = new SuspensionsModel();
+    this.data = [];
+    this.createSuspensions = [];
+    this.updateSuspensions = [];
+    this.deleteSuspensions = [];
+  }
 
   saveSuspension(){
     this.loadingScreenService.startLoading();
-    const updatedData = new OperativeImpactLevelModel();
-    updatedData.consignmentId = this.dataGridSelect.id;
-    updatedData.dna = this.dataGridSelect.consignmentImpact.dna;
-    updatedData.suspencion = !this.dataGridSelect.consignmentImpact.suspencion;
-    updatedData.npc = this.dataGridSelect.consignmentImpact.npc;
-    updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
-    this.maneuversService.updateFlags(updatedData).subscribe(() => {
-      if(this.dataGrid.length > 0){
-        let indexConsignment = this.dataGrid.findIndex(consignment => consignment.id == updatedData.consignmentId);
-        if (indexConsignment != -1) {
-          this.dataGrid[indexConsignment].consignmentImpact.dna = updatedData.dna;
-          this.dataGrid[indexConsignment].consignmentImpact.suspencion = updatedData.suspencion;
-          this.dataGrid[indexConsignment].consignmentImpact.hasSuspencion = updatedData.suspencion ? 'Si':'No';
-          this.dataGrid[indexConsignment].consignmentImpact.npc = updatedData.npc;
-          this.dataGrid[indexConsignment].consignmentImpact.hasNPC = updatedData.npc ? 'Si':'No';
-        }
+    var objectSaveSuspension = this.createObjectForsaveSuspensions();
+    this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
+      if(resp){
+        this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
+          this.closeModal();
+          this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
+          this.loadingScreenService.stopLoading();
+        },
+        () => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
+          this.loadingScreenService.stopLoading();
+        });
       }
-      this.closeModal();
-      this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
-      this.loadingScreenService.stopLoading();
     },
-    () => {
-      this.sioAlert.userMessages('error', "Se ha producido un error al actualizar la consignación " + updatedData.consignmentId);
+    errorSuspensions =>{
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorSuspensions));
       this.loadingScreenService.stopLoading();
+    })
+  }
+
+  createObjectForService(newData, oldData){
+    oldData.forEach(nd => {
+        let indexData = newData.findIndex(d => d.date == nd.date);
+        if(indexData == -1){
+          nd.suspencion = false;
+          newData.push(nd)
+        }
     });
+    return newData;
+  }
+
+  createObjectFlagSuspension(data){
+    const updatedSuspension = new OperativeImpactLevelModel();
+    updatedSuspension.consignmentId = data.consignmentId;
+    updatedSuspension.date = moment(data.startDate).format('YYYY-MM-DD');
+    updatedSuspension.dna = this.dataGridSelect.consignmentImpact.dna;
+    updatedSuspension.suspencion = true;
+    updatedSuspension.npc = this.dataGridSelect.consignmentImpact.npc;
+    return updatedSuspension;
+  }
+
+  createObjectDataOldSuspension(data){
+    var returnOldObject = [];
+    data.forEach(old => {
+      returnOldObject.push(this.createObjectFlagSuspension(old));
+    });
+    return returnOldObject;
   }
 }
 

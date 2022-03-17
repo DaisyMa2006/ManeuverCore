@@ -10,8 +10,8 @@ export const environment = {
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
     StatusCauses: 'Causas cambio estado',
-    detailedCauses: 'Causa Cambio Disponibilidad',
     causeChangeSuspension: 'Causa cambio suspension',
+    detailedCauses: 'Causa Cambio Disponibilidad',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
@@ -419,7 +419,11 @@ export const environment = {
     },
     statusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
     statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
-    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
+    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102",
+    relativoAgente :{
+      id:'d8494177-e770-4dc7-8ef3-9042a26a8ead',
+      value:'Relativo al agente'
+    }
   },
 
   fieldsTypeNumber: [
@@ -744,7 +748,8 @@ export const environment = {
     "ELIMINAR_MANIOBRA_TIPICA": "ELIMINAR MANIOBRA TIPICA",
     "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO",
     "USUARIO_CND": "USUARIO CND",
-    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION"
+    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION",
+    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES"
   },
   colors:{
     confirmationColor: '#440099',

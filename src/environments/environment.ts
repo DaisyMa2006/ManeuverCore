@@ -2,9 +2,8 @@ export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
-  //base_host: 'http://localhost:55504/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/',
-  base_hostweb: 'http://localhost:4200/',
+  base_hostweb: 'http://xmsioweb-main-dev.azurewebsites.net/',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
@@ -420,7 +419,11 @@ export const environment = {
     },
     statusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
     statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
-    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
+    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102",
+    relativoAgente :{
+      id:'d8494177-e770-4dc7-8ef3-9042a26a8ead',
+      value:'Relativo al agente'
+    }
   },
 
   fieldsTypeNumber: [
@@ -745,7 +748,8 @@ export const environment = {
     "ELIMINAR_MANIOBRA_TIPICA": "ELIMINAR MANIOBRA TIPICA",
     "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO",
     "USUARIO_CND": "USUARIO CND",
-    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION"
+    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION",
+    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES"
   },
   colors:{
     confirmationColor: '#440099',
