@@ -280,11 +280,7 @@ export class EventsMastersComponent implements OnInit {
   }
 
   validateButtonsGrid() {
-    if(this.grid.getSelectedRecords().length == 1){
-      let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
-      this.toolbarOptions = this.setToolbarGrid(buttons);
-      setTimeout(() => { this.enableOrDisableButtons(); }, 40);
-    }else if(this.grid.getSelectedRecords().length > 1){
+    if(this.grid.getSelectedRecords().length > 0){
       let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
       this.toolbarOptions = this.setToolbarGrid(buttons);
       setTimeout(() => { this.enableOrDisableButtons(); }, 40);
