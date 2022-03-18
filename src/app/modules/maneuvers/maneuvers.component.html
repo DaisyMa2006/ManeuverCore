@@ -1022,7 +1022,7 @@
         </ng-template>
         <ng-template #footerTemplate>
             <ng-template #tieneFecha></ng-template>
-            <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+            <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
                 data-dismiss="modal">Cancelar </button>
             <button type="submit" [disabled]="statusChange === true || messageError" class="btn sio-btn-primary"
                 (click)="updateActualStatus()">Guardar </button>
