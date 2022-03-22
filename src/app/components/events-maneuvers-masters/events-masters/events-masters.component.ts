@@ -67,7 +67,7 @@ export class EventsMastersComponent implements OnInit {
   user: any;
   agents: Array<any> = [];
   utils: any;
-  private sioAlert: any
+  private sioAlert: any;
 
   constructor(private actionService: ActionService,
     private typeValuesService: TypeValuesService,
