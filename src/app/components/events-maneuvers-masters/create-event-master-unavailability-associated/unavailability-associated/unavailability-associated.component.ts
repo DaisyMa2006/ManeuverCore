@@ -55,6 +55,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   sioAlert: any;  
   public editSettings: Object; 
   availableActionsByElement: Array<any> = [];
+  allCneElements: Array<any> = [];
 
   constructor(
     private loadingScreenService: LoadingScreenService,
@@ -71,12 +72,13 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   showModal(starZone: Date, endDate: Date) {
-    this.clearFields();    
+    this.clearFields(); 
+    this.setAllCneElements();     
     this.startSearchDate = starZone;
     this.endSearchDate = endDate;
     const dataSearch = this.calculateFilters("showModal");
     this.getActionsByDates(dataSearch); 
-    this.modalAddUnavailability.width = '1140px';   
+    this.modalAddUnavailability.width = '1140px';    
     this.modalAddUnavailability.show();
   }
 
@@ -107,8 +109,9 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   getActionsByDates(filtersToSearch) {
     this.loadingScreenService.startLoading();
     this.actionService.filterActions(filtersToSearch)
-    .then((data) => {      
-      this.actionsUnavailable = this.mapElementsUnavailable(data);
+    .then((data) => {  
+      let mappedActions = this.mapElementsUnavailable(data);    
+      this.actionsUnavailable = this.utilities.filterActions(mappedActions,this.allCneElements); 
       this.loadingScreenService.stopLoading();
     })
     .catch((error) => {
@@ -121,7 +124,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     let unavailableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.indisponible);
     let availableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.disponible);
     let actionsGrid = unavailableActions.map(action => {
-      let actionEndDateItem = null;
+    let actionEndDateItem = null;
       if(availableActions.length > 0) {
         let dateFilter = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
         actionEndDateItem = availableActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == action.elementId);
@@ -244,4 +247,23 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     notifications.Type = type;
     this.sioAlertService.notifications(notifications);
   }  
+
+  setAllCneElements(){
+    let localAllCneElements = [];
+
+    this.allCneZones.forEach(cneZone => { 
+      if(cneZone.elements.length > 0){
+        localAllCneElements = localAllCneElements.concat(cneZone.elements.map(element => {
+          return {
+            statusTypeId: cneZone.statusTypeId,
+            startDate: cneZone.startDate,
+            endDate:  cneZone.endDate,
+            elementId: element.elementId          
+          }
+        }));
+      }
+    });
+
+    this.allCneElements = localAllCneElements;
+  }
 }

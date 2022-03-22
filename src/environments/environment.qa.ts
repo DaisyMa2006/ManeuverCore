@@ -826,5 +826,6 @@ export const environment = {
 
   statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
   statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
-  statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501"
+  statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501",
+  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7"
 };
