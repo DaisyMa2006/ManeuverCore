@@ -791,6 +791,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.clearForm();
     this.model.ActualStatusId = data.actualStatusId;
     this.model.CauseRealStartDateChangeId = data.causeStatusChangeId;
+    this.model.CauseStatusChangeId = data.causeStatusChangeId;
     this.model.ActualStatus = data.actualStatus;
     const ConsignmentSelected = this.data.filter((item) => item.id === data.id)[0];
     this.formModalCauseStatus.controls['observation'].setValue(ConsignmentSelected.statusChangeObservation);
