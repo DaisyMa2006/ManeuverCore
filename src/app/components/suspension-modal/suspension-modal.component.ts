@@ -81,6 +81,7 @@ export class SuspensionModalComponent implements OnInit {
   showModal(dataGrid, dataGridSelect, date){
     this.clearForm();
     this.clearAfterSave();
+    this.causeList = dataGridSelect.element.system != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     this.loadingScreenService.startLoading();
     this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
       if(resp.length > 0){
@@ -189,7 +190,6 @@ export class SuspensionModalComponent implements OnInit {
     this.causeIdSelect = data.causeId;
     this.causeValueSelect = data.causeValue;
     this.observation = data.observation;
-    this.causeList = this.dataGridSelect.element.system == environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     const indexData = this.data.findIndex(s => s.id == data.id);
     this.data.forEach(item => { item.id != this.data[indexData].id ? item.modeEdition = false : item.modeEdition = true; });
     this.data = [...this.data];
