@@ -12,6 +12,7 @@ import { isNullOrUndefined } from '@syncfusion/ej2-base';
 import { SuspensionsService } from '@services/sio/suspensions.service';
 import { SuspensionsModel } from '@models/Suspensions.model';
 import { Guid } from 'guid-typescript';
+import { ElementsService } from '@services/sio/elements.service';
 
 @Component({
   selector: 'suspension-modal',
@@ -54,7 +55,9 @@ export class SuspensionModalComponent implements OnInit {
   errorEndDate: boolean = false;
   dataGrid: any;
   dataOld: any[];
+  allElements: any;
   constructor(private suspensionsService: SuspensionsService,
+              private elementsService: ElementsService,
               private typeValuesService: TypeValuesService,
               private loadingScreenService: LoadingScreenService,
               private readonly sioAlertService: SioAlertService) {
@@ -67,6 +70,10 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   serviceInit(){
+    this.elementsService.getAllElements().then(
+      (data) => { this.allElements = data; }).catch((errorElements =>{
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorElements));
+    }));
     this.typeValuesService.getbytype(environment.type_values.causeChangeSuspension).then(
     (data => { this.causeList = this.causesSuspension = data; }))
     .catch((error) => { this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)); });
@@ -81,7 +88,8 @@ export class SuspensionModalComponent implements OnInit {
   showModal(dataGrid, dataGridSelect, date){
     this.clearForm();
     this.clearAfterSave();
-    this.causeList = dataGridSelect.element.system != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
+    let elementConsignment = this.allElements.find(e => e.id == dataGridSelect.element.id);
+    this.causeList = elementConsignment.system != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     this.loadingScreenService.startLoading();
     this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
       if(resp.length > 0){
