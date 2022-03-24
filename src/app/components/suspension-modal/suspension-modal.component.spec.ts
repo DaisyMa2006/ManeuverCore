@@ -9,13 +9,14 @@ import { SuspensionsService } from '@services/sio/suspensions.service';
 import { TypeValuesService } from '@services/sio/type-values.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { ConsignamentsMocks } from '@utils/mocks/consignmentsMocks';
+import { elementsIndexDbMock } from '@utils/mocks/elementsMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import * as moment from 'moment';
 import { of, throwError } from 'rxjs';
 
 import { SuspensionModalComponent } from './suspension-modal.component';
 
-describe('SuspensionModalComponent', () => {
+fdescribe('SuspensionModalComponent', () => {
   let component: SuspensionModalComponent;
   let fixture: ComponentFixture<SuspensionModalComponent>;
   let suspensionsService: SuspensionsService;
@@ -59,6 +60,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('showModal', () => {
+    component.allElements = elementsIndexDbMock;
     component.validated = { 'CRUD_MODAL_SUSPENSIONES': true };
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
     spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of(dataSuspension));
@@ -68,6 +70,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('showModal', () => {
+    component.allElements = elementsIndexDbMock;
     component.validated = { 'CRUD_MODAL_SUSPENSIONES': true };
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
     spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of([]));
@@ -77,6 +80,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('showModal with endDate null', () => {
+    component.allElements = elementsIndexDbMock;
     let data = dataSuspension.slice();
     data[1].endDate = null;
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
@@ -87,6 +91,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('showModal with getSuspensionsByConsignment in error', () => {
+    component.allElements = elementsIndexDbMock;
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
     spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(throwError({status: 400}));
     let consigment = consignamentsMocks.loadConsignamentMock().slice();
