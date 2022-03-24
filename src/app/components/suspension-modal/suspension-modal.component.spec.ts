@@ -16,7 +16,7 @@ import { of, throwError } from 'rxjs';
 
 import { SuspensionModalComponent } from './suspension-modal.component';
 
-fdescribe('SuspensionModalComponent', () => {
+describe('SuspensionModalComponent', () => {
   let component: SuspensionModalComponent;
   let fixture: ComponentFixture<SuspensionModalComponent>;
   let suspensionsService: SuspensionsService;
