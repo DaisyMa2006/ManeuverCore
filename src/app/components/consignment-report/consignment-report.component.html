@@ -239,17 +239,17 @@
                                                         <ng-template #content>
                                                             <div id="contentTooltip" class="toolbarContainer">
                                                                 <p class="colorLetter">
-                                                                    {{data.flows[i].consecutive}}
-                                                                    ({{data.flows[i].flowStatusName}})<br>
+                                                                    {{flow.consecutive}}
+                                                                    ({{flow.flowStatusName}})<br>
                                                                     Fecha programada :
-                                                                    {{data.flows[i].startDate | ddMMyyyy}}<br>
-                                                                    {{data.flows[i].description}}
+                                                                    {{flow.startDate | ddMMyyyy}}<br>
+                                                                    {{flow.description}}
                                                                 </p>
                                                             </div>
                                                         </ng-template>
                                                         <div class="pointer"
                                                             target="_blank"
-                                                            [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']" 
+                                                            [ngClass]="[flow.classColor, i % 2 == 0? 'mx-1': '']" 
                                                             (click)="redirectTo(dataConsignment,flow)">
                                                             <span>M{{i+1}}</span>
                                                         </div>
@@ -386,5 +386,5 @@
 </div>
 
 <consignment-group #selectGroup [dateConsult]="dateConsult" (updateGroupd)="updataDataGrid($event)"></consignment-group>
-<modal-create-maneuvers #createManeuver [validated]='validated' [user]='user' (newFlowEmit)='newFlowEmit($event)' [dataGridReport]="dataGridReport">
+<modal-create-maneuvers #createManeuver [validated]='validated' [user]='user' [dataGridReport]="dataGridReport">
 </modal-create-maneuvers>

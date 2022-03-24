@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import * as moment from 'moment';
@@ -39,7 +39,6 @@ export class ModalCreateManeuversComponent implements OnInit {
   flowEmit: any;
   dataConsignment: any;
   utils = new utils();
-  @Output() newFlowEmit = new EventEmitter();
   utilsSecuences = new UtilsSecuences();
   date: any;
 
@@ -49,7 +48,7 @@ export class ModalCreateManeuversComponent implements OnInit {
   ngOnInit() {
   }
 
-  showModal(dataGrid, dataConsignment, date){
+  showModal(dataConsignment, date){
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;
@@ -106,7 +105,6 @@ export class ModalCreateManeuversComponent implements OnInit {
           'statusType':resp.flow.statusType,
           'consignmentId': resp.flow.consignmentId
         }
-        this.newFlowEmit.emit(this.flowEmit);
         this.closeModal();
         const url = '/maniobras/maneuvers/' + this.dataConsignment.id + '/' + resp.id + '/' + this.dataConsignment.flowConsignmentGroup.groupNumber + '/' + this.dataConsignment.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
         window.open(url); 

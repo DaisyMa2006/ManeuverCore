@@ -286,12 +286,6 @@ describe('ConsignmentReportComponent', () => {
     expect(component.dataGridReport).toBeDefined();
   });
 
-  it('Should emit new flow', () => {
-    component.dataGridReport = [{ id: 5, flows: [] }]
-    component.newFlowEmit({ consignmentId: 5 });
-    expect(component.dataGridReport.length).toBeGreaterThan(0);
-  });
-
   it('Should redirect', () => {
     component.redirectTo({ id: 5, flowConsignmentGroup: { groupNumber: 50 }, actualStatus: { id: 1 } }, { flowId: 25 });
     expect(component).toBeTruthy();
