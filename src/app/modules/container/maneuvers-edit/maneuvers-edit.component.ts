@@ -41,6 +41,7 @@ import { Subscription } from 'rxjs';
 import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
 import { ModalValidateActionComponent } from 'src/app/components/modal-validate-action/modal-validate-action.component';
 import { ConsignmentSummaryComponent } from 'src/app/components/draganddrop/consignment-summary/consignment-summary.component';
+import * as moment from 'moment';
 
 declare var require: any;
 const $ = require('jquery');
@@ -1215,28 +1216,35 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //Inicia compareChangesForm
   compareChangesForm(callFunction) {
-    let changesInActions;
-    if (this.typePanel != "typicalsFlows")
-      this.setDates();
+    let changesInActions = true;
+    // if (this.typePanel != "typicalsFlows")
+    //   this.setDates();
     this.lastActions = JSON.parse(JSON.stringify(this.flow.actions));
     this.setNullActionValueToCompare();
     const initialFlow = JSON.parse(JSON.stringify(this.initialFlow));
     const flow = JSON.parse(JSON.stringify(this.flow));
     if (this.typePanel != "typicalsFlows") {
+      this.setDates();
       initialFlow.userEditing = '';
       flow.userEditing = '';
     }
 
     this.initialActions = this.deleteParametersOutOfModel(this.initialActions);
     this.lastActions = this.deleteParametersOutOfModel(this.lastActions);
+    this.lastActions.forEach(action => { action.scheduledStartDate = moment(action.scheduledStartDate).format('YYYY-MM-DDTHH:mm:ss');});
 
-    if (this.initialActions.length == 0 && this.lastActions.length == 0)
-      changesInActions = true;
-    else if (this.initialActions.length != this.lastActions.length)
+    if (this.initialActions.length != this.lastActions.length)
       changesInActions = false;
     else {
-      for (let i = 0; i < this.initialActions.length; i++) {
-        changesInActions = equal(this.initialActions[i], this.lastActions[i]);
+        // changesInActions = equal(this.initialActions[i], this.lastActions[i]);
+      for (let index = 0; index < this.initialActions.length; index++) {
+        for(const key in this.initialActions[index]){
+          if(typeof this.initialActions[index][key]  != 'object'){
+            if(this.initialActions[index][key] != this.lastActions[index][key]) {
+              changesInActions = false;
+            }
+          }
+        }
         if (!changesInActions) {
           break;
         }
@@ -1259,6 +1267,15 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     } else {
       return true;
     }
+  }
+  setModelinitialActions(): any[] {
+    const actionsInitial = [...this.initialActions];
+    const actionsLast = [...this.initialActions];
+    this.initialActions.forEach(ai => {
+        
+      });
+    // actions.map((model: ActionsModel) => new ActionsModel().deserialize(model));
+    return actionsLast;
   }
 
   buttonReturnBoardControl(stateButton, url) {
