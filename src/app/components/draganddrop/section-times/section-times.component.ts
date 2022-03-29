@@ -112,6 +112,7 @@ export class SectionTimesComponent implements OnInit{
   setChangeEndDate(event) {
     this.endDateManeuver = moment(event).toDate();
     let dates = { "startDateManeuver": this.startDateManeuver, "endDateManeuver": this.endDateManeuver }
+    this.dragManeuverServiceEvent.dateChangeScheduleEnd(event);
     this.sendChangeDates.emit(dates);
   }
   openCalendarStartRealDate() {
@@ -139,6 +140,7 @@ export class SectionTimesComponent implements OnInit{
     this.dragManeuverServiceEvent.onDateChangeScheduleEnd.subscribe({
       next: (date: any) => {
         this.endDateManeuver = moment(date).toDate();
+        this.endDateDateTimePicker.setValue(this.endDateManeuver);
       }
     });
   }
