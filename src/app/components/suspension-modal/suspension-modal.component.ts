@@ -320,6 +320,7 @@ export class SuspensionModalComponent implements OnInit {
 
   createObjectDataOldSuspension(data){
     var returnOldObject = [];
+    console.log('createObjectDataOldSuspension: ', data);
     data.forEach(old => {
       returnOldObject.push(this.createObjectFlagSuspension(old));
     });

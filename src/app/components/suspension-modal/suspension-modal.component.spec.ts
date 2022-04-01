@@ -63,7 +63,7 @@ describe('SuspensionModalComponent', () => {
     component.allElements = elementsIndexDbMock;
     component.validated = { 'CRUD_MODAL_SUSPENSIONES': true };
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
-    spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of(dataSuspension));
+    spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of(dataSuspension.slice()));
     let consigment = consignamentsMocks.loadConsignamentMock().slice();
     component.showModal(consigment, consigment[0], moment().toDate());
     expect(component.$suspensionModal.show).toHaveBeenCalled();
@@ -200,6 +200,10 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('saveSuspension', () => {
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
+    component.dataOld = [];
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
     component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
     spyOn(suspensionsService, 'managementSuspensions').and.returnValue(of(true));
     spyOn(suspensionsService, 'updateFlagSuspension').and.returnValue(of(true));
@@ -208,8 +212,9 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('saveSuspension Error', () => {
-    component.data = [{date: moment('2013-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2015-02-08 09:30').format('YYYY-MM-DD')}];
-    component.dataOld = [{date: moment('2018-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2016-02-08 09:30').format('YYYY-MM-DD')}];
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
+    component.dataOld = [];
     component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
     component.createObjectForsaveSuspensions = () => { return {createSuspensions: component.createSuspensions,updateSuspensions: component.updateSuspensions,deleteSuspensions: component.deleteSuspensions}}
     spyOn(suspensionsService, 'managementSuspensions').and.returnValue(throwError({status: 400}));

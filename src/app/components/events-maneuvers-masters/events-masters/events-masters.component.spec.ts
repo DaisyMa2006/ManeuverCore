@@ -173,7 +173,7 @@ describe('EventsMastersComponent', () => {
   it('should test when select a row in grid', () => {
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
     component.grid.getSelectedRecords = () => {return [{id:1}]};
-    let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
+    let buttons = [ 'btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport' ]
     spyOn(component, 'setToolbarGrid');
     component.enableOrDisableButtons = () => {}
     component.rowSelectOrDeselect({});
