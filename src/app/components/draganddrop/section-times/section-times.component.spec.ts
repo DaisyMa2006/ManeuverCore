@@ -76,6 +76,8 @@ describe('SectionTimesComponent', () => {
   });
 
   it('should set end date', () => {
+    component.startDateDateTimePicker = dateTimeComponent;
+    component.endDateDateTimePicker = dateTimeComponent;
     spyOn(component.sendChangeDates, 'emit');
     let event = new Date('2020-12-30T19:55');
     component.setChangeEndDate(event);
@@ -83,7 +85,9 @@ describe('SectionTimesComponent', () => {
     expect(component.sendChangeDates.emit).toHaveBeenCalled();
   });
 
-  it('should open calendar start date', () => {
+  it('should open calendar end date', () => {
+    component.startDateDateTimePicker = dateTimeComponent;
+    component.endDateDateTimePicker = dateTimeComponent;
     component.realStartDateManeuver = new Date('2020-12-30T19:55');
     component.dateRealStart.ngOnInit = function() {};
     spyOn(component.dateRealStart, 'ngOnInit');
@@ -92,6 +96,8 @@ describe('SectionTimesComponent', () => {
   });
 
   it('should open calendar start date', () => {
+    component.startDateDateTimePicker = dateTimeComponent;
+    component.endDateDateTimePicker = dateTimeComponent;
     component.realEndDateManeuver = new Date('2020-12-30T19:55');
     component.dateRealEnd.ngOnInit = function() {};
     spyOn(component.dateRealEnd, 'ngOnInit');
