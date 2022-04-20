@@ -57,24 +57,15 @@ export default class convertString {
         return message;
     }
     
-    filterActions(actions: Array<any>, allElements, callMethod: string) {
-        let actionsFilter = [];
-        actions.forEach(action => {
-            let elementAction = allElements.find(itemElement => itemElement.id == action.elementId);
-            if (callMethod == "opening") {
-                if (action.causeOperationalId == environment.cndInstruction && elementAction.system == environment.systemSTR) {
-                    actionsFilter.push(action);
-                }
-            } else {
-                if (action.causeOperationalId == environment.eventCause && elementAction.system == environment.systemSTR) {
-                    if (action.actionTypeId == environment.type_values.disponible || (action.actionTypeId == environment.indisponible && 
-                        (action.causeOrigin == environment.type_values.catastrofeNatural.description || 
-                            action.causeOrigin == environment.type_values.ActoTerrorismo.description ||
-                            action.causeOrigin == environment.type_values.riesgoVidaHumana.description))) {
-                        actionsFilter.push(action);
-                    }
-                }
-            }
+    filterActions(actions: Array<any>, allCneElements: Array<any> = []) { 
+        let actionsFilter = [];               
+        actions.forEach(action => {            
+            if (!(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && (cneElement.statusTypeId == environment.statusInForce || cneElement.statusTypeId == environment.statusApprobed))
+                && action.occurrenceTime > cneElement.startDate))
+                && !(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && cneElement.statusTypeId == environment.statusFinished)
+                && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate )))){                    
+                actionsFilter.push(action);
+            }           
         });
         return this.sortingByLessDate(actionsFilter);
     }

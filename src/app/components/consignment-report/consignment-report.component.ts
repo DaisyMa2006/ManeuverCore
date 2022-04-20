@@ -471,14 +471,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   }
 
   modalCreateManeuver(dataConsignment) {
-    this.createManeuver.showModal(this.dataGridReport, dataConsignment, this.dateConsult);
-  }
-
-  newFlowEmit(event) {
-    let dataUpdateIndex = this.dataGridReport.findIndex(item => item.id == event.consignmentId);
-    this.dataGridReport[dataUpdateIndex].flows = [...this.dataGridReport[dataUpdateIndex].flows, event];
-    this.utilsSecuences.maneuverSecuence([this.dataGridReport[dataUpdateIndex]]);
-    this.dataGridReport = [...this.dataGridReport];
+    this.createManeuver.showModal(dataConsignment, this.dateConsult);
   }
 
   redirectTo(dataConsignment, flow) {

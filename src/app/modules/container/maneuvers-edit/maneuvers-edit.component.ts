@@ -41,6 +41,7 @@ import { Subscription } from 'rxjs';
 import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
 import { ModalValidateActionComponent } from 'src/app/components/modal-validate-action/modal-validate-action.component';
 import { ConsignmentSummaryComponent } from 'src/app/components/draganddrop/consignment-summary/consignment-summary.component';
+import * as moment from 'moment';
 
 declare var require: any;
 const $ = require('jquery');
@@ -801,8 +802,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
   receiveSendChangeDates(event) {
     this.compareChangesInHeader(this.flow, event, true);
-    this.flow.startDate = event.startDateManeuver;
-    this.flow.endDate = event.endDateManeuver;
+    this.flow.startDate = moment(event.startDateManeuver).format('MM/DD/YYYY HH:mm');;
+    this.flow.endDate = moment(event.endDateManeuver).format('MM/DD/YYYY HH:mm');
     this.compareChangesForm(false);
   }
   receiveChangeEndDateTemplate() {
@@ -833,7 +834,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   compareChangesInHeader(valueBefore: any, valueAfter: any, compareDates) {
     if (this.statusTypeId != environment.initialStatusTemplate) {
       if (compareDates) {
-        if ((valueBefore.startDate != valueAfter.startDateManeuver || valueBefore.endDate != valueAfter.endDateManeuver) && this.hiddenButtonEditCancel) {
+        if ((moment(valueBefore.startDate).toDate() != valueAfter.startDateManeuver || moment(valueBefore.endDate).toDate() != valueAfter.endDateManeuver) && this.hiddenButtonEditCancel) {
           this.changeEditMode();
         }
       }
@@ -1215,28 +1216,31 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //Inicia compareChangesForm
   compareChangesForm(callFunction) {
-    let changesInActions;
-    if (this.typePanel != "typicalsFlows")
-      this.setDates();
-    this.lastActions = JSON.parse(JSON.stringify(this.flow.actions));
-    this.setNullActionValueToCompare();
+    let changesInActions = true;
     const initialFlow = JSON.parse(JSON.stringify(this.initialFlow));
     const flow = JSON.parse(JSON.stringify(this.flow));
     if (this.typePanel != "typicalsFlows") {
+      this.setDates();
       initialFlow.userEditing = '';
       flow.userEditing = '';
     }
-
+    this.lastActions = JSON.parse(JSON.stringify(this.flow.actions));
+    this.setNullActionValueToCompare();
     this.initialActions = this.deleteParametersOutOfModel(this.initialActions);
     this.lastActions = this.deleteParametersOutOfModel(this.lastActions);
+    this.lastActions.forEach(action => { action.scheduledStartDate = moment(action.scheduledStartDate).format('YYYY-MM-DDTHH:mm:ss');});
 
-    if (this.initialActions.length == 0 && this.lastActions.length == 0)
-      changesInActions = true;
-    else if (this.initialActions.length != this.lastActions.length)
+    if (this.initialActions.length != this.lastActions.length)
       changesInActions = false;
     else {
-      for (let i = 0; i < this.initialActions.length; i++) {
-        changesInActions = equal(this.initialActions[i], this.lastActions[i]);
+      for (let index = 0; index < this.initialActions.length; index++) {
+        for(const key in this.initialActions[index]){
+          if(typeof this.initialActions[index][key]  != 'object'){
+            if(this.initialActions[index][key] != this.lastActions[index][key]) {
+              changesInActions = false;
+            }
+          }
+        }
         if (!changesInActions) {
           break;
         }
@@ -1291,8 +1295,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   setDates() {
-    this.flow.startDate = this.utils.convertDate(this.flow.startDate);
-    this.flow.endDate = this.utils.convertDate(this.flow.endDate);
+    this.flow.startDate = this.flow.startDate;
+    this.flow.endDate = this.flow.endDate;
     this.flow.realStartDate = this.flow.realStartDate != null ? this.utils.convertDate(this.flow.realStartDate) : null;
     this.flow.realEndDate = this.flow.realEndDate != null ? this.utils.convertDate(this.flow.realEndDate) : null;
 
@@ -1301,6 +1305,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.initialFlow.realStartDate = this.initialFlow.realStartDate != null ?
       this.utils.convertDate(this.initialFlow.realStartDate) : null;
     this.initialFlow.realEndDate = this.initialFlow.realEndDate != null ? this.utils.convertDate(this.initialFlow.realEndDate) : null;
+    this.flow = {...this.flow};
   }
 
   setNullActionValueToCompare() {

@@ -452,9 +452,9 @@ export class CreateEventMasterComponent implements OnInit {
   getCneZoneList() {  
     this.loadingScreenService.startLoading();  
     let filtersExcludedZones: FiltersZoneModel = new FiltersZoneModel();
-    filtersExcludedZones.dateFrom = moment("2021/01/01").format('YYYY/MM/DD HH:mm');
-    filtersExcludedZones.dateTo = this.endDateEvent;    
-    filtersExcludedZones.statusExclude = [environment.statusCreated, environment.statusApprobed, environment.statusFinished];
+    filtersExcludedZones.dateFrom = moment("2010/01/01").format('YYYY/MM/DD HH:mm');
+    filtersExcludedZones.dateTo = moment(new Date()).format('YYYY/MM/DD HH:mm');    
+    filtersExcludedZones.statusExclude = [environment.statusCreated];
     this.cneZoneService.filterZones(filtersExcludedZones)
       .then((data) => {
         this.allCneZones = data;

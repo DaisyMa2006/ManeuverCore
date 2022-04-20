@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-
 import { ManeuversEditComponent } from './maneuvers-edit.component';
 import { ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -8,7 +7,6 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControllerServiceMock';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
-import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { MatrixControllerService } from 'src/app/db/controller/matrix.controller.service';
@@ -28,7 +26,6 @@ import { FlowSelectableElementServiceMock } from '@mocks/servicesMock/flowSelect
 import { EventManeuverServiceEvent } from 'src/app/events/events-maneuver.service.Event';
 import { UserMocks } from '@mocks/userLogginMock';
 import { TypicalFlowService } from 'src/app/api/services/sio/typical-flow.service';
-import { TypicalFlowServiceMock } from '@mocks/servicesMock/typicalFlowServiceMock';
 import { TypeValuesServiceMock } from '@mocks/servicesMock/typeValuesServiceMock';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
@@ -78,9 +75,9 @@ describe('ManeuversEditComponent', () => {
         HttpClientTestingModule
       ],
       providers: [
-        { provide: TypicalFlowService, useClass: TypicalFlowServiceMock },
+        FlowService,
+        TypicalFlowService,
         { provide: ElementControllerService, useClass: ElementControllerServiceMock },
-        { provide: FlowService, useClass: FlowServiceMock },
         { provide: DbService, useClass: DbServiceMock },
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },
         { provide: MatrixControllerService, useClass: MatrixControllerServiceMock },
@@ -263,7 +260,7 @@ describe('ManeuversEditComponent', () => {
     expect(component.$draggableEdit.valueChangeScheduledStartDateFlow).toHaveBeenCalled();
   });
 
-  it('receiveActualstatus in maneuvers edit', () => {
+  it('receiveActualstatus in maneuvers edit valueChangeFlowStatus', () => {
     let flows = new FlowsMocks();
     component.flow = flows.loadFlowMock();
     component.initialFlow = flows.loadFlowMock();

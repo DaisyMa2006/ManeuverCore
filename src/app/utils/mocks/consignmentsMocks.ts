@@ -205,9 +205,9 @@ const consignmentsMocks: Array<any> = [
             "aditionalInfo": null
          }
       ],
-      "elementId": "Beq0376",
+      "elementId": "Beq0801",
       "element": {
-         "id": "Beq0376",
+         "id": "Beq0801",
          "code": null,
          "name": "BARRA CHIVOR 230 KV",
          "system": "ND",

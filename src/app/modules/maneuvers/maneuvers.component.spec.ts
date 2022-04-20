@@ -45,7 +45,6 @@ import * as moment from 'moment';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { flowsMock } from '@utils/mocks/eventsMock';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');

@@ -3,15 +3,15 @@ export const environment = {
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://appb-sio-maneuver-core-gc-01.azurewebsites.net/',
   base_host_RecelePI: 'https://appb-sio-maneuver-recele-gc-01.azurewebsites.net/', 
-  base_hostweb: 'https://appf-sio-login-gc-01.azurewebsites.net/',
+  base_hostweb: 'https://appf-sio-root-gc-01.azurewebsites.net/',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
     StatusCauses: 'Causas cambio estado',
-    detailedCauses: 'Causa Cambio Disponibilidad',
     causeChangeSuspension: 'Causa cambio suspension',
+    detailedCauses: 'Causa Cambio Disponibilidad',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
@@ -419,7 +419,11 @@ export const environment = {
     },
     statusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
     statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
-    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
+    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102",
+    relativoAgente :{
+      id:'d8494177-e770-4dc7-8ef3-9042a26a8ead',
+      value:'Relativo al agente'
+    }
   },
 
   fieldsTypeNumber: [
@@ -744,7 +748,8 @@ export const environment = {
     "ELIMINAR_MANIOBRA_TIPICA": "ELIMINAR MANIOBRA TIPICA",
     "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO",
     "USUARIO_CND": "USUARIO CND",
-    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION"
+    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION",
+    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES"
   },
   colors:{
     confirmationColor: '#440099',
@@ -821,5 +826,6 @@ export const environment = {
 
   statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
   statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
-  statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501"
+  statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501",
+  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7"
 };

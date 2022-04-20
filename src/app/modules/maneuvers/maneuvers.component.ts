@@ -253,6 +253,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   isOneAffectation: boolean;
   showAffectationsView: boolean = false;
   tooltipShowView: string = "Vista: Afectaciones día";
+  agentSuspension: boolean;
 
 
   constructor(
@@ -790,6 +791,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.clearForm();
     this.model.ActualStatusId = data.actualStatusId;
     this.model.CauseRealStartDateChangeId = data.causeStatusChangeId;
+    this.model.CauseStatusChangeId = data.causeStatusChangeId;
     this.model.ActualStatus = data.actualStatus;
     const ConsignmentSelected = this.data.filter((item) => item.id === data.id)[0];
     this.formModalCauseStatus.controls['observation'].setValue(ConsignmentSelected.statusChangeObservation);
@@ -2222,5 +2224,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
       }
     }, 50);
+  }
+
+  SuspensionValidation(data){
+      //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
+      this.agentSuspension = ((this.user['companies'].companiaID == data.element.companyId) || this.validated.CRUD_MODAL_SUSPENSIONES);
   }
 }

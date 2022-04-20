@@ -107,7 +107,7 @@ export class CreateEventModalComponent implements OnInit {
       idurl = '3';
     }
     let newRelativeUrl = environment.base_hostweb;
-    let ocurrenceUrl = 'sucesos/app-sucesos/' + idurl;
+    let ocurrenceUrl = 'sucesos/' + idurl;
     window.open(newRelativeUrl + ocurrenceUrl, '_blank');
   }
 
@@ -386,6 +386,7 @@ export class CreateEventModalComponent implements OnInit {
   saveEvent(event) {
     this.loadingScreenService.startLoading();
     this.blockButtonSave = true;
+    event.actionsTemporary = [];
     this.eventManerversControllerService.updateEvent(event)
       .then(() => {
         this.callAfterThen()
