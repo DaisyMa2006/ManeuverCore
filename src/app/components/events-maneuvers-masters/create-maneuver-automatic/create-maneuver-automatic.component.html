@@ -1,1 +1,64 @@
-<p>create-maneuver-automatic works!</p>
+<div class="control-section">
+    <ejs-dialog #modalManeuverAutomatic
+        [width]='widthModalManeuverAutomatic'
+        [animationSettings]='animationSettingsManeuverAutomatic'
+        [showCloseIcon]='showCloseIconManeuverAutomatic'
+        [position]='position'
+        [visible]='false'
+        [isModal]='true'
+        allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-0">
+                    <div class="col-md-4">
+                        <label class="title">Fecha / Hora <span class="sio-required">*</span></label>
+                        <datetime #dateCreateManeuver
+                            (valueChange)="onChangeDate($event)"></datetime>
+                        <span class="m-1 sio-message-error" *ngIf="startDateMessage != ''">{{ startDateMessage }}</span>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="title">Maniobra</label>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-12 col-sm-12">
+                        <label class="title">Descripción <span class="sio-required">*</span></label>
+                        <textarea id="recommendation" placeholder="Ingrese descripción." [value]="valueDescription"
+                            (change)="onChangeDescription($event)" class="mb-2 form-control form-control-sm sio-textarea"
+                            rows="2" maxlength="60"></textarea>
+                        <span class="m-1 sio-message-error" *ngIf="descriptionMessage != ''">{{ descriptionMessage }}</span>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-12 col-sm-12">
+                        <ejs-grid #grid [dataSource]='actionsEvent' [allowPaging]="true" [enableHover]="false" [allowTextWrap]='true'
+                            [allowGrouping]="false"[allowSelection]="false" [allowFiltering]="false" [pageSettings]="pageSettings">
+                            <e-columns>
+                                <e-column field='id' headerText='id' [visible]="false" isPrimaryKey='true'></e-column>
+                                <e-column field='actionType.value' headerText='Acción' width='50'></e-column>
+                                <e-column field='elementName' headerText='Elemento' width='100'></e-column>
+                                <e-column field='instructionTime' headerText='Inst.' width='30'type='dateTime' [format]='formatoptions'></e-column>
+                                <e-column field='occurrenceTime' headerText='Ocurr.' width='30'type='dateTime' [format]='formatoptions'></e-column>
+                                <e-column field='confirmationTime' headerText='Conf.' width='30'type='dateTime' [format]='formatoptions'></e-column>
+                                <e-column field='id' headerText='Acciones' width='40'>
+                                    <ng-template #template let-action>
+                                        <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
+                                            (click)="deleteAction(action)"></button>
+                                    </ng-template>
+                                </e-column>
+                            </e-columns>
+                        </ejs-grid>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
+            data-dismiss="modal">Cancelar</button>
+            <button type="button" (click)="createManeuver()" class="btn sio-btn-primary m-1">Guardar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>
