@@ -309,7 +309,8 @@
                                     <div class="my-auto">
                                         <ejs-tooltip content="Crear secuencia de maniobra"
                                             *ngIf="(((data.statusType.value == 'Creado' || data.statusType.value == 'En ejecución') && validated.EVENT_CREAR_SECUENCIA_EVENTO_AGENTE) || validated.EVENT_CREAR_SECUENCIA_EVENTO)">
-                                            <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)">
+                                            <div class="text-right sio-mt-10 pointer" (click)="maneuverInputMode(data)">
+                                            <!-- <div class="text-right sio-mt-10 pointer" (click)="saveManeuver(data)"> -->
                                                 <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
                                             </div>
                                         </ejs-tooltip>
@@ -354,3 +355,4 @@
     [detailedCauses]="detailedCauses" [eventCategories]="eventCategories" [allElements]="elementsEvents"
     (modalClosed)="onModalClosed($event)"></create-event-modal>
 <create-new-event #newEventModal [allElements]="elementsEvents" [statusEvent]="statusEvent"></create-new-event>
+<maneuver-input-mode #maneuverModeInput (maneuverInputMode)="entryMode($event)"></maneuver-input-mode>

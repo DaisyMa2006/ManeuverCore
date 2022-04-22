@@ -41,6 +41,7 @@ import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { CreateNewEventComponent } from '../create-new-event/create-new-event.component';
+import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -189,6 +190,9 @@ export class EventsManeuversComponent implements OnInit {
   edition: boolean = false;
   changeErrorTime: boolean = false;
   saveActionsDefault: boolean = false;
+
+  /**VieChilds para creación de secuencias de maniobra */
+  @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
@@ -746,8 +750,9 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
+        this.maneuverModeInput.closeModal();
         this.ngZone.run(() => {
-          this.router.navigateByUrl('/maniobras/event/' + flow.id);
+          window.open('/maniobras/event/' + flow.id);
         });
       })
       .catch((error) => {
@@ -1269,5 +1274,17 @@ export class EventsManeuversComponent implements OnInit {
     let dayOperative = new Date();
     this.minDateFilter = new Date(dayOperative.getFullYear() - 1, dayOperative.getMonth(), dayOperative.getDate());
     this.maxDateFilter = new Date(dayOperative.getFullYear() + 1, dayOperative.getMonth(), dayOperative.getDate());
+  }
+
+  maneuverInputMode(dataEvent) {
+    this.maneuverModeInput.showModal(dataEvent);
+  }
+
+  entryMode(entryMode) {
+    if(entryMode.mode) {
+      //modo automatico
+    }else {
+      this.saveManeuver(entryMode.dataEvent)
+    }
   }
 }
