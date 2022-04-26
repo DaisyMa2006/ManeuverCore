@@ -1,8 +1,9 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { environment } from '@environments/environment';
-import { GridComponent, PageSettingsModel } from '@syncfusion/ej2-angular-grids';
+import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { Guid } from 'guid-typescript';
 import * as moment from 'moment';
 import Utilities from 'src/app/utils/utilities';
 import { isNullOrUndefined } from 'util';
@@ -23,11 +24,9 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   public isModalManeuverAutomatic: boolean = true;
   public titleModal = 'Nueva Secuencia';
 
-  /**Grid y ViewChilds*/
+  /**ViewChilds*/
   @ViewChild('dateCreateManeuver', { static: false }) public dateCreateManeuver: DatetimeComponent;
   @ViewChild('grid', { static: false }) public grid: GridComponent;
-  pageSettings: PageSettingsModel;
-  public formatoptions: Object;
 
   /**Variables Globales */
   dateManeuver: string;
@@ -36,14 +35,21 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   descriptionMessage: string = '';
   dataEvent: any;
   actionsEvent: Array<any> = [];
-  maneuvers: Array<any> = [];
+  flows: Array<any> = [];
   utilities = new Utilities();
+  enableDate: boolean = true;
+  descriptionFlow: string;
+  descriptionFlowAditional: string;
+  eventCause = environment.eventCause;
+  actionCE = environment.ce;
+  actionC = environment.c;
+  height = {
+    newFlow: 160
+  };
 
   constructor() { }
 
   ngOnInit(): void {
-    this.pageSettings = { pageSizes: false, pageSize: 3 }
-    this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
   }
 
   showModal(dataEvent) {
@@ -59,18 +65,42 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     console.log("actionsSort", this.actionsEvent);
     this.dateManeuver = this.actionsEvent.length > 0 ? this.setLessDateOfActions() : moment(new Date()).format("MM/DD/YYYY HH:mm");
     this.dateCreateManeuver.setValue(moment(this.dateManeuver).toDate());
-    this.maneuvers = this.dataEvent.flows;
+    this.flows = this.dataEvent.flows.length > 0 ? this.dataEvent.flows.map(itemFlow => {itemFlow.selected = false; return itemFlow}) : [];
     this.valueDescription = this.setDescription();
   }
 
   setActionsModal(actionsFather: Array<any>) {
     let actionsSort = []
     actionsFather.forEach(actionsChild => {
-      actionsSort = actionsSort.concat(actionsChild);
+      if(!actionsChild[0].isNew) {
+        let actionsToConcat = actionsChild.map(itemActionToConcat => {
+          if(itemActionToConcat.actionTypeId == environment.type_values.actionShot.id) {
+            itemActionToConcat.actionTypeId = environment.type_values.actionsTypical[0].id;
+            itemActionToConcat.causeOperationalId = this.eventCause;
+          }
+          return itemActionToConcat;
+        })
+        actionsSort = actionsSort.concat(actionsToConcat);
+        if(!isNullOrUndefined(actionsChild[0].available)) {
+          actionsSort.push(this.setActionAvailable(JSON.parse(JSON.stringify(actionsChild[0]))));
+        }
+      }
     });
 
     actionsSort = this.setActionType([...this.utilities.sortingByLessDate(actionsSort, 'occurrenceTime')]);
     return actionsSort;
+  }
+
+  setActionAvailable(action: any): any {
+    action.id = Guid.create().toString();
+    action.actionTypeId = environment.type_values.disponible;
+    action.instructionTime = action.available;
+    action.instructionTimeChecked = true;
+    action.occurrenceTime = action.available;
+    action.occurrenceTimeChecked = true;
+    action.confirmationTime = action.available;
+    action.confirmationTimeChecked = true;
+    return action;
   }
 
   setActionType(actions) {
@@ -86,6 +116,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     if(actionsFilter.length > 0) {
       let actionsSort = this.utilities.sortingByLessDate([...actionsFilter], 'instructionTime');
       date = moment(actionsSort[0].instructionTime).format("MM/DD/YYYY HH:mm");
+      this.enableDate = false;
     }
     return date;
   }
@@ -105,16 +136,47 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     return description;
   }
 
+  openTooltip(description) {
+    this.descriptionFlow = '';
+    this.descriptionFlowAditional = '';
+
+    if (!isNullOrUndefined(description)) {
+      this.descriptionFlow = description.length > 40 ? description.slice(0, 40) : description;
+      this.descriptionFlowAditional = description.length > 40 ? description.slice(40, description.length) : '';
+    }
+  }
+
   onChangeDate(event) {
 
+  }
+
+  selectFlow(position) {
+    let indexFlowSelected = this.flows.findIndex(itemFlow => itemFlow.selected);
+    this.flows[position].selected = !this.flows[position].selected;
+    if(indexFlowSelected != -1 && indexFlowSelected != position)
+      this.flows[indexFlowSelected].selected = false;
   }
 
   onChangeDescription(event) {
 
   }
 
-  deleteAction(action) {
+  onChangeInstructionTime(event) {
+    
+  }
 
+  onChangeOccurrenceTime(event) {
+
+  }
+
+  onChangeConfirmationTime(event) {
+
+  }
+
+  deleteAction(action) {
+    let indexActionDelete = this.actionsEvent.findIndex(itemAction => itemAction.id == action.id);
+    this.actionsEvent.splice(indexActionDelete, 1);
+    this.actionsEvent = [...this.actionsEvent];
   }
 
   createManeuver() {
@@ -128,6 +190,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.descriptionMessage = '';
     this.dataEvent = undefined;
     this.actionsEvent = [];
+    this.enableDate = true;
   }
 
   closeModal() {

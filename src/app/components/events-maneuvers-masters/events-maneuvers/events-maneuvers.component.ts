@@ -274,7 +274,8 @@ export class EventsManeuversComponent implements OnInit {
   loadEnableDeafult() {
     let actionsTypicals = JSON.parse(JSON.stringify(environment.type_values.actionsTypical));
     this.actionsEvents = actionsTypicals.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
-    this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
+    this.actionsEvents.unshift(environment.type_values.actionShot);
+    // this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
 
   loadEventCategories() {
@@ -882,7 +883,7 @@ export class EventsManeuversComponent implements OnInit {
     action.id = Guid.create().toString();
     action.eventId = data.id;
     action.actionObjectId = guidId;
-    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.actionTypeId = index == 0 ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[9].id;
     action.isNew = true;
     action.modeEdition = true;
     return action;
