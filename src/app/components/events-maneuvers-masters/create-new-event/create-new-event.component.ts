@@ -201,7 +201,8 @@ export class CreateNewEventComponent implements OnInit {
     action.eventId = data.id;
     action.actionObjectId = guidId;
     action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
-    action.elementId = element.id; 
+    action.elementId = element.id;
+    action.elementName = element.name;
     action.elementTypeId = element.typeId; 
     action.elementCompanyName = element.companyName; 
     action.elementCompanyShortName = element.companyShortName; 

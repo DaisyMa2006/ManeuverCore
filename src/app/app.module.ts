@@ -147,6 +147,8 @@ import { CreateEventMasterEnsRegistryModalComponent } from './components/events-
 import { CreateNewEventComponent } from './components/events-maneuvers-masters/create-new-event/create-new-event.component';
 import { UnavailabilityAssociatedComponent } from './components/events-maneuvers-masters/create-event-master-unavailability-associated/unavailability-associated/unavailability-associated.component';
 import { SuspensionModalComponent } from './components/suspension-modal/suspension-modal.component';
+import { ManeuverInputModeComponent } from './components/events-maneuvers-masters/maneuver-input-mode/maneuver-input-mode.component';
+import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-masters/create-maneuver-automatic/create-maneuver-automatic.component';
 
 @NgModule({
   declarations: [
@@ -225,6 +227,8 @@ import { SuspensionModalComponent } from './components/suspension-modal/suspensi
     CreateNewEventComponent,
     UnavailabilityAssociatedComponent,
     SuspensionModalComponent,
+    ManeuverInputModeComponent,
+    CreateManeuverAutomaticComponent,
   ],
   entryComponents: [
     MessageComponent
