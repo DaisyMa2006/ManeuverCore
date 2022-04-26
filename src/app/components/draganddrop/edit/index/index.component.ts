@@ -217,6 +217,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   verificationAction = environment.verification_action;
   statusActionCompareStatus: string = environment.type_values.statusValidatedAction;
   checkedAllActions: boolean = false;
+  cloneListTypeAgents = [];
+  listTypeAgents = [];
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -309,6 +311,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.user = this.auth.user();//obtiene la información de loggin del usuario
   }
 
+  setAgentCss(){
+   return [{cssClass: 'agent-first', nameAgent: ''},
+      {cssClass: 'agent-second ', nameAgent: ''},
+      {cssClass: 'agent-third', nameAgent: ''},
+      {cssClass: 'agent-fourth', nameAgent: ''},
+      {cssClass: 'agent-fifth', nameAgent: ''}]
+  }
   getDependencies() {
     this.typeValuesService.getDependenciesMatrix(environment.type_values.elementDetailedCause)
       .then(data => {
@@ -338,10 +347,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       });
   }
 
-  validationTransitionAllActions() {
+  validationTransitionAllActions() {   
     if (this.actions.length > 0) {
+      this.cloneListTypeAgents = this.setAgentCss();
       this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
-      this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i); });
+      this.actions.forEach((action, i) => {
+        this.validateTransitions(action, action.index, i);
+        action["agentClass"] = this.getCssAgent(action.elementId);    
+      });
     }
   }
   //Valida roles, permisos y obtiene los permisos logeados
@@ -376,16 +389,19 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     })
   }
 
-  loadInitial(flow) {
-    this.actions = JSON.parse(JSON.stringify(flow.actions));
+  loadInitial(flow) {  
+    var actions = JSON.parse(JSON.stringify(flow.actions));
     this.getMatrixByCollectionIndexWithTargets()
     this.setTransitionWhenLoadActions()
     if (this.typePanel != "typicalsFlows") {
       this.signalRService.broadCastListener(`EditActions_${this.flowId}`, this.editModeListenerAction, this);
       this.signalRService.broadCastListener(`UnlockedActions`, this.searchLockedActions, this);
-      this.actions.forEach((action, i) => {
-        action.position = i.toString();
+      this.cloneListTypeAgents = this.setAgentCss();
+      actions.forEach((action, i) => {
+        action.position = i.toString();     
       })
+     
+      this.actions = actions;
       this.actions = this.disabledDragActions ? this.actions.map(item => { item.disabledAction = true; return item }) : this.actions;
     }
     setTimeout(() => {
@@ -394,6 +410,22 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.initialActions = JSON.parse(JSON.stringify(this.actions));
       this.originalActions.emit(this.initialActions);
     }, 100);
+  }
+
+  getCssAgent(elementId){
+    var element = this.elements.find(item => item.elementId == elementId);
+    var agent = element.company;
+    var indxListTypeAgent = this.cloneListTypeAgents.findIndex(p=>p.nameAgent == agent);
+    if(indxListTypeAgent == -1 ) {
+      var indxEmpty = this.cloneListTypeAgents.findIndex(p=>p.nameAgent == '');
+      if(indxEmpty == -1) {
+        this.cloneListTypeAgents = this.cloneListTypeAgents.concat(this.setAgentCss());
+        indxEmpty = this.cloneListTypeAgents.findIndex(p=>p.nameAgent == '');            
+      }
+      this.cloneListTypeAgents[indxEmpty].nameAgent = agent;
+      indxListTypeAgent = indxEmpty;
+    }
+    return this.cloneListTypeAgents[indxListTypeAgent].cssClass;
   }
 
   searchLockedActions(data: any) {
@@ -676,8 +708,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.actions[action.index].elementType = this.elements.find(item => item.elementId === elementSelected).elementType;
     }
     this.actions = this.typePanel == 'typicalsFlows' ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
+    this.cloneListTypeAgents = this.setAgentCss();
     this.actions.forEach((actionItem, index) => {
       actionItem.position = index.toString();
+      actionItem["agentClass"] = this.getCssAgent(actionItem.elementId);    
       $(`#withPriorAuthorization${actionItem.index}`).prop('checked', actionItem.withPriorAuthorization);
     });
     this.removeErrors();
@@ -1518,18 +1552,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   disableSortable() {
+    var actions = [...this.actions];
     if (this.templateStatusTypeId === environment.approved || this.templateStatusTypeId === environment.inaction || this.templateStatusTypeId === environment.requested) {
       this.blockComponent = true;
       if (!this.hasPermission(environment.permissions.MANEUVER_EDITAR)) {
-        this.actions = this.updateDragActions(this.isEditing, this.actions);
+        actions = this.updateDragActions(this.isEditing, actions);
         this.blockComponent = true;
       } else {
-        this.actions = this.updateDragActions(this.isEditing, this.actions);
+        actions = this.updateDragActions(this.isEditing, actions);
       }
     } else {
-      this.actions = this.updateDragActions(this.isEditing, this.actions);
+      actions = this.updateDragActions(this.isEditing, actions);
       this.blockComponent = false;
     }
+    this.actions = [...actions];
   }
 
   hideElements() {
