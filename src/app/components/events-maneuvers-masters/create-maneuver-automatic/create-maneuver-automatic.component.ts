@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { environment } from '@environments/environment';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
@@ -43,6 +43,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   eventCause = environment.eventCause;
   actionCE = environment.ce;
   actionC = environment.c;
+  errorTimes: string = '';
   height = {
     newFlow: 160
   };
@@ -62,7 +63,6 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   mapDataModal() {
     this.actionsEvent = this.setActionsModal(this.dataEvent.actionsTemporary);
-    console.log("actionsSort", this.actionsEvent);
     this.dateManeuver = this.actionsEvent.length > 0 ? this.setLessDateOfActions() : moment(new Date()).format("MM/DD/YYYY HH:mm");
     this.dateCreateManeuver.setValue(moment(this.dateManeuver).toDate());
     this.flows = this.dataEvent.flows.length > 0 ? this.dataEvent.flows.map(itemFlow => {itemFlow.selected = false; return itemFlow}) : [];
@@ -131,7 +131,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
         description = this.actionsEvent[0].elementName;
       }
     }else if(!isNullOrUndefined(this.dataEvent.description) && this.dataEvent.description != '') {
-      description = this.dataEvent.description.slice(0, 60);
+      description = this.dataEvent.description.slice(0, 50);
     }
     return description;
   }
@@ -147,7 +147,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   onChangeDate(event) {
-
+    this.dateManeuver = moment(event).format("MM/DD/YYYY HH:mm");
+    this.dateManeuverMessage = '';
   }
 
   selectFlow(position) {
@@ -158,19 +159,37 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   onChangeDescription(event) {
-
+    this.valueDescription = event.target.value;
+    this.descriptionMessage = '';
   }
 
-  onChangeInstructionTime(event) {
-    
+  onChangeInstructionTime(event, actionId) {
+    let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
+    this.actionsEvent[indexAction].instructionTime = moment(event).format("MM/DD/YYYY HH:mm");
   }
 
-  onChangeOccurrenceTime(event) {
-
+  onChangeOccurrenceTime(event, actionId) {
+    let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
+    this.actionsEvent[indexAction].occurrenceTime = moment(event).format("MM/DD/YYYY HH:mm");
+    if(this.actionsEvent[indexAction].withPriorAuthorization || this.actionsEvent[indexAction].causeOperationalId == this.eventCause || 
+      this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC ||
+      isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
+        this.actionsEvent[indexAction].instructionTime = this.actionsEvent[indexAction].occurrenceTime;
+    }
+    if(this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC) {
+      this.actionsEvent[indexAction].confirmationTime = this.actionsEvent[indexAction].occurrenceTime;
+    }
+    this.actionsEvent = [...this.actionsEvent];
   }
 
-  onChangeConfirmationTime(event) {
-
+  onChangeConfirmationTime(event, actionId) {
+    let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
+    this.actionsEvent[indexAction].confirmationTime = moment(event).format("MM/DD/YYYY HH:mm");
+    this.actionsEvent[indexAction].instructionTime = isNullOrUndefined(this.actionsEvent[indexAction].instructionTime) ? 
+      this.actionsEvent[indexAction].confirmationTime : this.actionsEvent[indexAction].instructionTime;
+    this.actionsEvent[indexAction].occurrenceTime = isNullOrUndefined(this.actionsEvent[indexAction].occurrenceTime) ? 
+      this.actionsEvent[indexAction].confirmationTime : this.actionsEvent[indexAction].occurrenceTime;
+    this.actionsEvent = [...this.actionsEvent];
   }
 
   deleteAction(action) {

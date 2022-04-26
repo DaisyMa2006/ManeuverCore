@@ -12,7 +12,7 @@
                         <label class="title">Fecha / Hora <span class="sio-required">*</span></label>
                         <datetime #dateCreateManeuver (valueChange)="onChangeDate($event)" [enabled]="enableDate">
                         </datetime>
-                        <span class="m-1 sio-message-error" *ngIf="startDateMessage != ''">{{ startDateMessage }}</span>
+                        <span class="m-1 sio-message-error" *ngIf="dateManeuverMessage != ''">{{ dateManeuverMessage }}</span>
                     </div>
                     <div class="col-md-8">
                         <label class="title">Maniobra</label>
@@ -44,9 +44,8 @@
                         <label class="title">Descripción <span class="sio-required">*</span></label>
                         <textarea id="recommendation" placeholder="Ingrese descripción." [value]="valueDescription"
                             (change)="onChangeDescription($event)"
-                            class="mb-2 form-control form-control-sm sio-textarea" rows="2" maxlength="60"></textarea>
-                        <span class="m-1 sio-message-error" *ngIf="descriptionMessage != ''">{{ descriptionMessage
-                            }}</span>
+                            class="mb-2 form-control form-control-sm sio-textarea" rows="2" maxlength="50"></textarea>
+                        <span class="m-1 sio-message-error" *ngIf="descriptionMessage != ''">{{ descriptionMessage }}</span>
                     </div>
                 </div>
                 <div class="row m-0">
@@ -60,7 +59,7 @@
                                 <e-column field='elementName' headerText='Elemento' width='100'></e-column>
                                 <e-column field='instructionTime' headerText='Inst.' width='35'>
                                     <ng-template #template let-data>
-                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event)"
+                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, data.id)"
                                             [date]="data.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true"
                                             *ngIf="!data.withPriorAuthorization && data.causeOperationalId != eventCause && data.actionType.typeId != actionCE && data.actionType.typeId != actionC">
                                         </datetimekendo>
@@ -68,14 +67,14 @@
                                 </e-column>
                                 <e-column field='occurrenceTime' headerText='Ocurr.' width='35'>
                                     <ng-template #template let-data>
-                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOccurrenceTime($event)"
+                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOccurrenceTime($event, data.id)"
                                             [date]="data.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="true">
                                         </datetimekendo>
                                     </ng-template>
                                 </e-column>
                                 <e-column field='confirmationTime' headerText='Conf.' width='35'>
                                     <ng-template #template let-data>
-                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event)"
+                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, data.id)"
                                             [date]="data.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="true"
                                             *ngIf="data.actionType.typeId != actionCE && data.actionType.typeId != actionC">
                                         </datetimekendo>
