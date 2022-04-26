@@ -10,6 +10,7 @@ export class ActionsModel extends Deserializable {
     id: string;
     espId: string;
     espName: string;
+    agentClass: string;
     whithConfirmationTime: boolean;
     withInstructionTime: boolean;
     withOccurrencesTime: boolean;
