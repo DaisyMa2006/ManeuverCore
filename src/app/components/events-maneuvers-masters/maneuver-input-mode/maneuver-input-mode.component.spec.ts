@@ -22,4 +22,22 @@ describe('ManeuverInputModeComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should show modal', () => {
+    component.modalManeuverInputMode = jasmine.createSpyObj('modalManeuverInputMode', ['show']);
+    component.showModal({});
+    expect(component.modalManeuverInputMode.show).toHaveBeenCalled();
+  });
+
+  it('should emit the input mode', () => {
+    spyOn(component.maneuverInputMode, 'emit');
+    component.entryMode(true);
+    expect(component.maneuverInputMode.emit).toHaveBeenCalled();
+  });
+
+  it('should close modal', () => {
+    component.modalManeuverInputMode = jasmine.createSpyObj('modalManeuverInputMode', ['hide']);
+    component.closeModal();
+    expect(component.modalManeuverInputMode.hide).toHaveBeenCalled();
+  });
 });
