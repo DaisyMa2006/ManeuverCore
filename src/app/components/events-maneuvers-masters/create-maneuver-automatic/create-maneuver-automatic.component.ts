@@ -1,8 +1,13 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, NgZone, OnInit, ViewChild } from '@angular/core';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { environment } from '@environments/environment';
+import { ActionsModel } from '@models/Actions.model';
+import { FlowModel } from '@models/Flow.model';
+import { FlowService } from '@services/sio/flow.service';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import sioAlertMessage from '@utils/template/sioAlertMessage';
 import { Guid } from 'guid-typescript';
 import * as moment from 'moment';
 import Utilities from 'src/app/utils/utilities';
@@ -14,6 +19,7 @@ import { isNullOrUndefined } from 'util';
   styleUrls: ['./create-maneuver-automatic.component.scss']
 })
 export class CreateManeuverAutomaticComponent implements OnInit {
+  @Input() validated;
 
   /**Define propiedades en modal */
   @ViewChild('modalManeuverAutomatic', { static: false }) public modalManeuverAutomatic: DialogComponent;
@@ -40,15 +46,21 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   enableDate: boolean = true;
   descriptionFlow: string;
   descriptionFlowAditional: string;
-  eventCause = environment.eventCause;
+  eventCause = environment.event;
   actionCE = environment.ce;
   actionC = environment.c;
   errorTimes: string = '';
   height = {
     newFlow: 160
   };
+  sioAlert: any;
 
-  constructor() { }
+  constructor(
+    private flowService: FlowService,
+    private ngZone: NgZone,
+    private sioAlertService: SioAlertService,) { 
+      this.sioAlert = new sioAlertMessage(sioAlertService);
+    }
 
   ngOnInit(): void {
   }
@@ -74,6 +86,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     actionsFather.forEach(actionsChild => {
       if(!actionsChild[0].isNew) {
         let actionsToConcat = actionsChild.map(itemActionToConcat => {
+          itemActionToConcat.causeOperationalId = environment.cndInstruction;
           if(itemActionToConcat.actionTypeId == environment.type_values.actionShot.id) {
             itemActionToConcat.actionTypeId = environment.type_values.actionsTypical[0].id;
             itemActionToConcat.causeOperationalId = this.eventCause;
@@ -166,6 +179,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   onChangeInstructionTime(event, actionId) {
     let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
     this.actionsEvent[indexAction].instructionTime = moment(event).format("MM/DD/YYYY HH:mm");
+    this.errorTimes = '';
   }
 
   onChangeOccurrenceTime(event, actionId) {
@@ -180,6 +194,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       this.actionsEvent[indexAction].confirmationTime = this.actionsEvent[indexAction].occurrenceTime;
     }
     this.actionsEvent = [...this.actionsEvent];
+    this.errorTimes = '';
   }
 
   onChangeConfirmationTime(event, actionId) {
@@ -190,6 +205,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.actionsEvent[indexAction].occurrenceTime = isNullOrUndefined(this.actionsEvent[indexAction].occurrenceTime) ? 
       this.actionsEvent[indexAction].confirmationTime : this.actionsEvent[indexAction].occurrenceTime;
     this.actionsEvent = [...this.actionsEvent];
+    this.errorTimes = '';
   }
 
   deleteAction(action) {
@@ -198,8 +214,67 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.actionsEvent = [...this.actionsEvent];
   }
 
-  createManeuver() {
+  validateForm() {
+    if(this.actionsEvent.length > 0) {
+      for(let i = 0; i < this.actionsEvent.length; i++) {
+        if(moment(this.actionsEvent[i].instructionTime).isAfter(this.actionsEvent[i].occurrenceTime)) {
+          this.errorTimes = 'La hora de ocurrencia de la acción ' + i + ' debe ser mayor o igual que la de instrucción.';
+          break;
+        }else if(moment(this.actionsEvent[i].occurrenceTime).isAfter(this.actionsEvent[i].confirmationTime)) {
+          this.errorTimes = 'La hora de confirmación de la acción ' + i + ' debe ser mayor o igual que la de ocurrencia o de instrucción.';
+          break;
+        }
+      }
+    }
+    return this.errorTimes == '';
+  }
 
+  createManeuver() {
+    if(this.validateForm()) {
+      let flow = this.setModelFlow();
+      this.flowService.saveFlow(flow, this.validated.USUARIO_CND)
+      .then((flow) => {
+        this.ngZone.run(() => {
+          window.open('/maniobras/event/' + flow.id);
+        });
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    }
+  }
+
+  setActionsToCreate() {
+    let actionsModel = []
+    this.actionsEvent.forEach(itemAction => {
+      let action = {...itemAction};
+      action.id = Guid.create().toString();
+      action.flowId = 'Definir como crear acciones y flujo';
+      action.originPanelId = environment.actionOriginPanelIdEvents;
+      action.scheduledStartDate = action.instructionTime;
+      action.statusTypeId = !isNullOrUndefined(action.confirmationTime) ? environment.type_values.statusEjecutadaAction : 
+        !isNullOrUndefined(action.instructionTime) || !isNullOrUndefined(action.occurrenceTime) ? environment.type_values.statusEnEjecucionAction : environment.type_values.statusApprovedAction;
+      action.verificationNote = action.causeOperationalId == this.eventCause ? action.description : null;
+    });
+    return actionsModel;
+  }
+
+  setModelFlow() {
+    let flow = new FlowModel();
+    flow.actions = this.setActionsToCreate();
+    flow.consignmentId = this.dataEvent.consecutive;
+    flow.startDate = this.dateManeuver;
+    flow.endDate = moment(flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss') //TODO: Revisar esta fecha cuando adrian nos responda
+    flow.eventId = this.dataEvent.id;
+    flow.flowTypeId = environment.FlowType.programada;
+    flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created; //TODO: Revisar estado en HU;
+    flow.userEditing = '';
+    // flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
+    flow.realStartDate = null;
+    flow.realEndDate = null;
+    flow.description = this.valueDescription;
+    flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
+    return flow
   }
 
   clearFields() {
@@ -207,6 +282,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.dateManeuverMessage = '';
     this.valueDescription = '';
     this.descriptionMessage = '';
+    this.errorTimes = '';
     this.dataEvent = undefined;
     this.actionsEvent = [];
     this.enableDate = true;

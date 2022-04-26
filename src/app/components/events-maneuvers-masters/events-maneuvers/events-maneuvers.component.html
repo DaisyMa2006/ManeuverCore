@@ -356,4 +356,4 @@
     (modalClosed)="onModalClosed($event)"></create-event-modal>
 <create-new-event #newEventModal [allElements]="elementsEvents" [statusEvent]="statusEvent"></create-new-event>
 <maneuver-input-mode #maneuverModeInput (maneuverInputMode)="entryMode($event)"></maneuver-input-mode>
-<create-maneuver-automatic #maneuverAutomatic></create-maneuver-automatic>
+<create-maneuver-automatic #maneuverAutomatic [validated]="validated"></create-maneuver-automatic>
