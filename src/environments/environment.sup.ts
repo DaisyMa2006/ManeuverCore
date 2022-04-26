@@ -157,6 +157,12 @@ export const environment = {
         description: "Verificación"
       }
     ],
+    actionShot: {
+      id: "87e90e50-a912-4e3d-967d-001b3cf5f9fe",
+      typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+      value: "Disparo",
+      description: "Disparo"
+    },
     matrixTypeActions: [{
       name: 'Acciones Cambio Estado',
       shortName: 'Estado',
