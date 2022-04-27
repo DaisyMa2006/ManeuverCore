@@ -20,6 +20,7 @@ import { isNullOrUndefined } from 'util';
 })
 export class CreateManeuverAutomaticComponent implements OnInit {
   @Input() validated;
+  @Input() user;
 
   /**Define propiedades en modal */
   @ViewChild('modalManeuverAutomatic', { static: false }) public modalManeuverAutomatic: DialogComponent;
@@ -214,6 +215,23 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.actionsEvent = [...this.actionsEvent];
   }
 
+  createManeuver() {
+    if(this.validateForm()) {
+      this.validateTransitions()
+        .then(() => {
+          let flow = this.setModelFlow();
+          console.log("flow", flow);
+          // this.flowService.saveFlow(flow, this.validated.USUARIO_CND)
+          // .then((flow) => {
+            
+          // })
+          // .catch((error) => {
+          //   this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          // });
+        });
+    }
+  }
+
   validateForm() {
     if(this.actionsEvent.length > 0) {
       for(let i = 0; i < this.actionsEvent.length; i++) {
@@ -229,52 +247,73 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     return this.errorTimes == '';
   }
 
-  createManeuver() {
-    if(this.validateForm()) {
-      let flow = this.setModelFlow();
-      this.flowService.saveFlow(flow, this.validated.USUARIO_CND)
-      .then((flow) => {
-        this.ngZone.run(() => {
-          window.open('/maniobras/event/' + flow.id);
-        });
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    }
-  }
-
-  setActionsToCreate() {
-    let actionsModel = []
-    this.actionsEvent.forEach(itemAction => {
-      let action = {...itemAction};
-      action.id = Guid.create().toString();
-      action.flowId = 'Definir como crear acciones y flujo';
-      action.originPanelId = environment.actionOriginPanelIdEvents;
-      action.scheduledStartDate = action.instructionTime;
-      action.statusTypeId = !isNullOrUndefined(action.confirmationTime) ? environment.type_values.statusEjecutadaAction : 
-        !isNullOrUndefined(action.instructionTime) || !isNullOrUndefined(action.occurrenceTime) ? environment.type_values.statusEnEjecucionAction : environment.type_values.statusApprovedAction;
-      action.verificationNote = action.causeOperationalId == this.eventCause ? action.description : null;
+  validateTransitions() {
+    return new Promise((resolve) => {
+      resolve(true);
     });
-    return actionsModel;
   }
 
   setModelFlow() {
     let flow = new FlowModel();
-    flow.actions = this.setActionsToCreate();
+    flow.actions = this.actionsEvent.length > 0 ? this.setActionsToCreate() : [];
     flow.consignmentId = this.dataEvent.consecutive;
     flow.startDate = this.dateManeuver;
-    flow.endDate = moment(flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss') //TODO: Revisar esta fecha cuando adrian nos responda
+    flow.endDate = this.actionsEvent.length > 0 ? this.setEndDateFlow() : moment(flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     flow.eventId = this.dataEvent.id;
     flow.flowTypeId = environment.FlowType.programada;
-    flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created; //TODO: Revisar estado en HU;
-    flow.userEditing = '';
-    // flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
-    flow.realStartDate = null;
-    flow.realEndDate = null;
+    flow.statusTypeId = this.setStatusFlow();
+    flow.userEditing = flow.statusTypeId == environment.approved ? this.user['name'] : '';
+    flow.realStartDate = flow.statusTypeId == environment.inaction ? this.setLessDateOfActions() : null;
+    flow.realEndDate = flow.statusTypeId == environment.finished ? flow.endDate : null;
     flow.description = this.valueDescription;
     flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     return flow
+  }
+
+  setActionsToCreate() {
+    this.actionsEvent.forEach(action => {
+      action.id = Guid.create().toString();
+      action.originPanelId = environment.actionOriginPanelIdEvents;
+      action.scheduledStartDate = !isNullOrUndefined(action.instructionTime) ? action.instructionTime : this.dateManeuver;
+      action.statusTypeId = !isNullOrUndefined(action.confirmationTime) ? environment.type_values.statusEjecutadaAction : 
+        !isNullOrUndefined(action.instructionTime) || !isNullOrUndefined(action.occurrenceTime) ? environment.type_values.statusEnEjecucionAction : environment.type_values.statusApprovedAction;
+      action.verificationNote = action.causeOperationalId == this.eventCause ? action.description : null;
+      action.description = null;
+    });
+    return this.actionsEvent;
+  }
+
+  setEndDateFlow() {
+    let dateMajor = '';
+    this.actionsEvent.forEach((itemAction,i) => {
+      if(i == 0) {
+        dateMajor = !isNullOrUndefined(itemAction.confirmationTime) ? itemAction.confirmationTime : 
+          !isNullOrUndefined(itemAction.occurrenceTime) ? itemAction.occurrenceTime : 
+          !isNullOrUndefined(itemAction.instructionTime) ? itemAction.instructionTime : itemAction.scheduledStartDate;
+      }else {
+        dateMajor = moment(dateMajor).isBefore(itemAction.confirmationTime) ? itemAction.confirmationTime :
+          moment(dateMajor).isBefore(itemAction.occurrenceTime) ? itemAction.occurrenceTime :
+          moment(dateMajor).isBefore(itemAction.instructionTime) ? itemAction.instructionTime :
+          moment(dateMajor).isBefore(itemAction.scheduledStartDate) ? itemAction.scheduledStartDate : dateMajor;
+      }
+    });
+    return moment(dateMajor).format("MM/DD/YYYY HH:mm");
+  }
+
+  setStatusFlow() {
+    let status = environment.approved;
+    let contActions = 0;
+    for(let i = 0; i < this.actionsEvent.length; i++) {
+      if(!isNullOrUndefined(this.actionsEvent[i].confirmationTime)) {
+        contActions++
+      }else if(!isNullOrUndefined(this.actionsEvent[i].instructionTime) || !isNullOrUndefined(this.actionsEvent[i].occurrenceTime)) {
+        status = environment.inaction;
+        break;
+      }
+    }
+
+    status = contActions == this.actionsEvent.length ? environment.finished : status;
+    return status;
   }
 
   clearFields() {
