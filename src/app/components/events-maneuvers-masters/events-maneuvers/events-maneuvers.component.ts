@@ -1288,6 +1288,7 @@ export class EventsManeuversComponent implements OnInit {
   entryMode(entryMode) {
     if(entryMode.mode) {
       this.maneuverModeInput.closeModal();
+      this.maneuverAutomatic.user = this.user;
       this.maneuverAutomatic.showModal(entryMode.dataEvent);
     }else {
       this.saveManeuver(entryMode.dataEvent)

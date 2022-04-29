@@ -88,6 +88,7 @@
                                 </e-column>
                             </e-columns>
                         </ejs-grid>
+                        <span class="m-1 sio-message-error" *ngIf="errorTimes != ''">{{ errorTimes }}</span>
                     </div>
                 </div>
             </div>
@@ -95,7 +96,7 @@
         <ng-template #footerTemplate>
             <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
                 data-dismiss="modal">Cancelar</button>
-            <button type="button" (click)="createManeuver()" class="btn sio-btn-primary m-1">Guardar</button>
+            <button type="button" (click)="createOrEditManeuver()" class="btn sio-btn-primary m-1">Guardar</button>
         </ng-template>
     </ejs-dialog>
 </div>
