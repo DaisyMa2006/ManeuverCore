@@ -14,7 +14,7 @@
         [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', 
         (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || (validated.MANEUVER_EDITAR_ACCION_AGENTE && isCreatedStatus && action.validationCompany && typePanel !='typicalsFlows')) || (typePanel =='typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) ? '' : 'disable-div')]">
         <combobox #transitions [data]="action.transitions" [text]="'Seleccione acción'" *ngIf="activateComboAction"
-            (closeEvent)='activateComboActions()' [defaultValue]="action.actionTypeId"
+            (closeEvent)='activateComboActions()' [defaultValue]="defaultValueAction"
             (valueChange)="valueChangeTransition($event)" [value]="'id'" [description]="'value'" [enableClear]="false">
         </combobox>
         <div *ngIf="!activateComboAction" class="divSpanElementActions">
