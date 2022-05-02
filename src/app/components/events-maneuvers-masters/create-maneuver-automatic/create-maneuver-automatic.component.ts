@@ -1,7 +1,6 @@
 import { Component, Input, NgZone, OnInit, ViewChild } from '@angular/core';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { environment } from '@environments/environment';
-import { ActionsModel } from '@models/Actions.model';
 import { FlowModel } from '@models/Flow.model';
 import { FlowService } from '@services/sio/flow.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
@@ -309,6 +308,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.flowSelected.actions = this.mergeActionsWithFlow(this.flowSelected.actions);
     this.flowSelected.statusTypeId = this.setStatusFlow(this.flowSelected.actions);
     this.flowSelected.userEditing = this.flowSelected.statusTypeId == environment.approved ? this.user['name'] : '';
+    this.flowSelected.startDate = this.flowSelected.statusTypeId == environment.inaction || this.flowSelected.statusTypeId == environment.finished ? this.flowSelected.actions[0].scheduledStartDate : this.flowSelected.startDate;
+    this.flowSelected.endDate = this.flowSelected.statusTypeId == environment.inaction || this.flowSelected.statusTypeId == environment.finished ? this.flowSelected.actions[this.flowSelected.actions.length - 1].scheduledStartDate : this.flowSelected.endDate;
     this.flowSelected.realStartDate = this.flowSelected.statusTypeId == environment.inaction || this.flowSelected.statusTypeId == environment.finished ? this.setLessDateOfActions() : null;
     this.flowSelected.realEndDate = this.flowSelected.statusTypeId == environment.finished ? this.setEndDateFlow(this.flowSelected.actions) : null;
   }
@@ -376,9 +377,9 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   createFlow(flow) {
     this.flowService.saveFlow(flow, this.validated.USUARIO_CND)
-      .then((flow) => {
+      .then((flowSave) => {
         this.loadingScreenService.stopLoading();
-        this.userMessages("La maniobra fue creada exitosamente.", "success", "", "text", '/maniobras/event/' + flow.id)
+        this.userMessages("La maniobra fue creada exitosamente.", "success", "", "text", '/maniobras/event/' + flowSave.id)
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
