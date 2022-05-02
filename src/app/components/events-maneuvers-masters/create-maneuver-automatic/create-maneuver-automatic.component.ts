@@ -361,15 +361,16 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     let status = environment.approved;
     let contActions = 0;
     for(let i = 0; i < actions.length; i++) {
-      if(!isNullOrUndefined(this.actionsEvent[i].confirmationTime)) {
+      if(!isNullOrUndefined(actions[i].confirmationTime)) {
         contActions++
-      }else if(!isNullOrUndefined(this.actionsEvent[i].instructionTime) || !isNullOrUndefined(this.actionsEvent[i].occurrenceTime)) {
+        status = environment.inaction;
+      }else if(!isNullOrUndefined(actions[i].instructionTime) || !isNullOrUndefined(actions[i].occurrenceTime)) {
         status = environment.inaction;
         break;
       }
     }
 
-    status = contActions == this.actionsEvent.length ? environment.finished : status;
+    status = contActions == actions.length ? environment.finished : status;
     return status;
   }
 
