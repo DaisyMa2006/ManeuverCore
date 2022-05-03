@@ -256,7 +256,6 @@ export class CreateManeuverAutomaticComponent implements OnInit {
         .then(() => {
           if(isNullOrUndefined(this.flowSelected)) {
             let flow = this.setModelFlow();
-            console.log("flow", flow);
             this.createFlow(flow);
           }else {
             this.setModelFlowSelected();

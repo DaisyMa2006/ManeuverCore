@@ -695,7 +695,7 @@ describe('DraggableEditComponent', () => {
 
   it('Should test disabledSortable actions null', () => {
     component['templateStatusTypeId'] = '8ffeeb36-49d5-4345-8240-bfa85c70fc78';
-    component.actions = null;
+    component.actions = [];
     component.isEditing = true;
     component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return false}
@@ -715,7 +715,7 @@ describe('DraggableEditComponent', () => {
 
   it('Should test disabledSortable actions null', () => {
     component['templateStatusTypeId'] = '8ffeeb36-49d5-4345-8240-bfa85c70fc78';
-    component.actions = null;
+    component.actions = [];
     component.isEditing = true;
     component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return true}
@@ -735,7 +735,7 @@ describe('DraggableEditComponent', () => {
 
   it('Should test disabledSortable disabledDragActions true actions null', () => {
     component['templateStatusTypeId'] = null;
-    component.actions = null;
+    component.actions = [];
     component.isEditing = true;
     component.flow = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
     component.hasPermission = () => {return true}
@@ -1040,7 +1040,9 @@ describe('DraggableEditComponent', () => {
   })
 
   it('Should test validationTransitionAllActions', () => {
+    component.elements = elementsMock.loadElements();
     component.actions = actionsMock.slice();
+    component.actions = component.actions.map(itemAction => {itemAction.elementId = component.elements[0].id; return itemAction;});
     spyOn(component['createUtils'],'removeAllErrorsTransitions').and.returnValue(actionsMock);
     spyOn(component,'validateTransitions');
     component.validationTransitionAllActions();
@@ -1195,9 +1197,9 @@ describe('DraggableEditComponent', () => {
 
   it('Should test validateCompanyInit', () => {
     component.actions = actionsMock.slice();
-    component.elements = [{id:"Beq0801", companyId:'company'}];
+    component.elements = [{id:"Beq0376", companyId:'company'}];
     component.user = {companies:[{companiaID:'company'}]}
-    component.validateCompanyInit(0);
+    component.validateCompanyInit(1);
     expect(component.actions[0].validationCompany).toBeFalsy();
   })
 
@@ -1231,6 +1233,7 @@ describe('DraggableEditComponent', () => {
     component.actionsByGroupAction = [{typeId:'type', actions:actionsLockedMock.slice()}];
     component.indexAction = 0;
     component.getPlantCEN = () => { return ''};
+    component.getCssAgent = () => {return {cssClass: 'agent-first', nameAgent: ''}}
     component.createAction('type', 'actionTypeId', 'consignmentId',undefined);
     expect(component.changeActions.emit).toHaveBeenCalled();
   })
@@ -1250,6 +1253,7 @@ describe('DraggableEditComponent', () => {
     component.actionsByGroupAction = [{typeId:'type', actions:actionsLockedMock.slice()}];
     component.indexAction = 0;
     component.getPlantCEN = () => { return ''};
+    component.getCssAgent = () => {return {cssClass: 'agent-first', nameAgent: ''}}
     component.createAction('type', 'actionTypeId', 'consignmentId',undefined);
     expect(component.changeActions.emit).toHaveBeenCalled();
   })
@@ -1273,6 +1277,7 @@ describe('DraggableEditComponent', () => {
     component.indexAction = null;
     component.validateCompanyInit = () => {};
     component.getPlantCEN = () => { return ''};
+    component.getCssAgent = () => {return {cssClass: 'agent-first', nameAgent: ''}}
     component.createAction('type', 'actionTypeId', 'consignmentId','Beq0801');
     expect(component.validateTransitionsNewActions).toHaveBeenCalled();
   })
