@@ -63,7 +63,7 @@ export class WindowNewEvent implements OnInit {
   messageError: string;
   filter: string = '';
   optionOne: boolean = true;
-  actionsTemporary: any[];
+  actionsTemporary: any[] = [];
 //
 validated: any;
 user: any;
@@ -102,9 +102,15 @@ eventData: any [] = [];
   ngOnInit(): void {
     this.getAllElements();
     this.getStatusEvent();
+    this.loadEnableDeafult();
     this.definedValuesForDefault();
     this.user = this.auth.user();
     this.validated = this.auth.objectPermissions();
+  }
+
+  loadEnableDeafult() {
+    this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
+    this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
 
   getStatusEvent() {
@@ -219,34 +225,35 @@ eventData: any [] = [];
   }
 
   saveEvent(event) {
-    this.actionsTemporary = [];
     this.viewElementForEvent();
     this.loadingScreenService.startLoading();
       this.eventManerversControllerService.createEvent(event).then(data => {
-        let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
-        if(elements.length > 0){
-          elements.forEach(element => { this.addNewActionsInEventCreated(data,element); });
-          this.actionsTemporary.forEach((action, index) =>{
-            this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
-              if (resp) {
-                if(this.actionsTemporary.length == (index +1)){
-                  this.loadingScreenService.stopLoading();
-                  this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
-                }
-              }
-            },
-              error => {
-                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-                this.loadingScreenService.stopLoading();
-              })
-          });
-          this.clearForm();
-        }
+      this.actionsTemporary.forEach((action, index) =>{
+        this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
+          if (resp) {
+            if(this.actionsTemporary.length == (index +1)){
+              this.loadingScreenService.stopLoading();
+              this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+            }
+          }
+        },
+          error => {
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            this.loadingScreenService.stopLoading();
+          })
+      });
       })
       .catch(error => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         this.loadingScreenService.stopLoading();
       });
+  }
+
+  insertActionsFromEvent(){
+    let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
+    if(elements.length > 0){
+      elements.forEach(element => { this.addNewActionsInEventCreated(this.event,element); });
+    }
   }
   //Agrega acciones temporales desde creación de eventos
   addNewActionsInEventCreated(data, element) {
@@ -263,7 +270,9 @@ eventData: any [] = [];
     action.elementId = element.id; 
     action.elementTypeId = element.typeId; 
     action.elementCompanyName = element.companyName; 
-    action.elementCompanyShortName = element.companyShortName; 
+    action.elementCompanyShortName = element.companyShortName;
+    action.isNew = true; 
+    action.modeEdition = true;
     return action;
   }
   //Limpia formulario de eventos
@@ -298,13 +307,13 @@ eventData: any [] = [];
   }
 
   //Agrega acciones en evento seleccionado
-  clickedAdd(data) {
-    this.addNewActionsInEventSelected(data);
+  clickedAdd() {
+    this.addNewActionsInEventSelected(this.event);
   }
-
+  //Agrega una accion temporal
   addNewActionsInEventSelected(data) {
     let guidId = Guid.create().toString();
-    data.actionsTemporary.push([this.setModelActionsTemporary(data,guidId,0), this.setModelActionsTemporary(data,guidId,1)]);
+    this.actionsTemporary.push([this.setModelActionsTemporary(data,guidId,0), this.setModelActionsTemporary(data,guidId,1)]);
   }
   //setera informacion en modelo de acciones para evento especifico
   setModelActionsTemporary(data,guidId,index){
@@ -648,9 +657,9 @@ eventData: any [] = [];
     this.loadingScreenService.startLoading();
     let idActionNextListElement = null;
     if (data.length > 1) {
-      const indexNextListElement = data.findIndex(at => at[0].actionObjectId == id);
+      const indexNextListElement = data.findIndex(at => at.actionObjectId == id);
       if ((indexNextListElement + 1) < data.length)
-        idActionNextListElement = isNullOrUndefined(data[indexNextListElement + 1][0].elementId) ? data[indexNextListElement + 1][0].actionObjectId : null;
+        idActionNextListElement = isNullOrUndefined(data[indexNextListElement + 1].elementId) ? data[indexNextListElement + 1].actionObjectId : null;
     }
     if (isNullOrUndefined(this.searchElements) || this.searchElements == '') {
       this.$listElements.forEach((e) => {
