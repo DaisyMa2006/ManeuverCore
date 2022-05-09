@@ -1,0 +1,690 @@
+import { Component, Input, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { EventsService } from '@services/sio/events.service';
+import { LoadingScreenService } from '@services/sio/loading-screen.service';
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import utils from '@utils/utils';
+import Utilities from 'src/app/utils/utilities';
+import { isNullOrUndefined } from '@syncfusion/ej2-base';
+import { EventsModel } from '@models/events.model';
+import * as moment from 'moment';
+import { MultiSelectComponent, CheckBoxSelectionService} from '@syncfusion/ej2-angular-dropdowns';
+import { environment } from '@environments/environment';
+import { RadioButtonComponent } from '@syncfusion/ej2-angular-buttons';
+import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
+import { Guid } from 'guid-typescript';
+import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
+import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
+import sioAlertMessage from '@utils/template/sioAlertMessage';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
+import { TypeValuesService } from '@services/sio/type-values.service';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { SioAlertModel } from '@shared/model/sio-alert.model';
+import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
+import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
+import { AuthenticationService } from '@auth/authentication.service';
+
+
+@Component({
+  selector: 'window-new-event',
+  templateUrl: './window-new-event.component.html',
+  styleUrls: ['./window-new-event.component.scss'],
+  providers: [CheckBoxSelectionService],
+})
+export class WindowNewEvent implements OnInit {
+  allElements: Array<any> = [];
+  statusEvent: Array<any> = [];
+	/**Modal TS*/
+  @ViewChild('newEventModal') public $newEventModal: DialogComponent;
+  public widthModalCopyConsigment = '55%';
+  public animationSettingsCopyConsigments = { effect: 'None' };
+  public showCloseIconCopyConsigment = true;
+  public position: object = { X: 'center', Y: 'top' };
+  public isModalCopyConsigment: boolean = true;
+  public titleModal = 'Nuevo Evento';
+  /**Configuration of multiselect */
+  @ViewChild('checkbox') public checkbox: MultiSelectComponent;
+  public fields: Object = { text: 'name', value: 'id' };
+  public elementsSelected = new Array<string>();
+  /**Globals */
+  @ViewChild('radioButtonOne') public radioButtonOne: RadioButtonComponent;
+  @ViewChild('radioButtonTwo') public radioButtonTwo: RadioButtonComponent;
+  @ViewChild('textbox') public textbox: TextBoxComponent;
+  private sioAlert: any
+  utils = new utils();
+  utilities = new Utilities();
+  eventsTypes = environment.typesNewEvent;
+  event: EventsModel = new EventsModel();
+  searchElementsEvent: any;
+  searchElements: any;
+  listFilteredElementsEvent: any[];
+  listFilteredElements: any[];
+  elementsFind: any[];
+  elementsForEvent: any[];
+  messageError: string;
+  filter: string = '';
+  optionOne: boolean = true;
+  actionsTemporary: any[];
+//
+validated: any;
+user: any;
+message: string;
+actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
+edition: boolean = false;
+changeErrorTime: boolean = false;
+saveActionsDefault: boolean = false;
+eventData: any [] = [];
+  /**
+   * Viewchilds de componentes fecha 
+   */
+   @ViewChild('instruction') public $instruction: DatetimeKendoComponent;
+   @ViewChild('occurence') public $occurence: DatetimeKendoComponent;
+   @ViewChild('confirmation') public $confirmation: DatetimeKendoComponent;
+   @ViewChild('instructionTwo') public $instructionTwo: DatetimeKendoComponent;
+   @ViewChild('occurenceTwo') public $occurenceTwo: DatetimeKendoComponent;
+   @ViewChild('confirmationTwo') public $confirmationTwo: DatetimeKendoComponent;
+  /**
+   * Define formulario de acciones en eventos
+   */
+   @ViewChildren('listElements') public $listElements: QueryList<DropdownlistComponent>;
+   @ViewChild('listActionsOne') public $listActionsOne: DropdownlistComponent;
+   @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
+
+  constructor(private loadingScreenService: LoadingScreenService,
+              private elementControllerService: ElementControllerService,
+              private sioAlertService: SioAlertService,
+              private typeValuesService: TypeValuesService,
+              private auth: AuthenticationService,
+              private eventManerversControllerService: EventsService,
+              private actionsTemporaryService: ActionsTemporaryService) {
+                this.sioAlert = new sioAlertMessage(sioAlertService);
+              }
+
+  ngOnInit(): void {
+    this.getAllElements();
+    this.getStatusEvent();
+    this.definedValuesForDefault();
+    this.user = this.auth.user();
+    this.validated = this.auth.objectPermissions();
+  }
+
+  getStatusEvent() {
+    this.typeValuesService.getbytype(environment.type_values.statusEvent).
+      then((data) => {
+        data.forEach(itemStatus => {
+          if(itemStatus.id == environment.statusForEventMaster.created && itemStatus.id != environment.statusForEventMaster.validated) 
+            this.statusEvent.push(itemStatus);
+        });
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+    /**
+   * Carga de todos lo elementos en indexDB
+   */
+     getAllElements() {
+      this.elementControllerService.index()
+        .then((data) => {
+          data[0].forEach(function (element) {
+            if (element.substations == null) 
+              element.substations = '';
+          });
+          this.allElements = data[0];
+        })
+        .catch((error) => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+    }
+
+  definedValuesForDefault() {
+    this.event.id = Guid.create().toString();
+    this.event.date = moment().format('MM/DD/YYYY HH:mm');
+    this.event.statusTypeId = environment.statusEventInCreated;
+    this.event.eventTypeId = this.eventsTypes[0].id;
+    this.event.actionsTemporary = [];
+  }
+
+  validateForm(){
+    if (isNullOrUndefined(this.event.date) || this.event.date == "aN/aN/NaN aN:aN") {
+      this.messageError = 'El campo Fecha / Hora es obligatorio';
+    }else{
+      this.saveEvent(this.event);
+    }
+  }
+
+  onChangeDate(event) {
+    if (event != null) { this.event.date = moment(event).format('DD/MM/YYYY HH:mm') }
+    else { this.event.date = null }
+  }
+
+  onChangeEventType(event){
+    if(!isNullOrUndefined(event.value)){
+      this.event.eventTypeId = event.value;
+      this.optionOne = (event.value == this.eventsTypes[0].id); 
+    }
+  }
+
+  descriptionHandler(event) {
+    this.event.description = event.value;
+    this.event['infoAditional']= { description:event.value }
+  }
+
+  onChangeSelectElementEvent(event){
+    this.elementsForEvent = [];
+    this.elementsFind = [];
+    this.elementsSelected = [];
+    event.value.forEach(selected => {
+      let elementFind = this.listFilteredElementsEvent.find(e => e.id == selected);
+      if(!isNullOrUndefined(elementFind)){
+        if(elementFind.typeId == 'Linea' || elementFind.typeId == 'Transformador')
+          this.elementsForEvent.push(elementFind);
+        else
+          this.elementsFind.push(elementFind);
+      }
+    });
+    this.elementsSelected = [...event.value];
+  }
+
+  viewElementForEvent(){
+    if (this.elementsForEvent.length > 0){
+      this.elementsForEvent = [...this.functionOrderList(this.elementsForEvent)];
+      this.setElementForEvent(this.elementsForEvent[0]);
+    } 
+    else
+      if(this.elementsFind.length > 0){
+        this.elementsFind = [...this.functionOrderList(this.elementsFind)];
+        this.setElementForEvent(this.elementsFind[0]);
+      }
+  }
+    /**
+   * Ordena la lista de acciones pares
+   * @param arrayAction contiene acciones pares
+   */
+     functionOrderList(arrayAction: Array<any>) {
+      arrayAction?.sort(function (a, b) {
+        if (a.name.toLowerCase() > b.name.toLowerCase()) { return 1; }
+        if (a.name.toLowerCase() < b.name.toLowerCase()) { return -1; }
+        // a must be equal to b
+        return 0;
+      });
+      return arrayAction;
+    }
+
+  setElementForEvent(element){
+    this.event.elementId = element.id;
+    this.event.elementName = element.name;
+    this.event.elementSubareaName = element.subareaName;
+    this.event.cano = !isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
+  }
+
+  saveEvent(event) {
+    this.actionsTemporary = [];
+    this.viewElementForEvent();
+    this.loadingScreenService.startLoading();
+      this.eventManerversControllerService.createEvent(event).then(data => {
+        let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
+        if(elements.length > 0){
+          elements.forEach(element => { this.addNewActionsInEventCreated(data,element); });
+          this.actionsTemporary.forEach((action, index) =>{
+            this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
+              if (resp) {
+                if(this.actionsTemporary.length == (index +1)){
+                  this.loadingScreenService.stopLoading();
+                  this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+                }
+              }
+            },
+              error => {
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                this.loadingScreenService.stopLoading();
+              })
+          });
+          this.clearForm();
+        }
+      })
+      .catch(error => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
+      });
+  }
+  //Agrega acciones temporales desde creación de eventos
+  addNewActionsInEventCreated(data, element) {
+    let guidId = Guid.create().toString();
+    this.actionsTemporary.push([this.setModelActionsTemporaryEvent(data,guidId,0,element), this.setModelActionsTemporaryEvent(data,guidId,1,element)]);
+  }
+  //setea informacion al modelo de acciones desde creacion de eventos
+  setModelActionsTemporaryEvent(data,guidId,index, element){
+    let action = new ActionsTemporaryModel();
+    action.id = Guid.create().toString();
+    action.eventId = data.id;
+    action.actionObjectId = guidId;
+    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.elementId = element.id; 
+    action.elementTypeId = element.typeId; 
+    action.elementCompanyName = element.companyName; 
+    action.elementCompanyShortName = element.companyShortName; 
+    return action;
+  }
+  //Limpia formulario de eventos
+  clearForm(){
+    this.event = new EventsModel();
+    this.radioButtonOne.checked = true;
+    this.radioButtonTwo.checked = false;
+    this.listFilteredElements = this.elementsSelected = this.elementsForEvent = this.elementsFind = [];
+    this.textbox.value = '';
+  }
+  //Campo de busqueda de elementos de eventos
+  inputChangeEvent(event) {
+    if (isNullOrUndefined(event.value) || event.value == '') {
+      this.searchElementsEvent = event.value;
+      return;
+    }
+    this.searchElementsEvent = event.value.toUpperCase();
+  }
+  //Busqueda de elementos de eventos
+  searchContentElementEvent() {
+    this.loadingScreenService.startLoading();
+    if (isNullOrUndefined(this.searchElementsEvent) || this.searchElementsEvent == ''){
+      this.listFilteredElementsEvent = [...this.allElements];
+      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+      return
+    }
+    const arraySearchStrings = this.searchElementsEvent.split('%');
+    let elementsFilter = [...this.allElements];
+    arraySearchStrings.forEach(stringSearch => {elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));});
+    this.listFilteredElementsEvent = [...this.functionOrderList(elementsFilter)];
+    setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+  }
+
+  //Agrega acciones en evento seleccionado
+  clickedAdd(data) {
+    this.addNewActionsInEventSelected(data);
+  }
+
+  addNewActionsInEventSelected(data) {
+    let guidId = Guid.create().toString();
+    data.actionsTemporary.push([this.setModelActionsTemporary(data,guidId,0), this.setModelActionsTemporary(data,guidId,1)]);
+  }
+  //setera informacion en modelo de acciones para evento especifico
+  setModelActionsTemporary(data,guidId,index){
+    let action = new ActionsTemporaryModel();
+    action.id = Guid.create().toString();
+    action.eventId = data.id;
+    action.actionObjectId = guidId;
+    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.isNew = true;
+    action.modeEdition = true;
+    return action;
+  }
+
+  clickedEdit(arrayActions: Array<ActionsTemporaryModel>) {
+    if (!arrayActions[0].isNew) {
+      this.loadingScreenService.startLoading();
+      this.actionsTemporaryService.getActionById(arrayActions[0].id).subscribe(action => {
+        this.loadingScreenService.stopLoading();
+        if (!isNullOrUndefined(action.userEditing)) {
+          if (action.userEditing == this.user.name) {
+            arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+          } else {
+            const alertModel = new SioAlertModel(
+              {
+                type: "question",
+                text: "Acción editada por " + action.userEditing + " ¿Desea editarla de todas formas?",
+                showConfirmButton: true
+              });
+            this.sioAlertService.alert(alertModel).then(result => {
+              if (result.value) {
+                this.editionOfUser(arrayActions, this.user.name, true);
+              }
+            });
+          }
+        } else {
+          this.editionOfUser(arrayActions, this.user.name, true);
+        }
+      },
+        getActionError => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+        })
+    } else {
+      arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+    }
+
+  }
+
+  clickedDelete(dataActions, data) {
+    const alertModel = new SioAlertModel(
+      {
+        type: "question",
+        text: "¿Seguro que quieres eliminar el registro?",
+        showConfirmButton: true
+      });
+    this.sioAlertService.alert(alertModel).then(result => {
+      if (result.value) {
+        this.loadingScreenService.startLoading();
+        this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id, dataActions[1].id]).subscribe(deleteResp => {
+          if (deleteResp) 
+            this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
+          else { this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.'); }
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+        }, deteleteError => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+        })
+      }
+    });
+  }
+
+  clickedSave(actionsData) {
+    this.saveActionsDefault = true;
+    this.changeErrorTime = false;
+    if (actionsData[0].isNew)
+      this.saveActionsService(actionsData);
+    else
+      this.editActionsService(actionsData, actionsData);
+  }
+
+  editionOfUser(arrayActions, user, edition: boolean) {
+    this.loadingScreenService.startLoading();
+    arrayActions[0].userEditing = arrayActions[1].userEditing = user;
+    this.actionsTemporaryService.editUserInActionTemporary(arrayActions).subscribe(() => {
+      arrayActions[0].modeEdition = arrayActions[1].modeEdition = edition;
+      this.loadingScreenService.stopLoading();
+    },
+      editionUserError => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(editionUserError));
+        this.loadingScreenService.stopLoading();
+      })
+  }
+
+  saveActionsService(actionsData) {
+    this.loadingScreenService.startLoading();
+    if (this.validateFormBeforeSave(actionsData)) {
+      this.setCheckTimeClickedSave(actionsData);
+      this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
+        if (resp) {
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+          this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
+        }
+      },
+        error => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          this.loadingScreenService.stopLoading();
+        })
+    } else { this.loadingScreenService.stopLoading(); }
+  }
+
+  editActionsService(actionsData, actionsArray) {
+    this.loadingScreenService.startLoading();
+    if (this.validateFormBeforeSave(actionsData)) {
+      this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => {
+        action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
+        if (action.userEditing == this.user.name) {
+          this.setCheckTimeClickedSave(actionsData);
+          if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null };
+          this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
+            if (resp) {
+              setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+              this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
+              if (this.saveActionsDefault) {
+                actionsData[0].modeEdition = actionsData[1].modeEdition = false;
+                this.saveActionsDefault = false;
+              }
+            }
+          },
+            error => {
+              this.loadingScreenService.stopLoading();
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            })
+        } else {
+          this.generateMessageSioNotification('info', '', 'No es posible guardar. La acción esta siendo editada por el usuario ' + action.userEditing, true, true, false);
+          actionsArray.forEach(action => { action.modeEdition = false; });
+          this.loadingScreenService.stopLoading();
+        }
+      },
+        getActionError => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
+        })
+    } else { this.loadingScreenService.stopLoading(); }
+  }
+
+  validateFormBeforeSave(actionsData) {
+    actionsData.forEach(action => {
+      action.errorElement = isNullOrUndefined(action.elementId);
+      if (action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
+      //Valida tiempos llenos para asignaci+ón de valores a nulos
+      this.validateTimeNotNulls(action);
+      //Validación de tiempos
+      this.validateTimesOfaction(action);
+    });
+    return !(actionsData[0].errorElement || this.changeErrorTime);
+  }
+
+  validateTimeNotNulls(action) {
+    if (action.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && action.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') {
+      if (isNullOrUndefined(action.instructionTime) && isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime))
+        action.instructionTime = action.occurrenceTime = action.confirmationTime;
+      if (isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime))
+        action.instructionTime = action.occurrenceTime;
+      if (isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime))
+        action.occurrenceTime = action.confirmationTime;
+    } else {
+      action.instructionTime = action.confirmationTime = action.occurrenceTime;
+    }
+  }
+
+  validateTimesOfaction(action) {
+    if (!isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime)) {
+      if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate() || moment(action.instructionTime).toDate() > moment(action.confirmationTime).toDate()) {
+        this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia y ser menor o igual a la hora de confirmación.', true, true, false);
+        return this.changeErrorTime = true;
+      }
+      if (moment(action.occurrenceTime).toDate() < moment(action.instructionTime).toDate() || moment(action.occurrenceTime).toDate() > moment(action.confirmationTime).toDate()) {
+        this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de la acción debe ser mayor o igual a la hora de instrucción y menor o igual a la hora de confirmación.', true, true, false);
+        return this.changeErrorTime = true;
+      }
+      if (moment(action.confirmationTime).toDate() > moment(moment().format('MM/DD/YYYY HH:mm')).toDate()) {
+        this.generateMessageSioNotification('error', '', 'La hora de confirmación de la acción debe ser menor o igual a la hora del sistema.', true, true, false);
+        return this.changeErrorTime = true;
+      }
+    } else {
+      if (!isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime)) {
+        if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate()) {
+          this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia.', true, true, false);
+          return this.changeErrorTime = true;
+        }
+        if (moment(action.occurrenceTime).toDate() < moment(action.instructionTime).toDate()) {
+          this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de la acción debe ser mayor a la hora de instrucción.', true, true, false);
+          return this.changeErrorTime = true;
+        }
+      }
+    }
+  }
+
+  setCheckTimeClickedSave(actionsData) {
+    actionsData.forEach((action) => {
+      action.instructionTimeChecked = !isNullOrUndefined(action.instructionTime);
+      action.occurrenceTimeChecked = !isNullOrUndefined(action.occurrenceTime);
+      action.confirmationTimeChecked = !isNullOrUndefined(action.confirmationTime);
+    });
+  }
+
+  clickedCancel(arrayActions: Array<ActionsTemporaryModel>) {
+    const eventId = arrayActions[0].eventId;
+    arrayActions[0].modeEdition = arrayActions[1].modeEdition = false;
+    if (!arrayActions[0].isNew){
+      this.editionOfUser(arrayActions, null, false);
+      this.actionsTemporaryService.GetActionObjectId(arrayActions[0].actionObjectId).subscribe(actions =>{
+        let indexEvent = this.eventData.findIndex(action => action.id == actions[0].eventId);
+        if(indexEvent != -1){
+          let indexActions = this.eventData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actions[0].actionObjectId);
+          this.eventData[indexEvent].actionsTemporary[indexActions] = [...actions];
+        }
+      },
+      errorActions =>{
+        this.utilities.parseMessageServerInMessageUser(errorActions);
+      })
+    }else{
+      //Crea nuevo modelo de acciones para restaurar al modo inicial
+      const id = Guid.create().toString();
+      let actionsTemporaryForDefault =[this.setModelActionsTemporary({"id":eventId},id,0),this.setModelActionsTemporary({"id":eventId},id,1)];
+      actionsTemporaryForDefault[0].modeEdition = actionsTemporaryForDefault[1].modeEdition = false;
+      //Busqueda de posiciones de evento y acciones
+      let indexEvent = this.eventData.findIndex(action => action.id == arrayActions[0].eventId);
+      if(indexEvent != -1){
+        let indexActions = this.eventData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == arrayActions[0].actionObjectId);
+        this.eventData[indexEvent].actionsTemporary[indexActions] = [...actionsTemporaryForDefault];
+      }
+     }
+  }
+  //Sección de cambios en formulario
+  onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
+    if (!event.isInteracted) { return; }
+    arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
+    arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
+    arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
+    arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
+    arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
+  }
+  onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
+    arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
+    if (!event.isInteracted) { return; }
+    data.actionTypeId = event.value;
+    if (isNullOrUndefined(data.actionTypeId)) {
+      data.instructionTime = data.occurrenceTime = data.confirmationTime = null;
+      data.instructionTimeChecked = data.occurrenceTimeChecked = data.confirmationTimeChecked = false;
+      if (order == 1)
+        this.$instruction.dateValue = this.$occurence.dateValue = this.$confirmation.dateValue = null;
+      if (order == 2)
+        this.$instructionTwo.dateValue = this.$occurenceTwo.dateValue = this.$confirmationTwo.dateValue = null;
+    }
+  }
+  onChangePriorAuthorization(event, data) {
+    data.withPriorAuthorization = event.checked;
+  }
+  onChangeInstructionTime(event, data: ActionsTemporaryModel) {
+    data.instructionTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeOcurrenceTime(event, data: ActionsTemporaryModel) {
+    data.occurrenceTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeConfirmationTime(event, data: ActionsTemporaryModel) {
+    data.confirmationTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+  }
+
+  instructionTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedInstruction: boolean) {
+    this.changeErrorTime = this.saveActionsDefault = false;
+    data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
+    data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
+    if (!isNullOrUndefined(data.instructionTime)) {
+      if (Date.parse(data.instructionTime) > Date.parse(this.utils.convertDate(new Date()))) {
+        this.generateMessageSioNotification('error', '', 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
+      } else {
+        if (clickedInstruction && !data.isNew) {
+          this.editActionsService([data], actionsArray);
+        }
+      }
+    }
+  }
+
+  ocurrenceTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedOcurrence: boolean) {
+    this.changeErrorTime = this.saveActionsDefault = false;
+    data.occurrenceTime = data.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.occurrenceTime);
+    data.occurrenceTime = this.utils.convertDateFormatServer(data.occurrenceTime);
+    data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.occurrenceTime : this.utils.convertDateFormatServer(data.instructionTime);
+    if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
+      if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+        if (clickedOcurrence && !data.isNew) {
+          this.editActionsService([data], actionsArray);
+        }
+      } else {
+        this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
+      }
+    } else {
+      this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.', true, true, false);
+    }
+  }
+
+  confirmationTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedConfirmation: boolean) {
+    this.changeErrorTime = this.saveActionsDefault = false;
+    data.confirmationTime = data.confirmationTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.confirmationTime);
+    data.confirmationTime = data.confirmationTime == null ? this.utils.convertDateFormatServer(data.confirmationTime) : data.confirmationTime;
+    data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.confirmationTime : data.instructionTime;
+    data.occurrenceTime = isNullOrUndefined(data.occurrenceTime) ? data.confirmationTime : data.occurrenceTime;
+    if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
+      if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
+        if (clickedConfirmation && !data.isNew) {
+          this.editActionsService([data], actionsArray);
+        }
+      } else {
+        this.generateMessageSioNotification('error', '', 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
+      }
+    }
+    else
+      this.generateMessageSioNotification('error', '', 'La hora de confirmación de esta acción debe ser mayor o igual a la de ocurrencia o de instruccíon.', true, true, false);
+  }
+
+  onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>) {
+    arrayActions[0].dna = arrayActions[1].dna = Number.parseFloat(event.value).toFixed(2);
+  }
+
+  onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {
+    arrayActions[0].description = arrayActions[1].description = event.value;
+  }
+  //Campo de busqueda de elemntos en las acciones
+  inputChange(event) {
+    if (isNullOrUndefined(event.value) || event.value == '') {
+      this.searchElements = event.value;
+      return;
+    }
+    this.searchElements = event.value.toUpperCase();
+  }
+  //Busqueda de elementos en acciones
+  searchContentElement(data, id) {
+    this.loadingScreenService.startLoading();
+    let idActionNextListElement = null;
+    if (data.length > 1) {
+      const indexNextListElement = data.findIndex(at => at[0].actionObjectId == id);
+      if ((indexNextListElement + 1) < data.length)
+        idActionNextListElement = isNullOrUndefined(data[indexNextListElement + 1][0].elementId) ? data[indexNextListElement + 1][0].actionObjectId : null;
+    }
+    if (isNullOrUndefined(this.searchElements) || this.searchElements == '') {
+      this.$listElements.forEach((e) => {
+        if (e.id == id || e.id == idActionNextListElement)
+          e.data = [...this.allElements];
+      })
+      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+      return
+    }
+    const arraySearchStrings = this.searchElements.split('%');
+    let elementsFilter = [...this.allElements];
+    arraySearchStrings.forEach(stringSearch => {
+      elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));
+    });
+    this.$listElements.forEach((e) => {
+      if (e.id == id || e.id == idActionNextListElement)
+        e.data = elementsFilter;
+    })
+    this.searchElements = null;
+    setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+  }
+
+  generateMessageSioNotification(typeNotification: string, titleNotification: string, message: string, closeButton: boolean, cancelButton: boolean, confirmButton: boolean) {
+    const Notificationalert = new SioAlertModel(
+      {
+        type: typeNotification,
+        title: titleNotification,
+        text: message,
+        showCloseButton: closeButton,
+        showCancelButton: cancelButton,
+        showConfirmButton: confirmButton
+      }
+    );
+    this.sioAlertService.alert(Notificationalert).then();
+  }
+
+}
