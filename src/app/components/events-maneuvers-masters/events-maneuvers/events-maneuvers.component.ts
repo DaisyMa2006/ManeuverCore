@@ -40,6 +40,8 @@ import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
+import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
+import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -187,6 +189,10 @@ export class EventsManeuversComponent implements OnInit {
   changeErrorTime: boolean = false;
   saveActionsDefault: boolean = false;
 
+  /**VieChilds para creación de secuencias de maniobra */
+  @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
+  @ViewChild('maneuverAutomatic') maneuverAutomatic: CreateManeuverAutomaticComponent;
+
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
     private maneuversService: ManeuversService,
@@ -263,8 +269,10 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   loadEnableDeafult() {
-    this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
-    this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
+    let actionsTypicals = JSON.parse(JSON.stringify(environment.type_values.actionsTypical));
+    this.actionsEvents = actionsTypicals.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
+    this.actionsEvents.unshift(environment.type_values.actionShot);
+    // this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
 
   loadEventCategories() {
@@ -743,8 +751,9 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
+        this.maneuverModeInput.closeModal();
         this.ngZone.run(() => {
-          this.router.navigateByUrl('/maniobras/event/' + flow.id);
+          window.open('/maniobras/event/' + flow.id);
         });
       })
       .catch((error) => {
@@ -871,7 +880,7 @@ export class EventsManeuversComponent implements OnInit {
     action.id = Guid.create().toString();
     action.eventId = data.id;
     action.actionObjectId = guidId;
-    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.actionTypeId = index == 0 ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[9].id;
     action.isNew = true;
     action.modeEdition = true;
     return action;
@@ -1118,6 +1127,7 @@ export class EventsManeuversComponent implements OnInit {
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
     if (!event.isInteracted) { return; }
     arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
+    arrayActions[0].elementName = arrayActions[1].elementName = event.itemData.name;
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
@@ -1266,5 +1276,19 @@ export class EventsManeuversComponent implements OnInit {
     let dayOperative = new Date();
     this.minDateFilter = new Date(dayOperative.getFullYear() - 1, dayOperative.getMonth(), dayOperative.getDate());
     this.maxDateFilter = new Date(dayOperative.getFullYear() + 1, dayOperative.getMonth(), dayOperative.getDate());
+  }
+
+  maneuverInputMode(dataEvent) {
+    this.maneuverModeInput.showModal(dataEvent);
+  }
+
+  entryMode(entryMode) {
+    if(entryMode.mode) {
+      this.maneuverModeInput.closeModal();
+      this.maneuverAutomatic.user = this.user;
+      this.maneuverAutomatic.showModal(entryMode.dataEvent);
+    }else {
+      this.saveManeuver(entryMode.dataEvent)
+    }
   }
 }

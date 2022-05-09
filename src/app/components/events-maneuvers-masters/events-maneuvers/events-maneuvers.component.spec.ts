@@ -893,4 +893,23 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.deleteActionsTemporaryModeListener([data[0].id, data[1].id]);
     expect(component).toBeTruthy();
   });
+
+  it('should test maneuverInputMode method', () => {
+    component.maneuverModeInput = jasmine.createSpyObj('maneuverModeInput', ['showModal']);
+    component.maneuverInputMode(true);
+    expect(component.maneuverModeInput.showModal).toHaveBeenCalled();
+  });
+
+  it('should test entryMode method when select automatic mode', () => {
+    component.maneuverModeInput = jasmine.createSpyObj('maneuverModeInput', ['closeModal']);
+    component.maneuverAutomatic = jasmine.createSpyObj('maneuverAutomatic', ['showModal']);
+    component.entryMode({mode: true});
+    expect(component.maneuverAutomatic.showModal).toHaveBeenCalled();
+  });
+
+  it('should test entryMode method when select manual mode', () => {
+    component.saveManeuver = () => {};
+    component.entryMode({mode: false});
+    expect(component).toBeTruthy();
+  });
 })

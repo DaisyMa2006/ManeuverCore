@@ -14,7 +14,7 @@
         [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', 
         (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || (validated.MANEUVER_EDITAR_ACCION_AGENTE && isCreatedStatus && action.validationCompany && typePanel !='typicalsFlows')) || (typePanel =='typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) ? '' : 'disable-div')]">
         <combobox #transitions [data]="action.transitions" [text]="'Seleccione acción'" *ngIf="activateComboAction"
-            (closeEvent)='activateComboActions()' [defaultValue]="action.actionTypeId"
+            (closeEvent)='activateComboActions()' [defaultValue]="defaultValueAction"
             (valueChange)="valueChangeTransition($event)" [value]="'id'" [description]="'value'" [enableClear]="false">
         </combobox>
         <div *ngIf="!activateComboAction" class="divSpanElementActions">
@@ -41,22 +41,22 @@
     </div>
     <div class="col-md-2-min" *ngIf="action.actionTypeId != verification_action" title="{{agentTooltip}}"
         [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus == true?'':((isEditing == true || blockComponent == true || checkValidationTime == true)?'':'disable-div')), agent ? '':'hidden-element']">
-        <!-- <ejs-tooltip [content]="agentTooltip" [cssClass]="type" (beforeOpen)="openTooltip($event)"> -->
-            <em id="agent" class="sio-icon ico-user" style="font-size: 20px;"></em>
+        <ejs-tooltip [content]="agentTooltip" [cssClass]="type" (beforeOpen)="openTooltip($event)">
+            <em [ngClass]="'sio-icon ico-user agent '+ action.agentClass" style="font-size: 20px;"></em>
             <span class="f-12">{{agent}}</span>
-        <!-- </ejs-tooltip> -->
+        </ejs-tooltip>
     </div>
     <!-- button verification note -->
     <div class="col-md-1-special"
         [ngClass]="[action.deleted ? 'deleted' : '',(typePanel == 'typicalsFlows' ? '' : (((isEditing || blockComponent || checkValidationTime) && (validated.MANEUVER_EDITAR_NOTA_VERIFICACION || (validated.MANEUVER_EDITAR_NOTA_VERIFICACION_AGENTE && action.validationCompany && isCreatedStatus))) ? '' : 'disabled-class'))]">
-        <!-- <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'"> -->
+        <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'">
             <div class="right-button paddingNote" (click)="openModalVerificationNote()" title="{{action.verificationNote}}">
                 <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"></em>
                 <ng-template #noteActive>
                     <em class="sio-icon ico-con-nota-verificacion color-blue" style="font-size: 1.7rem;"></em>
                 </ng-template>
             </div>
-        <!-- </ejs-tooltip> -->
+        </ejs-tooltip>
     </div>
     <div class="col-md-1-special paddingCheck" [ngClass]="action.deleted ? 'deleted' : ''">
         <span class="fontSizeButton" (click)="selectOrDeselectAction($event)"
@@ -146,23 +146,23 @@
         </span>
     </div>
     <div  class="col-md-0-special ml-2 mr-1" id="propertiesButton{{action.index}}" title="{{action.deleted== true?'Restaurar acción':'Panel de configuración'}}">
-        <!-- <ejs-tooltip content="{{action.deleted== true?'Restaurar acción':'Panel de configuración'}}"> -->
+        <ejs-tooltip content="{{action.deleted== true?'Restaurar acción':'Panel de configuración'}}">
             <a class="col-md-0-special-color float-right p-0 m-1 f-12" data-toggle="collapse" href="#footer{{action.index}}"
                 aria-expanded="false" (click)="restoreAction(action.deleted)" id="optionIcon{{action.index}}"
                 [ngClass]="typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA ? 'disabled-class': ''">
-                <em id="options{{action.index}}" class="{{action.deleted== true? 'sio-icon ico-tools': 'sio-icon ico-tools'}}"
+                <em id="options{{action.index}}" class="{{action.deleted== true? 'sio-icon ico-deshacer': 'sio-icon ico-tools'}}"
                     aria-hidden="true" style="font-size: 0.7rem;"></em>
             </a>
-        <!-- </ejs-tooltip> -->
+        </ejs-tooltip>
     </div>
-    <div class="col-md-0-special ml-1" *ngIf="typePanel != 'typicalsFlows'"
+    <div class="col-md-0-special ml-1" *ngIf="!action.deleted && typePanel != 'typicalsFlows'"
     [ngClass]="(validated.MANEUVER_EDITAR_TIEMPOS || ((validated.MANEUVER_EDITAR_TIEMPOS_AGENTE && action.validationCompany) && (statusActionCompare.inaction == action.statusTypeId || statusActionCompare.ejecutada == action.statusTypeId))) && (typePanel != 'typicalsFlows') &&
      (action.statusTypeId != statusActionCompare.created && action.statusTypeId != statusActionCompare.approved && action.statusTypeId != statusActionCompare.cancelado) ? '' : 'disabledAll'" title="Editar Tiempos de la Acción">
-    <!-- <ejs-tooltip content="Editar Tiempos de la Acción" class="pointer"> -->
+    <ejs-tooltip content="Editar Tiempos de la Acción" class="pointer">
       <span class="col-xs" (click)="editAction()" class="pointer">
         <em class="sio-icon ico-editar-date" style="font-size: 0.7rem;" aria-hidden="true"></em>
       </span>
-    <!-- </ejs-tooltip> -->
+    </ejs-tooltip>
   </div>
 
 </div>

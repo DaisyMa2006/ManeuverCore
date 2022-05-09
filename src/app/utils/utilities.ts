@@ -67,14 +67,14 @@ export default class convertString {
                 actionsFilter.push(action);
             }           
         });
-        return this.sortingByLessDate(actionsFilter);
+        return this.sortingByLessDate(actionsFilter, 'scheduledStartDate');
     }
 
-    sortingByLessDate(actions) {
+    sortingByLessDate(actions, propertie) {
         let utils = new Utils();
         actions.sort(function (a, b) {
-            a = utils.convertDateToNumberWithHour(utils.convertDate(a.scheduledStartDate));
-            b = utils.convertDateToNumberWithHour(b.scheduledStartDate);
+            a = utils.convertDateToNumberWithHour(utils.convertDate(a[propertie]));
+            b = utils.convertDateToNumberWithHour(b[propertie]);
             return a - b;
         });
         return actions;
