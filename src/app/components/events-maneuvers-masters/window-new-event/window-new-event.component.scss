@@ -4,8 +4,8 @@
 
 .circle {
     position: relative;
-    height: 23px;
-    width: 23px;
+    height: 30px;
+    width: 30px;
     text-align: center;
     border-radius: 100%;
     border:2px solid #440099;
@@ -38,12 +38,18 @@
     visibility: hidden; 
 }
 
-@media screen and (max-width: 1680px) { 
-    .margin-full{
-        margin-left: 0.5rem !important;
-    }
+.margin-full{
+    margin-left: 0.5rem !important;
 }
 
-.margin-full{
-    margin-left: 1rem !important;
+.col-md-4-header {
+    flex: 0 0 33.333333%;
+    max-width: 28.1%;
+    margin-left: 38px !important;
+}
+
+@media screen and (max-width: 1600px) { 
+    .margin-full{
+        margin-left: 0rem !important;
+    }
 }

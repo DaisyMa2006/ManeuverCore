@@ -44,9 +44,9 @@
                         </div>
                         <div class="col-1">
                             <span class="label"><strong>DNA</strong></span><br>
-                            <ejs-textbox #descriptionTexBox [multiline]='false' placeholder='Descripción'
-                                maxlength='200' (input)='descriptionHandler($event)' [value]='event.description'>
-                            </ejs-textbox>
+                            <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.##'
+                             min="0" max="99999" step="1.00" (change)="onChangeValueDNA($event, actionDetail)">
+                          </ejs-numerictextbox>
                         </div>
                         <div class="col-md-2">
                             <span class="label"><strong>Buscar Elementos</strong></span><br>
@@ -62,7 +62,7 @@
                                 </span>
                             </ejs-tooltip>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             <span class="label"><strong>Elemento </strong></span><br>
                             <ejs-multiselect id='multiselect-checkbox' #checkbox [dataSource]='listFilteredElements'
                                 [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'
@@ -71,13 +71,17 @@
                                 (change)="onChangeSelectElementEvent($event)" [enableSelectionOrder]='false'>
                             </ejs-multiselect>
                         </div>
+                        <div class="col-md-1">
+                            <button type="button" (click)="validateForm()" class="btn sio-btn-primary">Insertar</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <div class="row">
-        <div class="col-md-2">
+        <div class="col-md-5 mr-4">
+            <span class="label"><strong> </strong></span><br>
             <span (click)="clickedAdd(event)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar">                
             </span>
             <span (click)="clickedEdit(actionDetail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar">                
@@ -88,7 +92,15 @@
             </span>
             <span (click)="clickedCancel(actionDetail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar">                
             </span>
-          </div>
+        </div>
+        <div class="col-md-4-header ml-4">
+            <span class="label"><strong>MA/MC</strong></span><br>
+            <ejs-checkbox #checkbox [checked]="withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+        </div>
+        <div class="col-md-3">
+            <span class="label"><strong> </strong></span><br>
+            <ejs-checkbox #checkbox [checked]="withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+        </div>
     </div>
     <div class="card sio-card round-border">
         <div class="col-md-12">
@@ -103,7 +115,7 @@
                                             <div class="circle"></div>
                                         </div>
                                     </div>
-                                    <div class="col-md-8" [ngClass]="{'margin-full': true}">
+                                    <div class="col-md-8 margin-full">
                                         <div class="row">
                                             <div>
                                                 <span class="label"><strong>Operativo&nbsp;&nbsp;&nbsp;</strong></span><br>
