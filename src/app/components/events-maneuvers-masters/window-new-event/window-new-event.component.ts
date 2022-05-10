@@ -110,7 +110,8 @@ eventData: any [] = [];
 
   loadEnableDeafult() {
     this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
-    this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
+    this.actionsEvents.unshift(environment.type_values.actionShot);
+    // this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
 
   getStatusEvent() {
@@ -148,7 +149,7 @@ eventData: any [] = [];
     this.event.date = moment().format('MM/DD/YYYY HH:mm');
     this.event.statusTypeId = environment.statusEventInCreated;
     this.event.eventTypeId = this.eventsTypes[0].id;
-    this.event.actionsTemporary = [];
+    this.event.isNew = true;
   }
 
   validateForm(){
@@ -260,14 +261,29 @@ eventData: any [] = [];
     let guidId = Guid.create().toString();
     this.actionsTemporary.push([this.setModelActionsTemporaryEvent(data,guidId,0,element), this.setModelActionsTemporaryEvent(data,guidId,1,element)]);
   }
+  //define tipos de acciones al momento de crear acciones
+  defineActionsForEvent(element){
+    let actions = [];
+    let validatedString = element.typeId.toUpperCase();
+    if(!validatedString.includes('BAHIA')){
+      actions.push(environment.type_values.actionsTypical[3].id);
+      actions.push(environment.type_values.actionsTypical[7].id);
+    }else{
+      actions.push(environment.type_values.actionShot.id);
+      actions.push(environment.type_values.actionsTypical[9].id);
+    }
+    return actions;
+  }
   //setea informacion al modelo de acciones desde creacion de eventos
   setModelActionsTemporaryEvent(data,guidId,index, element){
+    let typeActions = this.defineActionsForEvent(element);
     let action = new ActionsTemporaryModel();
     action.id = Guid.create().toString();
     action.eventId = data.id;
     action.actionObjectId = guidId;
-    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.actionTypeId = index == 0 ? typeActions[0] : typeActions[1];
     action.elementId = element.id; 
+    action.elementName = element.name;
     action.elementTypeId = element.typeId; 
     action.elementCompanyName = element.companyName; 
     action.elementCompanyShortName = element.companyShortName;
@@ -321,7 +337,7 @@ eventData: any [] = [];
     action.id = Guid.create().toString();
     action.eventId = data.id;
     action.actionObjectId = guidId;
-    action.actionTypeId = index == 0 ? environment.type_values.actionsTypical[0].id : environment.type_values.actionsTypical[9].id;
+    action.actionTypeId = index == 0 ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[9].id;
     action.isNew = true;
     action.modeEdition = true;
     return action;
@@ -556,10 +572,24 @@ eventData: any [] = [];
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
     arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
+    //Valida tipo de elemento para definir accion por defecto
+    let validatedString = event.itemData.typeId.toUpperCase();
+    if(!validatedString.includes('BAHIA')){
+      arrayActions[0].actionTypeId = environment.type_values.actionsTypical[3].id;
+      arrayActions[1].actionTypeId = environment.type_values.actionsTypical[7].id;
+    }
   }
+
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
   }
+  onChangeOperative(event, arrayActions: Array<ActionsTemporaryModel>) {
+    arrayActions[0].operative = arrayActions[1].operative = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+  onChangeUnavailable(event, arrayActions: Array<ActionsTemporaryModel>) {
+    arrayActions[0].unavailable = arrayActions[1].unavailable = moment(event).format('MM/DD/YYYY HH:mm');
+  }
+
   onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
     if (!event.isInteracted) { return; }
     data.actionTypeId = event.value;
@@ -583,6 +613,45 @@ eventData: any [] = [];
   }
   onChangeConfirmationTime(event, data: ActionsTemporaryModel) {
     data.confirmationTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+  }
+
+  operativeTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedOperative: boolean) {
+    data.operative = data.operative == undefined ? this.utils.convertDate(new Date()) : data.operative;
+    if (!isNullOrUndefined(data.operative)) {
+      if (Date.parse(data.operative) > Date.parse(this.utils.convertDate(new Date()))) {
+        this.generateMessageSioNotification('error', '', 'La hora de Operación de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
+      } else {
+        if (clickedOperative && !data.isNew) {
+          this.editActionsService([data], actionsArray);
+        }
+      }
+    }
+  }
+
+  unavailableTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedUnavailable: boolean) {
+    data.unavailable = data.unavailable == undefined ? this.utils.convertDate(new Date()) : data.unavailable;
+    if (!isNullOrUndefined(data.unavailable)) {
+      if (Date.parse(data.unavailable) > Date.parse(this.utils.convertDate(new Date()))) {
+        this.generateMessageSioNotification('error', '', 'La hora de Indisponible de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
+      } else {
+        if (clickedUnavailable && !data.isNew) {
+          this.editActionsService([data], actionsArray);
+        }
+      }
+    }
+  }
+
+  availableTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedAvailable: boolean) {
+    data.available = data.available == undefined ? this.utils.convertDate(new Date()) : data.available;
+    if (!isNullOrUndefined(data.available)) {
+      if (Date.parse(data.available) > Date.parse(this.utils.convertDate(new Date()))) {
+        this.generateMessageSioNotification('error', '', 'La hora de Disponible de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
+      } else {
+        if (clickedAvailable && !data.isNew) {
+          this.editActionsService([data], actionsArray);
+        }
+      }
+    }
   }
 
   instructionTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedInstruction: boolean) {

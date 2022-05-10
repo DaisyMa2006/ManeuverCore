@@ -116,16 +116,16 @@
                                         </div>
                                     </div>
                                     <div class="col-md-8 margin-full">
-                                        <div class="row">
+                                        <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                             <div>
                                                 <span class="label"><strong>Operativo&nbsp;&nbsp;&nbsp;</strong></span><br>
-                                                <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
-                                                    [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOperative($event, actionDetail)"
+                                                    [date]="detail.operative" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                 </datetimekendo>
                                             </div>
-                                            <div class="ml-3 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                                            <div class="ml-3 pt-2" [ngClass]="detail.operativeTimeChecked ? 'disable-div' : ''">
                                                 <span class="label"></span><br>
-                                                <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
+                                                <em [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, detail, true)"></em>
                                             </div>
                                         </div>
                                     </div>
@@ -156,16 +156,16 @@
                                               <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                             </div>
                                             <div class="col-md-2-event-actions">
-                                                <div class="row">
+                                                <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                     <div>
                                                         <span class="label"><strong>Indisponible</strong></span><br>
-                                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
-                                                            [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
+                                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeUnavailable($event, actionDetail)"
+                                                            [date]="detail.unavailable" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                         </datetimekendo>
                                                     </div>
-                                                    <div class="ml-2 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                                                    <div class="ml-2 pt-2" [ngClass]="detail.unavailableTimeChecked ? 'disable-div' : ''">
                                                         <span class="label"></span><br>
-                                                        <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
+                                                        <em [ngClass]="detail.unavailableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="unavailableTimeChecked(actionDetail, detail, true)"></em>
                                                     </div>
                                                 </div>
                                             </div>
@@ -258,16 +258,16 @@
                                                       </ejs-textbox>
                                                   </div>
                                                   <div class="col-md-2-event-actions">
-                                                    <div class="row">
+                                                    <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                         <div>
                                                             <span class="label"><strong>Disponible&nbsp;&nbsp;</strong></span><br>
                                                             <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
                                                                 [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                             </datetimekendo>
                                                         </div>
-                                                        <div class="ml-2 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                                                        <div class="ml-2 pt-2" [ngClass]="detail.availableTimeChecked ? 'disable-div' : ''">
                                                             <span class="label"></span><br>
-                                                            <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
+                                                            <em [ngClass]="detail.availableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="availableTimeChecked(actionDetail, detail, true)"></em>
                                                         </div>
                                                     </div>
                                                 </div>

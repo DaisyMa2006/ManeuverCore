@@ -60,6 +60,11 @@ export class ActionsTemporaryModel extends Deserializable {
     cneZone: boolean;
     dna: string;
     available: string;
+    unavailable: string;
+    operative: string;
+    availableTimeChecked = false;
+    unavailableTimeChecked = false;
+    operativeTimeChecked = false;
     userEditing: string;
     modeEdition = false;
     errorElement = false;
