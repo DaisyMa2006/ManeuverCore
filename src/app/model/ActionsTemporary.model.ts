@@ -48,6 +48,7 @@ export class ActionsTemporaryModel extends Deserializable {
     locked = false;
     elementName: string;
     elementTypeId: string;
+    typeElement: boolean;
     elementCompanyName: string;
     elementCompanyShortName: string;
     lockedByActionId: string;

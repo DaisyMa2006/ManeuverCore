@@ -187,7 +187,7 @@ export class EventsManeuversComponent implements OnInit {
   actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
   edition: boolean = false;
   changeErrorTime: boolean = false;
-  saveActionsDefault: boolean = false;
+  saveActionsDefault: boolean = true;
 
   /**VieChilds para creación de secuencias de maniobra */
   @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
@@ -484,7 +484,7 @@ export class EventsManeuversComponent implements OnInit {
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        window.open('eventos/evento-no-programado');
+        window.open('eventos/evento-no-programado/'+ Guid.create().toString());
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';

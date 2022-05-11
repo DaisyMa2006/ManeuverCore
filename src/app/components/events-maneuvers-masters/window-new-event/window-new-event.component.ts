@@ -22,6 +22,7 @@ import { SioAlertModel } from '@shared/model/sio-alert.model';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
 import { AuthenticationService } from '@auth/authentication.service';
+import { ActivatedRoute } from '@angular/router';
 
 
 @Component({
@@ -88,14 +89,18 @@ eventData: any [] = [];
    @ViewChildren('listElements') public $listElements: QueryList<DropdownlistComponent>;
    @ViewChild('listActionsOne') public $listActionsOne: DropdownlistComponent;
    @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
+  eventUrlId: string;
+  validatedTypeElement: boolean = false;
 
   constructor(private loadingScreenService: LoadingScreenService,
+              private route: ActivatedRoute,
               private elementControllerService: ElementControllerService,
               private sioAlertService: SioAlertService,
               private typeValuesService: TypeValuesService,
               private auth: AuthenticationService,
               private eventManerversControllerService: EventsService,
               private actionsTemporaryService: ActionsTemporaryService) {
+                this.eventUrlId = this.route.snapshot.paramMap.get("id")
                 this.sioAlert = new sioAlertMessage(sioAlertService);
               }
 
@@ -107,13 +112,12 @@ eventData: any [] = [];
     this.user = this.auth.user();
     this.validated = this.auth.objectPermissions();
   }
-
+  //Carga listado de acciones por defecto
   loadEnableDeafult() {
     this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
     this.actionsEvents.unshift(environment.type_values.actionShot);
-    // this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
-
+  //Obtiene el listado de estados de eventos
   getStatusEvent() {
     this.typeValuesService.getbytype(environment.type_values.statusEvent).
       then((data) => {
@@ -127,25 +131,23 @@ eventData: any [] = [];
       });
   }
 
-    /**
-   * Carga de todos lo elementos en indexDB
-   */
-     getAllElements() {
-      this.elementControllerService.index()
-        .then((data) => {
-          data[0].forEach(function (element) {
-            if (element.substations == null) 
-              element.substations = '';
-          });
-          this.allElements = data[0];
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        });
-    }
-
+  //Carga de todos lo elementos en indexDB
+  getAllElements() {
+  this.elementControllerService.index()
+    .then((data) => {
+      data[0].forEach(function (element) {
+        if (element.substations == null) 
+          element.substations = '';
+      });
+      this.allElements = data[0];
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
+  }
+  //Define valores por defecto del evento
   definedValuesForDefault() {
-    this.event.id = Guid.create().toString();
+    this.event.id = this.eventUrlId;
     this.event.date = moment().format('MM/DD/YYYY HH:mm');
     this.event.statusTypeId = environment.statusEventInCreated;
     this.event.eventTypeId = this.eventsTypes[0].id;
@@ -177,6 +179,7 @@ eventData: any [] = [];
     this.event['infoAditional']= { description:event.value }
   }
 
+  //Cambios de listado multiselect del evento
   onChangeSelectElementEvent(event){
     this.elementsForEvent = [];
     this.elementsFind = [];
@@ -193,6 +196,7 @@ eventData: any [] = [];
     this.elementsSelected = [...event.value];
   }
 
+  //Obtiene el elemento a guardar para el evento
   viewElementForEvent(){
     if (this.elementsForEvent.length > 0){
       this.elementsForEvent = [...this.functionOrderList(this.elementsForEvent)];
@@ -217,35 +221,37 @@ eventData: any [] = [];
       });
       return arrayAction;
     }
-
+  /**
+   * Setea información del elemento para el evento
+   * @param element 
+   */
   setElementForEvent(element){
     this.event.elementId = element.id;
     this.event.elementName = element.name;
     this.event.elementSubareaName = element.subareaName;
     this.event.cano = !isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
   }
-
+  //Guardado de evento
   saveEvent(event) {
     this.viewElementForEvent();
     this.loadingScreenService.startLoading();
-      this.eventManerversControllerService.createEvent(event).then(data => {
-      this.actionsTemporary.forEach((action, index) =>{
-        this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
-          if (resp) {
-            if(this.actionsTemporary.length == (index +1)){
+      this.eventManerversControllerService.createEvent(event).then(() => {
+        this.actionsTemporary.forEach((action, index) =>{
+          this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
+            if (resp) 
+              if(this.actionsTemporary.length == (index +1)){
+                this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+              }
+            },
+            errorActionsTemporary => {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorActionsTemporary));
               this.loadingScreenService.stopLoading();
-              this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
-            }
-          }
-        },
-          error => {
-            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-            this.loadingScreenService.stopLoading();
-          })
-      });
+            })
+        });
       })
-      .catch(error => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      .catch(errorEvent => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
         this.loadingScreenService.stopLoading();
       });
   }
@@ -265,12 +271,13 @@ eventData: any [] = [];
   defineActionsForEvent(element){
     let actions = [];
     let validatedString = element.typeId.toUpperCase();
-    if(!validatedString.includes('BAHIA')){
-      actions.push(environment.type_values.actionsTypical[3].id);
-      actions.push(environment.type_values.actionsTypical[7].id);
+    let validatedTypeElement = !validatedString.includes('BAHIA');
+    if(validatedTypeElement){
+      actions.push({action: environment.type_values.actionsTypical[3].id, typeElement: false});
+      actions.push({action:environment.type_values.actionsTypical[7].id, typeElement: false});
     }else{
-      actions.push(environment.type_values.actionShot.id);
-      actions.push(environment.type_values.actionsTypical[9].id);
+      actions.push({action:environment.type_values.actionShot.id, typeElement: true});
+      actions.push({action:environment.type_values.actionsTypical[9].id, typeElement: true});
     }
     return actions;
   }
@@ -281,10 +288,11 @@ eventData: any [] = [];
     action.id = Guid.create().toString();
     action.eventId = data.id;
     action.actionObjectId = guidId;
-    action.actionTypeId = index == 0 ? typeActions[0] : typeActions[1];
+    action.actionTypeId = index == 0 ? typeActions[0].action : typeActions[1].action;
     action.elementId = element.id; 
     action.elementName = element.name;
     action.elementTypeId = element.typeId; 
+    action.typeElement = index == 0 ? typeActions[0].typeElement : typeActions[1].typeElement;
     action.elementCompanyName = element.companyName; 
     action.elementCompanyShortName = element.companyShortName;
     action.isNew = true; 
@@ -338,6 +346,7 @@ eventData: any [] = [];
     action.eventId = data.id;
     action.actionObjectId = guidId;
     action.actionTypeId = index == 0 ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[9].id;
+    action.typeElement = true;
     action.isNew = true;
     action.modeEdition = true;
     return action;
@@ -576,7 +585,10 @@ eventData: any [] = [];
     let validatedString = event.itemData.typeId.toUpperCase();
     if(!validatedString.includes('BAHIA')){
       arrayActions[0].actionTypeId = environment.type_values.actionsTypical[3].id;
+      arrayActions[1].typeElement = arrayActions[0].typeElement = false;
       arrayActions[1].actionTypeId = environment.type_values.actionsTypical[7].id;
+    }else{
+      arrayActions[1].typeElement = arrayActions[0].typeElement = true;
     }
   }
 
@@ -604,6 +616,9 @@ eventData: any [] = [];
   }
   onChangePriorAuthorization(event, data) {
     data.withPriorAuthorization = event.checked;
+  }
+  onChangePriorAuthorizationAll(event){
+
   }
   onChangeInstructionTime(event, data: ActionsTemporaryModel) {
     data.instructionTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');

@@ -95,11 +95,11 @@
         </div>
         <div class="col-md-4-header ml-4">
             <span class="label"><strong>MA/MC</strong></span><br>
-            <ejs-checkbox #checkbox [checked]="withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+            <ejs-checkbox #checkbox [checked]="withPriorAuthorization" (change)="onChangePriorAuthorizationAll($event)"></ejs-checkbox>
         </div>
         <div class="col-md-3">
             <span class="label"><strong> </strong></span><br>
-            <ejs-checkbox #checkbox [checked]="withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+            <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
         </div>
     </div>
     <div class="card sio-card round-border">
@@ -116,7 +116,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-8 margin-full">
-                                        <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                        <div class="row" *ngIf="detail.typeElement">
                                             <div>
                                                 <span class="label"><strong>Operativo&nbsp;&nbsp;&nbsp;</strong></span><br>
                                                 <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOperative($event, actionDetail)"
@@ -136,14 +136,14 @@
                                   <div class="row">
                                     <div class="col-md-10" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div class="row col-md-12">
-                                          <div class="col-md-2 pr-0">
+                                          <div class="col-md-2 pr-0" [ngClass]="detail.modeEdition ? 'hide-div' : ''">
                                               <span class="label" *ngIf="detail.modeEdition"><strong>Buscar Elementos</strong></span><br>
-                                              <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)" *ngIf="detail.modeEdition">
+                                              <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
                                               </ejs-textbox>
                                           </div>
-                                          <div class="pt-4 m-1">
+                                          <div class="pt-4 m-1" [ngClass]="detail.modeEdition ? 'hide-div' : ''">
                                               <ejs-tooltip #tooltip content="Buscar Elementos">
-                                                  <span class="pointer" (click)="searchContentElement(actionDetail, detail.actionObjectId)" *ngIf="detail.modeEdition">
+                                                  <span class="pointer" (click)="searchContentElement(actionDetail, detail.actionObjectId)">
                                                       <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
                                                   </span>
                                               </ejs-tooltip>
@@ -156,7 +156,7 @@
                                               <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                             </div>
                                             <div class="col-md-2-event-actions">
-                                                <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                                <div class="row" *ngIf="detail.typeElement">
                                                     <div>
                                                         <span class="label"><strong>Indisponible</strong></span><br>
                                                         <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeUnavailable($event, actionDetail)"
@@ -178,10 +178,10 @@
                                             </div>
                                             <div class="col-md-1-event-actions ml-3">
                                               <br>
-                                              <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+                                              <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)" *ngIf="detail.typeElement"></ejs-checkbox>
                                           </div>
                                           <div class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
-                                              <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                              <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.typeElement">
                                                   <div>
                                                       <span class="label"><strong>Instrucción</strong></span><br>
                                                       <datetimekendo #instruction class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
@@ -209,7 +209,7 @@
                                               </div>
                                           </div>
                                           <div class="col-md-2-event-actions mr-4">
-                                              <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                              <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.typeElement">
                                                   <div>
                                                       <span class="label"><strong>Confirmación</strong></span><br>
                                                       <datetimekendo #confirmation class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
@@ -258,7 +258,7 @@
                                                       </ejs-textbox>
                                                   </div>
                                                   <div class="col-md-2-event-actions">
-                                                    <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                                    <div class="row" *ngIf="detail.typeElement">
                                                         <div>
                                                             <span class="label"><strong>Disponible&nbsp;&nbsp;</strong></span><br>
                                                             <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
@@ -280,10 +280,10 @@
                                                   </div>
                                                   <div class="col-md-1-event-actions ml-3">
                                                       <br>
-                                                      <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+                                                      <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)" *ngIf="detail.typeElement"></ejs-checkbox>
                                                   </div>
                                                   <div class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
-                                                      <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                                      <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.typeElement">
                                                           <div>
                                                               <span class="label"><strong>Instrucción</strong></span><br>
                                                               <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
@@ -311,7 +311,7 @@
                                                       </div>
                                                   </div>
                                                   <div class="col-md-2-event-actions mr-4">
-                                                      <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                                      <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.typeElement">
                                                           <div>
                                                               <span class="label"><strong>Confirmación</strong></span><br>
                                                               <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
@@ -326,7 +326,7 @@
                                                   </div>
                                                   <div class="col-md-1-event-actions">
                                                     <br>
-                                                    <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+                                                    <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
                                                 </div>
                                               </div>
                                           </div>
@@ -343,7 +343,7 @@
         <div class="row py-y">
             <button type="button" class="btn sio-btn-secondary" (click)="closeModal()"
                 data-dismiss="modal">Cancelar</button>
-            <button type="button" (click)="validateForm()" class="btn sio-btn-primary">Guardar</button>
+            <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Guardar</button>
         </div>
     </div>
 </div>
