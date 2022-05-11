@@ -495,7 +495,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.$sectionTimes.consecutive(flowAndPanel);
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.initialActions)));
+        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.flow.actions)));
         this.flowDescription = this.flow.description;
       },
         error => {
@@ -640,7 +640,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.getElementsAsociate();
         this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.initialActions)));
+        this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.flow.actions)));
         this.flowDescription = this.flow.description;
       },
         error => {

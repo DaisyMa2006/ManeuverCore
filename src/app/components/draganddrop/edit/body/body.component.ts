@@ -110,6 +110,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   statusActionCompare: { inaction: string; ejecutada: string; created: string; approved: string; cancelado: string; };
   stylefile = false;
   stylefileValidated = false;
+  defaultValueAction: string = '';
 
   constructor(
     private flowService: FlowService,
@@ -129,9 +130,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     let actionSelectect = !isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
     this.selectedAction = !isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
     this.selectedElement = !isNullOrUndefined(this.action.elementName) ? this.action.elementName : 'Seleccione elemento';
-    if (this.selectedAction == 'Seleccione acción') {
-      this.action.actionTypeId = '';
-    }
+    this.defaultValueAction = this.selectedAction == 'Seleccione acción' ? '' : actionSelectect.id;
     this.setSubscribers();
     this.statusActionCompare = {
       'inaction': environment.type_values.statusEnEjecucionAction,
@@ -153,8 +152,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       this.stylefile = false;
       this.stylefileValidated = false;
     }
-
-
   }
   //desusbcrición 
   ngOnDestroy(): void {
@@ -266,6 +263,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     if (!isNullOrUndefined(event.itemData)) {
       this.selectedAction = event.itemData.value;
       this.action.actionTypeId = event.itemData != null ? event.itemData.id : undefined;
+      this.defaultValueAction = event.itemData != null ? event.itemData.id : '';
       this.action.active = !isNullOrUndefined(event.itemData.id) ? event.itemData.id == this.verification_action ? false : true : true;
       this.action.instructionTimeChecked = this.action.active == false ? true : this.action.instructionTimeChecked;
       this.action.confirmationTimeChecked = this.action.active == false ? true : this.action.confirmationTimeChecked;
@@ -575,6 +573,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     }
     let actionSelectect = !isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
     this.selectedAction = !isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
+    this.defaultValueAction = this.selectedAction == 'Seleccione acción' ? '' : actionSelectect.id;
     if (changes['actions'] != undefined) {
       if (changes['actions'].currentValue && (this.activateComboAction || this.activateComboElement)) {
         this.searchActionTypeId();
