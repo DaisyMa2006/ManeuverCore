@@ -23,6 +23,7 @@ import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetim
 import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
 import { AuthenticationService } from '@auth/authentication.service';
 import { ActivatedRoute } from '@angular/router';
+import { SignalRService } from 'src/app/events/signalr.service';
 
 
 @Component({
@@ -91,8 +92,10 @@ eventData: any [] = [];
    @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
   eventUrlId: string;
   validatedTypeElement: boolean = false;
+  countActons: number;
 
   constructor(private loadingScreenService: LoadingScreenService,
+              private signalRService: SignalRService,
               private route: ActivatedRoute,
               private elementControllerService: ElementControllerService,
               private sioAlertService: SioAlertService,
@@ -111,6 +114,13 @@ eventData: any [] = [];
     this.definedValuesForDefault();
     this.user = this.auth.user();
     this.validated = this.auth.objectPermissions();
+    this.listFilteredElements = this.elementsSelected = this.elementsForEvent = this.elementsFind = [];
+  }
+
+  ngAfterViewInit() {
+    this.signalRService.broadCastListener("actionsTemporary", this.updateActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener("newActionsTemporary", this.newActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener("deleteActionsTemporary", this.deleteActionsTemporaryModeListener, this);
   }
   //Carga listado de acciones por defecto
   loadEnableDeafult() {
@@ -153,6 +163,36 @@ eventData: any [] = [];
     this.event.eventTypeId = this.eventsTypes[0].id;
     this.event.isNew = true;
   }
+
+   /**
+   * trigger event real time in new actionsTemporary
+   * @param actionsTemporary 
+   */
+    newActionsTemporaryModeListener(actionsTemporary){
+      let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+      if(indexAction == -1){
+        actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
+        this.actionsTemporary.push(actionsTemporary);
+      }else{
+        this.actionsTemporary[indexAction].forEach(action => { action.isNew = false; action.modeEdition = false; });
+      }
+    }
+    /**
+     * trigger event real time in update actionsTemporary
+     * @param actionsTemporary 
+     */
+    updateActionsTemporaryModeListener(actionsTemporary){
+      debugger
+    }
+    /**
+     * trigger event real time in delete actionsTemporary
+     * @param actionsTemporary 
+     */
+    deleteActionsTemporaryModeListener(actionsId){
+        let indexAction = this.actionsTemporary.findIndex(action => action[0].id == actionsId[0]);
+        if(indexAction != -1)
+          this.actionsTemporary.splice(indexAction,1);
+    }
 
   validateForm(){
     if (isNullOrUndefined(this.event.date) || this.event.date == "aN/aN/NaN aN:aN") {
@@ -236,13 +276,18 @@ eventData: any [] = [];
     this.viewElementForEvent();
     this.loadingScreenService.startLoading();
       this.eventManerversControllerService.createEvent(event).then(() => {
+        this.event.isNew = false;
+        if(this.actionsTemporary.length == 0) 
+          this.loadingScreenService.stopLoading();
+        
         this.actionsTemporary.forEach((action, index) =>{
           this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
-            if (resp) 
+            if (resp) {
               if(this.actionsTemporary.length == (index +1)){
                 this.loadingScreenService.stopLoading();
                 this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
               }
+            }
             },
             errorActionsTemporary => {
               this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorActionsTemporary));
@@ -271,13 +316,13 @@ eventData: any [] = [];
   defineActionsForEvent(element){
     let actions = [];
     let validatedString = element.typeId.toUpperCase();
-    let validatedTypeElement = !validatedString.includes('BAHIA');
-    if(validatedTypeElement){
-      actions.push({action: environment.type_values.actionsTypical[3].id, typeElement: false});
-      actions.push({action:environment.type_values.actionsTypical[7].id, typeElement: false});
+    let typeElement = !validatedString.includes('BAHIA');
+    if(typeElement){
+      actions.push({action: environment.type_values.actionsTypical[3].id, validatedTypeElement: false});
+      actions.push({action:environment.type_values.actionsTypical[7].id, validatedTypeElement: false});
     }else{
-      actions.push({action:environment.type_values.actionShot.id, typeElement: true});
-      actions.push({action:environment.type_values.actionsTypical[9].id, typeElement: true});
+      actions.push({action:environment.type_values.actionShot.id, validatedTypeElement: true});
+      actions.push({action:environment.type_values.actionsTypical[9].id, validatedTypeElement: true});
     }
     return actions;
   }
@@ -292,7 +337,7 @@ eventData: any [] = [];
     action.elementId = element.id; 
     action.elementName = element.name;
     action.elementTypeId = element.typeId; 
-    action.typeElement = index == 0 ? typeActions[0].typeElement : typeActions[1].typeElement;
+    action.validatedTypeElement = index == 0 ? typeActions[0].validatedTypeElement : typeActions[1].validatedTypeElement;
     action.elementCompanyName = element.companyName; 
     action.elementCompanyShortName = element.companyShortName;
     action.isNew = true; 
@@ -346,10 +391,16 @@ eventData: any [] = [];
     action.eventId = data.id;
     action.actionObjectId = guidId;
     action.actionTypeId = index == 0 ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[9].id;
-    action.typeElement = true;
+    action.validatedTypeElement = true;
     action.isNew = true;
     action.modeEdition = true;
     return action;
+  }
+
+  clickedEditAndCancelAll(edition){
+    this.actionsTemporary.forEach(action =>{ 
+      action[0].modeEdition = action[1].modeEdition =edition; 
+    })
   }
 
   clickedEdit(arrayActions: Array<ActionsTemporaryModel>) {
@@ -410,11 +461,18 @@ eventData: any [] = [];
     });
   }
 
-  clickedSave(actionsData) {
+  clickedSaveAll(){
+    this.countActons = 0;
+    this.actionsTemporary.forEach(actions =>{
+      this.clickedSave(actions, true);
+    })
+  }
+
+  clickedSave(actionsData, multiple) {
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
     if (actionsData[0].isNew)
-      this.saveActionsService(actionsData);
+      this.saveActionsService(actionsData, multiple);
     else
       this.editActionsService(actionsData, actionsData);
   }
@@ -432,14 +490,22 @@ eventData: any [] = [];
       })
   }
 
-  saveActionsService(actionsData) {
+  saveActionsService(actionsData, multiple) {
     this.loadingScreenService.startLoading();
     if (this.validateFormBeforeSave(actionsData)) {
       this.setCheckTimeClickedSave(actionsData);
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
         if (resp) {
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-          this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
+          if(multiple){
+            this.countActons++;
+            if(this.countActons == this.actionsTemporary.length){
+              this.loadingScreenService.stopLoading();
+              this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+            }
+          }else{
+            setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+            this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
+          }
         }
       },
         error => {
@@ -585,10 +651,10 @@ eventData: any [] = [];
     let validatedString = event.itemData.typeId.toUpperCase();
     if(!validatedString.includes('BAHIA')){
       arrayActions[0].actionTypeId = environment.type_values.actionsTypical[3].id;
-      arrayActions[1].typeElement = arrayActions[0].typeElement = false;
+      arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = false;
       arrayActions[1].actionTypeId = environment.type_values.actionsTypical[7].id;
     }else{
-      arrayActions[1].typeElement = arrayActions[0].typeElement = true;
+      arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = true;
     }
   }
 
@@ -721,8 +787,8 @@ eventData: any [] = [];
       this.generateMessageSioNotification('error', '', 'La hora de confirmación de esta acción debe ser mayor o igual a la de ocurrencia o de instruccíon.', true, true, false);
   }
 
-  onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>) {
-    arrayActions[0].dna = arrayActions[1].dna = Number.parseFloat(event.value).toFixed(2);
+  onChangeValueDNA(event) {
+    this.event.dna = Number.parseFloat(event.value).toFixed(2);
   }
 
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {

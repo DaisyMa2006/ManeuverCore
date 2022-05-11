@@ -23,6 +23,7 @@ export class EventsModel extends Deserializable {
     hasFrecuencyEvents: boolean;
     hasVoltageEvents: boolean;
     isNew: boolean;
+    dna: string;
 }
 
  
