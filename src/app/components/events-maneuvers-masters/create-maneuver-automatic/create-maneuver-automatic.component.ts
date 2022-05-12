@@ -256,10 +256,10 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       this.validateTransitions(flow)
         .then(() => {
           if(isNullOrUndefined(this.flowSelected)) {
-            flow.id = null;
-            // this.createFlow(flow);
+            flow.id = undefined;
+            this.createFlow(flow);
           }else {
-            // this.updateFlow(flow);
+            this.updateFlow(flow);
           }
         });
     }
