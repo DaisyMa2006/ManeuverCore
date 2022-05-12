@@ -79,7 +79,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   mapDataModal() {
     this.actionsEvent = this.setActionsModal(this.dataEvent.actionsTemporary);
-    this.dateManeuver = this.actionsEvent.length > 0 ? this.setLessDateOfActions() : moment(new Date()).format("MM/DD/YYYY HH:mm");
+    this.dateManeuver = this.actionsEvent.length > 0 ? this.setLessDateOfActions(this.actionsEvent) : moment(new Date()).format("MM/DD/YYYY HH:mm");
     this.dateCreateManeuver.setValue(moment(this.dateManeuver).toDate());
     this.flows = this.dataEvent.flows.length > 0 ? this.dataEvent.flows.map(itemFlow => {itemFlow.selected = false; return itemFlow}) : [];
     this.valueDescription = this.setDescription();
@@ -137,8 +137,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     return actions;
   }
 
-  setLessDateOfActions(): string {
-    let actionsFilter = this.actionsEvent.filter(itemAction => !isNullOrUndefined(itemAction.instructionTime));
+  setLessDateOfActions(actions): string {
+    let actionsFilter = actions.filter(itemAction => !isNullOrUndefined(itemAction.instructionTime));
     let date = moment(new Date()).format("MM/DD/YYYY HH:mm");
     if(actionsFilter.length > 0) {
       let actionsSort = this.utilities.sortingByLessDate([...actionsFilter], 'instructionTime');
@@ -252,14 +252,14 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   createOrEditManeuver() {
     if(this.validateForm()) {
       this.loadingScreenService.startLoading();
-      this.validateTransitions()
+      let flow = isNullOrUndefined(this.flowSelected) ? this.setModelFlow() : this.setModelFlowSelected();
+      this.validateTransitions(flow)
         .then(() => {
           if(isNullOrUndefined(this.flowSelected)) {
-            let flow = this.setModelFlow();
+            flow.id = undefined;
             this.createFlow(flow);
           }else {
-            this.setModelFlowSelected();
-            this.updateFlow();
+            this.updateFlow(flow);
           }
         });
     }
@@ -280,14 +280,9 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     return this.errorTimes == '';
   }
 
-  validateTransitions() {
-    return new Promise((resolve) => {
-      resolve(true);
-    });
-  }
-
   setModelFlow() {
     let flow = new FlowModel();
+    flow.id = Guid.create().toString();
     flow.actions = this.actionsEvent.length > 0 ? this.setActionsToCreate() : [];
     flow.consignmentId = this.dataEvent.consecutive;
     flow.startDate = this.dateManeuver;
@@ -296,7 +291,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     flow.flowTypeId = environment.FlowType.programada;
     flow.statusTypeId = this.setStatusFlow(flow.actions);
     flow.userEditing = flow.statusTypeId == environment.approved ? this.user['name'] : '';
-    flow.realStartDate = flow.statusTypeId == environment.inaction || flow.statusTypeId == environment.finished ? this.setLessDateOfActions() : null;
+    flow.realStartDate = flow.statusTypeId == environment.inaction || flow.statusTypeId == environment.finished ? this.setLessDateOfActions(flow.actions) : null;
     flow.realEndDate = flow.statusTypeId == environment.finished ? flow.endDate : null;
     flow.description = this.valueDescription;
     flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
@@ -304,13 +299,15 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   setModelFlowSelected() {
-    this.flowSelected.actions = this.mergeActionsWithFlow(this.flowSelected.actions);
-    this.flowSelected.statusTypeId = this.setStatusFlow(this.flowSelected.actions);
-    this.flowSelected.userEditing = this.flowSelected.statusTypeId == environment.approved ? this.user['name'] : '';
-    this.flowSelected.startDate = this.flowSelected.statusTypeId == environment.inaction || this.flowSelected.statusTypeId == environment.finished ? this.flowSelected.actions[0].scheduledStartDate : this.flowSelected.startDate;
-    this.flowSelected.endDate = this.flowSelected.statusTypeId == environment.inaction || this.flowSelected.statusTypeId == environment.finished ? this.flowSelected.actions[this.flowSelected.actions.length - 1].scheduledStartDate : this.flowSelected.endDate;
-    this.flowSelected.realStartDate = this.flowSelected.statusTypeId == environment.inaction || this.flowSelected.statusTypeId == environment.finished ? this.setLessDateOfActions() : null;
-    this.flowSelected.realEndDate = this.flowSelected.statusTypeId == environment.finished ? this.setEndDateFlow(this.flowSelected.actions) : null;
+    let flow = JSON.parse(JSON.stringify(this.flowSelected));
+    flow.actions = this.mergeActionsWithFlow(flow.actions);
+    flow.statusTypeId = this.setStatusFlow(flow.actions);
+    flow.userEditing = flow.statusTypeId == environment.approved ? this.user['name'] : '';
+    flow.startDate = flow.statusTypeId == environment.inaction || flow.statusTypeId == environment.finished ? flow.actions[0].scheduledStartDate : flow.startDate;
+    flow.endDate = flow.statusTypeId == environment.inaction || flow.statusTypeId == environment.finished ? flow.actions[flow.actions.length - 1].scheduledStartDate : flow.endDate;
+    flow.realStartDate = flow.statusTypeId == environment.inaction || flow.statusTypeId == environment.finished ? this.setLessDateOfActions(flow.actions) : null;
+    flow.realEndDate = flow.statusTypeId == environment.finished ? this.setEndDateFlow(flow.actions) : null;
+    return flow
   }
 
   setActionsToCreate() {
@@ -374,6 +371,15 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     return status;
   }
 
+  validateTransitions(flow) {
+    //Realizar un metodo que extraiga la primera acción del elemento para obtener los elementos a consultar.
+    //Realizar un metodo de consulta que recorra estos elementos y devuelva toda la información de las acciones de DB
+    //En este metodo implementar la validación de transciones basandome en la del index.
+    return new Promise((resolve) => {
+      resolve(true);
+    });
+  }
+
   createFlow(flow) {
     this.flowService.saveFlow(flow, this.validated.USUARIO_CND)
       .then((flowSave) => {
@@ -386,8 +392,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       });
   }
 
-  updateFlow() {
-    this.flowService.update(this.flowSelected, this.validated.USUARIO_CND, undefined)
+  updateFlow(flow) {
+    this.flowService.update(flow, this.validated.USUARIO_CND, undefined)
     .then((response) => {
       this.loadingScreenService.stopLoading();
         this.userMessages("La maniobra fue editada exitosamente.", "success", "", "text", '/maniobras/event/' + response.flow.id)
