@@ -86,7 +86,7 @@
             </span>
             <span (click)="clickedEditAndCancelAll(true)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar">                
             </span>
-            <span (click)="clickedSaveAll()" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" [ngClass]="event.isNew ? 'disable-div':''">                
+            <span (click)="clickedSaveAll()" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" [ngClass]="event.isNew ? '':''">                
             </span>
             <span (click)="clickedEditAndCancelAll(false)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar">                
             </span>
@@ -123,7 +123,7 @@
                                             </div>
                                             <div class="ml-3 pt-2" [ngClass]="detail.operativeTimeChecked ? 'disable-div' : ''">
                                                 <span class="label"></span><br>
-                                                <em [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, detail, true)"></em>
+                                                <em [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, true)"></em>
                                             </div>
                                         </div>
                                     </div>
@@ -163,7 +163,7 @@
                                                     </div>
                                                     <div class="ml-2 pt-2" [ngClass]="detail.unavailableTimeChecked ? 'disable-div' : ''">
                                                         <span class="label"></span><br>
-                                                        <em [ngClass]="detail.unavailableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="unavailableTimeChecked(actionDetail, detail, true)"></em>
+                                                        <em [ngClass]="detail.unavailableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="unavailableTimeChecked(actionDetail, true)"></em>
                                                     </div>
                                                 </div>
                                             </div>
@@ -222,7 +222,7 @@
                                           </div>
                                           <div class="col-md-1-event-actions">
                                             <br>
-                                            <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
+                                            <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
                                         </div>
                                         </div>
                                     </div>
@@ -233,7 +233,7 @@
                                       </span>
                                       <span (click)="clickedDelete(actionDetail, data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
-                                      <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition" [ngClass]="event.isNew ? 'disable-div':''">                
+                                      <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition" [ngClass]="event.isNew ? '':''">                
                                       </span>
                                       <span (click)="clickedCancel(actionDetail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="detail.modeEdition">                
                                       </span>
@@ -265,7 +265,7 @@
                                                         </div>
                                                         <div class="ml-2 pt-2" [ngClass]="detail.availableTimeChecked ? 'disable-div' : ''">
                                                             <span class="label"></span><br>
-                                                            <em [ngClass]="detail.availableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="availableTimeChecked(actionDetail, detail, true)"></em>
+                                                            <em [ngClass]="detail.availableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="availableTimeChecked(actionDetail, true)"></em>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -337,11 +337,12 @@
                 </div>
             </div>
         </div>
-
-        <div class="row py-y">
-            <button type="button" class="btn sio-btn-secondary" (click)="closeModal()"
-                data-dismiss="modal">Cancelar</button>
-            <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Guardar</button>
+        <div class="col-md-12 py-2 d-flex justify-content-center">
+            <div class="row">
+                <button type="button" class="btn sio-btn-secondary" (click)="closeModal()"
+                    data-dismiss="modal">Cancelar</button>
+                <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Guardar</button>
+            </div>
         </div>
     </div>
 </div>

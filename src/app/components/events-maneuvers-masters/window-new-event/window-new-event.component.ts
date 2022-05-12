@@ -174,7 +174,7 @@ eventData: any [] = [];
         actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
         this.actionsTemporary.push(actionsTemporary);
       }else{
-        this.actionsTemporary[indexAction].forEach(action => { action.isNew = false; action.modeEdition = false; });
+        this.actionsTemporary[indexAction].forEach(action => { action.isNew = false; });
       }
     }
     /**
@@ -182,7 +182,17 @@ eventData: any [] = [];
      * @param actionsTemporary 
      */
     updateActionsTemporaryModeListener(actionsTemporary){
-      debugger
+      let indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+      if(indexActions != -1 && actionsTemporary.length == 2){
+        // actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = !this.saveActionsDefault;
+        this.actionsTemporary[indexActions] = [...actionsTemporary];
+      }
+      else
+        if(indexActions != -1 && actionsTemporary.length == 1){
+          // actionsTemporary[0].modeEdition = !this.saveActionsDefault;
+          let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
+          this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+        }
     }
     /**
      * trigger event real time in delete actionsTemporary
@@ -342,6 +352,7 @@ eventData: any [] = [];
     action.elementCompanyShortName = element.companyShortName;
     action.isNew = true; 
     action.modeEdition = true;
+    action.userEditing = this.user.name;
     return action;
   }
   //Limpia formulario de eventos
@@ -394,6 +405,7 @@ eventData: any [] = [];
     action.validatedTypeElement = true;
     action.isNew = true;
     action.modeEdition = true;
+    action.userEditing = this.user.name;
     return action;
   }
 
@@ -608,6 +620,9 @@ eventData: any [] = [];
       action.instructionTimeChecked = !isNullOrUndefined(action.instructionTime);
       action.occurrenceTimeChecked = !isNullOrUndefined(action.occurrenceTime);
       action.confirmationTimeChecked = !isNullOrUndefined(action.confirmationTime);
+      action.availableTimeChecked = !isNullOrUndefined(action.available);
+      action.unavailableTimeChecked = !isNullOrUndefined(action.unavailable);
+      action.operativeTimeChecked = !isNullOrUndefined(action.operative);
     });
   }
 
@@ -659,13 +674,13 @@ eventData: any [] = [];
   }
 
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
-    arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
+    arrayActions[0].available = arrayActions[1].available = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
   onChangeOperative(event, arrayActions: Array<ActionsTemporaryModel>) {
-    arrayActions[0].operative = arrayActions[1].operative = moment(event).format('MM/DD/YYYY HH:mm');
+    arrayActions[0].operative = arrayActions[1].operative = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
   onChangeUnavailable(event, arrayActions: Array<ActionsTemporaryModel>) {
-    arrayActions[0].unavailable = arrayActions[1].unavailable = moment(event).format('MM/DD/YYYY HH:mm');
+    arrayActions[0].unavailable = arrayActions[1].unavailable = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
 
   onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
@@ -696,40 +711,49 @@ eventData: any [] = [];
     data.confirmationTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
 
-  operativeTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedOperative: boolean) {
-    data.operative = data.operative == undefined ? this.utils.convertDate(new Date()) : data.operative;
-    if (!isNullOrUndefined(data.operative)) {
-      if (Date.parse(data.operative) > Date.parse(this.utils.convertDate(new Date()))) {
+  operativeTimeChecked(actionsArray, clickedOperative: boolean) {
+    actionsArray = actionsArray.map(action =>{
+      action.operative = action.operative == undefined ? this.utils.convertDate(new Date()) : action.operative;
+      return action;
+    })
+    if (!isNullOrUndefined(actionsArray[0].operative)) {
+      if (Date.parse(actionsArray[0].operative) > Date.parse(this.utils.convertDate(new Date()))) {
         this.generateMessageSioNotification('error', '', 'La hora de Operación de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
-        if (clickedOperative && !data.isNew) {
-          this.editActionsService([data], actionsArray);
+        if (clickedOperative && !actionsArray[0].isNew) {
+          this.editActionsService(actionsArray, actionsArray);
         }
       }
     }
   }
 
-  unavailableTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedUnavailable: boolean) {
-    data.unavailable = data.unavailable == undefined ? this.utils.convertDate(new Date()) : data.unavailable;
-    if (!isNullOrUndefined(data.unavailable)) {
-      if (Date.parse(data.unavailable) > Date.parse(this.utils.convertDate(new Date()))) {
+  unavailableTimeChecked(actionsArray, clickedUnavailable: boolean) {
+    actionsArray = actionsArray.map(action =>{
+      action.unavailable = action.unavailable == undefined ? this.utils.convertDate(new Date()) : action.unavailable;
+      return action;
+    })
+    if (!isNullOrUndefined(actionsArray[0].unavailable)) {
+      if (Date.parse(actionsArray[0].unavailable) > Date.parse(this.utils.convertDate(new Date()))) {
         this.generateMessageSioNotification('error', '', 'La hora de Indisponible de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
-        if (clickedUnavailable && !data.isNew) {
-          this.editActionsService([data], actionsArray);
+        if (clickedUnavailable && !actionsArray[0].isNew) {
+          this.editActionsService(actionsArray, actionsArray);
         }
       }
     }
   }
 
-  availableTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedAvailable: boolean) {
-    data.available = data.available == undefined ? this.utils.convertDate(new Date()) : data.available;
-    if (!isNullOrUndefined(data.available)) {
-      if (Date.parse(data.available) > Date.parse(this.utils.convertDate(new Date()))) {
+  availableTimeChecked(actionsArray, clickedAvailable: boolean) {
+    actionsArray = actionsArray.map(action =>{
+      action.available = action.available == undefined ? this.utils.convertDate(new Date()) : action.available;
+      return action;
+    })
+    if (!isNullOrUndefined(actionsArray[0].available)) {
+      if (Date.parse(actionsArray[0].available) > Date.parse(this.utils.convertDate(new Date()))) {
         this.generateMessageSioNotification('error', '', 'La hora de Disponible de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
-        if (clickedAvailable && !data.isNew) {
-          this.editActionsService([data], actionsArray);
+        if (clickedAvailable && !actionsArray[0].isNew) {
+          this.editActionsService(actionsArray, actionsArray);
         }
       }
     }
