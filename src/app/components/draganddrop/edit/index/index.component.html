@@ -2,7 +2,7 @@
     [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((!isEditing || !blockComponent) ? 'disabledAll': '')">
     <div class="row"
         [ngClass]="((((validated.MANEUVER_AGREGAR_ACCIONES || (validated.MANEUVER_AGREGAR_ACCIONES_AGENTE && (flowStatus == statusCompare))) && isEditing) || typePanel == 'typicalsFlows') && (matrices!=undefined && matrices!='') && (elements != undefined && elements != null && elements.length > 0)) ? '' : 'disable-actions'">
-        <ul class="list-group list-group-horizontal-lg ulPadding">
+        <ul class="list-group list-group-horizontal-lg ulPaddingDisplay">
             <div class="chipModify hover" *ngFor="let actionGrop of actionGroupSelected; let posicion=index"
                 [ngClass]="[(posicion === numberActionSelected ? 'active' : ''), (actionGrop.id == verificationAction && selectedElements.length == 0 ? 'disable-actions' : '')]" (mouseover)='mouseOverActions(posicion)'
                 (mouseout)='mouseOutActions()'>
