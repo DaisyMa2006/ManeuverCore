@@ -15,16 +15,16 @@ import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacor
 import * as moment from 'moment';
 import { of, throwError } from 'rxjs';
 
-import { CreateNewEventComponent } from './create-new-event.component';
+import { WindowNewEvent } from './window-new-event.component';
 
-describe('CreateNewEventComponent', () => {
-  let component: CreateNewEventComponent;
-  let fixture: ComponentFixture<CreateNewEventComponent>;
+describe('WindowNewEvent', () => {
+  let component: WindowNewEvent;
+  let fixture: ComponentFixture<WindowNewEvent>;
   let eventsService: EventsService;
   let actionsTemporaryService: ActionsTemporaryService;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CreateNewEventComponent ],
+      declarations: [ WindowNewEvent ],
       imports: [
         HttpModule,
         HttpClientTestingModule,
@@ -46,7 +46,7 @@ describe('CreateNewEventComponent', () => {
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CreateNewEventComponent);
+    fixture = TestBed.createComponent(WindowNewEvent);
     eventsService = TestBed.get(EventsService);
     actionsTemporaryService = TestBed.get(ActionsTemporaryService);
     component = fixture.componentInstance;
@@ -62,7 +62,6 @@ describe('CreateNewEventComponent', () => {
     component.radioButtonOne = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
     component.radioButtonTwo = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
     component.textbox = jasmine.createSpyObj(TextBoxComponent, ['ngOnInit']);
-    component.showModal();
     expect(component.$newEventModal.show).toHaveBeenCalled();
   });
   it('closeModal', () => {
@@ -70,7 +69,6 @@ describe('CreateNewEventComponent', () => {
     component.radioButtonOne = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
     component.radioButtonTwo = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
     component.textbox = jasmine.createSpyObj(TextBoxComponent, ['ngOnInit']);
-    component.closeModal();
     expect(component.$newEventModal.hide).toHaveBeenCalled();
   });
 
@@ -140,7 +138,7 @@ describe('CreateNewEventComponent', () => {
   it('onChangeSelectElement', () => {
     component.listFilteredElements = elementsIndexDbMock.slice();
     let event = {value: [component.listFilteredElements[0].id,component.listFilteredElements[1].id]};
-    component.onChangeSelectElement(event);
+    component.onChangeSelectElementEvent(event);
     expect(component.elementsSelected).toBeDefined();
   });
 
@@ -157,14 +155,14 @@ describe('CreateNewEventComponent', () => {
   it('searchContentElement', () => {
     component.searchElements = 'Azul';
     component.allElements = elementsIndexDbMock.slice();
-    component.searchContentElement();
+    component.searchContentElementEvent();
     expect(component.listFilteredElements).toBeDefined();
   });
 
   it('searchContentElement with null', () => {
     component.searchElements = null;
     component.allElements = elementsIndexDbMock.slice();
-    component.searchContentElement();
+    component.searchContentElementEvent();
     expect(component.listFilteredElements).toBeDefined();
   });
 
