@@ -44,7 +44,7 @@ export class WindowNewEvent implements OnInit {
   public isModalCopyConsigment: boolean = true;
   public titleModal = 'Nuevo Evento';
   /**Configuration of multiselect */
-  @ViewChild('checkbox') public checkbox: MultiSelectComponent;
+  @ViewChild('elementsCheck') public elementsCheck: MultiSelectComponent;
   public fields: Object = { text: 'name', value: 'id' };
   public elementsSelected = new Array<string>();
   /**Globals */
@@ -58,8 +58,8 @@ export class WindowNewEvent implements OnInit {
   event: EventsModel = new EventsModel();
   searchElementsEvent: any;
   searchElements: any;
-  listFilteredElementsEvent: any[];
-  listFilteredElements: any[];
+  listFilteredElementsEvent: any[] = [];
+  listFilteredElements: any[] = [];
   elementsFind: any[];
   elementsForEvent: any[];
   messageError: string;
@@ -94,6 +94,7 @@ eventData: any [] = [];
   validatedTypeElement: boolean = false;
   countActons: number;
   editActionsAll: boolean = true;
+  typeEventCheckOne: boolean = true;
 
   constructor(private loadingScreenService: LoadingScreenService,
               private signalRService: SignalRService,
@@ -109,13 +110,27 @@ eventData: any [] = [];
               }
 
   ngOnInit(): void {
+    this.listFilteredElements = this.elementsSelected = this.elementsForEvent = this.elementsFind = [];
     this.getAllElements();
     this.getStatusEvent();
     this.loadEnableDeafult();
-    this.definedValuesForDefault();
+    this.loadEventForDB();
     this.user = this.auth.user();
     this.validated = this.auth.objectPermissions();
-    this.listFilteredElements = this.elementsSelected = this.elementsForEvent = this.elementsFind = [];
+  }
+  loadEventForDB() {
+    this.eventManerversControllerService.getEventById(this.eventUrlId).then((data) => {
+      if(!isNullOrUndefined(data)){
+        this.editActionsAll = false;
+        if(!isNullOrUndefined(data.element)){this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,data.element];}
+        this.definedValuesForDefault(data.id,moment(data.date).format('MM/DD/YYYY HH:mm'),data.statusTypeId,data.eventTypeId,data.dna,data.description,data.element,false);
+        this.loadObjectActionsTemporary(data);
+      }
+    }).catch(errorEvent =>{
+      if(errorEvent.status == '404'){
+        this.definedValuesForDefault(this.eventUrlId,moment().format('MM/DD/YYYY HH:mm'),environment.statusEventInCreated,this.eventsTypes[0].id,null,'',null,true);
+      }
+    })
   }
 
   ngAfterViewInit() {
@@ -157,12 +172,40 @@ eventData: any [] = [];
     });
   }
   //Define valores por defecto del evento
-  definedValuesForDefault() {
-    this.event.id = this.eventUrlId;
-    this.event.date = moment().format('MM/DD/YYYY HH:mm');
-    this.event.statusTypeId = environment.statusEventInCreated;
-    this.event.eventTypeId = this.eventsTypes[0].id;
-    this.event.isNew = true;
+  definedValuesForDefault(eventUrlId,date,status,eventTypeId,dna,description,element,isNew) {
+    this.event.id = eventUrlId;
+    this.event.date = date;
+    this.event.statusTypeId = status;
+    this.event.eventTypeId = eventTypeId;
+    this.radioButtonOne.checked = (eventTypeId == this.eventsTypes[0].id);
+    this.radioButtonTwo.checked = (eventTypeId == this.eventsTypes[1].id);
+    this.event.dna = dna;
+    this.event.description = description;
+    if(!isNullOrUndefined(element)){
+      this.event.elementId = element.id;
+      this.elementsCheck.value = [element.id];
+    }
+    this.event.isNew = isNew;
+  }
+  //Carga data de las acciones temporales
+  loadObjectActionsTemporary(data) {
+      if (data.actionsTemporary.length != 0) {
+        let actionsDetailsByEvent = [...data.actionsTemporary];
+        this.actionsTemporary = [];
+        actionsDetailsByEvent.forEach(action => {
+          let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
+          if (!isNullOrUndefined(dataForPush)) {
+            if (this.actionsTemporary.length == 0)
+              this.actionsTemporary.push(dataForPush);
+            else {
+              let index = this.actionsTemporary.findIndex(ap => ap[0].actionObjectId == dataForPush[0].actionObjectId);
+              if (index == -1)
+                this.actionsTemporary.push(dataForPush);
+            }
+          }
+        });
+      }
+    return data;
   }
 
    /**
@@ -405,7 +448,10 @@ eventData: any [] = [];
   clickedEditAndCancelAll(edition){
     this.editActionsAll = edition;
     this.actionsTemporary.forEach(action =>{ 
-      action[0].modeEdition = action[1].modeEdition =edition; 
+      if(edition)
+        action[0].modeEdition = action[1].modeEdition = (action[0].userEditing == this.user.name || (isNullOrUndefined(action[0].userEditing))); 
+      else  
+      action[0].modeEdition = action[1].modeEdition = edition;
     })
   }
 
