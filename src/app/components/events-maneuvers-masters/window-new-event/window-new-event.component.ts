@@ -858,6 +858,10 @@ eventData: any [] = [];
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
   }
 
+  closeWindow(){
+    window.close();
+  }
+
   generateMessageSioNotification(typeNotification: string, titleNotification: string, message: string, closeButton: boolean, cancelButton: boolean, confirmButton: boolean) {
     const Notificationalert = new SioAlertModel(
       {
