@@ -22,7 +22,7 @@
                         <e-columns>
                             <e-column field='id' [visible]="false" isPrimaryKey='true'></e-column>
                             <e-column field='element' headerText='Elemento' width='150' format="yMd"></e-column>
-                            <e-column field='actionError' headerText='Acción' width='100'></e-column>
+                            <e-column field='actionError' headerText='Acción' width='60'></e-column>
                             <e-column field='beforeAction' headerText='Acción anterior' width='100'></e-column>
                             <e-column field='scheduledStartDate' headerText='T.Programada' width='100'>
                                 <ng-template #template let-data> {{data.scheduledStartDate | ddMMyyyy}} </ng-template>
@@ -30,7 +30,7 @@
                             <e-column field='occurrenceTime' headerText='T.Ocurrencia' width='100'>
                                 <ng-template #template let-data> {{data.occurrenceTime | ddMMyyyy}} </ng-template>
                             </e-column>
-                            <e-column field='pageRoute' headerText='Maniobra' width='150' format="yMd">
+                            <e-column field='pageRoute' headerText='Maniobra' width='80' format="yMd">
                                 <ng-template #template let-data>
                                     <span
                                         *ngIf="(data.originPanel == consignmentPanel || data.originPanel == eventsPanel) && data.pageRoute.route != null; else notRoute">

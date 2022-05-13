@@ -629,6 +629,7 @@ export const environment = {
   actionOriginPanelIdVoltageControl: '61729763-ae41-480c-8573-fd3bec3e05cc',
   actionOriginPanelIdHistorical: '87c93011-6247-4a16-862f-4f8fd4cad547',
   actionOriginPanelIdTypicals: '00df3b6d-6779-46f5-a781-e92149ed7568',
+  actionOriginPanelIdGeneration: 'e23cc7d8-89e7-48d4-6da1-08d91f0e6f83',
 
   permissions: {
     "CARGAR_IMPACTO_OPERATIVO": "CARGAR IMPACTO OPERATIVO",

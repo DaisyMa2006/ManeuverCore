@@ -99,9 +99,12 @@ export class ModalNotificationValidatedComponent implements OnInit {
             case environment.actionOriginPanelIdHistorical:
               action.pageRoute = { "route": null, "name": "Histórico" };
               break;
+            case environment.actionOriginPanelIdGeneration:
+              action.pageRoute = { "route": null, "name": "Generación" };
+              break;
           }
         }else {
-          action.pageRoute = {"route": null, "name": "Error con acción de la secuencia."}
+          action.pageRoute = {"route": null, "name": "Acción #" + action.numberAction}
         }
       });
 

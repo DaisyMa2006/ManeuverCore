@@ -474,7 +474,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       occurrenceTime: actionError.occurrenceTime,
       errorDb: errorDb,
       originPanel: actionError.originPanelId,
-      flow: errorDb ? actionError.flow : null
+      flow: errorDb ? actionError.flow : null,
+      numberAction: action.errorData.numberAction
     });
   }
 
