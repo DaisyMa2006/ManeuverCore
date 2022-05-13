@@ -93,7 +93,7 @@ eventData: any [] = [];
   eventUrlId: string;
   validatedTypeElement: boolean = false;
   countActons: number;
-  editActionsAll: boolean = false;
+  editActionsAll: boolean = true;
 
   constructor(private loadingScreenService: LoadingScreenService,
               private signalRService: SignalRService,
@@ -172,10 +172,10 @@ eventData: any [] = [];
     newActionsTemporaryModeListener(actionsTemporary){
       let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
       if(indexAction == -1){
-        actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
+        actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = (action.userEditing == this.user.name); });
         this.actionsTemporary.push(actionsTemporary);
       }else{
-        this.actionsTemporary[indexAction].forEach(action => { action.isNew = false; });
+        this.actionsTemporary[indexAction].forEach(action => { action.isNew = false; action.modeEdition = (action.userEditing == this.user.name); });
       }
     }
     /**
@@ -186,12 +186,14 @@ eventData: any [] = [];
       let indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
       if(indexActions != -1 && actionsTemporary.length == 2){
         // actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = !this.saveActionsDefault;
+        actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = (action.userEditing == this.user.name); });
         this.actionsTemporary[indexActions] = [...actionsTemporary];
       }
       else
         if(indexActions != -1 && actionsTemporary.length == 1){
           // actionsTemporary[0].modeEdition = !this.saveActionsDefault;
           let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
+          actionsTemporary[0].modeEdition = (actionsTemporary[0].userEditing == this.user.name);
           this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
         }
     }
@@ -310,6 +312,7 @@ eventData: any [] = [];
   //Agrega acciones temporales desde creación de eventos
   addNewActionsInEventCreated(data, element) {
     let guidId = Guid.create().toString();
+    this.editActionsAll = true;
     this.actionsTemporary.push([this.setModelActionsTemporaryEvent(data,guidId,0,element), this.setModelActionsTemporaryEvent(data,guidId,1,element)]);
   }
   //define tipos de acciones al momento de crear acciones
@@ -525,7 +528,7 @@ eventData: any [] = [];
         action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
         if (action.userEditing == this.user.name) {
           this.setCheckTimeClickedSave(actionsData);
-          if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null };
+          // if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null };
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
               if(multiple){
@@ -538,7 +541,7 @@ eventData: any [] = [];
                 setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
                 this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
                 if (this.saveActionsDefault) {
-                  actionsData[0].modeEdition = actionsData[1].modeEdition = false;
+                  // actionsData[0].modeEdition = actionsData[1].modeEdition = false;
                   this.saveActionsDefault = false;
                 }
               }
