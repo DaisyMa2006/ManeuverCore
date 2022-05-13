@@ -293,7 +293,7 @@
                                                               <span class="label"></span><br>
                                                               <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>
-                                                      </div>
+                                                        </div>
                                                   </div>
                                                   <div class="col-md-2-event-actions mr-4">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
@@ -323,10 +323,10 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div class="col-md-1-event-actions">
-                                                    <br>
-                                                    <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
-                                                </div>
+                                                  <div class="col-md-1-event-actions"> <br> <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox> </div>
+                                              </div>
+                                              <div class="row d-flex justify-content-end mr-4">
+                                                <span class="sio-message-error" *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>
                                               </div>
                                           </div>
                                       </div>
@@ -340,7 +340,7 @@
         </div>
         <div class="col-md-12 py-2 d-flex justify-content-center">
             <div class="row">
-                <button type="button" class="btn sio-btn-secondary" (click)="closeModal()"
+                <button type="button" class="btn sio-btn-secondary" (click)="closeWindow()"
                     data-dismiss="modal">Cancelar</button>
                 <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Guardar</button>
             </div>
