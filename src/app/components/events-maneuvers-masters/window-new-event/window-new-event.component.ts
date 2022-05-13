@@ -93,6 +93,7 @@ eventData: any [] = [];
   eventUrlId: string;
   validatedTypeElement: boolean = false;
   countActons: number;
+  editActionsAll: boolean = false;
 
   constructor(private loadingScreenService: LoadingScreenService,
               private signalRService: SignalRService,
@@ -289,21 +290,10 @@ eventData: any [] = [];
         this.event.isNew = false;
         if(this.actionsTemporary.length == 0) 
           this.loadingScreenService.stopLoading();
-        
-        this.actionsTemporary.forEach((action, index) =>{
-          this.actionsTemporaryService.createActionTemporary(action).subscribe(resp => {
-            if (resp) {
-              if(this.actionsTemporary.length == (index +1)){
-                this.loadingScreenService.stopLoading();
-                this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
-              }
-            }
-            },
-            errorActionsTemporary => {
-              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorActionsTemporary));
-              this.loadingScreenService.stopLoading();
-            })
-        });
+          this.countActons = 0;
+          this.actionsTemporary.forEach(actions =>{
+            this.clickedSave(actions, true);
+          })
       })
       .catch(errorEvent => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
@@ -410,6 +400,7 @@ eventData: any [] = [];
   }
 
   clickedEditAndCancelAll(edition){
+    this.editActionsAll = edition;
     this.actionsTemporary.forEach(action =>{ 
       action[0].modeEdition = action[1].modeEdition =edition; 
     })
@@ -486,7 +477,7 @@ eventData: any [] = [];
     if (actionsData[0].isNew)
       this.saveActionsService(actionsData, multiple);
     else
-      this.editActionsService(actionsData, actionsData);
+      this.editActionsService(actionsData, actionsData, multiple);
   }
 
   editionOfUser(arrayActions, user, edition: boolean) {
@@ -527,7 +518,7 @@ eventData: any [] = [];
     } else { this.loadingScreenService.stopLoading(); }
   }
 
-  editActionsService(actionsData, actionsArray) {
+  editActionsService(actionsData, actionsArray, multiple) {
     this.loadingScreenService.startLoading();
     if (this.validateFormBeforeSave(actionsData)) {
       this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => {
@@ -537,11 +528,19 @@ eventData: any [] = [];
           if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null };
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
-              setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-              this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
-              if (this.saveActionsDefault) {
-                actionsData[0].modeEdition = actionsData[1].modeEdition = false;
-                this.saveActionsDefault = false;
+              if(multiple){
+                this.countActons++;
+                if(this.countActons == this.actionsTemporary.length){
+                  this.loadingScreenService.stopLoading();
+                  this.sioAlert.userMessages('success', 'Las acciones se editaron con exito.');
+                }
+              }else{
+                setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+                this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
+                if (this.saveActionsDefault) {
+                  actionsData[0].modeEdition = actionsData[1].modeEdition = false;
+                  this.saveActionsDefault = false;
+                }
               }
             }
           },
@@ -721,7 +720,7 @@ eventData: any [] = [];
         this.generateMessageSioNotification('error', '', 'La hora de Operación de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
         if (clickedOperative && !actionsArray[0].isNew) {
-          this.editActionsService(actionsArray, actionsArray);
+          this.editActionsService(actionsArray, actionsArray, false);
         }
       }
     }
@@ -737,7 +736,7 @@ eventData: any [] = [];
         this.generateMessageSioNotification('error', '', 'La hora de Indisponible de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
         if (clickedUnavailable && !actionsArray[0].isNew) {
-          this.editActionsService(actionsArray, actionsArray);
+          this.editActionsService(actionsArray, actionsArray, false);
         }
       }
     }
@@ -753,7 +752,7 @@ eventData: any [] = [];
         this.generateMessageSioNotification('error', '', 'La hora de Disponible de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
         if (clickedAvailable && !actionsArray[0].isNew) {
-          this.editActionsService(actionsArray, actionsArray);
+          this.editActionsService(actionsArray, actionsArray, false);
         }
       }
     }
@@ -768,7 +767,7 @@ eventData: any [] = [];
         this.generateMessageSioNotification('error', '', 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
         if (clickedInstruction && !data.isNew) {
-          this.editActionsService([data], actionsArray);
+          this.editActionsService([data], actionsArray, false);
         }
       }
     }
@@ -782,7 +781,7 @@ eventData: any [] = [];
     if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
         if (clickedOcurrence && !data.isNew) {
-          this.editActionsService([data], actionsArray);
+          this.editActionsService([data], actionsArray, false);
         }
       } else {
         this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
@@ -801,7 +800,7 @@ eventData: any [] = [];
     if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
         if (clickedConfirmation && !data.isNew) {
-          this.editActionsService([data], actionsArray);
+          this.editActionsService([data], actionsArray, false);
         }
       } else {
         this.generateMessageSioNotification('error', '', 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
