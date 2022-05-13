@@ -11,7 +11,7 @@
                             <span class="label"><strong>Tipo *</strong></span>
                             <div class="mt-1">
                                 <ejs-radiobutton #radioButtonOne label="{{eventsTypes[0].value}}" name="typeEvent"
-                                    value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)" checked="true">
+                                    value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)" checked="typeEventCheckOne">
                                 </ejs-radiobutton>
                             </div>
                         </div>
@@ -20,7 +20,7 @@
                             <div class="mt-1">
                                 <ejs-radiobutton #radioButtonTwo class="marginTop" label="{{eventsTypes[1].value}}"
                                     name="typeEvent" value="{{eventsTypes[1].id}}"
-                                    (click)="onChangeEventType($event.target)"></ejs-radiobutton>
+                                    (click)="onChangeEventType($event.target)" checked="!typeEventCheckOne"></ejs-radiobutton>
                             </div>
                         </div>
                     </div>
@@ -45,7 +45,7 @@
                         <div class="col-1">
                             <span class="label"><strong>DNA</strong></span><br>
                             <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.##'
-                             min="0" max="99999" step="1.00" (change)="onChangeValueDNA($event)">
+                             min="0" max="99999" step="1.00" [value]="event.dna" (change)="onChangeValueDNA($event)">
                           </ejs-numerictextbox>
                         </div>
                         <div class="col-md-2">
@@ -64,7 +64,7 @@
                         </div>
                         <div class="col-md-2">
                             <span class="label"><strong>Elemento </strong></span><br>
-                            <ejs-multiselect id='multiselect-checkbox' #checkbox [dataSource]='listFilteredElementsEvent'
+                            <ejs-multiselect id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent'
                                 [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'
                                 [mode]='"CheckBox"' [showDropDownIcon]='true' showSelectAll='true'
                                 [filterBarPlaceholder]='"Busqueda de elementos"'

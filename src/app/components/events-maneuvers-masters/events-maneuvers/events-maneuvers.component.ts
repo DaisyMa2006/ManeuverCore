@@ -547,7 +547,9 @@ export class EventsManeuversComponent implements OnInit {
         break;
     }
   }
-
+  openWindowActionsInEdit(data){
+    window.open('eventos/evento-no-programado/'+ data.id);
+  }
   messageSio() {
     const texto = "Debe seleccionar un evento para editarlo";
     const alertModel = new SioAlertModel(

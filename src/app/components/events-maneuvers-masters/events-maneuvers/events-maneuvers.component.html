@@ -244,6 +244,11 @@
                     <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true'>
                     </e-column>
                     <e-column field='elementId' headerText='Elemento Id' [visible]="false"></e-column>
+                    <e-column width='40'>
+                        <ng-template #template let-data>
+                            <em class='sio-icon ico-visualizar color-purple pointer' (click)="openWindowActionsInEdit(data)"></em>
+                        </ng-template>
+                    </e-column>
                     <e-column field='date' headerText='Fecha/hora' width='110' editType='datepickeredit'>
                         <ng-template #template let-data>
                             {{data.date | date :'dd/MM/yyyy HH:mm'}}
