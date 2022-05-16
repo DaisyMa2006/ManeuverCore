@@ -40,7 +40,6 @@ import { Guid } from 'guid-typescript';
 import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
-import { CreateNewEventComponent } from '../create-new-event/create-new-event.component';
 import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
 
@@ -55,8 +54,6 @@ const $ = require('jquery');
 export class EventsManeuversComponent implements OnInit {
   @Input() statusEvent;
   utils = new utils();
-  /**Define modal de creación de eventos */
-  @ViewChild('newEventModal') $newEventModal: CreateNewEventComponent;
 
   /**
    * Define formulario de acciones en eventos
@@ -190,7 +187,7 @@ export class EventsManeuversComponent implements OnInit {
   actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
   edition: boolean = false;
   changeErrorTime: boolean = false;
-  saveActionsDefault: boolean = false;
+  saveActionsDefault: boolean = true;
 
   /**VieChilds para creación de secuencias de maniobra */
   @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
@@ -487,7 +484,7 @@ export class EventsManeuversComponent implements OnInit {
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        this.$newEventModal.showModal();
+        window.open('eventos/evento-no-programado/'+ Guid.create().toString());
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
@@ -550,7 +547,9 @@ export class EventsManeuversComponent implements OnInit {
         break;
     }
   }
-
+  openWindowActionsInEdit(data){
+    window.open('eventos/evento-no-programado/'+ data.id);
+  }
   messageSio() {
     const texto = "Debe seleccionar un evento para editarlo";
     const alertModel = new SioAlertModel(
