@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { EventsService } from '@services/sio/events.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
@@ -451,7 +451,7 @@ eventData: any [] = [];
       if(edition)
         action[0].modeEdition = action[1].modeEdition = (action[0].userEditing == this.user.name || (isNullOrUndefined(action[0].userEditing))); 
       else  
-      action[0].modeEdition = action[1].modeEdition = edition;
+        action[0].modeEdition = action[1].modeEdition = edition;
     })
   }
 
@@ -599,7 +599,7 @@ eventData: any [] = [];
             })
         } else {
           this.generateMessageSioNotification('info', '', 'No es posible guardar. La acción esta siendo editada por el usuario ' + action.userEditing, true, true, false);
-          actionsArray.forEach(action => { action.modeEdition = false; });
+          actionsArray.forEach(actionItem => { actionItem.modeEdition = false; });
           this.loadingScreenService.stopLoading();
         }
       },
