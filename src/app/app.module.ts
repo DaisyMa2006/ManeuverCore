@@ -149,6 +149,7 @@ import { UnavailabilityAssociatedComponent } from './components/events-maneuvers
 import { SuspensionModalComponent } from './components/suspension-modal/suspension-modal.component';
 import { ManeuverInputModeComponent } from './components/events-maneuvers-masters/maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-masters/create-maneuver-automatic/create-maneuver-automatic.component';
+import { ModalNotificationValidatedComponent } from './components/events-maneuvers-masters/modal-notification-validated/modal-notification-validated.component';
 
 @NgModule({
   declarations: [
@@ -229,6 +230,7 @@ import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-
     SuspensionModalComponent,
     ManeuverInputModeComponent,
     CreateManeuverAutomaticComponent,
+    ModalNotificationValidatedComponent,
   ],
   entryComponents: [
     MessageComponent

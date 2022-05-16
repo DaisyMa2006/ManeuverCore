@@ -2,6 +2,8 @@ import { Component, Input, NgZone, OnInit, ViewChild } from '@angular/core';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { environment } from '@environments/environment';
 import { FlowModel } from '@models/Flow.model';
+import { LocalStorageService } from '@services/local-storage.service';
+import { ActionService } from '@services/sio/action.service';
 import { FlowService } from '@services/sio/flow.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
@@ -11,8 +13,14 @@ import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import { Guid } from 'guid-typescript';
 import * as moment from 'moment';
+import { Subscription } from 'rxjs';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { MatrixControllerService } from 'src/app/db/controller/matrix.controller.service';
+import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import Utilities from 'src/app/utils/utilities';
 import { isNullOrUndefined } from 'util';
+import CreateUtils from '../../../utils/template/create';
+import { ModalNotificationValidatedComponent } from '../modal-notification-validated/modal-notification-validated.component';
 
 @Component({
   selector: 'create-maneuver-automatic',
@@ -34,6 +42,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   /**ViewChilds*/
   @ViewChild('dateCreateManeuver', { static: false }) public dateCreateManeuver: DatetimeComponent;
   @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('modalValidated', {static: false}) public modalValidated: ModalNotificationValidatedComponent
 
   /**Variables Globales */
   dateManeuver: string;
@@ -57,16 +66,27 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   sioAlert: any;
   flowSelected: FlowModel;
   user: any;
+  createUtils: any;
+  indexedDbSuscription: Subscription;
+  matrices: Array<any> = [];
+  actionsError: Array<any> = [];
 
   constructor(
     private flowService: FlowService,
     private ngZone: NgZone,
     private sioAlertService: SioAlertService,
-    private loadingScreenService: LoadingScreenService) { 
+    private loadingScreenService: LoadingScreenService,
+    private elementControllerService: ElementControllerService,
+    private actionService: ActionService,
+    private matrixControllerService: MatrixControllerService,
+    private indexedDbServiceEvent: IndexedDbServiceEvent,
+    private localStorageService: LocalStorageService) { 
       this.sioAlert = new sioAlertMessage(sioAlertService);
+      this.createUtils = new CreateUtils(this.elementControllerService);
     }
 
   ngOnInit(): void {
+    this.getMatrixByCollectionIndexWithTargets();
   }
 
   showModal(dataEvent) {
@@ -261,6 +281,9 @@ export class CreateManeuverAutomaticComponent implements OnInit {
           }else {
             this.updateFlow(flow);
           }
+        })
+        .catch(() => {
+          this.modalValidated.showModal('Las siguientes acciones no cumplen con las matrices de transición.',this.actionsError);
         });
     }
   }
@@ -311,7 +334,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   setActionsToCreate() {
-    this.actionsEvent.forEach((action) => {
+    this.actionsEvent.forEach((action, i) => {
       action.id = Guid.create().toString();
       action.originPanelId = environment.actionOriginPanelIdEvents;
       action.scheduledStartDate = !isNullOrUndefined(action.instructionTime) ? action.instructionTime : this.dateManeuver;
@@ -325,7 +348,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     });
 
     this.actionsEvent = this.utilities.sortingByLessDate(this.actionsEvent, 'scheduledStartDate');
-    this.actionsEvent = this.actionsEvent.map((itemAction, i) => {itemAction.order = i; return itemAction});
+    this.actionsEvent = this.actionsEvent.map((itemAction, i) => { itemAction.order = itemAction.index = i; return itemAction });
     return this.actionsEvent;
   }
 
@@ -333,7 +356,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     let actionsNew = this.setActionsToCreate()
     actionsNew = actionsNew.map(actionNew => {actionNew.id = '00000000-0000-0000-0000-000000000000'; return actionNew});
     let actionsMerge = this.utilities.sortingByLessDate(actionsFlow.concat(actionsNew), 'scheduledStartDate');
-    actionsMerge = actionsMerge.map((itemAction, i) => {itemAction.order = i; return itemAction});
+    actionsMerge = actionsMerge.map((itemAction, i) => { itemAction.order = itemAction.index = i; return itemAction });
     return actionsMerge;
   }
 
@@ -372,12 +395,115 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   validateTransitions(flow) {
-    //Realizar un metodo que extraiga la primera acción del elemento para obtener los elementos a consultar.
-    //Realizar un metodo de consulta que recorra estos elementos y devuelva toda la información de las acciones de DB
-    //En este metodo implementar la validación de transciones basandome en la del index.
-    return new Promise((resolve) => {
-      resolve(true);
+    return new Promise((resolve, reject) => {
+      this.actionsError = [];
+      if(flow.actions.length > 0) {
+        this.getActionsDb(this.setFirstActions(flow.actions), flow.statusTypeId, flow.id)
+        .then((actionsDbByElement: Array<any>) => {
+          for(let i = 0; i< flow.actions.length; i++) {
+            if (this.createUtils.checkIsFirstElementOfAction(flow.actions, i)) {
+              let actionsTypeFirstActions = actionsDbByElement.find(item => item.element == flow.actions[i].elementId);
+              let action = this.createUtils.checkTransitionFirstAction(!isNullOrUndefined(actionsTypeFirstActions) ? actionsTypeFirstActions.actionsDB : [], flow.actions[i], this.matrices);
+              if(action.error) {
+                let actionErrorDB = actionsTypeFirstActions.actionsDB.find(actionDB => actionDB.actionId == action.errorData.idActionDB);
+                this.setValidationError(action, actionErrorDB.action, true);
+              }
+            } else {
+              if (flow.actions[i].index != -1 || !isNullOrUndefined(flow.actions[i].elementId)) {
+                let actionsDBElement = actionsDbByElement.length > 0 ? actionsDbByElement.find(item => item.element == flow.actions[i].elementId) : undefined;
+                let action = this.createUtils.checkTransitionModify(this.matrices, flow.actions, flow.actions[i], !isNullOrUndefined(actionsDBElement) ? actionsDBElement.actionsDB : []);
+                if(action.actionCheck.error) {
+                  let actionError = !isNullOrUndefined(action.actionErrorInDb) ? action.actionErrorInDb : flow.actions[action.actionCheck.errorData.numberAction - 1];
+                  actionError.flow = isNullOrUndefined(action.actionErrorInDb) && !isNullOrUndefined(this.flowSelected) ? this.flowSelected : actionError.flow;
+                  this.setValidationError(action.actionCheck, actionError, (!isNullOrUndefined(action.actionErrorInDb) || !isNullOrUndefined(this.flowSelected)));
+                }
+              }
+            }
+          }
+          if(this.actionsError.length == 0)
+            resolve(true);
+          else
+            reject();
+        });
+      }else {
+        resolve(true);
+      }
     });
+  }
+
+  setFirstActions(actions) {
+    let firstActions = [];
+    for(let i = 0; i < actions.length; i++) {
+      if(this.createUtils.checkIsFirstElementOfAction(actions, i))
+        firstActions.push({elements: [actions[i].elementId], dateForConsult: actions[i].scheduledStartDate});
+    }
+    return firstActions;
+  }
+
+  getActionsDb(firstActionsByElement: any[], flowStatusId: any, flowId: any) {
+    return new Promise((resolve) => {
+      var promises = [];
+      let lastActionsInDb = [];
+      firstActionsByElement.forEach(item => {
+        promises.push(
+          this.actionService.getLastAcionsTransitionsByElementsByScheduleStartDate(item.elements, item.dateForConsult, flowStatusId, flowId)
+            .then((actionsDb) => {
+              let lastActions = item.elements.map(elementId => {
+                let elementsActions = actionsDb.filter(itemFilter => itemFilter.elementId == elementId);
+                return { "element": elementId, 'actionsDB': elementsActions };
+              });
+              lastActionsInDb = lastActionsInDb.concat(lastActions);
+            })
+            .catch((error) => {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            })
+        )
+      });
+      Promise.all(promises).then(() => {
+        resolve(lastActionsInDb);
+      });
+    });
+  }
+
+  setValidationError(action, actionError, errorDb) {
+    this.actionsError.push({
+      id: action.id,
+      element: action.elementName,
+      actionError: action.actionType.value,
+      beforeAction: actionError.actionType.value,
+      scheduledStartDate: actionError.scheduledStartDate,
+      occurrenceTime: actionError.occurrenceTime,
+      errorDb: errorDb,
+      originPanel: actionError.originPanelId,
+      flow: errorDb ? actionError.flow : null,
+      numberAction: action.errorData.numberAction
+    });
+  }
+
+  /* istanbul ignore next */
+  getMatrixByCollectionIndexWithTargets() {
+    this.matrixControllerService.index()
+      .then((matrixResponse: Array<any>) => {
+        this.indexedDbSuscription = this.indexedDbServiceEvent.onLoadMatrix.subscribe({
+          next: () => {
+            const ids: Array<any> = this.localStorageService.getMatrixIds();
+            ids.forEach((id, index) => {
+              this.matrixControllerService.getMatrixByCollectionIndexWithTargets(index)
+                .then((data) => {
+                  this.matrices = [...this.matrices, { id, matrix: data }];
+                })
+                .catch((error) => {
+                  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+                });
+            });
+            this.indexedDbSuscription.unsubscribe();
+          }
+        });
+
+        if (matrixResponse.length > 0) {
+          this.indexedDbServiceEvent.loadMatrix(true);
+        }
+      });
   }
 
   createFlow(flow) {

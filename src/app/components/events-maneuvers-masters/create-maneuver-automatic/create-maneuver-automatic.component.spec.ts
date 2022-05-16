@@ -5,15 +5,21 @@ import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AuthenticationService } from '@auth/authentication.service';
 import { environment } from '@environments/environment';
+import { LocalStorageService } from '@services/local-storage.service';
+import { ActionService } from '@services/sio/action.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { FlowService } from '@services/sio/flow.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
-import { actionsMock, actionsMockIndex } from '@utils/mocks/actionsMock';
-import { flowAutomaticMock } from '@utils/mocks/flowAutomaticMock';
+import { actionsMock, actionsMockIndex, ErrorInDbActionsMock } from '@utils/mocks/actionsMock';
+import { actionsDB, flowAutomaticMock, flowToValidate } from '@utils/mocks/flowAutomaticMock';
 import { FlowsMocks } from '@utils/mocks/flowMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import * as moment from 'moment';
 import { of } from 'rxjs';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { MatrixControllerService } from 'src/app/db/controller/matrix.controller.service';
+import { DbService } from 'src/app/db/indexeddb.service';
+import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 
 import { CreateManeuverAutomaticComponent } from './create-maneuver-automatic.component';
 
@@ -23,6 +29,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   let flowService: FlowService;
   let flowsMocks = new FlowsMocks();
   let sioAlertService: SioAlertService;
+  let actionService: ActionService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -35,6 +42,11 @@ describe('CreateManeuverAutomaticComponent', () => {
       providers: [
         FlowService,
         AuthenticationService,
+        ElementControllerService,
+        DbService,
+        MatrixControllerService,
+        IndexedDbServiceEvent,
+        LocalStorageService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
@@ -49,6 +61,7 @@ describe('CreateManeuverAutomaticComponent', () => {
     fixture = TestBed.createComponent(CreateManeuverAutomaticComponent);
     flowService = TestBed.get(FlowService);
     sioAlertService = TestBed.get(SioAlertService);
+    actionService = TestBed.get(ActionService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -189,6 +202,19 @@ describe('CreateManeuverAutomaticComponent', () => {
     expect(component.validateTransitions).toHaveBeenCalled();
   });
 
+  it('should not edit flow automatic', () => {
+    component.actionsEvent = actionsMock.slice();
+    component.actionsEvent[1].confirmationTime = null;
+    component.flowSelected = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
+    component.dataEvent = {consecutive: 'E0002130'};
+    component.dateManeuver = moment(new Date()).format("MM/DD/YYYY HH:mm");
+    component.validated = {USUARIO_CND: true}
+    spyOn(component, 'validateTransitions').and.returnValue(Promise.reject());
+    component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
+    component.createOrEditManeuver();
+    expect(component.validateTransitions).toHaveBeenCalled();
+  });
+
   it('should test validateForm method when the instructionTime > occurrenceTime', () => {
     component.actionsEvent = actionsMockIndex.slice();
     component.actionsEvent[0].instructionTime = moment(new Date()).format("MM/DD/YYYY HH:mm");
@@ -205,7 +231,7 @@ describe('CreateManeuverAutomaticComponent', () => {
 
   it('should test validateTransitions method', () => {
     spyOn(component, 'validateTransitions').and.returnValue(Promise.resolve());
-    component.validateTransitions()
+    component.validateTransitions({})
     expect(component).toBeTruthy();
   });
 
@@ -214,6 +240,56 @@ describe('CreateManeuverAutomaticComponent', () => {
     actions[0].confirmationTime = null;
     let status = component.setStatusFlow(actions);
     expect(status).toEqual(environment.inaction);
+  });
+
+  it('should test validate transitions', () => {
+    let actionError = JSON.parse(JSON.stringify(ErrorInDbActionsMock))[0];
+    actionError.errorData.idActionDB = 'eb04dd5c-059a-4f10-8da5-08da344de24b'
+    actionError.actionType.value = 'Abrir';
+    spyOn(component, 'getActionsDb').and.returnValue(Promise.resolve(JSON.parse(JSON.stringify(actionsDB))));
+    component.createUtils.checkTransitionFirstAction = () => { return actionError}
+    let flow = JSON.parse(JSON.stringify(flowToValidate));
+    flow.actions.splice(1, 1);
+    component.setValidationError = () => {}
+    component.validateTransitions(flow)
+    expect(component).toBeTruthy();
+  });
+
+  it('should test validate transitions 1', () => {
+    let actionError = {actionCheck: JSON.parse(JSON.stringify(ErrorInDbActionsMock))[0], };
+    actionError.actionCheck.errorData.numberAction = 1;
+    spyOn(component, 'getActionsDb').and.returnValue(Promise.resolve(JSON.parse(JSON.stringify(actionsDB))));
+    component.createUtils.checkTransitionModify = () => { return actionError}
+    component.createUtils.checkIsFirstElementOfAction = () => { return false }
+    let flow = JSON.parse(JSON.stringify(flowToValidate));
+    flow.actions.splice(1, 1);
+    component.actionsError = [{id: '1'}]
+    component.setValidationError = () => {}
+    component.validateTransitions(flow)
+    expect(component).toBeTruthy();
+  });
+
+  it('should not validate transitions', () => {
+    let flow = JSON.parse(JSON.stringify(flowToValidate));
+    flow.actions = [];
+    component.validateTransitions(flow);
+    expect(component).toBeTruthy();
+  });
+
+  it('should get actions DB', () => {
+    let firstActions = [{elements: [{elementId : '1'}], dateForConsult: ''}]
+    spyOn(actionService, 'getLastAcionsTransitionsByElementsByScheduleStartDate').and.returnValue(Promise.resolve([{elementId: '1'}]));
+    component.getActionsDb(firstActions, '', '');
+    expect(actionService.getLastAcionsTransitionsByElementsByScheduleStartDate).toHaveBeenCalled();
+  });
+
+  it('should set validation error', () => {
+    let action = JSON.parse(JSON.stringify(actionsMock[0]));
+    action.errorData = {numberAction: 1}
+    let actionError = JSON.parse(JSON.stringify(actionsMock[1]));
+    component.actionsError = [];
+    component.setValidationError(action, actionError, true);
+    expect(component.actionsError.length).toBeGreaterThan(0);
   });
 
   it('should test service saveFlow when the service return for the then', () => {
@@ -230,8 +306,15 @@ describe('CreateManeuverAutomaticComponent', () => {
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve());
     component.validated = {USUARIO_CND: true}
     component.modalManeuverAutomatic = jasmine.createSpyObj('modalManeuverAutomatic', ['hide']);
-    component.updateFlow();
+    component.updateFlow({});
     expect(flowService.update).toHaveBeenCalled();
+  });
+
+  it('should show userMessages', () => {
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve());
+    component.userMessages('Prueba', 'success', '', 'text', '');
+    component.closeModal = () => {}
+    expect(sioAlertService.alert).toHaveBeenCalled();
   });
 
   it('should close modal', () => {
