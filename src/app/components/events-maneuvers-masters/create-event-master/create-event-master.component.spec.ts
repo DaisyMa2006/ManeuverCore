@@ -17,6 +17,13 @@ import { EventsMastersModel } from 'src/app/model/event-master.model';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TypeValuesService } from '@services/sio/type-values.service';
 import { of, throwError } from 'rxjs';
+import { MarketService } from '@services/sio/market.service';
+import { CneZoneService } from '@services/sio/cne-zone.service';
+import { ElementsService } from '@services/sio/elements.service';
+import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
+import { ActionService } from '@services/sio/action.service';
+import { actionsMock } from '@utils/mocks/actionsMock';
+import { MasterEventsAction } from '@models/event-master-actions.model';
 
 describe('CreateEventMasterComponent', () => {
   let component: CreateEventMasterComponent;
@@ -24,6 +31,10 @@ describe('CreateEventMasterComponent', () => {
   let eventsMastersService: EventsMastersService;
   let sioAlertService: SioAlertService;
   let typeValuesService: TypeValuesService;
+  let marketService: MarketService;
+  let cneZoneService: CneZoneService;
+  let elementsService: ElementsService;
+  let actionService: ActionService;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -54,6 +65,10 @@ describe('CreateEventMasterComponent', () => {
     eventsMastersService = TestBed.get(EventsMastersService);
     sioAlertService = TestBed.get(SioAlertService);
     typeValuesService = TestBed.get(TypeValuesService);
+    marketService = TestBed.get(MarketService);
+    cneZoneService = TestBed.get(CneZoneService);
+    elementsService = TestBed.get(ElementsService);
+    actionService = TestBed.get(ActionService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -78,6 +93,26 @@ describe('CreateEventMasterComponent', () => {
     component.calculateClassifications = () => {}
     component.showModal(eventMasters.slice()[0]);
     expect(component.modalEventsMaster.show).toHaveBeenCalled();
+  });
+
+  it('should test ensDataBound with permission', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['refresh', 'toolbarModule']);
+    component.grid.refresh = () => { };
+    component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.grid.toolbarModule.enableItems = () => { };
+    component.validated = {EVM_CREAR_EVENTO_MAESTRO: true}
+    component.ensDataBound();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test ensDataBound without permission', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['refresh', 'toolbarModule']);
+    component.grid.refresh = () => { };
+    component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.grid.toolbarModule.enableItems = () => { };
+    component.validated = {EVM_CREAR_EVENTO_MAESTRO: false}
+    component.ensDataBound();
+    expect(component).toBeTruthy();
   });
 
   it('should change startDate when exist date', () => {
@@ -186,6 +221,13 @@ describe('CreateEventMasterComponent', () => {
     expect(component.unavailabilityAssociatedComponent.showModal).toHaveBeenCalled();
   });
 
+  it('should test ensclickHandler method', () => {
+    let args = {item: {id: 'btnNewENS'}};
+    component.modalCreateOrEditEnsRegistry = jasmine.createSpyObj('modalCreateOrEditEnsRegistry', ['showModal']);
+    component.ensclickHandler(args);
+    expect(component.modalCreateOrEditEnsRegistry.showModal).toHaveBeenCalled();
+  });
+
   it('should return false when all fields are undefined', () => {
     component.startDateEvent = undefined;
     component.endDateEvent = undefined;
@@ -265,5 +307,102 @@ describe('CreateEventMasterComponent', () => {
     component.createOrEditThen = () => {}
     component.editEventMaster();
     expect(eventsMastersService.updateEvent).toHaveBeenCalled();
+  });
+
+  it('should test modalNotificationForZoneTemp method', () => {
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve());
+    component.modalNotificationForZoneTemp('Prueba', 'success', '', 'text', 'create');
+    expect(sioAlertService.alert).toHaveBeenCalled();
+  });
+
+  it('should test getMarketList method', () => {
+    spyOn(marketService, 'getAllMarketList').and.returnValue(Promise.resolve([]));
+    component.getMarketList();
+    expect(marketService.getAllMarketList).toHaveBeenCalled();
+  });
+
+  it('should test getCneZoneList method', () => {
+    spyOn(cneZoneService, 'filterZones').and.returnValue(Promise.resolve([]));
+    component.getCneZoneList();
+    expect(cneZoneService.filterZones).toHaveBeenCalled();
+  });
+
+  it('should test getTypeEnsList method', () => {
+    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve([]));
+    component.getTypeEnsList();
+    expect(typeValuesService.getbytype).toHaveBeenCalled();
+  });
+
+  it('should test setElements method', () => {
+    spyOn(elementsService, 'getAllElements').and.returnValue(Promise.resolve([]));
+    component.setElements();
+    expect(elementsService.getAllElements).toHaveBeenCalled();
+  });
+
+  it('should test addOrEditENSRegistryEvent method case 1', () => {
+    let event = {id: '1'}
+    let ensAllRecords: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();
+    ensAllRecords.id = '1'
+    component.ensAllRecords = [ensAllRecords];
+    component.addOrEditENSRegistryEvent(event);
+    expect(component.ensAllRecords.length).toBeGreaterThan(0);
+  });
+
+  it('should test addOrEditENSRegistryEvent method case 2', () => {
+    let event = {id: '1'}
+    let ensAllRecords: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();
+    ensAllRecords.id = '2'
+    component.ensAllRecords = [ensAllRecords];
+    component.addOrEditENSRegistryEvent(event);
+    expect(component.ensAllRecords.length).toBeGreaterThan(0);
+  });
+
+  it('should test deleteENSRegistry method', () => {
+    let ensAllRecords: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();
+    ensAllRecords.id = '2'
+    component.ensAllRecords = [ensAllRecords];
+    component.deleteENSRegistry({id: '2'});
+    expect(component.ensAllRecords.length).toEqual(0);
+  });
+
+  it('should test editENSRegistry method', () => {
+    let ensAllRecords: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();
+    ensAllRecords.id = '2'
+    component.ensAllRecords = [ensAllRecords];
+    component.modalCreateOrEditEnsRegistry = jasmine.createSpyObj('modalCreateOrEditEnsRegistry', ['showModal']);
+    component.editENSRegistry({id: '2'})
+    expect(component.modalCreateOrEditEnsRegistry.showModal).toHaveBeenCalled();
+  });
+  
+  it('should test addActionUnavailableEvent method', () => {
+    let event = [{
+      id: '2', 
+      actionTypeName: 'Prueba', 
+      detail: 'detalle', 
+      occurrenceTime: new Date(), 
+      elementId: 'el1', 
+      elementCompanyShortName: 'company',
+      endDate: new Date()
+    }]
+    component.endDateCreateZone = jasmine.createSpyObj('endDateCreateZone', ['setValue']);
+    let actions = [actionsMock.slice()[0]]
+    actions[0].causeOrigin = '1022gfbgtg';
+    spyOn(actionService, 'filterActions').and.returnValue(Promise.resolve(actions));
+    component.addActionUnavailableEvent(event);
+    expect(actionService.filterActions).toHaveBeenCalled();
+  });
+
+  it('should test service', () => {
+    spyOn(actionService, 'filterActions').and.returnValue(Promise.reject({status: 400}));
+    component.getActionsByDates({});
+    expect(actionService.filterActions).toHaveBeenCalled();
+  });
+
+  it('should test deleteActionOfZone method', () => {
+    let actions: MasterEventsAction = new MasterEventsAction();
+    actions.id = '1';
+    component.actionsEvent = [actions];
+    component.deleteActionOfZone({id: '1'})
+    expect(component.actionsEvent.length).toEqual(0);
   });
 });

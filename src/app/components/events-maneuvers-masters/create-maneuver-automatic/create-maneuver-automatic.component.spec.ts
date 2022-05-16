@@ -6,13 +6,13 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { AuthenticationService } from '@auth/authentication.service';
 import { environment } from '@environments/environment';
 import { LocalStorageService } from '@services/local-storage.service';
+import { ActionService } from '@services/sio/action.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { FlowService } from '@services/sio/flow.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { actionsMock, actionsMockIndex, ErrorInDbActionsMock } from '@utils/mocks/actionsMock';
 import { actionsDB, flowAutomaticMock, flowToValidate } from '@utils/mocks/flowAutomaticMock';
 import { FlowsMocks } from '@utils/mocks/flowMock';
-import { matrixMock } from '@utils/mocks/matricesMocks';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import * as moment from 'moment';
 import { of } from 'rxjs';
@@ -23,12 +23,13 @@ import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 
 import { CreateManeuverAutomaticComponent } from './create-maneuver-automatic.component';
 
-fdescribe('CreateManeuverAutomaticComponent', () => {
+describe('CreateManeuverAutomaticComponent', () => {
   let component: CreateManeuverAutomaticComponent;
   let fixture: ComponentFixture<CreateManeuverAutomaticComponent>;
   let flowService: FlowService;
   let flowsMocks = new FlowsMocks();
   let sioAlertService: SioAlertService;
+  let actionService: ActionService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -60,6 +61,7 @@ fdescribe('CreateManeuverAutomaticComponent', () => {
     fixture = TestBed.createComponent(CreateManeuverAutomaticComponent);
     flowService = TestBed.get(FlowService);
     sioAlertService = TestBed.get(SioAlertService);
+    actionService = TestBed.get(ActionService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -200,6 +202,19 @@ fdescribe('CreateManeuverAutomaticComponent', () => {
     expect(component.validateTransitions).toHaveBeenCalled();
   });
 
+  it('should not edit flow automatic', () => {
+    component.actionsEvent = actionsMock.slice();
+    component.actionsEvent[1].confirmationTime = null;
+    component.flowSelected = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
+    component.dataEvent = {consecutive: 'E0002130'};
+    component.dateManeuver = moment(new Date()).format("MM/DD/YYYY HH:mm");
+    component.validated = {USUARIO_CND: true}
+    spyOn(component, 'validateTransitions').and.returnValue(Promise.reject());
+    component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
+    component.createOrEditManeuver();
+    expect(component.validateTransitions).toHaveBeenCalled();
+  });
+
   it('should test validateForm method when the instructionTime > occurrenceTime', () => {
     component.actionsEvent = actionsMockIndex.slice();
     component.actionsEvent[0].instructionTime = moment(new Date()).format("MM/DD/YYYY HH:mm");
@@ -261,6 +276,22 @@ fdescribe('CreateManeuverAutomaticComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should get actions DB', () => {
+    let firstActions = [{elements: [{elementId : '1'}], dateForConsult: ''}]
+    spyOn(actionService, 'getLastAcionsTransitionsByElementsByScheduleStartDate').and.returnValue(Promise.resolve([{elementId: '1'}]));
+    component.getActionsDb(firstActions, '', '');
+    expect(actionService.getLastAcionsTransitionsByElementsByScheduleStartDate).toHaveBeenCalled();
+  });
+
+  it('should set validation error', () => {
+    let action = JSON.parse(JSON.stringify(actionsMock[0]));
+    action.errorData = {numberAction: 1}
+    let actionError = JSON.parse(JSON.stringify(actionsMock[1]));
+    component.actionsError = [];
+    component.setValidationError(action, actionError, true);
+    expect(component.actionsError.length).toBeGreaterThan(0);
+  });
+
   it('should test service saveFlow when the service return for the then', () => {
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve({flow: {id: '1'}}));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve());
@@ -277,6 +308,13 @@ fdescribe('CreateManeuverAutomaticComponent', () => {
     component.modalManeuverAutomatic = jasmine.createSpyObj('modalManeuverAutomatic', ['hide']);
     component.updateFlow({});
     expect(flowService.update).toHaveBeenCalled();
+  });
+
+  it('should show userMessages', () => {
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve());
+    component.userMessages('Prueba', 'success', '', 'text', '');
+    component.closeModal = () => {}
+    expect(sioAlertService.alert).toHaveBeenCalled();
   });
 
   it('should close modal', () => {

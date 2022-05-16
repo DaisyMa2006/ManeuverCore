@@ -414,7 +414,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
                 let action = this.createUtils.checkTransitionModify(this.matrices, flow.actions, flow.actions[i], !isNullOrUndefined(actionsDBElement) ? actionsDBElement.actionsDB : []);
                 if(action.actionCheck.error) {
                   let actionError = !isNullOrUndefined(action.actionErrorInDb) ? action.actionErrorInDb : flow.actions[action.actionCheck.errorData.numberAction - 1];
-                  this.setValidationError(action.actionCheck, actionError, !isNullOrUndefined(action.actionErrorInDb));
+                  actionError.flow = isNullOrUndefined(action.actionErrorInDb) && !isNullOrUndefined(this.flowSelected) ? this.flowSelected : actionError.flow;
+                  this.setValidationError(action.actionCheck, actionError, (!isNullOrUndefined(action.actionErrorInDb) || !isNullOrUndefined(this.flowSelected)));
                 }
               }
             }
@@ -479,6 +480,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     });
   }
 
+  /* istanbul ignore next */
   getMatrixByCollectionIndexWithTargets() {
     this.matrixControllerService.index()
       .then((matrixResponse: Array<any>) => {

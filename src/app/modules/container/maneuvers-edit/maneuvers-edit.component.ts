@@ -802,7 +802,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
   receiveSendChangeDates(event) {
     this.compareChangesInHeader(this.flow, event, true);
-    this.flow.startDate = moment(event.startDateManeuver).format('MM/DD/YYYY HH:mm');;
+    this.flow.startDate = moment(event.startDateManeuver).format('MM/DD/YYYY HH:mm');
     this.flow.endDate = moment(event.endDateManeuver).format('MM/DD/YYYY HH:mm');
     this.compareChangesForm(false);
   }

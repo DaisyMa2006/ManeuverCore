@@ -1009,7 +1009,7 @@ export class EventsManeuversComponent implements OnInit {
         action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
         if (action.userEditing == this.user.name) {
           this.setCheckTimeClickedSave(actionsData);
-          if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null };
+          if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null }
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
               setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
@@ -1026,7 +1026,7 @@ export class EventsManeuversComponent implements OnInit {
             })
         } else {
           this.generateMessageSioNotification('info', '', 'No es posible guardar. La acción esta siendo editada por el usuario ' + action.userEditing, true, true, false);
-          actionsArray.forEach(action => { action.modeEdition = false; });
+          actionsArray.forEach(actionItem => { actionItem.modeEdition = false; });
           this.loadingScreenService.stopLoading();
         }
       },

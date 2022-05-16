@@ -42,40 +42,40 @@ describe('TimeAutomaticComponent', () => {
     expect(component.indexActions).toEqual(1);
   });
 
-  it('should get associationTimesActions', () => {
-    let data = actionsMock.slice();
-    data = data.map(actionMap => {
-      actionMap.transitions = [
-        {
-          "id": "df866346-4a16-4aa9-86f9-2f83c8599ca7",
-          "type": null,
-          "typeId": "e8416b20-b71b-4025-b67a-375188f48353",
-          "value": "Cerrar",
-          "description": "Cerrar",
-          "order": 16,
-          "disabled": false
-        },
-        {
-          "id": "f1871341-78e5-40e0-b3ae-ac80c2c32916",
-          "type": null,
-          "typeId": "e8416b20-b71b-4025-b67a-375188f48353",
-          "value": "Abrir",
-          "description": "Abrir",
-          "order": 1,
-          "disabled": false
-        }
-      ];
-      return actionMap;
-    });
-    component.indexActions = 1;
-    data[1].parentTimeActionId = '44202014-6ff8-9526-519c-28fa5a56b756';
-    data[1].parentTypeTimeAssociatedId = environment.instructionTime;
-    data[1].typeTimeAssociatedId = environment.instructionTime;
-    component.elements = [{id: 'Bah0326'}];
-    spyOn(component, 'getActionsAssociated');
-    component.getAssociationTimesActions(data);
-    expect(component.getActionsAssociated).toHaveBeenCalled();
-  });
+  // it('should get associationTimesActions', () => {
+  //   let data = actionsMock.slice();
+  //   data = data.map(actionMap => {
+  //     actionMap.transitions = [
+  //       {
+  //         "id": "df866346-4a16-4aa9-86f9-2f83c8599ca7",
+  //         "type": null,
+  //         "typeId": "e8416b20-b71b-4025-b67a-375188f48353",
+  //         "value": "Cerrar",
+  //         "description": "Cerrar",
+  //         "order": 16,
+  //         "disabled": false
+  //       },
+  //       {
+  //         "id": "f1871341-78e5-40e0-b3ae-ac80c2c32916",
+  //         "type": null,
+  //         "typeId": "e8416b20-b71b-4025-b67a-375188f48353",
+  //         "value": "Abrir",
+  //         "description": "Abrir",
+  //         "order": 1,
+  //         "disabled": false
+  //       }
+  //     ];
+  //     return actionMap;
+  //   });
+  //   component.indexActions = 1;
+  //   data[1].parentTimeActionId = '44202014-6ff8-9526-519c-28fa5a56b756';
+  //   data[1].parentTypeTimeAssociatedId = environment.instructionTime;
+  //   data[1].typeTimeAssociatedId = environment.instructionTime;
+  //   component.elements = [{id: 'Bah0326'}];
+  //   spyOn(component, 'getActionsAssociated');
+  //   component.getAssociationTimesActions(data);
+  //   expect(component.getActionsAssociated).toHaveBeenCalled();
+  // });
 
   it('should get associationTimesActions 1', () => {
     let data = actionsMock.slice();
