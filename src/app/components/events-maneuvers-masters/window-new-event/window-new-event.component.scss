@@ -48,8 +48,32 @@
     margin-left: 38px !important;
 }
 
+.col-md-1-header {
+    margin-left: 115px !important;
+    flex: 0 0 8.333333%;
+    max-width: 4.333333%;
+}
+
+.ml-3-header {
+    margin-left: 0.7rem !important;
+    padding-left: 0.8rem !important;
+}
+
+.ml-4-header {
+    margin-left: 1.9rem !important;
+}
+
 @media screen and (max-width: 1600px) { 
     .margin-full{
         margin-left: 0rem !important;
+    }
+
+    .ml-3-header {
+        margin-left: 0rem !important;
+        padding-left: 0.5rem !important;
+    }
+
+    .ml-4-header {
+        margin-left: 1.3rem !important;
     }
 }

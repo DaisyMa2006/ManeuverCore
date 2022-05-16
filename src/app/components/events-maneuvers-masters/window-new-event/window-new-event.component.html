@@ -4,24 +4,23 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-3 py-3">
+                        <div class="col-md-2">
                             <h1 class="title">Evento no programado</h1>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-1">
                             <span class="label"><strong>Tipo *</strong></span>
-                            <div class="mt-1">
-                                <ejs-radiobutton #radioButtonOne label="{{eventsTypes[0].value}}" name="typeEvent"
-                                    value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)" checked="typeEventCheckOne">
-                                </ejs-radiobutton>
-                            </div>
                         </div>
-                        <div class="col-md-4">
-                            <span class="label"></span><br>
-                            <div class="mt-1">
-                                <ejs-radiobutton #radioButtonTwo class="marginTop" label="{{eventsTypes[1].value}}"
-                                    name="typeEvent" value="{{eventsTypes[1].id}}"
-                                    (click)="onChangeEventType($event.target)" checked="!typeEventCheckOne"></ejs-radiobutton>
-                            </div>
+                        <div class="col-md-3">
+                            <!-- <span class="label"></span><br> -->
+                            <ejs-radiobutton #radioButtonOne label="{{eventsTypes[0].value}}" name="typeEvent"
+                            value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)" checked="typeEventCheckOne">
+                        </ejs-radiobutton>
+                        </div>
+                        <div class="col-md-3">
+                            <!-- <span class="label"></span><br> -->
+                            <ejs-radiobutton #radioButtonTwo class="marginTop" label="{{eventsTypes[1].value}}"
+                            name="typeEvent" value="{{eventsTypes[1].id}}"
+                            (click)="onChangeEventType($event.target)" checked="!typeEventCheckOne"></ejs-radiobutton>
                         </div>
                     </div>
                 </div>
@@ -80,8 +79,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-5 mr-4">
-            <span class="label"><strong> </strong></span><br>
+        <div class="col-md-4">
             <span (click)="clickedAdd()" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="editActionsAll">                
             </span>
             <span (click)="clickedEditAndCancelAll(true)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!editActionsAll">                
@@ -91,12 +89,13 @@
             <span (click)="clickedEditAndCancelAll(false)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="editActionsAll">                
             </span>
         </div>
-        <div class="col-md-4-header ml-4">
+        <div class="col-md-1-header mr-0">
             <span class="label"><strong>MA/MC</strong></span><br>
-            <ejs-checkbox #checkbox [checked]="withPriorAuthorization" (change)="onChangePriorAuthorizationAll($event)"></ejs-checkbox>
         </div>
-        <div class="col-md-3">
-            <span class="label"><strong> </strong></span><br>
+        <div class="col-md-3 ml-3-header mr-4">
+            <ejs-checkbox #checkbox [checked]="false" (change)="onChangePriorAuthorizationAll($event)"></ejs-checkbox>
+        </div>
+        <div class="col-md-3 ml-4-header pl-4">
             <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
         </div>
     </div>
