@@ -48,6 +48,7 @@ export class ActionsTemporaryModel extends Deserializable {
     locked = false;
     elementName: string;
     elementTypeId: string;
+    validatedTypeElement: boolean;
     elementCompanyName: string;
     elementCompanyShortName: string;
     lockedByActionId: string;
@@ -60,6 +61,11 @@ export class ActionsTemporaryModel extends Deserializable {
     cneZone: boolean;
     dna: string;
     available: string;
+    unavailable: string;
+    operative: string;
+    availableTimeChecked = false;
+    unavailableTimeChecked = false;
+    operativeTimeChecked = false;
     userEditing: string;
     modeEdition = false;
     errorElement = false;

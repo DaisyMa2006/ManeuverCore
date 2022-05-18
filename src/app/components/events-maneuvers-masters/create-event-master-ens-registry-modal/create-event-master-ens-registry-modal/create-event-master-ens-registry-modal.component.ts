@@ -3,6 +3,7 @@ import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSup
 import { MarketModel } from '@models/market.model';
 import { TypeValuesModel } from '@models/type-values.model';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { Guid } from 'guid-typescript';
 import { isNullOrUndefined } from 'util';
 
 @Component({
@@ -149,7 +150,7 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
 
   createEnsObject(){
     let masterEventsEnergyNotSupplied: MasterEventsEnergyNotSupplied = new MasterEventsEnergyNotSupplied();
-    masterEventsEnergyNotSupplied.id = this.flagIsCreatingENS ? this.generateNewGuid() : this.masterEnsToEditing.id;
+    masterEventsEnergyNotSupplied.id = this.flagIsCreatingENS ? Guid.create().toString() : this.masterEnsToEditing.id;
     masterEventsEnergyNotSupplied.marketId = this.marketSelectedId;
     masterEventsEnergyNotSupplied.marketInitials = this.marketSelectedSigla;
     masterEventsEnergyNotSupplied.marketName = this.marketSelectedCompania;
@@ -171,11 +172,4 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
     this.pensValue = this.masterEnsToEditing.pensValue
     this.periodSelectedId = this.masterEnsToEditing.period
   }
-
-  generateNewGuid(){
-    let u = Date.now().toString(16) + Math.random().toString(16) + '0'.repeat(16);
-    let guid = [u.substr(0,8), u.substr(8,4), '4000-8' + u.substr(13,3), u.substr(16,12)].join('-');
-    return guid;
-  }
-
 }

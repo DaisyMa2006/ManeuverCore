@@ -144,11 +144,12 @@ import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuve
 import { RouteService } from './services/route.service';
 import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
 import { CreateEventMasterEnsRegistryModalComponent } from './components/events-maneuvers-masters/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
-import { CreateNewEventComponent } from './components/events-maneuvers-masters/create-new-event/create-new-event.component';
+import { WindowNewEvent } from './components/events-maneuvers-masters/window-new-event/window-new-event.component';
 import { UnavailabilityAssociatedComponent } from './components/events-maneuvers-masters/create-event-master-unavailability-associated/unavailability-associated/unavailability-associated.component';
 import { SuspensionModalComponent } from './components/suspension-modal/suspension-modal.component';
 import { ManeuverInputModeComponent } from './components/events-maneuvers-masters/maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-masters/create-maneuver-automatic/create-maneuver-automatic.component';
+import { ModalNotificationValidatedComponent } from './components/events-maneuvers-masters/modal-notification-validated/modal-notification-validated.component';
 
 @NgModule({
   declarations: [
@@ -224,11 +225,12 @@ import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-
     ManeuversListComponent,
     AffectationsViewComponent,
     CreateEventMasterEnsRegistryModalComponent,
-    CreateNewEventComponent,
+    WindowNewEvent,
     UnavailabilityAssociatedComponent,
     SuspensionModalComponent,
     ManeuverInputModeComponent,
     CreateManeuverAutomaticComponent,
+    ModalNotificationValidatedComponent,
   ],
   entryComponents: [
     MessageComponent
