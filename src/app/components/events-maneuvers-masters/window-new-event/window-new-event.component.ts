@@ -129,6 +129,7 @@ eventData: any [] = [];
     }).catch(errorEvent =>{
       if(errorEvent.status == '404'){
         this.definedValuesForDefault(this.eventUrlId,moment().format('MM/DD/YYYY HH:mm'),environment.statusEventInCreated,this.eventsTypes[0].id,null,'',null,true);
+        this.clickedAdd();
       }
     })
   }
@@ -204,8 +205,9 @@ eventData: any [] = [];
             }
           }
         });
+      }else{
+        this.clickedAdd();
       }
-    return data;
   }
 
    /**
@@ -705,6 +707,7 @@ eventData: any [] = [];
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
     if (!event.isInteracted) { return; }
     arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
+    arrayActions[0].elementName = arrayActions[1].elementName = event.itemData.name;
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
