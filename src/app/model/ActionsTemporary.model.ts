@@ -40,6 +40,7 @@ export class ActionsTemporaryModel extends Deserializable {
     parentTypeTimeAssociatedId: string;
     typeTimeAssociatedId: string;
     withPriorAuthorization = false;
+    massProcessing = false;
     isVoltageControl: boolean;
     hidden = false;
     description: string;

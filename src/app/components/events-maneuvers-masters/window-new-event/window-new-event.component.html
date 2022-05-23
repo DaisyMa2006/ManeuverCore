@@ -92,11 +92,11 @@
         <div class="col-md-1-header mr-0">
             <span class="label"><strong>MA/MC</strong></span><br>
         </div>
-        <div class="col-md-3 ml-3-header mr-4">
-            <ejs-checkbox #checkbox [checked]="false" (change)="onChangePriorAuthorizationAll($event)"></ejs-checkbox>
+        <div class="col-md-3 ml-3-header mr-4" [ngClass]="{'disable-div': !editActionsAll}">
+            <ejs-checkbox #checkbox [checked]="false" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
         </div>
-        <div class="col-md-3 ml-4-header pl-4">
-            <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
+        <div class="col-md-3 ml-4-header pl-4" [ngClass]="{'disable-div': !editActionsAll}">
+            <ejs-checkbox #checkbox [checked]="false" (change)="onChangeCheckHeader($event, 'massProcessing')"></ejs-checkbox>
         </div>
     </div>
     <div class="card sio-card round-border">
@@ -222,7 +222,7 @@
                                           </div>
                                           <div class="col-md-1-event-actions">
                                             <br>
-                                            <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
+                                            <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
                                         </div>
                                         </div>
                                     </div>
@@ -322,7 +322,9 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div class="col-md-1-event-actions"> <br> <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox> </div>
+                                                  <div class="col-md-1-event-actions"> <br> 
+                                                    <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
+                                                 </div>
                                               </div>
                                               <div class="row d-flex justify-content-end mr-4">
                                                 <span class="sio-message-error" *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>
