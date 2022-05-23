@@ -129,6 +129,7 @@ eventData: any [] = [];
     }).catch(errorEvent =>{
       if(errorEvent.status == '404'){
         this.definedValuesForDefault(this.eventUrlId,moment().format('MM/DD/YYYY HH:mm'),environment.statusEventInCreated,this.eventsTypes[0].id,null,'',null,true);
+        this.clickedAdd();
       }
     })
   }
@@ -204,8 +205,9 @@ eventData: any [] = [];
             }
           }
         });
+      }else{
+        this.clickedAdd();
       }
-    return data;
   }
 
    /**
