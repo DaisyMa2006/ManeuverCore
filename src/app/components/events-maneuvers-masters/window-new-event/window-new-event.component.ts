@@ -138,6 +138,7 @@ eventData: any [] = [];
     this.signalRService.broadCastListener("actionsTemporary", this.updateActionsTemporaryModeListener, this);
     this.signalRService.broadCastListener("newActionsTemporary", this.newActionsTemporaryModeListener, this);
     this.signalRService.broadCastListener("deleteActionsTemporary", this.deleteActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener("userActionsTemporary", this.updateUserAtionsTemporaryModeListener, this);
   }
   //Carga listado de acciones por defecto
   loadEnableDeafult() {
@@ -210,47 +211,62 @@ eventData: any [] = [];
       }
   }
 
-   /**
-   * trigger event real time in new actionsTemporary
+  /**
+ * trigger event real time in new actionsTemporary
+ * @param actionsTemporary 
+ */
+  newActionsTemporaryModeListener(actionsTemporary){
+    let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+    if(indexAction == -1){
+      actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+      this.actionsTemporary.push(actionsTemporary);
+    }else{
+      this.actionsTemporary[indexAction].forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+    }
+  }
+  /**
+   * trigger event real time in update actionsTemporary
    * @param actionsTemporary 
    */
-    newActionsTemporaryModeListener(actionsTemporary){
+  updateActionsTemporaryModeListener(actionsTemporary){
+    let indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+    if(indexActions != -1 && actionsTemporary.length == 2){
+      // actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = !this.saveActionsDefault;
+      actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+      this.actionsTemporary[indexActions] = [...actionsTemporary];
+    }
+    else
+      if(indexActions != -1 && actionsTemporary.length == 1){
+        // actionsTemporary[0].modeEdition = !this.saveActionsDefault;
+        let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
+        actionsTemporary[0].modeEdition = (actionsTemporary[0].userEditing == this.user.name);
+        this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+      }
+  }             
+  /**
+   * trigger event real time in delete actionsTemporary
+   * @param actionsTemporary 
+   */
+  deleteActionsTemporaryModeListener(actionsId){
+      let indexAction = this.actionsTemporary.findIndex(action => action[0].id == actionsId[0]);
+      if(indexAction != -1)
+        this.actionsTemporary.splice(indexAction,1);
+  }
+  /**
+   * trigger event real time in update user in actionsTemporary
+   * @param actionsTemporary 
+   */
+  updateUserAtionsTemporaryModeListener(actionsTemporary){
+      actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
       let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      if(indexAction == -1){
-        actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
-        this.actionsTemporary.push(actionsTemporary);
-      }else{
-        this.actionsTemporary[indexAction].forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
-      }
-    }
-    /**
-     * trigger event real time in update actionsTemporary
-     * @param actionsTemporary 
-     */
-    updateActionsTemporaryModeListener(actionsTemporary){
-      let indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      if(indexActions != -1 && actionsTemporary.length == 2){
-        // actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = !this.saveActionsDefault;
-        actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
-        this.actionsTemporary[indexActions] = [...actionsTemporary];
-      }
-      else
-        if(indexActions != -1 && actionsTemporary.length == 1){
-          // actionsTemporary[0].modeEdition = !this.saveActionsDefault;
-          let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
-          actionsTemporary[0].modeEdition = (actionsTemporary[0].userEditing == this.user.name);
-          this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+      if(indexAction != -1){
+        if(this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing &&  (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))){
+          actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
+        this.generateMessageSioNotification('error', '', 'El usuario '+ actionsTemporary[0].userEditing +' te ha sacado del modo de edición.', true, true, false);
         }
-    }
-    /**
-     * trigger event real time in delete actionsTemporary
-     * @param actionsTemporary 
-     */
-    deleteActionsTemporaryModeListener(actionsId){
-        let indexAction = this.actionsTemporary.findIndex(action => action[0].id == actionsId[0]);
-        if(indexAction != -1)
-          this.actionsTemporary.splice(indexAction,1);
-    }
+        this.actionsTemporary[indexAction] = [...actionsTemporary];
+      }
+  }
 
   validateForm(){
     if (isNullOrUndefined(this.event.date) || this.event.date == "aN/aN/NaN aN:aN") {
@@ -523,6 +539,7 @@ eventData: any [] = [];
   }
 
   clickedSave(actionsData, multiple) {
+    this.countActons = 0;
     this.loadingScreenService.startLoading();
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
@@ -890,7 +907,7 @@ eventData: any [] = [];
     this.actionsTemporary.forEach(actions => {
       let  actionsWithMassProcessing = actions.filter(a => a.massProcessing == true);
       if(actionsWithMassProcessing.length > 0)
-        actionsForMassProcessing.push(actionsWithMassProcessing);
+      actionsForMassProcessing.push(actionsWithMassProcessing);
     });
     actionsForMassProcessing.forEach(afm =>{
       afm.forEach(a => {
@@ -925,6 +942,7 @@ eventData: any [] = [];
           }
         }
       })
+      this.clickedSave(afm,false);
     })
   }
   onChangeValueDNA(event) {

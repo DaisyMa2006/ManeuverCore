@@ -125,6 +125,9 @@
                                                 <em [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, true)"></em>
                                             </div>
                                         </div>
+                                        <div class="col-md-10 d-flex justify-content-end">
+                                            <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
