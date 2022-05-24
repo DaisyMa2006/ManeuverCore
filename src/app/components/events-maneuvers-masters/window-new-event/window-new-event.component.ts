@@ -129,7 +129,7 @@ eventData: any [] = [];
     }).catch(errorEvent =>{
       if(errorEvent.status == '404'){
         this.definedValuesForDefault(this.eventUrlId,moment().format('MM/DD/YYYY HH:mm'),environment.statusEventInCreated,this.eventsTypes[0].id,null,'',null,true);
-        this.clickedAdd();
+        this.clickedAdd(2);
       }
     })
   }
@@ -206,7 +206,7 @@ eventData: any [] = [];
           }
         });
       }else{
-        this.clickedAdd();
+        this.clickedAdd(2);
       }
   }
 
@@ -425,8 +425,10 @@ eventData: any [] = [];
   }
 
   //Agrega acciones en evento seleccionado
-  clickedAdd() {
-    this.addNewActionsInEventSelected(this.event);
+  clickedAdd(cant) {
+    for(let i=0; i<cant;i++){
+      this.addNewActionsInEventSelected(this.event);
+    }
   }
   //Agrega una accion temporal
   addNewActionsInEventSelected(data) {
