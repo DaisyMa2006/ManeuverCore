@@ -466,10 +466,18 @@ eventData: any [] = [];
   clickedEditAndCancelAll(edition){
     this.editActionsAll = edition;
     this.actionsTemporary.forEach(action =>{ 
-      if(edition)
-        action[0].modeEdition = action[1].modeEdition = (action[0].userEditing == this.user.name || (isNullOrUndefined(action[0].userEditing))); 
-      else  
-        action[0].modeEdition = action[1].modeEdition = edition;
+      if(edition){
+        if(action[0].userEditing == this.user.name || (isNullOrUndefined(action[0].userEditing))){
+          action[0].modeEdition = action[1].modeEdition = true;  
+          this.editionOfUser(action, this.user.name, true);
+        }
+      }
+      else{
+        if(action[0].userEditing == this.user.name || (isNullOrUndefined(action[0].userEditing))){
+          action[0].modeEdition = action[1].modeEdition = edition;  
+          this.editionOfUser(action, null, false);
+        }
+      }  
     })
   }
 
