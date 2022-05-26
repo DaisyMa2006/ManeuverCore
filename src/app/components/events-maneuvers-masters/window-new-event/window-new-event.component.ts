@@ -385,7 +385,7 @@ eventData: any [] = [];
       actions.push({action: environment.type_values.actionsTypical[3].id, validatedTypeElement: false});
       actions.push({action:environment.type_values.actionsTypical[7].id, validatedTypeElement: false});
     }else{
-      actions.push({action:environment.type_values.actionShot.id, validatedTypeElement: true});
+      actions.push({action: (this.event.eventTypeId == this.eventsTypes[0].id ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[0].id), validatedTypeElement: true});
       actions.push({action:environment.type_values.actionsTypical[9].id, validatedTypeElement: true});
     }
     return actions;
@@ -404,6 +404,7 @@ eventData: any [] = [];
     action.validatedTypeElement = index == 0 ? typeActions[0].validatedTypeElement : typeActions[1].validatedTypeElement;
     action.elementCompanyName = element.companyName; 
     action.elementCompanyShortName = element.companyShortName;
+    action.order = index == 0 ? 1 : 2;
     action.isNew = true; 
     action.modeEdition = true;
     action.userEditing = this.user.name;
@@ -437,6 +438,7 @@ eventData: any [] = [];
     let elementsFilter = [...this.allElements];
     arraySearchStrings.forEach(stringSearch => {elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));});
     this.listFilteredElementsEvent = [...this.functionOrderList(elementsFilter)];
+    this.replicateList();
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
   }
 
@@ -453,11 +455,13 @@ eventData: any [] = [];
   }
   //setera informacion en modelo de acciones para evento especifico
   setModelActionsTemporary(data,guidId,index){
+    const actionByEvent = this.event.eventTypeId == this.eventsTypes[0].id ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[0].id;
     let action = new ActionsTemporaryModel();
     action.id = Guid.create().toString();
     action.eventId = data.id;
     action.actionObjectId = guidId;
-    action.actionTypeId = index == 0 ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[9].id;
+    action.actionTypeId = index == 0 ? actionByEvent : environment.type_values.actionsTypical[9].id;
+    action.order = index == 0 ? 1 : 2;
     action.validatedTypeElement = true;
     action.isNew = true;
     action.modeEdition = true;
@@ -518,7 +522,7 @@ eventData: any [] = [];
 
   }
 
-  clickedDelete(dataActions, data) {
+  clickedDelete(dataActions) {
     const alertModel = new SioAlertModel(
       {
         type: "question",
@@ -640,14 +644,13 @@ eventData: any [] = [];
 
   validateFormBeforeSave(actionsData) {
     actionsData.forEach(action => {
-      action.errorElement = isNullOrUndefined(action.elementId);
       if (action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
-      //Valida tiempos llenos para asignaci+ón de valores a nulos
+      //Valida tiempos llenos para asignación de valores a nulos
       this.validateTimeNotNulls(action);
       //Validación de tiempos
       this.validateTimesOfaction(action);
     });
-    return !(actionsData[0].errorElement || this.changeErrorTime);
+    return !this.changeErrorTime;
   }
 
   validateTimeNotNulls(action) {
@@ -998,6 +1001,16 @@ eventData: any [] = [];
     })
     this.searchElements = null;
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+  }
+
+  replicateList(){
+    this.actionsTemporary.forEach(at => {
+      if(isNullOrUndefined(at[0].elementId)){
+        let dataListElement = this.$listElements.find(le => le.id == at[0].actionObjectId);
+        if(!isNullOrUndefined(dataListElement))
+          dataListElement.data = this.listFilteredElementsEvent;
+      }
+    })
   }
 
   closeWindow(){

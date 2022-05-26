@@ -109,7 +109,7 @@
                                 <div  id="actionGeneral" class="row" *ngIf="i == 0">
                                     <div class="col-md-3 mr-4 my-3 ml-3">
                                         <div class="row">
-                                            <div class="circle"></div>
+                                            <div class="circle" [ngClass]="(detail.operativeTimeChecked || detail.availableTimeChecked) ? 'trafficLightGreen' : 'trafficLightRed'"></div>
                                         </div>
                                     </div>
                                     <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
@@ -234,7 +234,7 @@
                                       </span> -->
                                       <span (click)="clickedEdit(actionDetail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!detail.modeEdition">                
                                       </span>
-                                      <span (click)="clickedDelete(actionDetail, data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
+                                      <span (click)="clickedDelete(actionDetail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
                                       <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition" [ngClass]="event.isNew ? 'disable-div':''">                
                                       </span>
