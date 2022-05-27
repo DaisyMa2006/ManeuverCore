@@ -8,10 +8,16 @@
     width: 30px;
     text-align: center;
     border-radius: 100%;
-    border:2px solid #440099;
-    background: #fff !important;
-    color: #440099;
+    border:1px solid black;
+    color: black;
   }
+
+.trafficLightRed{
+    background: red !important;
+}
+.trafficLightGreen{
+    background: #3eff3f !important;
+}
 
 .col-md-2-event-actions{
     flex: 0 0 16.666667%;
