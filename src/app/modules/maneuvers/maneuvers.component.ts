@@ -1919,6 +1919,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   continuousAfectation() {
     this.modalOpenAffectationsComponent.scheduledStartDate = this.consigmentsFilter.ScheduledStartDate;
     this.modalOpenAffectationsComponent.allConsigments = this.data;
+    this.modalOpenAffectationsComponent.validated = this.validated;
     this.modalOpenAffectationsComponent.showModal();
   }
 
@@ -2115,7 +2116,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       }
       this.sioAlert.userMessages('success', 'Consignación: ' + updatedData.consignmentId + ' actualizada.');
       this.loadingScreenService.stopLoading();
-    });
+    });    
   }
 
   updateSuspension(dataGridSelect, date){
