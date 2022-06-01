@@ -71,7 +71,7 @@
                             </ejs-multiselect>
                         </div>
                         <div class="col-md-1">
-                            <button type="button" (click)="insertActionsFromEvent()" class="btn sio-btn-primary">Insertar</button>
+                            <button type="button" (click)="insertActionsFromEvent()" class="btn sio-btn-primary" [disabled] = 'elementsSelected.length == 0'>Insertar</button>
                         </div>
                     </div>
                 </div>
@@ -182,7 +182,7 @@
                                           </div>
                                           <div class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                               <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined) && (detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') 
-                                                                            && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined))">
+                                                                            && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'))">
                                                   <div>
                                                       <span class="label"><strong>Instrucción</strong></span><br>
                                                       <datetimekendo #instruction class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"

@@ -191,24 +191,24 @@ eventData: any [] = [];
   }
   //Carga data de las acciones temporales
   loadObjectActionsTemporary(data) {
-      if (data.actionsTemporary.length != 0) {
-        let actionsDetailsByEvent = [...data.actionsTemporary];
-        this.actionsTemporary = [];
-        actionsDetailsByEvent.forEach(action => {
-          let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
-          if (!isNullOrUndefined(dataForPush)) {
-            if (this.actionsTemporary.length == 0)
+   if (data.actionsTemporary.length != 0) {
+      let actionsDetailsByEvent = [...data.actionsTemporary];
+      this.actionsTemporary = [];
+      actionsDetailsByEvent.forEach(action => {
+        let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
+        if (!isNullOrUndefined(dataForPush)) {
+          if (this.actionsTemporary.length == 0)
+            this.actionsTemporary.push(dataForPush);
+          else {
+            let index = this.actionsTemporary.findIndex(ap => ap[0].actionObjectId == dataForPush[0].actionObjectId);
+            if (index == -1)
               this.actionsTemporary.push(dataForPush);
-            else {
-              let index = this.actionsTemporary.findIndex(ap => ap[0].actionObjectId == dataForPush[0].actionObjectId);
-              if (index == -1)
-                this.actionsTemporary.push(dataForPush);
-            }
           }
-        });
-      }else{
+        }
+      });
+    }else{
         this.clickedAdd(2);
-      }
+    }
   }
 
   /**
@@ -231,16 +231,16 @@ eventData: any [] = [];
   updateActionsTemporaryModeListener(actionsTemporary){
     let indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
     if(indexActions != -1 && actionsTemporary.length == 2){
-      // actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = !this.saveActionsDefault;
       actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
       this.actionsTemporary[indexActions] = [...actionsTemporary];
     }
     else
       if(indexActions != -1 && actionsTemporary.length == 1){
-        // actionsTemporary[0].modeEdition = !this.saveActionsDefault;
         let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
-        actionsTemporary[0].modeEdition = (actionsTemporary[0].userEditing == this.user.name);
-        this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+        if(indexAction != -1){
+          actionsTemporary[0].modeEdition = (actionsTemporary[0].userEditing == this.user.name);
+          this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+        }
       }
   }             
   /**
@@ -410,14 +410,7 @@ eventData: any [] = [];
     action.userEditing = this.user.name;
     return action;
   }
-  //Limpia formulario de eventos
-  clearForm(){
-    this.event = new EventsModel();
-    this.radioButtonOne.checked = true;
-    this.radioButtonTwo.checked = false;
-    this.listFilteredElements = this.elementsSelected = this.elementsForEvent = this.elementsFind = [];
-    this.textbox.value = '';
-  }
+
   //Campo de busqueda de elementos de eventos
   inputChangeEvent(event) {
     if (isNullOrUndefined(event.value) || event.value == '') {
@@ -784,6 +777,7 @@ eventData: any [] = [];
   onChangeCheckHeader(event,option){
     this.actionsTemporary.forEach(actions =>{
       let checkUserEditing = actions.some(action => action.userEditing == this.user.name || isNullOrUndefined(action.userEditing));
+      console.log('checkUserEditing: ',checkUserEditing)
       if(checkUserEditing && option == 'priorAuthorization'){
         actions[0].withPriorAuthorization = actions[1].withPriorAuthorization = event.checked;
       }
