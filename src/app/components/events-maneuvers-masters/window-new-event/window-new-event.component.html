@@ -93,10 +93,10 @@
             <span class="label"><strong>MA/MC</strong></span><br>
         </div>
         <div class="col-md-3 ml-3-header mr-4" [ngClass]="{'disable-div': !editActionsAll}">
-            <ejs-checkbox #checkbox [checked]="false" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
+            <ejs-checkbox #checkbox [checked]="priorAuthorization" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
         </div>
         <div class="col-md-3 ml-4-header pl-4" [ngClass]="{'disable-div': !editActionsAll}">
-            <ejs-checkbox #checkbox [checked]="false" (change)="onChangeCheckHeader($event, 'massProcessing')"></ejs-checkbox>
+            <ejs-checkbox #checkbox [checked]="massProcessingAll" (change)="onChangeCheckHeader($event, 'massProcessing')"></ejs-checkbox>
         </div>
     </div>
     <div class="card sio-card round-border">

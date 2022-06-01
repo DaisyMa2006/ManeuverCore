@@ -65,6 +65,8 @@ export class WindowNewEvent implements OnInit {
   messageError: string;
   filter: string = '';
   optionOne: boolean = true;
+  priorAuthorizationAll: boolean = false;
+  massProcessingAll: boolean = false;
   actionsTemporary: any[] = [];
 //
 validated: any;
@@ -221,7 +223,10 @@ eventData: any [] = [];
       actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
       this.actionsTemporary.push(actionsTemporary);
     }else{
-      this.actionsTemporary[indexAction].forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+      this.actionsTemporary[indexAction].forEach(action => { 
+        action.modeEdition = (action.userEditing == this.user.name); 
+        action.massProcessing = false;
+      });
     }
   }
   /**
@@ -777,11 +782,12 @@ eventData: any [] = [];
   onChangeCheckHeader(event,option){
     this.actionsTemporary.forEach(actions =>{
       let checkUserEditing = actions.some(action => action.userEditing == this.user.name || isNullOrUndefined(action.userEditing));
-      console.log('checkUserEditing: ',checkUserEditing)
       if(checkUserEditing && option == 'priorAuthorization'){
+        this.priorAuthorizationAll = true;
         actions[0].withPriorAuthorization = actions[1].withPriorAuthorization = event.checked;
       }
       if(checkUserEditing && option == 'massProcessing'){
+        this.massProcessingAll = true;
         actions[0].massProcessing = actions[1].massProcessing = event.checked;
       }
     })
@@ -950,7 +956,8 @@ eventData: any [] = [];
         }
       })
       this.clickedSave(afm,false);
-    })
+    });
+    this.massProcessingAll = false;
   }
   onChangeValueDNA(event) {
     this.event.dna = Number.parseFloat(event.value).toFixed(2);
