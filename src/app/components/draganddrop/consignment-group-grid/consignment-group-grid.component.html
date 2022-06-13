@@ -1,115 +1,74 @@
-<ngb-accordion #acc="ngbAccordion" class="sio-accordion">
-  <ngb-panel id="custom-panel-3">
-    <ng-template ngbPanelHeader let-opened="opened">
-      <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">
-        <h3 class="title my-1 text-left">
-          Elementos consignados
-          <span class="float-right">
-            <em class="f-12"
-              [ngClass]="(cardFiltersCollapsed) ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
-              aria-hidden="false"></em>
-          </span>
-        </h3>
-      </button>
-    </ng-template>
-    <ng-template ngbPanelContent *ngIf="validated.MANEUVER_VER_CONSIGNACIONES_ASOCIADAS">
-      <div class="row m-0">
-        <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='dataGrid'
-          (detailDataBound)="getElementsByConsignmentId($event)" [allowTextWrap]='true' [allowFiltering]="true"
-          [filterSettings]='filterSettings'>
-          <e-columns>
-            <e-column field='id' headerText='Id' [visible]="false" [filter]='filter'></e-column>
-            <e-column field='consignmentId' headerText='Código' width='60' [filter]='filter'>
-              <ng-template #template let-data>
-                <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
-                  <div class="pointer padding-left"
-                    (click)="openconsignmentReportModal(GroupConsignmentList,data.consignmentId)">
-                    {{data.consignmentId}}
-                  </div>
+<div class="card sio-card">
+  <div class="card-header sio-card-header py-0 px-2" (click)="collapseCardFilter()">
+    <h3 class="title my-1">
+      Elementos consignados
+      <span class="float-right pr-2">
+        <em  class="f-12" [ngClass]="(cardFiltersCollapsed) ?'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"></em>
+      </span>
+    </h3>
+  </div>
+  <div [ngClass]="!(cardFiltersCollapsed) ? 'card-body sio-card-body py-1' : 'm-0 p-0' ">
+    <div class="row m-0" [hidden]="cardFiltersCollapsed">
+      <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='dataGrid' [allowTextWrap]='true' [allowFiltering]="true" 
+      [toolbar]='toolbarOptions' [filterSettings]='filterSettings' [showColumnChooser]= 'true'>
+        <e-columns>
+          <e-column field='id' headerText='Id' [visible]="false" [filter]='filter'></e-column>
+          <e-column field='consignmentId' headerText='Código'  width='60'></e-column>
+          <e-column field='affectationTypeId' headerText='Afectación' width='80' [filter]='filter'></e-column>
+          <e-column field='scheduledStartDate' headerText='Fecha inicio' width='80'>
+            <ng-template #template let-date>
+              <div class="context row">
+                <div class="col-md-3">
+                  <em class="sio-icon"
+                    [ngClass]="date.flagStartColor == '' ? 'ico-tiempo-outline': 'color-'+ date.flagStartColor +' ico-tiempo-lighter'"></em>
                 </div>
-                <ng-template #showDetail>
-                  <div class="context">
-                    {{data.consignmentId}}
-                  </div>
-                </ng-template>
-              </ng-template>
-            </e-column>
-            <e-column field='affectationTypeId' headerText='Afectación' width='80' [filter]='filter'></e-column>
-            <e-column field='scheduledStartDate' headerText='Fecha inicio' width='80' headerTextAlign='center'
-              [filter]='filter'>
-              <ng-template #template let-date>
-                <div class="context row">
-                  <div class="col-md-3">
-                    <em class="sio-icon"
-                      [ngClass]="date.flagStartColor == '' ? 'ico-tiempo-outline': 'color-'+ date.flagStartColor +' ico-tiempo-lighter'"></em>
-                  </div>
-                  <div class="col-md-9 padding-center">
-                    {{date.scheduledStartDate | ddMMyyyy}}
-                  </div>
+                <div class="col-md-9">
+                  {{date.scheduledStartDate | ddMMyyyy}}
                 </div>
-              </ng-template>
-            </e-column>
-            <e-column field='scheduledEndDate' headerText='Fecha fin' width='80' headerTextAlign='center' [filter]='filter'>
-              <ng-template #template let-date>
-                <div class="context row">
-                  <div class="col-md-3">
-                    <em class="sio-icon" [ngClass]="date.flagEndColor == '' ?
-                                  'ico-tiempo-outline':
-                                  'color-'+ date.flagEndColor +' ico-tiempo-lighter'">
-                    </em>
-                  </div>
-                  <div class="col-md-9 padding-center">
-                    <span
-                      [ngClass]="validateDatesInAffectation(date.scheduledEndDate) ? 'colorOrangeForDates' : ''">{{date.scheduledEndDate
-                      | ddMMyyyy}}</span>
-                  </div>
+              </div>
+            </ng-template>
+          </e-column>
+          <e-column field='scheduledEndDate' headerText='Fecha fin' width='80'>
+            <ng-template #template let-date>
+              <div class="context row">
+                <div class="col-md-3">
+                  <em class="sio-icon" [ngClass]="date.flagEndColor == '' ?
+                            'ico-tiempo-outline':
+                            'color-'+ date.flagEndColor +' ico-tiempo-lighter'">
+                </em>
                 </div>
-              </ng-template>
-            </e-column>
-            <e-column field='element.name' headerText='Elemento' width='120' [filter]='filter'></e-column>
-            <e-column field='element.typeId' headerText='Tipo' width='80' textAlign='Center' [filter]='filter'>
-              <ng-template #template let-GroupConsignmentList>
-                <ejs-tooltip id='tooltip' position='TopCenter' [content]='GroupConsignmentList.element.typeId'
-                  target=".icono-in-grid">
-                  <div class="icono-in-grid" *ngIf='GroupConsignmentList.element.typeId != "ND"'>
-                    <span [class]="'f-25 mr-2 sio-icon ico-'+ GroupConsignmentList.element.typeId"></span>
-                  </div>
-                  <div *ngIf='GroupConsignmentList.element.typeId == "ND"'>
-                    <span>ND</span>
-                  </div>
-                </ejs-tooltip>
-              </ng-template>
-            </e-column>
-            <e-column field='element.companyShortName' headerText='Agente' width='100' [filter]='filter'>
-              <ng-template #template let-data>
-                <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
-                  <div>
-                    <span class="f-12">{{data.element.companyShortName}}</span>
-                  </div>
-                </ejs-tooltip>
-              </ng-template>
-            </e-column>
-            <e-column field='aditionalInfo' headerText='Detalle' width='80' [filter]='filter'></e-column>
-          </e-columns>
-        </ejs-grid>
-        <ng-template #childtemplateStartDate let-GroupConsignmentList>
-          <div class="context">
-            <span *ngIf='GroupConsignmentList.flagStartColor != undefined'><img
-                [src]="'img/iconos/ic_flag_' + GroupConsignmentList.flagStartColor + '.png' | assetUrl" width="10"
-                alt="" /></span>
-            {{GroupConsignmentList.scheduledStartDate | ddMMyyyy}}
-          </div>
-        </ng-template>
-      
-        <ng-template #childtemplateEndDate let-GroupConsignmentList>
-          <div class="context">
-            <span *ngIf='GroupConsignmentList.flagEndColor != undefined'><img
-                [src]="'img/iconos/ic_flag_' + GroupConsignmentList.flagEndColor + '.png' | assetUrl" width="10"
-                alt="" /></span>
-            <span>{{GroupConsignmentList.scheduledEndDate}}</span>
-          </div>
-        </ng-template>
-      </div>
-    </ng-template>
-  </ngb-panel>
-</ngb-accordion>
+                <div class="col-md-9">
+                  {{date.scheduledEndDate | ddMMyyyy}}
+                </div>
+              </div>
+            </ng-template>
+          </e-column>
+          <e-column field='element.name' headerText='Elemento' width='120' [filter]='filter'></e-column>
+          <e-column field='element.typeId' headerText='Tipo' width='80' textAlign='Center' [filter]='filter'>
+            <ng-template #template let-GroupConsignmentList>
+              <ejs-tooltip id='tooltip' position='TopCenter' [content]='GroupConsignmentList.element.typeId'
+                target=".icono-in-grid">
+                <div class="icono-in-grid" *ngIf='GroupConsignmentList.element.typeId != "ND"'>
+                  <span [class]="'f-25 mr-2 sio-icon ico-'+ GroupConsignmentList.element.typeId"></span>
+                </div>
+                <div *ngIf='GroupConsignmentList.element.typeId == "ND"'>
+                  <span>ND</span>
+                </div>
+              </ejs-tooltip>
+            </ng-template>
+          </e-column>
+          <e-column field='element.companyShortName' headerText='Agente' width='100' [filter]='filter'>
+            <ng-template #template let-data>
+              <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
+                <div>
+                  <span class="f-12">{{data.element.companyShortName}}</span>
+                </div>
+              </ejs-tooltip>
+            </ng-template>
+          </e-column>
+          <e-column field='aditionalInfo' headerText='Detalle' width='80' [filter]='filter'></e-column>
+        </e-columns>
+      </ejs-grid>
+    </div>
+  </div>
+</div>
