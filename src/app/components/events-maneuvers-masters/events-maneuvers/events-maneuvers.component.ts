@@ -192,6 +192,7 @@ export class EventsManeuversComponent implements OnInit {
   /**VieChilds para creación de secuencias de maniobra */
   @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
   @ViewChild('maneuverAutomatic') maneuverAutomatic: CreateManeuverAutomaticComponent;
+  searchEventByElements: any;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
@@ -219,7 +220,9 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
+                    { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
+                    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
+                    { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
     this.typeValuesService.getbytype(environment.type_values.causeType).
       then((data) => {
         this.causeType = data;
@@ -485,6 +488,9 @@ export class EventsManeuversComponent implements OnInit {
     switch (args.item.id) {
       case 'btnNewEvents':
         window.open('eventos/evento-no-programado/'+ Guid.create().toString());
+        break;
+      case 'btnCloneEvents':
+        
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
@@ -1292,5 +1298,23 @@ export class EventsManeuversComponent implements OnInit {
     }else {
       this.saveManeuver(entryMode.dataEvent)
     }
+  }
+  /**
+   * Obtiene parametro ed busqueda para filtrar eventos por elemento
+   * @param event string
+   * @returns string
+   */
+  inputChangeElementEvent(event) {
+    if (isNullOrUndefined(event.value) || event.value == '') {
+      this.searchEventByElements = event.value;
+      return;
+    }
+    this.searchEventByElements = event.value.toUpperCase();
+  }
+  /**
+   * 
+   */
+  searchEventsByElement(){
+
   }
 }

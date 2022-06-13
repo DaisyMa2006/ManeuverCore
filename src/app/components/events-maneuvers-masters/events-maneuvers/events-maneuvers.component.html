@@ -31,6 +31,24 @@
                             </datetime>
                         </div>
                     </div> 
+                    <div class="col-md-2">
+                        <span class="label"><strong>Buscar Elementos</strong></span><br>
+                        <ejs-textbox cssClass="e-input e-small pt-1" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChangeElementEvent($event)">
+                        </ejs-textbox>
+                    </div>
+                    <div class="pt-4 m-0 px-0">
+                        <ejs-tooltip #tooltip content="Buscar Eventos">
+                            <span class="pointer" (click)="searchEventsByElement()">
+                                <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
+                            </span>
+                        </ejs-tooltip>
+                    </div>
+                      <div class="col-md-3">
+                        <span class="label"><strong>Evento Asociado</strong></span><br>
+                        <dropdownlist #listEvents [data]="elementsEvents" [text]="'Seleccione Evento'" (valueChange)="onChangeSelectEEvent($event)" 
+                        [value]="'id'" [description]="'name'" [enableClear]="false">
+                        </dropdownlist>
+                      </div>
                     <div class="mx-2 mt-3">
                         <button class="btn sio-btn-primary w-100" [disabled]="dateStart == null || dateEnd == null"
                             (click)="getEventsFilterForDateRange()">Consultar</button>
