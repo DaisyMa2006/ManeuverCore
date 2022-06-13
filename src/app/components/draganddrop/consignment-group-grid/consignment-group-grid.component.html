@@ -10,7 +10,7 @@
   <div [ngClass]="!(cardFiltersCollapsed) ? 'card-body sio-card-body py-1' : 'm-0 p-0' ">
     <div class="row m-0" [hidden]="cardFiltersCollapsed">
       <ejs-grid #grid [allowPaging]="false" [allowGrouping]="false" [dataSource]='dataGrid' [allowTextWrap]='true' [allowFiltering]="true" 
-      [toolbar]='toolbarOptions' [filterSettings]='filterSettings' [showColumnChooser]= 'true'>
+      [filterSettings]='filterSettings' [showColumnChooser]= 'true'>
         <e-columns>
           <e-column field='id' headerText='Id' [visible]="false" [filter]='filter'></e-column>
           <e-column field='consignmentId' headerText='Código'  width='60'></e-column>
