@@ -282,7 +282,7 @@ eventData: any [] = [];
   }
 
   onChangeDate(event) {
-    if (event != null) { this.event.date = moment(event).format('DD/MM/YYYY HH:mm') }
+    if (event != null) { this.event.date = moment(event).format('MM/DD/YYYY HH:mm') }
     else { this.event.date = null }
   }
 

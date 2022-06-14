@@ -42,6 +42,7 @@ import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
+import { isUndefined } from 'lodash';
 
 declare var require: any;
 const $ = require('jquery');
@@ -192,6 +193,8 @@ export class EventsManeuversComponent implements OnInit {
   /**VieChilds para creación de secuencias de maniobra */
   @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
   @ViewChild('maneuverAutomatic') maneuverAutomatic: CreateManeuverAutomaticComponent;
+  searchEventByElements: any;
+  listEventsClone: any;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
@@ -219,7 +222,9 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
+                    { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
+                    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
+                    { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
     this.typeValuesService.getbytype(environment.type_values.causeType).
       then((data) => {
         this.causeType = data;
@@ -485,6 +490,9 @@ export class EventsManeuversComponent implements OnInit {
     switch (args.item.id) {
       case 'btnNewEvents':
         window.open('eventos/evento-no-programado/'+ Guid.create().toString());
+        break;
+      case 'btnCloneEvents':
+        
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
@@ -1292,5 +1300,41 @@ export class EventsManeuversComponent implements OnInit {
     }else {
       this.saveManeuver(entryMode.dataEvent)
     }
+  }
+  /**
+   * Obtiene parametro ed busqueda para filtrar eventos por elemento
+   * @param event string
+   * @returns string
+   */
+  inputChangeElementEvent(event) {
+    if (isNullOrUndefined(event.value) || event.value == '') {
+      this.searchEventByElements = event.value;
+      return;
+    }
+    this.searchEventByElements = event.value.toUpperCase();
+  }
+  /**
+   * 
+   */
+  searchEventsByElement(){
+    this.loadingScreenService.startLoading();
+    let filters = {
+      startDate: isUndefined(this.dateStart) ? null : moment(this.dateStart).format('YYYY-MM-DDTHH:mm:ss'),
+      endDate: isUndefined(this.dateEnd) ? null : moment(this.dateEnd).format('YYYY-MM-DDTHH:mm:ss'),
+      element: this.searchEventByElements,
+      numberResults: 100
+    }
+    this.eventManerversControllerService.getEventsByFilters(filters).subscribe(resp =>{
+      this.listEventsClone = [...resp];
+      this.loadingScreenService.stopLoading();
+    },
+    errorListEvent=>{
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorListEvent));
+      this.loadingScreenService.stopLoading();
+    })
+  }
+
+  onChangeSelectEvent(event){
+    
   }
 }
