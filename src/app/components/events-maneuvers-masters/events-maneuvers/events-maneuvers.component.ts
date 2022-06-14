@@ -42,6 +42,7 @@ import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
+import { isUndefined } from 'lodash';
 
 declare var require: any;
 const $ = require('jquery');
@@ -193,6 +194,7 @@ export class EventsManeuversComponent implements OnInit {
   @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
   @ViewChild('maneuverAutomatic') maneuverAutomatic: CreateManeuverAutomaticComponent;
   searchEventByElements: any;
+  listEventsClone: any;
 
   constructor(private signalRService: SignalRService,
     private typeValuesService: TypeValuesService,
@@ -1315,6 +1317,24 @@ export class EventsManeuversComponent implements OnInit {
    * 
    */
   searchEventsByElement(){
+    this.loadingScreenService.startLoading();
+    let filters = {
+      startDate: isUndefined(this.dateStart) ? null : moment(this.dateStart).format('YYYY-MM-DDTHH:mm:ss'),
+      endDate: isUndefined(this.dateEnd) ? null : moment(this.dateEnd).format('YYYY-MM-DDTHH:mm:ss'),
+      element: this.searchEventByElements,
+      numberResults: 100
+    }
+    this.eventManerversControllerService.getEventsByFilters(filters).subscribe(resp =>{
+      this.listEventsClone = [...resp];
+      this.loadingScreenService.stopLoading();
+    },
+    errorListEvent=>{
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorListEvent));
+      this.loadingScreenService.stopLoading();
+    })
+  }
 
+  onChangeSelectEvent(event){
+    
   }
 }
