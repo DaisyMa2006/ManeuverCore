@@ -9,6 +9,7 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
+import { AuthenticationService } from '@auth/authentication.service';
 @Component({
   selector: 'consignment-summary',
   templateUrl: './consignment-summary.component.html',
@@ -25,15 +26,18 @@ export class ConsignmentSummaryComponent implements OnInit {
   public toolbarOptions: ToolbarItems[];
   public filterSettings: any;
   public sioAlert: any;
+  public user: any;
   constructor(private maneuversService: ManeuversService,
     private loadingScreenService: LoadingScreenService,
-    private readonly sioAlertService: SioAlertService,) {
+    private readonly sioAlertService: SioAlertService,
+    private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
   ngOnInit() {
     this.filterSettings = { type: 'Excel' };
     this.toolbarOptions = ['ColumnChooser'];
+    this.user = this.auth.user();
   }
   /**
    * valida la fecha menor y fecha mayor de las afectaciones

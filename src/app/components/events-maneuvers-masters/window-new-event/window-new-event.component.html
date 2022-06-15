@@ -71,7 +71,7 @@
                             </ejs-multiselect>
                         </div>
                         <div class="col-md-1">
-                            <button type="button" (click)="insertActionsFromEvent()" class="btn sio-btn-primary">Insertar</button>
+                            <button type="button" (click)="insertActionsFromEvent()" class="btn sio-btn-primary" [disabled] = 'elementsSelected.length == 0'>Insertar</button>
                         </div>
                     </div>
                 </div>
@@ -92,11 +92,11 @@
         <div class="col-md-1-header mr-0">
             <span class="label"><strong>MA/MC</strong></span><br>
         </div>
-        <div class="col-md-3 ml-3-header mr-4">
-            <ejs-checkbox #checkbox [checked]="false" (change)="onChangePriorAuthorizationAll($event)"></ejs-checkbox>
+        <div class="col-md-3 ml-3-header mr-4" [ngClass]="{'disable-div': !editActionsAll}">
+            <ejs-checkbox #checkbox [checked]="priorAuthorizationAll" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
         </div>
-        <div class="col-md-3 ml-4-header pl-4">
-            <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
+        <div class="col-md-3 ml-4-header pl-4" [ngClass]="{'disable-div': !editActionsAll}">
+            <ejs-checkbox #checkbox [checked]="massProcessingAll" (change)="onChangeCheckHeader($event, 'massProcessing')"></ejs-checkbox>
         </div>
     </div>
     <div class="card sio-card round-border">
@@ -109,7 +109,7 @@
                                 <div  id="actionGeneral" class="row" *ngIf="i == 0">
                                     <div class="col-md-3 mr-4 my-3 ml-3">
                                         <div class="row">
-                                            <div class="circle"></div>
+                                            <div class="circle" [ngClass]="(detail.operativeTimeChecked || detail.availableTimeChecked) ? 'trafficLightGreen' : 'trafficLightRed'"></div>
                                         </div>
                                     </div>
                                     <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
@@ -124,6 +124,9 @@
                                                 <span class="label"></span><br>
                                                 <em [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, true)"></em>
                                             </div>
+                                        </div>
+                                        <div class="col-md-10 d-flex justify-content-end">
+                                            <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
                                         </div>
                                     </div>
                                 </div>
@@ -179,7 +182,7 @@
                                           </div>
                                           <div class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                               <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined) && (detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') 
-                                                                            && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined))">
+                                                                            && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'))">
                                                   <div>
                                                       <span class="label"><strong>Instrucción</strong></span><br>
                                                       <datetimekendo #instruction class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
@@ -222,7 +225,7 @@
                                           </div>
                                           <div class="col-md-1-event-actions">
                                             <br>
-                                            <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox>
+                                            <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
                                         </div>
                                         </div>
                                     </div>
@@ -231,7 +234,7 @@
                                       </span> -->
                                       <span (click)="clickedEdit(actionDetail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!detail.modeEdition">                
                                       </span>
-                                      <span (click)="clickedDelete(actionDetail, data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
+                                      <span (click)="clickedDelete(actionDetail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
                                       <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition" [ngClass]="event.isNew ? 'disable-div':''">                
                                       </span>
@@ -322,7 +325,9 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div class="col-md-1-event-actions"> <br> <ejs-checkbox #checkbox [checked]="false"></ejs-checkbox> </div>
+                                                  <div class="col-md-1-event-actions"> <br> 
+                                                    <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
+                                                 </div>
                                               </div>
                                               <div class="row d-flex justify-content-end mr-4">
                                                 <span class="sio-message-error" *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>
