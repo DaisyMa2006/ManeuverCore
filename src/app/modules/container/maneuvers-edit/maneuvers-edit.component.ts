@@ -493,7 +493,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.$sectionTimes.changeValueDescription(this.flow.description);
         let flowAndPanel = { "flow": this.flow, "panelDash": this.panelDash, "typePanel": this.typePanel }
         this.$sectionTimes.consecutive(flowAndPanel);
-        this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
+        this.initialFlow = JSON.parse(JSON.stringify(this.flow)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.flow.actions)));
         this.flowDescription = this.flow.description;
@@ -638,7 +638,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         let flowAndPanel = { "flow": this.flow, "panelDash": this.panelDash, "typePanel": this.typePanel }
         this.$sectionTimes.consecutive(flowAndPanel);
         this.getElementsAsociate();
-        this.initialFlow = JSON.parse(JSON.stringify(data)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
+        this.initialFlow = JSON.parse(JSON.stringify(this.flow)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
         this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.flow.actions)));
         this.flowDescription = this.flow.description;
@@ -834,7 +834,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   compareChangesInHeader(valueBefore: any, valueAfter: any, compareDates) {
     if (this.statusTypeId != environment.initialStatusTemplate) {
       if (compareDates) {
-        if ((moment(valueBefore.startDate).toDate() != valueAfter.startDateManeuver || moment(valueBefore.endDate).toDate() != valueAfter.endDateManeuver) && this.hiddenButtonEditCancel) {
+        if ((moment(valueBefore.startDate).format('YYYY-MM-DDTHH:mm:ss') != moment(valueAfter.startDateManeuver).format('YYYY-MM-DDTHH:mm:ss') 
+              || moment(valueBefore.endDate).format('YYYY-MM-DDTHH:mm:ss') != moment(valueAfter.endDateManeuver).format('YYYY-MM-DDTHH:mm:ss')) && this.hiddenButtonEditCancel) {
           this.changeEditMode();
         }
       }
@@ -1217,8 +1218,14 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   //Inicia compareChangesForm
   compareChangesForm(callFunction) {
     let changesInActions = true;
-    const initialFlow = JSON.parse(JSON.stringify(this.initialFlow));
-    const flow = JSON.parse(JSON.stringify(this.flow));
+    let initialFlow = JSON.parse(JSON.stringify(this.initialFlow));
+    let flow = JSON.parse(JSON.stringify(this.flow));
+    //Unificación en formato de fechas para validación
+    initialFlow.startDate = moment(initialFlow.startDate).format('YYYY-MM-DDTHH:mm:ss');
+    initialFlow.endDate = moment(initialFlow.endDate).format('YYYY-MM-DDTHH:mm:ss');
+    flow.startDate = moment(flow.startDate).format('YYYY-MM-DDTHH:mm:ss');
+    flow.endDate = moment(flow.endDate).format('YYYY-MM-DDTHH:mm:ss');
+
     if (this.typePanel != "typicalsFlows") {
       this.setDates();
       initialFlow.userEditing = '';
