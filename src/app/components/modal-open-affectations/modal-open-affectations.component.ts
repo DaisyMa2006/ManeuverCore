@@ -19,7 +19,7 @@ import Utils from '@utils/utils';
 })
 export class OpenAffectationsComponent implements OnInit {
     @Output() openAffectationEmit = new EventEmitter();
-
+    
     /*Define propiedades en modal */
     @ViewChild('modalOpenAffectations', { static: false }) public modalOpenAffectations: DialogComponent;
     public widthModalOpenAffectations = '80%';
@@ -43,6 +43,7 @@ export class OpenAffectationsComponent implements OnInit {
     isEnableAddButton: boolean = false;
     idSelectedAffectation: string;
     utils: any;
+    validated : any;
 
     constructor(private maneuversService: ManeuversService,
         private loadingScreenService: LoadingScreenService,

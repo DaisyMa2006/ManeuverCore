@@ -1,8 +1,8 @@
 export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
-  base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
-  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/',
+  base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
+  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dckr-dev.azurewebsites.net/',
   base_hostweb: 'https://xmsioweb-root-dev.azurewebsites.net/',
   menu_url: '/proyectos/operaciones',
   type_values: {
@@ -756,7 +756,14 @@ export const environment = {
     "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO",
     "USUARIO_CND": "USUARIO CND",
     "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION",
-    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES"
+    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES",
+    "EDITAR_BANDERA_DNA" : "EDITAR BANDERA DNA",
+    "EDITAR_BANDERA_DNA_NO_CND" : "EDITAR BANDERA DNA NO CND",
+    "AGREGAR_APERTURAS_CONTINUAS" : "AGREGAR APERTURAS CONTINUAS",
+    "EDITAR_MODAL_SUSPENSION" : "EDITAR MODAL SUSPENSION",
+    "VER_MODAL_SUSPENSION" : "VER MODAL SUSPENSION",
+    "VER_MODAL_SUSPENSION_AGENTE_XM" : "VER MODAL SUSPENSION AGENTE XM",
+    "EDITAR_BANDERA_NPC" : "EDITAR BANDERA NPC"
   },
   colors:{
     confirmationColor: '#440099',
