@@ -834,7 +834,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   compareChangesInHeader(valueBefore: any, valueAfter: any, compareDates) {
     if (this.statusTypeId != environment.initialStatusTemplate) {
       if (compareDates) {
-        if ((moment(valueBefore.startDate).toDate() != valueAfter.startDateManeuver || moment(valueBefore.endDate).toDate() != valueAfter.endDateManeuver) && this.hiddenButtonEditCancel) {
+        if ((moment(valueBefore.startDate).format('YYYY-MM-DDTHH:mm:ss') != moment(valueAfter.startDateManeuver).format('YYYY-MM-DDTHH:mm:ss') 
+              || moment(valueBefore.endDate).format('YYYY-MM-DDTHH:mm:ss') != moment(valueAfter.endDateManeuver).format('YYYY-MM-DDTHH:mm:ss')) && this.hiddenButtonEditCancel) {
           this.changeEditMode();
         }
       }
