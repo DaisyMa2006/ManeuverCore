@@ -24,6 +24,7 @@ import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.com
 import { AuthenticationService } from '@auth/authentication.service';
 import { ActivatedRoute } from '@angular/router';
 import { SignalRService } from 'src/app/events/signalr.service';
+import { DatetimeComponent } from '@components/datetime/datetime.component';
 
 
 @Component({
@@ -50,6 +51,7 @@ export class WindowNewEvent implements OnInit {
   /**Globals */
   @ViewChild('radioButtonOne') public radioButtonOne: RadioButtonComponent;
   @ViewChild('radioButtonTwo') public radioButtonTwo: RadioButtonComponent;
+  @ViewChild('dateTime') public dateTime: DatetimeComponent;
   @ViewChild('textbox') public textbox: TextBoxComponent;
   private sioAlert: any
   utils = new utils();
@@ -178,6 +180,7 @@ eventData: any [] = [];
   //Define valores por defecto del evento
   definedValuesForDefault(eventUrlId,date,status,eventTypeId,dna,description,element,isNew) {
     this.event.id = eventUrlId;
+    this.dateTime.date = moment(date).toDate();
     this.event.date = date;
     this.event.statusTypeId = status;
     this.event.eventTypeId = eventTypeId;
@@ -282,8 +285,11 @@ eventData: any [] = [];
   }
 
   onChangeDate(event) {
-    if (event != null) { this.event.date = moment(event).format('MM/DD/YYYY HH:mm') }
-    else { this.event.date = null }
+    if (event != null) { 
+      this.dateTime.date = event;
+      this.event.date = moment(event).format('MM/DD/YYYY HH:mm');
+    }
+    else { this.dateTime.dateValue = this.event.date = null }
   }
 
   onChangeEventType(event){
