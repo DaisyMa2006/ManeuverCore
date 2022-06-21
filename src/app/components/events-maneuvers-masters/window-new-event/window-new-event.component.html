@@ -32,7 +32,7 @@
                     <div class="row">
                         <div class="col-md-2">
                             <span class="label"><strong>Fecha / Hora *</strong></span><br>
-                            <datetime [date]='event.date' (valueChange)="onChangeDate($event)" #dateTime></datetime>
+                            <datetime (valueChange)="onChangeDate($event)" #dateTime></datetime>
                             <span class="mt-1 sio-message-error">{{ messageError }}</span>
                         </div>
                         <div class="col-3">
