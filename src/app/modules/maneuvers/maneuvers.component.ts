@@ -536,6 +536,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           let responseIndex = resposeData.findIndex(itemConsigment => itemConsigment.id == consignment.id);
           this.data[indexConsiment].nextManueverTime = resposeData[responseIndex].nextManueverTime;
           this.data[indexConsiment].redColorNextManueverTime = resposeData[responseIndex].redColorNextManueverTime;
+          if(this.data[indexConsiment].flowConsignmentGroup.groupNumber > 0){
+            this.data.forEach(consignment => {
+              if(consignment.flowConsignmentGroup.groupNumber == this.data[indexConsiment].flowConsignmentGroup.groupNumber){
+                consignment.nextManueverTime = resposeData[responseIndex].nextManueverTime;
+                consignment.redColorNextManueverTime = resposeData[responseIndex].redColorNextManueverTime;
+              }
+            });
+          };          
           this.data = [...this.data];
         })
         .catch((error) => {
