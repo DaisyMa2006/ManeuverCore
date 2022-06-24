@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AuthenticationService } from '@auth/authentication.service';
+import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { EventsService } from '@services/sio/events.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
@@ -271,11 +272,13 @@ describe('WindowNewEvent', () => {
   });
 
   it('onChangeDate', () => {
-    component.onChangeDate( moment().toDate());
+    component.dateTime = jasmine.createSpyObj(DatetimeComponent, ['setValue']);
+    component.onChangeDate(moment().toDate());
     expect(component.event.date).toBeDefined();
   });
 
   it('onChangeDate with event null', () => {
+    component.dateTime = jasmine.createSpyObj(DatetimeComponent, ['setValue']);
     component.onChangeDate(null);
     expect(component.event.date).toBeNull();
   });
@@ -318,14 +321,14 @@ describe('WindowNewEvent', () => {
   });
 
   it('searchContentElementEvent', () => {
-    component.searchElements = 'Azul';
+    component.searchElementsEvent = 'Azul';
     component.allElements = elementsIndexDbMock.slice();
     component.searchContentElementEvent();
     expect(component.listFilteredElements).toBeDefined();
   });
 
   it('searchContentElementEvent with null', () => {
-    component.searchElements = null;
+    component.searchElementsEvent = null;
     component.allElements = elementsIndexDbMock.slice();
     component.searchContentElementEvent();
     expect(component.listFilteredElements).toBeDefined();
@@ -588,7 +591,12 @@ describe('WindowNewEvent', () => {
     expect(actionsTemporaryValidated[1].withPriorAuthorization).toBeTrue();
   });
 
-  it('onChangeMassProcessing', () => {
+  it('onChangeValueDNA', () => {
+    component.onChangeValueDNA({ value: 25 });
+    expect(component.event.dna).toBeDefined();
+  });
+
+  it('onChangeValueDNA', () => {
     component.onChangeMassProcessing({ checked: true }, actionsTemporaryValidated[1]);
     expect(actionsTemporaryValidated[1].withPriorAuthorization).toBeTrue();
   });

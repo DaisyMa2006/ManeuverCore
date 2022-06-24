@@ -45,7 +45,7 @@
 }
 
 .margin-full{
-    margin-left: 0.5rem !important;
+    margin-left: 3.9rem !important;
 }
 
 .col-md-4-header {
@@ -55,31 +55,34 @@
 }
 
 .col-md-1-header {
-    margin-left: 115px !important;
+    margin-left: 50px !important;
     flex: 0 0 8.333333%;
     max-width: 4.333333%;
 }
 
+.col-md-1-field {
+    flex: 0 0 8.333333%;
+    max-width: 10.333333%;
+}
+
 .ml-3-header {
-    margin-left: 0.7rem !important;
     padding-left: 0.8rem !important;
 }
 
 .ml-4-header {
-    margin-left: 1.9rem !important;
+    margin-left: 4.8rem !important;
 }
 
 @media screen and (max-width: 1600px) { 
     .margin-full{
-        margin-left: 0rem !important;
+        margin-left: 3rem !important;
     }
 
     .ml-3-header {
-        margin-left: 0rem !important;
         padding-left: 0.5rem !important;
     }
 
     .ml-4-header {
-        margin-left: 1.3rem !important;
+        margin-left: 3.8rem !important;
     }
 }

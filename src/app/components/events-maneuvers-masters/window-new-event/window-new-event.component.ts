@@ -231,6 +231,23 @@ eventData: any [] = [];
         action.massProcessing = false;
       });
     }
+    this.orderActionsInrealtime();
+  }
+  orderActionsInrealtime() {
+    let actionsTemporaryCompare = JSON.parse(JSON.stringify(this.actionsTemporary));
+    let actionsUnchanged = [];
+    this.actionsTemporary.forEach((actions, index) =>{
+      if((actions[0].instructionTime == null && actions[1].instructionTime == null) && (actions[0].occurrenceTime == null && actions[1].occurrenceTime == null) && (actions[0].confirmationTime == null && actions[1].confirmationTime == null) &&
+          (actions[0].instructionTimeChecked == false && actions[1].instructionTimeChecked == false) && (actions[0].occurrenceTimeChecked == false && actions[1].occurrenceTimeChecked == false) && (actions[0].confirmationTimeChecked == false && actions[1].confirmationTimeChecked == false) &&
+            (actions[0].available == null && actions[1].available == null) && (actions[0].unavailable == null && actions[1].unavailable == null) && (actions[0].operative == null && actions[1].operative == null) && 
+              (actions[0].availableTimeChecked == false && actions[1].availableTimeChecked == false) && (actions[0].unavailableTimeChecked == false && actions[1].unavailableTimeChecked == false) && (actions[0].operativeTimeChecked == false && actions[1].operativeTimeChecked == false) &&
+                (actions[0].elementId == null && actions[1].elementId == null) && (actions[0].description == null && actions[1].description == null) && (actions[0].actionTypeId == (environment.type_values.actionShot.id || environment.type_values.actionsTypical[0].id) && actions[1].actionTypeId == environment.type_values.actionsTypical[9].id)){
+                  actionsTemporaryCompare.splice(index,1);
+                  actionsUnchanged = [...actionsTemporaryCompare,actions]
+      }
+    })
+    if(actionsUnchanged.length > 0)
+      this.actionsTemporary = [...actionsUnchanged];
   }
   /**
    * trigger event real time in update actionsTemporary
@@ -289,7 +306,7 @@ eventData: any [] = [];
       this.dateTime.date = event;
       this.event.date = moment(event).format('MM/DD/YYYY HH:mm');
     }
-    else { this.dateTime.dateValue = this.event.date = null }
+    else { this.dateTime.date = this.event.date = null }
   }
 
   onChangeEventType(event){
@@ -749,12 +766,19 @@ eventData: any [] = [];
     //Valida tipo de elemento para definir accion por defecto
     let validatedString = event.itemData.typeId.toUpperCase();
     if(!validatedString.includes('BAHIA')){
+      arrayActions[0].available = arrayActions[0].unavailable = arrayActions[0].operative = arrayActions[1].available = arrayActions[1].unavailable = arrayActions[1].operative = null;
       arrayActions[0].actionTypeId = environment.type_values.actionsTypical[3].id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = false;
       arrayActions[1].actionTypeId = environment.type_values.actionsTypical[7].id;
     }else{
+      arrayActions[0].actionTypeId = environment.type_values.actionShot.id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = true;
+      arrayActions[1].actionTypeId = environment.type_values.actionsTypical[9].id;
     }
+    if(!isNullOrUndefined(arrayActions[0].occurrenceTime))
+      arrayActions[0].instructionTime = arrayActions[0].confirmationTime = arrayActions[0].occurrenceTime;
+    if(!isNullOrUndefined(arrayActions[1].occurrenceTime))
+      arrayActions[1].instructionTime = arrayActions[1].confirmationTime = arrayActions[1].occurrenceTime;
   }
 
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {

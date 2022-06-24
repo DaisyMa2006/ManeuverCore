@@ -120,7 +120,10 @@ export class CreateManeuverAutomaticComponent implements OnInit {
         })
         actionsSort = actionsSort.concat(actionsToConcat);
         if(!isNullOrUndefined(actionsChild[0].available)) {
-          actionsSort.push(this.setActionAvailable(JSON.parse(JSON.stringify(actionsChild[0]))));
+          actionsSort.push(this.setActionAvailableOrUnavailable(JSON.parse(JSON.stringify(actionsChild[0])),environment.type_values.disponible, actionsChild[0].available));
+        }
+        if(!isNullOrUndefined(actionsChild[0].unavailable)) {
+          actionsSort.push(this.setActionAvailableOrUnavailable(JSON.parse(JSON.stringify(actionsChild[0])),environment.indisponible, actionsChild[0].unavailable));
         }
       }
     });
@@ -129,14 +132,14 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     return actionsSort;
   }
 
-  setActionAvailable(action: any): any {
+  setActionAvailableOrUnavailable(action: any, typeAction, timeAction): any {
     action.id = Guid.create().toString();
-    action.actionTypeId = environment.type_values.disponible;
-    action.instructionTime = action.available;
+    action.actionTypeId = typeAction;
+    action.instructionTime = timeAction;
     action.instructionTimeChecked = true;
-    action.occurrenceTime = action.available;
+    action.occurrenceTime = timeAction;
     action.occurrenceTimeChecked = true;
-    action.confirmationTime = action.available;
+    action.confirmationTime = timeAction;
     action.confirmationTimeChecked = true;
     return action;
   }
