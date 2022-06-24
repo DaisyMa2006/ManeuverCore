@@ -99,7 +99,6 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   mapDataModal() {
     this.actionsEvent = this.setActionsModal(this.dataEvent.actionsTemporary);
-    debugger
     this.dateManeuver = this.actionsEvent.length > 0 ? this.setLessDateOfActions(this.actionsEvent) : moment(new Date()).format("MM/DD/YYYY HH:mm");
     this.dateCreateManeuver.setValue(moment(this.dateManeuver).toDate());
     this.flows = this.dataEvent.flows.length > 0 ? this.dataEvent.flows.map(itemFlow => {itemFlow.selected = false; return itemFlow}) : [];

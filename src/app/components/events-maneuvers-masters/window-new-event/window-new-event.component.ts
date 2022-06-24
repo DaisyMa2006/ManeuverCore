@@ -306,7 +306,7 @@ eventData: any [] = [];
       this.dateTime.date = event;
       this.event.date = moment(event).format('MM/DD/YYYY HH:mm');
     }
-    else { this.dateTime.dateValue = this.event.date = null }
+    else { this.dateTime.date = this.event.date = null }
   }
 
   onChangeEventType(event){
