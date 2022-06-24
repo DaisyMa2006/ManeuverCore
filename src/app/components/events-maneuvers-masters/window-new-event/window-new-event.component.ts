@@ -246,8 +246,8 @@ eventData: any [] = [];
                   actionsUnchanged = [...actionsTemporaryCompare,actions]
       }
     })
-    // actionsTemporaryCompare.push(actionsUnchanged);
-    this.actionsTemporary = [...actionsUnchanged];
+    if(actionsUnchanged.length > 0)
+      this.actionsTemporary = [...actionsUnchanged];
   }
   /**
    * trigger event real time in update actionsTemporary
@@ -766,6 +766,7 @@ eventData: any [] = [];
     //Valida tipo de elemento para definir accion por defecto
     let validatedString = event.itemData.typeId.toUpperCase();
     if(!validatedString.includes('BAHIA')){
+      arrayActions[0].available = arrayActions[0].unavailable = arrayActions[0].operative = arrayActions[1].available = arrayActions[1].unavailable = arrayActions[1].operative = null;
       arrayActions[0].actionTypeId = environment.type_values.actionsTypical[3].id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = false;
       arrayActions[1].actionTypeId = environment.type_values.actionsTypical[7].id;
@@ -774,6 +775,10 @@ eventData: any [] = [];
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = true;
       arrayActions[1].actionTypeId = environment.type_values.actionsTypical[9].id;
     }
+    if(!isNullOrUndefined(arrayActions[0].occurrenceTime))
+      arrayActions[0].instructionTime = arrayActions[0].confirmationTime = arrayActions[0].occurrenceTime;
+    if(!isNullOrUndefined(arrayActions[1].occurrenceTime))
+      arrayActions[1].instructionTime = arrayActions[1].confirmationTime = arrayActions[1].occurrenceTime;
   }
 
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
