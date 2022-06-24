@@ -994,7 +994,7 @@ eventData: any [] = [];
   }
 
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {
-    arrayActions[0].description = arrayActions[1].description = event.value;
+    arrayActions[0].description = arrayActions[1].description = (isNullOrUndefined(event.value) ||  event.value == '') ? null : event.value;
   }
   //Campo de busqueda de elemntos en las acciones
   inputChange(event) {
