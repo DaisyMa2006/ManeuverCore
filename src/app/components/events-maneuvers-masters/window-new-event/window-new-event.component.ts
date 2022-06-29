@@ -221,18 +221,21 @@ eventData: any [] = [];
  * @param actionsTemporary 
  */
   newActionsTemporaryModeListener(actionsTemporary){
-    let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-    if(indexAction == -1){
-      actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
-      this.actionsTemporary.push(actionsTemporary);
-    }else{
-      this.actionsTemporary[indexAction].forEach(action => { 
-        action.modeEdition = (action.userEditing == this.user.name); 
-        action.massProcessing = false;
-      });
+    if(this.event.id == actionsTemporary[0].eventId){
+      let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+      if(indexAction == -1){
+        actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+        this.actionsTemporary.push(actionsTemporary);
+      }else{
+        this.actionsTemporary[indexAction].forEach(action => { 
+          action.modeEdition = (action.userEditing == this.user.name); 
+          action.massProcessing = false;
+        });
+      }
+      this.orderActionsInrealtime();
     }
-    this.orderActionsInrealtime();
   }
+
   orderActionsInrealtime() {
     let actionsTemporaryCompare = JSON.parse(JSON.stringify(this.actionsTemporary));
     let actionsUnchanged = [];
@@ -607,8 +610,8 @@ eventData: any [] = [];
             this.countActons++;
             if(this.countActons == this.actionsTemporary.length){
               this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+              this.loadingScreenService.stopLoading();
             }
-            this.loadingScreenService.stopLoading();
           }else{
             this.loadingScreenService.stopLoading();
             this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
