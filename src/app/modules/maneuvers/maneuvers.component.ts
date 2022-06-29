@@ -1977,7 +1977,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   //Guarda los filtros seleccionados por el usuario    
   TempFilter() {
-    debugger
     if (localStorage.getItem('TempFilter') != null) {
       if (localStorage.getItem('TempFilter').length == 19) {
         localStorage.removeItem('TempFilter');
