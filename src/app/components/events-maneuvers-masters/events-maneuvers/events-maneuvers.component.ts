@@ -559,9 +559,11 @@ export class EventsManeuversComponent implements OnInit {
         break;
     }
   }
-
+  /**
+   * Clonación de evento y acciones temporales
+   * @param elementEventClone 
+   */
   cloneEventWithActions(elementEventClone: any) {
-    //Clanación de evento
     this.event = {...elementEventClone};
     this.event.id = Guid.create().toString();
     this.event.date = moment().format("MM/DD/YYYY HH:mm") 
@@ -584,7 +586,11 @@ export class EventsManeuversComponent implements OnInit {
         this.loadingScreenService.stopLoading();
       });
   }
-
+  /**
+   * Creación de data por defecto
+   * @param actionsTemporary 
+   * @returns 
+   */
   setActionsForDefault(actionsTemporary: any) {
     let actionsReturn = [];
     actionsTemporary.forEach(actionTemporary =>{
@@ -593,7 +599,14 @@ export class EventsManeuversComponent implements OnInit {
     })
     return actionsReturn;
   }
-
+  /**
+   * Set de modelo ActionsTemporaryModel en acciones clonadas
+   * @param data 
+   * @param guidId 
+   * @param actionClone 
+   * @param index 
+   * @returns 
+   */
   setMActionsTemporaryForDefault(data,guidId,actionClone,index){
     let action = new ActionsTemporaryModel();
     action.id = Guid.create().toString();
@@ -612,7 +625,11 @@ export class EventsManeuversComponent implements OnInit {
     action.isNew = true;
     return action;
   }
-
+  /**
+   * Define si un elemento es tipo bahia
+   * @param elementTypeId 
+   * @returns 
+   */
   defineTypeElement(elementTypeId: any) {
     let returnIsBahia = false;
     if(!isNullOrUndefined(elementTypeId))
@@ -622,7 +639,10 @@ export class EventsManeuversComponent implements OnInit {
 
     return returnIsBahia;
   }
-
+  /**
+   * Redirecciona a nueva ventana evento no programado
+   * @param data 
+   */
   openWindowActionsInEdit(data){
     window.open('eventos/evento-no-programado/'+ data.id);
   }
@@ -1311,7 +1331,11 @@ export class EventsManeuversComponent implements OnInit {
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].description = arrayActions[1].description = event.value;
   }
-
+  /**
+   * Set variable de campo de busqueda elemento
+   * @param event 
+   * @returns 
+   */
   inputChange(event) {
     if (isNullOrUndefined(event.value) || event.value == '') {
       this.searchElements = event.value;
@@ -1319,7 +1343,12 @@ export class EventsManeuversComponent implements OnInit {
     }
     this.searchElements = event.value.toUpperCase();
   }
-
+  /**
+   * Filtra elementos segun string en acciones
+   * @param data 
+   * @param id 
+   * @returns 
+   */
   searchContentElement(data, id) {
     this.loadingScreenService.startLoading();
     let idActionNextListElement = null;
@@ -1348,7 +1377,15 @@ export class EventsManeuversComponent implements OnInit {
     this.searchElements = null;
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
   }
-
+  /**
+   * Set general en modelo de notificaciones
+   * @param typeNotification 
+   * @param titleNotification 
+   * @param message 
+   * @param closeButton 
+   * @param cancelButton 
+   * @param confirmButton 
+   */
   generateMessageSioNotification(typeNotification: string, titleNotification: string, message: string, closeButton: boolean, cancelButton: boolean, confirmButton: boolean) {
     const Notificationalert = new SioAlertModel(
       {
@@ -1395,7 +1432,7 @@ export class EventsManeuversComponent implements OnInit {
     this.searchEventByElements = event.value.toUpperCase();
   }
   /**
-   * 
+   * Busqueda en DB de eventos con realación al elemento
    */
   searchEventsByElement(){
     this.loadingScreenService.startLoading();
@@ -1414,7 +1451,10 @@ export class EventsManeuversComponent implements OnInit {
       this.loadingScreenService.stopLoading();
     })
   }
-
+  /**
+   * Selección de eventos segun elemento seleccionado
+   * @param event 
+   */
   onChangeSelectEvent(event){
     this.elementEventClone = event.itemData;
   }
