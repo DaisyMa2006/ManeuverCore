@@ -46,7 +46,7 @@
                       <div class="col-md-3">
                         <span class="label"><strong>Evento Asociado</strong></span><br>
                         <dropdownlist #listEvents [data]="listEventsClone" [text]="'Seleccione Evento'" (valueChange)="onChangeSelectEvent($event)" 
-                        [value]="'id'" [description]="'consecutive'" [enableClear]="false">
+                        [value]="'id'" [description]="'elementName'" [enableClear]="false">
                         </dropdownlist>
                       </div>
                     <div class="mx-2 mt-3">
@@ -166,7 +166,7 @@
                                       </span>
                                       <span (click)="clickedDelete(actionDetail, data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
                                       </span>
-                                      <span (click)="clickedSave(actionDetail)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition">                
+                                      <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition">                
                                       </span>
                                       <span (click)="clickedCancel(actionDetail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="detail.modeEdition">                
                                       </span>
