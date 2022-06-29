@@ -1294,7 +1294,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   searchConsignments(filterByState: boolean = false) {
     this.loadingScreenService.startLoading();
     this.TempFilter();
-    let statusFilter = [...this.consigmentsFilter.ActualStatusIds];
+    let statusFilter = JSON.parse(JSON.stringify(this.consigmentsFilter.ActualStatusIds));
     this.maneuversService.get(this.consigmentsFilter)
       .then((data) => {
         if (!isNullOrUndefined(this.multiselect)) {
@@ -1977,6 +1977,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   //Guarda los filtros seleccionados por el usuario    
   TempFilter() {
+    debugger
     if (localStorage.getItem('TempFilter') != null) {
       if (localStorage.getItem('TempFilter').length == 19) {
         localStorage.removeItem('TempFilter');
@@ -1991,7 +1992,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.consigmentsFilter.ScheduledStartDate = tmp.ScheduledStartDate == null ? null : tmp.ScheduledStartDate;
       this.setStatusTemp(tmp.ActualStatusIds);
       // this.consigmentsFilter.ActualStatusIds = tmp.ActualStatusIds == null ? null : tmp.ActualStatusIds;
-      this.defaultMultiselect = this.consigmentsFilter.ActualStatusIds;
+      this.defaultMultiselect = JSON.parse(JSON.stringify(this.consigmentsFilter.ActualStatusIds));
       this.date = this.consigmentsFilter.ScheduledStartDate;
     }
     else {
@@ -2001,7 +2002,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   setStatusTemp(statusTemp) {
     if (isNullOrUndefined(this.multiselect)) {
-      this.consigmentsFilter.ActualStatusIds = [...statusTemp];
+      this.consigmentsFilter.ActualStatusIds = JSON.parse(JSON.stringify(statusTemp));
     } else if (JSON.stringify(this.multiselect.value) != JSON.stringify(statusTemp)) {
       this.consigmentsFilter.ActualStatusIds = JSON.parse(JSON.stringify(this.multiselect.value));
       localStorage.removeItem('TempFilter');
