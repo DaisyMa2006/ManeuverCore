@@ -33,7 +33,7 @@
                     </div> 
                     <div class="col-md-2">
                         <span class="label"><strong>Buscar Elementos</strong></span><br>
-                        <ejs-textbox cssClass="e-input e-small pt-1" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChangeElementEvent($event)">
+                        <ejs-textbox cssClass="e-input e-small pt-1" placeholder="Buscar Elementos" [enabled]='true' (input)="inputChangeElementEvent($event)">
                         </ejs-textbox>
                     </div>
                     <div class="pt-4 m-0 px-0" [ngClass]="{'disable-div': (searchEventByElements == null || searchEventByElements == undefined || searchEventByElements == '')}">
