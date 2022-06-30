@@ -646,7 +646,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
-    component.clickedSave(data);
+    component.clickedSave(data, false);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
 
@@ -655,7 +655,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
-    component.clickedSave(data);
+    component.clickedSave(data, false);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
 
@@ -667,7 +667,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = false;
     data[1].isNew = false;
-    component.clickedSave(data);
+    component.clickedSave(data, false);
     expect(actionsTemporaryService.editActionTemporary).toHaveBeenCalled();
   })
 
