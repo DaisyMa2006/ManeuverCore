@@ -578,6 +578,7 @@ export class EventsManeuversComponent implements OnInit {
             this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
             this.clickedSave(this.event.actionsTemporary[this.countActons], true);
           }else{
+            this.openWindowActionsInEdit(this.event);
             this.loadingScreenService.stopLoading();
           }
       })
