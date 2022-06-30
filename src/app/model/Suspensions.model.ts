@@ -7,6 +7,7 @@ export class SuspensionsModel extends Deserializable {
     endDate: string;
     causeId: string;
     causeValue: string;
+    fileName: string;
     observation: string;
     isNew: boolean;
     modeEdition: boolean;

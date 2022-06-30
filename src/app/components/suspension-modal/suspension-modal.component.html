@@ -74,6 +74,12 @@
                         </div>
                     </ng-template>
                 </e-column>
+                <e-column headerText='' width='50'>
+                    <ng-template #template let-data>
+                        <span (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1" [ngClass]="{'color-purple ': true}" style="cursor: pointer !important;" title="Carga de documento">                
+                        </span>
+                    </ng-template>
+                </e-column>
             </e-columns>
         </ejs-grid>
     </div>
@@ -84,3 +90,5 @@
     <button type="submit" [disabled]="!validated.EDITAR_MODAL_SUSPENSION" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
 </ng-template>
 </ejs-dialog>
+<modal-bulk-upload-actions #modalBulkUploadActions (fileLoad)="receivedFileLoad($event)"></modal-bulk-upload-actions>
+

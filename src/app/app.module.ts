@@ -150,6 +150,7 @@ import { SuspensionModalComponent } from './components/suspension-modal/suspensi
 import { ManeuverInputModeComponent } from './components/events-maneuvers-masters/maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-masters/create-maneuver-automatic/create-maneuver-automatic.component';
 import { ModalNotificationValidatedComponent } from './components/events-maneuvers-masters/modal-notification-validated/modal-notification-validated.component';
+import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
 
 @NgModule({
   declarations: [
@@ -161,7 +162,7 @@ import { ModalNotificationValidatedComponent } from './components/events-maneuve
     DatetimeComponent,
     EmptyRouteComponent,
     ConsignmentReportComponent,
-
+    ModalBulkUploadActionsComponent,
     // pipes
     BreadCrumbPipe,
     ConvertDatePipe,
