@@ -38,7 +38,6 @@ import { of, throwError } from 'rxjs';
 import * as moment from 'moment';
 import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { actionsMock } from '@utils/mocks/actionsMock';
-import { WindowNewEvent } from '../window-new-event/window-new-event.component';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -675,8 +674,8 @@ describe('Test in EventsManeuversComponent: ', () => {
     spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
     component.user = {name: 'SIO_PRUEBAS'};
-    component.clickedEdit(actionsTemporaryValidated);
-    expect(actionsTemporaryValidated[0].modeEdition).toBeTrue();
+    component.clickedEdit(actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].modeEdition).toBeTrue();
   })
 
   it('editionOfUser', () => {
@@ -698,8 +697,8 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('clickedCancel', () => {
     component.editionOfUser = () => {};
-    component.clickedCancel(actionsTemporaryValidated);
-    expect(actionsTemporaryValidated[0].modeEdition).toBeFalse();
+    component.clickedCancel(actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].modeEdition).toBeFalse();
   })
 
   it('inputChange', () => {
@@ -713,8 +712,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('onChangeSelectAction', () => {
-    component.onChangeSelectAction({ value: 'idAction', isInteracted: true }, actionsTemporaryValidated[0], 1);
-    expect(actionsTemporaryValidated[0].actionTypeId).toEqual('idAction');
+    component.onChangeSelectAction({ value: 'idAction', isInteracted: true }, actionsTemporaryValidated.slice()[0], 1);
+    expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual('idAction');
   })
 
   it('onChangeValueDNA', () => {
@@ -724,30 +723,30 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('onChangeDescription', () => {
     component.onChangeDescription({ value: 'hola mundo' }, actionsTemporaryValidated.slice());
-    expect(actionsTemporaryValidated[0].description).toEqual('hola mundo');
+    expect(actionsTemporaryValidated.slice()[0].description).toEqual('hola mundo');
   })
 
   it('onChangeAvailable', () => {
     const date = moment().toDate();
     component.onChangeAvailable(date, actionsTemporaryValidated.slice());
-    expect(actionsTemporaryValidated[0].available).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated.slice()[0].available).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
-    component.onChangeInstructionTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    component.onChangeInstructionTime(date, actionsTemporaryValidated.slice()[0]);
+    expect(actionsTemporaryValidated.slice()[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeOcurrenceTime', () => {
     const date = moment().toDate();
-    component.onChangeOcurrenceTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    component.onChangeOcurrenceTime(date, actionsTemporaryValidated.slice()[0]);
+    expect(actionsTemporaryValidated.slice()[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeConfirmationTime', () => {
     const date = moment().toDate();
     component.onChangeConfirmationTime(date, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated.slice()[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('instructionTimeChecked', () => {
@@ -772,14 +771,14 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('onChangePriorAuthorization', () => {
-    component.onChangePriorAuthorization({ checked: true }, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].withPriorAuthorization).toBeTrue();
+    component.onChangePriorAuthorization({ checked: true }, actionsTemporaryValidated.slice()[1]);
+    expect(actionsTemporaryValidated.slice()[1].withPriorAuthorization).toBeTrue();
   })
 
   it('onChangeSelectElement', () => {
     const event = { isInteracted: true, itemData: { id: '1', typeId: 'tipo', companyName: 'nombre', companyShortName: 'nombre corto', } }
-    component.onChangeSelectElement(event, actionsTemporaryValidated);
-    expect(actionsTemporaryValidated[0].elementId).toEqual(event.itemData.id);
+    component.onChangeSelectElement(event, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].elementId).toEqual(event.itemData.id);
   })
 
   it('TmpFilter', () => {

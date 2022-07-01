@@ -189,7 +189,8 @@ describe('SuspensionModalComponent', () => {
 
   it('changeCause', () => {
     const event = {itemData: {id:'id1', value: 'valor 1'}};
-    component.changeCause(event);
+    component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
+    component.changeCause(event, component.data[0]);
     expect(component.causeIdSelect && component.causeValueSelect).toBeDefined();
   });
 
