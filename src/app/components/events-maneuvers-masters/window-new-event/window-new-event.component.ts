@@ -246,12 +246,16 @@ eventData: any [] = [];
               (actions[0].availableTimeChecked == false && actions[1].availableTimeChecked == false) && (actions[0].unavailableTimeChecked == false && actions[1].unavailableTimeChecked == false) && (actions[0].operativeTimeChecked == false && actions[1].operativeTimeChecked == false) &&
                 (isNullOrUndefined(actions[0].elementId) && isNullOrUndefined(actions[1].elementId)) && (isNullOrUndefined(actions[0].description) && isNullOrUndefined(actions[1].description)) && 
                 (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTypical[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTypical[9].id))){
-                  actionsTemporaryCompare.splice(index,1);
-                  actionsUnchanged = [...actionsTemporaryCompare,actions];
+                  let indexDelete = actionsTemporaryCompare.findIndex(ad => ad[0].actionObjectId == actions[0].actionObjectId)
+                  actionsTemporaryCompare.splice(indexDelete,1);
+                  actionsUnchanged.push(actions);
       }
     })
-    if(actionsUnchanged.length > 0)
-      this.actionsTemporary = [...actionsUnchanged];
+    if(actionsUnchanged.length > 0){
+      actionsUnchanged.forEach(actionsPar =>{ actionsTemporaryCompare.push(actionsPar); });
+      this.actionsTemporary = [...actionsTemporaryCompare];
+    }
+    this.actionsTemporary = [...this.actionsTemporary];
   }
   /**
    * trigger event real time in update actionsTemporary
