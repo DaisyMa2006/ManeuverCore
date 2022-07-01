@@ -38,7 +38,6 @@ import { of, throwError } from 'rxjs';
 import * as moment from 'moment';
 import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { actionsMock } from '@utils/mocks/actionsMock';
-import { WindowNewEvent } from '../window-new-event/window-new-event.component';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
