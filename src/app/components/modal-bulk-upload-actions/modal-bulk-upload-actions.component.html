@@ -23,7 +23,8 @@
                                 Elegir archivo
                             </a>  
                             <span class="file-name" *ngIf="fileName">
-                                {{fileName}} <em class="sio-icon ico-no-disponible pointer" (click)="unSelectFile()"></em>        
+                                <a class="btn" href="{{urlDownLoadFile}}">{{fileName}}</a>      
+                                <em class="sio-icon ico-no-disponible pointer" (click)="unSelectFile()"></em>
                             </span>   
                         </div>                      
                         <span class="m-1 sio-message-error" *ngIf="messageError != ''">{{ messageError }}</span>                   
