@@ -288,8 +288,8 @@ eventData: any [] = [];
   updateUserAtionsTemporaryModeListener(actionsTemporary){
       actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
       let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      if(!this.actionsTemporary[indexAction][0].isNew){
-        if(indexAction != -1){
+      if(indexAction != -1){
+          if(!this.actionsTemporary[indexAction][0].isNew){
           if(this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing &&  (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))){
             actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
           this.generateMessageSioNotification('error', '', 'El usuario '+ actionsTemporary[0].userEditing +' te ha sacado del modo de edición.', true, true, false);
