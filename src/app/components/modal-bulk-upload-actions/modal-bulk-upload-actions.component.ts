@@ -1,5 +1,6 @@
 import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { isNullOrUndefined } from '@syncfusion/ej2-base';
 
 @Component({
   selector: 'modal-bulk-upload-actions',
@@ -20,6 +21,7 @@ export class ModalBulkUploadActionsComponent implements OnInit {
   public messageError: string = '';
   fileLoadData: any;
   data: any;
+  urlDownLoadFile = 'https://mvmxmsiostoragedev.blob.core.windows.net/siofilesdev/2903_Plantilla%20mantenimientos%20-%20Prueba.xlsx'
   constructor() { }
   @Output() fileLoad = new EventEmitter();
   ngOnInit() {       
@@ -28,7 +30,11 @@ export class ModalBulkUploadActionsComponent implements OnInit {
 
   showModal(data){
     this.data = data;
-    this.clearModal();
+    if(!isNullOrUndefined(data.fileName)){
+      this.fileName = data.fileName;
+    }else{
+      this.clearModal();
+    }
     this.modalbulkUpdloadActions.show();
   }  
 
@@ -47,6 +53,7 @@ export class ModalBulkUploadActionsComponent implements OnInit {
     }
 
   unSelectFile(){
+    this.fileLoadData = null;
     this.clearModal();
   }
 
@@ -63,8 +70,11 @@ export class ModalBulkUploadActionsComponent implements OnInit {
       }
       else
         this.messageError = '';
+
       this.fileLoadData = args;
       this.fileName = args[0].name;
+    }else{
+      this.unSelectFile();
     }
   }
   

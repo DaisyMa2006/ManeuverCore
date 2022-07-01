@@ -110,6 +110,7 @@ describe('WindowNewEvent', () => {
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [];
     let actionsMock = actionsTemporaryValidated.slice();
+    component.event.id = "311a6b02-3346-43c1-4ba1-08d98d7c2c1b";
     actionsMock[0].userEditing = actionsMock[1].userEditing = 'Sio_Pruebas01';
     component.newActionsTemporaryModeListener(actionsTemporaryValidated.slice());
     expect(component.actionsTemporary.length).toEqual(1);
@@ -396,36 +397,36 @@ describe('WindowNewEvent', () => {
 
   it('onChangeDescription', () => {
     component.onChangeDescription({ value: 'hola mundo' }, actionsTemporaryValidated.slice());
-    expect(actionsTemporaryValidated[0].description).toEqual('hola mundo');
+    expect(actionsTemporaryValidated.slice()[0].description).toEqual('hola mundo');
   })
 
   it('onChangeAvailable', () => {
     const date = moment().toDate();
     component.onChangeAvailable(date, actionsTemporaryValidated.slice());
-    expect(actionsTemporaryValidated[0].available).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    expect(actionsTemporaryValidated.slice()[0].available).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
-    component.onChangeInstructionTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    component.onChangeInstructionTime(date, actionsTemporaryValidated.slice()[0]);
+    expect(actionsTemporaryValidated.slice()[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeOcurrenceTime', () => {
     const date = moment().toDate();
-    component.onChangeOcurrenceTime(date, actionsTemporaryValidated[0]);
-    expect(actionsTemporaryValidated[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    component.onChangeOcurrenceTime(date, actionsTemporaryValidated.slice()[0]);
+    expect(actionsTemporaryValidated.slice()[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeConfirmationTime', () => {
     const date = moment().toDate();
-    component.onChangeConfirmationTime(date, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+    component.onChangeConfirmationTime(date, actionsTemporaryValidated.slice()[1]);
+    expect(actionsTemporaryValidated.slice()[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
 
   it('onChangeSelectElement', () => {
     const event = { isInteracted: true, itemData: { id: '1', typeId: 'tipo', companyName: 'nombre', companyShortName: 'nombre corto', } }
-    component.onChangeSelectElement(event, actionsTemporaryValidated);
-    expect(actionsTemporaryValidated[0].elementId).toEqual(event.itemData.id);
+    component.onChangeSelectElement(event, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].elementId).toEqual(event.itemData.id);
   })
 
   it('should test validateTimesOfaction when the condicion is the 1', () => {
@@ -576,19 +577,19 @@ describe('WindowNewEvent', () => {
     spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
     component.user = {name: 'SIO_PRUEBAS'};
-    component.clickedEdit(actionsTemporaryValidated);
-    expect(actionsTemporaryValidated[0].modeEdition).toBeTrue();
+    component.clickedEdit(actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].modeEdition).toBeTrue();
   })
 
   it('clickedEdit error', () => {
     spyOn(actionsTemporaryService, 'getActionById').and.returnValue(throwError({ status: 400 }));
-    component.clickedEdit(actionsTemporaryValidated);
+    component.clickedEdit(actionsTemporaryValidated.slice());
     expect(actionsTemporaryService.getActionById).toHaveBeenCalled();
   });
 
   it('onChangePriorAuthorization', () => {
-    component.onChangePriorAuthorization({ checked: true }, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].withPriorAuthorization).toBeTrue();
+    component.onChangePriorAuthorization({ checked: true }, actionsTemporaryValidated.slice()[1]);
+    expect(actionsTemporaryValidated.slice()[1].withPriorAuthorization).toBeTrue();
   });
 
   it('onChangeValueDNA', () => {
@@ -597,8 +598,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('onChangeValueDNA', () => {
-    component.onChangeMassProcessing({ checked: true }, actionsTemporaryValidated[1]);
-    expect(actionsTemporaryValidated[1].withPriorAuthorization).toBeTrue();
+    component.onChangeMassProcessing({ checked: true }, actionsTemporaryValidated.slice()[1]);
+    expect(actionsTemporaryValidated.slice()[1].withPriorAuthorization).toBeTrue();
   });
 
   it('onChangeCheckHeader option priorAuthorization', () => {
@@ -628,8 +629,8 @@ describe('WindowNewEvent', () => {
 
   
   it('onChangeSelectAction', () => {
-    component.onChangeSelectAction({ value: 'idAction', isInteracted: true }, actionsTemporaryValidated[0], 1);
-    expect(actionsTemporaryValidated[0].actionTypeId).toEqual('idAction');
+    component.onChangeSelectAction({ value: 'idAction', isInteracted: true }, actionsTemporaryValidated.slice()[0], 1);
+    expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual('idAction');
   })
   it('onChangeSelectAction null order 1', () => {
     component.$instruction = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);

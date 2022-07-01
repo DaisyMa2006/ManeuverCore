@@ -93,7 +93,7 @@ export class SuspensionModalComponent implements OnInit {
     this.clearForm();
     this.clearAfterSave();
     let elementConsignment = this.allElements.find(e => e.id == dataGridSelect.element.id);
-    this.causeList = elementConsignment.system != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
+    this.causeList = environment.systemSTR != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     this.loadingScreenService.startLoading();
     this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
       if(resp.length > 0){
@@ -226,8 +226,14 @@ export class SuspensionModalComponent implements OnInit {
 
   receivedFileLoad(event){
     let indexData = this.data.findIndex(ds => ds.id == event.dataId);
-    this.data[indexData].fileName = event.file[0].name;
-    this.data[indexData].dataFile = event.file[0];
+    if(!isNullOrUndefined(event.file)){
+      this.data[indexData].fileName = event.file[0].name;
+      this.data[indexData].dataFile = event.file[0];
+    }else{
+      this.data[indexData].fileName = null;
+      this.data[indexData].dataFile = null;
+    }
+    this.data = [...this.data];
   }
 
   changeStartDate(event){
@@ -266,9 +272,12 @@ export class SuspensionModalComponent implements OnInit {
     return dateNew;
   }
 
-  changeCause(event){
+  changeCause(event, data){
     this.causeIdSelect = event.itemData.id;
     this.causeValueSelect = event.itemData.value;
+    data.causeId = this.causeIdSelect;
+    this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
+    this.data = [...this.data];
   }
 
   changeObservation(event){
@@ -334,7 +343,6 @@ export class SuspensionModalComponent implements OnInit {
 
   createObjectDataOldSuspension(data){
     var returnOldObject = [];
-    console.log('createObjectDataOldSuspension: ', data);
     data.forEach(old => {
       returnOldObject.push(this.createObjectFlagSuspension(old));
     });

@@ -7,7 +7,7 @@
 <ng-template #content>
 <div class="dialogContent modal-docs">
     <div class="control-section">
-        <ejs-grid [dataSource]='data'  height=200 [allowPaging]="true" [pageSettings]="pageSettings" [editSettings]="editSettings" allowTextWrap="true" [allowSorting]="true" [sortSettings]="sortOptions">
+        <ejs-grid [dataSource]='data'  height=200 [allowPaging]="true" [pageSettings]="pageSettings" [editSettings]="editSettings" allowTextWrap="true" [allowSorting]="true" [sortSettings]="sortOptions" [allowSelection]='false'>
             <e-columns>
                 <e-column field='id' headerText='Id' [visible]="false"></e-column>
                 <e-column field='startDate' headerText='Fecha inicio' [filter]='filter' width='140'>
@@ -42,7 +42,7 @@
                         <ng-template #causeSuspensionEdit>
                             <div>
                                 <dropdownlist [data]="causeList" [text]="'Seleccione causa'"
-                                (valueChange)="changeCause($event)" [value]="'id'" [description]="'value'"
+                                (valueChange)="changeCause($event, data)" [value]="'id'" [description]="'value'"
                                 [defaultValue]="data.causeId" [enableClear]="false"></dropdownlist>
                             </div>
                         </ng-template>
@@ -76,8 +76,15 @@
                 </e-column>
                 <e-column headerText='' width='50'>
                     <ng-template #template let-data>
-                        <span (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1" [ngClass]="{'color-purple ': true}" style="cursor: pointer !important;" title="Carga de documento">                
-                        </span>
+                        <div *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6'); else loadDocument">
+                            <em class="sio-icon ico-documentacion mx-1 disabled" [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" title="Cargar documento"></em>
+                        </div>
+                        <ng-template #loadDocument>
+                            <div>
+                                <em (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1"style="cursor: pointer !important;" title="Cargar documento"  
+                                [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" ></em>
+                            </div>
+                        </ng-template>
                     </ng-template>
                 </e-column>
             </e-columns>
