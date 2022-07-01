@@ -239,14 +239,15 @@ eventData: any [] = [];
   orderActionsInrealtime() {
     let actionsTemporaryCompare = JSON.parse(JSON.stringify(this.actionsTemporary));
     let actionsUnchanged = [];
-    this.actionsTemporary.forEach((actions, index) =>{
-      if((actions[0].instructionTime == null && actions[1].instructionTime == null) && (actions[0].occurrenceTime == null && actions[1].occurrenceTime == null) && (actions[0].confirmationTime == null && actions[1].confirmationTime == null) &&
+    this.actionsTemporary.forEach((actions, index) =>{   
+      if((isNullOrUndefined(actions[0].instructionTime)&& isNullOrUndefined(actions[1].instructionTime)) && (isNullOrUndefined(actions[0].occurrenceTime) && isNullOrUndefined(actions[1].occurrenceTime)) && (isNullOrUndefined(actions[0].confirmationTime) && isNullOrUndefined(actions[1].confirmationTime)) &&
           (actions[0].instructionTimeChecked == false && actions[1].instructionTimeChecked == false) && (actions[0].occurrenceTimeChecked == false && actions[1].occurrenceTimeChecked == false) && (actions[0].confirmationTimeChecked == false && actions[1].confirmationTimeChecked == false) &&
-            (actions[0].available == null && actions[1].available == null) && (actions[0].unavailable == null && actions[1].unavailable == null) && (actions[0].operative == null && actions[1].operative == null) && 
+            (isNullOrUndefined(actions[0].available) && isNullOrUndefined(actions[1].available)) && (isNullOrUndefined(actions[0].unavailable) && isNullOrUndefined(actions[1].unavailable)) && (isNullOrUndefined(actions[0].operative) && isNullOrUndefined(actions[1].operative)) && 
               (actions[0].availableTimeChecked == false && actions[1].availableTimeChecked == false) && (actions[0].unavailableTimeChecked == false && actions[1].unavailableTimeChecked == false) && (actions[0].operativeTimeChecked == false && actions[1].operativeTimeChecked == false) &&
-                (actions[0].elementId == null && actions[1].elementId == null) && (actions[0].description == null && actions[1].description == null) && (actions[0].actionTypeId == (environment.type_values.actionShot.id || environment.type_values.actionsTypical[0].id) && actions[1].actionTypeId == environment.type_values.actionsTypical[9].id)){
+                (isNullOrUndefined(actions[0].elementId) && isNullOrUndefined(actions[1].elementId)) && (isNullOrUndefined(actions[0].description) && isNullOrUndefined(actions[1].description)) && 
+                (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTypical[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTypical[9].id))){
                   actionsTemporaryCompare.splice(index,1);
-                  actionsUnchanged = [...actionsTemporaryCompare,actions]
+                  actionsUnchanged = [...actionsTemporaryCompare,actions];
       }
     })
     if(actionsUnchanged.length > 0)
@@ -287,12 +288,14 @@ eventData: any [] = [];
   updateUserAtionsTemporaryModeListener(actionsTemporary){
       actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
       let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      if(indexAction != -1){
-        if(this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing &&  (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))){
-          actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
-        this.generateMessageSioNotification('error', '', 'El usuario '+ actionsTemporary[0].userEditing +' te ha sacado del modo de edición.', true, true, false);
+      if(!this.actionsTemporary[indexAction][0].isNew){
+        if(indexAction != -1){
+          if(this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing &&  (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))){
+            actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
+          this.generateMessageSioNotification('error', '', 'El usuario '+ actionsTemporary[0].userEditing +' te ha sacado del modo de edición.', true, true, false);
+          }
+          this.actionsTemporary[indexAction] = [...actionsTemporary];
         }
-        this.actionsTemporary[indexAction] = [...actionsTemporary];
       }
   }
 
