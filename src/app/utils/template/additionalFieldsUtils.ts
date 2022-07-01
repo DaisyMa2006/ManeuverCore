@@ -247,7 +247,7 @@ export default class additionalFieldsUtils {
         // if(typePanel == 'typicalsFlows' && isNullOrUndefined(action.newAvailability)) action.newAvailability = 0
         if ((action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) && action.newAvailability == 0 && (scheduledDateActualAction >= actionFromActions) && action.index != -1) {
           let found = equiposCausantes.find(item => item.id == action.elementId);
-          if (isNullOrUndefined(found)) {
+          if (isNullOrUndefined(found) && !action.isNew) {
             let data = elements.filter(element => element.id == action.elementId);
             equiposCausantes.push({
               id: data[0].id,
