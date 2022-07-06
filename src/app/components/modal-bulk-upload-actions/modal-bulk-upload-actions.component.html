@@ -12,20 +12,20 @@
         </ng-template>
         <ng-template #content>        
             <div class="dialogContent modal-docs">
-                <div class="row col-md-12" hidden='true'>
-                    <input #file type="file" accept=".docx,.pdf" (change)="onSuccess($event.target.files)">
-                </div>
                 <div class="row mx-1">
-                    <div class="card sio-card-dark col-md-12"> 
+                    <div class="col-md-12"> 
                         <div class="my-2">
-                            <a id="browse" (click)="file.click()" class="upload-button item-toolbar pointer">
-                                <em class="sio-icon ico-agregar mx-1"></em>
-                                Elegir archivo
-                            </a>  
-                            <span class="file-name" *ngIf="fileName">
-                                <a class="btn" href="{{urlDownLoadFile}}">{{fileName}}</a>      
-                                <em class="sio-icon ico-no-disponible pointer" (click)="unSelectFile()"></em>
-                            </span>   
+                            <div *ngIf="!fileNameReceive">
+                                <sio-upload-files #file [configUpload]="configUpload" [(filesLoaded)]="filesLoaded" (uploads)="eventUploadFiles($event)">
+                                </sio-upload-files>
+                            </div>
+                            <div class="card-body">
+                                <span class="file-name e-upload-files" *ngIf="fileNameReceive">
+                                    <a class="btn mr-4" href="{{urlDownLoadFile}}"><strong>Documento: </strong> {{fileName}}</a>      
+                                    <em class="sio-icon ico-no-disponible pointer" (click)="onFileRemove()"></em>
+                                </span>   
+                            </div>
+         
                         </div>                      
                         <span class="m-1 sio-message-error" *ngIf="messageError != ''">{{ messageError }}</span>                   
                     </div>
@@ -33,7 +33,7 @@
             </div>
         </ng-template>
         <ng-template #footerTemplate>
-            <button type="button" class="btn sio-btn-secondary m-1" (click)="unSelectFile()">Cancelar</button>           
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="onFileRemove()">Cancelar</button>           
             <button type="button"  class="btn sio-btn-primary m-1" (click)="loadSelectFile()">Aceptar</button>
         </ng-template>
     </ejs-dialog>

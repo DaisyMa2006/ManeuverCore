@@ -227,11 +227,9 @@ export class SuspensionModalComponent implements OnInit {
   receivedFileLoad(event){
     let indexData = this.data.findIndex(ds => ds.id == event.dataId);
     if(!isNullOrUndefined(event.file)){
-      this.data[indexData].fileName = event.file[0].name;
-      this.data[indexData].dataFile = event.file[0];
+      this.data[indexData].fileName = event.file.name;
     }else{
       this.data[indexData].fileName = null;
-      this.data[indexData].dataFile = null;
     }
     this.data = [...this.data];
   }
