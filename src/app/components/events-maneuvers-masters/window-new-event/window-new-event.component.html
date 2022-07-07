@@ -79,7 +79,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-5">
             <span (click)="clickedAdd(1)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="editActionsAll">                
             </span>
             <span (click)="clickedEditAndCancelAll(true)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!editActionsAll">                
@@ -95,7 +95,7 @@
         <div class="col-md-3 ml-3-header mr-4" [ngClass]="{'disable-div': !editActionsAll}">
             <ejs-checkbox #checkbox [checked]="priorAuthorizationAll" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
         </div>
-        <div class="col-md-3 ml-4-header pl-4" [ngClass]="{'disable-div': !editActionsAll}">
+        <div class="col-md-2 ml-4-header pl-4" [ngClass]="{'disable-div': !editActionsAll}">
             <ejs-checkbox #checkbox [checked]="massProcessingAll" (change)="onChangeCheckHeader($event, 'massProcessing')"></ejs-checkbox>
         </div>
     </div>
@@ -134,10 +134,10 @@
                             <div id="actionsOne" class="row" *ngIf="i == 0">
                                 <div class="col-md-12">
                                   <div class="row">
-                                    <div class="col-md-10" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                                    <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div class="row col-md-12">
-                                          <div class="col-md-2 pr-0" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
-                                              <span class="label" *ngIf="detail.modeEdition"><strong>Buscar Elementos</strong></span><br>
+                                          <div class="col-md-1-field pr-0" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
+                                              <span class="label" *ngIf="detail.modeEdition"><strong>Buscar</strong></span><br>
                                               <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
                                               </ejs-textbox>
                                           </div>
@@ -148,7 +148,7 @@
                                                   </span>
                                               </ejs-tooltip>
                                           </div>
-                                            <div class="col-md-2 mr-1">
+                                            <div class="col-md-3 mr-1">
                                               <span class="label"><strong>Elemento *</strong></span><br>
                                               <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
                                               [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId">
@@ -229,9 +229,7 @@
                                         </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
-                                      <!-- <span (click)="clickedAdd(data)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="detail.modeEdition">                
-                                      </span> -->
+                                    <div class="col-md-1">
                                       <span (click)="clickedEdit(actionDetail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!detail.modeEdition">                
                                       </span>
                                       <span (click)="clickedDelete(actionDetail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
@@ -247,13 +245,13 @@
                               <div id="actionsSecond" class="row" *ngIf="i == 1">
                                   <div class="col-md-12 py-1" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                       <div class="row">
-                                          <div class="col-md-10">
+                                          <div class="col-md-11">
                                               <div class="row col-md-12">
-                                                  <div class="col-md-2 mr-4">
+                                                  <div class="col-md-2 px-0 mr-1">
                                                       <span class="label"><strong>Agente</strong></span><br>
                                                       <span>{{detail.elementCompanyShortName}}</span>
                                                   </div>
-                                                  <div class="col-md-2 mr-1">
+                                                  <div class="col-md-2 mr-4 pl-0">
                                                       <span class="label"><strong>Observaciones</strong></span><br>
                                                       <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true' [value]='detail.description' (input)='onChangeDescription($event, actionDetail)' maxlength='30'>
                                                       </ejs-textbox>
@@ -346,7 +344,7 @@
             <div class="row">
                 <button type="button" class="btn sio-btn-secondary" (click)="closeWindow()"
                     data-dismiss="modal">Cancelar</button>
-                <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Guardar</button>
+                <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Crear</button>
             </div>
         </div>
     </div>

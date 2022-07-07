@@ -83,6 +83,7 @@ export const environment = {
       id: '1279392f-a504-4522-8301-b743035404dd'
     },
     groupActionTypical: {name: 'Acciones típicas', shortName: 'Acciones típicas', order: 0, id: undefined},
+    //No modificar orden de actionsTypical
     actionsTypical: [
       {
         id: "f1871341-78e5-40e0-b3ae-ac80c2c32916",

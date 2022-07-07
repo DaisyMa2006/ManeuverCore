@@ -13,6 +13,7 @@ import { SuspensionsService } from '@services/sio/suspensions.service';
 import { SuspensionsModel } from '@models/Suspensions.model';
 import { Guid } from 'guid-typescript';
 import { ElementsService } from '@services/sio/elements.service';
+import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
 
 @Component({
   selector: 'suspension-modal',
@@ -35,6 +36,7 @@ export class SuspensionModalComponent implements OnInit {
   public position: object = { X: 'center', Y: 'top' };
   public isModalCopyConsigment: boolean = true;
   public titleModal = 'Suspensiones de la consignación';
+  @ViewChild('modalBulkUploadActions') public modalBulkUploadActions: ModalBulkUploadActionsComponent;
   /**Global */
   utilities = new Utilities();
   suspensionModel = new SuspensionsModel();
@@ -56,6 +58,8 @@ export class SuspensionModalComponent implements OnInit {
   dataGrid: any;
   dataOld: any[];
   allElements: any;
+  fileDataSelect: any;
+  fileLoad: any;
   constructor(private suspensionsService: SuspensionsService,
               private elementsService: ElementsService,
               private typeValuesService: TypeValuesService,
@@ -89,7 +93,7 @@ export class SuspensionModalComponent implements OnInit {
     this.clearForm();
     this.clearAfterSave();
     let elementConsignment = this.allElements.find(e => e.id == dataGridSelect.element.id);
-    this.causeList = elementConsignment.system != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
+    this.causeList = environment.systemSTR != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     this.loadingScreenService.startLoading();
     this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
       if(resp.length > 0){
@@ -216,6 +220,22 @@ export class SuspensionModalComponent implements OnInit {
     this.data = [...this.data];
   }
 
+  clickAddDocument(data){
+    this.modalBulkUploadActions.showModal(data);
+  }
+
+  receivedFileLoad(event){
+    let indexData = this.data.findIndex(ds => ds.id == event.dataId);
+    if(!isNullOrUndefined(event.file)){
+      this.data[indexData].fileName = event.file[0].name;
+      this.data[indexData].dataFile = event.file[0];
+    }else{
+      this.data[indexData].fileName = null;
+      this.data[indexData].dataFile = null;
+    }
+    this.data = [...this.data];
+  }
+
   changeStartDate(event){
     if(!isNullOrUndefined(event))
       this.startDate = this.validateDates(this.endDate, event, 'start');
@@ -252,9 +272,12 @@ export class SuspensionModalComponent implements OnInit {
     return dateNew;
   }
 
-  changeCause(event){
+  changeCause(event, data){
     this.causeIdSelect = event.itemData.id;
     this.causeValueSelect = event.itemData.value;
+    data.causeId = this.causeIdSelect;
+    this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
+    this.data = [...this.data];
   }
 
   changeObservation(event){
@@ -320,7 +343,6 @@ export class SuspensionModalComponent implements OnInit {
 
   createObjectDataOldSuspension(data){
     var returnOldObject = [];
-    console.log('createObjectDataOldSuspension: ', data);
     data.forEach(old => {
       returnOldObject.push(this.createObjectFlagSuspension(old));
     });

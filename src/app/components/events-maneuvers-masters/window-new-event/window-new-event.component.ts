@@ -221,16 +221,41 @@ eventData: any [] = [];
  * @param actionsTemporary 
  */
   newActionsTemporaryModeListener(actionsTemporary){
-    let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-    if(indexAction == -1){
-      actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
-      this.actionsTemporary.push(actionsTemporary);
-    }else{
-      this.actionsTemporary[indexAction].forEach(action => { 
-        action.modeEdition = (action.userEditing == this.user.name); 
-        action.massProcessing = false;
-      });
+    if(this.event.id == actionsTemporary[0].eventId){
+      let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+      if(indexAction == -1){
+        actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+        this.actionsTemporary.push(actionsTemporary);
+      }else{
+        this.actionsTemporary[indexAction].forEach(action => { 
+          action.modeEdition = (action.userEditing == this.user.name); 
+          action.massProcessing = false;
+        });
+      }
+      this.orderActionsInrealtime();
     }
+  }
+
+  orderActionsInrealtime() {
+    let actionsTemporaryCompare = JSON.parse(JSON.stringify(this.actionsTemporary));
+    let actionsUnchanged = [];
+    this.actionsTemporary.forEach((actions, index) =>{   
+      if((isNullOrUndefined(actions[0].instructionTime)&& isNullOrUndefined(actions[1].instructionTime)) && (isNullOrUndefined(actions[0].occurrenceTime) && isNullOrUndefined(actions[1].occurrenceTime)) && (isNullOrUndefined(actions[0].confirmationTime) && isNullOrUndefined(actions[1].confirmationTime)) &&
+          (actions[0].instructionTimeChecked == false && actions[1].instructionTimeChecked == false) && (actions[0].occurrenceTimeChecked == false && actions[1].occurrenceTimeChecked == false) && (actions[0].confirmationTimeChecked == false && actions[1].confirmationTimeChecked == false) &&
+            (isNullOrUndefined(actions[0].available) && isNullOrUndefined(actions[1].available)) && (isNullOrUndefined(actions[0].unavailable) && isNullOrUndefined(actions[1].unavailable)) && (isNullOrUndefined(actions[0].operative) && isNullOrUndefined(actions[1].operative)) && 
+              (actions[0].availableTimeChecked == false && actions[1].availableTimeChecked == false) && (actions[0].unavailableTimeChecked == false && actions[1].unavailableTimeChecked == false) && (actions[0].operativeTimeChecked == false && actions[1].operativeTimeChecked == false) &&
+                (isNullOrUndefined(actions[0].elementId) && isNullOrUndefined(actions[1].elementId)) && (isNullOrUndefined(actions[0].description) && isNullOrUndefined(actions[1].description)) && 
+                (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTypical[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTypical[9].id))){
+                  let indexDelete = actionsTemporaryCompare.findIndex(ad => ad[0].actionObjectId == actions[0].actionObjectId)
+                  actionsTemporaryCompare.splice(indexDelete,1);
+                  actionsUnchanged.push(actions);
+      }
+    })
+    if(actionsUnchanged.length > 0){
+      actionsUnchanged.forEach(actionsPar =>{ actionsTemporaryCompare.push(actionsPar); });
+      this.actionsTemporary = [...actionsTemporaryCompare];
+    }
+    this.actionsTemporary = [...this.actionsTemporary];
   }
   /**
    * trigger event real time in update actionsTemporary
@@ -268,11 +293,13 @@ eventData: any [] = [];
       actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
       let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
       if(indexAction != -1){
-        if(this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing &&  (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))){
-          actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
-        this.generateMessageSioNotification('error', '', 'El usuario '+ actionsTemporary[0].userEditing +' te ha sacado del modo de edición.', true, true, false);
+          if(!this.actionsTemporary[indexAction][0].isNew){
+          if(this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing &&  (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))){
+            actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
+          this.generateMessageSioNotification('error', '', 'El usuario '+ actionsTemporary[0].userEditing +' te ha sacado del modo de edición.', true, true, false);
+          }
+          this.actionsTemporary[indexAction] = [...actionsTemporary];
         }
-        this.actionsTemporary[indexAction] = [...actionsTemporary];
       }
   }
 
@@ -289,7 +316,7 @@ eventData: any [] = [];
       this.dateTime.date = event;
       this.event.date = moment(event).format('MM/DD/YYYY HH:mm');
     }
-    else { this.dateTime.dateValue = this.event.date = null }
+    else { this.dateTime.date = this.event.date = null }
   }
 
   onChangeEventType(event){
@@ -590,8 +617,8 @@ eventData: any [] = [];
             this.countActons++;
             if(this.countActons == this.actionsTemporary.length){
               this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+              this.loadingScreenService.stopLoading();
             }
-            this.loadingScreenService.stopLoading();
           }else{
             this.loadingScreenService.stopLoading();
             this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
@@ -749,12 +776,19 @@ eventData: any [] = [];
     //Valida tipo de elemento para definir accion por defecto
     let validatedString = event.itemData.typeId.toUpperCase();
     if(!validatedString.includes('BAHIA')){
+      arrayActions[0].available = arrayActions[0].unavailable = arrayActions[0].operative = arrayActions[1].available = arrayActions[1].unavailable = arrayActions[1].operative = null;
       arrayActions[0].actionTypeId = environment.type_values.actionsTypical[3].id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = false;
       arrayActions[1].actionTypeId = environment.type_values.actionsTypical[7].id;
     }else{
+      arrayActions[0].actionTypeId = environment.type_values.actionShot.id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = true;
+      arrayActions[1].actionTypeId = environment.type_values.actionsTypical[9].id;
     }
+    if(!isNullOrUndefined(arrayActions[0].occurrenceTime))
+      arrayActions[0].instructionTime = arrayActions[0].confirmationTime = arrayActions[0].occurrenceTime;
+    if(!isNullOrUndefined(arrayActions[1].occurrenceTime))
+      arrayActions[1].instructionTime = arrayActions[1].confirmationTime = arrayActions[1].occurrenceTime;
   }
 
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
@@ -970,7 +1004,7 @@ eventData: any [] = [];
   }
 
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {
-    arrayActions[0].description = arrayActions[1].description = event.value;
+    arrayActions[0].description = arrayActions[1].description = (isNullOrUndefined(event.value) ||  event.value == '') ? null : event.value;
   }
   //Campo de busqueda de elemntos en las acciones
   inputChange(event) {
