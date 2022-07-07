@@ -53,7 +53,7 @@
             </e-column>
             <e-column field='actualStatusId' headerText='Estado' width='90'>
               <ng-template #template let-data>
-                <span [ngClass]="data.actualStatusId == 'Cancelada' || data.actualStatusId == 'Reprogramada' || data.actualStatusId == 'Ejec.Suspendida' ? 'colorFontModify' : ''">{{data.actualStatusId}}</span>
+                <span [ngClass]="data.actualStatusId == 'Cancelada' || data.actualStatusId == 'Reprogramada' || data.actualStatusId == 'Ejec.Suspendida' ? 'colorFontModify' : ''">{{data.actualStatus.id}}</span>
               </ng-template>
             </e-column>
             <e-column field='entryTypeId' headerText='Ingreso' width='90'></e-column>

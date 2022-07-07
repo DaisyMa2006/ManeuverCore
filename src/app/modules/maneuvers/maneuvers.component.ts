@@ -124,7 +124,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   ConsignmentDate: string;
   results = 0;
   chevron = false;
-  states: any;
+  states: Array<any> = [];
   enableEditFilterConsignment = false;
   public fields = { text: 'description', value: 'id' };
   companiesValue: any;
@@ -797,7 +797,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   openActualStatus(data: any) {
     this.loadingScreenService.startLoading();
     this.clearForm();
-    this.model.ActualStatusId = data.actualStatusId;
+    this.model.ActualStatusId = data.actualStatus.Id;
     this.model.CauseRealStartDateChangeId = data.causeStatusChangeId;
     this.model.CauseStatusChangeId = data.causeStatusChangeId;
     this.model.ActualStatus = data.actualStatus;
@@ -1303,6 +1303,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         data = this.utilsSecuences.listSecuences(data);
         this.dataGridReport = data;
         this.data = data;
+        this.defaultMultiselect = [];
+        this.setDefaultStates(this.consigmentsFilter.ActualStatusIds, "value");
         this.utilsSecuences.maneuverSecuence(this.data);
         this.utilsSecuences.asignationStructFlag(this.data);
         this.utilsSecuences.calculateFlagPreAuthorization(this.data);
@@ -1990,13 +1992,23 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
       this.consigmentsFilter.ScheduledStartDate = tmp.ScheduledStartDate == null ? null : tmp.ScheduledStartDate;
       this.setStatusTemp(tmp.ActualStatusIds);
-      // this.consigmentsFilter.ActualStatusIds = tmp.ActualStatusIds == null ? null : tmp.ActualStatusIds;
-      this.defaultMultiselect = JSON.parse(JSON.stringify(this.consigmentsFilter.ActualStatusIds));
+      this.setConsigmentFilter();
+      localStorage.setItem('TempFilter', JSON.stringify(this.consigmentsFilter));
       this.date = this.consigmentsFilter.ScheduledStartDate;
     }
     else {
+      this.setConsigmentFilter();
       localStorage.setItem('TempFilter', JSON.stringify(this.consigmentsFilter));
     }
+  }
+
+  setConsigmentFilter(){
+    if(this.states.length > 0)
+      {
+        this.consigmentsFilter.ActualStatusIds = [];
+        this.setDefaultStates(this.multiselect.value, "id");
+        localStorage.removeItem('TempFilter');      
+      }
   }
 
   setStatusTemp(statusTemp) {
@@ -2238,5 +2250,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   SuspensionValidation(data){
       //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
       this.agentSuspension = ((this.user['companies'].companiaID == data.element.companyId) || this.validated.CRUD_MODAL_SUSPENSIONES);
+  }
+
+  setDefaultStates(status, property){    
+    status.forEach(item => {
+      let statusFilter = this.states.find(i => i[property] == item);
+      if(property == "value"){
+        this.defaultMultiselect.push(statusFilter.id);
+      }else{
+        this.consigmentsFilter.ActualStatusIds.push(statusFilter.value);
+      }      
+    });
   }
 }
