@@ -4,6 +4,7 @@ export const environment = {
   base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dckr-dev.azurewebsites.net/',
   base_hostweb: 'https://xmsioweb-root-dev.azurewebsites.net/',
+  url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',

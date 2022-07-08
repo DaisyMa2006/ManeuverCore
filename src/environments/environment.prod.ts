@@ -3,6 +3,7 @@ export const environment = {
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://apps28-sio-back-maneuver-core-prd.azurewebsites.net/',
   base_host_RecelePI: 'https://apps26-sio-back-maneuver-recele-prd.azurewebsites.net/', 
+  url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
   base_hostweb: 'https://sio.xm.com.co/',
   menu_url: '/proyectos/operaciones',
   type_values: {

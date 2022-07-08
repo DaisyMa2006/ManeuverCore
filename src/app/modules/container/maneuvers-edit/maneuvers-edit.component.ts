@@ -917,6 +917,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             .then(() => {
               this.flow.actions = this.createNewActions(this.flow.actions);
               if (!isNullOrUndefined(this.elementsForPersistInDB) && this.elementsForPersistInDB.length > 0) {
+                this.clearElementsForPersistInDB();
                 let elementsMap = this.elementsForPersistInDB.map((elementId) => { return { 'flowId': this.flow.id, 'elementId': elementId } });
                 this.flowSelectableElementService.createElementsForFlow(elementsMap)
                   .then((data) => {
@@ -991,6 +992,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       .catch((error) => {
         this.loadingScreenService.stopLoading();
       });
+  }
+  clearElementsForPersistInDB() {
+    for (let index = 0; index < this.flow.actions.length; index++) {
+      let indexActionElement = this.elementsForPersistInDB.findIndex(e => e == this.flow.actions[index].elementId);
+      if(indexActionElement != -1)
+        this.elementsForPersistInDB.splice(indexActionElement,1);
+    }
   }
 
   validateAction(event){

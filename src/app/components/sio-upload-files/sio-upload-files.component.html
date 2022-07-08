@@ -1,0 +1,20 @@
+
+<h2 class="subtitle">{{title}}</h2>
+<ejs-uploader 
+    #defaultupload  
+    [autoUpload]='configUpload.autoUpload' 
+    [buttons]="buttons" 
+    [(files)]="filesLoaded"
+    [asyncSettings]='path'
+    [allowedExtensions]='configUpload.allowedExtensions'
+    [maxFileSize]='configUpload.maxFileSize'
+    [multiple]='configUpload.multiple'
+    locale= 'es-CH'
+    [dropArea]='dropElement'
+    (removing)='onFileRemove($event)'
+    (success)='onUploadSuccess($event)'
+    (selected)='onFileSelect($event)'
+    (uploading)="onChunkUploading($event)" 
+    [cssClass] = "customClass"
+    [enabled]='enabled'>
+</ejs-uploader>
