@@ -16,11 +16,11 @@
                     <div class="col-md-12"> 
                         <div class="my-2">
                             <div *ngIf="!fileNameReceive">
-                                <sio-upload-files #file [configUpload]="configUpload" [(filesLoaded)]="filesLoaded" (uploads)="eventUploadFiles($event)">
+                                <sio-upload-files #uploadFile [configUpload]="configUpload" [(filesLoaded)]="filesLoaded" (uploads)="eventUploadFiles($event)">
                                 </sio-upload-files>
                             </div>
                             <div class="card-body">
-                                <span class="file-name e-upload-files" *ngIf="fileNameReceive">
+                                <span class="border rounded p-4" style="display: block;" *ngIf="fileNameReceive">
                                     <a class="btn mr-4" href="{{urlDownLoadFile}}"><strong>Documento: </strong> {{fileName}}</a>      
                                     <em class="sio-icon ico-no-disponible pointer" (click)="onFileRemove()"></em>
                                 </span>   

@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, AfterViewChecked, ChangeDetectorRef } from '@angular/core';
-import { EmitType, detach, L10n } from '@syncfusion/ej2-base';
+import { EmitType, detach, L10n, isNullOrUndefined } from '@syncfusion/ej2-base';
 import { environment } from '@environments/environment';
 import { UploaderComponent, FileInfo, RemovingEventArgs, SelectedEventArgs } from '@syncfusion/ej2-angular-inputs';
 import { AuthenticationService } from '@auth/authentication.service';
@@ -83,6 +83,7 @@ export class SioUploadFilesComponent implements OnInit, AfterViewChecked {
   public onFileSelect: EmitType<Object> = (args: any) => {
     args.filesData.forEach(element => {
       element._id = _.uniqueId('id-');
+      element.name = Math.floor(1000 + Math.random() * 9000) + '_' + element.name;
       if(element.rawFile){
         element.rawFile = new File([element.rawFile], element.name);
       }
@@ -146,21 +147,23 @@ export class SioUploadFilesComponent implements OnInit, AfterViewChecked {
   } 
   
   async removeByName(fileName, clearAll){
-    let error = false;
-    await this.UploadService.removeFiles([fileName])
-    .then((resp) => {
-      if(resp && resp.status == '200'){
-        this.uploads.emit(null);
-        this.uploadInput.emit(null);
-        if(clearAll)
-          this.uploadObj.clearAll();          
-
-      }else{
+    if(!isNullOrUndefined(fileName) && fileName != ''){
+      let error = false;
+      await this.UploadService.removeFiles([fileName])
+      .then((resp) => {
+        if(resp && resp.status == '200'){
+          this.uploads.emit(null);
+          this.uploadInput.emit(null);
+          if(clearAll)
+            this.uploadObj.clearAll();          
+  
+        }else{
+          error = true;
+        }
+      }).catch(function(e){
         error = true;
-      }
-    }).catch(function(e){
-      error = true;
-    });
+      });
+    }
   }
 
   public onUploadSuccess: EmitType<Object> = (args: any) => {

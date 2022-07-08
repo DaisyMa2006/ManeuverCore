@@ -1,24 +1,17 @@
-import { HttpClientModule } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
-import { SioUploadService } from '@components/sio-upload-files/sio-upload.service';
 import { environment } from '@environments/environment';
-import { UploadingEventArgs } from '@syncfusion/ej2-angular-inputs';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { getUniqueID, isNullOrUndefined, L10n } from '@syncfusion/ej2-base';
 
 @Component({
   selector: 'modal-bulk-upload-actions',
   templateUrl: './modal-bulk-upload-actions.component.html',
-  styleUrls: ['./modal-bulk-upload-actions.component.scss'],
-  providers: [HttpClientModule]
+  styleUrls: ['./modal-bulk-upload-actions.component.scss']
 })
 
 export class ModalBulkUploadActionsComponent implements OnInit {
-  // public buttons: Object = {
-  //   browse: 'Buscar archivos',
-  // };
-  // public path: Object = {};
+  @ViewChild('uploadFile', { static: false }) public loadFile: SioUploadFilesComponent;
   configUpload = {
     allowedExtensions: '.pdf,.docx,.doc',
     maxFileSize: 20971520, // 20MB,
@@ -35,7 +28,6 @@ export class ModalBulkUploadActionsComponent implements OnInit {
   public animationSettingsOpenAffectations = { effect: 'None' };
   public position: object = { X: 'center', Y: 'center' };
   public titleModal = 'Soporte Riesgo de Vida Humana';
-  @ViewChild('file') file: SioUploadFilesComponent;
   public fileName: string;
   public messageError: string = '';
   fileLoadData: any;
@@ -43,11 +35,11 @@ export class ModalBulkUploadActionsComponent implements OnInit {
   urlDownLoadFile: any;
   uploadedFilesSuccess: any;
   fileNameReceive: boolean;
-  constructor(private sioUploadService:SioUploadService) { }
+  deleteFile: string = null;
+  constructor() { }
   @Output() fileLoad = new EventEmitter();
 
   ngOnInit() {   
-
   }
 
   showModal(data){
@@ -67,25 +59,22 @@ export class ModalBulkUploadActionsComponent implements OnInit {
     this.messageError = '';
     this.fileName = '';
     this.fileLoadData = null;
+    // this.loadFile.clearAll();
   }
 
-    /**
-   * Evento para eliminar archivo cargado
-   * @param args
-   */
-    onFileRemove(): void {
-      this.sioUploadService.removeFiles([this.fileName]).then((resp) => {
-        if(resp){
-          this.clearModal();
-          this.file.clearAll();
-        }
-      });
+ /**
+ * Evento para eliminar archivo cargado
+ * @param args
+ */
+  onFileRemove(): void {
+    this.deleteFile = this.fileName;
+    this.clearModal();
   }
 
   loadSelectFile(){
-    this.fileLoad.emit({dataId: this.data.id,file: this.fileLoadData});
+    this.fileLoad.emit({dataId: this.data.id,file: this.fileLoadData, deleteFile: this.deleteFile});
+    // this.loadFile.clearAll();
     this.modalbulkUpdloadActions.hide();
-    this.file.clearAll();
   }
 
   eventUploadFiles(file) {

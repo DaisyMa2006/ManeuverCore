@@ -11,7 +11,7 @@ export class SioUploadService {
    //Elimina un listado de archivos por sus nombres
    removeFiles(files: any): Promise<any> {
     let result = this.http
-      .post(`files/RemoveFilesConsignmentsByName`, files)
+      .post(`files/RemoveFilesByName`, files)
       .toPromise()
       .catch(this.handleError);
     return result;
