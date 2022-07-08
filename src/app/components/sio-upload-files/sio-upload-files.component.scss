@@ -1,0 +1,17 @@
+.customIcon.e-upload .e-upload-files .e-file-remove-btn.e-icons::before,
+.customIcon.e-upload .e-upload-files .e-file-delete-btn.e-icons::before  {
+    content: "\e91a";
+/* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'sio-icons' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  font-size: 1.2rem!important;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
