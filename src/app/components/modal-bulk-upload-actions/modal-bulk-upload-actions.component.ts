@@ -59,7 +59,7 @@ export class ModalBulkUploadActionsComponent implements OnInit {
     this.messageError = '';
     this.fileName = '';
     this.fileLoadData = null;
-    // this.loadFile.clearAll();
+    this.loadFile.clearAll();
   }
 
  /**
@@ -73,7 +73,7 @@ export class ModalBulkUploadActionsComponent implements OnInit {
 
   loadSelectFile(){
     this.fileLoad.emit({dataId: this.data.id,file: this.fileLoadData, deleteFile: this.deleteFile});
-    // this.loadFile.clearAll();
+    this.loadFile.clearAll();
     this.modalbulkUpdloadActions.hide();
   }
 
