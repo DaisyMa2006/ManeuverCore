@@ -109,7 +109,10 @@
                                 <div  id="actionGeneral" class="row" *ngIf="i == 0">
                                     <div class="col-md-3 mr-4 my-3 ml-3">
                                         <div class="row">
-                                            <div class="circle" [ngClass]="(detail.operativeTimeChecked || detail.availableTimeChecked) ? 'trafficLightGreen' : 'trafficLightRed'"></div>
+                                            <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
+                                            || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
+                                            || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
+                                             ? 'trafficLightGreen' : 'trafficLightRed'"></div>
                                         </div>
                                     </div>
                                     <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
