@@ -3,6 +3,7 @@ import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
+import { SioUploadService } from '@components/sio-upload-files/sio-upload.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { SuspensionsService } from '@services/sio/suspensions.service';
@@ -20,6 +21,7 @@ describe('SuspensionModalComponent', () => {
   let component: SuspensionModalComponent;
   let fixture: ComponentFixture<SuspensionModalComponent>;
   let suspensionsService: SuspensionsService;
+  let sioUploadService: SioUploadService;
   let consignamentsMocks = new ConsignamentsMocks();
   let dataSuspension = [
     {"id":1,"startDate":moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm'),"endDate":moment('2013-02-11 15:30').format('YYYY-MM-DDTHH:mm'),"causeId": 'd8494177-e770-4dc7-8ef3-9042a26a8ead', "causeValue": "Relativo al agente","observation":"Lluvias en la zona","modeEdition": false},
@@ -36,6 +38,7 @@ describe('SuspensionModalComponent', () => {
       providers: [
         SuspensionsService,
         TypeValuesService,
+        SioUploadService,
         SioAlertService,
         LoadingScreenService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
@@ -51,6 +54,7 @@ describe('SuspensionModalComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(SuspensionModalComponent);
     suspensionsService = TestBed.get(SuspensionsService);
+    sioUploadService = TestBed.get(SioUploadService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -204,6 +208,8 @@ describe('SuspensionModalComponent', () => {
     component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
     component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
     component.dataOld = [];
+    component.deleteFiles = ['Archivos.pdf'];
+    spyOn(sioUploadService, 'removeFiles').and.returnValue(Promise.resolve(true));
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
     component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
     spyOn(suspensionsService, 'managementSuspensions').and.returnValue(of(true));
@@ -216,6 +222,8 @@ describe('SuspensionModalComponent', () => {
     component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
     component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
     component.dataOld = [];
+    component.deleteFiles = ['Archivos.pdf'];
+    spyOn(sioUploadService, 'removeFiles').and.returnValue(Promise.reject({status: 400}));
     component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
     component.createObjectForsaveSuspensions = () => { return {createSuspensions: component.createSuspensions,updateSuspensions: component.updateSuspensions,deleteSuspensions: component.deleteSuspensions}}
     spyOn(suspensionsService, 'managementSuspensions').and.returnValue(throwError({status: 400}));
@@ -233,5 +241,20 @@ describe('SuspensionModalComponent', () => {
     component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
     let dataResult = component.createObjectForService([{date: moment('2013-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2015-02-08 09:30').format('YYYY-MM-DD')}],[{date: moment('2018-02-08 09:30').format('YYYY-MM-DD')},{date: moment('2016-02-08 09:30').format('YYYY-MM-DD')}]);
     expect(dataResult).toBeDefined();
+  });
+
+  it('clickAddDocument', () => {
+    component.modalBulkUploadActions = jasmine.createSpyObj('DialogComponent', ['show']);
+    component.modalBulkUploadActions.showModal = () => {};
+    component.clickAddDocument({});
+    expect(component).toBeTruthy();
+  });
+
+  it('receivedFileLoad', () => {
+    component.modalBulkUploadActions = jasmine.createSpyObj('DialogComponent', ['show']);
+    component.data = dataSuspension.slice();
+    component.modalBulkUploadActions.showModal = () => {};
+    component.receivedFileLoad({dataId: dataSuspension[0].id, file: {name: ''}, deleteFile: 'Archivo.pdf'})
+    expect(component.deleteFiles[0]).toEqual('Archivo.pdf');
   });
 });
