@@ -303,6 +303,7 @@ export class EventsMastersComponent implements OnInit {
   }
 
   createOrEditEvent() {
+    this.grid.clearSelection();
     this.searchEventsMasters();
   }
 
