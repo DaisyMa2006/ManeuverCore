@@ -123,10 +123,10 @@ export class CreateEventMasterComponent implements OnInit {
   showModal(dataEditEvent?) {
     this.clearForm();
     if(!isNullOrUndefined(dataEditEvent)) {
-      this.modalEventsMaster.width = '800px';
-      this.modalEventsMaster.show();
+      this.modalEventsMaster.width = '800px';     
       this.dataEditEvent = dataEditEvent
       this.setDataToEdit(dataEditEvent);
+      this.modalEventsMaster.show();
     }else {
       this.modalEventsMaster.width = '800px';
       this.modalEventsMaster.show();
@@ -134,7 +134,9 @@ export class CreateEventMasterComponent implements OnInit {
   }
   setDataToEdit(dataEditEvent: any) {
     this.startDateCreateZone.setValue(moment(moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm')).toDate());
+    this.startDateEvent = moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm');
     this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
+    this.endDateEvent = moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')
     this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
     this.defaultStatus = dataEditEvent.statusTypeId;
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
