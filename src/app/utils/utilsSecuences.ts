@@ -109,7 +109,7 @@ export default class UtilsSecuences {
           }         
           const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
           const dateProgFin = moment((new Date(secuenceManeuver.endDate).getTime() - (minDelayed))).format('YYYY/MM/DD HH:mm:ss');
-          if(!isNullOrUndefined(canceledStates.find(statusName => statusName == flowmaneuver.actualStatusId) )&& (secuenceManeuver.flowStatusName !='Finalizada' && secuenceManeuver.flowStatusName !='Cancelada' && secuenceManeuver.flowStatusName !='Validada')) {
+          if(!isNullOrUndefined(canceledStates.find(statusName => statusName == flowmaneuver.actualStatus.value) )&& (secuenceManeuver.flowStatusName !='Finalizada' && secuenceManeuver.flowStatusName !='Cancelada' && secuenceManeuver.flowStatusName !='Validada')) {
             secuenceManeuver['classColor'] = 'maneuver-inconsistency';
           }else if ((secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) 
                 || (secuenceManeuver.flowStatusId === environment.inaction && (dateConsult >= dateProgFin))) {
