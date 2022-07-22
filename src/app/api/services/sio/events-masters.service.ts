@@ -35,6 +35,10 @@ import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
         return this.httpClient.post('masterEvent/delete', EventsToDelete)
     }
 
+    generateAutomaticMasterEvent(eventDate){
+        return this.httpClient.post('masterEvent/create-automatic', eventDate)
+    }
+
     validateEvents(EventsToDelete: Array<any>): Observable<any> {
         return this.httpClient.post('masterEvent/validateEvents', EventsToDelete)
     }
