@@ -260,6 +260,9 @@ export class EventsMastersComponent implements OnInit {
       case 'btnExcelExport':
         this.exportQueryToExcel();
         break;
+      case 'btnGenerate':
+        this.generateAutomaticMasterEvent();
+        break;
     }
   }
 
@@ -305,6 +308,22 @@ export class EventsMastersComponent implements OnInit {
   createOrEditEvent() {
     this.grid.clearSelection();
     this.searchEventsMasters();
+  }
+
+  generateAutomaticMasterEvent() {
+    this.loadingScreenService.startLoading();
+    this.eventsMastersService.generateAutomaticMasterEvent({'StartDate':moment(new Date(this.dateStartFilter)).format('YYYY-MM-DD 00:00:00'), 'EndDate':moment(new Date(this.dateEndFilter)).format('YYYY-MM-DD 23:59:59')}).subscribe(() => {
+      this.loadingScreenService.stopLoading();
+      this.sioAlertService.alert(this.questionNotification('success', '', 'Eventos maestros creados con éxito.', false))
+        .then(() => {
+          this.grid.clearSelection();
+          this.searchEventsMasters();
+        });
+    },
+    (error) => {
+      this.loadingScreenService.stopLoading();
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
   }
 
   deleteEvents() {
