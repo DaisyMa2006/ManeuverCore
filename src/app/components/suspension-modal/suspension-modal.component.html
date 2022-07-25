@@ -7,7 +7,7 @@
 <ng-template #content>
 <div class="dialogContent modal-docs">
     <div class="control-section">
-        <ejs-grid [dataSource]='data'  height=200 [allowPaging]="true" [pageSettings]="pageSettings" [editSettings]="editSettings" allowTextWrap="true" [allowSorting]="true" [sortSettings]="sortOptions">
+        <ejs-grid [dataSource]='data'  height=200 [allowPaging]="true" [pageSettings]="pageSettings" [editSettings]="editSettings" allowTextWrap="true" [allowSorting]="true" [sortSettings]="sortOptions" [allowSelection]='false'>
             <e-columns>
                 <e-column field='id' headerText='Id' [visible]="false"></e-column>
                 <e-column field='startDate' headerText='Fecha inicio' [filter]='filter' width='140'>
@@ -42,7 +42,7 @@
                         <ng-template #causeSuspensionEdit>
                             <div>
                                 <dropdownlist [data]="causeList" [text]="'Seleccione causa'"
-                                (valueChange)="changeCause($event)" [value]="'id'" [description]="'value'"
+                                (valueChange)="changeCause($event, data)" [value]="'id'" [description]="'value'"
                                 [defaultValue]="data.causeId" [enableClear]="false"></dropdownlist>
                             </div>
                         </ng-template>
@@ -62,7 +62,7 @@
                 </e-column>
                 <e-column  headerText='Acciones' width='90'>
                     <ng-template #template let-data>
-                        <div [ngClass]="{'disabled': !validated.CRUD_MODAL_SUSPENSIONES}">
+                        <div [ngClass]="{'disabled': !validated.EDITAR_MODAL_SUSPENSION}">
                             <span (click)="clickedEdit(data)"  class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition">                
                             </span>
                             <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
@@ -74,6 +74,19 @@
                         </div>
                     </ng-template>
                 </e-column>
+                <e-column headerText='' width='50'>
+                    <ng-template #template let-data>
+                        <div *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6' || !data.modeEdition); else loadDocument">
+                            <em class="sio-icon ico-documentacion mx-1 disabled" [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" title="Cargar documento"></em>
+                        </div>
+                        <ng-template #loadDocument>
+                            <div>
+                                <em (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1"style="cursor: pointer !important;" title="Cargar documento"  
+                                [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" ></em>
+                            </div>
+                        </ng-template>
+                    </ng-template>
+                </e-column>
             </e-columns>
         </ejs-grid>
     </div>
@@ -81,6 +94,8 @@
 </ng-template>
 <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar </button>
-    <button type="submit" [disabled]="!validated.CRUD_MODAL_SUSPENSIONES" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
+    <button type="submit" [disabled]="!validated.EDITAR_MODAL_SUSPENSION" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
 </ng-template>
 </ejs-dialog>
+<modal-bulk-upload-actions #modalBulkUploadActions (fileLoad)="receivedFileLoad($event)"></modal-bulk-upload-actions>
+

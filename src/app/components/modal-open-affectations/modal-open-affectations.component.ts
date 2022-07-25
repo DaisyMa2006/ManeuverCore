@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { GridComponent, RowSelectEventArgs, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
@@ -19,7 +19,7 @@ import Utils from '@utils/utils';
 })
 export class OpenAffectationsComponent implements OnInit {
     @Output() openAffectationEmit = new EventEmitter();
-
+    
     /*Define propiedades en modal */
     @ViewChild('modalOpenAffectations', { static: false }) public modalOpenAffectations: DialogComponent;
     public widthModalOpenAffectations = '80%';
@@ -43,6 +43,7 @@ export class OpenAffectationsComponent implements OnInit {
     isEnableAddButton: boolean = false;
     idSelectedAffectation: string;
     utils: any;
+    validated : any;
 
     constructor(private maneuversService: ManeuversService,
         private loadingScreenService: LoadingScreenService,

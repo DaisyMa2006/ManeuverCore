@@ -10,8 +10,6 @@ import { SioNotification } from 'src/app/shared/interface/notification.interface
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { GridComponent, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
-import { FiltersZoneModel } from '@models/filters-zone.model';
-import { CneZoneService } from '@services/sio/cne-zone.service';
 
 @Component({
   selector: 'unavailability-associated',

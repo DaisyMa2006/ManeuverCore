@@ -1,0 +1,32 @@
+<div class="control-section">
+    <ejs-dialog #modalManeuverInputMode
+        [width]='widthModalManeuverInputMode'
+        [animationSettings]='animationSettingsManeuverInputMode'
+        [showCloseIcon]='showCloseIconManeuverInputMode'
+        [position]='position'
+        [visible]='false'
+        [isModal]='true'
+        allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-3">
+                    <div class="col">
+                        <a class="configLink pointer mt-2" (click)="entryMode(true)">Automático</a>
+                    </div>
+                </div>
+                <div class="row m-3">
+                    <div class="col">
+                        <a class="configLink pointer mt-2" (click)="entryMode(false)">Manual</a>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
+            data-dismiss="modal">Cancelar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

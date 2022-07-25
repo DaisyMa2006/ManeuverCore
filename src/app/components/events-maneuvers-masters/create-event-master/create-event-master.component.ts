@@ -24,6 +24,7 @@ import { ActionService } from '@services/sio/action.service';
 import { MasterEventsAction } from '@models/event-master-actions.model';
 import { FiltersZoneModel } from '@models/filters-zone.model';
 import { CneZoneService } from '@services/sio/cne-zone.service';
+import { Guid } from 'guid-typescript';
 
 @Component({
   selector: 'create-event-master',
@@ -122,10 +123,10 @@ export class CreateEventMasterComponent implements OnInit {
   showModal(dataEditEvent?) {
     this.clearForm();
     if(!isNullOrUndefined(dataEditEvent)) {
-      this.modalEventsMaster.width = '800px';
-      this.modalEventsMaster.show();
+      this.modalEventsMaster.width = '800px';     
       this.dataEditEvent = dataEditEvent
       this.setDataToEdit(dataEditEvent);
+      this.modalEventsMaster.show();
     }else {
       this.modalEventsMaster.width = '800px';
       this.modalEventsMaster.show();
@@ -133,7 +134,9 @@ export class CreateEventMasterComponent implements OnInit {
   }
   setDataToEdit(dataEditEvent: any) {
     this.startDateCreateZone.setValue(moment(moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm')).toDate());
+    this.startDateEvent = moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm');
     this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
+    this.endDateEvent = moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')
     this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
     this.defaultStatus = dataEditEvent.statusTypeId;
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
@@ -576,7 +579,7 @@ export class CreateEventMasterComponent implements OnInit {
   mapElementsUnavailable(data) {    
     let actionsGrid = data.map(action => {        
       let currentAction : MasterEventsAction = new MasterEventsAction ();
-      currentAction.id = this.generateNewGuid();
+      currentAction.id = Guid.create().toString();
       currentAction.actionId = action.id;
       currentAction.actionTypeName= action.actionType.value;
       currentAction.causeOrigin = isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin;
@@ -591,7 +594,7 @@ export class CreateEventMasterComponent implements OnInit {
   mapElementsUnavailableFromEmit(toMap){
     toMap.forEach(action => {
       let currentAction : MasterEventsAction = new MasterEventsAction ();
-      currentAction.id = this.generateNewGuid();
+      currentAction.id = Guid.create().toString();
       currentAction.actionId = action.id;
       currentAction.actionTypeName= action.actionTypeName;
       currentAction.causeOrigin = action.detail;
@@ -600,11 +603,5 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.companyShortName =  action.elementCompanyShortName;
       this.actionsEvent.push(currentAction); 
     }); 
-  }
-
-  generateNewGuid(){
-    let u = Date.now().toString(16) + Math.random().toString(16) + '0'.repeat(16);
-    let guid = [u.substr(0,8), u.substr(8,4), '4000-8' + u.substr(13,3), u.substr(16,12)].join('-');
-    return guid;
   }
 }

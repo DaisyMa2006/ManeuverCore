@@ -14,7 +14,7 @@
         [ngClass]="[(!blockComponent || typePanel == 'typicalsFlows') || isEditing ? '' : 'disable-pointer', action.deleted ? 'deleted' : '', 
         (((isEditing || blockComponent || checkValidationTime) && ((validated.MANEUVER_EDITAR_ACCION) || (validated.MANEUVER_EDITAR_ACCION_AGENTE && isCreatedStatus && action.validationCompany && typePanel !='typicalsFlows')) || (typePanel =='typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) ? '' : 'disable-div')]">
         <combobox #transitions [data]="action.transitions" [text]="'Seleccione acción'" *ngIf="activateComboAction"
-            (closeEvent)='activateComboActions()' [defaultValue]="action.actionTypeId"
+            (closeEvent)='activateComboActions()' [defaultValue]="defaultValueAction"
             (valueChange)="valueChangeTransition($event)" [value]="'id'" [description]="'value'" [enableClear]="false">
         </combobox>
         <div *ngIf="!activateComboAction" class="divSpanElementActions">
@@ -42,7 +42,7 @@
     <div class="col-md-2-min" *ngIf="action.actionTypeId != verification_action" title="{{agentTooltip}}"
         [ngClass]="[action.deleted ? 'deleted' : '', (isCreatedStatus == true?'':((isEditing == true || blockComponent == true || checkValidationTime == true)?'':'disable-div')), agent ? '':'hidden-element']">
         <ejs-tooltip [content]="agentTooltip" [cssClass]="type" (beforeOpen)="openTooltip($event)">
-            <em id="agent" class="sio-icon ico-user" style="font-size: 20px;"></em>
+            <em [ngClass]="'sio-icon ico-user agent '+ action.agentClass" style="font-size: 20px;"></em>
             <span class="f-12">{{agent}}</span>
         </ejs-tooltip>
     </div>

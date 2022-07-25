@@ -53,19 +53,21 @@
             </e-column>
             <e-column field='actualStatusId' headerText='Estado' width='90'>
               <ng-template #template let-data>
-                <span [ngClass]="data.actualStatusId == 'Cancelada' || data.actualStatusId == 'Reprogramada' || data.actualStatusId == 'Ejec.Suspendida' ? 'colorFontModify' : ''">{{data.actualStatusId}}</span>
+                <span [ngClass]="data.actualStatusId == 'Cancelada' || data.actualStatusId == 'Reprogramada' || data.actualStatusId == 'Ejec.Suspendida' ? 'colorFontModify' : ''">{{data.actualStatus.value}}</span>
               </ng-template>
             </e-column>
             <e-column field='entryTypeId' headerText='Ingreso' width='90'></e-column>
             <e-column field='maintenanceOrigin' headerText='Origen' width='90'></e-column>
             <e-column field='consignmentImpact.dna' headerText='DNA' width='80' [visible]='false' textAlign='center'>
               <ng-template #template let-data>
-                <span  *ngIf="data.consignmentImpact.dna == null" class="ponter" (click)="changeConsignmentFlags(data, 1)">
-                  <em class="sio-icon ico-indice-generacion color-gray"></em>
-                </span>
-                <span  *ngIf="data.consignmentImpact.dna != null" class="ponter" (click)="changeConsignmentFlags(data, 1)">
-                    <em class="color-purple"  [ngClass]="data.consignmentImpact.dna ? 'sio-icon ico-ig-mayor-umbral' : 'sio-icon ico-ig-menor-umbral sio-icon-opacity'"></em>
-                </span>
+                <div [ngClass]="(validated?.EDITAR_BANDERA_DNA || (validated?.EDITAR_BANDERA_DNA_NO_CND && user['companies'].companiaID === data.element.companyId)) ? '' : 'disabled'">
+                  <span  *ngIf="data.consignmentImpact.dna == null" class="ponter" (click)="changeConsignmentFlags(data, 1)">
+                    <em class="sio-icon ico-indice-generacion color-gray"></em>
+                  </span>
+                  <span  *ngIf="data.consignmentImpact.dna != null" class="ponter" (click)="changeConsignmentFlags(data, 1)">
+                      <em class="color-purple"  [ngClass]="data.consignmentImpact.dna ? 'sio-icon ico-ig-mayor-umbral' : 'sio-icon ico-ig-menor-umbral sio-icon-opacity'"></em>
+                  </span>
+                </div>
             </ng-template>
             </e-column>
             <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' width='110' [visible]='false' textAlign='center'>
@@ -78,10 +80,12 @@
             </e-column>
             <e-column field='consignmentImpact.hasNPC' headerText='NPC' width='70'  [visible]='false' textAlign='center'>
               <ng-template #template let-data>
-                <span  class="ponter" (click)="changeConsignmentFlags(data, 3)">
-                    <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
-                        class="sio-icon ico-no-programada-en-consignacion"></em>
-                </span>
+                <div [ngClass]="(validated?.EDITAR_BANDERA_NPC ? '' : 'disabled')">
+                  <span  class="ponter" (click)="changeConsignmentFlags(data, 3)">
+                      <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
+                          class="sio-icon ico-no-programada-en-consignacion"></em>
+                  </span>
+                </div>
             </ng-template>
             </e-column>
           </e-columns>

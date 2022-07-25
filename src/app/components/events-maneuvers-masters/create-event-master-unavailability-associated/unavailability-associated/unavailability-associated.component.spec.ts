@@ -3,10 +3,12 @@ import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
+import { ActionsModel } from '@models/Actions.model';
 import { ActionService } from '@services/sio/action.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
+import { actionsToAvailable } from '@utils/mocks/actionsMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import { data } from 'jquery';
 import * as moment from 'moment';
@@ -18,6 +20,7 @@ describe('UnavailabilityAssociatedComponent', () => {
   let component: UnavailabilityAssociatedComponent;
   let fixture: ComponentFixture<UnavailabilityAssociatedComponent>;
   let sioAlertService: SioAlertService;
+  let actionService: ActionService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -44,6 +47,7 @@ describe('UnavailabilityAssociatedComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(UnavailabilityAssociatedComponent);
     sioAlertService = TestBed.get(SioAlertService);
+    actionService = TestBed.get(ActionService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -130,6 +134,18 @@ describe('UnavailabilityAssociatedComponent', () => {
     expect(component.messageError).toContain('La fecha final debe ser mayor a la inicial.');
   });
 
+  it('should test getActionsByDates method', () => {
+    spyOn(actionService, 'filterActions').and.returnValue(Promise.resolve(JSON.parse(JSON.stringify(actionsToAvailable))));
+    component.getActionsByDates({});
+    expect(actionService.filterActions).toHaveBeenCalled();
+  });
+
+  it('should test service', () => {
+    spyOn(actionService, 'filterActions').and.returnValue(Promise.reject({status: 400}));
+    component.getActionsByDates({});
+    expect(actionService.filterActions).toHaveBeenCalled();
+  });
+
   it('should change starDate when event > endDateFilter', () => {
     component.startDateFilter = '06/30/2021 00:00';
     const childComponent = jasmine.createSpyObj('dateRealStart', ['setValue']);
@@ -178,6 +194,22 @@ describe('UnavailabilityAssociatedComponent', () => {
   it('should add unavailable action', () => {
     spyOn(component.addActionUnavailable, 'emit');
     component.modalAddUnavailability = jasmine.createSpyObj('modalAddUnavailability', ['hide', 'show']);
+    component.availableActionsByElement = [{idUnavailableAction: '1'}];
+    component.dataGridAction = {id: '1'}
+    component.mapToActionModel = () => { return {
+      id: '',
+      startDate: '',
+      endDate: '',
+      elementName: '',
+      elementId: '',
+      elementTypeId: '',
+      detail: '',
+      statusValue: '',
+      statusId: '',
+      actionTypeName: '',
+      elementCompanyShortName : '',
+      occurrenceTime : '',
+    }}
     component.addAction();
     expect(component.addActionUnavailable.emit).toHaveBeenCalled();
   });  
@@ -186,6 +218,12 @@ describe('UnavailabilityAssociatedComponent', () => {
     spyOn(sioAlertService, 'notifications');    
     component.userMessages('error', 'mensaje de error para pruebas');
     expect(component).toBeTruthy();
-  });  
+  });
+  
+  it('should test setAllCneElements method', () => {
+    component.allCneZones = [{elements: [{elementId: '1', statusTypeId: '1', startDate: new Date(), endDate: new Date()}]}]
+    component.setAllCneElements();
+    expect(component.allCneElements.length).toBeGreaterThan(0);
+  });
 });
 

@@ -9,6 +9,7 @@ import { EmptyRouteComponent } from './empty-route/empty-route.component';
 import { ManeuversEditComponent } from '@modules/container/maneuvers-edit/maneuvers-edit.component';
 import { EventsPanelComponent } from './modules/events-panel/events-panel.component';
 import { SioManeuRoutes } from './const/routes.const';
+import { WindowNewEvent } from '@components/events-maneuvers-masters/window-new-event/window-new-event.component';
 
 const mf = "maniobras/";
 
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: mf + SioManeuRoutes.tableroControl.url, component: ManeuversComponent },
   { path: mf + SioManeuRoutes.tableroControl.url + '/:consigmentId', component: ManeuversComponent },
   { path: mf + SioManeuRoutes.eventos.url, component: EventsPanelComponent },
+  { path: mf + SioManeuRoutes.eventos.url + '/evento-no-programado/:id', component: WindowNewEvent },
 
   { path: mf + ':panel/:id', component: ManeuversEditComponent },
   { path: mf + ':panel/:id/:flow/:consignmentGroup/:actualStatus/:dateFilter', component: ManeuversEditComponent },

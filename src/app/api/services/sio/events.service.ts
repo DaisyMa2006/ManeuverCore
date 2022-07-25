@@ -1,5 +1,7 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Http,Response} from '@angular/http';
+import { Observable } from 'rxjs';
 
 //Models
 import { EventsModel } from '../../../model/events.model'
@@ -9,7 +11,7 @@ import { EventsModel } from '../../../model/events.model'
 })
 export class EventsService {
 
-  constructor(private http: Http) { } 
+  constructor(private http: Http,private httpClient: HttpClient) { } 
 
   getLastEvents(idEvent): Promise<any>{
     return this.http
@@ -57,6 +59,10 @@ export class EventsService {
     .toPromise()
     .then(this.extractDataResponse)
     .catch(this.handleError);
+  }
+
+  getEventsByFilters(filters): Observable<any> {
+    return this.httpClient.post('event/getEventsByFilters', filters);
   }
 
     /**

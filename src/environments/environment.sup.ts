@@ -4,6 +4,7 @@ export const environment = {
   base_host: 'https://appb-sio-maneuver-core-sop-01.azurewebsites.net/',
   base_host_RecelePI: 'https://appb-sio-maneuver-recele-sop-01.azurewebsites.net/', 
   base_hostweb: 'https://appf-sio-root-sop-01.azurewebsites.net/',
+  url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
@@ -157,6 +158,12 @@ export const environment = {
         description: "Verificación"
       }
     ],
+    actionShot: {
+      id: "87e90e50-a912-4e3d-967d-001b3cf5f9fe",
+      typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+      value: "Disparo",
+      description: "Disparo"
+    },
     matrixTypeActions: [{
       name: 'Acciones Cambio Estado',
       shortName: 'Estado',
@@ -623,6 +630,7 @@ export const environment = {
   actionOriginPanelIdVoltageControl: '61729763-ae41-480c-8573-fd3bec3e05cc',
   actionOriginPanelIdHistorical: '87c93011-6247-4a16-862f-4f8fd4cad547',
   actionOriginPanelIdTypicals: '00df3b6d-6779-46f5-a781-e92149ed7568',
+  actionOriginPanelIdGeneration: 'e23cc7d8-89e7-48d4-6da1-08d91f0e6f83',
 
   permissions: {
     "CARGAR_IMPACTO_OPERATIVO": "CARGAR IMPACTO OPERATIVO",
@@ -749,7 +757,14 @@ export const environment = {
     "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO",
     "USUARIO_CND": "USUARIO CND",
     "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION",
-    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES"
+    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES",
+    "EDITAR_BANDERA_DNA" : "EDITAR BANDERA DNA",
+    "EDITAR_BANDERA_DNA_NO_CND" : "EDITAR BANDERA DNA NO CND",
+    "AGREGAR_APERTURAS_CONTINUAS" : "AGREGAR APERTURAS CONTINUAS",
+    "EDITAR_MODAL_SUSPENSION" : "EDITAR MODAL SUSPENSION",
+    "VER_MODAL_SUSPENSION" : "VER MODAL SUSPENSION",
+    "VER_MODAL_SUSPENSION_AGENTE_XM" : "VER MODAL SUSPENSION AGENTE XM",
+    "EDITAR_BANDERA_NPC" : "EDITAR BANDERA NPC"
   },
   colors:{
     confirmationColor: '#440099',
