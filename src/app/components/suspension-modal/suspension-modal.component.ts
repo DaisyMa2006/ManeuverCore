@@ -15,6 +15,8 @@ import { Guid } from 'guid-typescript';
 import { ElementsService } from '@services/sio/elements.service';
 import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
 import { SioUploadService } from '@components/sio-upload-files/sio-upload.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 
 @Component({
   selector: 'suspension-modal',
@@ -67,7 +69,9 @@ export class SuspensionModalComponent implements OnInit {
               private typeValuesService: TypeValuesService,
               private sioUploadService:SioUploadService,
               private loadingScreenService: LoadingScreenService,
-              private readonly sioAlertService: SioAlertService) {
+              private readonly sioAlertService: SioAlertService,
+              private typeValuesControllerService: TypeValuesControllerService,
+              private elementControllerService: ElementControllerService,) {
                 this.sioAlert = new sioAlertMessage(sioAlertService);
                }
 
@@ -77,13 +81,20 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   serviceInit(){
-    this.elementsService.getAllElements().then(
-      (data) => { this.allElements = data; }).catch((errorElements =>{
+    this.elementControllerService.index()
+      .then((elements) => {
+        this.allElements = elements[0]; 
+      })
+      .catch((errorElements) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorElements));
-    }));
-    this.typeValuesService.getbytype(environment.type_values.causeChangeSuspension).then(
-    (data => { this.causeList = this.causesSuspension = data; }))
-    .catch((error) => { this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)); });
+      });
+
+    try {
+      let data = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeChangeSuspension);
+      this.causeList = this.causesSuspension = data;
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   configGrid(): void{

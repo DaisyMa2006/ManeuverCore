@@ -152,6 +152,7 @@ import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-
 import { ModalNotificationValidatedComponent } from './components/events-maneuvers-masters/modal-notification-validated/modal-notification-validated.component';
 import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
 import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
+import { TypeValuesControllerService } from './db/controller/typevalues.controller.service';
 
 @NgModule({
   declarations: [
@@ -322,7 +323,8 @@ import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload
     TypicalFlowService,
     SessionStorageService,
     FlowSelectableElementService,
-    RouteService
+    RouteService,
+    TypeValuesControllerService
   ],
   bootstrap: [AppComponent],
 })

@@ -4,7 +4,6 @@ import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { TypicalFlowElementModel } from 'src/app/model/typicalflow-element.model';
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups';
 // Services
-import { TypeValuesService } from '../../../api/services/sio/type-values.service';
 import { TypicalFlowService } from '../../../api/services/sio/typical-flow.service';
 import { isNullOrUndefined } from 'util';
 import { TypicalFlowsModel } from 'src/app/model/TypicalFlows.model';
@@ -13,6 +12,7 @@ import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 @Component({
   selector: 'app-typical-flow',
   templateUrl: './typical-flows.component.html',
@@ -47,24 +47,23 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   @ViewChild("tooltip") public tooltip: TooltipComponent;
   validated: any[];
 
-  constructor(private typeValuesService: TypeValuesService,
+  constructor(
     public typicalFlowService: TypicalFlowService,
     private sioAlertService: SioAlertService,
     private auth: AuthenticationService,
-    private router: Router
+    private router: Router,
+    private typeValuesControllerService: TypeValuesControllerService,
   ) { }
 
   ngOnInit() {
     //filter settings grid elements
     this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
     // Get Master of Types Typical Flows
-    this.typeValuesService.getbytype('Tipos de Maniobras típicas').
-      then((data) => {
-        this.typicalFlowTypes = data;
-      })
-      .catch((error) => {
-        this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try {
+      this.typicalFlowTypes = this.typeValuesControllerService.typeValuesFilter('Tipos de Maniobras típicas');
+    } catch (error) {
+      this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
     this.validated = this.auth.objectPermissions();
   }
 
