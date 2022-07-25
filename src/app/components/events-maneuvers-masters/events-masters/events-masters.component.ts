@@ -20,6 +20,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 import * as XLSX from 'xlsx';
 import Utils from '@utils/utils';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 @Component({
   selector: 'events-masters',
@@ -74,7 +75,8 @@ export class EventsMastersComponent implements OnInit {
     private sioAlertService: SioAlertService,
     private auth: AuthenticationService,
     private eventsMastersService: EventsMastersService,
-    private loadingScreenService: LoadingScreenService) { 
+    private loadingScreenService: LoadingScreenService,
+    private typeValuesControllerService: TypeValuesControllerService,) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.utils = new Utils;
   }
@@ -145,28 +147,30 @@ export class EventsMastersComponent implements OnInit {
   }
 
   getClassificationList() {
-    this.typeValuesService.getbytype(environment.type_values.classificationEvent)
-      .then((classificationList) => {
-        this.classifications = classificationList.filter(itemClassification => itemClassification.id != environment.excludedClassificationForMaster);
+    try {
+      let classificationList = this.typeValuesControllerService.typeValuesFilter(environment.type_values.classificationEvent);
+      this.classifications = classificationList.filter(itemClassification => itemClassification.id != environment.excludedClassificationForMaster);
         let classificationListSplit = this.classifications.map(classification => {
           let valueClassification = classification.value.split(" - ");
           let classificationObj ={id: classification.id, description: valueClassification[0]};
           return classificationObj;
         });
         this.classificationList = this.Orderalphabetically(classificationListSplit, 'description');
-      })
-      .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   getCauses() {
-    this.typeValuesService.getbytype(environment.type_values.causesEventMasters)
-      .then((causes) => {
-        this.causes = causes.map(cause => {
-          let causeMap = {id: cause.id, value: cause.value};
-          return causeMap;
-        });
-      })
-      .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+    try {
+      let causes = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causesEventMasters);
+      this.causes = causes.map(cause => {
+        let causeMap = {id: cause.id, value: cause.value};
+        return causeMap;
+      });
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   Orderalphabetically(array: Array<any>, parameter) {
