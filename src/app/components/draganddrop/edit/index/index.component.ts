@@ -31,7 +31,6 @@ import { LoadingScreenService } from '../../../../api/services/sio/loading-scree
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { ElementModel } from '../../../../model/element.model'
-import { ElementsService } from 'src/app/api/services/sio/elements.service';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { DatePipe } from '@angular/common';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
@@ -57,6 +56,7 @@ import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import { FiltersZoneModel } from 'src/app/model/filters-zone.model';
 import { ElementsComponent } from '@components/elements/elements.component';
 import { ModalValidateActionComponent } from '@components/modal-validate-action/modal-validate-action.component';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 declare var require: any;
 var $ = require('jquery');
@@ -227,7 +227,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private maneuverService: ManeuversService,
     private elementControllerService: ElementControllerService,
     private matrixControllerService: MatrixControllerService,
-    private elementsService: ElementsService,
     private localStorageService: LocalStorageService,
     private elementActionTypeControllerService: ElementActionTypeControllerService,
     private signalRService: SignalRService,
@@ -241,7 +240,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private typicalFlowService: TypicalFlowService,
     private auth: AuthenticationService,
     private cneZoneService: CneZoneService,
-    private indexedDbServiceEvent: IndexedDbServiceEvent,) {
+    private indexedDbServiceEvent: IndexedDbServiceEvent,
+    private typeValuesControllerService: TypeValuesControllerService,) {
     this.createTypicalFlowsUtil = new CreateTypicalFlowsUtil(elementControllerService);
     this.utils = new Utils();
     this.additionalFiledsUtils = new additionalFieldsUtils;
@@ -270,19 +270,18 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.multiSortableUtils.load();
     this.loadingScreenService.startLoading();
 
-    this.typeValuesService.getbytype(environment.type_values.statusAction).then((data => {
-      this.statusTypeValues = data;
-    }))
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    this.typeValuesService.getbytype(environment.type_values.statusAction)
-      .then((data) => {
-        this.statusAction = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try {
+      this.statusTypeValues = this.typeValuesControllerService.typeValuesFilter(environment.type_values.statusAction);  
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
+
+    try {
+      this.statusAction = this.typeValuesControllerService.typeValuesFilter(environment.type_values.statusAction);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
+    
     this.elementActionTypeService.getElementActionType()
       .then((data) => {
         this.allTransitions = data;
@@ -290,13 +289,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    this.typeValuesService.getbytype(environment.type_values.originType).then((data) => {
-      this.panels = data;
-    })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    });
+
+    try {
+      this.panels = this.typeValuesControllerService.typeValuesFilter(environment.type_values.originType);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
 
     this.actionsServiceEvent.onchangeValidateTransitions.subscribe({
       next: (data: any) => {
@@ -329,22 +328,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getElementsType() {
-    this.typeValuesService.getbytype(environment.type_values.elementsType).then(data => {
-      this.elementsType = data;
-    })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try {
+      this.elementsType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.elementsType);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   getDetailedCauses() {
-    this.typeValuesService.getbytype(environment.type_values.detailedCauses)
-      .then(data => {
-        this.detailedCauses = data.filter(item => !item.disabled);
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try {
+      let data = this.typeValuesControllerService.typeValuesFilter(environment.type_values.detailedCauses);
+      this.detailedCauses = data.filter(item => !item.disabled);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   validationTransitionAllActions() {   
@@ -1785,7 +1782,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (isNullOrUndefined(this.allElements)) {
       this.elementControllerService.index()
         .then((data) => {
-          if (!isNullOrUndefined(data) && data.length > 0) {
+          if (!isNullOrUndefined(data[0]) && data[0].length > 0) {
             data[0].forEach(function (element) {
               if (element.substation == null) {
                 element.substation = { name: '' };

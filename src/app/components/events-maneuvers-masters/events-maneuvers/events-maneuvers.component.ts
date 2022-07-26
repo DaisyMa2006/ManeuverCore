@@ -43,6 +43,7 @@ import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetim
 import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
 import { isUndefined } from 'lodash';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -167,7 +168,6 @@ export class EventsManeuversComponent implements OnInit {
   }
   @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
   //Propiedades del modal de notificación
-  @ViewChild('modalNotification')
   @ViewChild('createEvent') $createEventModal: CreateEventModalComponent;
   public modalNotification: DialogComponent;
   public isModal: boolean = true;
@@ -206,6 +206,7 @@ export class EventsManeuversComponent implements OnInit {
     private actionsTemporaryService: ActionsTemporaryService,
     private elementControllerService: ElementControllerService,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
+    private typeValuesControllerService: TypeValuesControllerService,
     private eventManerversControllerService: EventsService,
     private auth: AuthenticationService,
     private datePipe: DatePipe,
@@ -226,25 +227,22 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                    { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
-                    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
-                    { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
-    this.typeValuesService.getbytype(environment.type_values.causeType).
-      then((data) => {
-        this.causeType = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        this.loadingScreenService.stopLoading();
-      });
-    this.typeValuesService.getbytype(environment.type_values.eventType).
-      then((data) => {
-        this.eventType = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        this.loadingScreenService.stopLoading();
-      });
+    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
+
+    try {
+      this.causeType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeType);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      this.loadingScreenService.stopLoading();
+    }
+
+    try {
+      this.eventType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.eventType);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      this.loadingScreenService.stopLoading();
+    }
+
     this.maneuversService.gettypes(environment.type_values.stateNow)
       .then((data) => {
         this.stateNow = data;
@@ -289,11 +287,12 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   loadClassificationEvent() {
-    this.typeValuesService.getbytype(environment.type_values.classificationEvent)
-      .then(res => {
-        this.classificationList = res
-      })
-      .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)))
+    try {
+      this.classificationList = this.typeValuesControllerService.typeValuesFilter(environment.type_values.classificationEvent);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
+
   }
 
   loadDetailedCauses() {
