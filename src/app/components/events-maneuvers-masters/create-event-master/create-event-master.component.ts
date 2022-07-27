@@ -17,14 +17,14 @@ import { MasterEventAditionalInfoModel } from 'src/app/model/events-masters-addi
 import { MarketService } from '@services/sio/market.service';
 import { CreateEventMasterEnsRegistryModalComponent } from '../create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
 import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
-import { TypeValuesService } from '@services/sio/type-values.service';
 import { UnavailabilityAssociatedComponent } from '../create-event-master-unavailability-associated/unavailability-associated/unavailability-associated.component';
-import { ElementsService } from '@services/sio/elements.service';
 import { ActionService } from '@services/sio/action.service';
 import { MasterEventsAction } from '@models/event-master-actions.model';
 import { FiltersZoneModel } from '@models/filters-zone.model';
 import { CneZoneService } from '@services/sio/cne-zone.service';
 import { Guid } from 'guid-typescript';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 
 @Component({
   selector: 'create-event-master',
@@ -102,10 +102,10 @@ export class CreateEventMasterComponent implements OnInit {
     private loadingScreenService: LoadingScreenService,
     private sioAlertService: SioAlertService,
     private marketService: MarketService,
-    private typeValuesService: TypeValuesService,
-    private elementsService: ElementsService,
+    private elementControllerService: ElementControllerService,
     private actionService: ActionService,
-    private cneZoneService: CneZoneService) { 
+    private cneZoneService: CneZoneService,
+    private typeValuesControllerService: TypeValuesControllerService,) { 
       this.sioAlert = new sioAlertMessage(sioAlertService)
     }
 
@@ -123,10 +123,10 @@ export class CreateEventMasterComponent implements OnInit {
   showModal(dataEditEvent?) {
     this.clearForm();
     if(!isNullOrUndefined(dataEditEvent)) {
-      this.modalEventsMaster.width = '800px';
-      this.modalEventsMaster.show();
+      this.modalEventsMaster.width = '800px';     
       this.dataEditEvent = dataEditEvent
       this.setDataToEdit(dataEditEvent);
+      this.modalEventsMaster.show();
     }else {
       this.modalEventsMaster.width = '800px';
       this.modalEventsMaster.show();
@@ -134,7 +134,9 @@ export class CreateEventMasterComponent implements OnInit {
   }
   setDataToEdit(dataEditEvent: any) {
     this.startDateCreateZone.setValue(moment(moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm')).toDate());
+    this.startDateEvent = moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm');
     this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
+    this.endDateEvent = moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')
     this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
     this.defaultStatus = dataEditEvent.statusTypeId;
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
@@ -468,20 +470,21 @@ export class CreateEventMasterComponent implements OnInit {
   }  
 
   getTypeEnsList(){
-    this.typeValuesService.getbytype(environment.type_values.ensTypes)
-      .then((data) =>{
-        this.typeList = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try {
+      this.typeList = this.typeValuesControllerService.typeValuesFilter(environment.type_values.ensTypes);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   setElements() {
-    this.elementsService.getAllElements()
-      .then((data) => {        
-        this.allElements = data;
-      });
+    this.elementControllerService.index()
+    .then((elements) => {
+      this.allElements = elements[0]; 
+    }).catch((error) => {
+      console.log(error);
+      
+    });
   }
 
   addOrEditENSRegistryEvent(event){

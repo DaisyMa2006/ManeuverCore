@@ -76,7 +76,7 @@
                 </e-column>
                 <e-column headerText='' width='50'>
                     <ng-template #template let-data>
-                        <div *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6'); else loadDocument">
+                        <div *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6' || !data.modeEdition); else loadDocument">
                             <em class="sio-icon ico-documentacion mx-1 disabled" [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" title="Cargar documento"></em>
                         </div>
                         <ng-template #loadDocument>

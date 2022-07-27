@@ -4,6 +4,7 @@ export const environment = {
   base_host: 'https://appb-sio-maneuver-core-gc-01.azurewebsites.net/',
   base_host_RecelePI: 'https://appb-sio-maneuver-recele-gc-01.azurewebsites.net/', 
   base_hostweb: 'https://appf-sio-root-gc-01.azurewebsites.net/',
+  url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',

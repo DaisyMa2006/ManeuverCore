@@ -1,6 +1,8 @@
-import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
+import { environment } from '@environments/environment';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
-import { isNullOrUndefined } from '@syncfusion/ej2-base';
+import { getUniqueID, isNullOrUndefined, L10n } from '@syncfusion/ej2-base';
 
 @Component({
   selector: 'modal-bulk-upload-actions',
@@ -9,29 +11,43 @@ import { isNullOrUndefined } from '@syncfusion/ej2-base';
 })
 
 export class ModalBulkUploadActionsComponent implements OnInit {
-
+  @ViewChild('uploadFile', { static: false }) public loadFile: SioUploadFilesComponent;
+  configUpload = {
+    allowedExtensions: '.pdf,.docx,.doc',
+    maxFileSize: 20971520, // 20MB,
+    maximumFilesCount: 1,
+    saveUrl: `${environment.base_host}api/files/SaveFilesOperations`,
+    removeUrl: `${environment.base_host}api/files/DeleteFilesOperations`,
+    autoUpload: true,
+    multiple: 'false'
+  };
+  @Input() filesLoaded = [];
   /*Define propiedades en modal */
   @ViewChild('modalbulkUpdloadActions', { static: false }) public modalbulkUpdloadActions: DialogComponent;
   public widthModalbulkUpdloadActions = '40%';
   public animationSettingsOpenAffectations = { effect: 'None' };
   public position: object = { X: 'center', Y: 'center' };
   public titleModal = 'Soporte Riesgo de Vida Humana';
-  @ViewChild('file') file: ElementRef;
   public fileName: string;
   public messageError: string = '';
   fileLoadData: any;
   data: any;
-  urlDownLoadFile = 'https://mvmxmsiostoragedev.blob.core.windows.net/siofilesdev/2903_Plantilla%20mantenimientos%20-%20Prueba.xlsx'
+  urlDownLoadFile: any;
+  uploadedFilesSuccess: any;
+  fileNameReceive: boolean;
+  deleteFile: string = null;
   constructor() { }
   @Output() fileLoad = new EventEmitter();
-  ngOnInit() {       
-    
+
+  ngOnInit() {   
   }
 
   showModal(data){
     this.data = data;
     if(!isNullOrUndefined(data.fileName)){
+      this.fileNameReceive = true;
       this.fileName = data.fileName;
+      this.urlDownLoadFile = environment.url_file_donwload + data.fileName;
     }else{
       this.clearModal();
     }
@@ -39,43 +55,35 @@ export class ModalBulkUploadActionsComponent implements OnInit {
   }  
 
   clearModal(){
-    this.onFileRemove();
+    this.fileNameReceive = false;
     this.messageError = '';
     this.fileName = '';
+    this.fileLoadData = null;
+    this.loadFile.clearAll();
   }
 
-    /**
-   * Evento para eliminar archivo cargado
-   * @param args
-   */
-     onFileRemove(): void {
-      this.file.nativeElement.value = "";
-    }
-
-  unSelectFile(){
-    this.fileLoadData = null;
+ /**
+ * Evento para eliminar archivo cargado
+ * @param args
+ */
+  onFileRemove(): void {
+    this.deleteFile = this.fileName;
     this.clearModal();
   }
 
   loadSelectFile(){
-    this.fileLoad.emit({dataId: this.data.id,file: this.fileLoadData});
+    this.fileLoad.emit({dataId: this.data.id,file: this.fileLoadData, deleteFile: this.deleteFile});
+    this.loadFile.clearAll();
     this.modalbulkUpdloadActions.hide();
   }
 
-  onSuccess(args: any) {
-    if (args.length > 0) {
-      if(args[0].type != 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' && args[0].type != 'application/pdf'){
-        this.messageError = 'El formato del archivo seleccionado no es válido';
-        return;
-      }
-      else
-        this.messageError = '';
-
-      this.fileLoadData = args;
-      this.fileName = args[0].name;
-    }else{
-      this.unSelectFile();
-    }
+  eventUploadFiles(file) {
+    if (isNullOrUndefined(file)) {
+      this.clearModal();
+      return;
+    } 
+    this.fileLoadData = file;
+    this.fileName = file.name;
   }
   
 }

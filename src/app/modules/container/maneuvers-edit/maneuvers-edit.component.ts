@@ -42,6 +42,7 @@ import CreateTypicalFlowsUtil from 'src/app/utils/template/createTypicalFlow';
 import { ModalValidateActionComponent } from 'src/app/components/modal-validate-action/modal-validate-action.component';
 import { ConsignmentSummaryComponent } from 'src/app/components/draganddrop/consignment-summary/consignment-summary.component';
 import * as moment from 'moment';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -176,6 +177,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     private readonly sioAlertService: SioAlertService,
     private typicalFlowService: TypicalFlowService,
     private typeValuesService: TypeValuesService,
+    private typeValuesControllerService: TypeValuesControllerService,
   ) {
     this.utils = new Utils();
     this.utilities = new Utilities();
@@ -203,12 +205,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   getSystems() {
-    this.typeValuesService.getbytype(environment.type_values.system).then(data => {
-      this.systems = data;
-    })
-      .catch((error) => {
-        this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try {
+      this.systems = this.typeValuesControllerService.typeValuesFilter(environment.type_values.system);
+    } catch (error) {
+      this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   getMatrixActionCause() {
@@ -917,6 +918,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             .then(() => {
               this.flow.actions = this.createNewActions(this.flow.actions);
               if (!isNullOrUndefined(this.elementsForPersistInDB) && this.elementsForPersistInDB.length > 0) {
+                this.clearElementsForPersistInDB();
                 let elementsMap = this.elementsForPersistInDB.map((elementId) => { return { 'flowId': this.flow.id, 'elementId': elementId } });
                 this.flowSelectableElementService.createElementsForFlow(elementsMap)
                   .then((data) => {
@@ -991,6 +993,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       .catch((error) => {
         this.loadingScreenService.stopLoading();
       });
+  }
+  clearElementsForPersistInDB() {
+    for (let index = 0; index < this.flow.actions.length; index++) {
+      let indexActionElement = this.elementsForPersistInDB.findIndex(e => e == this.flow.actions[index].elementId);
+      if(indexActionElement != -1)
+        this.elementsForPersistInDB.splice(indexActionElement,1);
+    }
   }
 
   validateAction(event){

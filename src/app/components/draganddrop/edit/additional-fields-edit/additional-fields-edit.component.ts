@@ -307,7 +307,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
           promises.push(
             this.typeValuesService.getbytype(item.domainType.name)
               .then((fields) => {
-
                 fields = fields.filter(itemFields => !itemFields.disabled);
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
                 fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action)

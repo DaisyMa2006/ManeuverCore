@@ -20,6 +20,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 import * as XLSX from 'xlsx';
 import Utils from '@utils/utils';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 @Component({
   selector: 'events-masters',
@@ -74,7 +75,8 @@ export class EventsMastersComponent implements OnInit {
     private sioAlertService: SioAlertService,
     private auth: AuthenticationService,
     private eventsMastersService: EventsMastersService,
-    private loadingScreenService: LoadingScreenService) { 
+    private loadingScreenService: LoadingScreenService,
+    private typeValuesControllerService: TypeValuesControllerService,) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.utils = new Utils;
   }
@@ -145,28 +147,30 @@ export class EventsMastersComponent implements OnInit {
   }
 
   getClassificationList() {
-    this.typeValuesService.getbytype(environment.type_values.classificationEvent)
-      .then((classificationList) => {
-        this.classifications = classificationList.filter(itemClassification => itemClassification.id != environment.excludedClassificationForMaster);
+    try {
+      let classificationList = this.typeValuesControllerService.typeValuesFilter(environment.type_values.classificationEvent);
+      this.classifications = classificationList.filter(itemClassification => itemClassification.id != environment.excludedClassificationForMaster);
         let classificationListSplit = this.classifications.map(classification => {
           let valueClassification = classification.value.split(" - ");
           let classificationObj ={id: classification.id, description: valueClassification[0]};
           return classificationObj;
         });
         this.classificationList = this.Orderalphabetically(classificationListSplit, 'description');
-      })
-      .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   getCauses() {
-    this.typeValuesService.getbytype(environment.type_values.causesEventMasters)
-      .then((causes) => {
-        this.causes = causes.map(cause => {
-          let causeMap = {id: cause.id, value: cause.value};
-          return causeMap;
-        });
-      })
-      .catch(error => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+    try {
+      let causes = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causesEventMasters);
+      this.causes = causes.map(cause => {
+        let causeMap = {id: cause.id, value: cause.value};
+        return causeMap;
+      });
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   Orderalphabetically(array: Array<any>, parameter) {
@@ -260,6 +264,9 @@ export class EventsMastersComponent implements OnInit {
       case 'btnExcelExport':
         this.exportQueryToExcel();
         break;
+      case 'btnGenerate':
+        this.generateAutomaticMasterEvent();
+        break;
     }
   }
 
@@ -303,7 +310,24 @@ export class EventsMastersComponent implements OnInit {
   }
 
   createOrEditEvent() {
+    this.grid.clearSelection();
     this.searchEventsMasters();
+  }
+
+  generateAutomaticMasterEvent() {
+    this.loadingScreenService.startLoading();
+    this.eventsMastersService.generateAutomaticMasterEvent({'StartDate':moment(new Date(this.dateStartFilter)).format('YYYY-MM-DD 00:00:00'), 'EndDate':moment(new Date(this.dateEndFilter)).format('YYYY-MM-DD 23:59:59')}).subscribe(() => {
+      this.loadingScreenService.stopLoading();
+      this.sioAlertService.alert(this.questionNotification('success', '', 'Eventos maestros creados con éxito.', false))
+        .then(() => {
+          this.grid.clearSelection();
+          this.searchEventsMasters();
+        });
+    },
+    (error) => {
+      this.loadingScreenService.stopLoading();
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
   }
 
   deleteEvents() {

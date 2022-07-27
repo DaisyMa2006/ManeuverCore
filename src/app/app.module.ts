@@ -151,6 +151,8 @@ import { ManeuverInputModeComponent } from './components/events-maneuvers-master
 import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-masters/create-maneuver-automatic/create-maneuver-automatic.component';
 import { ModalNotificationValidatedComponent } from './components/events-maneuvers-masters/modal-notification-validated/modal-notification-validated.component';
 import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
+import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
+import { TypeValuesControllerService } from './db/controller/typevalues.controller.service';
 
 @NgModule({
   declarations: [
@@ -163,6 +165,7 @@ import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-a
     EmptyRouteComponent,
     ConsignmentReportComponent,
     ModalBulkUploadActionsComponent,
+    SioUploadFilesComponent,
     // pipes
     BreadCrumbPipe,
     ConvertDatePipe,
@@ -320,7 +323,8 @@ import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-a
     TypicalFlowService,
     SessionStorageService,
     FlowSelectableElementService,
-    RouteService
+    RouteService,
+    TypeValuesControllerService
   ],
   bootstrap: [AppComponent],
 })
