@@ -96,7 +96,9 @@ export default class UtilsSecuences {
     const timeDay = timeServer.substring(11, 19);
     let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
     const dateConsult = moment((dateCurrent + ' ' + timeDay).toString()).format('YYYY/MM/DD HH:mm:ss');
-    const canceledStates = ["Cancelada","Reprogramada","Ejecucion_Suspendida"]
+    const canceledStates = ["Cancelada","Reprogramada","Ejecucion_Suspendida"];
+    let inconsistencyGroups = this.setInconsistencyGroups(data,canceledStates);
+
     data.forEach(flowmaneuver => {
       flowmaneuver.param = '';
       flowmaneuver.receleError = false;
@@ -109,7 +111,9 @@ export default class UtilsSecuences {
           }         
           const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
           const dateProgFin = moment((new Date(secuenceManeuver.endDate).getTime() - (minDelayed))).format('YYYY/MM/DD HH:mm:ss');
-          if(!isNullOrUndefined(canceledStates.find(statusName => statusName == flowmaneuver.actualStatusId) )&& (secuenceManeuver.flowStatusName !='Finalizada' && secuenceManeuver.flowStatusName !='Cancelada' && secuenceManeuver.flowStatusName !='Validada')) {
+          if(!isNullOrUndefined((canceledStates.find(statusName => statusName == flowmaneuver.actualStatus.value) ) ||
+           (inconsistencyGroups.find(group=>group.flowConsignmentGroup.groupNumber == flowmaneuver.flowConsignmentGroup.groupNumber)))
+          && (secuenceManeuver.flowStatusName !='Finalizada' && secuenceManeuver.flowStatusName !='Cancelada' && secuenceManeuver.flowStatusName !='Validada')) {
             secuenceManeuver['classColor'] = 'maneuver-inconsistency';
           }else if ((secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) 
                 || (secuenceManeuver.flowStatusId === environment.inaction && (dateConsult >= dateProgFin))) {
@@ -129,7 +133,19 @@ export default class UtilsSecuences {
       }
       this.listSecuences(data);
     });
+
   }
+
+  setInconsistencyGroups(consigments,canceledStates){
+    const inconsistencyConsigments = consigments.filter(itemconsigment=> canceledStates.some(statusName => statusName == itemconsigment.actualStatus.value));
+    let inconsistencyGroups = [];
+    if(inconsistencyConsigments.length > 0)
+    {
+      inconsistencyGroups = inconsistencyConsigments.filter(group => group.flowConsignmentGroup.groupNumber != 0);
+    }
+    return inconsistencyGroups;
+  }
+
 
   /*Calcula bandera para la columna pre autorizacion de las consignaciones*/
   calculateFlagPreAuthorization(data) {
