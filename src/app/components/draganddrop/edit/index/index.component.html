@@ -56,7 +56,9 @@
                     (cdkDropListDropped)="drop($event)" >
                     <div [ngClass]="{
                         'preautorizada': action.withPriorAuthorization === true, 
-                        'selectionPositionAction': (action.selected && !action.deleted) === true, 'islocked-class': action.locked, 'isValidated-class': (action.statusTypeId == statusActionCompareStatus) }"
+                        'selectionPositionAction': (action.selected && !action.deleted) === true, 'islocked-class': action.locked, 'isValidated-class': (action.statusTypeId == statusActionCompareStatus),
+                        'inversa': (action.reverseNotificationGenerated && action.statusType.value=='Editada')
+                        }"
                         *ngFor="let action of actions; let i=index" cdkDragLockAxis="y" cdkDrag
                         [cdkDragDisabled]="action.disabledAction" >
                         <draggable-content-edit id="{{i}}"
