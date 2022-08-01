@@ -95,6 +95,7 @@ export class ActionsModel extends Deserializable {
     disabledAction: boolean = false;
     daysBetween: any;
     plantCEN: string;
+    reverseNotificationGenerated: boolean;
 
     //#region Informacion Adicional
     notification?: NotificationModel;
