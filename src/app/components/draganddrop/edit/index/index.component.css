@@ -339,5 +339,10 @@
 }
 
 .inversa {
-    border-color: #ff6a13;
+    border: 1px solid #ff6a13;
+    border-radius: 15px!important;
+    box-shadow: 0 0 10px hsla(210,3%,47%,.2),0 0 10px hsla(210,3%,47%,.2)!important;
+}
+
+
 }
