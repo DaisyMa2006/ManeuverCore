@@ -25,8 +25,8 @@ export class SioUploadFilesComponent implements OnInit, AfterViewChecked {
     allowedExtensions: '.jpg,.png,.jpeg,.svg,.tiff,.pdf,.docx,.doc,.xlsx,.ppt,.pptx',
     maxFileSize: 20971520, // 20MB,
     maximumFilesCount: 10,
-    saveUrl: `${environment.base_host}api/Consignment/SaveFilesConsignments`,
-    removeUrl: `${environment.base_host}api/Consignment/RemoveFilesConsignments`
+    saveUrl: `${environment.base_host}api/files/SaveFilesOperations`,
+    removeUrl: `${environment.base_host}api/files/DeleteFilesOperations`
   };
   @Input() filesLoaded: any = [];
   @Output() uploads = new EventEmitter<any>(); //Evento para enviar el total archivos exitosos

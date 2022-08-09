@@ -47,7 +47,7 @@ export class ModalBulkUploadActionsComponent implements OnInit {
     if(!isNullOrUndefined(data.fileName)){
       this.fileNameReceive = true;
       this.fileName = data.fileName;
-      this.urlDownLoadFile = environment.url_file_donwload + data.fileName;
+      this.urlDownLoadFile = environment.url_file_donwload + data.fileName + environment.sass_azure_storage;
     }else{
       this.clearModal();
     }

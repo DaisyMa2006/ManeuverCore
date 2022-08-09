@@ -4,7 +4,8 @@ export const environment = {
   base_host: 'https://apps28-sio-back-maneuver-core-prb.azurewebsites.net/',
   base_host_RecelePI: 'https://apps26-sio-back-maneuver-recele-prb.azurewebsites.net/', 
   base_hostweb: 'https://appf-sio-root-prb-01.azurewebsites.net/',
-  url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
+  url_file_donwload: 'https://storagesioprb.blob.core.windows.net/suspension-flag/',
+  sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828319C479&sr=c&sig=kvBC2HwaUoqyVOO666HvZM6qO76XN3DdIx1mxb%2BLRMI%3D',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
