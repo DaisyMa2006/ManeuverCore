@@ -162,6 +162,9 @@ export class EventsManeuversComponent implements OnInit {
   public dateEnd: Date;
   public minDateFilter: Date;
   public maxDateFilter: Date;
+  // Lista de evento
+  @ViewChild('listEvents') $listEvents: DropdownlistComponent;
+
   // Activa modal de notificación de error
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
@@ -195,7 +198,7 @@ export class EventsManeuversComponent implements OnInit {
   @ViewChild('maneuverAutomatic') maneuverAutomatic: CreateManeuverAutomaticComponent;
   searchEventByElements: any;
   listEventsClone: any;
-  elementEventClone: any;
+  elementEventClone: any = null;
   event: any;
   countActons: number;
   actionsInEventClone: any[] = [];
@@ -227,7 +230,9 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
+                    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
+                    { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
+                    { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
 
     try {
       this.causeType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeType);
@@ -391,10 +396,8 @@ export class EventsManeuversComponent implements OnInit {
    */
   newActionsTemporaryModeListener(actionsTemporary){
     let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
-    console.log('indexEvent: ', indexEvent)
     if(indexEvent != -1){
       let indexAction = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      console.log('indexAction: ', indexAction)
       if(indexAction == -1){
         actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
         this.eventsData[indexEvent].actionsTemporary.push(actionsTemporary);
@@ -565,28 +568,30 @@ export class EventsManeuversComponent implements OnInit {
    * @param elementEventClone 
    */
   cloneEventWithActions(elementEventClone: any) {
-    this.event = {...elementEventClone};
-    this.event.id = Guid.create().toString();
-    this.event.date = moment().format("MM/DD/YYYY HH:mm") 
-    this.event.statusTypeId ="47c1e6db-6432-4f07-a415-933094b8fb25"; 
-    this.event.isNew = true;
-    this.actionsInEventClone = [...this.event.actionsTemporary];
-    this.event.actionsTemporary = [];
-    this.loadingScreenService.startLoading();
-      this.eventManerversControllerService.createEvent(this.event).then(() => {
-          if(this.actionsInEventClone.length > 0){
-            this.countActons = 0;
-            this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
-            this.clickedSave(this.event.actionsTemporary[this.countActons], true);
-          }else{
-            this.openWindowActionsInEdit(this.event);
-            this.loadingScreenService.stopLoading();
-          }
-      })
-      .catch(errorEvent => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
-        this.loadingScreenService.stopLoading();
-      });
+    if(!isNullOrUndefined(this.elementEventClone)){
+      this.event = {...elementEventClone};
+      this.event.id = Guid.create().toString();
+      this.event.date = moment().format("MM/DD/YYYY HH:mm") 
+      this.event.statusTypeId ="47c1e6db-6432-4f07-a415-933094b8fb25"; 
+      this.event.isNew = true;
+      this.actionsInEventClone = [...this.event.actionsTemporary];
+      this.event.actionsTemporary = [];
+      this.loadingScreenService.startLoading();
+        this.eventManerversControllerService.createEvent(this.event).then(() => {
+            if(this.actionsInEventClone.length > 0){
+              this.countActons = 0;
+              this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
+              this.clickedSave(this.event.actionsTemporary[this.countActons], true);
+            }else{
+              this.openWindowActionsInEdit(this.event);
+              this.loadingScreenService.stopLoading();
+            }
+        })
+        .catch(errorEvent => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
+          this.loadingScreenService.stopLoading();
+        });
+    }
   }
   /**
    * Creación de data por defecto
@@ -1446,6 +1451,8 @@ export class EventsManeuversComponent implements OnInit {
     }
     this.eventManerversControllerService.getEventsByFilters(filters).subscribe(resp =>{
       this.listEventsClone = [...this.loadObjectActionsTemporary(resp)];
+      this.$listEvents.clean();
+      this.elementEventClone = null;
       this.loadingScreenService.stopLoading();
     },
     errorListEvent=>{
