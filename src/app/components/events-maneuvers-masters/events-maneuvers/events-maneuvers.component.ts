@@ -227,7 +227,9 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
+                    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
+                    { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
+                    { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
 
     try {
       this.causeType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeType);
@@ -391,10 +393,8 @@ export class EventsManeuversComponent implements OnInit {
    */
   newActionsTemporaryModeListener(actionsTemporary){
     let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
-    console.log('indexEvent: ', indexEvent)
     if(indexEvent != -1){
       let indexAction = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      console.log('indexAction: ', indexAction)
       if(indexAction == -1){
         actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
         this.eventsData[indexEvent].actionsTemporary.push(actionsTemporary);
