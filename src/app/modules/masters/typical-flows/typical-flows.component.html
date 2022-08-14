@@ -6,7 +6,9 @@
                 <div class="row">
                     <div class="col-8 sio-grid-12">
                         <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
-                            <ejs-grid #gridElements [sortSettings]='sortOptionsElements' [allowSelection]="true"
+                            <ejs-grid #gridElements 
+                                [toolbar]='toolbar'
+                                (toolbarClick)='clickHandler($event)' [sortSettings]='sortOptionsElements' [allowSelection]="true"
                                 [filterSettings]='filterSettings' allowFiltering='true' [allowPaging]="true"
                                 [allowGrouping]="true" [allowSorting]="true" (actionBegin)=begin($event)
                                 [allowFiltering]="true"  [dataSource]='elements' [allowTextWrap]='true'  (rowSelected)='rowSelectedElements()'
@@ -53,12 +55,31 @@
                                             </div>
                                         </ng-template>
                                     </e-column>
+                                    <e-column headerText='' width='50'>
+                                        <ng-template #template let-data>
+                                            <div *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6' || !data.modeEdition); else loadDocument">
+                                                <em class="sio-icon ico-documentacion mx-1 disabled" [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" title="Cargar documento"></em>
+                                            </div>
+                                            <ng-template #loadDocument>
+                                                <div>
+                                                    <em (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1"style="cursor: pointer !important;" title="Cargar documento"  
+                                                    [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" ></em>
+                                                </div>
+                                            </ng-template>
+                                        </ng-template>
+                                    </e-column>
                                 </e-columns>
                             </ejs-grid>
                         </ejs-tooltip>
                     </div>
                     <div class="col-4 sio-grid-12">
-                        <ejs-grid #gridTypicalFlowTypes [sortSettings]='sortOptionsTypicalFlowTypes' [allowSelection]="true" [filterSettings]='filterSettings' [dataSource]='typicalFlowsByElement' [allowTextWrap]='true'>
+                        <ejs-grid #gridTypicalFlowTypes 
+                            [sortSettings]='sortOptionsTypicalFlowTypes' 
+                            [allowSelection]="true" 
+                            [filterSettings]='filterSettings' 
+                            [dataSource]='typicalFlowsByElement' 
+                            [allowTextWrap]='true'
+                        >
                             <e-columns>
                                 <e-column field='elementId' headerText='elementId' [visible]="false" width='50'>
                                 </e-column>
@@ -117,3 +138,4 @@
         </div>
     </div>
 </div>
+<modal-bulk-upload-elements #modalBulkUploadElements (elementsFile)="elementsFileEvent($event)"></modal-bulk-upload-elements>

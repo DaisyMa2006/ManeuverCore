@@ -843,5 +843,59 @@ export const environment = {
   statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
   statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
   statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501",
-  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7"
+  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7", 
+
+  methodsForLoadElementFile: [
+    "validateName", "validateSystem", "validateEncapsulated", "validateQualityScheme", "validateTypeId",
+    "validateCompany", "validateSubArea", "validateArea", "validateTensionSE", 
+    "validateSubestacion", "validateSubSistema", "validateSubSistema", "validateSubSistema"  
+  ],
+
+  errorsInElementFileByField: [
+    {
+      method: "validateName",
+      errors:["OK", "Sólo se permiten estos caracteres especiales (.-/)", "El campo es obligatorio", "El nombre del elemento debe ser menor a 100 caracteres"]
+    },
+    {
+      method: "validateSystem",
+      errors: ["OK", "El sistema registrado no existe", "El campo es obligatorio"]
+    },
+    {
+      method: "validateEncapsulated",
+      errors: ["OK", "Solo es posible SI o NO", "El campo es obligatorio"]
+    },
+    {
+      method: "validateQualityScheme",
+      errors: ["OK", "Solo es posible los esquemas Stn, Str o Nulo", "El campo es obligatorio"]
+    },
+    {
+      method: "validateTypeId",
+      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOP, LineaOP y TransformadorOP", "El campo es obligatorio"]
+    },
+    {
+      method: "validateCompany",
+      errors: ["OK", "La compañía registrada no existe", "El campo es obligatorio"]
+    },
+    {
+      method: "validateSubArea",
+      errors: ["OK", "La subarea registrada no existe", "El campo es obligatorio"]      
+    },
+    {
+      method: "validateArea",
+      errors: ["OK", "El area registrada no existe", "El campo es obligatorio"]      
+    },
+    {
+      method: "validateTensionSE",
+      errors: ["OK", "La tensión debe ser numérica", "El campo es obligatorio"]      
+    },
+    {
+      method: "validateSubestacion",
+      errors: ["OK", "La Subestación registrada no existe", "El campo es obligatorio"]      
+    }
+  ],
+
+  systemsList : ["Demanda", "Otros Equipos", "Sdl", "Stn", "Str", "Generación"],
+  qualitySchemeList : ["Stn","Str","Nulo"],
+  typeIdList : ["Derivación", "BahiaOP", "LineaOP", "TransformadorOP"]
+
 };

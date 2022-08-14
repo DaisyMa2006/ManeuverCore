@@ -153,6 +153,7 @@ import { ModalNotificationValidatedComponent } from './components/events-maneuve
 import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
 import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
 import { TypeValuesControllerService } from './db/controller/typevalues.controller.service';
+import { ModalBulkUploadElementsComponent } from '@components/modal-bulk-upload-elements/modal-bulk-upload-elements.component';
 
 @NgModule({
   declarations: [
@@ -235,6 +236,7 @@ import { TypeValuesControllerService } from './db/controller/typevalues.controll
     ManeuverInputModeComponent,
     CreateManeuverAutomaticComponent,
     ModalNotificationValidatedComponent,
+    ModalBulkUploadElementsComponent,
   ],
   entryComponents: [
     MessageComponent

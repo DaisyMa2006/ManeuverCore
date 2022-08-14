@@ -6,7 +6,7 @@ import { ElementControllerService } from 'src/app/db/controller/element.controll
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { HttpModule } from '@angular/http';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
-import { ElementsService } from 'src/app/api/services/sio/elements.service';
+import { ElementsService } from 'src/app/api/services/sio/vice';
 import { FilterEventArgs } from '@syncfusion/ej2-grids';
 import { elementsIndexDbMock, elementsMock } from '@mocks/elementsMock';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
