@@ -20,6 +20,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 describe('TypicalFlowsComponent', () => {
   let component: TypicalFlowsComponent;
@@ -47,6 +48,7 @@ describe('TypicalFlowsComponent', () => {
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         { provide: AuthenticationService, useClass: AuthenticationMock },
         SioAlertService,
+        TypeValuesControllerService
         // AuthenticationService
 
       ],

@@ -429,6 +429,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
     component.panel = 'maneuvers';
     component.typePanel = 'maneuvers';
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
     component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
@@ -453,6 +454,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
     component.panel = 'event';
     component.typePanel = 'event';
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
     component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
@@ -477,6 +479,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
     component.panel = 'typicalsFlows';
     component.typePanel = 'typicalsFlows';
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.dateFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
     component.number = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     component.textFields = additionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
@@ -498,6 +501,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.action.actionTypeId = '3fa2bee7-1338-48c4-a170-3ce876abc9c7'
     component.action.isNew = true;
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.action.causeOrigin = environment.type_values.esp;
     component.actions = JSON.parse(JSON.stringify(actionsMock));
     component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
@@ -513,6 +517,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.actions = JSON.parse(JSON.stringify(actionsMock));
     component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.setAdditionalFields(component.action);
     expect(component).toBeTruthy();
   });
@@ -525,6 +530,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.actions = JSON.parse(JSON.stringify(actionsMock));
     additionalFieldService = TestBed.get(AditionalFieldControllerService); 
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     spyOn(additionalFieldService,'index').and.returnValue(Promise.resolve(additionalFields));
     component.loadAditionalFields(component.action);
     expect(component.actionList.length).toBeGreaterThanOrEqual(0);
@@ -538,6 +544,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.actions = JSON.parse(JSON.stringify(actionsMock));
     additionalFieldService = TestBed.get(AditionalFieldControllerService); 
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     spyOn(additionalFieldService,'index').and.returnValue(Promise.resolve(additionalFields));
     component.loadAditionalFields(component.action);
     expect(component.actionList.length).toBeGreaterThanOrEqual(0);
@@ -552,6 +559,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.actions = JSON.parse(JSON.stringify(actionsMock));
     additionalFieldService = TestBed.get(AditionalFieldControllerService); 
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     spyOn(additionalFieldService,'index').and.returnValue(Promise.resolve(additionalFields));
     component.loadAditionalFields(component.action);
     expect(component.actionList.length).toBeGreaterThanOrEqual(0);
@@ -564,10 +572,9 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionsMock));
     component.action.actionTypeId = environment.type_values.disponible;
     component.actions = JSON.parse(JSON.stringify(actionsMock));
-    additionalFieldService = TestBed.get(AditionalFieldControllerService); 
-    spyOn(additionalFieldService,'index').and.returnValue(Promise.reject({status: 500}));
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.loadAditionalFields(component.action);
-    expect(additionalFieldService.index).toHaveBeenCalled();
+    expect(component).toBeTruthy();
   });
 
   it('should load suplementarySchemes', () => {

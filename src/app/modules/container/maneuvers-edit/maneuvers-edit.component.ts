@@ -43,6 +43,7 @@ import { ModalValidateActionComponent } from 'src/app/components/modal-validate-
 import { ConsignmentSummaryComponent } from 'src/app/components/draganddrop/consignment-summary/consignment-summary.component';
 import * as moment from 'moment';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { ActionFieldService } from '@services/sio/action-filed.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -146,6 +147,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   allElements: Array<any>;
   saveNewActionsOperative: boolean = false;
   updateFlowSuscription: Subscription;
+  allAdditionalFields = new Array<any>();
 
   public dataMessageUpdate = {
     'message': '',
@@ -178,6 +180,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     private typicalFlowService: TypicalFlowService,
     private typeValuesService: TypeValuesService,
     private typeValuesControllerService: TypeValuesControllerService,
+    private actionFieldService: ActionFieldService,
   ) {
     this.utils = new Utils();
     this.utilities = new Utilities();
@@ -251,6 +254,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     return id;
   }
 
+  loadAdditionalFileds() {
+    this.actionFieldService.getActionFields()
+      .then((data) => {
+        this.allAdditionalFields = data;
+      })
+      .catch((error) => {
+        this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
   ngOnInit() {
     this.changeTimes();
     this.getUser();
@@ -261,6 +274,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.getSystems();
     this.getMatrixCausePanel(this.typePanel);
     this.getMatrixActionCause();
+    this.loadAdditionalFileds();
     this.panelDash = !isNullOrUndefined(this.route.snapshot.paramMap.get("dashboard")) ? this.route.snapshot.paramMap.get("dashboard") : null;//eliminar por que nunca llega al create desde el dash
     if (this.typePanel == "maneuvers") {
       this.flow = new FlowModel();

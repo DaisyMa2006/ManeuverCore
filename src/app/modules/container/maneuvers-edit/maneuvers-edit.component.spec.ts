@@ -41,6 +41,7 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
@@ -62,6 +63,7 @@ describe('ManeuversEditComponent', () => {
   let userLogginMock = new UserMocks();
   let actionService: ActionService;
   let flowServiceEvent: FlowServiceEvent;
+  let typeValuesControllerService: TypeValuesControllerService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -77,6 +79,7 @@ describe('ManeuversEditComponent', () => {
       providers: [
         FlowService,
         TypicalFlowService,
+        TypeValuesControllerService,
         { provide: ElementControllerService, useClass: ElementControllerServiceMock },
         { provide: DbService, useClass: DbServiceMock },
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },
@@ -156,6 +159,7 @@ describe('ManeuversEditComponent', () => {
     router = TestBed.get(Router);
     spyOn(router, 'navigate');
     flowServiceEvent = TestBed.get(FlowServiceEvent);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
   });
 
   it('should create ManeuversEditComponent', () => {
@@ -450,9 +454,9 @@ describe('ManeuversEditComponent', () => {
   });
 
   it('should not get systems', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.reject({ status: 400 }));
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.reject({ status: 400 }));
     component.getSystems();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   });
 
   it('should not get MatrixActionCause', () => {
