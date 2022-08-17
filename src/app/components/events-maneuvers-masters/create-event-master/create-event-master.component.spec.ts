@@ -24,6 +24,9 @@ import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSup
 import { ActionService } from '@services/sio/action.service';
 import { actionsMock } from '@utils/mocks/actionsMock';
 import { MasterEventsAction } from '@models/event-master-actions.model';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { DbService } from 'src/app/db/indexeddb.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 describe('CreateEventMasterComponent', () => {
   let component: CreateEventMasterComponent;
@@ -35,6 +38,8 @@ describe('CreateEventMasterComponent', () => {
   let cneZoneService: CneZoneService;
   let elementsService: ElementsService;
   let actionService: ActionService;
+  let typeValuesControllerService: TypeValuesControllerService;
+  let elementControllerService: ElementControllerService;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -50,7 +55,10 @@ describe('CreateEventMasterComponent', () => {
       providers: [
         AuthenticationService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
-        TypeValuesService
+        TypeValuesService,
+        ElementControllerService,
+        DbService,
+        TypeValuesControllerService
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -69,6 +77,8 @@ describe('CreateEventMasterComponent', () => {
     cneZoneService = TestBed.get(CneZoneService);
     elementsService = TestBed.get(ElementsService);
     actionService = TestBed.get(ActionService);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
+    elementControllerService = TestBed.get(ElementControllerService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -328,15 +338,15 @@ describe('CreateEventMasterComponent', () => {
   });
 
   it('should test getTypeEnsList method', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve([]));
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve([]));
     component.getTypeEnsList();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   });
 
   it('should test setElements method', () => {
-    spyOn(elementsService, 'getAllElements').and.returnValue(Promise.resolve([]));
+    spyOn(elementControllerService, 'index').and.returnValue(Promise.resolve([]));
     component.setElements();
-    expect(elementsService.getAllElements).toHaveBeenCalled();
+    expect(elementControllerService.index).toHaveBeenCalled();
   });
 
   it('should test addOrEditENSRegistryEvent method case 1', () => {

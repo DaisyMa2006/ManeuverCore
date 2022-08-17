@@ -34,6 +34,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Input() checkValidationTime: boolean;
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
+  @Input() allAdditionalFields;
   @Output() actionLocked = new EventEmitter();
   @Output() changeStartDate = new EventEmitter();
   @Output() changeElement = new EventEmitter();

@@ -20,6 +20,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { environment } from '@environments/environment';
 import { of, throwError } from 'rxjs';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { DbService } from 'src/app/db/indexeddb.service';
 
 describe('EventsMastersComponent', () => {
   let component: EventsMastersComponent;
@@ -28,6 +30,7 @@ describe('EventsMastersComponent', () => {
   let typeValuesService: TypeValuesService;
   let eventsMastersService: EventsMastersService;
   let sioAlertService: SioAlertService;
+  let typeValuesControllerService: TypeValuesControllerService;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -43,6 +46,8 @@ describe('EventsMastersComponent', () => {
       providers: [
         TypeValuesService,
         // AuthenticationService,
+        TypeValuesControllerService,
+        DbService,
         { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         {provide: ActivatedRoute, useValue: { 
@@ -71,6 +76,7 @@ describe('EventsMastersComponent', () => {
     typeValuesService = TestBed.get(TypeValuesService);
     eventsMastersService = TestBed.get(EventsMastersService);
     sioAlertService = TestBed.get(SioAlertService);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -94,15 +100,15 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should get classification list', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve(classificationListMock.slice()));
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve(classificationListMock.slice()));
     component.getClassificationList();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   });
 
   it('should get causes list', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve(causesEventMasters.slice()));
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve(causesEventMasters.slice()));
     component.getCauses();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   });
 
   it('should change startDate filter', () => {
@@ -214,6 +220,7 @@ describe('EventsMastersComponent', () => {
 
   it('should call searchEventsMasters method', () => {
     component.searchEventsMasters = () => {};
+    component.grid = jasmine.createSpyObj('grid', ['clearSelection'])
     spyOn(component, 'searchEventsMasters');
     component.createOrEditEvent();
     expect(component.searchEventsMasters).toHaveBeenCalled();

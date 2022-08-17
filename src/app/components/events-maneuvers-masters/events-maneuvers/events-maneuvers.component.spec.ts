@@ -38,6 +38,7 @@ import { of, throwError } from 'rxjs';
 import * as moment from 'moment';
 import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { actionsMock } from '@utils/mocks/actionsMock';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 describe('Test in EventsManeuversComponent: ', () => {
   let component: EventsManeuversComponent;
@@ -53,6 +54,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   let flowService: FlowService;
   let actionsTemporaryService: ActionsTemporaryService;
   let elementControllerService: ElementControllerService;
+  let typeValuesControllerService: TypeValuesControllerService;
   let utilsSecuences = new UtilsSecuences();
   let objectPermissions = new objectPermissionsMock();
   let userLogginMock = new UserMocks();
@@ -104,6 +106,7 @@ describe('Test in EventsManeuversComponent: ', () => {
         SioAlertService,
         DatePipe,
         ActionsTemporaryService,
+        TypeValuesControllerService,
         { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ElementControllerService, useClass: ElementControllerServiceHub },
         { provide: DbService, useClass: DbServiceMock },
@@ -157,6 +160,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     flowService = TestBed.get(FlowService);
     actionsTemporaryService = TestBed.get(ActionsTemporaryService);
     elementControllerService = TestBed.get(ElementControllerService);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
 
     component = fixture.componentInstance;
     componentModal = fixtureModal.componentInstance;
@@ -417,9 +421,9 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should call loadClassificationEvent promise', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve([{ id: "1" }]))
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.loadClassificationEvent();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   })
 
   it('Should call listEventInit promise', () => {
