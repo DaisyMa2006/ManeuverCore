@@ -1,4 +1,5 @@
 import { Deserializable } from '../model/deserializable'
+import { SubsystemElementModel } from '../model/SubsystemElement.model'
 
 export class ElementModel extends Deserializable {
 
@@ -28,6 +29,7 @@ export class ElementModel extends Deserializable {
     substationName: string;
     cano: string;
     substation: string;
+    sioSubsystemElements: Array<SubsystemElementModel>;
 
     constructor() {
         super();
@@ -57,5 +59,6 @@ export class ElementModel extends Deserializable {
         this.substationName = null;
         this.cano = null;
         this.substation = null;
+        this.sioSubsystemElements = [];
     }
 }

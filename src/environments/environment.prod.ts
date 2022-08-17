@@ -846,51 +846,47 @@ export const environment = {
   statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7",
 
   methodsForLoadElementFile: [
-    "validateName", "validateSystem", "validateEncapsulated", "validateQualityScheme", "validateTypeId",
-    "validateCompany", "validateSubArea", "validateArea", "validateTensionSE", 
-    "validateSubestacion", "validateSubSistema", "validateSubSistema", "validateSubSistema"  
+    "validateName", "validateSystem", "validateEncapsulated", "validateTypeId",
+    "validateCompany", "validateSubArea", "validateTensionSE", 
+    "validateSubstation", "validateSubSystem", "validateSubSystem", "validateSubSystem"  
   ],
 
   errorsInElementFileByField: [
     {
       method: "validateName",
-      errors:["OK", "Sólo se permiten estos caracteres especiales (.-/)", "El campo es obligatorio", "El nombre del elemento debe ser menor a 100 caracteres"]
+      errors:["OK", "Sólo se permiten estos caracteres especiales (.-/)", "El campo name es obligatorio", "El nombre del elemento debe ser menor a 100 caracteres"]
     },
     {
       method: "validateSystem",
-      errors: ["OK", "El sistema registrado no existe", "El campo es obligatorio"]
+      errors: ["OK", "El sistema registrado no existe", "El campo system es obligatorio"]
     },
     {
       method: "validateEncapsulated",
-      errors: ["OK", "Solo es posible SI o NO", "El campo es obligatorio"]
-    },
-    {
-      method: "validateQualityScheme",
-      errors: ["OK", "Solo es posible los esquemas Stn, Str o Nulo", "El campo es obligatorio"]
+      errors: ["OK", "Solo es posible SI o NO", "El campo encapsulated es obligatorio"]
     },
     {
       method: "validateTypeId",
-      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOP, LineaOP y TransformadorOP", "El campo es obligatorio"]
+      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOP, LineaOP y TransformadorOP", "El campo TypeId es obligatorio"]
     },
     {
       method: "validateCompany",
-      errors: ["OK", "La compañía registrada no existe", "El campo es obligatorio"]
+      errors: ["OK", "La compañía registrada no existe", "El campo companySName es obligatorio"]
     },
     {
       method: "validateSubArea",
-      errors: ["OK", "La subarea registrada no existe", "El campo es obligatorio"]      
-    },
-    {
-      method: "validateArea",
-      errors: ["OK", "El area registrada no existe", "El campo es obligatorio"]      
+      errors: ["OK", "La subarea registrada no existe", "El campo subarea es obligatorio"]      
     },
     {
       method: "validateTensionSE",
-      errors: ["OK", "La tensión debe ser numérica", "El campo es obligatorio"]      
+      errors: ["OK", "La tensión debe ser numérica", "El campo TensionSE es obligatorio"]      
     },
     {
-      method: "validateSubestacion",
-      errors: ["OK", "La Subestación registrada no existe", "El campo es obligatorio"]      
+      method: "validateSubstation",
+      errors: ["OK", "La Subestación registrada no existe", "El campo substation es obligatorio"]      
+    },
+    {
+      method: "validateSubSystem",
+      errors: ["OK", "El subsistema registrado no existe"]       
     }
   ],
 

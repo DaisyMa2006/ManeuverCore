@@ -1,18 +1,19 @@
 import { Deserializable } from "./deserializable";
+import { SubsystemElementModel } from '../model/SubsystemElement.model'
 
 export class ErrorElementFileModel extends Deserializable {
-    "Element": string = "Ok";
-    "name": string = "0K";
-    "system": string = "0K";
-    "encapsulated": string = "0K";
-    "esquemaCalidad": string = "0K";
-    "typeId": string = "0K";
-    "companySName": string = "0K";
-    "subarea": string = "0K";
-    "area": string = "0K";
-    "TensionSE": string = "0K";
-    "Subestacion": string = "0K";
-    "SubSistema1": string = "0K";
-    "Subsistema2": string = "0K";
-    "SubSistema3": string = "0K";
+    "Element": string = "OK";
+    "name": string = "OK";
+    "system": string = "OK";
+    "encapsulated": string = "OK";
+    "typeId": string = "OK";
+    "companySName": string = "OK";
+    "subarea": string = "OK";
+    "TensionSE": string = "OK";
+    "Subestation": string = "OK";
+    "SubSystem": string = "OK";
+    elementName: string;
+    elementError: string;
+    elementsCreated: string;
+    sioSubsystemElements: Array<SubsystemElementModel>;
 }

@@ -154,6 +154,7 @@ import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-a
 import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
 import { TypeValuesControllerService } from './db/controller/typevalues.controller.service';
 import { ModalBulkUploadElementsComponent } from '@components/modal-bulk-upload-elements/modal-bulk-upload-elements.component';
+import { ModalValidateElementComponent } from './components/modal-validate-elements/modal-validate-elements.component';
 
 @NgModule({
   declarations: [
@@ -237,6 +238,7 @@ import { ModalBulkUploadElementsComponent } from '@components/modal-bulk-upload-
     CreateManeuverAutomaticComponent,
     ModalNotificationValidatedComponent,
     ModalBulkUploadElementsComponent,
+    ModalValidateElementComponent,
   ],
   entryComponents: [
     MessageComponent

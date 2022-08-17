@@ -49,6 +49,14 @@ export class ElementsService {
     .catch(this.handleError);
   }
 
+  getAllSubsystems(): Promise<any> {
+    return this.http
+    .get(`elements/getallsubsystems`)
+    .toPromise()
+    .then(this.extractDataResponse)
+    .catch(this.handleError);
+  }
+
   getSuplementarySchemes(affectedElementId: string): Promise<any> {
     return this.http
     .get(`elements/getSuplementarySchemes?affectedElementId=${affectedElementId}`)
