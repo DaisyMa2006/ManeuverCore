@@ -52,7 +52,6 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
-import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import { FiltersZoneModel } from 'src/app/model/filters-zone.model';
 import { ElementsComponent } from '@components/elements/elements.component';
 import { ModalValidateActionComponent } from '@components/modal-validate-action/modal-validate-action.component';
@@ -244,7 +243,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private typicalFlowService: TypicalFlowService,
     private auth: AuthenticationService,
     private cneZoneService: CneZoneService,
-    private indexedDbServiceEvent: IndexedDbServiceEvent,
     private typeValuesControllerService: TypeValuesControllerService,) {
     this.createTypicalFlowsUtil = new CreateTypicalFlowsUtil(elementControllerService);
     this.utils = new Utils();

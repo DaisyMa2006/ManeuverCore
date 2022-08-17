@@ -14,6 +14,9 @@ import { elementsIndexDbMock } from '@utils/mocks/elementsMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import * as moment from 'moment';
 import { of, throwError } from 'rxjs';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { DbService } from 'src/app/db/indexeddb.service';
 
 import { SuspensionModalComponent } from './suspension-modal.component';
 
@@ -41,6 +44,9 @@ describe('SuspensionModalComponent', () => {
         SioUploadService,
         SioAlertService,
         LoadingScreenService,
+        TypeValuesControllerService,
+        DbService,
+        ElementControllerService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
