@@ -398,13 +398,12 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
             if(this.errorInFile.length!=data.length)
               this.modalValidateElement.showModal(this.errorInFile,data.length);
             else
-              this.MessageErrorOrSuccessAlert("Los elementos fueron creados exitosamente. Refresque la página para verlos.", "sucess", "", "text");
+              this.MessageErrorOrSuccessAlert("Los elementos fueron creados exitosamente. Refresque la página para verlos.", "success", "", "text");
             resolve(data);
-          });
-
+          })
         })
         .catch((error) => {
-          this.MessageErrorOrSuccessAlert("Algo salió mal al guardar los elementos.", "", "", "text");
+          this.MessageErrorOrSuccessAlert("Algo salió mal al guardar los elementos.", "error", "", "text");
         });
         resolve(elements);
       });
@@ -601,5 +600,10 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       errorInFile = posibleErrors[1];
       resolve({position: position, parameter: "SubSystem", message: errorInFile, elementName: this.elementsToCreate[position].name});
     }); 
+  }
+
+  ShowAlert(message: any)
+  {
+    this.MessageErrorOrSuccessAlert(message, "warning", "", "text");
   }
 }

@@ -139,4 +139,4 @@
     </div>
 </div>
 <modal-bulk-upload-elements #modalBulkUploadElements (elementsFile)="elementsFileEvent($event)"></modal-bulk-upload-elements>
-<modal-validate-elements #modalValidateElement [elementsList]="elementsList"></modal-validate-elements>
+<modal-validate-elements #modalValidateElement [elementsList]="elementsList" (message)="ShowAlert($event)"></modal-validate-elements>

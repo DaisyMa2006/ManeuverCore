@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import * as moment from 'moment';
 import { ErrorFileElementsModel } from 'src/app/model/error-file-elements.model';
@@ -13,6 +13,7 @@ import { isNullOrUndefined } from '@syncfusion/ej2-base';
 })
 export class ModalValidateElementComponent implements OnInit {
   @Input() elementsList;
+  @Output() message = new EventEmitter();
 
   /**Define propiedades en modal */
   @ViewChild('modalValidateElement') public modalValidateElement: DialogComponent;
@@ -28,7 +29,7 @@ export class ModalValidateElementComponent implements OnInit {
   dataElementError: Array<ErrorFileElementsModel> = [];
   utilities;
   public pageSettings: Object;
-
+  
   constructor() { 
     this.utilities = new Utilities();
   }
@@ -43,11 +44,19 @@ export class ModalValidateElementComponent implements OnInit {
   }
 
   showModal(elementsError,elementsAdded){
-    this.setDataInGrid(elementsError);
-    this.messageError = 'Fueron creados exitosamente '+ elementsAdded.toString() +' de '+elementsError.length.toString()+' elementos.Los siguientes elementos presentan error en la información cargada.';
-    this.dataElementError = [...this.dataElementError];
-    this.modalValidateElement.width = '700px';
-    this.modalValidateElement.show();
+      this.setDataInGrid(elementsError);
+      this.messageError = 'Fueron creados exitosamente '+ elementsAdded.toString() +' de '+elementsError.length.toString()+' elementos.Los siguientes elementos presentan error en la información cargada.';
+      this.dataElementError = [...this.dataElementError];
+      if(this.dataElementError.length == 0)
+      {
+        this.modalValidateElement.hide();
+        this.message.emit(this.messageError);
+      }
+      else
+      {
+        this.modalValidateElement.width = '700px';
+        this.modalValidateElement.show();
+      }
   }
 
   setDataInGrid(elementsError) {
