@@ -9,15 +9,16 @@ import { LocalStorageService } from '@services/local-storage.service';
 import { ActionService } from '@services/sio/action.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { FlowService } from '@services/sio/flow.service';
+import { TypeValuesService } from '@services/sio/type-values.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { actionsMock, actionsMockIndex, ErrorInDbActionsMock } from '@utils/mocks/actionsMock';
 import { actionsDB, flowAutomaticMock, flowToValidate } from '@utils/mocks/flowAutomaticMock';
 import { FlowsMocks } from '@utils/mocks/flowMock';
+import { matrixMock } from '@utils/mocks/matricesMocks';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import * as moment from 'moment';
 import { of } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
-import { MatrixControllerService } from 'src/app/db/controller/matrix.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 
@@ -30,6 +31,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   let flowsMocks = new FlowsMocks();
   let sioAlertService: SioAlertService;
   let actionService: ActionService;
+  let typeValuesService: TypeValuesService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -44,9 +46,9 @@ describe('CreateManeuverAutomaticComponent', () => {
         AuthenticationService,
         ElementControllerService,
         DbService,
-        MatrixControllerService,
         IndexedDbServiceEvent,
         LocalStorageService,
+        TypeValuesService,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
       schemas: [
@@ -62,7 +64,9 @@ describe('CreateManeuverAutomaticComponent', () => {
     flowService = TestBed.get(FlowService);
     sioAlertService = TestBed.get(SioAlertService);
     actionService = TestBed.get(ActionService);
+    typeValuesService = TestBed.get(TypeValuesService);
     component = fixture.componentInstance;
+    component.getMatrixByCollectionIndexWithTargets = () => {}
     fixture.detectChanges();
   });
 

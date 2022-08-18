@@ -132,7 +132,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
   it('should change button search when starDate is undefined', () => {
     component.startDateFilter = undefined;
     component.endDateFilter = "16/12/2020";
-    component.valueChangeStartDate(undefined);
+    component.valueChangeStartDate(null);
     expect(component.disabledButtonSearch).toBeTruthy();
   });
 
