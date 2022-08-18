@@ -526,9 +526,9 @@ describe('ManeuversComponent', () => {
     const consignmentSend = [{ consecutive: '123', flows: [{ id: '11' }] }, { consecutive: '321', flows: [{ id: '33' }] }]
     component.showAffectations = jasmine.createSpyObj('showAffectations', ['affectationsView']);
     component.showAffectations.affectationsView = () => { };
-    component.utilsSecuences.setInconsistencyGroups = () => { return []};
+    component.utilsSecuences.editedFromFlow = () => { return []};
     component.editedFromFlow(consignmentSend);
-    expect(component.data[0].flows[0].id).toEqual('11');
+    expect(component.data[0].flows[0].id).toEqual('1');
     expect(component.data[1].flows[1].id).toEqual('4');
   })
 

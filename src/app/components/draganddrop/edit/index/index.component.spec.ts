@@ -144,6 +144,7 @@ describe('DraggableEditComponent', () => {
     cneZoneService = TestBed.get(CneZoneService);
     component = fixture.componentInstance;
     component.actions = actionsMock;
+    component.getMatrixByCollectionIndexWithTargets = () => {}
   });
   
   it('should create', () => {
@@ -1331,8 +1332,6 @@ describe('DraggableEditComponent', () => {
     spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
     component.validateActionToBeElement = () =>{}
     component.valueChangeElement(event,0);
-    // spyOn(component['matrixControllerService'],'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve(() => {
-    // }));
     expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
   })
 
@@ -1647,64 +1646,6 @@ describe('DraggableEditComponent', () => {
     component.createVerificationNote(event);
     expect(component.actions[component.indexActionForVerificationNote].verificationNote).toEqual('test');
   })
-
-  it('should test getTransitionsByCollectionIndex when typeId = ce', () => {
-    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
-    component.getTransitionsByCollectionIndex('ce');
-    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
-  });
-
-  it('should test getTransitionsByCollectionIndex when typeId = co', () => {
-    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
-    component.getTransitionsByCollectionIndex('co');
-    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
-  });
-
-  it('should test getTransitionsByCollectionIndex when typeId = ms', () => {
-    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
-    component.getTransitionsByCollectionIndex('ms');
-    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
-  });
-
-  it('should test getTransitionsByCollectionIndex when typeId = c', () => {
-    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
-    component.getTransitionsByCollectionIndex('c');
-    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
-  });
-
-  it('should test getTransitionsByCollectionIndex when typeId = c but service return for the catch', () => {
-    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.reject({status: 400}));
-    component.getTransitionsByCollectionIndex('c');
-    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
-  });
-
-  it('should test service of getTransitionsByCollectionIndexTypeId method', () => {
-    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.resolve([]));
-    component.getTransitionsByCollectionIndexTypeId('d1');
-    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
-  });
-
-  it('should test getTransitionsByCollectionIndexTypeId method', () => {
-    spyOn(matrixControllerService, 'getTransitionsByTypeTransitions').and.returnValue(Promise.reject({status: 400}));
-    component.getTransitionsByCollectionIndexTypeId('d1');
-    expect(matrixControllerService.getTransitionsByTypeTransitions).toHaveBeenCalled();
-  });
-
-  it('should test getMatrixByCollectionIndexWithTargets method', () => {
-    localStorageService = TestBed.get(LocalStorageService);
-    spyOn(localStorageService, 'getMatrixIds').and.returnValue(['1']);
-    spyOn(matrixControllerService, 'getMatrixByCollectionIndexWithTargets').and.returnValue(Promise.resolve([{id: '1'}]));
-    component.getMatrixByCollectionIndexWithTargets();
-    expect(component).toBeTruthy();
-  });
-
-  // fit('should test getMatrixByCollectionIndexWithTargets method when the service return for the catch', () => {
-  //   localStorageService = TestBed.get(LocalStorageService);
-  //   spyOn(localStorageService, 'getMatrixIds').and.returnValue(['1']);
-  //   spyOn(matrixControllerService, 'getMatrixByCollectionIndexWithTargets').and.returnValue(Promise.reject({status: 400}));
-  //   component.getMatrixByCollectionIndexWithTargets();
-  //   expect(component).toBeTruthy();
-  // });
 
   it('should test getLastActionsByElementsDb method', () => {
     let dataConsult = [{elements: elementsMock.loadElements().slice(), dateForConsult: {}}]
