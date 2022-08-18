@@ -9,8 +9,6 @@ import { ElementControllerService } from 'src/app/db/controller/element.controll
 import { FlowService } from 'src/app/api/services/sio/flow.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { DbService } from 'src/app/db/indexeddb.service';
-import { MatrixControllerService } from 'src/app/db/controller/matrix.controller.service';
-import { MatrixControllerServiceMock } from '@mocks/servicesMock/matrixControllerServiceMock';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -83,7 +81,6 @@ describe('ManeuversEditComponent', () => {
         { provide: ElementControllerService, useClass: ElementControllerServiceMock },
         { provide: DbService, useClass: DbServiceMock },
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },
-        { provide: MatrixControllerService, useClass: MatrixControllerServiceMock },
         { provide: FlowSelectableElementService, useClass: FlowSelectableElementServiceMock },
         { provide: AuthenticationService, useClass: AuthenticationMock },
         {

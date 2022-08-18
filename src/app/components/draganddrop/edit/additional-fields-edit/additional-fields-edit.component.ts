@@ -6,7 +6,6 @@ import additionalFieldsUtils from '../../../../utils/template/additionalFieldsUt
 import Utils from '../../../../utils/utils';
 
 //Services
-import { AditionalFieldControllerService } from '../../../../db/controller/aditionalfield.controller.service';
 import { TypeValuesService } from '../../../../api/services/sio/type-values.service';
 import { ElementsService } from '../../../../api/services/sio/elements.service';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
@@ -94,7 +93,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   loadSubsystemsSuscription: Subscription;
   equiposCausantesForModal = [];
 
-  constructor(private aditionalFieldControllerService: AditionalFieldControllerService,
+  constructor(
     private typeValuesService: TypeValuesService,
     private elementsService: ElementsService,
     private sioAlertService: SioAlertService,

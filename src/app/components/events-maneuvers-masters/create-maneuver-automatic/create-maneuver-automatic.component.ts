@@ -6,21 +6,22 @@ import { LocalStorageService } from '@services/local-storage.service';
 import { ActionService } from '@services/sio/action.service';
 import { FlowService } from '@services/sio/flow.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
+import { TypeValuesService } from '@services/sio/type-values.service';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import { Guid } from 'guid-typescript';
+import { map } from 'lodash';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
-import { MatrixControllerService } from 'src/app/db/controller/matrix.controller.service';
-import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import Utilities from 'src/app/utils/utilities';
 import { isNullOrUndefined } from 'util';
 import CreateUtils from '../../../utils/template/create';
 import { ModalNotificationValidatedComponent } from '../modal-notification-validated/modal-notification-validated.component';
+import MatrixUtils from '@utils/template/matrix';
 
 @Component({
   selector: 'create-maneuver-automatic',
@@ -70,6 +71,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   indexedDbSuscription: Subscription;
   matrices: Array<any> = [];
   actionsError: Array<any> = [];
+  matrixUtil: any;
 
   constructor(
     private flowService: FlowService,
@@ -78,11 +80,11 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     private loadingScreenService: LoadingScreenService,
     private elementControllerService: ElementControllerService,
     private actionService: ActionService,
-    private matrixControllerService: MatrixControllerService,
-    private indexedDbServiceEvent: IndexedDbServiceEvent,
-    private localStorageService: LocalStorageService) { 
+    private localStorageService: LocalStorageService,
+    private typeValuesService: TypeValuesService) { 
       this.sioAlert = new sioAlertMessage(sioAlertService);
       this.createUtils = new CreateUtils(this.elementControllerService);
+      this.matrixUtil = new MatrixUtils();
     }
 
   ngOnInit(): void {
@@ -485,28 +487,18 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   /* istanbul ignore next */
   getMatrixByCollectionIndexWithTargets() {
-    this.matrixControllerService.index()
-      .then((matrixResponse: Array<any>) => {
-        this.indexedDbSuscription = this.indexedDbServiceEvent.onLoadMatrix.subscribe({
-          next: () => {
-            const ids: Array<any> = this.localStorageService.getMatrixIds();
+    this.typeValuesService.getbytype(environment.collections_maneuvers).then((data) => {
+      this.localStorageService.setMatrixIds(map(data, "id"));
+      this.flowService.getMatrixById(data[0].typeId).then((dataMatrix) => {
+        let ids: Array<any> = this.localStorageService.getMatrixIds();
+        this.matrixUtil.separateMatricesinArray(dataMatrix, ids).then((matrixResponse) => {
+          const ids: Array<any> = this.localStorageService.getMatrixIds();
             ids.forEach((id, index) => {
-              this.matrixControllerService.getMatrixByCollectionIndexWithTargets(index)
-                .then((data) => {
-                  this.matrices = [...this.matrices, { id, matrix: data }];
-                })
-                .catch((error) => {
-                  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-                });
+              this.matrices = [...this.matrices, { id, matrix:  matrixResponse[index]}];
             });
-            this.indexedDbSuscription.unsubscribe();
-          }
         });
-
-        if (matrixResponse.length > 0) {
-          this.indexedDbServiceEvent.loadMatrix(true);
-        }
       });
+    });
   }
 
   createFlow(flow) {

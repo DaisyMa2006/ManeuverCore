@@ -809,7 +809,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeElement(event: any, index: any) {
-    this.matrixControllerService.getTransitionsByTypeTransitions(event.actionType.typeId)
+    this.matrixControllerService.getTransitionsByTypeTransitions(event.actionType.typeId, this.matrices)
       .then((transitions) => {
         this.actions[index].transitions = transitions;
         this.removeErrors();
@@ -1029,45 +1029,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     } else {
       this.priorAuthorizationWasClickedIndex.emit(false);
     }
-  }
-
-  getTransitionsByCollectionIndex(typeId) {
-    return new Promise((resolve) => {
-      let id: string;
-      switch (typeId) {
-        case 'ce':
-          id = environment.ce;
-          break;
-        case 'co':
-          id = environment.co;
-          break;
-        case 'ms':
-          id = environment.ms;
-          break;
-        case 'c':
-          id = environment.c;
-          break;
-      }
-      this.matrixControllerService.getTransitionsByTypeTransitions(id)
-        .then((transitions) => {
-          resolve(transitions);
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        });
-    });
-  }
-
-  getTransitionsByCollectionIndexTypeId(typeId) {
-    return new Promise((resolve) => {
-      this.matrixControllerService.getTransitionsByTypeTransitions(typeId)
-        .then((transitions) => {
-          resolve(transitions);
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        });
-    });
   }
 
   getMatrixByCollectionIndexWithTargets() {
