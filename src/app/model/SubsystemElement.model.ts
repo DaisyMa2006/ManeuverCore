@@ -5,7 +5,7 @@ import { SubsystemModel } from "./Subsystem.model";
 export class SubsystemElementModel extends Deserializable {
     id: string;
     elementId: string;
-    subsystemId: string;
+    subSystemId: string;
     element: ElementModel;
     subsystem: SubsystemModel;
 }

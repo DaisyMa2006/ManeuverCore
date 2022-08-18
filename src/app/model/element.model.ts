@@ -28,7 +28,6 @@ export class ElementModel extends Deserializable {
     substationid: string;
     substationName: string;
     cano: string;
-    substation: string;
     sioSubsystemElements: Array<SubsystemElementModel>;
 
     constructor() {
@@ -58,7 +57,6 @@ export class ElementModel extends Deserializable {
         this.substationid = null;
         this.substationName = null;
         this.cano = null;
-        this.substation = null;
         this.sioSubsystemElements = [];
     }
 }

@@ -82,6 +82,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   subSystemsList: Array<SubsystemModel> = [];
   subsystemElementsList: Array<SubsystemElementModel> = [];
   subSystemsByElement: Array<SubsystemModel> = [];
+  subsystemsElement: Array<SubsystemElementModel> = [];
 
   constructor(
     public typicalFlowService: TypicalFlowService,
@@ -314,6 +315,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         elementToCreate.qualityScheme = false;
         elementToCreate.areaId = null;
         elementToCreate.areaName = null;
+        this.subsystemsElement= new Array<SubsystemElementModel>();
         this.elementsToCreate.push(elementToCreate);
         for(let j = 0; j < elementsInFile[i].length; j++) {
           if(elementsInFile[i][j] == undefined)
@@ -574,9 +576,12 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       if(!isNullOrUndefined(subSystemFilter)) {
         let subsystemElement= new SubsystemElementModel();
         subsystemElement.elementId=this.elementsToCreate[position].id;
-        subsystemElement.subsystemId=subSystemFilter.id;
-        subsystemsElements.push(subsystemElement);
-        this.elementsToCreate[position].sioSubsystemElements = subsystemsElements;
+        subsystemElement.subSystemId=subSystemFilter.id;
+        subsystemElement.element=JSON.parse(JSON.stringify(this.elementsToCreate[position]));
+        subsystemElement.subsystem=subSystemFilter;      
+        subsystemElement.subsystem.sioSubsystemElements=new Array<SubsystemElementModel>();
+        this.subsystemsElement.push(subsystemElement);
+        this.elementsToCreate[position].sioSubsystemElements = this.subsystemsElement;
       }
       errorInFile = posibleErrors[1];
       resolve({position: position, parameter: "SubSystem", message: errorInFile, elementName: this.elementsToCreate[position].name});
