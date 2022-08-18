@@ -430,11 +430,12 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
     return new Promise((resolve) => {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateName").errors;
       let nameFilter = this.elements.find(itemList => itemList.name == name);
+      let errorInFile = posibleErrors[0];
       if(!isNullOrUndefined(nameFilter)) 
       {
+        errorInFile = posibleErrors[1];
         this.MessageErrorOrSuccessAlert("El elemento registrado ya existe en la fila: " + (position+2).toString() + ".", "error", "", "text");
       }
-      let errorInFile = posibleErrors[0];
       var nameValue=name;
       if(name == '')
         errorInFile = posibleErrors[2];

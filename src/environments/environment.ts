@@ -855,7 +855,7 @@ export const environment = {
   errorsInElementFileByField: [
     {
       method: "validateName",
-      errors:["OK", "Sólo se permiten estos caracteres especiales (.-/)", "El campo name es obligatorio", "El nombre del elemento debe ser menor a 100 caracteres"]
+      errors:["OK", "El nombre del elemento registrado ya existe", "El campo name es obligatorio", "El nombre del elemento debe ser menor a 100 caracteres"]
     },
     {
       method: "validateSystem",
