@@ -24,7 +24,7 @@ export class ModalValidateElementComponent implements OnInit {
   public titleModal = '';
 
   /**Variables Globales */
-  messageError: string = 'Las siguientes elementos presentan error en la información cargada.';
+  messageError: string;
   dataElementError: Array<ErrorFileElementsModel> = [];
   utilities;
   public pageSettings: Object;
@@ -42,11 +42,11 @@ export class ModalValidateElementComponent implements OnInit {
     this.pageSettings = {pageSize: 5 };
   }
 
-  showModal(elementsError){
+  showModal(elementsError,elementsAdded){
     this.setDataInGrid(elementsError);
+    this.messageError = 'Fueron creados exitosamente '+ elementsAdded.toString() +' de '+elementsError.length.toString()+' elementos.Los siguientes elementos presentan error en la información cargada.';
     this.dataElementError = [...this.dataElementError];
     this.modalValidateElement.width = '700px';
-    this.modalValidateElement.height = '600px';
     this.modalValidateElement.show();
   }
 

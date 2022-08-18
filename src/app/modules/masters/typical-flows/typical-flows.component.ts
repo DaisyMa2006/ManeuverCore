@@ -83,6 +83,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   subsystemElementsList: Array<SubsystemElementModel> = [];
   subSystemsByElement: Array<SubsystemModel> = [];
   subsystemsElement: Array<SubsystemElementModel> = [];
+  elementNames: Array<Boolean> = [];
 
   constructor(
     public typicalFlowService: TypicalFlowService,
@@ -341,7 +342,6 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
           this.loadingScreenService.stopLoading();
           this.modalBulkUploadElements.closeModal();
           this.createDataInFile(this.elementsToCreate);
-          this.modalValidateElement.showModal(this.errorInFile);
         }
       });
     }
@@ -358,14 +358,14 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
   createElementsInFile(elementsToCreate: Array<any>) {
     return new Promise(resolve => {
-      this.validateElementsInFile(elementsToCreate)
+      this.validateElementsInFile(elementsToCreate, this.elementNames)
         .then((elements:Array<any>) => {
           resolve(elements);
         });
     });
   }
 
-  validateElementsInFile(elements) {
+  validateElementsInFile(elements, elementNames) {
     return new Promise(resolve => {
       let promises = [];
       for(let i = 0; i < elements.length; i++) {
@@ -383,7 +383,8 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         && (!isNullOrUndefined(elements[i].voltageLevel) && elements[i].voltageLevel != '')
         && (!isNullOrUndefined(elements[i].TensionSE) && elements[i].TensionSE != '')
         && (!isNullOrUndefined(elements[i].substationId) && elements[i].substationId != '')
-        && (!isNullOrUndefined(elements[i].substationName) && elements[i].substationName != ''));
+        && (!isNullOrUndefined(elements[i].substationName) && elements[i].substationName != '')
+        && (elementNames[i]));     
         if(!removeIncompleteElements)
         {
           elements.splice(i,i);
@@ -393,7 +394,17 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       Promise.all(promises).then(() => {
         this.elementsService.SaveSioElements(elements)
         .then((data) => {
-          console.log(data);
+          return new Promise(resolve => {
+            if(this.errorInFile.length!=data.length)
+              this.modalValidateElement.showModal(this.errorInFile,data.length);
+            else
+              this.MessageErrorOrSuccessAlert("Los elementos fueron creados exitosamente. Refresque la página para verlos.", "sucess", "", "text");
+            resolve(data);
+          });
+
+        })
+        .catch((error) => {
+          this.MessageErrorOrSuccessAlert("Algo salió mal al guardar los elementos.", "", "", "text");
         });
         resolve(elements);
       });
@@ -431,18 +442,21 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateName").errors;
       let nameFilter = this.elements.find(itemList => itemList.name == name);
       let errorInFile = posibleErrors[0];
+      let nameExist=false;
       if(!isNullOrUndefined(nameFilter)) 
       {
-        errorInFile = posibleErrors[1];
+        nameExist=true;
         this.MessageErrorOrSuccessAlert("El elemento registrado ya existe en la fila: " + (position+2).toString() + ".", "error", "", "text");
+        errorInFile = posibleErrors[1];
       }
       var nameValue=name;
       if(name == '')
         errorInFile = posibleErrors[2];
       else if(name.length>100)
         errorInFile = posibleErrors[3];
-      else
+      else if(errorInFile=='OK')
         this.elementsToCreate[position].name=name.toUpperCase();
+      this.elementNames.push(nameExist);
       resolve({position: position, parameter: "name", message: errorInFile, elementName: nameValue});
     });
   }
