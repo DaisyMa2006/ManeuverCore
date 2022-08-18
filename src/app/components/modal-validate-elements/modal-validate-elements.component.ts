@@ -16,7 +16,7 @@ export class ModalValidateElementComponent implements OnInit {
 
   /**Define propiedades en modal */
   @ViewChild('modalValidateElement') public modalValidateElement: DialogComponent;
-  public widthModalValidateElements = '65%';
+  public widthModalValidateElements = '350px';
   public animationSettingsValidateElements = { effect: 'None' };
   public showCloseIconValidateElements = true;
   public position: object = { X: 'center', Y: 'top' };
@@ -45,7 +45,8 @@ export class ModalValidateElementComponent implements OnInit {
   showModal(elementsError){
     this.setDataInGrid(elementsError);
     this.dataElementError = [...this.dataElementError];
-    this.modalValidateElement.width = '1300px';
+    this.modalValidateElement.width = '700px';
+    this.modalValidateElement.height = '600px';
     this.modalValidateElement.show();
   }
 

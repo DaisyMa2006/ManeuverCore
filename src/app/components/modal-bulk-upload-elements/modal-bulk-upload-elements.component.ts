@@ -49,6 +49,7 @@ export class ModalBulkUploadElementsComponent implements OnInit {
 
   showModal(){
     this.clearModal();
+    this.disableLoadFile = false;
     this.modalbulkUploadElements.show();
   }  
 
