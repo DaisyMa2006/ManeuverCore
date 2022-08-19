@@ -6,7 +6,6 @@ import additionalFieldsUtils from '../../../../utils/template/additionalFieldsUt
 import Utils from '../../../../utils/utils';
 
 //Services
-import { AditionalFieldControllerService } from '../../../../db/controller/aditionalfield.controller.service';
 import { TypeValuesService } from '../../../../api/services/sio/type-values.service';
 import { ElementsService } from '../../../../api/services/sio/elements.service';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
@@ -39,6 +38,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Input() causesActivedByPanel;
   @Input() allElements;
   @Input() allElementsInDb;
+  @Input() allAdditionalFields;
   @Output() additionalFieldsData = new EventEmitter();
   @Output() disableInstructionTimeByCause = new EventEmitter();
   @Output() changeAvailability = new EventEmitter();
@@ -74,7 +74,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
   enabledInput: boolean = false;
   emptyField: boolean = true;
   panel: string;
-  dataAdditionalFields;
   additionalFieldsUtils;
   private utils: any;
   hasErrorNumericField: boolean = false;
@@ -94,7 +93,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   loadSubsystemsSuscription: Subscription;
   equiposCausantesForModal = [];
 
-  constructor(private aditionalFieldControllerService: AditionalFieldControllerService,
+  constructor(
     private typeValuesService: TypeValuesService,
     private elementsService: ElementsService,
     private sioAlertService: SioAlertService,
@@ -426,57 +425,51 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.actionList = [];
     this.actions = this.additionalFieldsUtils.equipoCausante(this.actions, this.allElements)
 
-    this.aditionalFieldControllerService.index().
-      then((data) => {
-        this.documentoRadicado = data.filter(field => field.id == environment.type_values.numeroRadicado.id)[0];
-        this.textFields = data.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == action.actionTypeId);
-        this.filterAdditionalFieldsByAction(data, action);
-        this.setNumberField(action);
-        this.setTextField(action);
-        this.setListField(action)
-          .then(() => {
-            Fields = [this.dateFields, this.numberFields, this.textFieldsList, this.listFields];
-            this.originalActionList = JSON.parse(JSON.stringify(Fields));
-            this.actionList = Fields;
-            this.copyActionList = JSON.parse(JSON.stringify(this.actionList))
-            if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) {
-              let cause
-              switch (this.panel) {
-                case "maneuvers":
-                  cause = environment.maneuver
-                  break;
+    this.documentoRadicado = this.allAdditionalFields.filter(field => field.id == environment.type_values.numeroRadicado.id)[0];
+    this.textFields = this.allAdditionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == action.actionTypeId);
+    this.filterAdditionalFieldsByAction(this.allAdditionalFields, action);
+    this.setNumberField(action);
+    this.setTextField(action);
+    this.setListField(action)
+      .then(() => {
+        Fields = [this.dateFields, this.numberFields, this.textFieldsList, this.listFields];
+        this.originalActionList = JSON.parse(JSON.stringify(Fields));
+        this.actionList = Fields;
+        this.copyActionList = JSON.parse(JSON.stringify(this.actionList))
+        if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) {
+          let cause
+          switch (this.panel) {
+            case "maneuvers":
+              cause = environment.maneuver
+              break;
 
-                case "event":
-                  cause = environment.event;
-                  break;
+            case "event":
+              cause = environment.event;
+              break;
 
-                case "typicalsFlows":
-                  cause = null;
-              }
-              let causePosition = this.actionList[3].findIndex(field => field[1] == environment.type_values.cause)
-              if (causePosition != -1) {
-                let value = this.actionList[3][causePosition][0][1]
-                if (value.toLowerCase() == environment.type_values.maneuver.toLowerCase()) { cause = environment.maneuver; }
-                else if (value.toLowerCase() == environment.type_values.event.toLowerCase()) { cause = environment.event }
-                else if (value.toLowerCase() == environment.type_values.cndInstructionString.toLowerCase()) { cause = environment.cndInstruction }
-              }
+            case "typicalsFlows":
+              cause = null;
+          }
+          let causePosition = this.actionList[3].findIndex(field => field[1] == environment.type_values.cause)
+          if (causePosition != -1) {
+            let value = this.actionList[3][causePosition][0][1]
+            if (value.toLowerCase() == environment.type_values.maneuver.toLowerCase()) { cause = environment.maneuver; }
+            else if (value.toLowerCase() == environment.type_values.event.toLowerCase()) { cause = environment.event }
+            else if (value.toLowerCase() == environment.type_values.cndInstructionString.toLowerCase()) { cause = environment.cndInstruction }
+          }
 
-              this.loadAdditionalFieldByCause(cause, false);
-              if (this.action.causeOrigin == environment.type_values.esp) {
+          this.loadAdditionalFieldByCause(cause, false);
+          if (this.action.causeOrigin == environment.type_values.esp) {
 
-                this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList)
-              }
-            }
-            else {
-              this.validateEmptyFields(this.actionList, null);
-            }
-            if (this.typePanel != "typicalsFlows")
-              this.isForceCause(this.action.causeOperationalId);
-          })
+            this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList)
+          }
+        }
+        else {
+          this.validateEmptyFields(this.actionList, null);
+        }
+        if (this.typePanel != "typicalsFlows")
+          this.isForceCause(this.action.causeOperationalId);
       })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
   }
 
   loadAditionalFields(action) {
@@ -492,53 +485,46 @@ export class AdditionalFieldsEditComponent implements OnInit {
     
     this.actions = this.additionalFieldsUtils.equipoCausante(this.actions, this.allElements)
 
-    this.aditionalFieldControllerService.index().
-      then((data) => {
-        this.dataAdditionalFields = data;
-        this.filterAdditionalFieldsByAction(data, action);
-        this.loadAndSetNumberFields();
-        this.loadAndSetTextFields();
-        this.loadAndSetListFields(action)
-          .then(() => {
-            //se guardan los campos adicionales en el siguiente orden: 1-Date, 2-number, 3-text, 4-list
-            Fields = [this.dateFields, this.numberFields, this.textFields, this.listFields];
-            this.originalActionList = JSON.parse(JSON.stringify(Fields));
-            this.actionList = Fields;
-            this.copyActionList = Fields
-            let cause;
+    this.filterAdditionalFieldsByAction(this.allAdditionalFields, action);
+    this.loadAndSetNumberFields();
+    this.loadAndSetTextFields();
+    this.loadAndSetListFields(action)
+      .then(() => {
+        //se guardan los campos adicionales en el siguiente orden: 1-Date, 2-number, 3-text, 4-list
+        Fields = [this.dateFields, this.numberFields, this.textFields, this.listFields];
+        this.originalActionList = JSON.parse(JSON.stringify(Fields));
+        this.actionList = Fields;
+        this.copyActionList = Fields
+        let cause;
 
-            switch (this.panel) {
-              case "maneuvers":
-                cause = environment.maneuver
-                break;
+        switch (this.panel) {
+          case "maneuvers":
+            cause = environment.maneuver
+            break;
 
-              case "event":
-                cause = environment.event;
-                break;
+          case "event":
+            cause = environment.event;
+            break;
 
-              case "typicalsFlows":
-                cause = null;
-            }
-            this.clearValue(this.action.position, 'Causa', cause)
-            if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
-              this.loadAdditionalFieldByCause(cause, false);
-            }
-            if (this.action.actionTypeId == environment.indisponible || this.action.actionTypeId == environment.finalizaCambioDisponibilidad || this.action.actionTypeId == environment.type_values.disponible) {
-              setTimeout(() => {
-                this.disabledNewAvailability(true);
-              }, 1000);
-            }
-            if (this.typePanel != "typicalsFlows")
-              this.isForceCause(this.action.causeOperationalId);
-            this.validateEmptyFields(this.actionList, null);
-            if (isNullOrUndefined(this.action.elementId)) {
-              this.disableCauseOperational(true);
-            }
-          })
+          case "typicalsFlows":
+            cause = null;
+        }
+        this.clearValue(this.action.position, 'Causa', cause)
+        if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
+          this.loadAdditionalFieldByCause(cause, false);
+        }
+        if (this.action.actionTypeId == environment.indisponible || this.action.actionTypeId == environment.finalizaCambioDisponibilidad || this.action.actionTypeId == environment.type_values.disponible) {
+          setTimeout(() => {
+            this.disabledNewAvailability(true);
+          }, 1000);
+        }
+        if (this.typePanel != "typicalsFlows")
+          this.isForceCause(this.action.causeOperationalId);
+        this.validateEmptyFields(this.actionList, null);
+        if (isNullOrUndefined(this.action.elementId)) {
+          this.disableCauseOperational(true);
+        }
       })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
   }
 
   loadSuplementarySchemes(elementId, setInAdditionalField?) {

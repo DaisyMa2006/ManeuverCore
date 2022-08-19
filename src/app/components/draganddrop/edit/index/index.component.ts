@@ -52,11 +52,12 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { AdditionalFieldsUnavailabilityComponent } from 'src/app/components/additional-fields-unavailability/additional-fields-unavailability.component';
 import { CneZoneService } from 'src/app/api/services/sio/cne-zone.service';
 import * as moment from 'moment';
-import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import { FiltersZoneModel } from 'src/app/model/filters-zone.model';
 import { ElementsComponent } from '@components/elements/elements.component';
 import { ModalValidateActionComponent } from '@components/modal-validate-action/modal-validate-action.component';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { map } from 'lodash';
+import MatrixUtils from '@utils/template/matrix';
 
 declare var require: any;
 var $ = require('jquery');
@@ -117,6 +118,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Input() matrixDetailedCausesSystems;
   @Input() systemsInDb;
   @Input() actionsByGroupAction;
+  @Input() allAdditionalFields;
   @Output() onValidateAction = new EventEmitter();
   @Output() originalActions = new EventEmitter();
   @Output() sendActionsTimeToEdit = new EventEmitter();
@@ -219,6 +221,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   checkedAllActions: boolean = false;
   cloneListTypeAgents = [];
   listTypeAgents = [];
+  matrixUtil: any;
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -240,7 +243,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private typicalFlowService: TypicalFlowService,
     private auth: AuthenticationService,
     private cneZoneService: CneZoneService,
-    private indexedDbServiceEvent: IndexedDbServiceEvent,
     private typeValuesControllerService: TypeValuesControllerService,) {
     this.createTypicalFlowsUtil = new CreateTypicalFlowsUtil(elementControllerService);
     this.utils = new Utils();
@@ -251,6 +253,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.elementsResctrictionsUtils = new ElementsResctrictionsUtils(this.elementActionTypeControllerService);
     this.multiSortableUtils = new MultiSortableUtils();
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.matrixUtil = new MatrixUtils();
   }
 
   ngOnDestroy(): void {
@@ -806,7 +809,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeElement(event: any, index: any) {
-    this.matrixControllerService.getTransitionsByTypeTransitions(event.actionType.typeId)
+    this.matrixControllerService.getTransitionsByTypeTransitions(event.actionType.typeId, this.matrices)
       .then((transitions) => {
         this.actions[index].transitions = transitions;
         this.removeErrors();
@@ -1028,67 +1031,19 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     }
   }
 
-  getTransitionsByCollectionIndex(typeId) {
-    return new Promise((resolve) => {
-      let id: string;
-      switch (typeId) {
-        case 'ce':
-          id = environment.ce;
-          break;
-        case 'co':
-          id = environment.co;
-          break;
-        case 'ms':
-          id = environment.ms;
-          break;
-        case 'c':
-          id = environment.c;
-          break;
-      }
-      this.matrixControllerService.getTransitionsByTypeTransitions(id)
-        .then((transitions) => {
-          resolve(transitions);
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        });
-    });
-  }
-
-  getTransitionsByCollectionIndexTypeId(typeId) {
-    return new Promise((resolve) => {
-      this.matrixControllerService.getTransitionsByTypeTransitions(typeId)
-        .then((transitions) => {
-          resolve(transitions);
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        });
-    });
-  }
-
   getMatrixByCollectionIndexWithTargets() {
-    this.matrixControllerService.index()
-      .then((matrixResponse: Array<any>) => {
-        this.indexedDbSuscription = this.indexedDbServiceEvent.onLoadMatrix.subscribe({
-          next: () => {
-            const ids: Array<any> = this.localStorageService.getMatrixIds();
+    this.typeValuesService.getbytype(environment.collections_maneuvers).then((data) => {
+      this.localStorageService.setMatrixIds(map(data, "id"));
+      this.flowServices.getMatrixById(data[0].typeId).then((dataMatrix) => {
+        let ids: Array<any> = this.localStorageService.getMatrixIds();
+        this.matrixUtil.separateMatricesinArray(dataMatrix, ids).then((matrixResponse) => {
+          const ids: Array<any> = this.localStorageService.getMatrixIds();
             ids.forEach((id, index) => {
-              this.matrixControllerService.getMatrixByCollectionIndexWithTargets(index)
-                .then((data) => {
-                  this.matrices = [...this.matrices, { id, matrix: data }];
-                })
-                .catch((error) => {
-                  this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-                });
+              this.matrices = [...this.matrices, { id, matrix:  matrixResponse[index]}];
             });
-          }
         });
-
-        if (matrixResponse.length > 0) {
-          this.indexedDbServiceEvent.loadMatrix(true);
-        }
       });
+    });
   }
 
   getActionDate(position) {
