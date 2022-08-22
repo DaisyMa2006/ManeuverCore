@@ -11,13 +11,11 @@
                             <span class="label"><strong>Tipo *</strong></span>
                         </div>
                         <div class="col-md-3">
-                            <!-- <span class="label"></span><br> -->
                             <ejs-radiobutton #radioButtonOne label="{{eventsTypes[0].value}}" name="typeEvent"
                             value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)" checked="typeEventCheckOne">
                         </ejs-radiobutton>
                         </div>
                         <div class="col-md-3">
-                            <!-- <span class="label"></span><br> -->
                             <ejs-radiobutton #radioButtonTwo class="marginTop" label="{{eventsTypes[1].value}}"
                             name="typeEvent" value="{{eventsTypes[1].id}}"
                             (click)="onChangeEventType($event.target)" checked="!typeEventCheckOne"></ejs-radiobutton>
@@ -273,7 +271,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                  <div class="col-md-2-event-actions ml-4">
+                                                  <div id="idActionDiv" class="col-md-2-event-actions ml-4">
                                                       <span class="label"><strong>Acción *</strong></span><br>
                                                       <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 2)" 
                                                       [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
@@ -284,9 +282,9 @@
                                                       <br>
                                                       <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)" *ngIf="detail.validatedTypeElement"></ejs-checkbox>
                                                   </div>
-                                                  <div class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                                                  <div id="divInstructionId" class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                                       <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
-                                                          <div>
+                                                          <div id="instructionId">
                                                               <span class="label"><strong>Instrucción</strong></span><br>
                                                               <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
                                                                   [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
@@ -298,9 +296,9 @@
                                                           </div>
                                                         </div>
                                                   </div>
-                                                  <div class="col-md-2-event-actions mr-4">
+                                                  <div id="divOccurrenceId" class="col-md-2-event-actions mr-4">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                          <div>
+                                                          <div id="occurrenceId">
                                                               <span class="label"><strong>Ocurrencia</strong></span><br>
                                                               <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
                                                                   [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
@@ -312,9 +310,9 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div class="col-md-2-event-actions mr-4">
+                                                  <div id="divConfirmationId" class="col-md-2-event-actions mr-4">
                                                       <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
-                                                          <div>
+                                                          <div id="confirmationId">
                                                               <span class="label"><strong>Confirmación</strong></span><br>
                                                               <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
                                                                   [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">

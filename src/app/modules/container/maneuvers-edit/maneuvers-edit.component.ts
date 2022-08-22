@@ -1325,8 +1325,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   setDates() {
-    this.flow.startDate = this.flow.startDate;
-    this.flow.endDate = this.flow.endDate;
     this.flow.realStartDate = this.flow.realStartDate != null ? this.utils.convertDate(this.flow.realStartDate) : null;
     this.flow.realEndDate = this.flow.realEndDate != null ? this.utils.convertDate(this.flow.realEndDate) : null;
 
