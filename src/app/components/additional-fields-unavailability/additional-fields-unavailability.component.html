@@ -9,9 +9,9 @@
                 </button>
             </div>
             <div class="modal-body">
-                <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1">
-                    <ngb-panel id="custom-panel-1">
-                        <ng-template ngbPanelHeader let-opened="opened">
+                <ngb-accordion id="ngbAccordionModal" #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1">
+                    <ngb-panel id="custom-panel-2">
+                        <ng-template id="templateNgpanel" ngbPanelHeader let-opened="opened">
                             <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">
                                 <h3 class="title my-1 text-left">
                                     Filtros de consulta
@@ -23,7 +23,7 @@
                                 </h3>
                             </button>
                         </ng-template>
-                        <ng-template ngbPanelContent>
+                        <ng-template id="templateNgpanelTwo" ngbPanelContent>
                             <div class="row m-0">
                                 <div class="col-md-3">
                                     <label class="title m-0">Fecha Inicial</label>
