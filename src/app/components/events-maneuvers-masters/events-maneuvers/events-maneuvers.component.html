@@ -123,7 +123,7 @@
                                                           [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                       </datetimekendo>
                                                   </div>
-                                                  <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                                                  <div id="checkInstructionOne" class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
                                                       <span class="label"></span><br>
                                                       <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
                                                   </div>
@@ -132,12 +132,12 @@
                                           <div class="col-md-2-event-actions">
                                               <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                   <div id="eventOccurrenceId">
-                                                      <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                      <datetimekendo #occurence class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                                      <span id="checkOccurrenceOne"  class="label"><strong>Ocurrencia</strong></span><br>
+                                                      <datetimekendo id="kendoEventOccurrenceId" #occurence class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
                                                           [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                       </datetimekendo>
                                                   </div>
-                                                  <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
+                                                  <div id="checkEventOccurrenceId" class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
                                                       <span class="label"></span><br>
                                                       <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
                                                   </div>
@@ -151,7 +151,7 @@
                                                           [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                       </datetimekendo>
                                                   </div>
-                                                  <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
+                                                  <div id="checkConfirmationOne" class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
                                                       <span class="label"></span><br>
                                                       <em [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
                                                   </div>
@@ -208,13 +208,13 @@
                                                   </div>
                                                   <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
-                                                          <div>
+                                                          <div id="divEventInstructionIdTwo">
                                                               <span class="label"><strong>Instrucción</strong></span><br>
-                                                              <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
+                                                              <datetimekendo id="kendoInstructionTwo" #instructionTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
                                                                   [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                               </datetimekendo>
                                                           </div>
-                                                          <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                                                          <div id="checkInstructionTwo" class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
                                                               <span class="label"></span><br>
                                                               <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>
@@ -222,13 +222,13 @@
                                                   </div>
                                                   <div class="col-md-2-event-actions">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                          <div>
+                                                          <div id="divEventOccurrenceIdTwo">
                                                               <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                              <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                                              <datetimekendo id="kendoOccurenceTwo" #occurenceTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
                                                                   [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                               </datetimekendo>
                                                           </div>
-                                                          <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
+                                                          <div id="checkOccurenceTwo" class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
                                                               <span class="label"></span><br>
                                                               <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>
@@ -236,13 +236,13 @@
                                                   </div>
                                                   <div class="col-md-2-event-actions">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
-                                                          <div>
+                                                          <div id="divEventConfirmationIdTwo">
                                                               <span class="label"><strong>Confirmación</strong></span><br>
-                                                              <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
+                                                              <datetimekendo id="kendoConfirmationTwo" #confirmationTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
                                                                   [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                               </datetimekendo>
                                                           </div>
-                                                          <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
+                                                          <div id="checkConfirmationTwo" class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
                                                               <span class="label"></span><br>
                                                               <em [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
                                                           </div>

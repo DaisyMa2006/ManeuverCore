@@ -167,7 +167,7 @@
                                                         [ngClass]="data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion'"></em>
                                                 </span>
                                                 <ng-template id="templateNotLockedAuth" #notLockedAuthorization>
-                                                    <span>
+                                                    <span id="spanTemplateNotLockedAuth">
                                                         <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
                                                             *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' || data.flagAuthorization == 'Ninguna'"
                                                             class="sio-icon ico-preautorizacion sio-icon-auth"></em>
