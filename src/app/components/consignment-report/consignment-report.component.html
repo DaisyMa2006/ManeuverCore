@@ -154,8 +154,8 @@
                                     </e-column>
                                     <e-column field='flagAuthorization' headerText='Pre autorización'
                                         textAlign='Center' [filter]='filter' width='60'>
-                                        <ng-template #template let-data>
-                                            <div (mouseover)="enablePreAuthorization(data.flows)">
+                                        <ng-template id="templateAuth" #template let-data>
+                                            <div id="enableTemplateAuth" (mouseover)="enablePreAuthorization(data.flows)">
                                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID && enableRowPreAuthorization; else notLockedAuthorization"
                                                     class="pointer" (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
                                                     <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
@@ -166,8 +166,8 @@
                                                         class="sio-icon ico-preautorizacion sio-icon-auth color-purple sio-icon-opacity"
                                                         [ngClass]="data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion'"></em>
                                                 </span>
-                                                <ng-template #notLockedAuthorization>
-                                                    <span>
+                                                <ng-template id="templateNotLockedAuth" #notLockedAuthorization>
+                                                    <span id="spanTemplateNotLockedAuth">
                                                         <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
                                                             *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' || data.flagAuthorization == 'Ninguna'"
                                                             class="sio-icon ico-preautorizacion sio-icon-auth"></em>
@@ -182,7 +182,7 @@
                                     </e-column>
                                     <e-column field='consignmentImpact.operativeImpact' headerText='IO'
                                         [filter]='filter' width='30'>
-                                        <ng-template #template let-data>
+                                        <ng-template id="templateImpact" #template let-data>
                                             <div *ngIf="validated.CARGAR_IMPACTO_OPERATIVO; else dontShowModalrol">
                                                 <div class="pointer"
                                                     (click)="changeLevelImpactEvent(data, dataConsignment, dateConsult)">
@@ -198,7 +198,7 @@
                                     </e-column>
                                     <e-column field='consignmentImpact.recele' headerText='RE' [filter]='filter'
                                         width='30'>
-                                        <ng-template #template let-dataConsignment>
+                                        <ng-template id="templateManeuvers" #template let-dataConsignment>
                                             <div class="circle pointer"
                                                 [ngClass]="dataConsignment.receleError ? 'circleRed' : 'circle'"
                                                 *ngIf="dataConsignment.consignmentImpact.recele; else templateNameOne"
@@ -215,7 +215,7 @@
                                     </e-column>
                                     <e-column field='flowConsignmentGroup.groupNumber' headerText='GRP'
                                         [filter]='filter' width='35' [visible]='false'>
-                                        <ng-template #template let-dataConsignment>
+                                        <ng-template id="templateGroup" #template let-dataConsignment>
                                             <div
                                                 *ngIf="dataConsignment.flowConsignmentGroup.groupNumber != 0; else templateNameThree">
                                                 <div class="d-inline-flex p-2">
@@ -232,7 +232,7 @@
                                     <e-column field='actualStatus.description' headerText='Estado' [filter]='filter'
                                         clipMode='EllipsisWithTooltip' width='80'></e-column>
                                     <e-column headerText='SEC' width='150'>
-                                        <ng-template #template let-dataConsignment>
+                                        <ng-template id="templateManeuversReports" #template let-dataConsignment>
                                             <div class="row col-md-12">
                                                  <div class="my-auto" *ngFor="let flow of dataConsignment.flows; let i = index">
                                                     <ejs-tooltip *ngIf="i < 4">
@@ -256,18 +256,18 @@
                                                     </ejs-tooltip>
                                                 </div>
                                                  <div class="my-auto">
-                                                    <ejs-tooltip content="Detalle maniobras" *ngIf="dataConsignment.flows.length > 4">
+                                                    <ejs-tooltip id="tooltipReport" content="Detalle maniobras" *ngIf="dataConsignment.flows.length > 4">
                                                         <div class="create-container-div">
                                                             <div class="my-2 ml-1 pointer">
                                                                 <span class="bg-sio-white-gray p-1 rounded text-light"
                                                                     (click)="modalFlows(dataConsignment.flows, dataConsignment, dataConsignment.consecutive, dataConsignment.flowConsignmentGroup.groupNumber)"
-                                                                    data-toggle="modal" data-target="#modalFlows"> ... </span>
+                                                                    data-toggle="modal" data-target="#modalFlowsReport"> ... </span>
                                                             </div>
                                                         </div>
                                                     </ejs-tooltip>
                                                 </div>
                                                  <div class="my-auto">
-                                                    <ejs-tooltip content="Crear Maniobra"
+                                                    <ejs-tooltip id="tooltipCreate" content="Crear Maniobra"
                                                         *ngIf="(!['Ejecutada', 'Cancelada'].includes(dataConsignment.actualStatus.value) && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
                                                         <div class="text-right sio-mt-8 ml-1 pointer"
                                                             (click)="modalCreateManeuver(dataConsignment)">
@@ -366,7 +366,7 @@
         </div>
     </div>
 </div>
-<div class="modal" id="modalFlows" role="dialog" data-backdrop="static" data-keyboard="false">
+<div class="modal" id="modalFlowsReport" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="false" role="document">
         <div class="modal-content">
             <div class="modal-header">
