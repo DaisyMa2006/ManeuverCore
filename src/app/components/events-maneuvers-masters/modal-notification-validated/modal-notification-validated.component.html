@@ -35,7 +35,7 @@
                                     <span
                                         *ngIf="(data.originPanel == consignmentPanel || data.originPanel == eventsPanel) && data.pageRoute.route != null; else notRoute">
                                         <a target="_blank" class="link pointer"
-                                            href="{{data.pageRoute.route}}">
+                                            href="{{data.pageRoute.route}}" rel="noopener">
                                             <span id="linkManeuvers" class="sio-a-primary"><strong>{{data.pageRoute.name}}</strong></span>
                                         </a>
                                     </span>
