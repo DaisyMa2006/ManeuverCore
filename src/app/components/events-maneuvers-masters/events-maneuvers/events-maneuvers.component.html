@@ -104,7 +104,7 @@
                                                       [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
                                                   </datetimekendo>
                                           </div>
-                                            <div class="col-md-2-event-actions ml-2">
+                                            <div id="eventActionId" class="col-md-2-event-actions ml-2">
                                               <span class="label"><strong>Acción *</strong></span><br>
                                               <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 1)" 
                                               [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
@@ -117,7 +117,7 @@
                                           </div>
                                           <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                               <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
-                                                  <div>
+                                                  <div id="eventInstrutionId">
                                                       <span class="label"><strong>Instrucción</strong></span><br>
                                                       <datetimekendo #instruction class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
                                                           [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
@@ -131,7 +131,7 @@
                                           </div>
                                           <div class="col-md-2-event-actions">
                                               <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                  <div>
+                                                  <div id="eventOccurrenceId">
                                                       <span class="label"><strong>Ocurrencia</strong></span><br>
                                                       <datetimekendo #occurence class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
                                                           [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
@@ -145,7 +145,7 @@
                                           </div>
                                           <div class="col-md-2-event-actions">
                                               <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
-                                                  <div>
+                                                  <div id="eventConfirmationId">
                                                       <span class="label"><strong>Confirmación</strong></span><br>
                                                       <datetimekendo #confirmation class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
                                                           [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
