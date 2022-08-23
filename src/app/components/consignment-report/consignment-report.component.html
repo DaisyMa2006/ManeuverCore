@@ -155,7 +155,7 @@
                                     <e-column field='flagAuthorization' headerText='Pre autorización'
                                         textAlign='Center' [filter]='filter' width='60'>
                                         <ng-template id="templateAuth" #template let-data>
-                                            <div (mouseover)="enablePreAuthorization(data.flows)">
+                                            <div id="enableTemplateAuth" (mouseover)="enablePreAuthorization(data.flows)">
                                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID && enableRowPreAuthorization; else notLockedAuthorization"
                                                     class="pointer" (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
                                                     <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
@@ -166,7 +166,7 @@
                                                         class="sio-icon ico-preautorizacion sio-icon-auth color-purple sio-icon-opacity"
                                                         [ngClass]="data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion'"></em>
                                                 </span>
-                                                <ng-template #notLockedAuthorization>
+                                                <ng-template id="templateNotLockedAuth" #notLockedAuthorization>
                                                     <span>
                                                         <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
                                                             *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' || data.flagAuthorization == 'Ninguna'"
