@@ -13,7 +13,7 @@ export class ElementModel extends Deserializable {
     subareaName: string;
     system: string;
     aditionalInfoList?: any;
-
+    esquemaCalidad: string;
     constructor() {
         super();
 
@@ -27,5 +27,6 @@ export class ElementModel extends Deserializable {
         this.subareaName = null;
         this.system = null;
         this.aditionalInfoList = null;
+        this.esquemaCalidad = null;
     }
 }
