@@ -79,7 +79,7 @@
                                 <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
                                     <ejs-tooltip *ngIf="i < 4">
                                         <ng-template #content>
-                                            <div id="contentTooltip" class="toolbarContainer">
+                                            <div id="contentTooltipAffectation" class="toolbarContainer">
                                                 <p class="colorLetter">
                                                     {{data.flows[i].consecutive}}
                                                     ({{data.flows[i].flowStatusName}})<br>
@@ -111,9 +111,9 @@
                         </div>
                     </div>
                     <ng-template id="templetateSecuenceNotEdit" #notEditManeuvers>
-                        <div class="row col-md-12 p-0 m-0">
+                        <div id="affectationSecuenceNotEdit" class="row col-md-12 p-0 m-0">
                             <div class="col-auto" *ngFor="let flow of data.flows; let i = index">
-                                <ejs-tooltip>
+                                <ejs-tooltip id="tooltipSecuenceNotEdit">
                                     <ng-template #content>
                                         <div id="contentTooltip" class="toolbarContainer">
                                             <p class="colorLetter">
@@ -130,7 +130,7 @@
                                     </a>
                                 </ejs-tooltip>
                             </div>
-                            <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
+                            <ejs-tooltip id="tooltipDetailEdit" content="Detalle maniobras" *ngIf="data.flows.length > 4">
                                 <div class="create-container-div">
                                     <div class="my-2 mx-1 pointer">
                                         <span class="bg-sio-white-gray p-1 rounded text-light"
