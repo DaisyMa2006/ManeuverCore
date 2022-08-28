@@ -128,11 +128,6 @@ export class ModalValidateElementComponent implements OnInit {
     });
   }
 
-  getPageRoute(elementError): any {
-    let pageRoute = {};
-    return pageRoute;
-  }
-
   closeModal(){
     this.modalValidateElement.hide();
   }

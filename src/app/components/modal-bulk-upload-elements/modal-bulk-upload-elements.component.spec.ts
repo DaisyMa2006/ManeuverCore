@@ -1,90 +1,52 @@
-import { Component, OnInit, Output, ViewChild, EventEmitter, ElementRef } from '@angular/core';
-import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { fileData } from '@mocks/elementsInFileMock';
 
-@Component({
-  selector: 'modal-bulk-upload-elements',
-  templateUrl: './modal-bulk-upload-elements.component.html',
-  styleUrls: ['./modal-bulk-upload-elements.component.scss']
-})
+import { ModalBulkUploadElementsComponent } from './modal-bulk-upload-elements.component';
 
-export class ModalbulkUploadElementsComponent implements OnInit {
+describe('ModalBulkUploadElementsComponent', () => {
+  let component: ModalBulkUploadElementsComponent;
+  let fixture: ComponentFixture<ModalBulkUploadElementsComponent>;
 
-  @Output() flowsFile = new EventEmitter();
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ ModalBulkUploadElementsComponent ]
+    })
+    .compileComponents();
+  });
 
-  /*Define propiedades en modal */
-  @ViewChild('modalbulkUploadElements', { static: false }) public modalbulkUploadElements: DialogComponent;
-  public widthModalbulkUploadElements = '30%';
-  public animationSettingsOpenAffectations = { effect: 'None' };
-  public position: object = { X: 'center', Y: 'center' };
-  public titleModal = 'Ingreso elemento SIO';
-  
-  @ViewChild('file') file: ElementRef;
-  public fileName: string;
-  public messageError: string = '';
-  dataFile: any;
-  disableLoadFile: boolean = true;
-  constructor() { 
-    // This is intentional 
-  }
+  beforeEach(() => {
+    fixture = TestBed.createComponent(ModalBulkUploadElementsComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
 
-  ngOnInit() {       
-    // This is intentional
-  }
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
 
-  showModal(){
-    this.clearModal();
-    this.modalbulkUploadElements.show();
-  }  
+  it('should show modal', () => {
+    component.file = jasmine.createSpyObj('file', ['nativeElement']);
+    component.modalbulkUploadElements = jasmine.createSpyObj('modalbulkUpdloadElements', ['show']);
+    component.showModal();
+    expect(component.modalbulkUploadElements.show).toHaveBeenCalled();
+  });
 
-  clearModal(){
-    this.messageError = '';
-    this.fileName = '';
-    this.onFileRemove();
-  }
+  it('should unSelect File', () => {
+    component.file = jasmine.createSpyObj('file', ['nativeElement']);
+    component.unSelectFile();
+    expect(component.file.nativeElement.value).toEqual('');
+  });
 
-  unSelectFile(){
-    this.fileName = '';
-    this.onFileRemove();
-  }
+  it('should decodify file', () => {
+    component.dataFile = JSON.parse(JSON.stringify(fileData));
+    spyOn(component.elementsFile, 'emit');
+    component.decodifyFile();
+    expect(component.elementsFile.emit).toHaveBeenCalled();
+  });
 
-  closeModal() {
-    this.modalbulkUploadElements.hide();
-  }
-
-  /**
-   * Evento para eliminar archivo cargado
-   * @param args
-   */
-   onFileRemove(): void {
-    this.file.nativeElement.value = "";
-  }
-
-  /* istanbul ignore next */
-  onSuccess(args: any) {
-    if (args.length > 0) {
-      this.messageError = '';
-      if(args[0].type != 'text/csv' && args[0].type != 'text/plain'){
-        this.messageError = 'El formato del archivo seleccionado no es válido';
-        return;
-      }
-      this.fileName = args[0].name;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        this.dataFile = (<any>e.target).result;
-        this.disableLoadFile = false;
-      }
-      reader.readAsText(args[0]);
-    }
-  }
-
-  decodifyFile() {
-    let flowsInString: string[] = this.dataFile.split("\r\n");
-    let flows = flowsInString.map(itemFlow => {
-      return itemFlow.split(";");
-    });
-
-    this.disableLoadFile = true;
-    this.flowsFile.emit(flows);
-  }
-}
+  it('should hide modal', () => {
+    component.modalbulkUploadElements = jasmine.createSpyObj('modalbulkUploadElements', ['hide']);
+    component.closeModal();
+    expect(component.modalbulkUploadElements.hide).toHaveBeenCalled();
+  });
+});

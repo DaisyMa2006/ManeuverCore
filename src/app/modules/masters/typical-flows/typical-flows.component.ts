@@ -378,8 +378,6 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         && (!isNullOrUndefined(elements[i].companySName)&& elements[i].companySName != '')
         && (!isNullOrUndefined(elements[i].subareaId) && elements[i].subareaId != '')
         && (!isNullOrUndefined(elements[i].subareaName) && elements[i].subareaName != '')
-        && (!isNullOrUndefined(elements[i].areaId) && elements[i].areaId != '')
-        && (!isNullOrUndefined(elements[i].areaName) && elements[i].areaName != '')
         && (!isNullOrUndefined(elements[i].voltageLevel) && elements[i].voltageLevel != '')
         && (!isNullOrUndefined(elements[i].TensionSE) && elements[i].TensionSE != '')
         && (!isNullOrUndefined(elements[i].substationId) && elements[i].substationId != '')
