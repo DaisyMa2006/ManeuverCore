@@ -1669,7 +1669,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     let notOperativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.noOperativo);
     let operativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.operativo);
     actionsDisponible.forEach(actionDisponible => {
-      let actionsNotOperative = notOperativeActions.filter(itemAction => itemAction.elementCausingId == actionDisponible.elementId);
+      let actionsNotOperative = notOperativeActions.filter(itemAction => (itemAction.elementCausingId == actionDisponible.elementId && itemAction.qualityScheme == actionDisponible.qualityScheme && !isNullOrUndefined(itemAction.qualityScheme)));
       if (!isNullOrUndefined(actionsNotOperative) && actionsNotOperative.length > 0) {
         let actionsOperative = [];
         actionsNotOperative.forEach(actionNotOperative => {
@@ -1711,7 +1711,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         elementExistInSubSystem = subSystems[i].elements.find(itemSubSystemElement => itemSubSystemElement.id == element.id);
         if (!isNullOrUndefined(elementExistInSubSystem)) { break; }
       }
-      if (isNullOrUndefined(elementExistInSubSystem)) {
+      if (isNullOrUndefined(elementExistInSubSystem) && element.esquemaCalidad == actionInDisponible.qualityScheme && !isNullOrUndefined(actionInDisponible.qualityScheme)) {
         let elementInfo = {
           elementId: element.id,
           elementName: element.name,
