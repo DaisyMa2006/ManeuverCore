@@ -623,6 +623,7 @@ export class EventsManeuversComponent implements OnInit {
     action.elementName = actionClone.elementName;
     action.elementTypeId = actionClone.elementTypeId;
     action.elementCompanyName = actionClone.elementCompanyName;
+    action.qualityScheme = actionClone.qualityScheme;
     action.validatedTypeElement = this.defineTypeElement(actionClone.elementTypeId);
     action.elementCompanyShortName = actionClone.elementCompanyShortName;
     action.actionTypeId = actionClone.actionTypeId;
@@ -1249,6 +1250,7 @@ export class EventsManeuversComponent implements OnInit {
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
+    arrayActions[0].qualityScheme = arrayActions[1].qualityScheme = event.itemData.esquemaCalidad;
     arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
   }
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
