@@ -439,6 +439,7 @@ eventData: any [] = [];
     action.elementId = element.id; 
     action.elementName = element.name;
     action.elementTypeId = element.typeId; 
+    action.qualityScheme = element.esquemaCalidad;
     action.validatedTypeElement = index == 0 ? typeActions[0].validatedTypeElement : typeActions[1].validatedTypeElement;
     action.elementCompanyName = element.companyName; 
     action.elementCompanyShortName = element.companyShortName;
@@ -772,6 +773,7 @@ eventData: any [] = [];
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
+    arrayActions[0].qualityScheme = arrayActions[1].qualityScheme = event.itemData.esquemaCalidad;
     arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
     //Valida tipo de elemento para definir accion por defecto
     let validatedString = event.itemData.typeId.toUpperCase();

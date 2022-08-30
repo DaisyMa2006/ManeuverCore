@@ -108,7 +108,7 @@ export class SuspensionModalComponent implements OnInit {
     this.clearForm();
     this.clearAfterSave();
     let elementConsignment = this.allElements.find(e => e.id == dataGridSelect.element.id);
-    this.causeList = elementConsignment.system != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
+    this.causeList = elementConsignment.esquemaCalidad != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     this.loadingScreenService.startLoading();
     this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
       if(resp.length > 0){

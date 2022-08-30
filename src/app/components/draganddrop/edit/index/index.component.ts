@@ -752,6 +752,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       actionsParams.elementCompanyName = data.companyName;
       actionsParams.elementCompanyShortName = data.company;
       actionsParams.system = data.system;
+      actionsParams.qualityScheme = data.esquemaCalidad;
     }
     return actionsParams;
   }
@@ -1153,6 +1154,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           company: elementItem.company,
           companyName: elementItem.companyName,
           system: elementItem.system,
+          esquemaCalidad: elementItem.esquemaCalidad,
           id: elementItem.id,
           disabled: 'false'
         });
@@ -1765,7 +1767,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.elementsPartners.forEach(element => {
         const elementPatner = allElements.filter(item => item.id === element.id);
         if (elementPatner.length !== 0) {
-          element.system = elementPatner[0].system
+          element.system = elementPatner[0].system;
+          element.esquemaCalidad = elementPatner[0].esquemaCalidad;
           element.disabled = 'false';
           _partnersElements = _partnersElements.concat(element);
         }
@@ -1784,6 +1787,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             company: action.elementCompanyShortName,
             companyName: action.elementCompanyName,
             system: action.system,
+            esquemaCalidad: action.qualityScheme,
             disabled: 'true'
           }];
         }

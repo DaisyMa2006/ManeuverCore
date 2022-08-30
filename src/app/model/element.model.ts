@@ -14,6 +14,7 @@ export class ElementModel extends Deserializable {
     subareaName: string;
     system: string;
     aditionalInfoList?: any;
+    esquemaCalidad: string;
     maneuverTime: number;
     consignable: boolean;
     encapsulated: boolean;
@@ -43,6 +44,7 @@ export class ElementModel extends Deserializable {
         this.subareaName = null;
         this.system = null;
         this.aditionalInfoList = null;
+        this.esquemaCalidad = null;
         this.maneuverTime = null;
         this.consignable = null;
         this.encapsulated = null;

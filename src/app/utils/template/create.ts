@@ -84,6 +84,7 @@ export default class CreateUtil {
         model.elementCompanyName = actionModel.elementCompanyName;
         model.elementCompanyShortName = actionModel.elementCompanyShortName;
         model.system = actionModel.system;
+        model.qualityScheme = actionModel.qualityScheme;
         model.errorData = new errorTooltipModel();
 
         //Origin panel
