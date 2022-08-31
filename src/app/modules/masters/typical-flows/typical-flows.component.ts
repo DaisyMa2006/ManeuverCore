@@ -30,8 +30,6 @@ import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SubareaModel } from '@models/SubArea.model';
 import { SubsystemModel } from '@models/Subsystem.model';
 import { SubsystemElementModel } from '@models/SubsystemElement.model';
-import * as XLSX from 'xlsx';
-import { resolve } from 'dns';
 @Component({
   selector: 'app-typical-flow',
   templateUrl: './typical-flows.component.html',
@@ -324,7 +322,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
           promises.push(
             this[environment.methodsForLoadElementFile[j]]((elementsInFile[i][j]).toString().trim(), i-1)
             .then((objectError) => {
-              if(isNullOrUndefined(this.errorInFile[objectError.position])){
+              if(this.utilities.isNullOrUndefined(this.errorInFile[objectError.position])){
                 let error = new ErrorElementFileModel();
                 error.elementName = objectError.elementName;
                 error.sioSubsystemElements =  this.elementsToCreate[objectError.position].sioSubsystemElements;
@@ -338,7 +336,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         }
       }
       Promise.all(promises).then(() => {
-        if(!isNullOrUndefined(this.errorInFile.find(itemError => Object.values(itemError).some(itemValue => itemValue != "0K")))) {
+        if(!this.utilities.isNullOrUndefined(this.errorInFile.find(itemError => Object.values(itemError).some(itemValue => itemValue != "0K")))) {
           this.loadingScreenService.stopLoading();
           this.modalBulkUploadElements.closeModal();
           this.createDataInFile(this.elementsToCreate);
@@ -369,19 +367,19 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
     return new Promise(resolve => {
       let promises = [];
       for(let i = 0; i < elements.length; i++) {
-        var removeIncompleteElements=((!isNullOrUndefined(elements[i].name) && elements[i].name != '')
-        && (!isNullOrUndefined(elements[i].system) && elements[i].system != '')
-        && (!isNullOrUndefined(elements[i].encapsulated) && elements[i].encapsulated != '')
-        && (!isNullOrUndefined(elements[i].qualityScheme) && elements[i].qualityScheme != '')
-        && (!isNullOrUndefined(elements[i].typeId) && elements[i].typeId != '')
-        && (!isNullOrUndefined(elements[i].claseOrig) && elements[i].claseOrig != '')
-        && (!isNullOrUndefined(elements[i].companySName)&& elements[i].companySName != '')
-        && (!isNullOrUndefined(elements[i].subareaId) && elements[i].subareaId != '')
-        && (!isNullOrUndefined(elements[i].subareaName) && elements[i].subareaName != '')
-        && (!isNullOrUndefined(elements[i].voltageLevel) && elements[i].voltageLevel != '')
-        && (!isNullOrUndefined(elements[i].TensionSE) && elements[i].TensionSE != '')
-        && (!isNullOrUndefined(elements[i].substationId) && elements[i].substationId != '')
-        && (!isNullOrUndefined(elements[i].substationName) && elements[i].substationName != '')
+        var removeIncompleteElements=((!this.utilities.isNullOrUndefined(elements[i].name) && elements[i].name != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].system) && elements[i].system != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].encapsulated) && elements[i].encapsulated != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].qualityScheme) && elements[i].qualityScheme != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].typeId) && elements[i].typeId != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].claseOrig) && elements[i].claseOrig != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].companySName)&& elements[i].companySName != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].subareaId) && elements[i].subareaId != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].subareaName) && elements[i].subareaName != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].voltageLevel) && elements[i].voltageLevel != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].TensionSE) && elements[i].TensionSE != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].substationId) && elements[i].substationId != '')
+        && (!this.utilities.isNullOrUndefined(elements[i].substationName) && elements[i].substationName != '')
         && (elementNames[i]));     
         if(!removeIncompleteElements)
         {
@@ -440,7 +438,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let nameFilter = this.elements.find(itemList => itemList.name == name);
       let errorInFile = posibleErrors[0];
       let nameExist=false;
-      if(!isNullOrUndefined(nameFilter)) 
+      if(!this.utilities.isNullOrUndefined(nameFilter)) 
       {
         nameExist=true;
         this.MessageErrorOrSuccessAlert("El elemento registrado ya existe en la fila: " + (position+2).toString() + ".", "error", "", "text");
@@ -464,7 +462,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateSystem").errors;
       let systemFilter = environment.systemsList.find(itemList => itemList == system);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(systemFilter)) 
+      if(!this.utilities.isNullOrUndefined(systemFilter)) 
         this.elementsToCreate[position].system = system;
       else {
         errorInFile = system == '' ? posibleErrors[2] : posibleErrors[1];
@@ -496,7 +494,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateTypeId").errors;
       let typeIdFilter = environment.typeIdList.find(itemList => itemList == typeId);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(typeIdFilter)) 
+      if(!this.utilities.isNullOrUndefined(typeIdFilter)) 
       {
         this.elementsToCreate[position].typeId = typeId;
         this.elementsToCreate[position].claseOrig = typeId;
@@ -516,7 +514,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         || itemList.name == company
         || itemList.shorName == company);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(nameFilter)) {
+      if(!this.utilities.isNullOrUndefined(nameFilter)) {
         this.elementsToCreate[position].companyId = nameFilter.id;
         this.elementsToCreate[position].companyName = nameFilter.name;
         this.elementsToCreate[position].companyShortName = nameFilter.shorName;
@@ -534,7 +532,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let subAreaFilter = this.subAreaList.find(itemList => itemList.subareaId == subArea 
         || "SubArea "+itemList.subareaName == subArea);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(subAreaFilter)) {
+      if(!this.utilities.isNullOrUndefined(subAreaFilter)) {
         this.elementsToCreate[position].subAreaId = subAreaFilter.subareaId;
         this.elementsToCreate[position].subareaName = "SubArea " + subAreaFilter.subareaName;
       }else {
@@ -567,7 +565,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let substationFilter = this.substationsList.find(itemList => itemList.id == substation
         || itemList.name == substation);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(substationFilter)) {
+      if(!this.utilities.isNullOrUndefined(substationFilter)) {
         this.elementsToCreate[position].substationid = substationFilter.id;
         this.elementsToCreate[position].substationName = substationFilter.name;
       }else {
@@ -585,7 +583,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       var subsystemsElements = Array<SubsystemElementModel>();
       let subSystemFilter = this.subSystemsList.find(itemList => itemList.id == subsystem
         || itemList.name == subsystem);
-      if(!isNullOrUndefined(subSystemFilter)) {
+      if(!this.utilities.isNullOrUndefined(subSystemFilter)) {
         let subsystemElement= new SubsystemElementModel();
         subsystemElement.elementId=this.elementsToCreate[position].id;
         subsystemElement.subSystemId=subSystemFilter.id;
