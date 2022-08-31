@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Output, ViewChild, AfterViewInit, Input } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { ToolbarItems } from '@syncfusion/ej2-grids';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
@@ -39,6 +39,7 @@ import { resolve } from 'dns';
   styleUrls: ['./typical-flows.component.css']
 })
 export class TypicalFlowsComponent implements OnInit, AfterViewInit {
+  @Input() elementsList: any;
   typicalFlowTypes: TypeValuesModel[];
   typicalFlowsByElement: Array<TypicalFlowElementModel> = [];
   elements: Array<any> = [];
