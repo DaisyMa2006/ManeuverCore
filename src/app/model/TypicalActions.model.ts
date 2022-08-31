@@ -41,7 +41,7 @@ export class TypicalsActionsModel extends Deserializable {
     system: string;
     causeOrigin: string
     additionalFieldsValue;
-
+    qualityScheme: string;
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
     actionType: TypeValueModel;
     elementType: string;
@@ -90,4 +90,5 @@ export class CreateTypicalsActionsParams extends Deserializable {
     system: string;
     originPanelId: string;
     originPanel: string;
+    qualityScheme: string;
 }

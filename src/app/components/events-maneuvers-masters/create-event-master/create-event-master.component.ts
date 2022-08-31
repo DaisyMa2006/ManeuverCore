@@ -527,7 +527,7 @@ export class CreateEventMasterComponent implements OnInit {
     const daySumThree = moment(moment(actualDay).subtract(3, 'day'));
     let endDate = daySumThree.toDate();    
 
-    this.unavailabilityAssociatedComponent.showModal(startDate, endDate);
+    this.unavailabilityAssociatedComponent.showModal(startDate, endDate, this.defaultCause);
   }
 
   addActionUnavailableEvent(event) {

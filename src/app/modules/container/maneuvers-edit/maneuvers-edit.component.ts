@@ -1660,7 +1660,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     let notOperativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.noOperativo);
     let operativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.operativo);
     actionsDisponible.forEach(actionDisponible => {
-      let actionsNotOperative = notOperativeActions.filter(itemAction => itemAction.elementCausingId == actionDisponible.elementId);
+      let actionsNotOperative = notOperativeActions.filter(itemAction => (itemAction.elementCausingId == actionDisponible.elementId && itemAction.qualityScheme == actionDisponible.qualityScheme && !isNullOrUndefined(itemAction.qualityScheme)));
       if (!this.utilities.isNullOrUndefined(actionsNotOperative) && actionsNotOperative.length > 0) {
         let actionsOperative = [];
         actionsNotOperative.forEach(actionNotOperative => {
@@ -1671,6 +1671,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             elementCompanyName: actionNotOperative.elementCompanyName,
             elementCompanyShortName: actionNotOperative.elementCompanyShortName,
             system: actionNotOperative.system,
+            esquemaCalidad: actionNotOperative.qualityScheme,
             cano: ''
           };
           let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
@@ -1701,7 +1702,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         elementExistInSubSystem = subSystem.elements.find(itemSubSystemElement => itemSubSystemElement.id == element.id);
         if (!this.utilities.isNullOrUndefined(elementExistInSubSystem)) { break; }
       }
-      if (this.utilities.isNullOrUndefined(elementExistInSubSystem)) {
+      if (this.utilities.isNullOrUndefined(elementExistInSubSystem) && element.esquemaCalidad == actionInDisponible.qualityScheme && !this.utilities.isNullOrUndefined(actionInDisponible.qualityScheme)) {
         let elementInfo = {
           elementId: element.id,
           elementName: element.name,
@@ -1709,6 +1710,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           elementCompanyName: element.companyName,
           elementCompanyShortName: element.companyShortName,
           system: element.system,
+          esquemaCalidad: element.esquemaCalidad,
           cano: element.cano
         };
         let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
@@ -1728,6 +1730,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     actionsParams.elementCompanyName = element.elementCompanyName;
     actionsParams.elementCompanyShortName = element.elementCompanyShortName;
     actionsParams.system = element.system;
+    actionsParams.qualityScheme = element.esquemaCalidad;
     actionsParams.PriorAuthorizationValue = false;
     actionsParams.order = this.actions.length;
     actionsParams.type = environment.ce;
@@ -1770,6 +1773,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                 company: actionToCreateDisponible.elementCompanyShortName,
                 companyName: actionToCreateDisponible.elementCompanyName,
                 system: actionToCreateDisponible.system,
+                esquemaCalidad: actionToCreateDisponible.qualityScheme,
                 disabled: 'false'
               });
             }
@@ -1792,6 +1796,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                 company: actionToCreateInDisponible.elementCompanyShortName,
                 companyName: actionToCreateInDisponible.elementCompanyName,
                 system: actionToCreateInDisponible.system,
+                esquemaCalidad: actionToCreateInDisponible.qualityScheme,
                 disabled: 'false'
               });
             }
@@ -1800,6 +1805,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       }
       this.$draggableEdit.elementsPartners = this.$draggableEdit.elements.slice();
       this.actions = this.changePositionActions(this.actions);
+      this.$draggableEdit.actions = [...this.actions];
       this.saveNewActionsOperative = true;
     }
     this.flowServiceEvent.updateFlowWhenLoadActions(true);

@@ -78,7 +78,7 @@ describe('UnavailabilityAssociatedComponent', () => {
     spyOn(component, 'getActionsByDates');
     const childComponent = jasmine.createSpyObj('modalAddUnavailability', ['show']);
     component.modalAddUnavailability = childComponent;
-    component.showModal(new Date, new Date);
+    component.showModal(new Date, new Date, '');
     expect(component.modalAddUnavailability.show).toHaveBeenCalled();
   });
 

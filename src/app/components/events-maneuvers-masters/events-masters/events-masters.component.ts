@@ -312,9 +312,13 @@ export class EventsMastersComponent implements OnInit {
 
   generateAutomaticMasterEvent() {
     this.loadingScreenService.startLoading();
-    this.eventsMastersService.generateAutomaticMasterEvent({'StartDate':moment(new Date(this.dateStartFilter)).format('YYYY-MM-DD 00:00:00'), 'EndDate':moment(new Date(this.dateEndFilter)).format('YYYY-MM-DD 23:59:59')}).subscribe(() => {
+    this.eventsMastersService.generateAutomaticMasterEvent({'StartDate':moment(new Date(this.dateStartFilter)).format('YYYY-MM-DD 00:00:00'), 'EndDate':moment(new Date(this.dateEndFilter)).format('YYYY-MM-DD 23:59:59')}).subscribe((data) => {
       this.loadingScreenService.stopLoading();
-      this.sioAlertService.alert(this.questionNotification('success', '', 'Eventos maestros creados con éxito.', false))
+      let dataAlert : any = {
+        type : data['created'] ? 'success' : 'info',
+        message : data['created'] ? 'Eventos maestros creados con éxito.' : 'Todos los eventos Maestros se encuentran creados para la fecha.'
+      } 
+      this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, false))
         .then(() => {
           this.grid.clearSelection();
           this.searchEventsMasters();
