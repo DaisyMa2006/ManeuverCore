@@ -21,9 +21,12 @@ export class ManeuverInputModeComponent implements OnInit {
   /**Variables Globales */
   dataEvent: any;
 
-  constructor() { }
+  constructor() { 
+    // This is intentional
+  }
 
   ngOnInit(): void {
+    // This is intentional
   }
 
   showModal(dataEvent) {

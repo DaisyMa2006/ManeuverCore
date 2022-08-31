@@ -25,6 +25,7 @@ export class ModalFlowsComponent implements OnInit {
     private router: Router) { }
 
   ngOnInit() {
+    // This is intentional
   }
 
   openManeuvers(data) {

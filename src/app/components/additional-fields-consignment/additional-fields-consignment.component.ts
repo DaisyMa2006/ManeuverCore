@@ -10,7 +10,7 @@ import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import  sioAlertMessage  from 'src/app/utils/template/sioAlertMessage';
 import Utils from 'src/app/utils/utils';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 
 declare var require: any
 var $ = require('jquery');
@@ -34,7 +34,8 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   cardFiltersCollapsed: boolean = false;
   messageError = null;
   disabledButtonSearch : boolean = true;
-  panel
+  panel;
+  utilities = new Utilities();
   private sioAlert;
 
   @Output() addConsignmentAdditionalFields = new EventEmitter();
@@ -51,7 +52,6 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
 
   ngOnInit() {
     this.filterSettings = { type: 'Excel' };
-    // this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
     this.selectionSettings = { persistSelection: true, type: 'Single', checkboxOnly: false };
     this.pageSettings = { pageCount: 5 };
   }
@@ -67,20 +67,19 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   }
 
   calculateDefaultFilter() {
-    let dateConsult = !isNullOrUndefined(this.action.instructionTime) ? this.action.instructionTime :  this.action.scheduledStartDate
+    let dateConsult = !this.utilities.isNullOrUndefined(this.action.instructionTime) ? this.action.instructionTime :  this.action.scheduledStartDate
     let startDate = new Date(dateConsult);
     let endDate = new Date(dateConsult);
     this.startDateFilter = new Date(startDate.setDate(startDate.getDate() - 1));
     this.minStartDate = moment(moment(this.startDateFilter).subtract('1', 'month')).format('MM/01/YYYY 00:00');
     this.endDateFilter = new Date(endDate.setDate(endDate.getDate() + 1));
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
     
-    const dataSearch = {
+    return {
       'startDate': this.utils.convertDate(this.startDateFilter), 
       'endDate': this.utils.convertDate(this.endDateFilter), 
       'element': this.action.elementId
     };
-    return dataSearch;
   }
 
   getConsignmentsByDates(filters) {
@@ -93,8 +92,6 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
         item.scheduledEndDate = this.utils.convertDateddMMyyyy(item.scheduledEndDate);
         return item
       });
-
-      // this.consignments = this.sortingByHighestDate(data);
       this.loadingScreenService.stopLoading();
     })
     .catch((err) => {
@@ -122,7 +119,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   }
 
   onchangeCheckConsignment(consignment) {
-    if(!isNullOrUndefined(this.dataGridConsignment)) {
+    if(!this.utilities.isNullOrUndefined(this.dataGridConsignment)) {
       if(this.dataGridConsignment.id == consignment.id) {
         this.dataGridConsignment = undefined;
         this.consignments[this.consignments.findIndex(item => item.id == consignment.id)].propertieCheck = false;
@@ -147,12 +144,12 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
 
   valueChangeStartDate(event) {
     this.startDateFilter = moment(event).isBefore(this.minStartDate) ? new Date(this.minStartDate) : event;
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
   }
 
   valueChangeEndDate(event) {
     this.endDateFilter = event;
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
   }
 
   searchConsignmentsByDates() {
@@ -172,7 +169,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   }
 
   addConsignment() {
-    if(!isNullOrUndefined(this.panel)) {
+    if(!this.utilities.isNullOrUndefined(this.panel)) {
       this.addConsignmentAdditionalFields.emit({"consignment": this.dataGridConsignment, "positionAction": this.action.position});
     }else {
       this.actionsServiceEvent.aditionalFields({"consignment": this.dataGridConsignment, "positionAction": this.action.position});
@@ -199,7 +196,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
    * @param args captura eventos en grids
    */
   begin(args:any):void{
-    if(args.requestType == "filtering" && !isNullOrUndefined(args.currentFilteringColumn)) {  
+    if(args.requestType == "filtering" && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {
           args.columns.forEach(col => { col.operator = col.field != 'typeId' ? 'contains' : 'startswith'; });// set the “contains” operator for the columns
     }
   }

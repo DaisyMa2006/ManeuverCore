@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { ActionsModel } from 'src/app/model/Actions.model';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 
 declare var $: any;
 @Component({
@@ -18,7 +18,10 @@ export class DraggableFooterErrorsEditComponent implements OnInit {
   circleColor: string
   block: boolean = false
   messageIsTrue: any;
-  constructor() { }
+  utilities = new Utilities();
+  constructor() { 
+    // This is intentional
+  }
 
   ngOnInit() {
     this.circleColor = 'default-color-circle'
@@ -36,11 +39,11 @@ export class DraggableFooterErrorsEditComponent implements OnInit {
   }
 
   onError(data) {
-    if(!isNullOrUndefined(data)) {
-      this.typeError = !isNullOrUndefined(data.type) ? data.type : data;
+    if(!this.utilities.isNullOrUndefined(data)) {
+      this.typeError = !this.utilities.isNullOrUndefined(data.type) ? data.type : data;
       this.show = true;
-      this.messageIsTrue = !isNullOrUndefined(data.text) ? data.text : undefined;
-      !isNullOrUndefined(data.type) ? this.typeClass(data.type) : this.typeClass(data);
+      this.messageIsTrue = !this.utilities.isNullOrUndefined(data.text) ? data.text : undefined;
+      !this.utilities.isNullOrUndefined(data.type) ? this.typeClass(data.type) : this.typeClass(data);
     }
   }
 

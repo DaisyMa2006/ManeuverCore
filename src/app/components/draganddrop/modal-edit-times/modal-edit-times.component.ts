@@ -6,7 +6,6 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import Utils from 'src/app/utils/utils';
 import { environment } from 'src/environments/environment';
-import { isNullOrUndefined } from 'util';
 import { DatetimeComponent } from '../../datetime/datetime.component';
 import Utilities from 'src/app/utils/utilities';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
@@ -82,17 +81,14 @@ export class ModalEditTimesComponent implements OnInit {
     this.circleColor = 'alert-color-circle';
   }
 
-  ngAfterViewInit() {
-  }
-
   valueChangeInstructionTime(event: any) {
     
     var newValueComponent = null; 
-    if (!isNullOrUndefined(event)) {
+    if (!this.utilities.isNullOrUndefined(event)) {
       newValueComponent = event; 
       if (newValueComponent != null) {
         this.showAlert = false;
-        if (!isNullOrUndefined(this.ocurrenceTime)) {
+        if (!this.utilities.isNullOrUndefined(this.ocurrenceTime)) {
           var ocurrenceTimeConverted = moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();
           newValueComponent >= ocurrenceTimeConverted ? this.showAlert1 = false : this.showAlert = true;
           if (!this.showAlert) {
@@ -111,7 +107,7 @@ export class ModalEditTimesComponent implements OnInit {
 
   valueChangeOcurrenceTime(event: any) {
     var newValueComponent = null; 
-    if (!isNullOrUndefined(event)) {
+    if (!this.utilities.isNullOrUndefined(event)) {
       newValueComponent = event;
       var instructionTimeConverted = moment(this.instructionTime, 'DD/MM/YYYY HH:mm').toDate();
       var confirmationTimeConverted = moment(this.confirmationTime, 'DD/MM/YYYY HH:mm').toDate();
@@ -146,11 +142,11 @@ export class ModalEditTimesComponent implements OnInit {
 
   valueChangeConfirmationTime(event: any) {
     var newValueComponent = null; 
-    if (!isNullOrUndefined(event)) {
+    if (!this.utilities.isNullOrUndefined(event)) {
       newValueComponent = event;
 
-      this.ocurrenceTime = isNullOrUndefined(this.ocurrenceTime) ? this.confirmationTime : this.ocurrenceTime;
-      this.instructionTime = isNullOrUndefined(this.instructionTime) ? this.confirmationTime : this.instructionTime;
+      this.ocurrenceTime = this.utilities.isNullOrUndefined(this.ocurrenceTime) ? this.confirmationTime : this.ocurrenceTime;
+      this.instructionTime = this.utilities.isNullOrUndefined(this.instructionTime) ? this.confirmationTime : this.instructionTime;
 
       this.showAlert3 = false;
       if (this.withOccurrencesTime) {
@@ -177,13 +173,13 @@ export class ModalEditTimesComponent implements OnInit {
   saveTimeAction() {
     if (!this.errorTime(this.instructionTime, 'instrucción') && !this.errorTime(this.ocurrenceTime, 'ocurrencia') && !this.errorTime(this.confirmationTime, 'confirmación')) {
       this.action.instructionTime = this.instructionTime;
-      this.action.instructionTimeChecked = !isNullOrUndefined(this.action.instructionTime);
+      this.action.instructionTimeChecked = !this.utilities.isNullOrUndefined(this.action.instructionTime);
       this.action.occurrenceTime = this.ocurrenceTime;
-      this.action.occurrenceTimeChecked = !isNullOrUndefined(this.action.occurrenceTime);
+      this.action.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(this.action.occurrenceTime);
       this.action.confirmationTime = this.confirmationTime;
-      this.action.confirmationTimeChecked = !isNullOrUndefined(this.action.confirmationTime);
-      this.action.statusTypeId = isNullOrUndefined(this.action.instructionTime) ? environment.type_values.statusApprovedAction :
-        !isNullOrUndefined(this.action.confirmationTime) ? environment.type_values.statusEjecutadaAction : environment.type_values.statusEnEjecucionAction;
+      this.action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(this.action.confirmationTime);
+      this.action.statusTypeId = this.utilities.isNullOrUndefined(this.action.instructionTime) ? environment.type_values.statusApprovedAction :
+        !this.utilities.isNullOrUndefined(this.action.confirmationTime) ? environment.type_values.statusEjecutadaAction : environment.type_values.statusEnEjecucionAction;
 
       if (this.compareActionTimeChanges(this.clonedAction)) {
         this.loadingScreenService.startLoading();
@@ -200,7 +196,6 @@ export class ModalEditTimesComponent implements OnInit {
             .then(() => {
               if (i == this.selectedActions.length - 1) {
                 this.loadingScreenService.stopLoading();
-                //this.clearForm();
                 this.hideModal();
               }
             })
@@ -255,15 +250,13 @@ export class ModalEditTimesComponent implements OnInit {
       = this.ocurrenceTime
       = this.confirmationTime
       = undefined;
-
-    //this.hideModal();
   }
 
   setDisabledTimeValues() {
     if (this.instructionTimeIsDisable()) {
       this.instructionTime = this.ocurrenceTime;
     } else {
-      this.instructionTime = isNullOrUndefined(this.instructionTime) ? this.ocurrenceTime : this.instructionTime;
+      this.instructionTime = this.utilities.isNullOrUndefined(this.instructionTime) ? this.ocurrenceTime : this.instructionTime;
     }
 
     if (this.confirmationTimeIsDisable()) {
@@ -387,9 +380,9 @@ export class ModalEditTimesComponent implements OnInit {
     this.restartOnInitDateTimeComponents(); 
     
     setTimeout(() => {
-      this.instructionTime = !isNullOrUndefined(this.action.instructionTime) ? moment(this.action.instructionTime).format('DD/MM/YYYY HH:mm') : null;
-      this.ocurrenceTime = !isNullOrUndefined(this.action.occurrenceTime) ?  moment(this.action.occurrenceTime).format('DD/MM/YYYY HH:mm') : null;
-      this.confirmationTime = !isNullOrUndefined(this.action.confirmationTime) ?  moment(this.action.confirmationTime).format('DD/MM/YYYY HH:mm') : null;
+      this.instructionTime = !this.utilities.isNullOrUndefined(this.action.instructionTime) ? moment(this.action.instructionTime).format('DD/MM/YYYY HH:mm') : null;
+      this.ocurrenceTime = !this.utilities.isNullOrUndefined(this.action.occurrenceTime) ?  moment(this.action.occurrenceTime).format('DD/MM/YYYY HH:mm') : null;
+      this.confirmationTime = !this.utilities.isNullOrUndefined(this.action.confirmationTime) ?  moment(this.action.confirmationTime).format('DD/MM/YYYY HH:mm') : null;
       this.whithConfirmationTime = this.action.whithConfirmationTime;
       this.withInstructionTime = this.action.withInstructionTime;
       this.withOccurrencesTime = this.action.withOccurrencesTime;

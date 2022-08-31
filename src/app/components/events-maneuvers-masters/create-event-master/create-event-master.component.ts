@@ -4,7 +4,6 @@ import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
 import { GridComponent, PageSettingsModel, ToolbarItems } from '@syncfusion/ej2-angular-grids';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
-import { isNullOrUndefined } from 'util';
 import { DatetimeComponent } from '../../datetime/datetime.component';
 import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
@@ -122,7 +121,7 @@ export class CreateEventMasterComponent implements OnInit {
 
   showModal(dataEditEvent?) {
     this.clearForm();
-    if(!isNullOrUndefined(dataEditEvent)) {
+    if(!this.utilities.isNullOrUndefined(dataEditEvent)) {
       this.modalEventsMaster.width = '800px';     
       this.dataEditEvent = dataEditEvent
       this.setDataToEdit(dataEditEvent);
@@ -171,7 +170,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   onChangeStartDate(event) {
-    if (!isNullOrUndefined(event)) {
+    if (!this.utilities.isNullOrUndefined(event)) {
       this.startDateCreateZone.setValue(event);
       this.startDateEvent = moment(event).format('MM/DD/YYYY HH:mm');
       if(moment(this.endDateEvent).isSameOrBefore(moment(this.startDateEvent))){
@@ -185,7 +184,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   onChangeEndDate(event) { 
-    if(!isNullOrUndefined(event)) {
+    if(!this.utilities.isNullOrUndefined(event)) {
       let endDate = moment(event).format('MM/DD/YYYY HH:mm');
       this.endDateMessage = '';
       if(this.startDateEvent > endDate) {
@@ -200,7 +199,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   onChangeAgent(event) {
-    if(!isNullOrUndefined(event.itemData)) {
+    if(!this.utilities.isNullOrUndefined(event.itemData)) {
       this.defaultAgent = event.itemData.id;
       this.defaultAgentShorName = event.itemData.value;
       this.agentMessage = '';
@@ -217,7 +216,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   onChangeCause(event) {
-    if(!isNullOrUndefined(event.itemData)) {
+    if(!this.utilities.isNullOrUndefined(event.itemData)) {
       this.defaultCause = event.itemData.id;
       this.causeMessage = '';
       this.calculateClassifications(event.itemData.id);
@@ -243,16 +242,15 @@ export class CreateEventMasterComponent implements OnInit {
   setClassificationList(classificationsIds:Array<any>) {
     this.classificationList = classificationsIds.map(classificationItem => {
       let classificationFind = this.classifications.find(itemClassification => itemClassification.id == classificationItem);
-      let classification = {id: classificationFind.id, value: classificationFind.value};
-      return classification;
+      return {id: classificationFind.id, value: classificationFind.value};
     });
   }
 
   onChangeClassification(event) {
-    if(!isNullOrUndefined(event.itemData)) {
+    if(!this.utilities.isNullOrUndefined(event.itemData)) {
       this.defaultClassification = event.itemData.id;
       this.classificationMessage = '';
-      this.checkCNO = !isNullOrUndefined(environment.classificationsForActiveCheckCNO.find(itemClassification => itemClassification == event.itemData.id));
+      this.checkCNO = !this.utilities.isNullOrUndefined(environment.classificationsForActiveCheckCNO.find(itemClassification => itemClassification == event.itemData.id));
       this.checkENS = !this.checkCNO;      
       this.checksMessage = '';
     }
@@ -289,12 +287,12 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   validateForm() {
-    this.startDateMessage = (isNullOrUndefined(this.startDateEvent)) ? 'La Fecha/Hora inicio es obligatoria.' : '';
-    this.endDateMessage = (isNullOrUndefined(this.endDateEvent)) ? 'La Fecha/Hora fin es obligatoria.' : this.endDateMessage != '' ? this.endDateMessage : '';
-    this.agentMessage = (isNullOrUndefined(this.defaultAgent) || this.defaultAgent == '') ? 'El campo Agente es obligatorio.' : '';
-    this.descriptionMessage = (isNullOrUndefined(this.valueDescription) || this.valueDescription == '') ? 'El campo Descripción es obligatorio.' : '';
-    this.causeMessage = (isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
-    this.classificationMessage = (isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
+    this.startDateMessage = (this.utilities.isNullOrUndefined(this.startDateEvent)) ? 'La Fecha/Hora inicio es obligatoria.' : '';
+    this.endDateMessage = (this.utilities.isNullOrUndefined(this.endDateEvent)) ? 'La Fecha/Hora fin es obligatoria.' : this.endDateMessage != '' ? this.endDateMessage : '';
+    this.agentMessage = (this.utilities.isNullOrUndefined(this.defaultAgent) || this.defaultAgent == '') ? 'El campo Agente es obligatorio.' : '';
+    this.descriptionMessage = (this.utilities.isNullOrUndefined(this.valueDescription) || this.valueDescription == '') ? 'El campo Descripción es obligatorio.' : '';
+    this.causeMessage = (this.utilities.isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
+    this.classificationMessage = (this.utilities.isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
     this.checksMessage = !this.checkDNA && !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
     if (this.startDateMessage != '' || this.endDateMessage != '' || this.agentMessage != '' || this.descriptionMessage != '' ||
         this.causeMessage != '' || this.classificationMessage != '' || this.checksMessage != '') {
@@ -533,7 +531,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   addActionUnavailableEvent(event) {
-    if(!isNullOrUndefined(event[0].endDate)){
+    if(!this.utilities.isNullOrUndefined(event[0].endDate)){
       let endDate = moment(event[0].endDate);      
       this.endDateCreateZone.setValue(endDate.toDate());
       this.endDateEvent = endDate.format('MM/DD/YYYY HH:mm');      
@@ -544,7 +542,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   getActionRequestObject(){
-    const dataSearch = {
+    return {
       'dateFrom': moment(this.startDateEvent).format('MM/DD/YYYY HH:mm'),
       'dateTo': moment(this.endDateEvent).format('MM/DD/YYYY HH:mm'),
       'actionTypeIds': [       
@@ -553,7 +551,6 @@ export class CreateEventMasterComponent implements OnInit {
       ],
       'limitTo': 10000
     };
-    return dataSearch;
   }
 
   getActionsByDates(filtersToSearch) {
@@ -578,18 +575,17 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   mapElementsUnavailable(data) {    
-    let actionsGrid = data.map(action => {        
+    return data.map(action => {        
       let currentAction : MasterEventsAction = new MasterEventsAction ();
       currentAction.id = Guid.create().toString();
       currentAction.actionId = action.id;
       currentAction.actionTypeName= action.actionType.value;
-      currentAction.causeOrigin = isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin;
+      currentAction.causeOrigin = this.utilities.isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin;
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId = action.elementId;
       currentAction.companyShortName = action.elementCompanyShortName;     
       return currentAction;
     });
-    return actionsGrid;
   }
 
   mapElementsUnavailableFromEmit(toMap){

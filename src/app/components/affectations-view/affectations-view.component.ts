@@ -53,8 +53,6 @@ export class AffectationsViewComponent implements OnInit {
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filter = { type: 'Excel' };
     this.filterSettings = { type: 'Excel' };
-    // this.filterSettings = { type: 'Excel',  columns: [
-    //   { field: 'affectationName', matchCase: false, operator: 'notEqual', predicate: 'and', value: "(EA) - DesenergizadaAterrizada" },{ field: 'affectationName', matchCase: false, operator: 'notEqual', predicate: 'and', value: "(AP) - DesenergizadaAterrizada" }] };
   }
 
   affectationsView(consignments) {

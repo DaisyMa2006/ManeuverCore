@@ -12,7 +12,6 @@ import { environment } from 'src/environments/environment';
 import { CreateEventMasterComponent } from '../create-event-master/create-event-master.component';
 import * as moment from 'moment';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
-import { isNullOrUndefined } from 'util';
 import { EventsMastersService } from 'src/app/api/services/sio/events-masters.service';
 import { FiltersEventsMasters } from 'src/app/model/filtersEventsMaster.model';
 import { EventsMastersModel } from 'src/app/model/event-master.model';
@@ -138,7 +137,7 @@ export class EventsMastersComponent implements OnInit {
           }
         });
         let loginAgent = data.companies.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
-        this.loginAgent = !isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
+        this.loginAgent = !this.utilities.isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -152,8 +151,7 @@ export class EventsMastersComponent implements OnInit {
       this.classifications = classificationList.filter(itemClassification => itemClassification.id != environment.excludedClassificationForMaster);
         let classificationListSplit = this.classifications.map(classification => {
           let valueClassification = classification.value.split(" - ");
-          let classificationObj ={id: classification.id, description: valueClassification[0]};
-          return classificationObj;
+          return {id: classification.id, description: valueClassification[0]};
         });
         this.classificationList = this.Orderalphabetically(classificationListSplit, 'description');
     } catch (error) {
@@ -165,8 +163,7 @@ export class EventsMastersComponent implements OnInit {
     try {
       let causes = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causesEventMasters);
       this.causes = causes.map(cause => {
-        let causeMap = {id: cause.id, value: cause.value};
-        return causeMap;
+        return {id: cause.id, value: cause.value};
       });
     } catch (error) {
       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -201,8 +198,8 @@ export class EventsMastersComponent implements OnInit {
     let filtersEventsMasters: FiltersEventsMasters = new FiltersEventsMasters();
     filtersEventsMasters.dateFrom = this.dateStartFilter + " 00:00";
     filtersEventsMasters.dateTo = this.dateEndFilter + " 23:59";
-    filtersEventsMasters.companyShortNames = !isNullOrUndefined(this.multiselectOperador) ? this.multiselectOperador.value : [];
-    filtersEventsMasters.cndClasifications = !isNullOrUndefined(this.multiselectClassification) ? this.multiselectClassification.value : [];
+    filtersEventsMasters.companyShortNames = !this.utilities.isNullOrUndefined(this.multiselectOperador) ? this.multiselectOperador.value : [];
+    filtersEventsMasters.cndClasifications = !this.utilities.isNullOrUndefined(this.multiselectClassification) ? this.multiselectClassification.value : [];
     this.eventsMastersService.getEventsMastersByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
@@ -271,7 +268,7 @@ export class EventsMastersComponent implements OnInit {
   }
 
   questionNotification(notification, textTittle, message, confirmation) {
-    const alertModel = new SioAlertModel(
+    return new SioAlertModel(
       {
         type: notification,
         title: textTittle,
@@ -279,7 +276,6 @@ export class EventsMastersComponent implements OnInit {
         showConfirmButton: confirmation
       }
     );
-    return alertModel;
   }
 
   rowSelectOrDeselect(args: any) {
@@ -427,13 +423,13 @@ export class EventsMastersComponent implements OnInit {
 
   setColumnWidth(columns: any, columnId: string, valueToValidate: any) {
 
-    columns = isNullOrUndefined(columns) ? {} : columns;
+    columns = this.utilities.isNullOrUndefined(columns) ? {} : columns;
 
     if (columns[columnId].width <= 0) {
       columns[columnId].width = columnId.length;
     }
 
-    if (!isNullOrUndefined(valueToValidate)) {
+    if (!this.utilities.isNullOrUndefined(valueToValidate)) {
       if (valueToValidate.toString().length > columns[columnId].width) {
         columns[columnId].width = valueToValidate.toString().length;
       }

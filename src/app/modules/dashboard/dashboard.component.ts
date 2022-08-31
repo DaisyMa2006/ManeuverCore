@@ -38,7 +38,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    
+    // This is intentional
   }
 
   callManeuversAndActions(time: any) {

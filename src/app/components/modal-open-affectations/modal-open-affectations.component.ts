@@ -8,7 +8,6 @@ import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import Utilities from 'src/app/utils/utilities';
 import { DatePipe } from '@angular/common';
 import { AffectationModel } from 'src/app/model/Affectations.model';
-import { isNullOrUndefined } from 'util';
 import Utils from '@utils/utils';
 
 
@@ -120,7 +119,7 @@ export class OpenAffectationsComponent implements OnInit {
     setAllAffectationsWhitformat(serviceResponseList: Array<any>) {
         let consigmentsList = this.allConsigments;
         serviceResponseList.forEach(function (affectation) {
-            if (isNullOrUndefined(consigmentsList.find(consigmentDataId => consigmentDataId.id == affectation.consignmentId))) {
+            if (this.utilities.isNullOrUndefined(consigmentsList.find(consigmentDataId => consigmentDataId.id == affectation.consignmentId))) {
                 affectation.isInMainData = false;
             }
             else {
@@ -133,14 +132,14 @@ export class OpenAffectationsComponent implements OnInit {
     
     filterConsignmentsByEndDate(serviceResponseList: any[]): AffectationModel[] {
         let affectations = [];
-        for(let i = 0; i < serviceResponseList.length; i++) {
-            if(isNullOrUndefined(affectations.find(itemFindAffectation => itemFindAffectation.elementId == serviceResponseList[i].elementId))) {
-                let affectationsByElement = serviceResponseList.filter(itemAffectation =>  itemAffectation.elementId == serviceResponseList[i].elementId);
+        for(let serviceResponse of serviceResponseList) {
+            if(this.utilities.isNullOrUndefined(affectations.find(itemFindAffectation => itemFindAffectation.elementId == serviceResponse.elementId))) {
+                let affectationsByElement = serviceResponseList.filter(itemAffectation =>  itemAffectation.elementId == serviceResponse.elementId);
                 if(affectationsByElement.length > 1) {
                     let affectationsFilterOrder = this.orderArray(affectationsByElement);
                     affectations.push(affectationsFilterOrder[0])
                 }else {
-                    affectations.push(serviceResponseList[i]);
+                    affectations.push(serviceResponse);
                 }
             }
         }

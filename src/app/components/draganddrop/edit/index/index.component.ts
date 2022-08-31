@@ -26,7 +26,6 @@ import { DraggableElementsEditComponent } from '../elements/elements.component';
 import { TimeAutomaticComponent } from '../../../time-automatic/time-automatic.component';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { Guid } from "guid-typescript";
-import { isNullOrUndefined } from 'util';
 import { LoadingScreenService } from '../../../../api/services/sio/loading-screen.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
@@ -257,10 +256,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   ngOnDestroy(): void {
-    if (!isNullOrUndefined(this.flowSubscription)) {
+    if (!this.utilities.isNullOrUndefined(this.flowSubscription)) {
       this.flowSubscription.unsubscribe();
     }
-    if (!isNullOrUndefined(this.indexedDbSuscription)) {
+    if (!this.utilities.isNullOrUndefined(this.indexedDbSuscription)) {
       this.indexedDbSuscription.unsubscribe();
     }
   }
@@ -381,7 +380,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.flow = value;
       }
       let compareChangeSuscriptionFlow = equal(this.valueChangeSuscriptionFlow, value);
-      if (!isNullOrUndefined(value) && (!this.loadInit || !compareChangeSuscriptionFlow)) {
+      if (!this.utilities.isNullOrUndefined(value) && (!this.loadInit || !compareChangeSuscriptionFlow)) {
         this.valueChangeSuscriptionFlow = value;
         this.loadInit = true;
         this.loadInitial(value);
@@ -450,7 +449,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       next: (data: any) => {
         if (data == 'getAllTransitions') {
           this.actions.forEach(action => {
-            if (!isNullOrUndefined(action.elementId) || !isNullOrUndefined(action.actionTypeId)) {
+            if (!this.utilities.isNullOrUndefined(action.elementId) || !this.utilities.isNullOrUndefined(action.actionTypeId)) {
               let transitions = this.getTransitionsByAction(action.elementTypeId, action.actionType.typeId);
               if (transitions !== undefined) {
                 action.transitions = transitions;
@@ -485,10 +484,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             if (this.actions[event.index - 1] !== undefined) {
               const changedAction = this.actions.find(item => item.id == event.id);
               const changedUpperAction = [...this.actions].reverse().find(item => item.index < event.index && item.index !== -1);
-              if (!isNullOrUndefined(changedUpperAction)) { this.valueChangeScheduledDateBefore(changedUpperAction, changedAction); }
+              if (!this.utilities.isNullOrUndefined(changedUpperAction)) { this.valueChangeScheduledDateBefore(changedUpperAction, changedAction); }
             }
 
-            if (isNullOrUndefined(this.updateAdditionalFields)) {
+            if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
               this.setElementCausingByAction();
             }
             this.actionsServiceEvent.aditionalFields(index);
@@ -522,7 +521,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.actionsServiceEvent.onchangeValidateTransitions.subscribe({
         next: (data: any) => {
           let errorAction = this.actions.find(item => item.error);
-          if (data == "changeScheduledStartDate" && isNullOrUndefined(errorAction)) {
+          if (data == "changeScheduledStartDate" && this.utilities.isNullOrUndefined(errorAction)) {
             this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i) });
             this.actionsServiceEvent.showTransitionsErrors(true);
           }
@@ -563,7 +562,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       if (i > 0) {
         let actionsReverse = this.actions.map(actionItem => actionItem).reverse();
         const upperActiveAction = actionsReverse.find(item => item.index < this.actions[i].index && item.index != -1);
-        if (!isNullOrUndefined(upperActiveAction)) {
+        if (!this.utilities.isNullOrUndefined(upperActiveAction)) {
           this.valueChangeScheduledDateBefore(upperActiveAction, action);
         }
       }
@@ -581,7 +580,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.validateCompanyInit(action.order);
       this.actions[action.order].statusType = this.statusTypeValues.filter(item => item.id == action.statusTypeId)[0];//No borrar funcionalidad de estados en acciones
       let transitions = this.getTransitionsByAction(this.actions[action.order].elementTypeId, this.actions[action.order].actionType.typeId);
-      if (!isNullOrUndefined(transitions)) {
+      if (!this.utilities.isNullOrUndefined(transitions)) {
         this.actions[action.order].transitions = transitions;
       }
 
@@ -644,7 +643,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     let actionsIndex = [];
     actionsIndex.push(indexInit);
     this.actions.forEach((action, i) => {
-      if (action.selected && isNullOrUndefined(actionsIndex.find(actionIndex => actionIndex == i))) {
+      if (action.selected && this.utilities.isNullOrUndefined(actionsIndex.find(actionIndex => actionIndex == i))) {
         actionsIndex.push(i);
       }
     });
@@ -660,8 +659,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   createActionWithDiferentElements(type: any, actionTypeId: any, consigmentId: any) {
-    if (!isNullOrUndefined(this.selectedElements) && this.selectedElements.length > 0) {
-      let selectedElements = !isNullOrUndefined(this.indexAction) ? this.selectedElements.slice().reverse() : this.selectedElements;
+    if (!this.utilities.isNullOrUndefined(this.selectedElements) && this.selectedElements.length > 0) {
+      let selectedElements = !this.utilities.isNullOrUndefined(this.indexAction) ? this.selectedElements.slice().reverse() : this.selectedElements;
       selectedElements.forEach(element => {
         this.createAction(type, actionTypeId, consigmentId, element);
       });
@@ -688,7 +687,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.setElementsById(actionsParams);
 
     let transitions = this.actionsByGroupAction.find(item => item.typeId == type).actions;
-    const length = !isNullOrUndefined(this.indexAction) ? this.indexAction + 1 : this.actions.length;
+    const length = !this.utilities.isNullOrUndefined(this.indexAction) ? this.indexAction + 1 : this.actions.length;
 
     if (this.typePanel != 'typicalsFlows') {
       let selectedActionPosition = this.actions.findIndex(item => item.selected);
@@ -703,8 +702,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     action.validation = false;
     action.statusTypeId = environment.type_values.statusCreateAction;
     action.plantCEN = this.getPlantCEN(action.elementId);
-    !isNullOrUndefined(this.indexAction) ? this.actions.splice(length, 0, action) : this.actions = [...this.actions, action];
-    if (!isNullOrUndefined(elementSelected)) {
+    !this.utilities.isNullOrUndefined(this.indexAction) ? this.actions.splice(length, 0, action) : this.actions = [...this.actions, action];
+    if (!this.utilities.isNullOrUndefined(elementSelected)) {
       this.actions[action.index].elementType = this.elements.find(item => item.elementId === elementSelected).elementType;
     }
     this.actions = this.typePanel == 'typicalsFlows' ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
@@ -715,7 +714,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       $(`#withPriorAuthorization${actionItem.index}`).prop('checked', actionItem.withPriorAuthorization);
     });
     this.removeErrors();
-    if (isNullOrUndefined(this.updateAdditionalFields) && !isNullOrUndefined(this.indexAction)) {
+    if (this.utilities.isNullOrUndefined(this.updateAdditionalFields) && !this.utilities.isNullOrUndefined(this.indexAction)) {
       this.setElementCausingByAction();
     }
 
@@ -745,7 +744,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   // Consulta de los elementos
   setElementsById(actionsParams: any) {
-    if (!isNullOrUndefined(actionsParams.elementId)) {
+    if (!this.utilities.isNullOrUndefined(actionsParams.elementId)) {
       let data = this.elementsPartners.find(item => item.elementId == actionsParams.elementId);
       actionsParams.elementName = data.value;
       actionsParams.elementTypeId = data.elementType;
@@ -775,7 +774,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       let elements = this.elementsPartners;
       event.forEach(element => {
         const elementNew = elements.find(item => item.id == element.id);
-        if (isNullOrUndefined(elementNew)) {
+        if (this.utilities.isNullOrUndefined(elementNew)) {
           elementsForPersistInDB.push(element.elementId);
         }
       });
@@ -803,7 +802,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.actions[index] = event;
     this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i); });
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
+    if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
   }
@@ -819,11 +818,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.actions.forEach((action, i) => {
           this.validateTransitions(action, action.index, i);
           this.validateActionToBeElement();
-          if (index == event.position && isNullOrUndefined(this.actions[index].actionTypeId)) {
+          if (index == event.position && this.utilities.isNullOrUndefined(this.actions[index].actionTypeId)) {
             this.actions[index] = this.additionalFiledsUtils.clearFieldsInAction(this.actions[index]);
           }
         });
-        if (isNullOrUndefined(this.updateAdditionalFields)) {
+        if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
           this.setElementCausingByAction();
         }
       })
@@ -838,7 +837,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   onChangeAvailability() {
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
+    if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
     this.actionsServiceEvent.aditionalFields(undefined);
@@ -874,7 +873,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       const orderActionLocked = this.editUtils.findLockedActionOrder(this.actions);
       this.actions = this.editUtils.lockActionTimes(this.actions, orderActionLocked);
     }
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
+    if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
   }
@@ -894,7 +893,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   setElementCausingByAction() {
     this.updateAdditionalFields = this.actionsServiceEvent.onChangeAditionalFields.subscribe({
       next: (position: any) => {
-        if (isNullOrUndefined(position)) {
+        if (this.utilities.isNullOrUndefined(position)) {
           this.actions = this.additionalFiledsUtils.equipoCausante(this.actions, this.elements);
         }
         else if (this.actions[position].actionTypeId == environment.noOperativo) {
@@ -926,7 +925,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   colorButtonAssociatedTimeAction(item: any) {
-    if (isNullOrUndefined(item.parentTimeActionId)) {
+    if (this.utilities.isNullOrUndefined(item.parentTimeActionId)) {
       $(`#asociatedTimeEmpty${item.index}`).css({ display: 'none' });
       $(`#asociatedTimeFull${item.index}`).css({ display: 'inline' });
     } else {
@@ -936,6 +935,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   additionalFieldsEmit(event) {
+    // This is intentional
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -957,7 +957,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   setAllPriorAuthorizationActions(value: any) {
     this.actions.forEach(item => {
-      if (!isNullOrUndefined(value)) {
+      if (!this.utilities.isNullOrUndefined(value)) {
         item.withPriorAuthorization = value.currentValue;
         $(`#withPriorAuthorization${item.order}`).prop('checked', item.withPriorAuthorization);
       }
@@ -979,7 +979,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.searchActionWithPriorAuthorization(this.actions);
     this.actions.forEach((action, index) => {
-      if (!isNullOrUndefined(action.parentTimeActionId) && !isNullOrUndefined(actionsDeleted.find(actionDeleted => actionDeleted.id == action.parentTimeActionId))) {
+      if (!this.utilities.isNullOrUndefined(action.parentTimeActionId) && !this.utilities.isNullOrUndefined(actionsDeleted.find(actionDeleted => actionDeleted.id == action.parentTimeActionId))) {
         this.deleteAssociatedTimeInActions(action);
       }
       action.position = index.toString();
@@ -1037,8 +1037,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.flowServices.getMatrixById(data[0].typeId).then((dataMatrix) => {
         let ids: Array<any> = this.localStorageService.getMatrixIds();
         this.matrixUtil.separateMatricesinArray(dataMatrix, ids).then((matrixResponse) => {
-          const ids: Array<any> = this.localStorageService.getMatrixIds();
-            ids.forEach((id, index) => {
+          const idsLocal: Array<any> = this.localStorageService.getMatrixIds();
+            idsLocal.forEach((id, index) => {
               this.matrices = [...this.matrices, { id, matrix:  matrixResponse[index]}];
             });
         });
@@ -1069,7 +1069,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actionsServiceEvent.onChangeShowTransitionsErrors.subscribe({
       next: (data: any) => {
         for (let index = 0; index < this.actions.length; index++) {
-          if (!isNullOrUndefined(this.actions[index].errorData)) {
+          if (!this.utilities.isNullOrUndefined(this.actions[index].errorData)) {
             if (this.actions[index].error && !this.actions[index].errorData.errorInDB) {
               this.actions[index].errorData.errorInDB = false;
               let statusValue = this.statusAction.find(item => item.id == this.actions[index].statusTypeId);
@@ -1100,7 +1100,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   searchErrorComponent(data: any, index: any, idAction: any) {
     const actionContent = this.$content.find(content => content.action.id == idAction);
-    if (!isNullOrUndefined(actionContent)) {
+    if (!this.utilities.isNullOrUndefined(actionContent)) {
       actionContent.$body.$error.onError(data);
     }
   }
@@ -1123,7 +1123,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   valueChangeElementSelected(elementId: any) {
     //codigo para seleccion de multiples elementos
-    if (isNullOrUndefined(this.selectedElements.find(elementSelectedId => elementSelectedId == elementId))) {
+    if (this.utilities.isNullOrUndefined(this.selectedElements.find(elementSelectedId => elementSelectedId == elementId))) {
       //agrego seleccion de card y pusheo al array de elements
       this.selectedElements.push(elementId);
     } else {
@@ -1177,12 +1177,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getContentIndex(index: any, checkAllActions?) {
-    if (index == -1 || isNullOrUndefined(index)) {
+    if (index == -1 || this.utilities.isNullOrUndefined(index)) {
       return;
     }
     let positionActionToSelect = this.actions.findIndex(item => item.index == index);
     const value = this.actions[positionActionToSelect].selected;
-    this.actions[positionActionToSelect].selected = !isNullOrUndefined(checkAllActions) ? checkAllActions : !value;
+    this.actions[positionActionToSelect].selected = !this.utilities.isNullOrUndefined(checkAllActions) ? checkAllActions : !value;
     this.indexAction = this.actions[positionActionToSelect].selected ? positionActionToSelect : undefined;
   }
 
@@ -1219,7 +1219,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }
     });
 
-    if (isNullOrUndefined(this.updateAdditionalFields)) {
+    if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
     this.actionsServiceEvent.aditionalFields(undefined);
@@ -1229,7 +1229,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   addTipicalsOrHistoricals(typicalsOrHistoricals: any) {
     let actionSelected = this.indexAction;
     typicalsOrHistoricals.forEach((action: any, index: any) => {
-      actionSelected = !isNullOrUndefined(actionSelected) ? actionSelected : this.actions.length - 1;
+      actionSelected = !this.utilities.isNullOrUndefined(actionSelected) ? actionSelected : this.actions.length - 1;
       const position = actionSelected + index + 1;
       $(`#withPriorAuthorization${action.index}`).prop('checked', action.withPriorAuthorization);
       let elementAction = this.allElements.find(element => element.id == action.elementId);
@@ -1269,7 +1269,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     let position = this.actions.findIndex(item => item.id == event.id);
     if (position == -1 && position != event.order)
       position = event.order;
-    if (!isNullOrUndefined(this.actionsModelTimeAutomatic) && this.actions.length > 0) {
+    if (!this.utilities.isNullOrUndefined(this.actionsModelTimeAutomatic) && this.actions.length > 0) {
       this.actions[position].parentTimeActionId = this.actionsModelTimeAutomatic.parentTimeActionId;
       this.actions[position].parentTypeTimeAssociatedId
         = this.actionsModelTimeAutomatic.parentTypeTimeAssociatedId;
@@ -1332,20 +1332,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.cleanErrorInActions(actionToSetTime.id);
         switch (timeSet) {
           case 'instructionTime':
-            if ((!actionToSetTime.disabledInstructionTime || (actionToSetTime.disabledInstructionTime && actionToSetTime.causeOperationalId == environment.event && this.typePanel == 'event')) && isNullOrUndefined(actionToSetTime.instructionTime)) {
+            if ((!actionToSetTime.disabledInstructionTime || (actionToSetTime.disabledInstructionTime && actionToSetTime.causeOperationalId == environment.event && this.typePanel == 'event')) && this.utilities.isNullOrUndefined(actionToSetTime.instructionTime)) {
               actionToSetTime.instructionTime = infoActionToSet.dateTimeSelected;
               actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
               this.updateFieldsService(actionToSetTime, false);
             }
             break;
           case 'occurrenceTime':
-            if (isNullOrUndefined(actionToSetTime.occurrenceTime)) {
+            if (this.utilities.isNullOrUndefined(actionToSetTime.occurrenceTime)) {
               actionToSetTime.occurrenceTime = infoActionToSet.dateTimeSelected;
               actionToSetTime.occurrenceTimeChecked = true;
               actionToSetTime.confirmationTime = actionToSetTime.actionType.typeId == environment.ce || actionToSetTime.actionType.typeId == environment.c || actionToSetTime.actionTypeId == environment.verification_action ? actionToSetTime.occurrenceTime : null;
-              actionToSetTime.confirmationTimeChecked = !isNullOrUndefined(actionToSetTime.confirmationTime);
+              actionToSetTime.confirmationTimeChecked = !this.utilities.isNullOrUndefined(actionToSetTime.confirmationTime);
               actionToSetTime.instructionTimeChecked = true;
-              actionToSetTime.instructionTime = isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.occurrenceTime : actionToSetTime.instructionTime;
+              actionToSetTime.instructionTime = this.utilities.isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.occurrenceTime : actionToSetTime.instructionTime;
               actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
               this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
@@ -1353,12 +1353,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             }
             break;
           case 'confirmationTime':
-            if (isNullOrUndefined(actionToSetTime.confirmationTime)) {
+            if (this.utilities.isNullOrUndefined(actionToSetTime.confirmationTime)) {
               actionToSetTime.confirmationTimeChecked = true;
               actionToSetTime.confirmationTime = infoActionToSet.dateTimeSelected;
               actionToSetTime.occurrenceTime = actionToSetTime.occurrenceTime == null ? actionToSetTime.confirmationTime : actionToSetTime.occurrenceTime;
               actionToSetTime.occurrenceTimeChecked = actionToSetTime.occurrenceTime != null ? true : actionToSetTime.occurrenceTimeChecked;
-              actionToSetTime.instructionTime = isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.confirmationTime : actionToSetTime.instructionTime;
+              actionToSetTime.instructionTime = this.utilities.isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.confirmationTime : actionToSetTime.instructionTime;
               actionToSetTime.instructionTimeChecked = actionToSetTime.instructionTime != null ? true : actionToSetTime.instructionTimeChecked;
               actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
               let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
@@ -1466,7 +1466,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         }
       })
       .catch((error) => {
-        // TODO: Validar
         try {
           const response = error.json();
           if (response.data && response.data.length > 0) {
@@ -1554,11 +1553,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       let actionsReverse = this.actions.map(i => i).reverse();
       const changedUpperAction = actionsReverse.find(item => item.index < this.actions[index].index && item.index !== -1);
       const changedLowerAction = this.actions.find(item => item.index > this.actions[index].index && item.index !== -1);
-      if (!isNullOrUndefined(changedUpperAction)) {
+      if (!this.utilities.isNullOrUndefined(changedUpperAction)) {
         this.valueChangeScheduledDateBefore(changedUpperAction, this.actions[index]);
       }
 
-      if (!isNullOrUndefined(changedLowerAction)) {
+      if (!this.utilities.isNullOrUndefined(changedLowerAction)) {
         this.valueChangeScheduledDateBefore(this.actions[index], changedLowerAction);
       }
     }
@@ -1576,19 +1575,19 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }
       return;
     }
-    if (!isNullOrUndefined(event.elementId)) {
+    if (!this.utilities.isNullOrUndefined(event.elementId)) {
       let _action = this.actions.find(action => action.id === event.id);
-      const elementType = event.elementId !== undefined ? (_action !== undefined ? !isNullOrUndefined(_action.elementType) ? _action.elementType : _action.elementTypeId : null) : null;
+      const elementType = event.elementId !== undefined ? (_action !== undefined ? !this.utilities.isNullOrUndefined(_action.elementType) ? _action.elementType : _action.elementTypeId : null) : null;
       let positionInActions = this.actions.findIndex(item => item.id === event.id);
       let transitions = this.getTransitionsByAction(elementType, this.actions[positionInActions].actionType.typeId);
       this.actions[positionInActions].transitions = transitions;
-      this.actions[positionInActions].actionTypeId = isNullOrUndefined(transitions) ? undefined : this.actions[positionInActions].actionTypeId;
+      this.actions[positionInActions].actionTypeId = this.utilities.isNullOrUndefined(transitions) ? undefined : this.actions[positionInActions].actionTypeId;
       if (this.createUtils.checkIsFirstElementOfAction(this.actions, index)) {
         let actionsTypeFirstActions = this.lastActionsInDb.find(item => item.element == event.elementId);
         this.validateTransitionsByFirstActions(this.typePanel != "typicalsFlows" ? actionsTypeFirstActions.actionsDB : transitions, event, index, positionActionInArray);
       } else {
-        if (event.index != -1 || !isNullOrUndefined(event.elementId)) {
-          let actionsDB = !isNullOrUndefined(this.lastActionsInDb) && this.lastActionsInDb.length > 0 ? this.lastActionsInDb.find(item => item.element == event.elementId).actionsDB : undefined;
+        if (event.index != -1 || !this.utilities.isNullOrUndefined(event.elementId)) {
+          let actionsDB = !this.utilities.isNullOrUndefined(this.lastActionsInDb) && this.lastActionsInDb.length > 0 ? this.lastActionsInDb.find(item => item.element == event.elementId).actionsDB : undefined;
           this.validateTransitionByOtherActions(event, actionsDB, index, positionActionInArray);
         }
       }
@@ -1604,7 +1603,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   validateTransitionsWhenUpdateFlow() {
     return new Promise((resolve) => {
-      if (!isNullOrUndefined(this.actions) && this.actions.length > 0) {
+      if (!this.utilities.isNullOrUndefined(this.actions) && this.actions.length > 0) {
         this.actionsServiceEvent.onchangeValidateTransitions.subscribe({
           next: (data: any) => {
             if (data == "validateTransitionsWhenUpdateFlow") {
@@ -1685,7 +1684,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actions[position].errorData.instruction = matrixValidationInDB[0].action.instructionTime;
     this.actions[position].errorData.ocurrence = matrixValidationInDB[0].action.occurrenceTime;
     this.actions[position].errorData.transition = matrixValidationInDB[0].action.actionType.value;
-    this.actions[position].errorData.flowConsecutive = !isNullOrUndefined(matrixValidationInDB[0].action.flow) ? matrixValidationInDB[0].action.flow.consecutive : null;
+    this.actions[position].errorData.flowConsecutive = !this.utilities.isNullOrUndefined(matrixValidationInDB[0].action.flow) ? matrixValidationInDB[0].action.flow.consecutive : null;
 
     if (matrixValidationInDB[0].action.originPanelId == environment.actionOriginPanelIdEvents) {
       this.actions[position].errorData.route = "event/" + matrixValidationInDB[0].action.flowId;
@@ -1734,10 +1733,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getAllElements() {
-    if (isNullOrUndefined(this.allElements)) {
+    if (this.utilities.isNullOrUndefined(this.allElements)) {
       this.elementControllerService.index()
         .then((data) => {
-          if (!isNullOrUndefined(data[0]) && data[0].length > 0) {
+          if (!this.utilities.isNullOrUndefined(data[0]) && data[0].length > 0) {
             data[0].forEach(function (element) {
               if (element.substation == null) {
                 element.substation = { name: '' };
@@ -1757,8 +1756,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   currentElements() {
-    if (!isNullOrUndefined(this.allElements)
-      && !isNullOrUndefined(this.elementsPartners) && this.elementsPartners.length > 0) {
+    if (!this.utilities.isNullOrUndefined(this.allElements)
+      && !this.utilities.isNullOrUndefined(this.elementsPartners) && this.elementsPartners.length > 0) {
       const allElements = this.allElements;
       let _partnersElements = [];
 
@@ -1790,7 +1789,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }
       this.elements = this.typePanel != 'typicalsFlows' ? this.addComapnyId(_partnersElements) : _partnersElements;
       this.elementsPartners = this.elements.slice();
-      if (!isNullOrUndefined(this.elements) && this.elements.length > 0) {
+      if (!this.utilities.isNullOrUndefined(this.elements) && this.elements.length > 0) {
         if (this.typePanel != 'typicalsFlows')
           this.getLastActionsByElements("loadInit");
         this.loadAdditionalFieldsWithElements(this.elements);
@@ -1802,7 +1801,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   addComapnyId(_partnersElements) {
     _partnersElements.forEach(element => {
       let elementFind = this.allElements.find(item => item.id == element.id)
-      if (!isNullOrUndefined(elementFind)) {
+      if (!this.utilities.isNullOrUndefined(elementFind)) {
         element.companyId = elementFind.companyId;
       }
     });
@@ -1828,14 +1827,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   getLastActionsByElements(valueChangeOfParam) {
     if (this.typePanel != "typicalsFlows") {
       let elementsForDateConsult = [];
-      if ((!isNullOrUndefined(this.actions) && this.actions.length > 0) && (!isNullOrUndefined(this.elements) && this.elements.length > 0)) {
+      if ((!this.utilities.isNullOrUndefined(this.actions) && this.actions.length > 0) && (!this.utilities.isNullOrUndefined(this.elements) && this.elements.length > 0)) {
         let elements: Array<any> = this.elements;
         this.actions.forEach(actionItem => {
-          if (!isNullOrUndefined(actionItem.elementId)) {
+          if (!this.utilities.isNullOrUndefined(actionItem.elementId)) {
             const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.utils.convertDate(actionItem.scheduledStartDate));
             elements = elements.filter(element => element.elementId != actionItem.elementId);
-            if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
-              if (isNullOrUndefined(elementsForDateConsult[elementForDateConsult].elements.find(itemElement => itemElement == actionItem.elementId))) {
+            if (!this.utilities.isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
+              if (this.utilities.isNullOrUndefined(elementsForDateConsult[elementForDateConsult].elements.find(itemElement => itemElement == actionItem.elementId))) {
                 elementsForDateConsult[elementForDateConsult].elements.push(actionItem.elementId);
               }
             } else {
@@ -1844,10 +1843,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           }
         });
   
-        if (!isNullOrUndefined(elements) && elements.length > 0) {
+        if (!this.utilities.isNullOrUndefined(elements) && elements.length > 0) {
           elements.forEach(element => {
             const elementForDateConsult = elementsForDateConsult.findIndex(item => item.dateForConsult == this.date);
-            if (!isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
+            if (!this.utilities.isNullOrUndefined(elementForDateConsult) && elementForDateConsult != - 1) {
               elementsForDateConsult[elementForDateConsult].elements.push(element.elementId);
             } else {
               elementsForDateConsult.push({ 'elements': [element.elementId], 'dateForConsult': this.date });
@@ -1855,7 +1854,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           });
         }
         this.getLastActionsByElementsDb(elementsForDateConsult, valueChangeOfParam);
-      } else if (!isNullOrUndefined(this.elements) && this.elements.length > 0) {
+      } else if (!this.utilities.isNullOrUndefined(this.elements) && this.elements.length > 0) {
         elementsForDateConsult = [{ "elements": this.elements.map(item => item.elementId), "dateForConsult": this.date }];
         this.getLastActionsByElementsDb(elementsForDateConsult, valueChangeOfParam);
       }
@@ -1925,7 +1924,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   openModalVerificationNote(action) {
     this.indexActionForVerificationNote = this.actions.findIndex(actionFind => actionFind.id == action.id);
-    this.verificationNoteValue = !isNullOrUndefined(this.indexActionForVerificationNote) && this.indexActionForVerificationNote != -1 ?
+    this.verificationNoteValue = !this.utilities.isNullOrUndefined(this.indexActionForVerificationNote) && this.indexActionForVerificationNote != -1 ?
       this.actions[this.indexActionForVerificationNote].verificationNote : '';
     $('#verificationNoteModal').modal('show');
     //Move modal of position
@@ -1933,13 +1932,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   createVerificationNote(event) {
-    if (!isNullOrUndefined(this.indexActionForVerificationNote) && this.indexActionForVerificationNote != -1) {
+    if (!this.utilities.isNullOrUndefined(this.indexActionForVerificationNote) && this.indexActionForVerificationNote != -1) {
       this.actions[this.indexActionForVerificationNote].verificationNote = event;
     }
   }
 
   updateCneZoneEvent(action: ActionsModel) {
-    let date = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
+    let date = !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
     let filtersExcludedZones: FiltersZoneModel = new FiltersZoneModel();
     filtersExcludedZones.dateFrom = moment(date).format('YYYY/MM/DD HH:mm');
     filtersExcludedZones.dateTo = moment(date).format('YYYY/MM/DD HH:mm');
@@ -1971,7 +1970,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   updateDragActions(isEditing, actions) {
     this.disabledDragActions = !((isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP)) || (this.flow.statusTypeId == this.statusCompare) || (this.typePanel == "typicalsFlows"));
-    if (!isNullOrUndefined(this.actions)) {
+    if (!this.utilities.isNullOrUndefined(this.actions)) {
       this.actions = [...actions.map(item => { item.disabledAction = this.disabledDragActions; return item })];
     }
     return this.actions;
@@ -1980,7 +1979,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   /* istanbul ignore next */
   selectOrDeselectAllActions(event) {
     event.preventDefault();
-    if (!isNullOrUndefined(this.actions)) {
+    if (!this.utilities.isNullOrUndefined(this.actions)) {
       this.checkedAllActions = !this.checkedAllActions;
       this.actions.forEach(action => {
         this.getContentIndex(action.index, this.checkedAllActions)
