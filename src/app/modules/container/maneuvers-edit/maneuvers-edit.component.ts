@@ -1660,7 +1660,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     let notOperativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.noOperativo);
     let operativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.operativo);
     actionsDisponible.forEach(actionDisponible => {
-      let actionsNotOperative = notOperativeActions.filter(itemAction => (itemAction.elementCausingId == actionDisponible.elementId && itemAction.qualityScheme == actionDisponible.qualityScheme && !isNullOrUndefined(itemAction.qualityScheme)));
+      let actionsNotOperative = notOperativeActions.filter(itemAction => (itemAction.elementCausingId == actionDisponible.elementId && itemAction.qualityScheme == actionDisponible.qualityScheme && !this.utilities.isNullOrUndefined(itemAction.qualityScheme)));
       if (!this.utilities.isNullOrUndefined(actionsNotOperative) && actionsNotOperative.length > 0) {
         let actionsOperative = [];
         actionsNotOperative.forEach(actionNotOperative => {
