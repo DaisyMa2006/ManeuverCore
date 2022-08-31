@@ -8,7 +8,7 @@ import { FlowModel } from 'src/app/model/Flow.model';
 import utils from 'src/app/utils/utils';
 import UtilsSecuences from 'src/app/utils/utilsSecuences';
 import { environment } from 'src/environments/environment';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 declare var require: any
 var $ = require('jquery');
 moment.locale('es');
@@ -41,11 +41,12 @@ export class ModalCreateManeuversComponent implements OnInit {
   utils = new utils();
   utilsSecuences = new UtilsSecuences();
   date: any;
+  utilities = new Utilities();
 
-    
-    constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,private router: Router) { }
+  constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,private router: Router) { }
 
   ngOnInit() {
+    // This is intentional
   }
 
   showModal(dataConsignment, date){
@@ -64,12 +65,12 @@ export class ModalCreateManeuversComponent implements OnInit {
 
   updateDescription(event) {
     this.valueDescription = event.target.value;
-    this.descriptionMessageError = (!isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
+    this.descriptionMessageError = (!this.utilities.isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
   }
 
   validateForm(){
-    this.descriptionMessageError = (!isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
-    this.dateStartMessageValueError = (!isNullOrUndefined(this.startDateEvent)) ? '' : 'El campo Fecha/Hora es obligatorio.';
+    this.descriptionMessageError = (!this.utilities.isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
+    this.dateStartMessageValueError = (!this.utilities.isNullOrUndefined(this.startDateEvent)) ? '' : 'El campo Fecha/Hora es obligatorio.';
 
     if(this.descriptionMessageError == '' && this.dateStartMessageValueError == ''){
       this.createManeuver();
@@ -98,7 +99,7 @@ export class ModalCreateManeuversComponent implements OnInit {
           'endDate': resp.flow.endDate,
           'flowId': resp.flow.id,
           'flowStatusId':resp.flow.statusTypeId,
-          'flowStatusName': isNullOrUndefined(resp.flow.statusType) ? resp.flow.statusTypeId == environment.approved ? 'Aprobada' : 'Creada' : resp.flow.statusType.description,
+          'flowStatusName': this.utilities.isNullOrUndefined(resp.flow.statusType) ? resp.flow.statusTypeId == environment.approved ? 'Aprobada' : 'Creada' : resp.flow.statusType.description,
           'realEndDate': resp.flow.realEndDate,
           'realStartDate': resp.flow.realStartDate,
           'startDate': resp.flow.startDate,

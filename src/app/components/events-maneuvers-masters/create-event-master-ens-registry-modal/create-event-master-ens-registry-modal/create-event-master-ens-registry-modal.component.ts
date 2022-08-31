@@ -4,7 +4,7 @@ import { MarketModel } from '@models/market.model';
 import { TypeValuesModel } from '@models/type-values.model';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { Guid } from 'guid-typescript';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 
 @Component({
   selector: 'create-event-master-ens-registry-modal',
@@ -41,14 +41,17 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   ensMessage = '';
   pensMessage = '';
   periodMessage = '';
+  utilities = new Utilities();
 
   @Output() addOrEditENSRegistry = new EventEmitter();
 
 
-  constructor() { }
+  constructor() { 
+    // This is intentional
+  }
 
   ngOnInit(): void {
-    
+    // This is intentional
   }
 
   showModal(marketList, typeList, periodList ) {
@@ -119,11 +122,11 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   }
 
   validateForm() {
-    this.marketMessage = (isNullOrUndefined(this.marketSelectedId) || this.marketSelectedId == '') ? 'El campo Mercado es obligatorio.' : '';
-    this.typeMessage = (isNullOrUndefined(this.typeSelectedId) || this.typeSelectedId == '') ? 'El campo Tipo es obligatorio.': '';
-    this.ensMessage = (isNullOrUndefined(this.ensValue)) ? 'El campo ENS es obligatorio.' : '';
-    this.pensMessage = (isNullOrUndefined(this.pensValue)) ? 'El campo PENS es obligatorio.' : '';
-    this.periodMessage = (isNullOrUndefined(this.periodSelectedId)|| this.periodSelectedId == '') ? 'El campo Periodo es obligatorio.' : '';
+    this.marketMessage = (this.utilities.isNullOrUndefined(this.marketSelectedId) || this.marketSelectedId == '') ? 'El campo Mercado es obligatorio.' : '';
+    this.typeMessage = (this.utilities.isNullOrUndefined(this.typeSelectedId) || this.typeSelectedId == '') ? 'El campo Tipo es obligatorio.': '';
+    this.ensMessage = (this.utilities.isNullOrUndefined(this.ensValue)) ? 'El campo ENS es obligatorio.' : '';
+    this.pensMessage = (this.utilities.isNullOrUndefined(this.pensValue)) ? 'El campo PENS es obligatorio.' : '';
+    this.periodMessage = (this.utilities.isNullOrUndefined(this.periodSelectedId)|| this.periodSelectedId == '') ? 'El campo Periodo es obligatorio.' : '';
     
     if (this.marketMessage != '' || this.typeMessage != '' || this.ensMessage != '' || this.pensMessage != '' || this.periodMessage != '') {
       return false;

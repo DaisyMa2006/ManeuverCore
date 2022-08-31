@@ -3,7 +3,6 @@ import { enableRipple } from '@syncfusion/ej2-base';
 import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
-import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import utils from 'src/app/utils/utils';
 import { ConsigmentGroupsModel } from 'src/app/model/consignmentGroups.model';
@@ -46,7 +45,7 @@ export class ConsignmentGroupComponent implements OnInit {
   }
 
   ngOnInit() {
-    
+    // This is intentional
   }
 
   showModal(consignmentSelected: any, callModal) {
@@ -62,7 +61,7 @@ export class ConsignmentGroupComponent implements OnInit {
     this.getGroupsForDay(this.dateConsultConvert, false)
       .then(() => {
         const groupConsecutive = [];
-        if (!isNullOrUndefined(groupValue) && groupValue != 0 && groupValue != '') {
+        if (!this.utilities.isNullOrUndefined(groupValue) && groupValue != 0 && groupValue != '') {
           const groupZero = {id: 999, value: 0, description: 'Desasignar grupo', flowGroupConsecutive: null};
           groupConsecutive.push(groupZero);
         }
@@ -107,7 +106,7 @@ export class ConsignmentGroupComponent implements OnInit {
       this.consignmentGroup.groupNumber = event.itemData.value;
       this.groupValue = event.itemData.value == 0 ? event.itemData.id : event.itemData.value;
       this.consignmentGroup.flowGroupConsecutive = event.itemData.flowGroupConsecutive;
-      this.disableButtonSave = isNullOrUndefined(this.groupValue) ? true : false;
+      this.disableButtonSave = this.utilities.isNullOrUndefined(this.groupValue) ? true : false;
     } else {
       this.groupValue = undefined;
     }

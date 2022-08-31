@@ -14,9 +14,12 @@ export class ManeuversListComponent implements OnInit {
   public formatoptions = { type: 'dateTime', format: 'd/M/y HH:mm' };  
   public pageSettings = { pageSizes: true, pageSize: 20 };
   public sortOptions = { columns: [{ field: 'consignmentId', direction: 'Ascending' }] };
-  constructor() { }
+  constructor() { 
+    // This is intentional
+  }
 
   ngOnInit() {
+    // This is intentional
   }
 
 }

@@ -13,7 +13,6 @@ import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { DatePipe } from '@angular/common';
-import { isNullOrUndefined } from 'util';
 import Utils from 'src/app/utils/utils';
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups';
 import { GridModel } from '@syncfusion/ej2-grids';
@@ -113,8 +112,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       this.actualStatusConsignment = this.consignmentGroupGrid.actualStatusConsignment;
     }
 
-    //this.addChildGrid();
-    if (isNullOrUndefined(this.flow)) {
+    if (this.utilities.isNullOrUndefined(this.flow)) {
       this.loadGridInCreate();
     } else {
       this.setSubscribers();
@@ -122,7 +120,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
   //desusbcrición
   ngOnDestroy(): void {
-    if (!isNullOrUndefined(this.flowSubscription)) {
+    if (!this.utilities.isNullOrUndefined(this.flowSubscription)) {
       this.flowSubscription.unsubscribe();
     }
   }
@@ -234,7 +232,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         affe.additionalInformation = affectation.affectationType.description;
         affe.additionalDetail = affectation.aditionalInfo;
         affe.type = affectation.element.typeId;
-        if (!isNullOrUndefined(affectation.element.subareaName)) {
+        if (!this.utilities.isNullOrUndefined(affectation.element.subareaName)) {
           affe.substation = affectation.element.subareaName;
         } else {
           affe.substation = 'Subárea No Definida';
@@ -249,7 +247,6 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
 
   afectationOcult(data: Array<any>) {
     const dateConvert = moment(this.dateFilter).format('yyyy-MM-dd');
-    // const dateConvert = this.datePipe.transform(this.dateConsignment, 'yyyy-MM-dd');
     let affectationArray = [];
     data.forEach((consigmentAfectation) => {
       affectationArray = [];
@@ -273,13 +270,13 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
 
   setAffectationInAsociatedElement(data) {
-    if (!isNullOrUndefined(data)) {
+    if (!this.utilities.isNullOrUndefined(data)) {
       data.forEach((item) => {
         let count = this.partnersElements.filter(
           (element) => element.elementId === item.elementId
         ).length;
         if (count < 1) {
-          if (!isNullOrUndefined(item.element)) {
+          if (!this.utilities.isNullOrUndefined(item.element)) {
             this.partnersElements = [
               ...this.partnersElements,
               this.createElementPartner(item.element),
@@ -472,8 +469,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
     return environment.permissions;
   }
   hasPermission(permission): boolean {
-    let resp = this.auth.hasUserPermissions(permission);
-    return resp;
+    return this.auth.hasUserPermissions(permission);
   }
   hasRole(role): boolean {
     return this.auth.hasUserRoles(role);

@@ -16,14 +16,21 @@ import { ComboBox } from "@syncfusion/ej2-dropdowns";
 
 export class ComboboxComponent implements OnInit {
   @ViewChild("combobox") combobox: ComboBox;
-  writeValue(value: any) { }
-  propagateChange = (_: any) => { };
+  writeValue(value: any) { 
+    // This is intentional
+  }
+  propagateChange = (_: any) => { 
+    // This is intentional
+  };
 
   registerOnChange(fn) {
     this.propagateChange = fn;
   }
 
-  registerOnTouched() { }
+  registerOnTouched() { 
+    // This is intentional
+  }
+  
   @Input() data: Array<any>;
   @Input() text: any ;
   @Input() enabled: boolean;
