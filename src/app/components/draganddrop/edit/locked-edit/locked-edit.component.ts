@@ -14,7 +14,6 @@ import { ElementControllerService } from '../../../../db/controller/element.cont
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { DatetimeComponent } from 'src/app/components/datetime/datetime.component';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
-import { isNullOrUndefined } from 'util';
 import { DatePipe } from '@angular/common';
 
 var $ = require('jquery');
@@ -218,7 +217,7 @@ export class LockedEditComponent implements OnInit {
   changeEndDate(event) {
     this.dateToParam = event;
     this.disableSearchButton();
-    this.initialFirstDate = isNullOrUndefined(this.dateToParam) ? this.initialFirstDate : this.dateToParam;
+    this.initialFirstDate = this.utilities.isNullOrUndefined(this.dateToParam) ? this.initialFirstDate : this.dateToParam;
   }
 
   disableSearchButton() {

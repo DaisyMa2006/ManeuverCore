@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, AfterViewChecked, ChangeDetectorRef } from '@angular/core';
-import { EmitType, detach, L10n, isNullOrUndefined } from '@syncfusion/ej2-base';
+import { EmitType, L10n, isNullOrUndefined } from '@syncfusion/ej2-base';
 import { environment } from '@environments/environment';
-import { UploaderComponent, FileInfo, RemovingEventArgs, SelectedEventArgs } from '@syncfusion/ej2-angular-inputs';
+import { UploaderComponent, FileInfo, RemovingEventArgs } from '@syncfusion/ej2-angular-inputs';
 import { AuthenticationService } from '@auth/authentication.service';
 
 import * as _ from 'lodash'

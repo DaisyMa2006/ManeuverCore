@@ -1,12 +1,12 @@
 import { Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
 import { GridComponent, FilterEventArgs, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
+import Utilities from 'src/app/utils/utilities';
 
 //Models
 import { ElementModel } from '../../model/element.model'
 
 //Services
 import { DialogComponent, TooltipComponent } from '@syncfusion/ej2-angular-popups';
-import { isNullOrUndefined } from 'util';
 
 @Component({
   selector: 'elements',
@@ -29,6 +29,7 @@ export class ElementsComponent implements OnInit {
   filterData;
   selectionSettings: SelectionSettingsModel;
   elementsSelected: any[] = [];
+  utilities = new Utilities();
 
   @Input() allElementsInDB: Array<ElementModel>;
   @Input() elementAsociated;
@@ -37,7 +38,9 @@ export class ElementsComponent implements OnInit {
   @ViewChild("tooltip") public tooltip: TooltipComponent;
   @ViewChild('gridElements') public grid: GridComponent;
 
-  constructor() { }
+  constructor() { 
+    // This is intentional
+  }
 
   ngOnInit() { 
     this.pageSettings = { pageCount: 10 };
@@ -58,7 +61,7 @@ export class ElementsComponent implements OnInit {
 
   /* istanbul ignore next */
   headerCellInfoDesact(args) {
-    if (this.callPage !==   null && this.callPage !== undefined && this.callPage == false) {
+    if (this.callPage !==   null && this.callPage !== undefined && !this.callPage) {
       args.node.getElementsByClassName("e-checkbox-wrapper")[0] && args.node.getElementsByClassName("e-checkbox-wrapper")[0].remove();
     }
   }
@@ -93,7 +96,7 @@ export class ElementsComponent implements OnInit {
     if(this.elementAsociated.length > 0) {
       elementsToInsert = [...this.elementAsociated];
       this.elementsSelected.forEach(element => {
-        if(isNullOrUndefined(elementsToInsert.find(itemElement => itemElement.id == element.id))) {
+        if(this.utilities.isNullOrUndefined(elementsToInsert.find(itemElement => itemElement.id == element.id))) {
           elementsToInsert.push(this.setModelElement(element));
         }
       });
@@ -126,7 +129,7 @@ export class ElementsComponent implements OnInit {
    * @param args captura eventos en grids
    */
   begin(args: any): void {
-    if (args.requestType == "filtering" && !isNullOrUndefined(args.currentFilteringColumn)) {
+    if (args.requestType == "filtering" && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {
       args.columns.forEach(col => { col.operator = col.field != 'typeId' ? 'contains' : 'startswith'; });// set the “contains” operator for the columns
     }
   }
