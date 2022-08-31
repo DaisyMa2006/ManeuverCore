@@ -118,8 +118,9 @@ export class OpenAffectationsComponent implements OnInit {
 
     setAllAffectationsWhitformat(serviceResponseList: Array<any>) {
         let consigmentsList = this.allConsigments;
+        let utilities = this.utilities;
         serviceResponseList.forEach(function (affectation) {
-            if (this.utilities.isNullOrUndefined(consigmentsList.find(consigmentDataId => consigmentDataId.id == affectation.consignmentId))) {
+            if (utilities.isNullOrUndefined(consigmentsList.find(consigmentDataId => consigmentDataId.id == affectation.consignmentId))) {
                 affectation.isInMainData = false;
             }
             else {

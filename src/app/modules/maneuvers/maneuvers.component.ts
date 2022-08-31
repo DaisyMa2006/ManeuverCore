@@ -2155,9 +2155,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let consigmentIdAddedListlocal: Array<string> = this.consigmentIdAddedList;
     let currentData = this.data;
     let SelectedAffectationsList = args;
+    let utilities = this.utilities;
     SelectedAffectationsList.forEach(function (element) {
       if ((consigmentIdAddedListlocal.findIndex(consigmentId => consigmentId == element.consignmentId) == -1)
-        && this.utilities.isNullOrUndefined(currentData.find(consigmentDataId => consigmentDataId.id == element.consignmentId))
+        && utilities.isNullOrUndefined(currentData.find(consigmentDataId => consigmentDataId.id == element.consignmentId))
       ) {
         message += ' ' + element.consignmentId + ',';
         consigmentIdAddedListlocal.push(element.consignmentId)

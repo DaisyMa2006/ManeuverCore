@@ -20,7 +20,7 @@ export class ConsignmentSummaryComponent implements OnInit {
   @Input() validated: any;
   @Input() flow;
   @Input() dateFilter;
-  utilities = new Utilities();
+  utilities;
   cardConsignmentsCollapsed: boolean = true;
   public toolbarOptions: ToolbarItems[];
   public filterSettings: any;
@@ -31,6 +31,7 @@ export class ConsignmentSummaryComponent implements OnInit {
     private readonly sioAlertService: SioAlertService,
     private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.utilities = new Utilities();
   }
 
   ngOnInit() {
@@ -43,19 +44,20 @@ export class ConsignmentSummaryComponent implements OnInit {
    * @param consigmentList lista de consignaciones
    */
   consigmentDatesForAffectation(consigmentList) {
+    let utilities = this.utilities;
     let dataList = consigmentList.map(consingment => {
       if (consingment.affectations.length > 1) {
         consingment.dateMin = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
-          let valueOne = this.utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? moment(affectationOne) : moment(affectationOne.scheduledStartDate);
-          let valueTwo = this.utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledStartDate);
-          return valueOne <= valueTwo ? this.utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? affectationOne : affectationOne.scheduledStartDate :
-          this.utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? affectationTwo : affectationTwo.scheduledStartDate;
+          let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? moment(affectationOne) : moment(affectationOne.scheduledStartDate);
+          let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledStartDate);
+          return valueOne <= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? affectationOne : affectationOne.scheduledStartDate :
+          utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? affectationTwo : affectationTwo.scheduledStartDate;
         });
         consingment.dateMax = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
-          let valueOne = this.utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? moment(affectationOne) : moment(affectationOne.scheduledEndDate);
-          let valueTwo = this.utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledEndDate);
-          return valueOne >= valueTwo ? this.utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? affectationOne : affectationOne.scheduledEndDate :
-          this.utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? affectationTwo : affectationTwo.scheduledEndDate;
+          let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? moment(affectationOne) : moment(affectationOne.scheduledEndDate);
+          let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledEndDate);
+          return valueOne >= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? affectationOne : affectationOne.scheduledEndDate :
+          utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? affectationTwo : affectationTwo.scheduledEndDate;
         });
       } else {
         if (consingment.affectations.length == 1) {
