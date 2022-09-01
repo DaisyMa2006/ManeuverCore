@@ -557,7 +557,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let consigmenteindex = this.data.findIndex(itemConsigment => itemConsigment.id == flowEdited.flow.consignmentId);
     if(consigmenteindex != -1){
       let flowIndex = this.data[consigmenteindex].flows.findIndex(flowItem => flowItem.consecutive == flowEdited.flow.consecutive);
-
+      let consignmentGroup = this.data.filter(dc => (!isNullOrUndefined(dc.flowConsignmentGroup) && (dc.flowConsignmentGroup.flowGroupConsecutive == flowEdited.flow.consignmentGroup.flowGroupConsecutive)));
       if(flowIndex != -1 && flowEdited.flow.statusTypeId != this.data[consigmenteindex].flows[flowIndex].flowStatusId){       
         this.data[consigmenteindex].flows[flowIndex].flowStatusName = flowEdited.flow.statusType.description;
         this.data[consigmenteindex].flows[flowIndex].flowStatusId = flowEdited.flow.statusTypeId;
