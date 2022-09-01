@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewChild, OnInit } from '@angular/core';
 import { HistoricalComponent } from '../../../historical/historical.component';
 import { TypicalComponent } from 'src/app/components/typical/typical.component';
 import { SubsystemComponent } from 'src/app/components/subsystem/subsystem.component';
@@ -14,7 +14,7 @@ var $ = require('jquery');
   templateUrl: './elements.component.html',
   styleUrls: ['./elements.component.css']
 })
-export class DraggableElementsEditComponent implements AfterViewInit {
+export class DraggableElementsEditComponent implements OnInit {
   @Input() element: any;
   @Input() blockComponent;
   @Input() flowStatus;
@@ -45,9 +45,6 @@ export class DraggableElementsEditComponent implements AfterViewInit {
 
   ngOnInit() {
     this.statusCompare = (this.flowStatus == environment.approved || this.flowStatus == environment.inaction) ? true : false;
-  }
-
-  ngAfterViewInit() {
   }
 
   hasPermission(permission): boolean {

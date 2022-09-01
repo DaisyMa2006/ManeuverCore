@@ -206,12 +206,11 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   createObjectForsaveSuspensions(){
-    var objectCrudSuspensions = {
+    return {
       createSuspensions: this.createSuspensions,
       updateSuspensions: this.updateSuspensions,
       deleteSuspensions: this.deleteSuspensions
     }
-    return objectCrudSuspensions;
   }
 
   clickedEdit(data){
@@ -222,7 +221,7 @@ export class SuspensionModalComponent implements OnInit {
     this.causeValueSelect = data.causeValue;
     this.observation = data.observation;
     const indexData = this.data.findIndex(s => s.id == data.id);
-    this.data.forEach(item => { item.id != this.data[indexData].id ? item.modeEdition = false : item.modeEdition = true; });
+    this.data.forEach(item => { item.modeEdition = !(item.id != this.data[indexData].id) });
     this.data = [...this.data];
   }
 

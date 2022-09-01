@@ -923,7 +923,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     actionsOperative[0].elementCausingId = 'Bah1091';
     component.typePanel = 'event';
     let actionsOperativeCreate = component.setActionsOperative(actionsOperative, [actionsToAvailable.slice()[1]]);
-    expect(actionsOperativeCreate.length).toBeGreaterThan(0);
+    expect(actionsOperativeCreate.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should set actions not operative', () => {
@@ -936,7 +936,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     component.$draggableEdit = childComponent;
     component.$draggableEdit.getTransitionsByAction = function () { return [{ id: environment.noOperativo }]; }
     let actionsNotOperative = component.setActionsNotOperative(actionsIndisponible, subSystemsMock);
-    expect(actionsNotOperative.length).toBeGreaterThan(0);
+    expect(actionsNotOperative.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should create actions operative in flow', () => {

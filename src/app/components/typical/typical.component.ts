@@ -163,14 +163,15 @@ export class TypicalComponent implements OnInit {
     this.actionsSend = this.selectedActions.length > 0 ? this.selectedActions : this.actionsTypicals;
     if (this.actionsSend != null) {
       //Validación de acciones con campos adicionales para asignación del id de la consignación
-      for (let i = 0; i < this.actionsSend.length; i++) {
-        let compara = environment.associateConsignmentForAction.filter(item => item.id === this.actionsSend[i].actionType.id);
+      for (let actionSend of this.actionsSend) {
+      // for (let i = 0; i < this.actionsSend.length; i++) {
+        let compara = environment.associateConsignmentForAction.filter(item => item.id === actionSend.actionType.id);
         if (compara.length > 0) {
-          if (this.actionsSend[i].actionType.id === compara[0].id) {
-            this.actionsSend[i]['consignmentId'] = this.consignmentId;
+          if (actionSend.actionType.id === compara[0].id) {
+            actionSend['consignmentId'] = this.consignmentId;
           }
         } else {
-          this.actionsSend[i]['consignmentId'] = undefined;
+          actionSend['consignmentId'] = undefined;
         }
       }
     }

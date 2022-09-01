@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
 import { environment } from '@environments/environment';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
-import { getUniqueID, isNullOrUndefined, L10n } from '@syncfusion/ej2-base';
+import { isNullOrUndefined } from '@syncfusion/ej2-base';
 
 @Component({
   selector: 'modal-bulk-upload-actions',
@@ -36,10 +36,13 @@ export class ModalBulkUploadActionsComponent implements OnInit {
   uploadedFilesSuccess: any;
   fileNameReceive: boolean;
   deleteFile: string = null;
-  constructor() { }
+  constructor() { 
+    // This is intentional
+  }
   @Output() fileLoad = new EventEmitter();
 
-  ngOnInit() {   
+  ngOnInit() {
+    // This is intentional
   }
 
   showModal(data){
