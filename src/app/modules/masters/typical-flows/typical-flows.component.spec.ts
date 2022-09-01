@@ -92,6 +92,7 @@ describe('TypicalFlowsComponent', () => {
     component = fixture.componentInstance;
     typicalFlowService = TestBed.get(TypicalFlowService);
     sioAlertService = TestBed.get(SioAlertService);
+    elementsService = TestBed.get(ElementsService);
     spyOn(typicalFlowService, 'getTypicalFlowByElementId').and.returnValue(Promise.resolve(dataTypicalFlowMock));
     typeValuesService = TestBed.get(TypeValuesService);
     spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve(getByTypeMock));
@@ -109,6 +110,7 @@ describe('TypicalFlowsComponent', () => {
     component.elementsFileEvent(elementsValid);
     component.errorInFile = errorInFile;
     component.elementsToCreate = elementsToCreate;
+    spyOn(elementsService, 'getSubstations').and.returnValue(of(subsystemsList));
     component.ngOnInit();
     fixture.detectChanges();
   });
@@ -299,11 +301,9 @@ describe('TypicalFlowsComponent', () => {
   });
 
   it('run loadInitServices function', () => {
-    let elementPromiseService  = TestBed.get(ElementsService);
-    spyOn(elementPromiseService, 'getCompanies').and.returnValue(Promise.resolve(companiesList));
-    spyOn(elementPromiseService, 'getAllSubsystems').and.returnValue(Promise.resolve(subsystemsList));
+    spyOn(elementsService, 'getCompanies').and.returnValue(Promise.resolve(companiesList));
     component.loadInitServices();
-    expect(component.loadInitServices).toHaveBeenCalled();
+    expect(elementsService.getCompanies).toHaveBeenCalled();
   });
 
   it('should validate company when it is valid', () => {
@@ -369,7 +369,8 @@ describe('TypicalFlowsComponent', () => {
   it('create elements', () => {
     component.elementsToCreate = elementsToCreate;
     component.elements = elements;
+    spyOn(component, 'createElementsInFile').and.returnValue(Promise.resolve(elements));
     component.createDataInFile(elementsToCreate);
-    expect(component.createDataInFile(elementsToCreate)).toHaveBeenCalled();
+    expect(component.createElementsInFile).toHaveBeenCalled();
   });
 });
