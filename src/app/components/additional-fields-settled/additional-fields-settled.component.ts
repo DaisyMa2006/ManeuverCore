@@ -6,9 +6,8 @@ import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { ActionsModel } from 'src/app/model/Actions.model';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
-import convertString from 'src/app/utils/utilities';
 import Utils from 'src/app/utils/utils';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 
 declare var require: any
 var $ = require('jquery');
@@ -26,13 +25,13 @@ export class AdditionalFieldsSettledComponent implements OnInit {
   settledNumbers: Array<any> = [];
   dataSelected: any;
   utils: any;
-  utilities: any;
   startDateFilter: any;
   endDateFilter: any;
   action: ActionsModel;
   cardFiltersCollapsed: boolean = false;
   messageError = null;
   disabledButtonSearch : boolean = true;
+  utilities = new Utilities();
 
   @Output() addSettledNumberOfAdditionalFields = new EventEmitter();
 
@@ -42,22 +41,12 @@ export class AdditionalFieldsSettledComponent implements OnInit {
     private sioAlertService: SioAlertService,
   ) { 
     this.utils = new Utils();
-    this.utilities = new convertString();
   }
 
   ngOnInit() {
     this.filterSettings = { type: 'Excel' };
-    // this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
     this.selectionSettings = { persistSelection: true, type: 'Single', checkboxOnly: false };
     this.pageSettings = { pageCount: 5 };
-    // for(let i = 0; i < 10000; i++) {
-    //   this.settledNumbers.push({
-    //     'date': '21/10/2020 17:32',
-    //     'number':  i < 9 ? '20204402000' + (i + 1) : '2020440200' + (i + 1),
-    //     'companyName': 'EMCALI - EMPRESAS MUNICIPALES DE CALI',
-    //     'subject': 'SOLICITUD AUTORIZACION DE DATOS PERSONALES'
-    //   });
-    // }
   }
 
   show(action) {
@@ -73,13 +62,12 @@ export class AdditionalFieldsSettledComponent implements OnInit {
     let startDate = new Date();
     this.startDateFilter = new Date(startDate.setDate(startDate.getDate() - 30));
     this.endDateFilter = new Date();
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
 
-    const dataSearch = {
+    return {
       'startDate': this.utils.convertDate(this.startDateFilter), 
       'endDate': this.utils.convertDate(this.endDateFilter),
     };
-    return dataSearch;
   }
 
   getSettledNumbersByDates(filters) {
@@ -115,7 +103,7 @@ export class AdditionalFieldsSettledComponent implements OnInit {
   }
 
   onchangeCheckSettledNumber(settledNumber) {
-    if(!isNullOrUndefined(this.dataSelected)) {
+    if(!this.utilities.isNullOrUndefined(this.dataSelected)) {
       if(this.dataSelected.number == settledNumber.number) {
         this.dataSelected = undefined;
         this.settledNumbers[this.settledNumbers.findIndex(item => item.number == settledNumber.number)].propertieCheck = false;
@@ -140,12 +128,12 @@ export class AdditionalFieldsSettledComponent implements OnInit {
 
   valueChangeStartDate(event) {
     this.startDateFilter = event;
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
   }
 
   valueChangeEndDate(event) {
     this.endDateFilter = event;
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
   }
 
   searchSettledByDates() {
@@ -185,7 +173,7 @@ export class AdditionalFieldsSettledComponent implements OnInit {
    * @param args captura eventos en grids
    */
   begin(args:any):void{
-    if(args.requestType == "filtering" && !isNullOrUndefined(args.currentFilteringColumn)) {  
+    if(args.requestType == "filtering" && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {  
           args.columns.forEach(col => { col.operator = col.field != 'typeId' ? 'contains' : 'startswith'; });// set the “contains” operator for the columns
     }
   }

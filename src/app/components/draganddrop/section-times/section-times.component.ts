@@ -7,9 +7,9 @@ import { DatePipe } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { DatetimeComponent } from '../../datetime/datetime.component';
 import { FlowModel } from 'src/app/model/Flow.model';
-import { isNullOrUndefined } from 'util';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import * as moment from 'moment';
+import Utilities from 'src/app/utils/utilities';
 
 declare var require: any
 var $ = require('jquery');
@@ -43,6 +43,7 @@ export class SectionTimesComponent implements OnInit{
   realEndDateTooltip: any;
   utils: any;
   alertDate: any;
+  utilities = new Utilities();
   @Input() validated: any;
   @Input() actions: Array<ActionsModel>;
   @Output() sendDatesInitials = new EventEmitter();
@@ -165,7 +166,7 @@ export class SectionTimesComponent implements OnInit{
   changeEndDateManeuver(event) {
     let endDate = this.utils.convertDateToNumber(event)
     let startDate = this.utils.convertDateToNumber(this.startDateManeuver)
-    endDate < startDate ? this.alertDate = true : this.alertDate = false;
+    this.alertDate = endDate < startDate;
     let dates = { "startDateManeuver": this.startDateManeuver, "endDateManeuver": event }
     this.sendChangeDates.emit(dates);
     this.changeEndDateTemplateEmit.emit();
@@ -267,12 +268,10 @@ export class SectionTimesComponent implements OnInit{
   }
 
   changeValueDescription(event) {
-    if (!isNullOrUndefined(event)) {
+    if (!this.utilities.isNullOrUndefined(event)) {
       this.flowDescription = event;
-      //this.descriptionEmit.emit(this.flow.description);
-      this.descriptionEmit.emit(!isNullOrUndefined(event.value) ? event.value : event);
-      this.flowDescription = !isNullOrUndefined(event.value) ? event.value : event;
-      //this.flow.description = !isNullOrUndefined(event.value) ? event.value : event;
+      this.descriptionEmit.emit(!this.utilities.isNullOrUndefined(event.value) ? event.value : event);
+      this.flowDescription = !this.utilities.isNullOrUndefined(event.value) ? event.value : event;
     }
   }
   /**
@@ -304,8 +303,7 @@ export class SectionTimesComponent implements OnInit{
     return environment.permissions
   }
   hasPermission(permission): boolean {
-    let resp = this.auth.hasUserPermissions(permission);
-    return resp;
+    return this.auth.hasUserPermissions(permission);
   }
   hasRole(role): boolean {
     return this.auth.hasUserRoles(role);

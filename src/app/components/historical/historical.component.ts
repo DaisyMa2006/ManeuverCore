@@ -4,7 +4,6 @@ import { FlowService } from '../../api/services/sio/flow.service';
 import { FlowModel } from '../../model/Flow.model';
 import { ConsignacionesModel } from '../../model/consignaciones.model';
 import { environment } from 'src/environments/environment';
-import { isNullOrUndefined } from 'util';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { ElementModel } from '../../model/element.model';
 import Utilities from 'src/app/utils/utilities';
@@ -89,7 +88,7 @@ export class HistoricalComponent implements OnInit {
     this.modalTitle = "Maniobras históricas del elemento: " + element.description;
     this.selectedHistorical = this.actionsHistoricals = null;
     this.nameElementsHistoricals = [];
-    if (!isNullOrUndefined(this.consignment)) {
+    if (!this.utilities.isNullOrUndefined(this.consignment)) {
       this.consinaciones = JSON.parse(JSON.stringify(this.consignment));
       this.elementDefault = this.consinaciones.filter(item => item.elementId === element.id).length > 0 ? this.consinaciones.filter(item => item.elementId === element.id)[0].consecutive : undefined;
     }
@@ -125,7 +124,7 @@ export class HistoricalComponent implements OnInit {
       busca = this.consinaciones.filter(item => item.consecutive === event.itemData.consecutive)[0].consecutive;
     } else { busca = undefined }
     if (this.dataConsignmentHistory.length > 0) {
-      if (!isNullOrUndefined(this.dataConsignmentHistory[i])) { this.dataConsignmentHistory[i].consecutiveAssociated = busca; }
+      if (!this.utilities.isNullOrUndefined(this.dataConsignmentHistory[i])) { this.dataConsignmentHistory[i].consecutiveAssociated = busca; }
       else { this.dataConsignmentHistory.push({ consecutiveAssociated: busca, consignmentForAction: action.consignmentId, order: i }); }
     } else { this.dataConsignmentHistory.push({ consecutiveAssociated: busca, consignmentForAction: action.consignmentId, order: i }); }
   }
@@ -143,7 +142,7 @@ export class HistoricalComponent implements OnInit {
         //Obtiene lista de las consginaciones asociadas a las acciones
         let compara = environment.associateConsignmentForAction.filter(item => item.id === element.actionType.id);
         if (compara.length > 0) {
-          if (!isNullOrUndefined(element.consignmentId)) {
+          if (!this.utilities.isNullOrUndefined(element.consignmentId)) {
             if (this.listConsignmentHistory.length > 0) {
               compara = this.listConsignmentHistory.filter(item => item.consignmentId === element.consignmentId);
               if (compara.length === 0) {
@@ -159,14 +158,14 @@ export class HistoricalComponent implements OnInit {
           }
         }
         //Obtener lista de elementos con element.elementId de historicalsActions.actions
-        if (!isNullOrUndefined(element.elementId)) {
+        if (!this.utilities.isNullOrUndefined(element.elementId)) {
           this.elementControllerService.getElementByIdFlows(element.elementId)
             .then((data) => {
               element.elementname = data.name;
               //Array de elementos de maniobras históricas
               this.nameElementsHistoricals.push(data);
               this.actionsHistoricals = historicalsActions.actions;
-              if(!isNullOrUndefined(this.grid.renderModule)) {this.grid.refresh()}
+              if(!this.utilities.isNullOrUndefined(this.grid.renderModule)) {this.grid.refresh()}
             })
             .catch((error) => {
               this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -188,10 +187,10 @@ export class HistoricalComponent implements OnInit {
   insertHistoricalFlows() {
     this.actionsSend = this.selectedActions.length > 0 ? this.selectedActions : this.actionsHistoricals;
     if (this.actionsSend != null) {
-      for (let i = 0; i < this.actionsSend.length; i++) {
-        for (let j = 0; j < this.dataConsignmentHistory.length; j++) {
-          if (this.dataConsignmentHistory[j].consignmentForAction === this.actionsSend[i].consignmentId) {
-            this.actionsSend[i].consignmentId = this.dataConsignmentHistory[j].consecutiveAssociated;
+      for (let actionSend of this.actionsSend) {
+        for (let consignmentHistory of this.dataConsignmentHistory) {
+          if (consignmentHistory.consignmentForAction === actionSend.consignmentId) {
+            actionSend.consignmentId = consignmentHistory.consecutiveAssociated;
             break;
           }
         }
@@ -222,7 +221,7 @@ export class HistoricalComponent implements OnInit {
       historical['elementNotCurrent'] = false;
       historical.actions.forEach(actionHistorical => {
         actionHistorical['elementNotCurrent'] = false;
-        if (((!isNullOrUndefined(actionHistorical.elementId)) && (isNullOrUndefined(this.elementsIndexDb.find(item => item.id === actionHistorical.elementId))))) {
+        if (((!this.utilities.isNullOrUndefined(actionHistorical.elementId)) && (this.utilities.isNullOrUndefined(this.elementsIndexDb.find(item => item.id === actionHistorical.elementId))))) {
           historical['elementNotCurrent'] = true;
           actionHistorical['elementNotCurrent'] = true;
         }

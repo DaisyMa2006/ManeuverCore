@@ -18,7 +18,6 @@ import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import Utilities from 'src/app/utils/utilities';
-import { isNullOrUndefined } from 'util';
 import CreateUtils from '../../../utils/template/create';
 import { ModalNotificationValidatedComponent } from '../modal-notification-validated/modal-notification-validated.component';
 import MatrixUtils from '@utils/template/matrix';
@@ -110,7 +109,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   setActionsModal(actionsFather: Array<any>) {
     let actionsSort = []
     actionsFather.forEach(actionsChild => {
-      let actionsFilter = actionsChild.filter(itemActionChild => !isNullOrUndefined(itemActionChild.actionTypeId));
+      let actionsFilter = actionsChild.filter(itemActionChild => !this.utilities.isNullOrUndefined(itemActionChild.actionTypeId));
       if(!actionsFilter[0].isNew) {
         let actionsToConcat = actionsFilter.map(itemActionToConcat => {
           itemActionToConcat.causeOperationalId = environment.cndInstruction;
@@ -121,10 +120,10 @@ export class CreateManeuverAutomaticComponent implements OnInit {
           return itemActionToConcat;
         })
         actionsSort = actionsSort.concat(actionsToConcat);
-        if(!isNullOrUndefined(actionsChild[0].available)) {
+        if(!this.utilities.isNullOrUndefined(actionsChild[0].available)) {
           actionsSort.push(this.setActionAvailableOrUnavailable(JSON.parse(JSON.stringify(actionsChild[0])),environment.type_values.disponible, actionsChild[0].available));
         }
-        if(!isNullOrUndefined(actionsChild[0].unavailable)) {
+        if(!this.utilities.isNullOrUndefined(actionsChild[0].unavailable)) {
           actionsSort.push(this.setActionAvailableOrUnavailable(JSON.parse(JSON.stringify(actionsChild[0])),environment.indisponible, actionsChild[0].unavailable));
         }
       }
@@ -147,9 +146,9 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   sortActions(actionsSort) {
-    let actionsWithOccTime = actionsSort.filter(itemAction => !isNullOrUndefined(itemAction.occurrenceTime));
-    let actionsWithInsT = actionsSort.filter(itemAction => !isNullOrUndefined(itemAction.instructionTime) && isNullOrUndefined(itemAction.occurrenceTime));
-    let actionsWithOutTimes = actionsSort.filter(itemAction => isNullOrUndefined(itemAction.instructionTime) && isNullOrUndefined(itemAction.occurrenceTime));
+    let actionsWithOccTime = actionsSort.filter(itemAction => !this.utilities.isNullOrUndefined(itemAction.occurrenceTime));
+    let actionsWithInsT = actionsSort.filter(itemAction => !this.utilities.isNullOrUndefined(itemAction.instructionTime) && this.utilities.isNullOrUndefined(itemAction.occurrenceTime));
+    let actionsWithOutTimes = actionsSort.filter(itemAction => this.utilities.isNullOrUndefined(itemAction.instructionTime) && this.utilities.isNullOrUndefined(itemAction.occurrenceTime));
     let actionsOccTSort =  this.utilities.sortingByLessDate(actionsWithOccTime, 'occurrenceTime')
     let actionsInsTSort =  this.utilities.sortingByLessDate(actionsWithInsT, 'instructionTime')
     return actionsOccTSort.concat(actionsInsTSort, actionsWithOutTimes);
@@ -163,7 +162,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   setLessDateOfActions(actions): string {
-    let actionsFilter = actions.filter(itemAction => !isNullOrUndefined(itemAction.instructionTime));
+    let actionsFilter = actions.filter(itemAction => !this.utilities.isNullOrUndefined(itemAction.instructionTime));
     let date = moment(new Date()).format("MM/DD/YYYY HH:mm");
     if(actionsFilter.length > 0) {
       let actionsSort = this.utilities.sortingByLessDate([...actionsFilter], 'instructionTime');
@@ -177,12 +176,12 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     let description = '';
     if(this.actionsEvent.length > 0) {
       let actionIndisponible = this.actionsEvent.find(itemAction => itemAction.actionTypeId == environment.indisponible);
-      if(!isNullOrUndefined(actionIndisponible)) {
+      if(!this.utilities.isNullOrUndefined(actionIndisponible)) {
         description = actionIndisponible.elementName;
       }else {
         description = this.actionsEvent[0].elementName;
       }
-    }else if(!isNullOrUndefined(this.dataEvent.description) && this.dataEvent.description != '') {
+    }else if(!this.utilities.isNullOrUndefined(this.dataEvent.description) && this.dataEvent.description != '') {
       description = this.dataEvent.description.slice(0, 50);
     }
     return description;
@@ -192,7 +191,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.descriptionFlow = '';
     this.descriptionFlowAditional = '';
 
-    if (!isNullOrUndefined(description)) {
+    if (!this.utilities.isNullOrUndefined(description)) {
       this.descriptionFlow = description.length > 40 ? description.slice(0, 40) : description;
       this.descriptionFlowAditional = description.length > 40 ? description.slice(40, description.length) : '';
     }
@@ -214,7 +213,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   getFlowById() {
     let flowSelected = this.flows.find(itemFlow => itemFlow.selected);
-    if(!isNullOrUndefined(flowSelected)) {
+    if(!this.utilities.isNullOrUndefined(flowSelected)) {
       this.loadingScreenService.startLoading();
       this.flowService.getFlowById(flowSelected.flowId).subscribe((flow: FlowModel) => {
         this.loadingScreenService.stopLoading();
@@ -232,8 +231,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   onChangeInstructionTime(event, actionId) {
     let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
-    this.actionsEvent[indexAction].instructionTime = !isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
-    if(isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
+    this.actionsEvent[indexAction].instructionTime = !this.utilities.isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
+    if(this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
       this.actionsEvent[indexAction].occurrenceTime = null;
       this.actionsEvent[indexAction].confirmationTime = null;
     }
@@ -243,14 +242,14 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   onChangeOccurrenceTime(event, actionId) {
     let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
-    this.actionsEvent[indexAction].occurrenceTime = !isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
+    this.actionsEvent[indexAction].occurrenceTime = !this.utilities.isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
     if(this.actionsEvent[indexAction].withPriorAuthorization || this.actionsEvent[indexAction].causeOperationalId == this.eventCause || 
       this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC || 
-      isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
+      this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
         this.actionsEvent[indexAction].instructionTime = this.actionsEvent[indexAction].occurrenceTime;
     }
     if(this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC ||
-      isNullOrUndefined(this.actionsEvent[indexAction].occurrenceTime)) {
+      this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].occurrenceTime)) {
       this.actionsEvent[indexAction].confirmationTime = this.actionsEvent[indexAction].occurrenceTime;
     }
     this.actionsEvent = [...this.actionsEvent];
@@ -259,10 +258,10 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   onChangeConfirmationTime(event, actionId) {
     let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
-    this.actionsEvent[indexAction].confirmationTime = !isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
-    this.actionsEvent[indexAction].instructionTime = isNullOrUndefined(this.actionsEvent[indexAction].instructionTime) ? 
+    this.actionsEvent[indexAction].confirmationTime = !this.utilities.isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
+    this.actionsEvent[indexAction].instructionTime = this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].instructionTime) ? 
       this.actionsEvent[indexAction].confirmationTime : this.actionsEvent[indexAction].instructionTime;
-    this.actionsEvent[indexAction].occurrenceTime = isNullOrUndefined(this.actionsEvent[indexAction].occurrenceTime) ? 
+    this.actionsEvent[indexAction].occurrenceTime = this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].occurrenceTime) ? 
       this.actionsEvent[indexAction].confirmationTime : this.actionsEvent[indexAction].occurrenceTime;
     this.actionsEvent = [...this.actionsEvent];
     this.errorTimes = '';
@@ -277,10 +276,10 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   createOrEditManeuver() {
     if(this.validateForm()) {
       this.loadingScreenService.startLoading();
-      let flow = isNullOrUndefined(this.flowSelected) ? this.setModelFlow() : this.setModelFlowSelected();
+      let flow = this.utilities.isNullOrUndefined(this.flowSelected) ? this.setModelFlow() : this.setModelFlowSelected();
       this.validateTransitions(flow)
         .then(() => {
-          if(isNullOrUndefined(this.flowSelected)) {
+          if(this.utilities.isNullOrUndefined(this.flowSelected)) {
             flow.id = undefined;
             this.createFlow(flow);
           }else {
@@ -342,12 +341,12 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.actionsEvent.forEach((action, i) => {
       action.id = Guid.create().toString();
       action.originPanelId = environment.actionOriginPanelIdEvents;
-      action.scheduledStartDate = !isNullOrUndefined(action.instructionTime) ? action.instructionTime : this.dateManeuver;
-      action.instructionTimeChecked = !isNullOrUndefined(action.instructionTime);
-      action.occurrenceTimeChecked = !isNullOrUndefined(action.occurrenceTime);
-      action.confirmationTimeChecked = !isNullOrUndefined(action.confirmationTime);
-      action.statusTypeId = !isNullOrUndefined(action.confirmationTime) ? environment.type_values.statusEjecutadaAction : 
-        !isNullOrUndefined(action.instructionTime) || !isNullOrUndefined(action.occurrenceTime) ? environment.type_values.statusEnEjecucionAction : environment.type_values.statusApprovedAction;
+      action.scheduledStartDate = !this.utilities.isNullOrUndefined(action.instructionTime) ? action.instructionTime : this.dateManeuver;
+      action.instructionTimeChecked = !this.utilities.isNullOrUndefined(action.instructionTime);
+      action.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(action.occurrenceTime);
+      action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(action.confirmationTime);
+      action.statusTypeId = !this.utilities.isNullOrUndefined(action.confirmationTime) ? environment.type_values.statusEjecutadaAction : 
+        !this.utilities.isNullOrUndefined(action.instructionTime) || !this.utilities.isNullOrUndefined(action.occurrenceTime) ? environment.type_values.statusEnEjecucionAction : environment.type_values.statusApprovedAction;
       action.verificationNote = action.causeOperationalId == this.eventCause ? action.description : null;
       action.description = null;
     });
@@ -369,9 +368,9 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     let dateMajor = '';
     actions.forEach((itemAction,i) => {
       if(i == 0) {
-        dateMajor = !isNullOrUndefined(itemAction.confirmationTime) ? itemAction.confirmationTime : 
-          !isNullOrUndefined(itemAction.occurrenceTime) ? itemAction.occurrenceTime : 
-          !isNullOrUndefined(itemAction.instructionTime) ? itemAction.instructionTime : itemAction.scheduledStartDate;
+        dateMajor = !this.utilities.isNullOrUndefined(itemAction.confirmationTime) ? itemAction.confirmationTime : 
+          !this.utilities.isNullOrUndefined(itemAction.occurrenceTime) ? itemAction.occurrenceTime : 
+          !this.utilities.isNullOrUndefined(itemAction.instructionTime) ? itemAction.instructionTime : itemAction.scheduledStartDate;
       }else {
         dateMajor = moment(dateMajor).isBefore(itemAction.confirmationTime) ? itemAction.confirmationTime :
           moment(dateMajor).isBefore(itemAction.occurrenceTime) ? itemAction.occurrenceTime :
@@ -386,10 +385,10 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     let status = environment.approved;
     let contActions = 0;
     for(let i = 0; i < actions.length; i++) {
-      if(!isNullOrUndefined(actions[i].confirmationTime)) {
+      if(!this.utilities.isNullOrUndefined(actions[i].confirmationTime)) {
         contActions++
         status = environment.inaction;
-      }else if(!isNullOrUndefined(actions[i].instructionTime) || !isNullOrUndefined(actions[i].occurrenceTime)) {
+      }else if(!this.utilities.isNullOrUndefined(actions[i].instructionTime) || !this.utilities.isNullOrUndefined(actions[i].occurrenceTime)) {
         status = environment.inaction;
         break;
       }
@@ -408,19 +407,19 @@ export class CreateManeuverAutomaticComponent implements OnInit {
           for(let i = 0; i< flow.actions.length; i++) {
             if (this.createUtils.checkIsFirstElementOfAction(flow.actions, i)) {
               let actionsTypeFirstActions = actionsDbByElement.find(item => item.element == flow.actions[i].elementId);
-              let action = this.createUtils.checkTransitionFirstAction(!isNullOrUndefined(actionsTypeFirstActions) ? actionsTypeFirstActions.actionsDB : [], flow.actions[i], this.matrices);
+              let action = this.createUtils.checkTransitionFirstAction(!this.utilities.isNullOrUndefined(actionsTypeFirstActions) ? actionsTypeFirstActions.actionsDB : [], flow.actions[i], this.matrices);
               if(action.error) {
                 let actionErrorDB = actionsTypeFirstActions.actionsDB.find(actionDB => actionDB.actionId == action.errorData.idActionDB);
                 this.setValidationError(action, actionErrorDB.action, true);
               }
             } else {
-              if (flow.actions[i].index != -1 || !isNullOrUndefined(flow.actions[i].elementId)) {
+              if (flow.actions[i].index != -1 || !this.utilities.isNullOrUndefined(flow.actions[i].elementId)) {
                 let actionsDBElement = actionsDbByElement.length > 0 ? actionsDbByElement.find(item => item.element == flow.actions[i].elementId) : undefined;
-                let action = this.createUtils.checkTransitionModify(this.matrices, flow.actions, flow.actions[i], !isNullOrUndefined(actionsDBElement) ? actionsDBElement.actionsDB : []);
+                let action = this.createUtils.checkTransitionModify(this.matrices, flow.actions, flow.actions[i], !this.utilities.isNullOrUndefined(actionsDBElement) ? actionsDBElement.actionsDB : []);
                 if(action.actionCheck.error) {
-                  let actionError = !isNullOrUndefined(action.actionErrorInDb) ? action.actionErrorInDb : flow.actions[action.actionCheck.errorData.numberAction - 1];
-                  actionError.flow = isNullOrUndefined(action.actionErrorInDb) && !isNullOrUndefined(this.flowSelected) ? this.flowSelected : actionError.flow;
-                  this.setValidationError(action.actionCheck, actionError, (!isNullOrUndefined(action.actionErrorInDb) || !isNullOrUndefined(this.flowSelected)));
+                  let actionError = !this.utilities.isNullOrUndefined(action.actionErrorInDb) ? action.actionErrorInDb : flow.actions[action.actionCheck.errorData.numberAction - 1];
+                  actionError.flow = this.utilities.isNullOrUndefined(action.actionErrorInDb) && !this.utilities.isNullOrUndefined(this.flowSelected) ? this.flowSelected : actionError.flow;
+                  this.setValidationError(action.actionCheck, actionError, (!this.utilities.isNullOrUndefined(action.actionErrorInDb) || !this.utilities.isNullOrUndefined(this.flowSelected)));
                 }
               }
             }
@@ -492,8 +491,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       this.flowService.getMatrixById(data[0].typeId).then((dataMatrix) => {
         let ids: Array<any> = this.localStorageService.getMatrixIds();
         this.matrixUtil.separateMatricesinArray(dataMatrix, ids).then((matrixResponse) => {
-          const ids: Array<any> = this.localStorageService.getMatrixIds();
-            ids.forEach((id, index) => {
+          const idsLocal: Array<any> = this.localStorageService.getMatrixIds();
+            idsLocal.forEach((id, index) => {
               this.matrices = [...this.matrices, { id, matrix:  matrixResponse[index]}];
             });
         });

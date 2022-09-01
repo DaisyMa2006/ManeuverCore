@@ -66,7 +66,6 @@ export class TimeAutomaticComponent {
   }
 
   getAssociationTimesActions(data) {
-    //this.data = data;
     let actions = data.filter(item => item.index != -1);
     if (!isNullOrUndefined(actions))
       this.data = actions;
@@ -128,7 +127,6 @@ export class TimeAutomaticComponent {
       let indexAction = this.indexActions - 1;
       for (this.data[indexAction]; this.data[indexAction]; this.data[indexAction--]) {
         this.arrayActionsReverse.push(this.data[indexAction]);
-        //this.arrayReverse =  this.arrayActionsReverse.slice().reverse();
         if (indexAction - 1 < 0)
           break;
       }
@@ -229,8 +227,6 @@ export class TimeAutomaticComponent {
 
         this.actionsModel.order = this.indexActions;
         this.actionsModel.typeTimeAssociatedId = this.actionsModel.parentTimeActionId = this.actionsModel.parentTypeTimeAssociatedId = null;
-
-        //this.actionsModel.id = undefined;
 
         this.sendActionsTodraggableCreate.emit(this.actionsModel);
         this.sendActionsTodraggableEdit.emit(this.actionsModel);

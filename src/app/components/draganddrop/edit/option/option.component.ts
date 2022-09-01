@@ -2,7 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit, ViewChil
 import { environment } from '../../../../../environments/environment';
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups'
 import { AuthenticationService } from 'src/app/auth/authentication.service';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 
 declare var require: any;
 var $ = require('jquery');
@@ -33,6 +33,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   permissionCopany: boolean = true;
   statusFlowCompare: string;
   statusActionCompareStatus:string = environment.type_values.statusEjecutadaAction;
+  utilities = new Utilities();
 
   constructor(private auth: AuthenticationService) { }
 
@@ -58,7 +59,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   }
   //Fin de roles,permisos
   setAsociatedTimeButton() {
-    if (isNullOrUndefined(this.action.parentTimeActionId)) {
+    if (this.utilities.isNullOrUndefined(this.action.parentTimeActionId)) {
       $(`#asociatedTimeEmpty${this.action.order}`).css("display", "none");
       $(`#asociatedTimeFull${this.action.order}`).css("display", "inline");
     }
@@ -69,12 +70,10 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   }
 
   deleteAction() {
-    // this.tooltip.close();
     this.onDeleteAction.emit(this.action);
   }
 
   validateAction(){
-    // this.tooltip.close();
     this.onValidateAction.emit(this.action);
   }
 
@@ -105,7 +104,7 @@ export class DraggableFooterOptionEditComponent implements OnInit, AfterViewInit
   //Valida si el elemento pertenece al agente logueado
   validateCompany() {
     let element = this.elements.find(item => item.id == this.action.elementId)
-    if (!isNullOrUndefined(element)) { 
+    if (!this.utilities.isNullOrUndefined(element)) { 
       this.permissionCopany = (this.user['companies'].companiaID == element.companyId);
       return this.permissionCopany;
     }
