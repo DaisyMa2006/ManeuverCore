@@ -547,15 +547,30 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let consigmenteindex = this.data.findIndex(itemConsigment => itemConsigment.id == flowEdited.flow.consignmentId);
     if(consigmenteindex != -1){
       let flowIndex = this.data[consigmenteindex].flows.findIndex(flowItem => flowItem.consecutive == flowEdited.flow.consecutive);
-      let consignmentGroup = this.data.filter(dc => (!isNullOrUndefined(dc.flowConsignmentGroup) && (dc.flowConsignmentGroup.flowGroupConsecutive == flowEdited.flow.consignmentGroup.flowGroupConsecutive)));
-      if(flowIndex != -1 && flowEdited.flow.statusTypeId != this.data[consigmenteindex].flows[flowIndex].flowStatusId){       
-        this.data[consigmenteindex].flows[flowIndex].flowStatusName = flowEdited.flow.statusType.description;
-        this.data[consigmenteindex].flows[flowIndex].flowStatusId = flowEdited.flow.statusTypeId;
-        this.data[consigmenteindex].flows[flowIndex].statusType = flowEdited.flow.statusType;        
-        this.utilsSecuences.maneuverSecuence(this.data);
-        this.data = [...this.data];
-      }   
+      let consignmentGroup = this.data.filter(dc => (!this.utilities.isNullOrUndefined(dc.flowConsignmentGroup.flowGroupConsecutive) && !this.utilities.isNullOrUndefined(flowEdited.flow.consignmentGroup) && (dc.flowConsignmentGroup.flowGroupConsecutive == flowEdited.flow.consignmentGroup.flowGroupConsecutive)));
+      if(consignmentGroup.length > 0){
+        consignmentGroup.forEach(consignment => {
+          const indexInData = this.data.findIndex(itemConsigment => itemConsigment.id == consignment.id);
+          const indexflowData = this.data[indexInData].flows.findIndex(flowItem => flowItem.consecutive == flowEdited.flow.consecutive);
+          if(indexInData != -1 && flowEdited.flow.statusTypeId != this.data[indexInData].flows[indexflowData].flowStatusId){          
+            this.updateConsigmentFromFlow(indexInData,indexflowData,flowEdited);
+          }   
+        });
+      }else{
+        if(flowIndex != -1 && flowEdited.flow.statusTypeId != this.data[consigmenteindex].flows[flowIndex].flowStatusId){        
+          this.updateConsigmentFromFlow(consigmenteindex,flowIndex,flowEdited);
+        }  
+      }
+
     } 
+  }
+
+  updateConsigmentFromFlow(consigmenteindex,flowIndex,flowEdited){
+    this.data[consigmenteindex].flows[flowIndex].flowStatusName = flowEdited.flow.statusType.description;
+    this.data[consigmenteindex].flows[flowIndex].flowStatusId = flowEdited.flow.statusTypeId;
+    this.data[consigmenteindex].flows[flowIndex].statusType = flowEdited.flow.statusType;  
+    this.utilsSecuences.maneuverSecuence(this.data);
+    this.data = [...this.data];
   }
 
   callManeuverSecuence(timeSecuence: any) {
