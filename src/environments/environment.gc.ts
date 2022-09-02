@@ -2,7 +2,7 @@ export const environment = {
   production: true,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://appb-sio-maneuver-core-gc-01.azurewebsites.net/',
-  base_host_RecelePI: 'https://appb-sio-maneuver-recele-gc-01.azurewebsites.net/', 
+  base_host_RecelePI: 'https://appb-sio-maneuver-recele-gc-02.azurewebsites.net/', 
   base_hostweb: 'https://appf-sio-root-gc-01.azurewebsites.net/',
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
   sass_azure_storage: '',
