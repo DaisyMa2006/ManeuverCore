@@ -8,7 +8,6 @@ import { ConsignmentFilterModel } from 'src/app/model/ConsignmentFilter.model';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import Utils from 'src/app/utils/utils';
-import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import { EventsService } from 'src/app/api/services/sio/events.service';
 import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
@@ -98,7 +97,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if (!isNullOrUndefined(this.cloneSubscription)) {
+    if (!this.utilities.isNullOrUndefined(this.cloneSubscription)) {
       this.cloneSubscription.unsubscribe();
     }
   }
@@ -133,8 +132,8 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   getManeuversOfConsignment() {
     this.getConsignments(this.consigmentsFilter)
       .then((data: Array<any>) => {
-        if (!isNullOrUndefined(data) && data.length > 0) {
-          if (!isNullOrUndefined(data[0].flows)) {
+        if (!this.utilities.isNullOrUndefined(data) && data.length > 0) {
+          if (!this.utilities.isNullOrUndefined(data[0].flows)) {
             this.consignment = data[0];
             if ((this.datePipe.transform(new Date(this.startDate), 'yyyy-MM-dd') >= this.datePipe.transform(new Date(this.consignment.scheduledStartDate), 'yyyy-MM-dd')) &&
               (this.datePipe.transform(new Date(this.startDate), 'yyyy-MM-dd') <= this.datePipe.transform(new Date(this.consignment.scheduledEndDate), 'yyyy-MM-dd'))) {
@@ -180,8 +179,8 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   getManeuversOfEvent() {
     this.eventManerversControllerService.getLastEvents(this.eventId)
       .then((data) => {
-        if (!isNullOrUndefined(data) && data.length > 0) {
-          if (!isNullOrUndefined(data[0].flows)) {
+        if (!this.utilities.isNullOrUndefined(data) && data.length > 0) {
+          if (!this.utilities.isNullOrUndefined(data[0].flows)) {
             this.event = data[0];
             this.maneuversToClone = this.event.flows;
             this.setDatesMinAndMax();
@@ -278,7 +277,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
         let actionValidated = undefined;
         this.getLastAndAfterActions(this.dataCompleteForClone[this.contFlowsToValidate].flowToClone)
           .then((actionsDB) => {
-            if (!isNullOrUndefined(actionsDB)) {
+            if (!this.utilities.isNullOrUndefined(actionsDB)) {
               actionValidated = this.validateTransitions(this.dataCompleteForClone[this.contFlowsToValidate].flowToClone.actions, actionsDB);
               if (actionValidated.error) {
                 this.getErrorDatDb(actionValidated, this.dataCompleteForClone[this.contFlowsToValidate].flowToClone, this.dataCompleteForClone[this.contFlowsToValidate].idFlow);
@@ -343,9 +342,9 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   }
 
   getDataCopleteFlowsByDate() {
-    for (let i = 0; i < this.datesForClone.length; i++) {
-      for (let j = 0; j < this.flowsToCloneComplete.length; j++) {
-        this.dataCompleteForClone.push({ idFlow: this.flowsToCloneComplete[j].id, flowToClone: this.getDataFlowToClone(this.flowsToCloneComplete[j], this.datesForClone[i]) });
+    for (let dateForClone of this.datesForClone) {
+      for (let flowToCloneComplete of this.flowsToCloneComplete) {
+        this.dataCompleteForClone.push({ idFlow: flowToCloneComplete.id, flowToClone: this.getDataFlowToClone(flowToCloneComplete, dateForClone) });
       }
     }
   }
@@ -450,7 +449,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
         actionValidated.errorData.instruction = actionDb.action.instructionTime;
         actionValidated.errorData.ocurrence = actionDb.action.occurrenceTime;
         actionValidated.errorData.transition = actionDb.action.actionType.value;
-        actionValidated.errorData.flowConsecutive = !isNullOrUndefined(actionDb.action.flow) ? actionDb.action.flow.consecutive : null;
+        actionValidated.errorData.flowConsecutive = !this.utilities.isNullOrUndefined(actionDb.action.flow) ? actionDb.action.flow.consecutive : null;
         actionValidated.errorData.routerLink = this.getPageRoute(actionDb);
         let consecutiveFlow = this.flowsToCloneComplete.find(flow => flow.id == idFlow).consecutive;
         this.actionValidatedError = actionValidated;
@@ -472,7 +471,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
   showErrorValidateTransitions(flowToCloneComplete, consecutiveFlow) {
     let message = '';
     let route = '';
-    if (!isNullOrUndefined(this.actionValidatedError.errorData.routerLink.route)) {
+    if (!this.utilities.isNullOrUndefined(this.actionValidatedError.errorData.routerLink.route)) {
       route = "<span>" +
         "<a style='color: #440099' target='_blank' href=" + this.actionValidatedError.errorData.routerLink.route + ">" + this.actionValidatedError.errorData.routerLink.name + "</a>" +
         "</span>"
@@ -480,10 +479,10 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
       route = "<span><a style='color: #440099' target='_blank'>" + this.actionValidatedError.errorData.routerLink.name + "</a></span>"
     }
     let maneuverError = "<br/><span><strong>P:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.scheduledDate) + "<br/></span>";
-    if (!isNullOrUndefined(this.actionValidatedError.errorData.instruction)) {
+    if (!this.utilities.isNullOrUndefined(this.actionValidatedError.errorData.instruction)) {
       maneuverError = maneuverError + "<span><strong>I:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.instruction) + "</span>";
     }
-    if (!isNullOrUndefined(this.actionValidatedError.errorData.ocurrence)) {
+    if (!this.utilities.isNullOrUndefined(this.actionValidatedError.errorData.ocurrence)) {
       maneuverError = maneuverError + "<span><strong>&nbsp;&nbsp;O:&nbsp;</strong>" + this.utils.convertDateddMMyyyy(this.actionValidatedError.errorData.ocurrence) + "</span>"
     }
     maneuverError = maneuverError + "<br/><span><strong>Acción:&nbsp;</strong>" + this.actionValidatedError.errorData.transition + "<br/></span>" +
@@ -528,8 +527,8 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
     let pageRoute = {};
     switch (actionError.action.originPanelId) {
       case environment.actionOriginPanelIdConsignments:
-        if (!isNullOrUndefined(actionError.action.flow)) {
-          let consignmentGroupNumber = isNullOrUndefined(this.consignmentError.flowConsignmentGroup) ? '0' : this.consignmentError.flowConsignmentGroup.groupNumber;
+        if (!this.utilities.isNullOrUndefined(actionError.action.flow)) {
+          let consignmentGroupNumber = this.utilities.isNullOrUndefined(this.consignmentError.flowConsignmentGroup) ? '0' : this.consignmentError.flowConsignmentGroup.groupNumber;
           let route = "/maniobras/maneuvers/" + this.consignmentError.consecutive + "/" + actionError.action.flowId + "/" +
             consignmentGroupNumber + "/" + this.consignmentError.actualStatusId + "/" +
             this.datePipe.transform(actionError.action.flow.startDate, "MM-dd-yyyy");
@@ -539,7 +538,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
         }
         break;
       case environment.actionOriginPanelIdEvents:
-        if (!isNullOrUndefined(actionError.action.flow)) {
+        if (!this.utilities.isNullOrUndefined(actionError.action.flow)) {
           pageRoute = { "route": "/maniobras/event/" + actionError.action.flowId, "name": actionError.action.flow.consecutive };
         } else {
           pageRoute = { "route": null, "name": "Histórico" };
@@ -569,7 +568,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
    * @param args captura eventos en grids
    */
   begin(args: any): void {
-    if (args.requestType == "filtering" && !isNullOrUndefined(args.currentFilteringColumn)) {
+    if (args.requestType == "filtering" && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {
       args.columns.forEach(col => { col.operator = col.field != 'typeId' ? 'contains' : 'startswith'; });// set the “contains” operator for the columns
     }
   }

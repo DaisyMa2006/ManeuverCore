@@ -4,7 +4,6 @@ import * as moment from 'moment';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { environment } from 'src/environments/environment';
-import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
@@ -54,6 +53,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   public editSettings: Object; 
   availableActionsByElement: Array<any> = [];
   allCneElements: Array<any> = [];
+  causeEventMaster: string;
 
   constructor(
     private loadingScreenService: LoadingScreenService,
@@ -69,11 +69,12 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.editSettings = { allowDeleting: true };
   }
 
-  showModal(starZone: Date, endDate: Date) {
+  showModal(starZone: Date, endDate: Date, cause: string) {
     this.clearFields(); 
     this.setAllCneElements();     
     this.startSearchDate = starZone;
     this.endSearchDate = endDate;
+    this.causeEventMaster = cause;
     const dataSearch = this.calculateFilters("showModal");
     this.getActionsByDates(dataSearch); 
     this.modalAddUnavailability.width = '1140px';    
@@ -87,9 +88,9 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       this.dateRealStart.setValue(this.startDateFilter.toDate());
       this.dateRealEnd.setValue(this.endDateFilter.toDate());
     }
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter) ? true : false;
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
     
-    const dataSearch = {
+    return {
       'dateFrom': moment(this.startDateFilter).format('MM/DD/YYYY HH:mm'),
       'dateTo': moment(this.endDateFilter).format('MM/DD/YYYY HH:mm'),
       'statusIds': [
@@ -101,7 +102,6 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       ],
       'limitTo': 10000
     };
-    return dataSearch;
   }
 
   getActionsByDates(filtersToSearch) {
@@ -119,20 +119,22 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   mapElementsUnavailable(data) {
+    if(environment.causeTypeElementMaster.eventInStn == this.causeEventMaster || environment.causeTypeElementMaster.eventInStr == this.causeEventMaster){
+      let qualityScheme = environment.causeTypeElementMaster.eventInStn == this.causeEventMaster ? 'Stn' : 'Str';
+      data = data.filter(itemQualityScheme => itemQualityScheme.qualityScheme == qualityScheme);
+    }
     let unavailableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.indisponible);
     let availableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.disponible);
     let actionsGrid = unavailableActions.map(action => {
     let actionEndDateItem = null;
       if(availableActions.length > 0) {
-        let dateFilter = !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
-        actionEndDateItem = availableActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == action.elementId);
-        if (!isNullOrUndefined(actionEndDateItem)){
+        let dateFilter = !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
+        actionEndDateItem = availableActions.find(item => ((!this.utilities.isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!this.utilities.isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == action.elementId);
+        if (!this.utilities.isNullOrUndefined(actionEndDateItem)){
           this.availableActionsByElement.push({idUnavailableAction : action.id, availableAction: actionEndDateItem});
         }       
       }
-      let actionsIndisponibles = this.mapToActionModel(action, actionEndDateItem);
-      
-      return actionsIndisponibles;
+      return this.mapToActionModel(action, actionEndDateItem);
     });
     return actionsGrid;
   }
@@ -140,12 +142,12 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   mapToActionModel(action, actionEndDateItem){
     return  {
       id: action.id,
-      startDate: !isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate, 
-      endDate: !isNullOrUndefined(actionEndDateItem) ? !isNullOrUndefined(actionEndDateItem.occurrenceTime) ? actionEndDateItem.occurrenceTime :  action.scheduledStartDate : null, 
+      startDate: !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate, 
+      endDate: !this.utilities.isNullOrUndefined(actionEndDateItem) ? !this.utilities.isNullOrUndefined(actionEndDateItem.occurrenceTime) ? actionEndDateItem.occurrenceTime :  action.scheduledStartDate : null, 
       elementName: action.elementName,
       elementId: action.elementId,
       elementTypeId: action.elementTypeId,
-      detail: isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin, 
+      detail: this.utilities.isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin, 
       statusValue: action.statusType.value, 
       statusId: action.statusTypeId,
       actionTypeName: action.actionType.value,
@@ -155,10 +157,10 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   valueChangeStartDate(event) {
-    if (!isNullOrUndefined(event)) {
+    if (!this.utilities.isNullOrUndefined(event)) {
     this.startDateFilter = event;
     this.dateRealStart.setValue(event);
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter);
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter);
     if(moment(this.endDateFilter).isSameOrBefore(moment(this.startDateFilter))){
       this.endDateFilter = this.dateRealStart;
       this.dateRealEnd.setValue(event);
@@ -167,10 +169,10 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   valueChangeEndDate(event) {
-    if (!isNullOrUndefined(event)) {
+    if (!this.utilities.isNullOrUndefined(event)) {
     this.endDateFilter = event;
     this.dateRealEnd.setValue(event);
-    this.disabledButtonSearch = isNullOrUndefined(this.startDateFilter) || isNullOrUndefined(this.endDateFilter);
+    this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter);
     }
   }
 
@@ -186,7 +188,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   onchangeCheckAction(action) {
-    if(!isNullOrUndefined(this.dataGridAction)) {
+    if(!this.utilities.isNullOrUndefined(this.dataGridAction)) {
       if(this.dataGridAction.id == action.id) {
         this.dataGridAction = undefined;
         this.actionsUnavailable[this.actionsUnavailable.findIndex(item => item.id == action.id)].propertieCheck = false;
@@ -212,7 +214,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   addAction() {
     let availableAction = this.availableActionsByElement.find(item => item.idUnavailableAction == this.dataGridAction.id); 
     let actionToemit = [this.dataGridAction];
-    if (!isNullOrUndefined(availableAction)){
+    if (!this.utilities.isNullOrUndefined(availableAction)){
       let action = this.mapToActionModel(availableAction.availableAction,null);
       actionToemit.push(action);
     }

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { GridComponent, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import * as moment from 'moment';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 
 declare var require: any
 var $ = require('jquery');
@@ -23,7 +23,10 @@ export class ModalActionsOperativesComponent implements OnInit {
   messageInfo = '';
   selectActions: Array<any> = [];
   actionsToSave = {dataForOperativeAction: [], dataForNotOperativeAction: []};
-  constructor() { }
+  utilities = new Utilities();
+  constructor() { 
+    // This is intentional
+  }
 
   ngOnInit() {
     this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
@@ -47,7 +50,7 @@ export class ModalActionsOperativesComponent implements OnInit {
         let saveActionsOperative = [];
         dataActionOperative.actionsToCreate.forEach(actionOperative => {
           if(callMethod == 'saveActions') {
-            if(!isNullOrUndefined(this.selectActions.find(itemAction => itemAction.id == actionOperative.id))){
+            if(!this.utilities.isNullOrUndefined(this.selectActions.find(itemAction => itemAction.id == actionOperative.id))){
               saveActionsOperative.push(actionOperative);
             }
           }else {
@@ -70,7 +73,7 @@ export class ModalActionsOperativesComponent implements OnInit {
         let saveActionsNotOperative = [];
         dataActionNotOperative.actionsToCreate.forEach(actionNotOperative => {
           if(callMethod == 'saveActions') {
-            if(!isNullOrUndefined(this.selectActions.find(itemAction => itemAction.id == actionNotOperative.id))){
+            if(!this.utilities.isNullOrUndefined(this.selectActions.find(itemAction => itemAction.id == actionNotOperative.id))){
               saveActionsNotOperative.push(actionNotOperative);
             }
           }else {

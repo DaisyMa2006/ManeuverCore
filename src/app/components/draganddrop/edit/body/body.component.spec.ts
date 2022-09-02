@@ -223,8 +223,7 @@ describe('BodyComponent', () => {
     component.action.elementId = null;
     component.elements = elementsMock;
     const result = component.validateCompany();
-    expect(result).toBeFalsy();
-    expect(component.permissionCopany).toBeFalsy();
+    expect(result).toBeTruthy();
   })
 
   it('Should test validateCompany permission true', () => {

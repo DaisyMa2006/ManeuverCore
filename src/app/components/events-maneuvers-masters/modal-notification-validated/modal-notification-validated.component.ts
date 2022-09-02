@@ -4,7 +4,6 @@ import { ManeuversService } from '@services/sio/maneuvers.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
-import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import * as moment from 'moment';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
@@ -53,9 +52,9 @@ export class ModalNotificationValidatedComponent implements OnInit {
     this.dataActionError = [];
     this.loadingScreenService.startLoading();
     this.setDataActionsError(actionsError)
-      .then((actionsError: Array<any>) => {
+      .then((actionsErrorPromise: Array<any>) => {
         this.loadingScreenService.stopLoading();
-        this.dataActionError = actionsError;
+        this.dataActionError = actionsErrorPromise;
         this.messageError = message;
         this.modalValidated.show();
       });
@@ -68,7 +67,7 @@ export class ModalNotificationValidatedComponent implements OnInit {
         if(action.errorDb) {
           switch (action.originPanel) {
             case environment.actionOriginPanelIdConsignments:
-              if (!isNullOrUndefined(action.flow)) {
+              if (!this.utilities.isNullOrUndefined(action.flow)) {
                 let filter = { "consecutive": action.flow.consignmentId }
                 promises.push(
                   this.maneuversService.get(filter)
@@ -87,7 +86,7 @@ export class ModalNotificationValidatedComponent implements OnInit {
               }
               break;
             case environment.actionOriginPanelIdEvents:
-              if (!isNullOrUndefined(action.flow)) {
+              if (!this.utilities.isNullOrUndefined(action.flow)) {
                 action.pageRoute = { "route": "event/" + action.flow.id, "name": action.flow.consecutive };
               } else {
                 action.pageRoute = { "route": null, "name": "Histórico" };

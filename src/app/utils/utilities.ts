@@ -79,4 +79,8 @@ export default class convertString {
         });
         return actions;
     }
+
+    isNullOrUndefined(value) {
+        return value === null || value === undefined
+    }
 }
