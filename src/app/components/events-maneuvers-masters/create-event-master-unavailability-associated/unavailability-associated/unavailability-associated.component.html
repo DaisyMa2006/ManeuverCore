@@ -12,8 +12,8 @@
         </ng-template>
         <ng-template #content>
             <div class="dialogContent modal-docs">
-                <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1">
-                    <ngb-panel>
+                <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1" [destroyOnHide]="false">
+                    <ngb-panel id="custom-panel-1">
                         <ng-template ngbPanelHeader let-opened="opened">
                             <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">
                                 <h3 class="title my-1 text-left">
