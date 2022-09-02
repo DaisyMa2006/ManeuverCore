@@ -583,6 +583,7 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.causeOrigin = this.utilities.isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin;
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId = action.elementId;
+      currentAction.elementName = action.elementName;
       currentAction.companyShortName = action.elementCompanyShortName;     
       return currentAction;
     });
@@ -597,6 +598,7 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.causeOrigin = action.detail;
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId =  action.elementId;
+      currentAction.elementId =  action.elementName;
       currentAction.companyShortName =  action.elementCompanyShortName;
       this.actionsEvent.push(currentAction); 
     }); 
