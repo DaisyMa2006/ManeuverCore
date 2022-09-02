@@ -116,7 +116,7 @@ export class SubsystemComponent implements OnInit {
           system: element.system,
           description: element.name,
           elementId: element.id,
-          elementType: element.type = element.typeId,
+          elementType: element.typeId,
           id: element.id,
           value: element.name
         });

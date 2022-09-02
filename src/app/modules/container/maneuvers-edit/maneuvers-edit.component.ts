@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
-import { isNullOrUndefined } from 'util';
 import { environment } from 'src/environments/environment';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ActionsModel, CreateActionsParams } from 'src/app/model/Actions.model';
@@ -275,7 +274,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.getMatrixCausePanel(this.typePanel);
     this.getMatrixActionCause();
     this.loadAdditionalFileds();
-    this.panelDash = !isNullOrUndefined(this.route.snapshot.paramMap.get("dashboard")) ? this.route.snapshot.paramMap.get("dashboard") : null;//eliminar por que nunca llega al create desde el dash
+    this.panelDash = !this.utilities.isNullOrUndefined(this.route.snapshot.paramMap.get("dashboard")) ? this.route.snapshot.paramMap.get("dashboard") : null;//eliminar por que nunca llega al create desde el dash
     if (this.typePanel == "maneuvers") {
       this.flow = new FlowModel();
       this.initialFlow = new FlowModel();
@@ -328,7 +327,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //se realiza el cambio de estado de la maniobra en tiempo real
   setTemplateValuesStatus() {
-    if (!isNullOrUndefined(this.flowId)) {
+    if (!this.utilities.isNullOrUndefined(this.flowId)) {
       this.flowService.getFlowById(this.flowId).subscribe((data) => {
         this.changeStatusTimes = true;
         this.flowStatus = data;
@@ -392,7 +391,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.flow.userEditing = userEditingFlow.userEditing;
     this.userEditing = this.flow.userEditing;
     this.disableButtonCancel = false;
-    if (isNullOrUndefined(this.userEditing) || this.userEditing == '') {
+    if (this.utilities.isNullOrUndefined(this.userEditing) || this.userEditing == '') {
       this.typePanel == "maneuvers" ? this.setTemplateValues() : this.setTemplateValuesEvent();
     }
     else {
@@ -423,7 +422,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   valueChangeActions(actions: any) {
     this.actions = actions;
     this.actions.forEach(action => {
-      action.daysBetween = !isNullOrUndefined(this.flow.startDate) ? this.utils.betweenTwoDates(this.flow.startDate, action.scheduledStartDate) : 0;
+      action.daysBetween = !this.utilities.isNullOrUndefined(this.flow.startDate) ? this.utils.betweenTwoDates(this.flow.startDate, action.scheduledStartDate) : 0;
     });
     this.flow.actions = actions;
     this.actionsServiceEvent.change(this.actions);
@@ -457,7 +456,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //obtiene data del flujo de maniobra y realiza carga de valores iniciales
   setTemplateValues() {
-    if (!isNullOrUndefined(this.flowId)) {
+    if (!this.utilities.isNullOrUndefined(this.flowId)) {
       this.flowService.getFlowById(this.flowId).subscribe((data) => {
         this.flowService.flowSubject.next(data);
         this.flow = data;
@@ -483,10 +482,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         });
         this.getTransitions();
         this.userEditing = this.flow.userEditing;
-        this.disableButtonCancel = (!this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA) && this.userEditing != '' && !isNullOrUndefined(this.userEditing))
+        this.disableButtonCancel = (!this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA) && this.userEditing != '' && !this.utilities.isNullOrUndefined(this.userEditing))
         this.statusTypeId = this.flow.statusType.id;
         this.isCreatedStatus = (this.statusTypeId == environment.initialStatusTemplate);
-        this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!isNullOrUndefined(this.userEditing) && this.userEditing != '');
+        this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!this.utilities.isNullOrUndefined(this.userEditing) && this.userEditing != '');
         this.isEditing = !this.hiddenButtonEditCancel;
 
         this.statusTemplate(this.statusTypeId);
@@ -502,7 +501,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           "realEndDate": this.flow.realEndDate
         }
         this.receiveInitialDatesEmit(startDateAndEndDate);
-        if (isNullOrUndefined(this.flow.description))
+        if (this.utilities.isNullOrUndefined(this.flow.description))
           this.$sectionTimes.changeValueDescription(this.elementin);
         else
           this.$sectionTimes.changeValueDescription(this.flow.description);
@@ -522,7 +521,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //obtiene data del flujo de maniobras típicas y realiza carga de valores iniciales
   setTemplateValuesTypicals() {
-    if (!isNullOrUndefined(this.typicalFlowId)) {
+    if (!this.utilities.isNullOrUndefined(this.typicalFlowId)) {
       this.disableButtonCancel = false;
       this.enabledDelete = true;
       this.loadingScreenService.startLoading();
@@ -599,7 +598,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //obtiene data del flujo de maniobra en eventos y realiza carga de valores iniciales
   setTemplateValuesEvent() {
-    if (!isNullOrUndefined(this.flowId)) {
+    if (!this.utilities.isNullOrUndefined(this.flowId)) {
       this.loadingScreenService.startLoading();
       this.flowService.getFlowById(this.flowId).subscribe((data) => {
         this.flowService.flowSubject.next(data);
@@ -630,7 +629,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.disableButtonCancel = (!this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA) && this.userEditing != '');
         this.statusTypeId = this.flow.statusType.id;
         this.isCreatedStatus = (this.statusTypeId == environment.initialStatusTemplate);
-        this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!isNullOrUndefined(this.userEditing) && this.userEditing != '');
+        this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!this.utilities.isNullOrUndefined(this.userEditing) && this.userEditing != '');
         this.isEditing = !this.hiddenButtonEditCancel;
 
         this.statusTemplate(this.flow.statusTypeId);
@@ -646,7 +645,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         }
         this.receiveInitialDatesEmit(startDateAndEndDate);
 
-        if (isNullOrUndefined(this.flow.description))
+        if (this.utilities.isNullOrUndefined(this.flow.description))
           this.$sectionTimes.changeValueDescription('');
         else
           this.$sectionTimes.changeValueDescription(this.flow.description);
@@ -674,7 +673,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   //obtiene el elemento del evento
   getElementsAsociate() {
     this.getSubsystems();
-    if (!isNullOrUndefined(this.flow.actions)) {
+    if (!this.utilities.isNullOrUndefined(this.flow.actions)) {
       this.flow.actions.forEach((item) => {
         let count = this.partnersElements.findIndex(element => element.id === item.elementId);
         if (count == -1) {
@@ -755,14 +754,14 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       .then((data) => {
         this.typeStatus = data;
         this.statusTypeId = (this.flow.statusTypeId == environment.cancelledStatus || this.flow.statusTypeId == environment.validated) ?
-          this.flow.statusTypeId : !isNullOrUndefined(this.flowStatus.statusTypeId) ? this.flowStatus.statusTypeId : this.flow.statusTypeId;
+          this.flow.statusTypeId : !this.utilities.isNullOrUndefined(this.flowStatus.statusTypeId) ? this.flowStatus.statusTypeId : this.flow.statusTypeId;
         this.sendDataStatusInEdit = {
           "typeStatus": this.typeStatus,
           "statusTypeId": this.statusTypeId
         }
         this.$sectionTimes.onChangeTemplateStatusEdit(this.sendDataStatusInEdit);
         const tittleStatus = this.typeStatus.find(item => item.id == this.statusTypeId);
-        this.statusTemplateTitle = !isNullOrUndefined(tittleStatus) ? tittleStatus.value : '';
+        this.statusTemplateTitle = !this.utilities.isNullOrUndefined(tittleStatus) ? tittleStatus.value : '';
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -798,8 +797,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   //obtiene cambios del campo descripción
   receiveDescription(event) {
     if (event != this.flow.description) {
-      this.compareChangesInHeader(isNullOrUndefined(this.flow.description) ? '' : this.flow.description, event, false);
-      this.flow.description = this.flowDescription = !isNullOrUndefined(event.value) ? event.value : event;
+      this.compareChangesInHeader(this.utilities.isNullOrUndefined(this.flow.description) ? '' : this.flow.description, event, false);
+      this.flow.description = this.flowDescription = !this.utilities.isNullOrUndefined(event.value) ? event.value : event;
       this.compareChangesForm(false);
     }
   }
@@ -844,7 +843,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.compareChangesInHeader(statusCurrent, event, false);
     this.$draggableEdit.valueChangeFlowStatus(this.flow.statusTypeId);
     this.compareChangesForm(false);
-    //this.changeStatusTimes = false;
   }
   compareChangesInHeader(valueBefore: any, valueAfter: any, compareDates) {
     if (this.statusTypeId != environment.initialStatusTemplate) {
@@ -895,10 +893,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             }
           );
           this.sioAlertService.alert(transitionalert);
-          // $(`#modalSave`).modal('show');
-          // $(`#modalSave`).draggable({ handle: ".modal-header" });
         } else {
-          this.actions = isNullOrUndefined(this.actions) ? [] : this.actions;
+          this.actions = this.utilities.isNullOrUndefined(this.actions) ? [] : this.actions;
           const actionsCompleted = this.createUtils.checkActionsCompleted(this.actions);
           this.actions = this.createUtils.onlyCompletedActions(actionsCompleted);
           this.flow.startDate = this.utils.convertDate(this.flow.startDate);
@@ -931,7 +927,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.createUtils.checkCompletedField(this.actions)
             .then(() => {
               this.flow.actions = this.createNewActions(this.flow.actions);
-              if (!isNullOrUndefined(this.elementsForPersistInDB) && this.elementsForPersistInDB.length > 0) {
+              if (!this.utilities.isNullOrUndefined(this.elementsForPersistInDB) && this.elementsForPersistInDB.length > 0) {
                 this.clearElementsForPersistInDB();
                 let elementsMap = this.elementsForPersistInDB.map((elementId) => { return { 'flowId': this.flow.id, 'elementId': elementId } });
                 this.flowSelectableElementService.createElementsForFlow(elementsMap)
@@ -948,10 +944,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                   this.initialActions = JSON.parse(JSON.stringify(this.flow.actions));
                   this.statusTypeId = this.flow.statusTypeId;
                   this.statusTemplate(this.statusTypeId);
-                  // this.flowServiceEvent.changeStatusTypeId(this.flow.statusTypeId);
                   this.getTransitions();
                   this.enableDisableDeleteButton(data.statusType.description);
-                  // this.dataMessageUpdate.visibility = true;
                   this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
                   this.actions = this.flow.actions;
                   this.loadingScreenService.stopLoading();
@@ -1009,8 +1003,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       });
   }
   clearElementsForPersistInDB() {
-    for (let index = 0; index < this.flow.actions.length; index++) {
-      let indexActionElement = this.elementsForPersistInDB.findIndex(e => e == this.flow.actions[index].elementId);
+    for (let action of this.flow.actions) {
+    // for (let index = 0; index < this.flow.actions.length; index++) {
+      let indexActionElement = this.elementsForPersistInDB.findIndex(e => e == action.elementId);
       if(indexActionElement != -1)
         this.elementsForPersistInDB.splice(indexActionElement,1);
     }
@@ -1079,7 +1074,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   setAdditionalFieldsList(actions: Array<any>) {
     let additionalFieldsByAction = [];
     this.$draggableEdit.$content.forEach(content => {
-      if(!isNullOrUndefined(content.$body.$additionalFieldsEdit.actionList)) {
+      if(!this.utilities.isNullOrUndefined(content.$body.$additionalFieldsEdit.actionList)) {
         additionalFieldsByAction.push({ 
           actionId: content.action.id, 
           additionalFields: content.$body.$additionalFieldsEdit.actionList.some(itemAdditionalField => itemAdditionalField.length > 0)
@@ -1094,15 +1089,15 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.loadingScreenService.startLoading();
     this.actions.forEach(action => {
       action.transitions = this.$draggableEdit.actions.find(actionItem => actionItem.id == action.id).transitions;
-      if (isNullOrUndefined(action.typicalFlowId))
+      if (this.utilities.isNullOrUndefined(action.typicalFlowId))
         action.typicalFlowId = this.flow.id;
     });
     this.flow.actions = this.actions;
     this.flow.actions = this.deleteActionNoActive();
 
-    if (!isNullOrUndefined(this.elements)) {
+    if (!this.utilities.isNullOrUndefined(this.elements)) {
       let element = this.elements.find(item => item.id == this.elementId);
-      if (!isNullOrUndefined(element)) {
+      if (!this.utilities.isNullOrUndefined(element)) {
         this.flow.elementTypeId = element.typeId;
         this.flow.elementName = element.name;
         this.flow.elementSubstations = element.substations;
@@ -1126,7 +1121,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             this.loadingScreenService.stopLoading();
             this.actions = this.flow.actions;
             this.$draggableEdit.checkedAllActions = false;
-            // this.dataMessageUpdate.visibility = true;
             const successalert = new SioAlertModel(
               {
                 type: "success",
@@ -1161,7 +1155,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       if (action.isNew) {
         action.id = '00000000-0000-0000-0000-000000000000';
       }
-      action.system = isNullOrUndefined(action.system) ? 
+      action.system = this.utilities.isNullOrUndefined(action.system) ? 
         this.allElements.find(itemElement => itemElement.id == action.elementId).system : action.system;
       return action;
     })
@@ -1206,13 +1200,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     if (!this.hiddenButtonEditCancel) {
       this.$draggableEdit.hideShowCardElements(false);
     }
-    if ((isNullOrUndefined(this.flow.userEditing) || this.flow.userEditing == '' || this.flow.userEditing == this.user.name) &&
+    if ((this.utilities.isNullOrUndefined(this.flow.userEditing) || this.flow.userEditing == '' || this.flow.userEditing == this.user.name) &&
       (this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA))) {
       let userEditingFlow = { "flowId": this.flow.id, "userEditing": this.isEditing ? this.user.name : '' };
       this.flowService.setUserEditing(userEditingFlow)
         .then(() => {
           this.loadingScreenService.stopLoading();
-          if(!isNullOrUndefined(this.actions)) {
+          if(!this.utilities.isNullOrUndefined(this.actions)) {
             this.actions = this.$draggableEdit.updateDragActions(this.isEditing, this.actions);
           }
         })
@@ -1285,9 +1279,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       changesInActions = changesInTemplate = true;
     }
 
-    changesInTemplate && changesInActions && ((this.elementsForPersistInDB.length == 0 || isNullOrUndefined(this.elementsForPersistInDB)) || (this.typePanel == "typicalsFlows")) ? this.maneuverStateTrackerService.SetManeuverEditing(false) : this.maneuverStateTrackerService.SetManeuverEditing(true);
+    changesInTemplate && changesInActions && ((this.elementsForPersistInDB.length == 0 || this.utilities.isNullOrUndefined(this.elementsForPersistInDB)) || (this.typePanel == "typicalsFlows")) ? this.maneuverStateTrackerService.SetManeuverEditing(false) : this.maneuverStateTrackerService.SetManeuverEditing(true);
 
-    if ((changesInTemplate && changesInActions && (this.elementsForPersistInDB.length == 0 || isNullOrUndefined(this.elementsForPersistInDB)) && callFunction)) {
+    if ((changesInTemplate && changesInActions && (this.elementsForPersistInDB.length == 0 || this.utilities.isNullOrUndefined(this.elementsForPersistInDB)) && callFunction)) {
       this.redirectLink();
       return false;
     } else {
@@ -1308,7 +1302,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       );
       this.sioAlertService.alert(alertquestion).then(result => {
         if (result.value) {
-          if (!isNullOrUndefined(url)) {
+          if (!this.utilities.isNullOrUndefined(url)) {
             this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
           }
           else
@@ -1316,7 +1310,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         }
       })
     } else {
-      if (!isNullOrUndefined(url)) {
+      if (!this.utilities.isNullOrUndefined(url)) {
         this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: url });
       }
       else
@@ -1376,7 +1370,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     item.active = true;
     item.blockTime = true;
     item.disabledAction = !(this.isEditing && this.hasPermission(environment.permissions.EDITAR_DRAGANDDROP));
-    // item.disabledAction = false;
     item.daysBetween = null;
   }
 
@@ -1414,7 +1407,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   redirectLink(url?) {
-    if (isNullOrUndefined(url)) {
+    if (this.utilities.isNullOrUndefined(url)) {
       if (this.typePanel == 'maneuvers' && this.panelDash == null) {
         this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
       }
@@ -1462,13 +1455,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
     deleteFlowService.deleteFlow(flowDelete)
       .then(() => {
-        // TODO: Validar
         this.redirectLink();
         this.loadingScreenService.stopLoading();
       })
       .catch(err => {
         let mostrarError = false;
-        // TODO: Validar
         try {
           const response = err.json();
           if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
@@ -1510,9 +1501,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   setElementsForFlowOFDb() {
-    if (!isNullOrUndefined(this.flow.additionalElements) && this.flow.additionalElements.length > 0) {
+    if (!this.utilities.isNullOrUndefined(this.flow.additionalElements) && this.flow.additionalElements.length > 0) {
       this.flow.additionalElements.forEach(element => {
-        if (isNullOrUndefined(this.partnersElements.find(item => item.id == element.id))) {
+        if (this.utilities.isNullOrUndefined(this.partnersElements.find(item => item.id == element.id))) {
           this.partnersElements = [...this.partnersElements, this.createElementPartner(element)];
         }
       });
@@ -1535,8 +1526,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   onClickActionGroup(actionGroupId, numberActionSelected) {
     this.openActionsByGroup = (this.numberActionSelected != numberActionSelected);
     this.numberActionSelected = this.openActionsByGroup ? numberActionSelected : null;
-    if (!isNullOrUndefined(this.numberActionSelected)) {
-      this.actionGroupSelected = !isNullOrUndefined(actionGroupId) ? this.actionsByGroupAction.find(item => item.typeId == actionGroupId).actions : environment.type_values.actionsTypical;
+    if (!this.utilities.isNullOrUndefined(this.numberActionSelected)) {
+      this.actionGroupSelected = !this.utilities.isNullOrUndefined(actionGroupId) ? this.actionsByGroupAction.find(item => item.typeId == actionGroupId).actions : environment.type_values.actionsTypical;
     }
   }
 
@@ -1565,7 +1556,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   getActionsWithShortName(actionsByGroup) {
     actionsByGroup.forEach(action => {
       let shortNameActionWithBracket = action.description.match(/\[[a-zA-ZñÑáéíóúÁÉÍÓÚ\s-]+\]/g);
-      if (!isNullOrUndefined(shortNameActionWithBracket))
+      if (!this.utilities.isNullOrUndefined(shortNameActionWithBracket))
         action.description = shortNameActionWithBracket[0].match(/[a-zA-ZñÑáéíóúÁÉÍÓÚ\s-]+/g)[0];
     });
     return actionsByGroup;
@@ -1598,14 +1589,14 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   createNewActionsOperativeOrNotOperative() {
     this.loadingScreenService.startLoading();
-    if(!isNullOrUndefined(this.actions)) {
+    if(!this.utilities.isNullOrUndefined(this.actions)) {
       let actionsDisponible = [];
       let actionsInDisponible = [];
       for (let i = 0; i < this.actions.length; i++) {
         if (this.actions[i].actionTypeId == environment.type_values.disponible && this.actions[i].index != -1 &&
-          isNullOrUndefined(actionsDisponible.find(itemActionDisponible => itemActionDisponible.elementId == this.actions[i].elementId))) {
+          this.utilities.isNullOrUndefined(actionsDisponible.find(itemActionDisponible => itemActionDisponible.elementId == this.actions[i].elementId))) {
           actionsDisponible.push(this.actions[i]);
-        } else if (this.actions[i].actionTypeId == environment.indisponible && isNullOrUndefined(actionsInDisponible.find(itemActionInDisponible => itemActionInDisponible.elementId == this.actions[i].elementId)) &&
+        } else if (this.actions[i].actionTypeId == environment.indisponible && this.utilities.isNullOrUndefined(actionsInDisponible.find(itemActionInDisponible => itemActionInDisponible.elementId == this.actions[i].elementId)) &&
           (this.allElements.find(itemElement => itemElement.id == this.actions[i].elementId)).cano != '' && this.actions[i].index != -1) {
           actionsInDisponible.push(this.actions[i]);
         }
@@ -1647,7 +1638,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             this.elementsService.getSubsystems(actionInDisponible.elementId)
               .then((subSystems) => {
                 let actionsToCreateByAction = this.setActionsNotOperative(actionInDisponible, subSystems)
-                if (!isNullOrUndefined(actionsToCreateByAction) && actionsToCreateByAction.length > 0) {
+                if (!this.utilities.isNullOrUndefined(actionsToCreateByAction) && actionsToCreateByAction.length > 0) {
                   dataForCreateActions.dataForNotOperativeAction.push({ idActionInDisponible: actionInDisponible.id, actionsToCreate: actionsToCreateByAction });
                 }
               })
@@ -1669,8 +1660,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     let notOperativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.noOperativo);
     let operativeActions = actionsOperativeAndNotOperative.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.operativo);
     actionsDisponible.forEach(actionDisponible => {
-      let actionsNotOperative = notOperativeActions.filter(itemAction => (itemAction.elementCausingId == actionDisponible.elementId && itemAction.qualityScheme == actionDisponible.qualityScheme && !isNullOrUndefined(itemAction.qualityScheme)));
-      if (!isNullOrUndefined(actionsNotOperative) && actionsNotOperative.length > 0) {
+      let actionsNotOperative = notOperativeActions.filter(itemAction => (itemAction.elementCausingId == actionDisponible.elementId && itemAction.qualityScheme == actionDisponible.qualityScheme && !this.utilities.isNullOrUndefined(itemAction.qualityScheme)));
+      if (!this.utilities.isNullOrUndefined(actionsNotOperative) && actionsNotOperative.length > 0) {
         let actionsOperative = [];
         actionsNotOperative.forEach(actionNotOperative => {
           let elementInfo = {
@@ -1685,16 +1676,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           };
           let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
           if (operativeActions.length > 0) {
-            let dateFilter = !isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
-            let actionOperativeFind = operativeActions.find(item => ((!isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == actionNotOperative.elementId);
-            if (isNullOrUndefined(actionOperativeFind)) {
+            let dateFilter = !this.utilities.isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
+            let actionOperativeFind = operativeActions.find(item => ((!this.utilities.isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!this.utilities.isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == actionNotOperative.elementId);
+            if (this.utilities.isNullOrUndefined(actionOperativeFind)) {
               actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
             }
           } else {
             actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
           }
         });
-        if (!isNullOrUndefined(actionsOperative) && actionsOperative.length > 0) {
+        if (!this.utilities.isNullOrUndefined(actionsOperative) && actionsOperative.length > 0) {
           actionsOperativeByAction.push({ idActionDisponible: actionDisponible.id, actionsToCreate: actionsOperative });
         }
       }
@@ -1707,11 +1698,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     let elementsOfCneZone = this.allElements.filter(itemElement => itemElement.cano == (this.allElements.find(itemCneZone => itemCneZone.id == actionInDisponible.elementId)).cano);
     elementsOfCneZone.forEach(element => {
       let elementExistInSubSystem = undefined;
-      for (let i = 0; i < subSystems.length; i++) {
-        elementExistInSubSystem = subSystems[i].elements.find(itemSubSystemElement => itemSubSystemElement.id == element.id);
-        if (!isNullOrUndefined(elementExistInSubSystem)) { break; }
+      for (let subSystem of subSystems) {
+        elementExistInSubSystem = subSystem.elements.find(itemSubSystemElement => itemSubSystemElement.id == element.id);
+        if (!this.utilities.isNullOrUndefined(elementExistInSubSystem)) { break; }
       }
-      if (isNullOrUndefined(elementExistInSubSystem) && element.esquemaCalidad == actionInDisponible.qualityScheme && !isNullOrUndefined(actionInDisponible.qualityScheme)) {
+      if (this.utilities.isNullOrUndefined(elementExistInSubSystem) && element.esquemaCalidad == actionInDisponible.qualityScheme && !this.utilities.isNullOrUndefined(actionInDisponible.qualityScheme)) {
         let elementInfo = {
           elementId: element.id,
           elementName: element.name,
@@ -1723,7 +1714,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           cano: element.cano
         };
         let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
-        if (!isNullOrUndefined(transitionsByAction) && transitionsByAction.length > 0) {
+        if (!this.utilities.isNullOrUndefined(transitionsByAction) && transitionsByAction.length > 0) {
           actionsNotOperative.push(this.createNewActionModel(elementInfo, actionInDisponible, environment.noOperativo, transitionsByAction));
         }
       }
@@ -1766,13 +1757,13 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   createActionsOperatives(actionsOperatives) {
     this.loadingScreenService.startLoading();
-    if (!isNullOrUndefined(actionsOperatives)) {
-      if (!isNullOrUndefined(actionsOperatives.dataForOperativeAction) && actionsOperatives.dataForOperativeAction.length > 0) {
+    if (!this.utilities.isNullOrUndefined(actionsOperatives)) {
+      if (!this.utilities.isNullOrUndefined(actionsOperatives.dataForOperativeAction) && actionsOperatives.dataForOperativeAction.length > 0) {
         actionsOperatives.dataForOperativeAction.forEach(actionOperativeItem => {
           let indexActionDisponible = this.actions.findIndex(itemAction => itemAction.id == actionOperativeItem.idActionDisponible);
           actionOperativeItem.actionsToCreate.forEach(actionToCreateDisponible => {
             this.actions.splice(indexActionDisponible + 1, 0, actionToCreateDisponible);
-            if (isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateDisponible.elementId))) {
+            if (this.utilities.isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateDisponible.elementId))) {
               this.$draggableEdit.elements.push({
                 id: actionToCreateDisponible.elementId,
                 elementId: actionToCreateDisponible.elementId,
@@ -1790,12 +1781,12 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         });
       }
 
-      if (!isNullOrUndefined(actionsOperatives.dataForNotOperativeAction) && actionsOperatives.dataForNotOperativeAction.length > 0) {
+      if (!this.utilities.isNullOrUndefined(actionsOperatives.dataForNotOperativeAction) && actionsOperatives.dataForNotOperativeAction.length > 0) {
         actionsOperatives.dataForNotOperativeAction.forEach(actionNotOperativeItem => {
           let indexActionInDisponible = this.actions.findIndex(itemAction => itemAction.id == actionNotOperativeItem.idActionInDisponible);
           actionNotOperativeItem.actionsToCreate.forEach(actionToCreateInDisponible => {
             this.actions.splice(indexActionInDisponible + 1, 0, actionToCreateInDisponible);
-            if (isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateInDisponible.elementId))) {
+            if (this.utilities.isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateInDisponible.elementId))) {
               this.$draggableEdit.elements.push({
                 id: actionToCreateInDisponible.elementId,
                 elementId: actionToCreateInDisponible.elementId,

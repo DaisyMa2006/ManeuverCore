@@ -19,7 +19,6 @@ import { ElementControllerService } from '../../../db/controller/element.control
 import { EventsModel } from 'src/app/model/events.model';
 //Events
 import { EventManeuverServiceEvent } from '../../../events/events-maneuver.service.Event';
-import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
 import { FlowModel } from 'src/app/model/Flow.model';
 import { FlowService } from '../../../api/services/sio/flow.service';
@@ -284,7 +283,6 @@ export class EventsManeuversComponent implements OnInit {
     let actionsTypicals = JSON.parse(JSON.stringify(environment.type_values.actionsTypical));
     this.actionsEvents = actionsTypicals.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
     this.actionsEvents.unshift(environment.type_values.actionShot);
-    // this.actionsEvents.forEach(act => { if (act.id == 'f1871341-78e5-40e0-b3ae-ac80c2c32916') act.description = act.value = 'Disparo'});
   }
 
   loadEventCategories() {
@@ -376,7 +374,7 @@ export class EventsManeuversComponent implements OnInit {
    * @param data 
    */
   addEventModeListener(data) {
-    if (isNullOrUndefined(this.dateFilter)) {
+    if (this.utilities.isNullOrUndefined(this.dateFilter)) {
       this.listEventInit();
     }
   }
@@ -385,7 +383,7 @@ export class EventsManeuversComponent implements OnInit {
    * @param id 
    */
   deleteEventModeListener(id: string) {
-    if (isNullOrUndefined(this.dateFilter)) {
+    if (this.utilities.isNullOrUndefined(this.dateFilter)) {
       this.eventsData = this.eventsData.filter(item => item.id != id);
       this.maneuverSecuence(this.eventsData);
     }
@@ -457,7 +455,7 @@ export class EventsManeuversComponent implements OnInit {
    * @param eventDomain 
    */
   editEventModeListener(eventDomain) {
-    if (isNullOrUndefined(this.dateFilter)) {
+    if (this.utilities.isNullOrUndefined(this.dateFilter)) {
       this.listEventInit();
     }
   }
@@ -568,7 +566,7 @@ export class EventsManeuversComponent implements OnInit {
    * @param elementEventClone 
    */
   cloneEventWithActions(elementEventClone: any) {
-    if(!isNullOrUndefined(this.elementEventClone)){
+    if(!this.utilities.isNullOrUndefined(this.elementEventClone)){
       this.event = {...elementEventClone};
       this.event.id = Guid.create().toString();
       this.event.date = moment().format("MM/DD/YYYY HH:mm") 
@@ -640,7 +638,7 @@ export class EventsManeuversComponent implements OnInit {
    */
   defineTypeElement(elementTypeId: any) {
     let returnIsBahia = false;
-    if(!isNullOrUndefined(elementTypeId))
+    if(!this.utilities.isNullOrUndefined(elementTypeId))
       returnIsBahia = elementTypeId.toUpperCase().includes('BAHIA');
     else
       returnIsBahia = true;
@@ -836,7 +834,7 @@ export class EventsManeuversComponent implements OnInit {
     this.descriptionFlow = '';
     this.descriptionFlowAditional = '';
 
-    if (!isNullOrUndefined(description)) {
+    if (!this.utilities.isNullOrUndefined(description)) {
       this.descriptionFlow = description.length > 40 ? description.slice(0, 40) : description;
       this.descriptionFlowAditional = description.length > 40 ? description.slice(40, description.length) : '';
     }
@@ -854,7 +852,7 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    this.flow.description = (!isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
+    this.flow.description = (!this.utilities.isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
@@ -902,8 +900,7 @@ export class EventsManeuversComponent implements OnInit {
     return environment.permissions
   }
   hasPermission(permission): boolean {
-    let resp = this.auth.hasUserPermissions(permission);
-    return resp;
+    return this.auth.hasUserPermissions(permission);
   }
   hasRole(role): boolean {
     return this.auth.hasUserRoles(role);
@@ -935,7 +932,7 @@ export class EventsManeuversComponent implements OnInit {
   setClassButtonFlow(status: string) {
     let classButtonFlow: string;
     const statusSearched = environment.statusClassFlow.find(item => item.status === status)
-    if (!isNullOrUndefined(statusSearched)) { classButtonFlow = statusSearched.className; }
+    if (!this.utilities.isNullOrUndefined(statusSearched)) { classButtonFlow = statusSearched.className; }
     else { classButtonFlow = "maneuver-create" }
     return classButtonFlow;
   }
@@ -956,7 +953,7 @@ export class EventsManeuversComponent implements OnInit {
         event.actionsTemporary = [];
         actionsDetailsByEvent.forEach(action => {
           let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
-          if (!isNullOrUndefined(dataForPush)) {
+          if (!this.utilities.isNullOrUndefined(dataForPush)) {
             if (event.actionsTemporary.length == 0)
               event.actionsTemporary.push(dataForPush);
             else {
@@ -1015,7 +1012,7 @@ export class EventsManeuversComponent implements OnInit {
       this.loadingScreenService.startLoading();
       this.actionsTemporaryService.getActionById(arrayActions[0].id).subscribe(action => {
         this.loadingScreenService.stopLoading();
-        if (!isNullOrUndefined(action.userEditing)) {
+        if (!this.utilities.isNullOrUndefined(action.userEditing)) {
           if (action.userEditing == this.user.name) {
             arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
           } else {
@@ -1123,7 +1120,7 @@ export class EventsManeuversComponent implements OnInit {
     this.loadingScreenService.startLoading();
     if (this.validateFormBeforeSave(actionsData)) {
       this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => {
-        action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
+        action.userEditing = this.utilities.isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
         if (action.userEditing == this.user.name) {
           this.setCheckTimeClickedSave(actionsData);
           if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null }
@@ -1167,11 +1164,11 @@ export class EventsManeuversComponent implements OnInit {
 
   validateTimeNotNulls(action) {
     if (action.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && action.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') {
-      if (isNullOrUndefined(action.instructionTime) && isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime))
+      if (this.utilities.isNullOrUndefined(action.instructionTime) && this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime))
         action.instructionTime = action.occurrenceTime = action.confirmationTime;
-      if (isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime))
+      if (this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime))
         action.instructionTime = action.occurrenceTime;
-      if (isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime))
+      if (this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime))
         action.occurrenceTime = action.confirmationTime;
     } else {
       action.instructionTime = action.confirmationTime = action.occurrenceTime;
@@ -1179,7 +1176,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   validateTimesOfaction(action) {
-    if (!isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime)) {
+    if (!this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime)) {
       if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate() || moment(action.instructionTime).toDate() > moment(action.confirmationTime).toDate()) {
         this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia y ser menor o igual a la hora de confirmación.', true, true, false);
         return this.changeErrorTime = true;
@@ -1193,7 +1190,7 @@ export class EventsManeuversComponent implements OnInit {
         return this.changeErrorTime = true;
       }
     } else {
-      if (!isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime)) {
+      if (!this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime)) {
         if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate()) {
           this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia.', true, true, false);
           return this.changeErrorTime = true;
@@ -1208,9 +1205,9 @@ export class EventsManeuversComponent implements OnInit {
 
   setCheckTimeClickedSave(actionsData) {
     actionsData.forEach((action) => {
-      action.instructionTimeChecked = !isNullOrUndefined(action.instructionTime);
-      action.occurrenceTimeChecked = !isNullOrUndefined(action.occurrenceTime);
-      action.confirmationTimeChecked = !isNullOrUndefined(action.confirmationTime);
+      action.instructionTimeChecked = !this.utilities.isNullOrUndefined(action.instructionTime);
+      action.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(action.occurrenceTime);
+      action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(action.confirmationTime);
     });
   }
 
@@ -1251,7 +1248,7 @@ export class EventsManeuversComponent implements OnInit {
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
     arrayActions[0].qualityScheme = arrayActions[1].qualityScheme = event.itemData.esquemaCalidad;
-    arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
+    arrayActions[0].errorElement = arrayActions[1].errorElement = (this.utilities.isNullOrUndefined(arrayActions[0].elementId) && this.utilities.isNullOrUndefined(arrayActions[1].elementId));
   }
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
@@ -1259,7 +1256,7 @@ export class EventsManeuversComponent implements OnInit {
   onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
     if (!event.isInteracted) { return; }
     data.actionTypeId = event.value;
-    if (isNullOrUndefined(data.actionTypeId)) {
+    if (this.utilities.isNullOrUndefined(data.actionTypeId)) {
       data.instructionTime = data.occurrenceTime = data.confirmationTime = null;
       data.instructionTimeChecked = data.occurrenceTimeChecked = data.confirmationTimeChecked = false;
       if (order == 1)
@@ -1272,20 +1269,20 @@ export class EventsManeuversComponent implements OnInit {
     data.withPriorAuthorization = event.checked;
   }
   onChangeInstructionTime(event, data: ActionsTemporaryModel) {
-    data.instructionTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+    data.instructionTime = this.utilities.isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
   onChangeOcurrenceTime(event, data: ActionsTemporaryModel) {
-    data.occurrenceTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+    data.occurrenceTime = this.utilities.isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
   onChangeConfirmationTime(event, data: ActionsTemporaryModel) {
-    data.confirmationTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+    data.confirmationTime = this.utilities.isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
 
   instructionTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedInstruction: boolean) {
     this.changeErrorTime = this.saveActionsDefault = false;
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
-    if (!isNullOrUndefined(data.instructionTime)) {
+    if (!this.utilities.isNullOrUndefined(data.instructionTime)) {
       if (Date.parse(data.instructionTime) > Date.parse(this.utils.convertDate(new Date()))) {
         this.generateMessageSioNotification('error', '', 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       } else {
@@ -1300,7 +1297,7 @@ export class EventsManeuversComponent implements OnInit {
     this.changeErrorTime = this.saveActionsDefault = false;
     data.occurrenceTime = data.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.occurrenceTime);
     data.occurrenceTime = this.utils.convertDateFormatServer(data.occurrenceTime);
-    data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.occurrenceTime : this.utils.convertDateFormatServer(data.instructionTime);
+    data.instructionTime = this.utilities.isNullOrUndefined(data.instructionTime) ? data.occurrenceTime : this.utils.convertDateFormatServer(data.instructionTime);
     if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
         if (clickedOcurrence && !data.isNew) {
@@ -1318,8 +1315,8 @@ export class EventsManeuversComponent implements OnInit {
     this.changeErrorTime = this.saveActionsDefault = false;
     data.confirmationTime = data.confirmationTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(data.confirmationTime);
     data.confirmationTime = data.confirmationTime == null ? this.utils.convertDateFormatServer(data.confirmationTime) : data.confirmationTime;
-    data.instructionTime = isNullOrUndefined(data.instructionTime) ? data.confirmationTime : data.instructionTime;
-    data.occurrenceTime = isNullOrUndefined(data.occurrenceTime) ? data.confirmationTime : data.occurrenceTime;
+    data.instructionTime = this.utilities.isNullOrUndefined(data.instructionTime) ? data.confirmationTime : data.instructionTime;
+    data.occurrenceTime = this.utilities.isNullOrUndefined(data.occurrenceTime) ? data.confirmationTime : data.occurrenceTime;
     if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
       if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
         if (clickedConfirmation && !data.isNew) {
@@ -1346,7 +1343,7 @@ export class EventsManeuversComponent implements OnInit {
    * @returns 
    */
   inputChange(event) {
-    if (isNullOrUndefined(event.value) || event.value == '') {
+    if (this.utilities.isNullOrUndefined(event.value) || event.value == '') {
       this.searchElements = event.value;
       return;
     }
@@ -1364,9 +1361,9 @@ export class EventsManeuversComponent implements OnInit {
     if (data.length > 1) {
       const indexNextListElement = data.findIndex(at => at[0].actionObjectId == id);
       if ((indexNextListElement + 1) < data.length)
-        idActionNextListElement = isNullOrUndefined(data[indexNextListElement + 1][0].elementId) ? data[indexNextListElement + 1][0].actionObjectId : null;
+        idActionNextListElement = this.utilities.isNullOrUndefined(data[indexNextListElement + 1][0].elementId) ? data[indexNextListElement + 1][0].actionObjectId : null;
     }
-    if (isNullOrUndefined(this.searchElements) || this.searchElements == '') {
+    if (this.utilities.isNullOrUndefined(this.searchElements) || this.searchElements == '') {
       this.$listElements.forEach((e) => {
         if (e.id == id || e.id == idActionNextListElement)
           e.data = [...this.elementsEvents];
@@ -1434,7 +1431,7 @@ export class EventsManeuversComponent implements OnInit {
    * @returns string
    */
   inputChangeElementEvent(event) {
-    if (isNullOrUndefined(event.value) || event.value == '') {
+    if (this.utilities.isNullOrUndefined(event.value) || event.value == '') {
       this.searchEventByElements = event.value;
       return;
     }

@@ -279,7 +279,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
           let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
           let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
           this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
-          // this.equiposCausantes = this.action.equiposCausantes;
           this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
           if (!isNullOrUndefined(elementEquipoCausante)) {
             promises.push(
@@ -545,7 +544,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
               });
             }
           })
-          // if(setInAdditionalField){
           if (this.copyActionList.length > 0 && this.actionList.length > 0) {
             this.copyActionList = this.additionalFieldsUtils.setEsp(this.copyActionList, this.suplementarySchemes)
             this.actionList = JSON.parse(JSON.stringify(this.copyActionList));
@@ -575,7 +573,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.equipoCausante.description.toLowerCase())
         .forEach(itemList => {
           this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
-          // this.equiposCausantes = this.action.equiposCausantes;
           this.listFields.push([[this.equiposCausantes, ''], itemList.label]);
         })
 
@@ -1189,14 +1186,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.getSubsystemsByElementId(elementId)
         .then((dataSubSistems: Array<any>) => {
           let subSistems = dataSubSistems.map(subSystem => {
-            let newSubSystem = {
+            return {
               id: Guid.create().toString(), // id provicional mientras se soluciona el problema con el servicio de subsistemas que devuelve id null.
               description: subSystem.name,
               value: subSystem.name,
             }
-            return newSubSystem;
           });
-          // subSistems.push({id: Guid.create().toString(), description: 'Dummy', value: 'Dummy'});
           let subSystemSelected = '';
           let subSystemField = [];
           if (subSistems.length > 0) {
