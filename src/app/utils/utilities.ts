@@ -58,18 +58,21 @@ export default class convertString {
     }
     
     filterActions(actions: Array<any>, allCneElements: Array<any> = [], actionsEvent: Array<any> | null = []) { 
-        let actionsFilter = [];               
+        let actionsFilter = [];          
         actions.forEach(action => {            
-            /*if (!(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && (cneElement.statusTypeId == environment.statusInForce || cneElement.statusTypeId == environment.statusApprobed))
+            if (!(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && (cneElement.statusTypeId == environment.statusInForce || cneElement.statusTypeId == environment.statusApprobed))
                 && action.occurrenceTime > cneElement.startDate))
                 && !(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && cneElement.statusTypeId == environment.statusFinished)
-                && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate )))){                    
-                actionsFilter.push(action);
-            } */
-            if(actionsEvent &&!(actionsEvent.some(actionEvent => actionEvent.actionId == action.id))){
-                actionsFilter.push(action);
-            }
-                      
+                && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate ))) 
+                 
+                ){
+                if(actionsEvent == null){
+                    actionsFilter.push(action);    
+                }else if(!(actionsEvent && actionsEvent.some(actionEvent => actionEvent.actionId == action.id))){
+                    actionsFilter.push(action);
+                }
+                
+            }                      
         });
         return this.sortingByLessDate(actionsFilter, 'scheduledStartDate');
     }
