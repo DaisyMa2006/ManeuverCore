@@ -116,6 +116,7 @@
                             <e-columns>
                                 <e-column field='id' headerText='id' [visible]="false" isPrimaryKey='true'></e-column>
                                 <e-column field='occurrenceTime' headerText='Fecha Ocurrencia' width='40'type='dateTime' [format]='formatoptions'></e-column>
+                                <e-column field='elementName' headerText='Activo' width='60'></e-column>
                                 <e-column field='companyShortName' headerText='Agente' width='30'></e-column>
                                 <e-column field='actionTypeName' headerText='Acción' width='40'></e-column>
                                 <e-column field='causeOrigin' headerText='Detalle' width='40'></e-column>
@@ -174,6 +175,6 @@
 
 </create-event-master-ens-registry-modal>
 
-<unavailability-associated #modalUnavailability [allElements]="allElements" [allCneZones] = "allCneZones" (addActionUnavailable)="addActionUnavailableEvent($event)">
+<unavailability-associated #modalUnavailability [allElements]="allElements" [allCneZones] = "allCneZones" [actionsEvent]="actionsEvent" (addActionUnavailable)="addActionUnavailableEvent($event)">
 
 </unavailability-associated>

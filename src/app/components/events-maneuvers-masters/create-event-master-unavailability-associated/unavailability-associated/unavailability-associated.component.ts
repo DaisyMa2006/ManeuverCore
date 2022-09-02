@@ -18,6 +18,7 @@ import { DatetimeComponent } from '@components/datetime/datetime.component';
 })
 export class UnavailabilityAssociatedComponent implements OnInit {
   @Input() allElements;
+  @Input() actionsEvent;
   @Input() allCneZones:  Array<any> = [];
   @Output() addActionUnavailable = new EventEmitter();
   
@@ -111,7 +112,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {  
       let mappedActions = this.mapElementsUnavailable(data);    
-      this.actionsUnavailable = this.utilities.filterActions(mappedActions,this.allCneElements); 
+      this.actionsUnavailable = this.utilities.filterActions(mappedActions,this.allCneElements, this.actionsEvent); 
       this.loadingScreenService.stopLoading();
     })
     .catch((error) => {
