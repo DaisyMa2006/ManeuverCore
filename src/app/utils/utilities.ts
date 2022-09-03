@@ -66,7 +66,6 @@ export default class convertString {
                 && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate ))) 
                  
                 ){
-                console.log("");
                 if(actionsEvent == null){
                     actionsFilter.push(action);    
                 }else if(!(actionsEvent && actionsEvent.some(actionEvent => actionEvent.actionId == action.id))){

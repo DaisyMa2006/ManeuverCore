@@ -598,7 +598,7 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.causeOrigin = action.detail;
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId =  action.elementId;
-      currentAction.elementId =  action.elementName;
+      currentAction.elementName =  action.elementName;
       currentAction.companyShortName =  action.elementCompanyShortName;
       this.actionsEvent.push(currentAction); 
     }); 
