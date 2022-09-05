@@ -3,8 +3,8 @@ export const environment = {
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://apps28-sio-back-maneuver-core-prd.azurewebsites.net/',
   base_host_RecelePI: 'https://apps26-sio-back-maneuver-recele-prd.azurewebsites.net/', 
-  url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
-  sass_azure_storage: '',
+  url_file_donwload: 'https://sasioprd.blob.core.windows.net/suspension-flag/',
+  sass_azure_storage: '?sp=r&st=2022-09-05T19:25:38Z&se=2032-09-06T03:25:38Z&spr=https&sv=2021-06-08&sr=c&sig=AVpeM9mgwGOtLlQA%2BlyP5BwHTagCDq%2Bt1vTlxrtdoUM%3D',
   base_hostweb: 'https://sio.xm.com.co/',
   menu_url: '/proyectos/operaciones',
   type_values: {
