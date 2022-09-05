@@ -1,4 +1,4 @@
-<!-- <ejs-tooltip #tooltip id="tooltip" position='RightBottom'>
+<ejs-tooltip #tooltip id="tooltip" position='RightBottom'>
   <ng-template #content>
     <div [ngSwitch]="typeError">
       <div *ngSwitchCase="'1'">
@@ -54,8 +54,8 @@
         <span>La secuencia no presenta errores.</span>
       </div>
     </div>
-  </ng-template> -->
+  </ng-template>
   <div class="circle" [ngClass]="circleColor" id="errorCircle{{action.index}}">
     <span *ngIf="action.deleted != true">{{action.index + 1 }}</span>
   </div>
-<!-- </ejs-tooltip> -->
+</ejs-tooltip>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import * as moment from 'moment';
@@ -8,9 +8,10 @@ import { FlowModel } from 'src/app/model/Flow.model';
 import utils from 'src/app/utils/utils';
 import UtilsSecuences from 'src/app/utils/utilsSecuences';
 import { environment } from 'src/environments/environment';
-import { isNullOrUndefined } from 'util';
+import Utilities from 'src/app/utils/utilities';
 declare var require: any
 var $ = require('jquery');
+moment.locale('es');
 
 @Component({
   selector: 'modal-create-maneuvers',
@@ -38,21 +39,21 @@ export class ModalCreateManeuversComponent implements OnInit {
   flowEmit: any;
   dataConsignment: any;
   utils = new utils();
-  @Output() newFlowEmit = new EventEmitter();
   utilsSecuences = new UtilsSecuences();
   date: any;
+  utilities = new Utilities();
 
-    
-    constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,private router: Router) { }
+  constructor(private loadingScreenService: LoadingScreenService,private flowService: FlowService,private router: Router) { }
 
   ngOnInit() {
+    // This is intentional
   }
 
-  showModal(dataGrid, dataConsignment, date){
+  showModal(dataConsignment, date){
     this.clearForm();
     this.date = date;
     this.dataConsignment = dataConsignment;
-    this.startDateEvent = this.utilsSecuences.getLowerDate(this.dataConsignment, this.date, this.dataGridReport);
+    this.startDateEvent = moment(this.utilsSecuences.getLowerDate(this.dataConsignment, this.date, this.dataGridReport), 'MM/DD/YYYY HH:mm').toDate();
     this.valueDescription = dataConsignment.element.name.length > 50 ? dataConsignment.element.name.slice(0,50) :  dataConsignment.element.name;
     this.position = { X: 'center', Y: 'top' };
     this.modalManeuvers.show();
@@ -64,12 +65,12 @@ export class ModalCreateManeuversComponent implements OnInit {
 
   updateDescription(event) {
     this.valueDescription = event.target.value;
-    this.descriptionMessageError = (!isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
+    this.descriptionMessageError = (!this.utilities.isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
   }
 
   validateForm(){
-    this.descriptionMessageError = (!isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
-    this.dateStartMessageValueError = (!isNullOrUndefined(this.startDateEvent)) ? '' : 'El campo Fecha/Hora es obligatorio.';
+    this.descriptionMessageError = (!this.utilities.isNullOrUndefined(this.valueDescription) && this.valueDescription != '') ? '' : 'El campo Descripción es obligatorio.';
+    this.dateStartMessageValueError = (!this.utilities.isNullOrUndefined(this.startDateEvent)) ? '' : 'El campo Fecha/Hora es obligatorio.';
 
     if(this.descriptionMessageError == '' && this.dateStartMessageValueError == ''){
       this.createManeuver();
@@ -83,7 +84,7 @@ export class ModalCreateManeuversComponent implements OnInit {
     this.flow.description = this.valueDescription;
     this.flow.endDate = moment(this.flow.startDate).add(5, 'm').format('MM/DD/YYYY HH:mm:ss');
     this.flow.flowTypeId = environment.FlowType.operativa;
-    this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
+    this.flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.requested : environment.created;
     this.flow.userEditing = this.validated['CREAR_MANIOBRA_APROBADA'] ? this.user['name'] : '';
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
@@ -98,14 +99,13 @@ export class ModalCreateManeuversComponent implements OnInit {
           'endDate': resp.flow.endDate,
           'flowId': resp.flow.id,
           'flowStatusId':resp.flow.statusTypeId,
-          'flowStatusName': isNullOrUndefined(resp.flow.statusType) ? resp.flow.statusTypeId == environment.approved ? 'Aprobada' : 'Creada' : resp.flow.statusType.description,
+          'flowStatusName': this.utilities.isNullOrUndefined(resp.flow.statusType) ? resp.flow.statusTypeId == environment.approved ? 'Aprobada' : 'Creada' : resp.flow.statusType.description,
           'realEndDate': resp.flow.realEndDate,
           'realStartDate': resp.flow.realStartDate,
           'startDate': resp.flow.startDate,
           'statusType':resp.flow.statusType,
           'consignmentId': resp.flow.consignmentId
         }
-        this.newFlowEmit.emit(this.flowEmit);
         this.closeModal();
         const url = '/maniobras/maneuvers/' + this.dataConsignment.id + '/' + resp.id + '/' + this.dataConsignment.flowConsignmentGroup.groupNumber + '/' + this.dataConsignment.actualStatus.id + '/' + this.utils.convertDateMMddAAAATwo(this.date);
         window.open(url); 

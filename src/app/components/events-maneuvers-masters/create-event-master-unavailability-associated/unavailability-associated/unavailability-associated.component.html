@@ -1,0 +1,82 @@
+<div class="control-section">
+    <ejs-dialog #modalAddUnavailability
+        [width]='widthModalAddUnavailability'
+        [animationSettings]='animationSettingsModalAddUnavailability'
+        [showCloseIcon]='showCloseIconModalAddUnavailability'
+        [position]='position'
+        [visible]='false'
+        [isModal]='true'
+        allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1" [destroyOnHide]="false">
+                    <ngb-panel id="custom-panel-1">
+                        <ng-template ngbPanelHeader let-opened="opened">
+                            <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">
+                                <h3 class="title my-1 text-left">
+                                    Filtros de consulta
+                                    <span class="float-right">
+                                        <em class="f-12"
+                                            [ngClass]="(cardFiltersCollapsed) ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
+                                            aria-hidden="false"></em>
+                                    </span>
+                                </h3>
+                            </button>
+                        </ng-template>
+                        <ng-template ngbPanelContent>
+                            <div class="row m-0">
+                                <div class="col-md-3">
+                                    <label class="title m-0">Fecha Inicial</label>
+                                    <datetime #dateRealStart  (valueChange)="valueChangeStartDate($event)"></datetime>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="title m-0">Fecha Final</label>
+                                    <datetime #dateRealEnd  (valueChange)="valueChangeEndDate($event)" 
+                                        [min]="startDateFilter"></datetime>
+                                </div>
+                                <div class="col-md-3 alignButton">
+                                    <button type="submit" id="searchActions" class="btn sio-btn-primary pointer"
+                                       [disabled]="disabledButtonSearch" (click)="searchActionsByDates()">Buscar</button>
+                                </div>
+                            </div>
+                            <div class="row mx-1" *ngIf="messageError != null">
+                                <span *ngIf="messageError != null" style="color:red;">{{ messageError }}</span>
+                            </div>
+                        </ng-template>
+                    </ngb-panel>
+                </ngb-accordion>
+                
+                <div class="row mb-3 mx-1">
+                    <ejs-grid #gridActionsUnavailable [dataSource]='actionsUnavailable' [allowPaging]="true" [enableHover]="false"
+                    [allowSelection]="true" [filterSettings]='filterSettings' [allowTextWrap]='true'
+                    [allowFiltering]="true" [selectionSettings]='selectionSettings' [pageSettings]="pageSettings">
+                        <e-columns>
+                            <e-column field=''  headerText='' width='50' textAlign='Center'  [allowFiltering]='false'>
+                                <ng-template #template let-action>
+                                        <ejs-checkbox 
+                                        [checked]="action.propertieCheck"
+                                        (change)="onchangeCheckAction(action)"></ejs-checkbox>
+                                </ng-template>
+                            </e-column>
+                            <e-column field='startDate' headerText='Fecha inicial' width='100' type='dateTime' [format]='formatoptions'></e-column>
+                            <e-column field='endDate' headerText='Fecha Final' width='100' type='dateTime' [format]='formatoptions'></e-column>
+                            <e-column field='id' headerText='Consecutivo' width='100'></e-column>
+                            <e-column field='elementName' headerText='Elemento' width='220'></e-column>
+                            <e-column field='detail' headerText='Detalle' width='100'></e-column>
+                            <e-column field='statusValue' headerText='Estado' width='90'></e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" data-dismiss="modal" (click)="closeModal()">Cancelar</button>
+            <button type="button" (click)="addAction()" class="btn sio-btn-primary m-1" 
+                    [disabled]="dataGridAction != undefined && dataGridAction != null ? '' : 'disabledAll'" 
+                    data-dismiss="modal">Insertar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

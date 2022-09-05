@@ -1,18 +1,17 @@
 import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { GridComponent, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
+import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { TypicalFlowElementModel } from 'src/app/model/typicalflow-element.model';
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups';
 // Services
-import { TypeValuesService } from '../../../api/services/sio/type-values.service';
 import { TypicalFlowService } from '../../../api/services/sio/typical-flow.service';
-import { isNullOrUndefined } from 'util';
 import { TypicalFlowsModel } from 'src/app/model/TypicalFlows.model';
 import { Router } from '@angular/router';
 import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 @Component({
   selector: 'app-typical-flow',
   templateUrl: './typical-flows.component.html',
@@ -47,24 +46,23 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   @ViewChild("tooltip") public tooltip: TooltipComponent;
   validated: any[];
 
-  constructor(private typeValuesService: TypeValuesService,
+  constructor(
     public typicalFlowService: TypicalFlowService,
     private sioAlertService: SioAlertService,
     private auth: AuthenticationService,
-    private router: Router
+    private router: Router,
+    private typeValuesControllerService: TypeValuesControllerService,
   ) { }
 
   ngOnInit() {
     //filter settings grid elements
     this.filterSettings = { mode: 'Immediate', immediateModeDelay: 500 };
     // Get Master of Types Typical Flows
-    this.typeValuesService.getbytype('Tipos de Maniobras típicas').
-      then((data) => {
-        this.typicalFlowTypes = data;
-      })
-      .catch((error) => {
-        this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try {
+      this.typicalFlowTypes = this.typeValuesControllerService.typeValuesFilter('Tipos de Maniobras típicas');
+    } catch (error) {
+      this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
     this.validated = this.auth.objectPermissions();
   }
 
@@ -99,7 +97,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
   refreshGridTypicalTypes() {
     this.typicalFlowsByElement = [];
-    if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
+    if (!this.utilities.isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
     // Get Actual Typicals of Element Selected
     this.typicalFlowService.getTypicalFlowByElementId(this.selectedEventsElements[0].id)
       .then((data) => {
@@ -120,11 +118,11 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
           // verifica si las acciones tienen elementos no vigentes.
           typicalFlowElement.containsInactiveElementInActions = false;
-          if (!isNullOrUndefined(this.typicalFlow)) {
-            if (!isNullOrUndefined(this.typicalFlow.actions)) {
-              for (var i = 0; i < this.typicalFlow.actions.length; i++) {
+          if (!this.utilities.isNullOrUndefined(this.typicalFlow)) {
+            if (!this.utilities.isNullOrUndefined(this.typicalFlow.actions)) {
+              for (let action of this.typicalFlow.actions) {
                 if (!typicalFlowElement.containsInactiveElementInActions) {
-                  typicalFlowElement.containsInactiveElementInActions = this.noActiveElements.findIndex(e => e.id == this.typicalFlow.actions[i].elementId) !== -1;
+                  typicalFlowElement.containsInactiveElementInActions = this.noActiveElements.findIndex(e => e.id == action.elementId) !== -1;
                   if (typicalFlowElement.containsInactiveElementInActions)
                     break;
                 }
@@ -134,7 +132,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
           this.typicalFlowsByElement.push(typicalFlowElement);
         });
-        if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
+        if (!this.utilities.isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -171,7 +169,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
    * @param args captura eventos en grids
    */
   begin(args: any): void {
-    if (args.requestType == "filtering" && !isNullOrUndefined(args.currentFilteringColumn)) {
+    if (args.requestType == "filtering" && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {
       args.columns.forEach(col => { col.operator = 'contains'; });// set the “contains” operator for the columns  
     }
     if (args.requestType === "filterchoicerequest") {

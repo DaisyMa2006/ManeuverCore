@@ -62,7 +62,7 @@ export const elementsIndexDbMock: Array<any> = [
        "subareaName": "NA",
        "substations": "ND",
        "system": "dem",
-       "typeId": "BarraEquivalente"
+       "typeId": "Linea"
     },
     {
        "code": null,

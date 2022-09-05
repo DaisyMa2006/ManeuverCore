@@ -16,14 +16,20 @@ import { DropDownList } from '@syncfusion/ej2-angular-dropdowns';
 export class DropdownlistComponent implements OnInit {
 
   @ViewChild("combobox") combobox: DropDownList;
-  writeValue(value: any) { }
-  propagateChange = (_: any) => { };
+  writeValue(value: any) { 
+    // This is intentional
+  }
+  propagateChange = (_: any) => { 
+    // This is intentional
+  };
 
   registerOnChange(fn) {
     this.propagateChange = fn;
   }
 
-  registerOnTouched() { }
+  registerOnTouched() { 
+    // This is intentional
+  }
   @Input() data: Array<any>;
   @Input() text: any;
   @Input() enabled: boolean;

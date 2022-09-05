@@ -23,13 +23,16 @@
                                 <div class="col-md-3">
                                     <label class="title m-0">Fecha</label>
                                     <div class="div-date d-block mt-1">
-                                        <date id="filterDate" [date]="date" [format]="'dd/MM/yyyy'"
-                                            (valueChange)="searchByDate($event)" [enabled]="validated.BUSCAR_POR_FECHA">
+                                        <date id="filterDate" 
+                                            [date]="date" 
+                                            [format]="'dd/MM/yyyy'"
+                                            [enabled]="validated.BUSCAR_POR_FECHA"
+                                            (valueChange)="searchByDate($event)">
                                         </date>
                                     </div>
                                 </div>
                                 <div class="col-md-9">
-                                    <label class="title m-0">Estado</label>
+                                    <label class="title">Estado</label>
                                     <div class="d-block">
                                         <div class="d-flex bd-highlight">
                                             <div class="w-100">
@@ -241,21 +244,23 @@
                                         *ngIf="validated.EDITAR_AUTORIZACION_GRID && enableRowPreAuthorization; else notLockedAuthorization"
                                         class="ponter"
                                         (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
-                                        <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'"
-                                            *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
-                                            class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                        <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]"
+                                            *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' || data.flagAuthorization == 'Ninguna'"
+                                            class="sio-icon ico-preautorizacion sio-icon-auth"></em>
 
-                                        <em *ngIf="data.flagAuthorization == 'Algunas'"
-                                            class="sio-icon ico-autorizacion sio-icon-auth color-purple sio-icon-opacity"></em>
+                                        <em *ngIf="data.flagAuthorization == 'Algunas' || data.flagAuthorization == 'Algunas Informadas'"
+                                            class="sio-icon ico-preautorizacion sio-icon-auth color-purple sio-icon-opacity"
+                                            [ngClass]="data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion'"></em>
                                     </span>
                                     <ng-template #notLockedAuthorization>
                                         <span>
-                                            <em [ngClass]="data.flagAuthorization == 'Todas' ? 'color-purple' : 'color-gray'"
-                                                *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Ninguna'"
-                                                class="sio-icon ico-autorizacion sio-icon-auth"></em>
+                                            <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]"
+                                                *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' || data.flagAuthorization == 'Ninguna'"
+                                                class="sio-icon ico-preautorizacion sio-icon-auth"></em>
 
-                                            <em *ngIf="data.flagAuthorization == 'Algunas'"
-                                                class="sio-icon ico-autorizacion sio-icon-auth color-purple sio-icon-opacity"></em>
+                                            <em *ngIf="data.flagAuthorization == 'Algunas' || data.flagAuthorization == 'Algunas Informadas'"
+                                                class="sio-icon ico-preautorizacion sio-icon-auth color-purple sio-icon-opacity"
+                                                [ngClass]="data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion'"></em>
                                         </span>
                                     </ng-template>
                                 </div>
@@ -331,34 +336,48 @@
                         <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
-                                <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
-                                    (click)="changeConsignmentFlags(data, 2)"
-                                    class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
+                                <div [ngClass]="(validated?.EDITAR_MODAL_SUSPENSION || validated?.VER_MODAL_SUSPENSION_AGENTE_XM || (validated?.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
+                                    <span *ngIf="(validated?.EDITAR_MODAL_SUSPENSION || validated?.VER_MODAL_SUSPENSION_AGENTE_XM || (validated?.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)); else notShowModal">
+                                        <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
+                                        (click)="updateSuspension(data, date)"
+                                        class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
+                                    </span>
+                                </div>
+                                <ng-template #notShowModal>
+                                    <span>
+                                        <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'" 
+                                        class="sio-icon ico-suspendida sio-icon-auth"></em>
+                                    </span>
+                                </ng-template>
                             </ng-template>
                         </e-column>
                         <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
-                                <span *ngIf="data.consignmentImpact.dna == null else showNormalDNA"
-                                    (click)="changeConsignmentFlags(data, 1)"
-                                    class="ponter color-gray sio-icon ico-indice-generacion sio-icon-auth">
-                                </span>
-                                <ng-template #showNormalDNA>
-                                    <span *ngIf="data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
-                                        class="ponter color-purple sio-icon ico-ig-mayor-umbral sio-icon-auth">
+                                <div [ngClass]="(validated?.EDITAR_BANDERA_DNA || (validated?.EDITAR_BANDERA_DNA_NO_CND && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
+                                    <span *ngIf="data.consignmentImpact.dna == null else showNormalDNA"
+                                        (click)="changeConsignmentFlags(data, 1)"
+                                        class="ponter color-gray sio-icon ico-indice-generacion sio-icon-auth">
                                     </span>
-                                    <span *ngIf="!data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
-                                        class="ponter color-purple sio-icon-opacity sio-icon ico-ig-menor-umbral sio-icon-auth">
-                                    </span>
-                                </ng-template>
+                                    <ng-template #showNormalDNA>
+                                        <span *ngIf="data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
+                                            class="ponter color-purple sio-icon ico-ig-mayor-umbral sio-icon-auth">
+                                        </span>
+                                        <span *ngIf="!data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
+                                            class="ponter color-purple sio-icon-opacity sio-icon ico-ig-menor-umbral sio-icon-auth">
+                                        </span>
+                                    </ng-template>
+                                </div>
                             </ng-template>
                         </e-column>
                         <e-column field='consignmentImpact.hasNPC' [visible]="false" headerText='NPC' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
-                                <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
-                                    (click)="changeConsignmentFlags(data, 3)"
-                                    class="ponter sio-icon ico-no-programada-en-consignacion sio-icon-auth"></em>
+                                <div [ngClass]="(validated?.EDITAR_BANDERA_NPC ? '' : 'disabled')">
+                                    <em [ngClass]="data.consignmentImpact.npc ? 'color-purple' : 'color-gray'"
+                                        (click)="changeConsignmentFlags(data, 3)"
+                                        class="ponter sio-icon ico-no-programada-en-consignacion sio-icon-auth"></em>
+                                </div>
                             </ng-template>
                         </e-column>
 
@@ -387,13 +406,13 @@
 
                         
                         <e-column field='flowStatusField' headerText='Secuencia' [filter]='filter' width='160'>
-                            <ng-template #template let-data>
+                            <ng-template id="templateSecuenceManeuvers"  #template let-data>
                                 <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">
                                     <div class="row col-md-12 p-0 m-0">
                                         <div class="div-secuencias d-inline-flex sio-mt-10">
                                             <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
-                                               <ejs-tooltip *ngIf="i < 4">
-                                                    <ng-template #content>
+                                               <ejs-tooltip id="tooltipSecuence"  *ngIf="i < 4">
+                                                    <ng-template id="templateSecuence"  #content>
                                                         <div id="contentTooltip" class="toolbarContainer">
                                                             <p class="colorLetter">
                                                                 {{data.flows[i].consecutive}}
@@ -545,9 +564,12 @@
 </ng-template>
 
 <!-- Modal de fecha inicial de consignaciones -->
-<ejs-dialog #startRealDateModal allowDragging='true' [width]='widthModalConsigment'
-    [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
-    [position]='position' [visible]='false' [isModal]='isModalConsigment'>
+<ejs-dialog #startRealDateModal 
+    [width]='widthModalConsigment'
+    [showCloseIcon]='true'
+    [position]='position' 
+    [visible]='false' 
+    [isModal]='true'>
     <ng-template #header>
         <div class="e-dlg-header">{{titleModal}}</div>
     </ng-template>
@@ -555,25 +577,22 @@
         <div class="dialogContent modal-docs">
             <div class="row">
                 <div class="col-sm-12 p-2">
-                    <label class="title mb-1">
-                        Fecha de inicio
-                        <span class="sio-required">*</span>
-                    </label>
-                    <div class="d-block">
-                        <div class="d-flex bd-highlight">
-                            <div class="px-0 bd-highlight" *ngIf='flagColor != undefined'>
-                                <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                    [ngClass]="'color-'+flagColor"></em>
-                            </div>
-                            <div class="flex-shrink-1 w-100">
-                                <datetime #calendar id="realStartDate" (valueChange)='changeStartRealDate($event)'
-                                    [date]='realStartDateConsignmentValue'>
-                                </datetime>
-
-                            </div>
-                            <div class="flex-shrink-1 m-auto" *ngIf="cleanDate">
-                                <em class="sio-icon ico-limpiar pointer" (click)="deleteRealStartDate()"></em>
-                            </div>
+                    <div class="d-flex bd-highlight">
+                        <div class="my-auto mr-2" *ngIf='flagColor != undefined'>
+                            <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
+                                [ngClass]="'color-'+flagColor"></em>
+                        </div>
+                        <div class="flex-shrink-1 w-100">
+                            <label class="title mb-1">
+                                Fecha de inicio
+                                <span class="sio-required">*</span>
+                            </label>
+                            <datetime #calendar id="realStartDate" (valueChange)='changeStartRealDate($event)'
+                                [date]='realStartDateConsignmentValue'>
+                            </datetime>                          
+                        </div> 
+                        <div class="my-auto mx-2" *ngIf="cleanDate">
+                            <em class="sio-icon ico-limpiar pointer" (click)="deleteRealStartDate()"></em>
                         </div>
                     </div>
                 </div>
@@ -621,16 +640,14 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox> <span
-                        class="ml-1">Replicar</span>
-                </div>
+            <div class="row mx-3 mb-3">                
+                <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                <span class="ml-1">Replicar</span>                
             </div>
         </div>
     </ng-template>
     <ng-template #footerTemplate>
-        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
+        <button type="button" class="btn sio-btn-secondary mr-3" (click)="closeModalsDates()"
             data-dismiss="modal">Cerrar</button>
         <button type="button" (click)="updateRealStartDate()" class="btn sio-btn-primary"
             [disabled]="disabledButtonSaveModalDates || model.CauseRealStartDateChangeId == ''">Guardar</button>
@@ -1009,7 +1026,7 @@
         </ng-template>
         <ng-template #footerTemplate>
             <ng-template #tieneFecha></ng-template>
-            <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="clearForm()"
+            <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
                 data-dismiss="modal">Cancelar </button>
             <button type="submit" [disabled]="statusChange === true || messageError" class="btn sio-btn-primary"
                 (click)="updateActualStatus()">Guardar </button>
@@ -1043,3 +1060,5 @@
         [width]='widthModal' [animationSettings]='animationSettings' [showCloseIcon]='showCloseIcon' [visible]='false'
         [content]='messageNotification' [isModal]='isModal'> </ejs-dialog>
 </div>
+<!--Modal Suspension-->
+<suspension-modal #suspensionModal [validated]="validated"></suspension-modal>

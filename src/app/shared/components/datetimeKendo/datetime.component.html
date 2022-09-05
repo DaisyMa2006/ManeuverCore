@@ -1,0 +1,29 @@
+<kendo-datetimepicker id="datetiem-kendo"
+    #calendar
+    [format]="format"
+    [value]="dateValue"
+    [placeholder]="format"
+    [format]="format"
+    [min]="minDate"
+    [max]="maxDate"
+    [readonly]="!enableEdit"
+    [disabled]="!enabled"
+    [defaultTab]="defaultTab"
+    (valueChange)="change($event)"
+    (focus)="focus($event)" 
+    [readOnlyInput]="readOnlyInput">
+    <kendo-datetimepicker-messages
+                today="Hoy"
+                toggle="Cambiar calendario"
+                dateTab="Fecha"
+                dateTabLabel="Mostrar fecha"
+                timeTab="Hora"
+                timeTabLabel="Mostrar hora"
+                now="Ahora"
+                nowLabel="Ahora"
+                accept="Aceptar"
+                acceptLabel="Seleccione el tiempo"
+                cancel="Cancelar"
+                cancelLabel="Cancelar cambios">
+        </kendo-datetimepicker-messages>
+</kendo-datetimepicker>

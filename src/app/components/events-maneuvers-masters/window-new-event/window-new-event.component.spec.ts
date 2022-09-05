@@ -1,0 +1,649 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, QueryList } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpModule } from '@angular/http';
+import { RouterTestingModule } from '@angular/router/testing';
+import { AuthenticationService } from '@auth/authentication.service';
+import { DatetimeComponent } from '@components/datetime/datetime.component';
+import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
+import { EventsService } from '@services/sio/events.service';
+import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
+import { LoadingScreenService } from '@services/sio/loading-screen.service';
+import { TypeValuesService } from '@services/sio/type-values.service';
+import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
+import { RadioButtonComponent } from '@syncfusion/ej2-angular-buttons';
+import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
+import { actionsMock } from '@utils/mocks/actionsMock';
+import { objectPermissionsMock } from '@utils/mocks/authMock';
+import { elementsIndexDbMock } from '@utils/mocks/elementsMock';
+import { actionsTemporaryValidated, eventActionTemporaryMock, eventMock } from '@utils/mocks/eventsMock';
+import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
+import { DbServiceMock } from '@utils/mocks/servicesMock/DbServiceMock';
+import { statusEventMock } from '@utils/mocks/statusMock';
+import * as moment from 'moment';
+import { of, throwError } from 'rxjs';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { DbService } from 'src/app/db/indexeddb.service';
+import { SignalRService } from 'src/app/events/signalr.service';
+
+import { WindowNewEvent } from './window-new-event.component';
+
+describe('WindowNewEvent', () => {
+  let component: WindowNewEvent;
+  let fixture: ComponentFixture<WindowNewEvent>;
+  let eventsService: EventsService;
+  let elementControllerService: ElementControllerService;
+  let typeValuesService: TypeValuesService;
+  let actionsTemporaryService: ActionsTemporaryService;
+  let service: AuthenticationService;
+  let objectPermissions = new objectPermissionsMock();
+  let serviceSignal: SignalRService;
+  let sioAlertService: SioAlertService;
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ WindowNewEvent ],
+      imports: [
+        HttpModule,
+        HttpClientTestingModule,
+        RouterTestingModule
+      ],
+      providers: [
+        SioAlertService,
+        ElementControllerService,
+        LoadingScreenService,
+        EventsService,
+        TypeValuesService,
+        AuthenticationService,
+        ActionsTemporaryService,
+        { provide: DbService, useClass: DbServiceMock },
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+      ],
+      schemas: [
+        NO_ERRORS_SCHEMA,
+        CUSTOM_ELEMENTS_SCHEMA
+      ]
+    })
+    .compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(WindowNewEvent);
+    eventsService = TestBed.get(EventsService);
+    elementControllerService = TestBed.get(ElementControllerService);
+    actionsTemporaryService = TestBed.get(ActionsTemporaryService);
+    typeValuesService = TestBed.get(TypeValuesService);
+    service = TestBed.get(AuthenticationService);
+    serviceSignal = TestBed.get(SignalRService);
+    sioAlertService = TestBed.get(SioAlertService);
+    serviceSignal.broadCastListener = function (any, callback) { callback([]); };
+    service.user = () => { return { id: 1, name: "Pepito", roles: []};};
+    service.objectPermissions = () => { return objectPermissions.loadPermissions().slice()};
+    component = fixture.componentInstance;
+  });
+
+  it('should create', () => {
+    spyOn(elementControllerService,'index').and.returnValue(Promise.resolve(elementsIndexDbMock));
+    spyOn(typeValuesService,'getbytype').and.returnValue(Promise.resolve(statusEventMock));
+    spyOn(eventsService,'getEventById').and.returnValue(Promise.resolve(eventMock));
+    component.actionsTemporary = eventActionTemporaryMock.slice();
+    component.updateActionsTemporaryModeListener = function () {
+      component.actionsTemporary = actionsTemporaryValidated.slice();
+    }
+    component.newActionsTemporaryModeListener = function () {
+      component.actionsTemporary = actionsTemporaryValidated.slice();
+    }
+    component.deleteActionsTemporaryModeListener = function () {
+      component.actionsTemporary = actionsTemporaryValidated.slice();
+    }
+    component.updateUserAtionsTemporaryModeListener = function (actionsTemporaryValidated) {
+      component.actionsTemporary = actionsTemporaryValidated.slice();
+    }
+
+    // component.ngAfterViewInit = () => {};
+    component.ngOnInit();
+    component.ngAfterViewInit();
+    fixture.detectChanges();
+    expect(component).toBeTruthy();
+  });
+  it('newActionsTemporaryModeListener', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [];
+    let actionsMock = actionsTemporaryValidated.slice();
+    component.event.id = "311a6b02-3346-43c1-4ba1-08d98d7c2c1b";
+    actionsMock[0].userEditing = actionsMock[1].userEditing = 'Sio_Pruebas01';
+    component.newActionsTemporaryModeListener(actionsTemporaryValidated.slice());
+    expect(component.actionsTemporary.length).toEqual(1);
+  });
+  it('newActionsTemporaryModeListener with data actionsTemporary []', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    let actionsMock = actionsTemporaryValidated.slice();
+    actionsMock[0].userEditing = actionsMock[1].userEditing = 'Sio_Pruebas01';
+    component.newActionsTemporaryModeListener(actionsTemporaryValidated.slice());
+    expect(component.actionsTemporary.length).toEqual(1);
+  });
+  it('updateActionsTemporaryModeListener', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.updateActionsTemporaryModeListener(actionsTemporaryValidated.slice());
+    expect(component.actionsTemporary.length).toEqual(1);
+  });
+  it('updateActionsTemporaryModeListener for one action', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.updateActionsTemporaryModeListener([actionsTemporaryValidated.slice()[0]]);
+    expect(component.actionsTemporary.length).toEqual(1);
+  });
+  it('deleteActionsTemporaryModeListener', () => {
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.deleteActionsTemporaryModeListener([actionsTemporaryValidated.slice()[0].id]);
+    expect(component.actionsTemporary.length).toEqual(0);
+  });
+
+  it('updateUserAtionsTemporaryModeListener', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    let dataActionUpdate = [...actionsTemporaryValidated.slice()];
+    dataActionUpdate[0].userEditing = dataActionUpdate[1].userEditing = 'Sio_Pruebas01';
+    component.updateUserAtionsTemporaryModeListener(dataActionUpdate);
+    expect(component.actionsTemporary[0][0].userEditing).toEqual(component.user.name);
+  });
+
+  it('updateUserAtionsTemporaryModeListener for other user', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = 'Sio_Pruebas02';
+    component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas02';
+    component.updateUserAtionsTemporaryModeListener([component.actionsTemporary[0][1],component.actionsTemporary[0][1]]);
+    expect(component.actionsTemporary[0][0].userEditing).not.toEqual(component.user.name);
+  });
+
+  it('clickedEditAndCancelAll true', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.clickedEditAndCancelAll(true);
+    expect(component.actionsTemporary[0][0].modeEdition).toEqual(true);
+  });
+
+  it('clickedEditAndCancelAll false', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.clickedEditAndCancelAll(false);
+    expect(component.actionsTemporary[0][0].modeEdition).toEqual(false);
+  });
+
+  it('clickedCancel', () => {
+    spyOn(actionsTemporaryService, 'GetActionObjectId').and.returnValue(of(eventActionTemporaryMock[0].actionsTemporary));
+    component.eventData = eventActionTemporaryMock;
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.actionsTemporary[0][0].isNew = component.actionsTemporary[0][1].isNew = false;
+    component.editionOfUser = () => {};
+    component.clickedCancel(actionsTemporaryValidated.slice());
+    expect(actionsTemporaryService.GetActionObjectId).toHaveBeenCalled();
+  });
+
+  it('clickedCancel', () => {
+    // spyOn(actionsTemporaryService, 'GetActionObjectId').and.returnValue(of(eventActionTemporaryMock[0].actionsTemporary));
+    component.eventData = eventActionTemporaryMock;
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.actionsTemporary[0][0].isNew = component.actionsTemporary[0][1].isNew = true;
+    component.editionOfUser = () => {};
+    component.clickedCancel(actionsTemporaryValidated.slice());
+    expect(component).toBeTruthy();
+  });
+
+  it('editionOfUser error', () => {
+    spyOn(actionsTemporaryService, 'editUserInActionTemporary').and.returnValue(throwError({ status: 400 }));
+    component.user = {name: 'SIO_PRUEBAS'};
+    let data = actionsTemporaryValidated.slice();
+    data[0].modeEdition = false;
+    component.editionOfUser(data, component.user.name, false);
+    expect(data[0].modeEdition).toBeFalse();
+  })
+
+  it('loadObjectActionsTemporary', () => {
+    component.actionsTemporary = [];
+    component.loadObjectActionsTemporary(eventActionTemporaryMock[0]);
+    expect(component.actionsTemporary.length).toBeGreaterThan(0);
+  });
+
+  it('clickedDelete', () => {
+    spyOn(actionsTemporaryService, 'deleteActionTemporary').and.returnValue(of(true));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    component.clickedDelete(actionsTemporaryValidated.slice());
+    expect(sioAlertService.alert).toHaveBeenCalled();
+  });
+
+  it('clickedSaveAll', () => {
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.clickedSave = () => {};
+    component.clickedSaveAll();
+    expect(component.countActons).toBe(0);
+  });
+
+  it('validateForm', () => {
+    component.elementsForEvent = [];
+    component.elementsFind = elementsIndexDbMock.slice(0,2);
+    component.event.date = moment().format('DD/MM/YYYY HH:mm');
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve());
+    component.validateForm();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('validateForm by if', () => {
+    component.event.date = null;
+    component.validateForm();
+    expect(component.messageError).toBeDefined();
+  });
+
+  it('validateForm with createEvent by Error', () => {
+    component.elementsForEvent = [];
+    component.elementsFind = [];
+    component.event.date = moment().format('DD/MM/YYYY HH:mm');
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({status: 400}));
+    component.validateForm();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('validateForm with save of actionsTemporary', () => {
+    component.$newEventModal = jasmine.createSpyObj('$newEventModal', ['hide']);
+    component.radioButtonOne = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
+    component.radioButtonTwo = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
+    component.textbox = jasmine.createSpyObj(TextBoxComponent, ['ngOnInit']);
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve({id: 'aasdf23rtfsef234fa'}));
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true));
+    component.elementsForEvent = elementsIndexDbMock.slice(3,5);
+    component.elementsFind = elementsIndexDbMock.slice(0,2);
+    component.event.date = moment().format('DD/MM/YYYY HH:mm');
+    component.validateForm();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('functionOrderList', () => {
+    component.functionOrderList(elementsIndexDbMock.slice(1,5));
+    expect(component).toBeTruthy();
+  });
+
+  it('onChangeDate', () => {
+    component.dateTime = jasmine.createSpyObj(DatetimeComponent, ['setValue']);
+    component.onChangeDate(moment().toDate());
+    expect(component.event.date).toBeDefined();
+  });
+
+  it('onChangeDate with event null', () => {
+    component.dateTime = jasmine.createSpyObj(DatetimeComponent, ['setValue']);
+    component.onChangeDate(null);
+    expect(component.event.date).toBeNull();
+  });
+
+  it('onChangeEventType', () => {
+    component.onChangeEventType({value: 'sd32da3ed3wdad3e3'});
+    expect(component.event.eventTypeId ).toBeDefined();
+  });
+
+  it('descriptionHandler', () => {
+    component.descriptionHandler({value: 'Descripción'});
+    expect(component.event.description).toBeDefined();
+  });
+
+  it('onChangeSelectElement', () => {
+    component.listFilteredElements = elementsIndexDbMock.slice();
+    let event = {value: [component.listFilteredElements[0].id,component.listFilteredElements[1].id]};
+    component.onChangeSelectElementEvent(event);
+    expect(component.elementsSelected).toBeDefined();
+  });
+
+  it('inputChange', () => {
+    component.inputChange({value: 'Alferez'});
+    expect(component.searchElements).toBeDefined();
+  });
+
+  it('inputChange by if', () => {
+    component.inputChange({value: null});
+    expect(component.searchElements).toBeNull();
+  });
+
+  it('inputChangeEvent', () => {
+    component.inputChangeEvent({value: 'Alferez'});
+    expect(component.searchElementsEvent).toBeDefined();
+  });
+
+  it('inputChange by if', () => {
+    component.inputChangeEvent({value: null});
+    expect(component.searchElementsEvent).toBeNull();
+  });
+
+  it('searchContentElementEvent', () => {
+    component.searchElementsEvent = 'Azul';
+    component.allElements = elementsIndexDbMock.slice();
+    component.searchContentElementEvent();
+    expect(component.listFilteredElements).toBeDefined();
+  });
+
+  it('searchContentElementEvent with null', () => {
+    component.searchElementsEvent = null;
+    component.allElements = elementsIndexDbMock.slice();
+    component.searchContentElementEvent();
+    expect(component.listFilteredElements).toBeDefined();
+  });
+
+  it('searchContentElement', () => {
+    let data = eventActionTemporaryMock.slice()[0].actionsTemporary;
+    let id = '0a58aa59-7855-ebc6-3b60-6067d069757a';
+    component.searchElements = 'Lin1038%Aso2110';
+    component.$listElements = JSON.parse(`[]`);
+    component.searchElements = 'Azul';
+    component.allElements = elementsIndexDbMock.slice();
+    component.searchContentElement(data,id);
+    expect(component.listFilteredElements).toBeDefined();
+  });
+
+  it('searchContentElement with null', () => {
+    let data = eventActionTemporaryMock.slice()[0].actionsTemporary;
+    let id = '0a58aa59-7855-ebc6-3b60-6067d069757a';
+    component.searchElements = 'Lin1038%Aso2110';
+    component.$listElements = JSON.parse(`[]`);
+    component.searchElements = null;
+    component.allElements = elementsIndexDbMock.slice();
+    component.searchContentElement(data,id);
+    expect(component.listFilteredElements).toBeDefined();
+  });
+  it('instructionTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].instructionTime = moment().toDate();
+    component.instructionTimeChecked(data, data[0], true);
+    expect(data[0].instructionTimeChecked).toBeTrue();
+  })
+
+  it('ocurrenceTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].occurrenceTime = moment().toDate();
+    component.ocurrenceTimeChecked(data, data[0], true);
+    expect(data[0].occurrenceTimeChecked).toBeTrue();
+  })
+
+  it('confirmationTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].confirmationTime = moment().toDate();
+    component.confirmationTimeChecked(data, data[0], true);
+    expect(data[0].confirmationTimeChecked).toBeTrue();
+  })
+  it('unavailableTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].unavailable = moment().toDate();
+    component.unavailableTimeChecked(data, true);
+    expect(data[0].confirmationTimeChecked).toBeTrue();
+  })
+  it('availableTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].available = moment().toDate();
+    component.availableTimeChecked(data, true);
+    expect(data[0].available).toBeDefined();
+  })
+  it('operativeTimeChecked', () => {
+    let data = actionsTemporaryValidated.slice();
+    data[0].operative = moment().toDate();
+    component.operativeTimeChecked(data, true);
+    expect(data[0].operative).toBeDefined();
+  })
+
+  it('onChangeDescription', () => {
+    component.onChangeDescription({ value: 'hola mundo' }, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].description).toEqual('hola mundo');
+  })
+
+  it('onChangeAvailable', () => {
+    const date = moment().toDate();
+    component.onChangeAvailable(date, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].available).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+  it('onChangeInstructionTime', () => {
+    const date = moment().toDate();
+    component.onChangeInstructionTime(date, actionsTemporaryValidated.slice()[0]);
+    expect(actionsTemporaryValidated.slice()[0].instructionTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('onChangeOcurrenceTime', () => {
+    const date = moment().toDate();
+    component.onChangeOcurrenceTime(date, actionsTemporaryValidated.slice()[0]);
+    expect(actionsTemporaryValidated.slice()[0].occurrenceTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('onChangeConfirmationTime', () => {
+    const date = moment().toDate();
+    component.onChangeConfirmationTime(date, actionsTemporaryValidated.slice()[1]);
+    expect(actionsTemporaryValidated.slice()[1].confirmationTime).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+
+  it('onChangeSelectElement', () => {
+    const event = { isInteracted: true, itemData: { id: '1', typeId: 'tipo', companyName: 'nombre', companyShortName: 'nombre corto', } }
+    component.onChangeSelectElement(event, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].elementId).toEqual(event.itemData.id);
+  })
+
+  it('should test validateTimesOfaction when the condicion is the 1', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-20T15:05:00";
+    component.validateTimesOfaction(action);
+    expect(component.validateTimesOfaction).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 2', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-19T15:05:00";
+    action.occurrenceTime = "2021-02-20T15:05:00";
+    action.confirmationTime = "2021-01-19T15:05:00";
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 3', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-19T15:05:00";
+    action.occurrenceTime = "2021-01-19T15:05:00";
+    action.confirmationTime = moment(moment().add(1, 'day')).format('MM/DD/YYYY HH:mm');
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 4', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2021-01-20T15:05:00";
+    action.occurrenceTime = "2021-01-19T15:05:00";
+    action.confirmationTime = undefined;
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimesOfaction when the condicion is the 5', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = "2022-02-20T15:05:00";
+    action.occurrenceTime = "2021-01-19T15:05:00";
+    action.confirmationTime = undefined;
+    component.validateTimesOfaction(action);
+    expect(component.changeErrorTime).toBeTruthy();
+  });
+
+  it('should test validateTimeNotNulls when the condicion is the second', () => {
+    let action = actionsMock.slice()[0];
+    action.instructionTime = undefined;
+    component.validateTimeNotNulls(action);
+    expect(component).toBeTruthy();
+  });
+
+  it('should test validateTimeNotNulls when the condicion is the 3', () => {
+    let action = actionsMock.slice()[0];
+    action.occurrenceTime = undefined;
+    component.validateTimeNotNulls(action);
+    expect(component).toBeTruthy();
+  });
+
+  it('clickedSave success', () => {
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true))
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = true;
+    data[1].isNew = true;
+    component.clickedSave(data, true);
+    expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
+  })
+
+  it('clickedSave error', () => {
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 400 }))
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = true;
+    data[1].isNew = true;
+    component.clickedSave(data, true);
+    expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
+  })
+
+  it('clickedSave in case update actions', () => {
+    spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(of(true));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
+    component.user = {name: 'SIO_PRUEBAS'};
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = false;
+    data[1].isNew = false;
+    component.clickedSave(data, true);
+    expect(actionsTemporaryService.editActionTemporary).toHaveBeenCalled();
+  })
+
+  it('clickedAdd', () => {
+    component.actionsTemporary = [];
+    component.event = eventActionTemporaryMock.slice()[0];
+    component.user = {name: 'Sio_Pruebas01'};
+    component.clickedAdd(1);
+    expect(component.actionsTemporary.length).toBeGreaterThan(0);
+  })
+
+  it('insertActionsFromEvent', () => {
+    component.actionsTemporary = [];
+    component.elementsForEvent = [];
+    component.elementsFind = [elementsIndexDbMock.slice()[0]];
+    component.event = eventActionTemporaryMock.slice()[0];
+    component.user = {name: 'Sio_Pruebas01'};
+    component.insertActionsFromEvent();
+    expect(component.actionsTemporary.length).toBeGreaterThan(0);
+  })
+
+  it('replicateTimes instructionTime', () => {
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].instructionTime = null;
+    component.actionsTemporary[0][1].instructionTime = null;
+    component.actionsTemporary[0][0].massProcessing = true;
+    component.actionsTemporary[0][1].massProcessing = true;
+    let time = component.utils.convertDate(new Date());
+    component.replicateTimes(time, 'instructionTime');
+    expect(component.actionsTemporary[0][0].instructionTime).toEqual(time);
+  })
+
+  it('replicateTimes occurrenceTime', () => {
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].instructionTime = null;
+    component.actionsTemporary[0][1].instructionTime = null;
+    component.actionsTemporary[0][0].occurrenceTime = null;
+    component.actionsTemporary[0][1].occurrenceTime = null;
+    component.actionsTemporary[0][0].massProcessing = true;
+    component.actionsTemporary[0][1].massProcessing = true;
+    let time = component.utils.convertDate(new Date());
+    component.replicateTimes(time, 'occurrenceTime');
+    expect(component.actionsTemporary[0][0].occurrenceTime).toEqual(time);
+  })
+
+  it('replicateTimes confirmationTime', () => {
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].instructionTime = null;
+    component.actionsTemporary[0][1].instructionTime = null;
+    component.actionsTemporary[0][0].occurrenceTime = null;
+    component.actionsTemporary[0][1].occurrenceTime = null;
+    component.actionsTemporary[0][0].confirmationTime = null;
+    component.actionsTemporary[0][1].confirmationTime = null;
+    component.actionsTemporary[0][0].massProcessing = true;
+    component.actionsTemporary[0][1].massProcessing = true;
+    let time = component.utils.convertDate(new Date());
+    component.replicateTimes(time, 'confirmationTime');
+    expect(component.actionsTemporary[0][0].confirmationTime).toEqual(time);
+  })
+
+  it('clickedEdit', () => {
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    component.user = {name: 'SIO_PRUEBAS'};
+    component.clickedEdit(actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].modeEdition).toBeTrue();
+  })
+
+  it('clickedEdit error', () => {
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(throwError({ status: 400 }));
+    component.clickedEdit(actionsTemporaryValidated.slice());
+    expect(actionsTemporaryService.getActionById).toHaveBeenCalled();
+  });
+
+  it('onChangePriorAuthorization', () => {
+    component.onChangePriorAuthorization({ checked: true }, actionsTemporaryValidated.slice()[1]);
+    expect(actionsTemporaryValidated.slice()[1].withPriorAuthorization).toBeTrue();
+  });
+
+  it('onChangeValueDNA', () => {
+    component.onChangeValueDNA({ value: 25 });
+    expect(component.event.dna).toBeDefined();
+  });
+
+  it('onChangeValueDNA', () => {
+    component.onChangeMassProcessing({ checked: true }, actionsTemporaryValidated.slice()[1]);
+    expect(actionsTemporaryValidated.slice()[1].withPriorAuthorization).toBeTrue();
+  });
+
+  it('onChangeCheckHeader option priorAuthorization', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.onChangeCheckHeader({ checked: true }, 'priorAuthorization');
+    expect(component.actionsTemporary[0][0].withPriorAuthorization).toBeTrue();
+  });
+
+  it('onChangeCheckHeader option massProcessing', () => {
+    component.user = {name: 'Sio_Pruebas01'};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.onChangeCheckHeader({ checked: true }, 'massProcessing');
+    expect(component.actionsTemporary[0][0].massProcessing).toBeTrue();
+  });
+
+  it('replicateList', () => {
+    component.listFilteredElementsEvent = elementsIndexDbMock.slice();
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].elementId = component.actionsTemporary[0][1].elementId = undefined;
+    component.$listElements = JSON.parse(`[]`);
+    component.replicateList();
+    expect(component).toBeTruthy();
+  });
+
+  
+  it('onChangeSelectAction', () => {
+    component.onChangeSelectAction({ value: 'idAction', isInteracted: true }, actionsTemporaryValidated.slice()[0], 1);
+    expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual('idAction');
+  })
+  it('onChangeSelectAction null order 1', () => {
+    component.$instruction = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.$occurence = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.$confirmation = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.onChangeSelectAction({ value: null, isInteracted: true }, actionsTemporaryValidated.slice()[0], 1);
+    expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual(null);
+  })
+  it('onChangeSelectAction null order 2', () => {
+    component.$instructionTwo = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.$occurenceTwo = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.$confirmationTwo = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.onChangeSelectAction({ value: null, isInteracted: true }, actionsTemporaryValidated.slice()[0], 2);
+    expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual(null);
+  })
+});

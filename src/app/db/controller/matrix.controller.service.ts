@@ -60,23 +60,19 @@ export class MatrixControllerService {
         });
     }
 
-    getTransitionsByTypeTransitions(type): Promise<any> {
+    getTransitionsByTypeTransitions(type, matrices): Promise<any> {
         return new Promise((resolve) => {
-            this.db.getAll('matrix')
-                .then((matrix) => {
-                    let matrixAllActions = [];
-                    matrix[0].forEach(m => {
-                        matrixAllActions = matrixAllActions.concat(m);
-                    });
-                    var data = [];
-                    var grouped = mapValues(groupBy(matrixAllActions, "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
-                    // var grouped = mapValues(groupBy(matrix[0][0], "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
-                    map(grouped, values).forEach(item => {
-                        if (item[0].typeOrigin.typeId == type.toLocaleLowerCase())
-                            data.push({ id: item[0].typeOrigin.id, value: item[0].typeOrigin.value, description: item[0].typeOrigin.description })
-                    });
-                    resolve(data);
-                })
+            let matrixAllActions = [];
+            matrices.forEach(m => {
+                matrixAllActions = matrixAllActions.concat(m.matrix);
+            });
+            var data = [];
+            var grouped = mapValues(groupBy(matrixAllActions, "typeOrigin.id"), v => keyBy(v, "typeOrigin.id"))
+            map(grouped, values).forEach(item => {
+                if (item[0].typeOrigin.typeId == type.toLocaleLowerCase())
+                    data.push({ id: item[0].typeOrigin.id, value: item[0].typeOrigin.value, description: item[0].typeOrigin.description })
+            });
+            resolve(data);
         });
     }
 

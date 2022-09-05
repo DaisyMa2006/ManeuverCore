@@ -13,7 +13,6 @@ import { EventsService } from 'src/app/api/services/sio/events.service';
 import { EventManeuverServiceEvent } from '../../../events/events-maneuver.service.Event';
 import { DatetimeComponent } from '../../datetime/datetime.component';
 import { CheckBoxComponent } from '@syncfusion/ej2-angular-buttons';
-import { isNullOrUndefined } from 'util';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ElementsComponent } from '@components/elements/elements.component';
@@ -107,7 +106,7 @@ export class CreateEventModalComponent implements OnInit {
       idurl = '3';
     }
     let newRelativeUrl = environment.base_hostweb;
-    let ocurrenceUrl = 'sucesos/app-sucesos/' + idurl;
+    let ocurrenceUrl = 'sucesos/' + idurl;
     window.open(newRelativeUrl + ocurrenceUrl, '_blank');
   }
 
@@ -128,7 +127,6 @@ export class CreateEventModalComponent implements OnInit {
     if (this.classificationCombo.combobox != undefined) this.classificationCombo.combobox.value = null;
     if (this.causeCombo.combobox != undefined) this.causeCombo.combobox.value = null;
     if (this.typeCombo.combobox != undefined) this.typeCombo.combobox.value = null;
-    // this.canoCombo.combobox.value = null;
     if (this.categoryCombo.combobox != undefined) this.categoryCombo.combobox.value = null;
     if (this.detailedCauseCombo.combobox != undefined) this.detailedCauseCombo.combobox.value = null;
     this.elementCanoText = '';
@@ -137,11 +135,11 @@ export class CreateEventModalComponent implements OnInit {
   showModal(modalId: string, createEvent: boolean, eventToEdit?: EventsModel) {
     if (modalId == 'modalNewEvents') {
       this.createEventMode = createEvent;
-      const idStatus = isNullOrUndefined(eventToEdit) ? null : eventToEdit.statusType.id;
+      const idStatus = this.utilities.isNullOrUndefined(eventToEdit) ? null : eventToEdit.statusType.id;
       this.dateTime.date = createEvent ? this.utils.convertDate(new Date()) : eventToEdit.date;
       this.event.date = this.dateTime.date;
       this.dateTime.ngOnInit()
-      if (!isNullOrUndefined(eventToEdit)) {
+      if (!this.utilities.isNullOrUndefined(eventToEdit)) {
         this.event = JSON.parse(JSON.stringify(eventToEdit));
       }
       this.setStatus(idStatus);
@@ -166,7 +164,7 @@ export class CreateEventModalComponent implements OnInit {
   }
 
   setStatus(id: string) {
-    const idStatus = isNullOrUndefined(id) ? environment.creado : id;
+    const idStatus = this.utilities.isNullOrUndefined(id) ? environment.creado : id;
     const index = this.statusEvent.findIndex(item => item.id === idStatus);
     if (index != -1) {
       this.eventStatusDescription = this.statusEvent[index]
@@ -193,16 +191,15 @@ export class CreateEventModalComponent implements OnInit {
 
     this.typeCombo.defaultValue = event.eventType.value;
     this.elementsCombo.defaultValue = event.elementName;
-    // this.canoCombo.defaultValue = event.cano ? 'Si' : 'No';
     this.elementCanoText = event.cano ? 'Si' : 'No';
-    this.classificationCombo.defaultValue = isNullOrUndefined(classification) ? null : classification.value;
-    let description = isNullOrUndefined(classification) ? null : classification.description;
+    this.classificationCombo.defaultValue = this.utilities.isNullOrUndefined(classification) ? null : classification.value;
+    let description = this.utilities.isNullOrUndefined(classification) ? null : classification.description;
     this.dataAnalysis = this.extractRequireAnalysis(description);
     this.detailedCauses.forEach(cause => {
       if (cause.data.some(data => data.id === event.causeTypeId)) {
         this.categoryCombo.defaultValue = cause.description;
         const detailedCause = cause.data.find(d => d.id === event.causeTypeId);
-        this.detailedCauseCombo.defaultValue = isNullOrUndefined(detailedCause) ? null : detailedCause.description;
+        this.detailedCauseCombo.defaultValue = this.utilities.isNullOrUndefined(detailedCause) ? null : detailedCause.description;
       }
     })
     this.setComboPrivateProperty();
@@ -215,13 +212,11 @@ export class CreateEventModalComponent implements OnInit {
     this.classificationCombo.combobox.value = this.classificationCombo.defaultValue;
     this.categoryCombo.combobox.value = this.categoryCombo.defaultValue;
     this.causeCombo.combobox.value = this.causeCombo.defaultValue;
-    // this.canoCombo.combobox.value = this.canoCombo.defaultValue;
-    // this.elementCanoText =  this.canoCombo.defaultValue;
   }
 
   loadDetailedCauseByCategory(category: object) {
     let categorySelected = this.detailedCauses.find(item => item.description === category)
-    if(isNullOrUndefined(categorySelected)) return ['']
+    if(this.utilities.isNullOrUndefined(categorySelected)) return ['']
     return categorySelected.data.length == 0 ? [''] : categorySelected.data
   }
 
@@ -304,7 +299,7 @@ export class CreateEventModalComponent implements OnInit {
       this.event.elementId = element.id;
       this.event.elementName = element.name;
       this.event.elementSubareaName = element.subareaName;
-      this.event.cano = !isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
+      this.event.cano = !this.utilities.isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
       this.elementCano = this.event.cano ? 'si':'no';
       this.elementCanoText = this.event.cano ? 'Si':'No';
     }
@@ -386,23 +381,12 @@ export class CreateEventModalComponent implements OnInit {
   saveEvent(event) {
     this.loadingScreenService.startLoading();
     this.blockButtonSave = true;
-    if (this.createEventMode) {
-      this.eventManerversControllerService.createEvent(event)
-        .then(() => {
-          this.callAfterThen();
-          /* istanbul ignore next */
-          this.eventManeuverServiceEvent.addEvent(true);
-        })
-        .catch(error => this.callAfterCatch(error));
-    }
-    else {
-      this.eventManerversControllerService.updateEvent(event)
-        .then(() => {
-          this.refreshGrid.emit(event);
-          this.callAfterThen()
-        })
-        .catch(error => this.callAfterCatch(error));
-    }
+    event.actionsTemporary = [];
+    this.eventManerversControllerService.updateEvent(event)
+      .then(() => {
+        this.callAfterThen()
+      })
+      .catch(error => this.callAfterCatch(error));
   }
 
   showModalElementos() {

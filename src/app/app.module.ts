@@ -1,13 +1,12 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { LOCALE_ID, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe, registerLocaleData } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { Http, HttpModule, JsonpModule, RequestOptions } from '@angular/http';
-import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { Http, HttpModule, JsonpModule } from '@angular/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { EmptyRouteComponent } from './empty-route/empty-route.component';
-import { APP_BASE_HREF } from '@angular/common';
 import { SharedModule } from './shared/shared.module';
 
 // External Modules
@@ -17,7 +16,7 @@ import {
   ExcelExportService, SearchService
 } from '@syncfusion/ej2-angular-grids';
 import { AccordionModule } from '@syncfusion/ej2-angular-navigations';
-import { DateTimePickerModule, CalendarModule } from '@syncfusion/ej2-angular-calendars';
+import { DateTimePickerModule, CalendarModule, TimePickerModule } from '@syncfusion/ej2-angular-calendars';
 import { SwitchComponent, SwitchModule } from '@syncfusion/ej2-angular-buttons';
 import { TabAllModule } from '@syncfusion/ej2-angular-navigations';
 import { TabModule } from '@syncfusion/ej2-angular-navigations';
@@ -53,7 +52,6 @@ import { MessageComponent } from './components/message/message.component';
 import { ElementsComponent } from './components/elements/elements.component';
 import { DateComponent } from './components/date/date.component';
 import { ComboboxComponent } from './components/combobox/combobox.component';
-import { LoadingScreenInterceptor } from './utils/loading-interceptor';
 import { AdditionalFieldsEditComponent } from './components/draganddrop/edit/additional-fields-edit/additional-fields-edit.component';
 import { UploaderModule } from '@syncfusion/ej2-angular-inputs';
 import { LockedEditComponent } from './components/draganddrop/edit/locked-edit/locked-edit.component'
@@ -100,7 +98,6 @@ import { HistoricalComponent } from './components/historical/historical.componen
 import { TypicalComponent } from './components/typical/typical.component';
 import { SubsystemComponent } from './components/subsystem/subsystem.component';
 import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
-import { DateInputsModule } from '@progress/kendo-angular-dateinputs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AssetUrlPipe } from './asset-url.pipe';
 import { ConsignmentReportComponent } from './components/consignment-report/consignment-report.component';
@@ -146,6 +143,16 @@ import { OpenAffectationsComponent } from './components/modal-open-affectations/
 import { ManeuversListComponent } from './components/dashboard/maneuvers/maneuvers-list/maneuvers-list.component';
 import { RouteService } from './services/route.service';
 import { AffectationsViewComponent } from './components/affectations-view/affectations-view.component';
+import { CreateEventMasterEnsRegistryModalComponent } from './components/events-maneuvers-masters/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal/create-event-master-ens-registry-modal.component';
+import { WindowNewEvent } from './components/events-maneuvers-masters/window-new-event/window-new-event.component';
+import { UnavailabilityAssociatedComponent } from './components/events-maneuvers-masters/create-event-master-unavailability-associated/unavailability-associated/unavailability-associated.component';
+import { SuspensionModalComponent } from './components/suspension-modal/suspension-modal.component';
+import { ManeuverInputModeComponent } from './components/events-maneuvers-masters/maneuver-input-mode/maneuver-input-mode.component';
+import { CreateManeuverAutomaticComponent } from './components/events-maneuvers-masters/create-maneuver-automatic/create-maneuver-automatic.component';
+import { ModalNotificationValidatedComponent } from './components/events-maneuvers-masters/modal-notification-validated/modal-notification-validated.component';
+import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
+import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
+import { TypeValuesControllerService } from './db/controller/typevalues.controller.service';
 
 @NgModule({
   declarations: [
@@ -157,7 +164,8 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     DatetimeComponent,
     EmptyRouteComponent,
     ConsignmentReportComponent,
-
+    ModalBulkUploadActionsComponent,
+    SioUploadFilesComponent,
     // pipes
     BreadCrumbPipe,
     ConvertDatePipe,
@@ -178,6 +186,7 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
 
     // modules:business rules
     ManeuversComponent,
+    EventsManeuversComponent,
     ConnecteduserComponent,
     DraggableEditComponent,
     DraggableContentEditComponent,
@@ -187,7 +196,6 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     DraggableElementsEditComponent,
     TimeAutomaticComponent,
     TypicalFlowsComponent,
-    EventsManeuversComponent,
     HistoricalComponent,
     TypicalComponent,
     SubsystemComponent,
@@ -220,6 +228,13 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     OpenAffectationsComponent,
     ManeuversListComponent,
     AffectationsViewComponent,
+    CreateEventMasterEnsRegistryModalComponent,
+    WindowNewEvent,
+    UnavailabilityAssociatedComponent,
+    SuspensionModalComponent,
+    ManeuverInputModeComponent,
+    CreateManeuverAutomaticComponent,
+    ModalNotificationValidatedComponent,
   ],
   entryComponents: [
     MessageComponent
@@ -248,20 +263,20 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     AccordionModule,
     DropDownListAllModule,
     SwitchModule,
-    DateTimePickerModule,
     CalendarModule,
-    DatePickerModule,
     MaskedTextBoxModule,
     TooltipModule,
     CheckBoxModule,
     SidebarModule,
     DialogModule,
-    DateInputsModule,
     BrowserAnimationsModule,
     TabAllModule,
     TabModule,
     DragDropModule,
-    NgbModule
+    NgbModule,
+    DateTimePickerModule,
+    DatePickerModule,
+    TimePickerModule
   ],
   exports: [
     SwitchComponent,
@@ -308,7 +323,8 @@ import { AffectationsViewComponent } from './components/affectations-view/affect
     TypicalFlowService,
     SessionStorageService,
     FlowSelectableElementService,
-    RouteService
+    RouteService,
+    TypeValuesControllerService
   ],
   bootstrap: [AppComponent],
 })

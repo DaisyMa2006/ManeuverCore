@@ -1,4 +1,8 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { L10n, loadCldr } from '@syncfusion/ej2-base';
+loadCldr(require("cldr-data/main/es-CO/numbers.json"),
+  require("cldr-data/main/es-CO/ca-gregorian.json"),
+  require("cldr-data/main/es-CO/timeZoneNames.json"));
 
 
 @Component({
@@ -10,38 +14,41 @@ export class DateComponent implements OnInit {
 
   @Input() date: any
   @Input() enableEdit = true;
-  @Input() readOnly = true;
+  @Input() readOnly = false;
   @Input() enabled = true;
   @Input() format = "dd/MM/yyyy"
   @Input() min: any;
   @Input() max: any;
+  @Input() showClearButton: boolean = false;
+
   @Output() valueChange = new EventEmitter();
 
   public dateValue: Date = new Date();
   public minDate: Date;
   public maxDate: Date;
 
-  constructor() { }
+  constructor() { 
+    // This is intentional
+  }
 
   change(event) {
-    this.valueChange.emit(event);
+    if (event != undefined && event != null ) this.valueChange.emit(event.value);
   }
 
   ngOnInit(): void {
+    this.loadComponent();
     this.dateValue = this.date != null  && this.date != undefined ? new Date(this.date) : null;
   }
 
-  ngOnChanges(changes) {
-    if (changes["date"] != undefined)
-      this.dateValue = changes["date"].currentValue != null && changes["date"].currentValue != undefined ? new Date(changes["date"].currentValue) : changes["date"].previousValue != null && changes["date"].previousValue != undefined ? new Date(changes["date"].previousValue) : null;
 
-    if (changes["format"] != undefined)
-      this.format = changes["format"].currentValue
-
-    if (changes["min"] != undefined)
-      this.minDate = new Date(this.min);
-
-    if (changes["max"] != undefined)
-      this.minDate = new Date(this.max);
+  public loadComponent() {
+    L10n.load({
+      'es-CO': {
+        datepicker: {
+          today: "Hoy",
+          placeholder: "Elige una fecha"
+        }
+      }
+    });
   }
 }

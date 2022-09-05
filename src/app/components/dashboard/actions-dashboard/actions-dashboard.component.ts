@@ -4,7 +4,6 @@ import { environment } from 'src/environments/environment';
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups';
 import { GridComponent, PageSettingsModel } from '@syncfusion/ej2-angular-grids';
 import utils from '../../../utils/utils';
-import { isNullOrUndefined } from 'util';
 import { SignalRService } from 'src/app/events/signalr.service';
 import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
@@ -61,7 +60,6 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
     this.getDataGrid()
       .then((actions: Array<any>) => {
         this.actions = actions;
-        console.log(this.actions);
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -75,7 +73,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
   editActionsModeListener(actions) {
     actions.forEach(action => {
       let actionFind = this.actions.findIndex(item => item.id == action.id);
-      if (!isNullOrUndefined(actionFind) && actionFind != - 1) {
+      if (!this.utilities.isNullOrUndefined(actionFind) && actionFind != - 1) {
         this.updateAction(action, actionFind);
       } else {
         this.createAction(action);
@@ -109,7 +107,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
 
   updateModeListenerAction(action) {
     let actionFind = this.actions.findIndex(item => item.id == action.id);
-    if (!isNullOrUndefined(actionFind) && actionFind != - 1) {
+    if (!this.utilities.isNullOrUndefined(actionFind) && actionFind != - 1) {
       this.updateAction(action, actionFind);
       this.actions = [...this.actions];
     }
@@ -120,10 +118,10 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
       .then((actions: Array<any>) => {
         if (this.actions.length > actions.length) {
           let actionsNew = [];
-          for (let i = 0; i < this.actions.length; i++) {
-            let findAction = actions.find(action => action.id == this.actions[i].id);
-            if (!isNullOrUndefined(findAction)) {
-              actionsNew.push(this.actions[i]);
+          for (let action of this.actions) {
+            let findAction = actions.find(itemAction => itemAction.id == action.id);
+            if (!this.utilities.isNullOrUndefined(findAction)) {
+              actionsNew.push(action);
             }
           }
           this.actions = JSON.parse(JSON.stringify(actionsNew));
@@ -138,7 +136,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
     action.statusDescription = action.statusTypeId == environment.type_values.statusEjecutadaAction ?
       environment.statusConsignmentWithRealEndDate : environment.statusConsignmentWithRealStartDate;
     action.statusColor = { "status": action.statusDescription };
-    action.originPanelDescription = !isNullOrUndefined(action.originPanel) ? action.originPanel.value :
+    action.originPanelDescription = !this.utilities.isNullOrUndefined(action.originPanel) ? action.originPanel.value :
       action.originPanelId == environment.actionOriginPanelIdConsignments ? environment.panelActions.consignments :
         action.originPanelId == environment.actionOriginPanelIdEvents ? environment.panelActions.events : environment.panelActions.voltage;
     this.actions.push(action);
@@ -162,12 +160,12 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
       this.actionsSerive.getActionsForDashboard({})
         .then((data: Array<any>) => {
           let actions = data.filter(item => ((item.originPanelId == this.actionOriginPanelIdConsignments ||
-            item.originPanelId == this.actionOriginPanelIdEvents) && !isNullOrUndefined(item.flowId)) || (item.originPanelId == this.actionOriginPanelIdVoltageControl));
+            item.originPanelId == this.actionOriginPanelIdEvents) && !this.utilities.isNullOrUndefined(item.flowId)) || (item.originPanelId == this.actionOriginPanelIdVoltageControl));
           actions.forEach(action => {
-            action.originPanelDescription = !isNullOrUndefined(action.originPanel) ? action.originPanel.value :
+            action.originPanelDescription = !this.utilities.isNullOrUndefined(action.originPanel) ? action.originPanel.value :
               action.originPanelId == environment.actionOriginPanelIdConsignments ? environment.panelActions.consignments :
                 action.originPanelId == environment.actionOriginPanelIdEvents ? environment.panelActions.events : environment.panelActions.voltage;
-            action.statusDescription = !isNullOrUndefined(action.statusType) ? action.statusType.description : action.statusTypeId == environment.type_values.statusEjecutadaAction ?
+            action.statusDescription = !this.utilities.isNullOrUndefined(action.statusType) ? action.statusType.description : action.statusTypeId == environment.type_values.statusEjecutadaAction ?
               environment.statusConsignmentWithRealEndDate : environment.statusConsignmentWithRealStartDate;
             action.statusColor = { "status": action.statusDescription };
           });

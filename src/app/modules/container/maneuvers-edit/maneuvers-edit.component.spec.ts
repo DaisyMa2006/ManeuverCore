@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-
 import { ManeuversEditComponent } from './maneuvers-edit.component';
 import { ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -8,11 +7,8 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControllerServiceMock';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { FlowService } from 'src/app/api/services/sio/flow.service';
-import { FlowServiceMock } from '@mocks/servicesMock/flowServiceMock';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { DbService } from 'src/app/db/indexeddb.service';
-import { MatrixControllerService } from 'src/app/db/controller/matrix.controller.service';
-import { MatrixControllerServiceMock } from '@mocks/servicesMock/matrixControllerServiceMock';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -28,7 +24,6 @@ import { FlowSelectableElementServiceMock } from '@mocks/servicesMock/flowSelect
 import { EventManeuverServiceEvent } from 'src/app/events/events-maneuver.service.Event';
 import { UserMocks } from '@mocks/userLogginMock';
 import { TypicalFlowService } from 'src/app/api/services/sio/typical-flow.service';
-import { TypicalFlowServiceMock } from '@mocks/servicesMock/typicalFlowServiceMock';
 import { TypeValuesServiceMock } from '@mocks/servicesMock/typeValuesServiceMock';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
@@ -44,6 +39,7 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
@@ -65,6 +61,7 @@ describe('ManeuversEditComponent', () => {
   let userLogginMock = new UserMocks();
   let actionService: ActionService;
   let flowServiceEvent: FlowServiceEvent;
+  let typeValuesControllerService: TypeValuesControllerService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -78,12 +75,12 @@ describe('ManeuversEditComponent', () => {
         HttpClientTestingModule
       ],
       providers: [
-        { provide: TypicalFlowService, useClass: TypicalFlowServiceMock },
+        FlowService,
+        TypicalFlowService,
+        TypeValuesControllerService,
         { provide: ElementControllerService, useClass: ElementControllerServiceMock },
-        { provide: FlowService, useClass: FlowServiceMock },
         { provide: DbService, useClass: DbServiceMock },
         { provide: TypeValuesService, useClass: TypeValuesServiceMock },
-        { provide: MatrixControllerService, useClass: MatrixControllerServiceMock },
         { provide: FlowSelectableElementService, useClass: FlowSelectableElementServiceMock },
         { provide: AuthenticationService, useClass: AuthenticationMock },
         {
@@ -159,6 +156,7 @@ describe('ManeuversEditComponent', () => {
     router = TestBed.get(Router);
     spyOn(router, 'navigate');
     flowServiceEvent = TestBed.get(FlowServiceEvent);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
   });
 
   it('should create ManeuversEditComponent', () => {
@@ -263,7 +261,7 @@ describe('ManeuversEditComponent', () => {
     expect(component.$draggableEdit.valueChangeScheduledStartDateFlow).toHaveBeenCalled();
   });
 
-  it('receiveActualstatus in maneuvers edit', () => {
+  it('receiveActualstatus in maneuvers edit valueChangeFlowStatus', () => {
     let flows = new FlowsMocks();
     component.flow = flows.loadFlowMock();
     component.initialFlow = flows.loadFlowMock();
@@ -453,9 +451,9 @@ describe('ManeuversEditComponent', () => {
   });
 
   it('should not get systems', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.reject({ status: 400 }));
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.reject({ status: 400 }));
     component.getSystems();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   });
 
   it('should not get MatrixActionCause', () => {
@@ -670,6 +668,8 @@ describe('ManeuversEditComponent', () => {
   it('should create new action', () => {
     let actionsToCreate = actionsMock.slice();
     actionsToCreate[0].isNew = true;
+    actionsToCreate = actionsToCreate.map(itemAction => {itemAction.elementId = "Bah0326"; return itemAction});
+    component.allElements = [{id: 'Bah0326', system: 'Prueba 1'}];
     let actions = component.createNewActions(actionsToCreate);
     expect(actions.length).toBeGreaterThanOrEqual(0);
   });
@@ -956,6 +956,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
   it('validate Action single', () => {
     let actionEvent = actionsMock.slice();
     component.$draggableEdit = jasmine.createSpyObj('$draggableEdit', ['updateFieldsService']);
+    component.setAdditionalFieldsList = () => { return []}
     component.$draggableEdit.indexActionForChangeCnd = -1;
     component.validateAction(actionEvent[0]);
     expect(component.$draggableEdit.updateFieldsService).not.toHaveBeenCalled();
@@ -964,6 +965,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
   it('Not validate Action single', () => {
     component.$draggableEdit = jasmine.createSpyObj('$draggableEdit', ['updateFieldsService']);
     component.$draggableEdit.indexActionForChangeCnd = -1;
+    component.setAdditionalFieldsList = () => { return []}
     component.validateAction(actionValidate);
     expect(component.$draggableEdit.updateFieldsService).toHaveBeenCalled();
   });

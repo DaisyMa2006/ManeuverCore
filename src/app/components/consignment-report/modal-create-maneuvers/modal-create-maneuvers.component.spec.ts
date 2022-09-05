@@ -49,7 +49,7 @@ describe('ModalCreateManeuversComponent', () => {
     const childComponent = jasmine.createSpyObj('DialogComponent', ['show']);
     component.modalManeuvers = childComponent;
     component.utilsSecuences.getLowerDate = () => {'01/01/2021'};
-    component.showModal(consignmentsMocks.loadConsignamentMock(), consignmentsMocks.loadConsignamentMock()[0], '01/01/2021');
+    component.showModal(consignmentsMocks.loadConsignamentMock()[0], '01/01/2021');
     expect(component.modalManeuvers.show).toHaveBeenCalled();
   });
 
@@ -68,7 +68,6 @@ describe('ModalCreateManeuversComponent', () => {
   it('test validateForm', () => {
     const childComponent = jasmine.createSpyObj('DialogComponent', ['hide']);
     component.modalManeuvers = childComponent;
-    spyOn(component.newFlowEmit, 'emit');
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve(consignmentsMocks.loadConsignamentMockReport()));
     component.valueDescription = 'test';
     component.startDateEvent = 'test';

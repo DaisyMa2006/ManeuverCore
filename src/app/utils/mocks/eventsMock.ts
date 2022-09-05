@@ -1,7 +1,7 @@
 import { EventsModel } from 'src/app/model/events.model'
 import { FlowModel } from 'src/app/model/Flow.model'
 
-const eventEditMock: Array<any> = [
+export const eventEditMock: Array<any> = [
    {
       "id": "635069c1-c640-4e17-05fd-08d7f2c89487",
       "eventTypeId": "4d66f919-f674-40c8-acc7-3073330f8179",
@@ -44,9 +44,88 @@ const eventEditMock: Array<any> = [
       "element": null
    }
 ]
-const eventMock: Array<any> = [
+export const eventMock: Array<any> = [
    {
-      "id": "635069c1-c640-4e17-05fd-08d7f2c89487",
+      "id": "311a6b02-3346-43c1-4ba1-08d98d7c2c1b",
+      "actionsTemporary": [
+         [{
+            "instructionTimeChecked": true,
+            "occurrenceTimeChecked": true,
+            "confirmationTimeChecked": true,
+            "withPriorAuthorization": false,
+            "hidden": false,
+            "locked": false,
+            "errorElement": false,
+            "errorActionsOne": false,
+            "errorActionsTwo": false,
+            "modeEdition": false,
+            "completed": true,
+            "error": false,
+            "blockTime": true,
+            "isNew": true,
+            "active": true,
+            "deleted": false,
+            "selected": false,
+            "disabledInstructionTime": false,
+            "timesLocked": false,
+            "optionsAreVisible": false,
+            "aditionalFieldIsVisible": false,
+            "disabledAction": false,
+            "id": "12bca405-680a-718e-9250-ae036855f929",
+            "eventId": "311a6b02-3346-43c1-4ba1-08d98d7c2c1b",
+            "actionObjectId": "870538a2-801a-c054-08f0-6f2f5d48f685",
+            "actionTypeId": "f1871341-78e5-40e0-b3ae-ac80c2c32916",
+            "confirmationTime": "2021-12-21T09:04",
+            "instructionTime": null,
+            "occurrenceTime": null,
+            "userEditing": null,
+            "elementId": "Trf1730",
+            "elementTypeId": "Transformador",
+            "elementCompanyName": "CELSIA COLOMBIA S.A. E.S.P.",
+            "elementCompanyShortName": "CELSIA COLOMBIA",
+            "available": "12/21/2021 09:05",
+            "dna": "203.00",
+            "description": "melendez"
+         },
+         {
+            "instructionTimeChecked": true,
+            "occurrenceTimeChecked": true,
+            "confirmationTimeChecked": false,
+            "withPriorAuthorization": false,
+            "hidden": false,
+            "locked": false,
+            "errorElement": false,
+            "errorActionsOne": false,
+            "errorActionsTwo": false,
+            "modeEdition": false,
+            "completed": true,
+            "error": false,
+            "blockTime": true,
+            "isNew": true,
+            "active": true,
+            "deleted": false,
+            "selected": false,
+            "disabledInstructionTime": false,
+            "timesLocked": false,
+            "optionsAreVisible": false,
+            "aditionalFieldIsVisible": false,
+            "disabledAction": false,
+            "id": "2ef4414c-6302-fd53-d686-47e6a0234ddd",
+            "eventId": "311a6b02-3346-43c1-4ba1-08d98d7c2c1b",
+            "actionObjectId": "870538a2-801a-c054-08f0-6f2f5d48f685",
+            "actionTypeId": "df866346-4a16-4aa9-86f9-2f83c8599ca7",
+            "occurrenceTime": "2021-12-21T09:04",
+            "instructionTime": "2021-12-21T09:04",
+            "userEditing": null,
+            "elementId": "Trf1730",
+            "elementTypeId": "Transformador",
+            "elementCompanyName": "CELSIA COLOMBIA S.A. E.S.P.",
+            "elementCompanyShortName": "CELSIA COLOMBIA",
+            "available": "12/21/2021 09:05",
+            "dna": "203.00",
+            "description": "melendez"
+         }]
+      ],
       "eventTypeId": "4d66f919-f674-40c8-acc7-3073330f8179",
       "consecutive": "E0001778",
       "date": "2020-05-07T15:52:00",
@@ -1074,6 +1153,7 @@ export const actionsTemporaryValidated: Array<any> = [
       "confirmationTime": "2021-12-21T09:04",
       "instructionTime": null,
       "occurrenceTime": null,
+      "userEditing": null,
       "elementId": "Trf1730",
       "elementTypeId": "Transformador",
       "elementCompanyName": "CELSIA COLOMBIA S.A. E.S.P.",
@@ -1092,6 +1172,7 @@ export const actionsTemporaryValidated: Array<any> = [
       "errorElement": false,
       "errorActionsOne": false,
       "errorActionsTwo": false,
+      "modeEdition": false,
       "completed": true,
       "error": false,
       "blockTime": true,
@@ -1110,6 +1191,7 @@ export const actionsTemporaryValidated: Array<any> = [
       "actionTypeId": "df866346-4a16-4aa9-86f9-2f83c8599ca7",
       "occurrenceTime": "2021-12-21T09:04",
       "instructionTime": "2021-12-21T09:04",
+      "userEditing": null,
       "elementId": "Trf1730",
       "elementTypeId": "Transformador",
       "elementCompanyName": "CELSIA COLOMBIA S.A. E.S.P.",
@@ -4699,7 +4781,61 @@ export const eventMasters = JSON.parse(`[
         "hasDNA": false,
         "hasCNO": true,
         "hasENS": false
-      }
+      },
+      "masterEventsEnergyNotSupplied": [
+         {
+            "id": "17f2dc75-59b0-4000-8404-7bcd6a577c00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "3",
+            "ensValue": 15.21,
+            "pensValue": 21.2,
+            "marketId": "Cia0084",
+            "marketInitials": "BAJO PUTUMAYO ",
+            "marketName": "EMPRESA DE ENERGIA DEL BAJO PUTUMAYO S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         },
+         {
+            "id": "17f2dc7e-e100-4000-802d-9347e997af00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "13",
+            "ensValue": 963,
+            "pensValue": 100,
+            "marketId": "Cia0002",
+            "marketInitials": "CHEC",
+            "marketName": "CENTRAL HIDROELECTRICA DE CALDAS S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         }
+      ],
+      "masterEventsActions": [
+			{
+				"id": "17f41b9f-b730-4000-88a0-c10f34a6f800",
+				"eventId": "3503257e-fadb-49cf-34c9-08d9faf2f77d",
+				"actionId": "d72e4fb1-53bb-eb14-0ba1-8838c661d4fa",
+				"elementId": "Unh0022",
+				"companyShortName": "EMGESA S.A.",
+				"actionTypeName": "Indisponible",
+				"causeOrigin": "Causa forzado",
+				"occurrenceTime": "2022-01-24T13:59:00"
+			}
+		]
     },
     {
       "id": "1f72bd7e-75b2-4258-7d08-08d96c80321f",
@@ -4754,7 +4890,61 @@ export const eventMasters = JSON.parse(`[
         "hasDNA": false,
         "hasCNO": true,
         "hasENS": false
-      }
+      },
+      "masterEventsEnergyNotSupplied": [
+         {
+            "id": "17f2dc75-59b0-4000-8404-7bcd6a577c00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "3",
+            "ensValue": 15.21,
+            "pensValue": 21.2,
+            "marketId": "Cia0084",
+            "marketInitials": "BAJO PUTUMAYO ",
+            "marketName": "EMPRESA DE ENERGIA DEL BAJO PUTUMAYO S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         },
+         {
+            "id": "17f2dc7e-e100-4000-802d-9347e997af00",
+            "eventId": "9e7411a9-78fa-44a3-69ac-08d9f7ace872",
+            "ensTypeId": "43d665a4-2d78-4958-b258-3dee23e547f8",
+            "period": "13",
+            "ensValue": 963,
+            "pensValue": 100,
+            "marketId": "Cia0002",
+            "marketInitials": "CHEC",
+            "marketName": "CENTRAL HIDROELECTRICA DE CALDAS S.A. E.S.P.",
+            "ensType": {
+               "id": "43d665a4-2d78-4958-b258-3dee23e547f8",
+               "type": null,
+               "typeId": "af982a7c-a975-4ead-80bb-956f2ff0016f",
+               "value": "Afectado",
+               "description": "Afectado",
+               "order": 2,
+               "disabled": false
+            }
+         }
+      ],
+      "masterEventsActions": [
+			{
+				"id": "17f41b9f-b730-4000-88a0-c10f34a6f800",
+				"eventId": "3503257e-fadb-49cf-34c9-08d9faf2f77d",
+				"actionId": "d72e4fb1-53bb-eb14-0ba1-8838c661d4fa",
+				"elementId": "Unh0022",
+				"companyShortName": "EMGESA S.A.",
+				"actionTypeName": "Indisponible",
+				"causeOrigin": "Causa forzado",
+				"occurrenceTime": "2022-01-24T13:59:00"
+			}
+		]
     }
 ]`)
 export class mocksEventsService {

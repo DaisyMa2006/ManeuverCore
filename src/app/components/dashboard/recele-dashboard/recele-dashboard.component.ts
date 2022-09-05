@@ -1,5 +1,4 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
-import { isNullOrUndefined } from 'util';
 import { environment } from 'src/environments/environment';
 import Utils from 'src/app/utils/utils';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
@@ -9,7 +8,6 @@ import { SioNotification } from 'src/app/shared/interface/notification.interface
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { Router } from '@angular/router';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
-import { PageSettingsModel } from '@syncfusion/ej2-grids';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 declare var require: any;
 const $ = require('jquery');
@@ -120,8 +118,8 @@ export class ReceleDashboardComponent implements OnInit {
         for (let i = 0; i < category.values.length; i++) {         
           for (let j = 0; j < category.values[i].consignmentConsecutives.length; j++) {
             if ((showNextPeriodValues && category.values[i].period != period) || (category.values[i].period == period)) {
-              if (!isNullOrUndefined(consignmentConsecutives) && consignmentConsecutives.length > 0) {
-                if (isNullOrUndefined(consignmentConsecutives.find(item => item == category.values[i].consignmentConsecutives[j]))) {
+              if (!this.utilities.isNullOrUndefined(consignmentConsecutives) && consignmentConsecutives.length > 0) {
+                if (this.utilities.isNullOrUndefined(consignmentConsecutives.find(item => item == category.values[i].consignmentConsecutives[j]))) {
                   consignments = consignments + ' - ' + category.values[i].consignmentConsecutives[j];
                   consignmentConsecutives.push(category.values[i].consignmentConsecutives[j]);                  
                 }
@@ -161,10 +159,10 @@ export class ReceleDashboardComponent implements OnInit {
       this.dataGrid.push({
         'number': itemRecele.consecutiveByDate,
         'origin': origin,
-        'cuts': { 'circle': !isNullOrUndefined(cuts.circle) && cuts.circle != '' ? cuts.circle : 'C. Blanco', 'recommendations': cuts.recommendations },
-        'generation': { 'circle': !isNullOrUndefined(generation.circle) && generation.circle != '' ? generation.circle : 'C. Blanco', 'recommendations': generation.recommendations },
-        'tension': { 'circle': !isNullOrUndefined(tension.circle) && tension.circle != '' ? tension.circle : 'C. Blanco', 'recommendations': tension.recommendations },
-        'topology': { 'circle': !isNullOrUndefined(topology.circle) && topology.circle != '' ? topology.circle : 'C. Blanco', 'recommendations': topology.recommendations },
+        'cuts': { 'circle': !this.utilities.isNullOrUndefined(cuts.circle) && cuts.circle != '' ? cuts.circle : 'C. Blanco', 'recommendations': cuts.recommendations },
+        'generation': { 'circle': !this.utilities.isNullOrUndefined(generation.circle) && generation.circle != '' ? generation.circle : 'C. Blanco', 'recommendations': generation.recommendations },
+        'tension': { 'circle': !this.utilities.isNullOrUndefined(tension.circle) && tension.circle != '' ? tension.circle : 'C. Blanco', 'recommendations': tension.recommendations },
+        'topology': { 'circle': !this.utilities.isNullOrUndefined(topology.circle) && topology.circle != '' ? topology.circle : 'C. Blanco', 'recommendations': topology.recommendations },
         'errorFlagPI': this.errorFlagPI
       });
     });
@@ -175,8 +173,8 @@ export class ReceleDashboardComponent implements OnInit {
   setErrorPi(recomendation: any) {
     recomendation.value = recomendation.value % 1 == 0 ? recomendation.value : Number.parseFloat(recomendation.value).toFixed(2);
     let recommendationPI = this.recommendationsRecelePi.find(item => item.description == recomendation.description);
-    if (!isNullOrUndefined(recommendationPI)) {
-      if (!isNullOrUndefined(recommendationPI.isOk)) {
+    if (!this.utilities.isNullOrUndefined(recommendationPI)) {
+      if (!this.utilities.isNullOrUndefined(recommendationPI.isOk)) {
         recomendation.flagPI = recommendationPI.isOk ? null : 'breach';
         this.errorFlagPI = recommendationPI.isOk && !this.errorFlagPI ? false : true;
         recomendation.valuePI = recommendationPI.piValue;
@@ -194,7 +192,7 @@ export class ReceleDashboardComponent implements OnInit {
 
   setDataGroupsrecomendations(valuesForCategory: Array<any>) {
     let result: any;
-    let valueForCategoryFilter = valuesForCategory.filter(item => isNullOrUndefined(item.value));
+    let valueForCategoryFilter = valuesForCategory.filter(item => this.utilities.isNullOrUndefined(item.value));
     let valueForCategoryFilterWithArrow = valuesForCategory.filter(item => item.startNextPeriod);
     let breachWithPI = valuesForCategory.some(itemBreach => itemBreach.flagPI == 'breach');
     let errorWithPI = valuesForCategory.some(itemError => itemError.flagPI == 'errorPI');
@@ -212,7 +210,7 @@ export class ReceleDashboardComponent implements OnInit {
       if (errorWithPI) {
         result = result + ' Slash';
       }
-      else if (!isNullOrUndefined(valuesForCategory.find(item => item.finishCurrentPeriod || item.startNextPeriod))) {
+      else if (!this.utilities.isNullOrUndefined(valuesForCategory.find(item => item.finishCurrentPeriod || item.startNextPeriod))) {
         result = result + ' F. Derecha';
       }
     }
@@ -221,7 +219,7 @@ export class ReceleDashboardComponent implements OnInit {
       if (errorWithPI) {
         result = result + ' Slash';
       }
-      else if (!isNullOrUndefined(valuesForCategory.find(item => item.finishCurrentPeriod || item.startNextPeriod))) {
+      else if (!this.utilities.isNullOrUndefined(valuesForCategory.find(item => item.finishCurrentPeriod || item.startNextPeriod))) {
         result = result + ' F. Derecha';
       }
     }
@@ -234,7 +232,7 @@ export class ReceleDashboardComponent implements OnInit {
   }
 
   begin(args: any): void {
-    if (args.requestType == "filtering" && !isNullOrUndefined(args.currentFilteringColumn)) {
+    if (args.requestType == "filtering" && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {
       args.columns.forEach(col => { col.operator = 'contains'; });// set the “contains” operator for the columns  
     }
   }

@@ -137,12 +137,6 @@ div.col{
     width:15px !important;
 }
 
-#agent{
-    -webkit-text-fill-color: green;
-    -webkit-text-stroke-width: 1px;
-    -webkit-text-stroke-color: #440099;
-}
-
 .col-md-1-special{
     padding-top: 4px;
     flex: 0 0 8.333333%;
@@ -215,4 +209,29 @@ div.col{
 .paddingCheck {
     cursor: pointer;
     padding-left: 6px;
+}
+
+.agent {    
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #440099;
+}
+
+.agent-first {
+    -webkit-text-fill-color: #00966c;
+}
+
+.agent-second {
+    -webkit-text-fill-color: #927fc6!important;
+}
+
+.agent-third {
+    -webkit-text-fill-color: #1ececa;
+}
+
+.agent-fourth {
+    -webkit-text-fill-color: #9a9691;
+}
+
+.agent-fifth {
+    -webkit-text-fill-color: #598bbf;
 }

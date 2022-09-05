@@ -25,9 +25,9 @@ export class ManeuversService {
       .catch(this.handleError);
   }
 
-  updateFields(data: any, date: any): Promise<any> {
+  updateFields(data: any, date: any, userId: string): Promise<any> {
     return this.http
-      .post(`maneuverconsignment/update/${data.Id}/${date}`, data)
+      .post(`maneuverconsignment/update/${data.Id}/${date}/${userId}`, data)
       .toPromise()
       .then(this.extractData)
       .catch(this.handleError);

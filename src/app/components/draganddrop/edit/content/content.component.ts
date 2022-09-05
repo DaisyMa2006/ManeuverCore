@@ -2,9 +2,9 @@ import { Component, OnInit, Input, Output, EventEmitter, OnChanges, ViewChild, S
 import { ActionsModel } from '../../../../model/Actions.model'
 import Utils from '../../../../utils/utils'
 import { DraggableContentBodyEditComponent } from '../body/body.component';
-import { isNullOrUndefined } from 'util';
 import { TypeValueModel } from 'src/app/model/TypeValue';
 import { environment } from 'src/environments/environment';
+import Utilities from 'src/app/utils/utilities';
 
 @Component({
   selector: 'draggable-content-edit',
@@ -34,6 +34,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   @Input() checkValidationTime: boolean;
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
+  @Input() allAdditionalFields;
   @Output() actionLocked = new EventEmitter();
   @Output() changeStartDate = new EventEmitter();
   @Output() changeElement = new EventEmitter();
@@ -67,6 +68,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
   private createUtils;
   stylefilecss = false;
   stylefilecssValidated = false;
+  utilities = new Utilities();
 
   constructor() {
     this.utils = new Utils();
@@ -98,7 +100,7 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
         this.hideAction = false;
       }
     }
-    if ((parseInt(this.action.position, 10) == this.actions.length - 1) || (!isNullOrUndefined(this.actions.find(item => item.selected)))) {
+    if ((parseInt(this.action.position, 10) == this.actions.length - 1) || (!this.utilities.isNullOrUndefined(this.actions.find(item => item.selected)))) {
       this.changeContent();
     }
   }
@@ -123,7 +125,6 @@ export class DraggableContentEditComponent implements OnInit, OnChanges {
 
   priorAuthorization(event) {
     this.action.withPriorAuthorization = event;
-    //this.action.instructionTimeChecked = event;
     this.priorAuthorizationWasClickedContent.emit();
   }
 

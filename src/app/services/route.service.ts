@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Router, NavigationEnd, Event } from '@angular/router';
-import { Subscription, BehaviorSubject } from 'rxjs';
 import { SioManeuRoutes } from '../const/routes.const';
 @Injectable({
   providedIn: 'root'

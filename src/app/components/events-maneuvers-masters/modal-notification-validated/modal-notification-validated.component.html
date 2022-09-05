@@ -1,0 +1,57 @@
+<div class="control-section">
+    <ejs-dialog #modalValidated allowDragging='true' [width]='widthModalValidated'
+        [animationSettings]='animationSettingsModalValidated' [showCloseIcon]='showCloseIconModalValidated'
+        [position]='position' [visible]='false' [isModal]='true'>
+        <ng-template #header>
+            <div class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-1">
+                    <div class="col-md-12 col-sm-12">
+                        <em
+                            class="d-flex justify-content-center sio-icon ico-notificacion-error notification-error"></em>
+                    </div>
+                    <div class="col-md-12 col-sm-12 m-2">
+                        <span class="d-flex justify-content-center">{{messageError}}</span>
+                    </div>
+                </div>
+                <div class="row m-1">
+                    <ejs-grid #gridActions [dataSource]='dataActionError' allowPaging='true'
+                        [pageSettings]='pageSettings'>
+                        <e-columns>
+                            <e-column field='id' [visible]="false" isPrimaryKey='true'></e-column>
+                            <e-column field='element' headerText='Elemento' width='150' format="yMd"></e-column>
+                            <e-column field='actionError' headerText='Acción' width='60'></e-column>
+                            <e-column field='beforeAction' headerText='Acción anterior' width='100'></e-column>
+                            <e-column field='scheduledStartDate' headerText='T.Programada' width='100'>
+                                <ng-template #template let-data> {{data.scheduledStartDate | ddMMyyyy}} </ng-template>
+                            </e-column>
+                            <e-column field='occurrenceTime' headerText='T.Ocurrencia' width='100'>
+                                <ng-template #template let-data> {{data.occurrenceTime | ddMMyyyy}} </ng-template>
+                            </e-column>
+                            <e-column field='pageRoute' headerText='Maniobra' width='80' format="yMd">
+                                <ng-template #template let-data>
+                                    <span
+                                        *ngIf="(data.originPanel == consignmentPanel || data.originPanel == eventsPanel) && data.pageRoute.route != null; else notRoute">
+                                        <a target="_blank" class="link pointer"
+                                            href="{{data.pageRoute.route}}" rel="noopener">
+                                            <span id="linkManeuvers" class="sio-a-primary"><strong>{{data.pageRoute.name}}</strong></span>
+                                        </a>
+                                    </span>
+                                    <ng-template #notRoute>
+                                        <span>{{data.pageRoute.name}}</span>
+                                    </ng-template>
+                                </ng-template>
+                            </e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-primary" (click)="closeModal()"
+                data-dismiss="modal">Cerrar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>
