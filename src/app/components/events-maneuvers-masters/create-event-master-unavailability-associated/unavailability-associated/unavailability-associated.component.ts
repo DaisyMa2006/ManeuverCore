@@ -9,6 +9,7 @@ import { SioNotification } from 'src/app/shared/interface/notification.interface
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { GridComponent, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
+import { NgbAccordion } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'unavailability-associated',
@@ -17,6 +18,7 @@ import { DatetimeComponent } from '@components/datetime/datetime.component';
 })
 export class UnavailabilityAssociatedComponent implements OnInit {
   @Input() allElements;
+  @Input() actionsEvent;
   @Input() allCneZones:  Array<any> = [];
   @Output() addActionUnavailable = new EventEmitter();
   
@@ -24,7 +26,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   @ViewChild('modalAddUnavailability', { static: false }) public modalAddUnavailability: DialogComponent;
   @ViewChild('dateRealStart', { static: false }) public dateRealStart: DatetimeComponent;
   @ViewChild('dateRealEnd', { static: false }) public dateRealEnd: DatetimeComponent;
-  @ViewChild('gridActionsUnavailable') grid:GridComponent
+  @ViewChild('gridActionsUnavailable') grid:GridComponent;
   public widthModalAddUnavailability = '70%';
   public animationSettingsModalAddUnavailability = { effect: 'None' };
   public showCloseIconModalAddUnavailability = true;
@@ -109,7 +111,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {  
       let mappedActions = this.mapElementsUnavailable(data);    
-      this.actionsUnavailable = this.utilities.filterActions(mappedActions,this.allCneElements); 
+      this.actionsUnavailable = this.utilities.filterActions(mappedActions,this.allCneElements, this.actionsEvent); 
       this.loadingScreenService.stopLoading();
     })
     .catch((error) => {
