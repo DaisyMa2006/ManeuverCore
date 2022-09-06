@@ -27,7 +27,9 @@ export class DateComponent implements OnInit {
   public minDate: Date;
   public maxDate: Date;
 
-  constructor() { }
+  constructor() { 
+    // This is intentional
+  }
 
   change(event) {
     if (event != undefined && event != null ) this.valueChange.emit(event.value);

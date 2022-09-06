@@ -16,11 +16,9 @@
             <e-column field='element.name' headerText='Elemento'  width='100'></e-column>
             <e-column field='element.companyShortName' headerText='Agente' width='90'>
                 <ng-template #template let-data>
-                  <!-- <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'> -->
                     <div title="{{data.element.companyName}}">
                       <span class="f-12">{{data.element.companyShortName}}</span>
                     </div>
-                  <!-- </ejs-tooltip> -->
                 </ng-template>
               </e-column>
             <e-column field='dateMin' headerText='Fecha inicio' width='115'>

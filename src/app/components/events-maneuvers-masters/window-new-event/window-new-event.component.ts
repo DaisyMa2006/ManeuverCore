@@ -241,9 +241,9 @@ eventData: any [] = [];
     let actionsUnchanged = [];
     this.actionsTemporary.forEach((actions, index) =>{   
       if((isNullOrUndefined(actions[0].instructionTime)&& isNullOrUndefined(actions[1].instructionTime)) && (isNullOrUndefined(actions[0].occurrenceTime) && isNullOrUndefined(actions[1].occurrenceTime)) && (isNullOrUndefined(actions[0].confirmationTime) && isNullOrUndefined(actions[1].confirmationTime)) &&
-          (actions[0].instructionTimeChecked == false && actions[1].instructionTimeChecked == false) && (actions[0].occurrenceTimeChecked == false && actions[1].occurrenceTimeChecked == false) && (actions[0].confirmationTimeChecked == false && actions[1].confirmationTimeChecked == false) &&
+          (!actions[0].instructionTimeChecked && !actions[1].instructionTimeChecked) && (!actions[0].occurrenceTimeChecked && !actions[1].occurrenceTimeChecked) && (!actions[0].confirmationTimeChecked && !actions[1].confirmationTimeChecked) &&
             (isNullOrUndefined(actions[0].available) && isNullOrUndefined(actions[1].available)) && (isNullOrUndefined(actions[0].unavailable) && isNullOrUndefined(actions[1].unavailable)) && (isNullOrUndefined(actions[0].operative) && isNullOrUndefined(actions[1].operative)) && 
-              (actions[0].availableTimeChecked == false && actions[1].availableTimeChecked == false) && (actions[0].unavailableTimeChecked == false && actions[1].unavailableTimeChecked == false) && (actions[0].operativeTimeChecked == false && actions[1].operativeTimeChecked == false) &&
+              (!actions[0].availableTimeChecked && !actions[1].availableTimeChecked) && (!actions[0].unavailableTimeChecked && !actions[1].unavailableTimeChecked) && (!actions[0].operativeTimeChecked && !actions[1].operativeTimeChecked) &&
                 (isNullOrUndefined(actions[0].elementId) && isNullOrUndefined(actions[1].elementId)) && (isNullOrUndefined(actions[0].description) && isNullOrUndefined(actions[1].description)) && 
                 (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTypical[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTypical[9].id))){
                   let indexDelete = actionsTemporaryCompare.findIndex(ad => ad[0].actionObjectId == actions[0].actionObjectId)
@@ -439,6 +439,7 @@ eventData: any [] = [];
     action.elementId = element.id; 
     action.elementName = element.name;
     action.elementTypeId = element.typeId; 
+    action.qualityScheme = element.esquemaCalidad;
     action.validatedTypeElement = index == 0 ? typeActions[0].validatedTypeElement : typeActions[1].validatedTypeElement;
     action.elementCompanyName = element.companyName; 
     action.elementCompanyShortName = element.companyShortName;
@@ -772,6 +773,7 @@ eventData: any [] = [];
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
     arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
+    arrayActions[0].qualityScheme = arrayActions[1].qualityScheme = event.itemData.esquemaCalidad;
     arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
     //Valida tipo de elemento para definir accion por defecto
     let validatedString = event.itemData.typeId.toUpperCase();
@@ -958,9 +960,9 @@ eventData: any [] = [];
   replicateTimes(time,option){
     let actionsForMassProcessing = [];
     this.actionsTemporary.forEach(actions => {
-      let  actionsWithMassProcessing = actions.filter(a => a.massProcessing == true);
+      let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
       if(actionsWithMassProcessing.length > 0)
-      actionsForMassProcessing.push(actionsWithMassProcessing);
+        actionsForMassProcessing.push(actionsWithMassProcessing);
     });
     actionsForMassProcessing.forEach(afm =>{
       afm.forEach(a => {

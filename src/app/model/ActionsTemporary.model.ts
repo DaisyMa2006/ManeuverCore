@@ -72,6 +72,7 @@ export class ActionsTemporaryModel extends Deserializable {
     errorElement = false;
     errorActionsOne = false;
     errorActionsTwo = false;
+    qualityScheme: string;
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
     actionType: TypeValueModel;
     dateMin: string;

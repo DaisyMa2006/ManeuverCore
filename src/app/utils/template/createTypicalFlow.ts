@@ -72,6 +72,7 @@ export default class CreateTypicalFlowsUtil {
         model.elementCompanyName = typicalActionModel.elementCompanyName;
         model.elementCompanyShortName = typicalActionModel.elementCompanyShortName;
         model.system = typicalActionModel.system;
+        model.qualityScheme = typicalActionModel.qualityScheme;
         model.errorData = new errorTooltipModel();
         return model;
     }

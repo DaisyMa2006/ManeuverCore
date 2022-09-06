@@ -15,9 +15,7 @@
                     [ngClass]="item[1]=='Elemento Indisponible' && typePanel=='typicalsFlows' || 
                         item[1]=='Elemento Indisponible' && action.isNew ? 'disabledAll' : ''" 
                     (click)="openModalsAdditionalFields(item[1], action)" title="Buscar">
-                    <!-- <ejs-tooltip #tooltip content="Buscar"> -->
                         <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
-                    <!-- </ejs-tooltip> -->
                 </div>
             </div>
         </div>
@@ -42,15 +40,11 @@
                         value="{{item[1]}}" (change)="valueChangeText($event, item[0])" maxlength="500"/>
                 </div>
                 <div class="col-md-2 padding-search-button pointer" *ngIf="item[0].label == 'Radicado'" (click)="openModalsAdditionalFields('settled', action)" title="Buscar">
-                    <!-- <ejs-tooltip #tooltip content="Buscar"> -->
                         <em class="sio-icon ico-buscar" style="font-size: 1.6rem;"></em>
-                    <!-- </ejs-tooltip> -->
                 </div>
                 <div class="col-md-2 padding-search-button pointer" *ngIf="item[0].label == 'Zona CNE'" (click)="updateCneZoneEvent()"
                 [ngClass]="action.isNew ? 'disabledAll' : ''" title="Actualizar">
-                    <!-- <ejs-tooltip #tooltip content="Actualizar"> -->
                         <em class="sio-icon ico-actualizar" style="font-size: 1.6rem;"></em>
-                    <!-- </ejs-tooltip> -->
                 </div>
             </div>
         </div>

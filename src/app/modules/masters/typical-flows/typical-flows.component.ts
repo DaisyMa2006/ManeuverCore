@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Output, ViewChild, AfterViewInit, Input } from '@angular/core';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { ToolbarItems } from '@syncfusion/ej2-grids';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
@@ -7,7 +7,6 @@ import { TypicalFlowElementModel } from 'src/app/model/typicalflow-element.model
 import { TooltipComponent } from '@syncfusion/ej2-angular-popups';
 // Services
 import { TypicalFlowService } from '../../../api/services/sio/typical-flow.service';
-import { isNullOrUndefined } from 'util';
 import { TypicalFlowsModel } from 'src/app/model/TypicalFlows.model';
 import { Router } from '@angular/router';
 import Utilities from 'src/app/utils/utilities';
@@ -31,14 +30,13 @@ import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SubareaModel } from '@models/SubArea.model';
 import { SubsystemModel } from '@models/Subsystem.model';
 import { SubsystemElementModel } from '@models/SubsystemElement.model';
-import * as XLSX from 'xlsx';
-import { resolve } from 'dns';
 @Component({
   selector: 'app-typical-flow',
   templateUrl: './typical-flows.component.html',
   styleUrls: ['./typical-flows.component.css']
 })
 export class TypicalFlowsComponent implements OnInit, AfterViewInit {
+  @Input() elementsList: any;
   typicalFlowTypes: TypeValuesModel[];
   typicalFlowsByElement: Array<TypicalFlowElementModel> = [];
   elements: Array<any> = [];
@@ -122,12 +120,10 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       this.companiesList = data;
       console.log(data);
     });
-    this.elementsService.getSubstations().subscribe({
-      next: (data: any) => {
+    this.elementsService.getSubstations().subscribe((data) => {
         this.substationsList = data;
         this.subAreaList = data;
         console.log(data);
-      }
     });
 
     this.elementsService.getAllSubsystems().then(data => {
@@ -163,7 +159,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
   refreshGridTypicalTypes() {
     this.typicalFlowsByElement = [];
-    if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
+    if (!this.utilities.isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
     // Get Actual Typicals of Element Selected
     this.typicalFlowService.getTypicalFlowByElementId(this.selectedEventsElements[0].id)
       .then((data) => {
@@ -184,11 +180,11 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
           // verifica si las acciones tienen elementos no vigentes.
           typicalFlowElement.containsInactiveElementInActions = false;
-          if (!isNullOrUndefined(this.typicalFlow)) {
-            if (!isNullOrUndefined(this.typicalFlow.actions)) {
-              for (var i = 0; i < this.typicalFlow.actions.length; i++) {
+          if (!this.utilities.isNullOrUndefined(this.typicalFlow)) {
+            if (!this.utilities.isNullOrUndefined(this.typicalFlow.actions)) {
+              for (let action of this.typicalFlow.actions) {
                 if (!typicalFlowElement.containsInactiveElementInActions) {
-                  typicalFlowElement.containsInactiveElementInActions = this.noActiveElements.findIndex(e => e.id == this.typicalFlow.actions[i].elementId) !== -1;
+                  typicalFlowElement.containsInactiveElementInActions = this.noActiveElements.findIndex(e => e.id == action.elementId) !== -1;
                   if (typicalFlowElement.containsInactiveElementInActions)
                     break;
                 }
@@ -198,7 +194,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
           this.typicalFlowsByElement.push(typicalFlowElement);
         });
-        if (!isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
+        if (!this.utilities.isNullOrUndefined(this.gridTypicalFlowTypes.renderModule)) { this.gridTypicalFlowTypes.refresh() }
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -235,7 +231,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
    * @param args captura eventos en grids
    */
   begin(args: any): void {
-    if (args.requestType == "filtering" && !isNullOrUndefined(args.currentFilteringColumn)) {
+    if (args.requestType == "filtering" && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {
       args.columns.forEach(col => { col.operator = 'contains'; });// set the “contains” operator for the columns  
     }
     if (args.requestType === "filterchoicerequest") {
@@ -325,7 +321,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
           promises.push(
             this[environment.methodsForLoadElementFile[j]]((elementsInFile[i][j]).toString().trim(), i-1)
             .then((objectError) => {
-              if(isNullOrUndefined(this.errorInFile[objectError.position])){
+              if(this.utilities.isNullOrUndefined(this.errorInFile[objectError.position])){
                 let error = new ErrorElementFileModel();
                 error.elementName = objectError.elementName;
                 error.sioSubsystemElements =  this.elementsToCreate[objectError.position].sioSubsystemElements;
@@ -339,7 +335,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         }
       }
       Promise.all(promises).then(() => {
-        if(!isNullOrUndefined(this.errorInFile.find(itemError => Object.values(itemError).some(itemValue => itemValue != "0K")))) {
+        if(!this.utilities.isNullOrUndefined(this.errorInFile.find(itemError => Object.values(itemError).some(itemValue => itemValue != "0K")))) {
           this.loadingScreenService.stopLoading();
           this.modalBulkUploadElements.closeModal();
           this.createDataInFile(this.elementsToCreate);
@@ -383,7 +379,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         && (!isNullOrUndefined(elements[i].TensionSE) && elements[i].TensionSE != '')
         && (!isNullOrUndefined(elements[i].substationId) && elements[i].substationId != '')
         && (!isNullOrUndefined(elements[i].substationName) && elements[i].substationName != '')
-        && (elementNames[i]));    
+        && (elementNames[i]));     
         if(!removeIncompleteElements)
         {
           if(elements.length==1)
@@ -445,7 +441,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let nameFilter = this.elements.find(itemList => itemList.name == name);
       let errorInFile = posibleErrors[0];
       let nameExist=false;
-      if(!isNullOrUndefined(nameFilter)) 
+      if(!this.utilities.isNullOrUndefined(nameFilter)) 
       {
         nameExist=true;
         this.MessageErrorOrSuccessAlert("El elemento registrado ya existe en la fila: " + (position+2).toString() + ".", "error", "", "text");
@@ -469,7 +465,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateSystem").errors;
       let systemFilter = environment.systemsList.find(itemList => itemList == system);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(systemFilter)) 
+      if(!this.utilities.isNullOrUndefined(systemFilter)) 
         this.elementsToCreate[position].system = system;
       else {
         errorInFile = system == '' ? posibleErrors[2] : posibleErrors[1];
@@ -501,7 +497,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateTypeId").errors;
       let typeIdFilter = environment.typeIdList.find(itemList => itemList == typeId);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(typeIdFilter)) 
+      if(!this.utilities.isNullOrUndefined(typeIdFilter)) 
       {
         this.elementsToCreate[position].typeId = typeId;
         this.elementsToCreate[position].claseOrig = typeId;
@@ -521,7 +517,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         || itemList.name == company
         || itemList.shorName == company);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(nameFilter)) {
+      if(!this.utilities.isNullOrUndefined(nameFilter)) {
         this.elementsToCreate[position].companyId = nameFilter.id;
         this.elementsToCreate[position].companyName = nameFilter.name;
         this.elementsToCreate[position].companyShortName = nameFilter.shorName;
@@ -539,7 +535,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let subAreaFilter = this.subAreaList.find(itemList => itemList.subareaId == subArea 
         || "SubArea "+itemList.subareaName == subArea);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(subAreaFilter)) {
+      if(!this.utilities.isNullOrUndefined(subAreaFilter)) {
         this.elementsToCreate[position].subAreaId = subAreaFilter.subareaId;
         this.elementsToCreate[position].subareaName = "SubArea " + subAreaFilter.subareaName;
       }else {
@@ -572,7 +568,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       let substationFilter = this.substationsList.find(itemList => itemList.id == substation
         || itemList.name == substation);
       let errorInFile = posibleErrors[0];
-      if(!isNullOrUndefined(substationFilter)) {
+      if(!this.utilities.isNullOrUndefined(substationFilter)) {
         this.elementsToCreate[position].substationid = substationFilter.id;
         this.elementsToCreate[position].substationName = substationFilter.name;
       }else {
@@ -590,7 +586,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       var subsystemsElements = Array<SubsystemElementModel>();
       let subSystemFilter = this.subSystemsList.find(itemList => itemList.id == subsystem
         || itemList.name == subsystem);
-      if(!isNullOrUndefined(subSystemFilter)) {
+      if(!this.utilities.isNullOrUndefined(subSystemFilter)) {
         let subsystemElement= new SubsystemElementModel();
         subsystemElement.elementId=this.elementsToCreate[position].id;
         subsystemElement.subSystemId=subSystemFilter.id;
