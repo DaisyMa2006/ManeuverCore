@@ -30,7 +30,6 @@ import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SubareaModel } from '@models/SubArea.model';
 import { SubsystemModel } from '@models/Subsystem.model';
 import { SubsystemElementModel } from '@models/SubsystemElement.model';
-import { isNullOrUndefined } from '@syncfusion/ej2-base';
 @Component({
   selector: 'app-typical-flow',
   templateUrl: './typical-flows.component.html',
