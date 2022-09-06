@@ -84,6 +84,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   subSystemsByElement: Array<SubsystemModel> = [];
   subsystemsElement: Array<SubsystemElementModel> = [];
   elementNames: Array<Boolean> = [];
+  elementsList: Array<ElementModel> = [];
 
   constructor(
     public typicalFlowService: TypicalFlowService,
@@ -382,12 +383,16 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         && (!isNullOrUndefined(elements[i].TensionSE) && elements[i].TensionSE != '')
         && (!isNullOrUndefined(elements[i].substationId) && elements[i].substationId != '')
         && (!isNullOrUndefined(elements[i].substationName) && elements[i].substationName != '')
-        && (elementNames[i]));     
+        && (elementNames[i]));    
         if(!removeIncompleteElements)
         {
-          elements.splice(i,i);
+          if(elements.length==1)
+            this.modalValidateElement.showModal(this.errorInFile,0);
+          else
+            elements.splice(i,i);
         }
       }
+
 
       Promise.all(promises).then(() => {
         this.elementsService.SaveSioElements(elements)
