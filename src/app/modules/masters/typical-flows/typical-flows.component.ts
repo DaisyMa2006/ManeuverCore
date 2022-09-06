@@ -36,7 +36,7 @@ import { SubsystemElementModel } from '@models/SubsystemElement.model';
   styleUrls: ['./typical-flows.component.css']
 })
 export class TypicalFlowsComponent implements OnInit, AfterViewInit {
-  @Input() elementsList: any;
+  @Input() elementsList: Array<ElementModel> = [];
   typicalFlowTypes: TypeValuesModel[];
   typicalFlowsByElement: Array<TypicalFlowElementModel> = [];
   elements: Array<any> = [];
@@ -312,6 +312,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         elementToCreate.qualityScheme = false;
         elementToCreate.areaId = null;
         elementToCreate.areaName = null;
+        this.elementNames.push(false);
         this.subsystemsElement= new Array<SubsystemElementModel>();
         this.elementsToCreate.push(elementToCreate);
         for(let j = 0; j < elementsInFile[i].length; j++) {
@@ -365,41 +366,50 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
     return new Promise(resolve => {
       let promises = [];
       for(let i = 0; i < elements.length; i++) {
-        var removeIncompleteElements=((!this.utilities.isNullOrUndefined(elements[i].name) && elements[i].name != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].system) && elements[i].system != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].encapsulated) && elements[i].encapsulated != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].qualityScheme) && elements[i].qualityScheme != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].typeId) && elements[i].typeId != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].claseOrig) && elements[i].claseOrig != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].companySName)&& elements[i].companySName != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].subareaId) && elements[i].subareaId != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].subareaName) && elements[i].subareaName != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].voltageLevel) && elements[i].voltageLevel != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].TensionSE) && elements[i].TensionSE != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].substationId) && elements[i].substationId != '')
-        && (!this.utilities.isNullOrUndefined(elements[i].substationName) && elements[i].substationName != '')
-        && (elementNames[i]));     
+        var removeIncompleteElements=((elements[i].name != null && elements[i].name != '')
+        && (elements[i].system != null && elements[i].system != '')
+        && (elements[i].encapsulated == true || elements[i].encapsulated == false)
+        && (elements[i].qualityScheme == true || elements[i].qualityScheme == false)
+        && (elements[i].typeId != null && elements[i].typeId != '')
+        && (elements[i].claseOrig != null && elements[i].claseOrig != '')
+        && (elements[i].companyShortName != null && elements[i].companyShortName != '')
+        && (elements[i].subAreaId != null && elements[i].subAreaId != '')
+        && (elements[i].subareaName != null && elements[i].subareaName != '')
+        && (elements[i].voltageLevel != null && elements[i].voltageLevel != '')
+        && (elements[i].substationid != null && elements[i].substationid != '')
+        && (elements[i].substationName != null && elements[i].substationName != '')
+        && (!elementNames[i]));     
         if(!removeIncompleteElements)
         {
-          elements.splice(i,i);
+          if(elements.length==1)
+          {
+            this.modalValidateElement.showModal(this.errorInFile,0);
+            elements = new Array<ElementModel>();
+          }
+          else
+            elements.splice(i,i);
         }
       }
 
+
       Promise.all(promises).then(() => {
-        this.elementsService.SaveSioElements(elements)
-        .then((data) => {
-          return new Promise(resolve => {
-            if(this.errorInFile.length!=data.length)
-              this.modalValidateElement.showModal(this.errorInFile,data.length);
-            else
-              this.MessageErrorOrSuccessAlert("Los elementos fueron creados exitosamente. Refresque la página para verlos.", "success", "", "text");
-            resolve(data);
+        if(elements.length != 0)
+        {
+          this.elementsService.SaveSioElements(elements)
+          .then((data) => {
+            return new Promise(resolve => {
+              if(this.errorInFile.length!=data.length)
+                this.modalValidateElement.showModal(this.errorInFile,data.length);
+              else
+                this.MessageErrorOrSuccessAlert("Los elementos fueron creados exitosamente. Refresque la página para verlos.", "success", "", "text");
+              resolve(data);
+            })
           })
-        })
-        .catch((error) => {
-          this.MessageErrorOrSuccessAlert("Algo salió mal al guardar los elementos.", "error", "", "text");
-        });
-        resolve(elements);
+          .catch((error) => {
+            this.MessageErrorOrSuccessAlert("Algo salió mal al guardar los elementos.", "error", "", "text");
+          });
+          resolve(elements);
+        }
       });
     });
   }
@@ -449,7 +459,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         errorInFile = posibleErrors[3];
       else if(errorInFile=='OK')
         this.elementsToCreate[position].name=name.toUpperCase();
-      this.elementNames.push(nameExist);
+      this.elementNames[position]=nameExist;
       resolve({position: position, parameter: "name", message: errorInFile, elementName: nameValue});
     });
   }
