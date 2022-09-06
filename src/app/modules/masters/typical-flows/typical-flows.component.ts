@@ -312,6 +312,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
         elementToCreate.qualityScheme = false;
         elementToCreate.areaId = null;
         elementToCreate.areaName = null;
+        this.elementNames.push(false);
         this.subsystemsElement= new Array<SubsystemElementModel>();
         this.elementsToCreate.push(elementToCreate);
         for(let j = 0; j < elementsInFile[i].length; j++) {
