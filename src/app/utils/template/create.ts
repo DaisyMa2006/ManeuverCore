@@ -327,13 +327,13 @@ export default class CreateUtil {
         let dateToCompare = this.utils.convertDateToNumber(action.scheduledStartDate)
         return new Promise((resolve) => {
             actions[action.index].dateMin = action.scheduledStartDate
-            const nextActiveAction = actions.findIndex(item => item.active && item.index > action.index);
+            const nextActiveAction = actions.findIndex(item => !item.deleted && item.index > action.index);
             if (action.index < actions.length - 1) {
-                if (nextActiveAction !== -1 && dateToCompare > this.utils.convertDateToNumber(actions[nextActiveAction].scheduledStartDate)) {
+                if (nextActiveAction !== -1 && dateToCompare >= this.utils.convertDateToNumber(actions[nextActiveAction].scheduledStartDate)) {
                     for (let index = action.index; index < actions.length; index++) {
                         if (this.utils.convertDateToNumber(actions[index].scheduledStartDate) <= this.utils.convertDateToNumber(action.scheduledStartDate)) {
-                            actions[index].scheduledStartDate = action.scheduledStartDate
-                            actions[index].dateMin = action.scheduledStartDate
+                            actions[index].scheduledStartDate = action.scheduledStartDate;
+                            actions[index].dateMin = action.scheduledStartDate;
                         } else {
                             break;
                         }

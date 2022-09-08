@@ -1,3 +1,4 @@
+import { environment } from '@environments/environment';
 import { isNullOrUndefined } from 'util';
 import { SioNotification } from '../shared/interface/notification.interface';
 import Utils from './utils';
@@ -54,5 +55,32 @@ export default class convertString {
                 break;
         }
         return message;
+    }
+    
+    filterActions(actions: Array<any>, allCneElements: Array<any> = []) { 
+        let actionsFilter = [];               
+        actions.forEach(action => {            
+            if (!(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && (cneElement.statusTypeId == environment.statusInForce || cneElement.statusTypeId == environment.statusApprobed))
+                && action.occurrenceTime > cneElement.startDate))
+                && !(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && cneElement.statusTypeId == environment.statusFinished)
+                && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate )))){                    
+                actionsFilter.push(action);
+            }           
+        });
+        return this.sortingByLessDate(actionsFilter, 'scheduledStartDate');
+    }
+
+    sortingByLessDate(actions, propertie) {
+        let utils = new Utils();
+        actions.sort(function (a, b) {
+            a = utils.convertDateToNumberWithHour(utils.convertDate(a[propertie]));
+            b = utils.convertDateToNumberWithHour(b[propertie]);
+            return a - b;
+        });
+        return actions;
+    }
+
+    isNullOrUndefined(value) {
+        return value === null || value === undefined
     }
 }

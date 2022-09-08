@@ -19,6 +19,7 @@ import { UserServiceEvent } from 'src/app/events/user.service.Event';
 import { UserModel } from 'src/app/model/user.model';
 import { AuthenticationService } from '@auth/authentication.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
 
 declare var require: any;
 const $ = require('jquery');
@@ -32,15 +33,15 @@ describe('CreateEventModalComponent', () => {
     TestBed.configureTestingModule({
       declarations: [CreateEventModalComponent],
       schemas: [NO_ERRORS_SCHEMA],
-      imports:[HttpModule, 
+      imports: [HttpModule,
         HttpClientTestingModule,
         RouterTestingModule,
         NgbModule],
       providers: [
         EventManeuverServiceEvent,
         UserServiceEvent,
-      { provide: AuthenticationService, useClass: AuthenticationMock },
-      { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        { provide: AuthenticationService, useClass: AuthenticationMock },
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
       ],
     })
       .compileComponents();
@@ -48,8 +49,8 @@ describe('CreateEventModalComponent', () => {
 
   beforeEach(() => {
     const service: AuthenticationService = TestBed.get(AuthenticationService);
-    service.user = () => {      
-      return { id: 1, name: "Pepito", roles: []};
+    service.user = () => {
+      return { id: 1, name: "Pepito", roles: [] };
     };
     fixture = TestBed.createComponent(CreateEventModalComponent);
     component = fixture.componentInstance;
@@ -57,7 +58,7 @@ describe('CreateEventModalComponent', () => {
     fixture.detectChanges();
   });
 
- it('Should set types from a JSON', () => {
+  it('Should set types from a JSON', () => {
     environment.typesEvent.push({ id: 'test', value: 'test', description: 'test' });
     component.ngOnInit();
     expect(component.typesList.length).toEqual(2);
@@ -68,11 +69,11 @@ describe('CreateEventModalComponent', () => {
     expect(component.dataCANO.length).toEqual(2);
   })
 
- it('Should set initial date', () => {
+  it('Should set initial date', () => {
     expect(component.event.date).not.toBeNull();
   })
 
- it('Should set initial status', () => {
+  it('Should set initial status', () => {
     component.statusEvent = statusEventMock;
     // component.stateCombo = new ComboboxComponent()
     component.stateCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
@@ -88,7 +89,7 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should set status', () => {
-    component.stateCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.stateCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.statusEvent = statusEventMock;
     component.setStatus('eca63cb3-0f3d-43b8-a388-8851766ceef6');
     expect(component.eventStatusDescription.value).toEqual('En ejecución');
@@ -96,18 +97,18 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should set all combobox', () => {
-    component.elementsCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.classificationCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.typeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.categoryCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.detailedCauseCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.setComboPrivateProperty = () => {}
-    component.classificationList =  classificationListMock;
-    component.detailedCauses = detailedCausesMock;
+    component.elementsCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.classificationCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.typeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.categoryCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.detailedCauseCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.setComboPrivateProperty = () => { }
+    component.classificationList = classificationListMock.slice();
+    component.detailedCauses = detailedCausesMock.slice();
     component.setAllCombobox(eventAllDataMock);
     expect(component.typeCombo.defaultValue).toEqual('Reporte DNA')
     expect(component.elementsCombo.defaultValue).toEqual('ABONADO PUNTO A PUNTO XM  EBSA SOGAMOSO')
-   // expect(component.canoCombo.defaultValue).toEqual('No');
+    // expect(component.canoCombo.defaultValue).toEqual('No');
     // expect(component.canoCombo.defaultValue).toEqual('No');
     expect(component.classificationCombo.defaultValue).toEqual('FREC - Eventos con variación de frecuencia por fuera de rango')
     expect(component.categoryCombo.defaultValue).toEqual('Equipos, accesorios e instalaciones de potencia')
@@ -115,7 +116,7 @@ describe('CreateEventModalComponent', () => {
     expect(component.dataAnalysis).toEqual('Si')
   })
 
- it('Should set element in event', () => {
+  it('Should set element in event', () => {
     const element = {
       itemData: {
         id: "Aso0334",
@@ -159,19 +160,19 @@ describe('CreateEventModalComponent', () => {
         companyId: "Cia0296",
         companyName: "XM S.A E.S.P",
         companyShortName: "XM",
-        value: "ABONADO PUNTO A PUNTO CND URRA" 
+        value: "ABONADO PUNTO A PUNTO CND URRA"
       },
       isInteracted: false
     }
-    component.allElements = [ element.itemData ]
+    component.allElements = [element.itemData]
     component.onChangeElement(element)
     expect(component.event.elementId).toEqual("Aso0334");
   })
 
   it('Should set null CANO if element is null', () => {
-    let event:EventsModel = new EventsModel();
+    let event: EventsModel = new EventsModel();
     event.elementId = 'idElement';
-    const element = {itemData: null, isInteracted: true}
+    const element = { itemData: null, isInteracted: true }
     component.event = event;
     component.onChangeElement(element);
     expect(component.dataCANO.length).toEqual(2);
@@ -181,9 +182,9 @@ describe('CreateEventModalComponent', () => {
     component.event.hasDNA = component.event.hasFrecuencyEvents = component.event.hasVoltageEvents = false;
   })
 
- it('Should set voltage in true', () => {
-    const event = {value: 'voltage',checked:true};
-    component.checkboxEvent(event,event.value);
+  it('Should set voltage in true', () => {
+    const event = { value: 'voltage', checked: true };
+    component.checkboxEvent(event, event.value);
     expect(component.event.hasVoltageEvents).toBeTruthy();
     expect(component.event.hasDNA).toBeFalsy();
     expect(component.event.hasFrecuencyEvents).toBeFalsy();
@@ -193,9 +194,9 @@ describe('CreateEventModalComponent', () => {
     component.event.hasDNA = component.event.hasFrecuencyEvents = component.event.hasVoltageEvents = false;
   })
 
- it('Should set DNA in true', () => {
-    const event = {value: 'DNA',checked:true};
-    component.checkboxEvent(event,event.value);
+  it('Should set DNA in true', () => {
+    const event = { value: 'DNA', checked: true };
+    component.checkboxEvent(event, event.value);
     expect(component.event.hasVoltageEvents).toBeFalsy();
     expect(component.event.hasDNA).toBeTruthy();
     expect(component.event.hasFrecuencyEvents).toBeFalsy();
@@ -205,67 +206,71 @@ describe('CreateEventModalComponent', () => {
     component.event.hasDNA = component.event.hasFrecuencyEvents = component.event.hasVoltageEvents = false;
   })
 
- it('Should set frequency in true', () => {
-    const event = {value: 'frequency', checked:true};
+  it('Should set frequency in true', () => {
+    const event = { value: 'frequency', checked: true };
     component.checkboxEvent(event, event.value);
     expect(component.event.hasVoltageEvents).toBeFalsy();
     expect(component.event.hasDNA).toBeFalsy();
     expect(component.event.hasFrecuencyEvents).toBeTruthy();
   })
-  
 
- it('Should set description in event', () => {
-    const event = {value:'test description field'};
+
+  it('Should set description in event', () => {
+    const event = { value: 'test description field' };
     component.descriptionHandler(event);
     expect(component.event.description).toEqual('test description field')
   })
 
- it('Should set type event in event', () => {
-    const type = {itemData: {id:'856f1c06-97ab-4379-82a0-3548aefc0516', value:'Reporte DNA', description:'Reporte DNA'},
-                  isInteracted:true};
+  it('Should set type event in event', () => {
+    const type = {
+      itemData: { id: '856f1c06-97ab-4379-82a0-3548aefc0516', value: 'Reporte DNA', description: 'Reporte DNA' },
+      isInteracted: true
+    };
     component.onChangeType(type);
     expect(component.event.eventTypeId).toEqual('856f1c06-97ab-4379-82a0-3548aefc0516');
   })
 
- it('Should set type event null', () => {
-    const type = {itemData: null, isInteracted:true}
+  it('Should set type event null', () => {
+    const type = { itemData: null, isInteracted: true }
     component.onChangeType(type);
     expect(component.event.eventTypeId).toBeNull();
   })
 
   it('Should set type event in event', () => {
-    const type = {itemData: {id:'eca63cb3-0f3d-43b8-a388-8851766ceef6', value:'Creado', description:'Creado'},
-                  isInteracted:true};
+    const type = {
+      itemData: { id: 'eca63cb3-0f3d-43b8-a388-8851766ceef6', value: 'Creado', description: 'Creado' },
+      isInteracted: true
+    };
     component.onChangestatus(type);
     expect(component.event.statusTypeId).toEqual('eca63cb3-0f3d-43b8-a388-8851766ceef6');
   })
 
- it('Should set type event null', () => {
-    const type = {itemData: null, isInteracted:true}
+  it('Should set type event null', () => {
+    const type = { itemData: null, isInteracted: true }
     component.onChangestatus(type);
     expect(component.event.statusTypeId).toBeNull();
   })
 
- it('Should validate obligatory fields', () => {
-    component.event = new EventsModel() 
+  it('Should validate obligatory fields', () => {
+    component.event = new EventsModel()
     component.event.eventTypeId = "123"
     component.event.statusTypeId = "47c1e6db-6432-4f07-a415-933094b8fb25"
     component.event.date = "11/11/2020 11:11"
     component.event.causeTypeId = '123-234'
-    component.callAfterThen = () => {};
-    component.callAfterCatch = () => {};
+    component.callAfterThen = () => { };
+    component.callAfterCatch = () => { };
     component.validateEvent();
     expect(component.messageError).toBe('')
   })
 
- it('Should show error message validate obligatory field type', () => {
+  it('Should show error message validate obligatory field type', () => {
     // component.elementsCombo =  jasmine.createSpyObj('elementsCombo', ['ngOnChanges']);
     // component.classificationCombo =  jasmine.createSpyObj('classificationCombo', ['ngOnChanges']);
     // component.causeCombo =  jasmine.createSpyObj('causeCombo', ['ngOnChanges']);
     // component.typeCombo =  jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
     // component.categoryCombo =  jasmine.createSpyObj('categoryCombo', ['ngOnChanges']);
     // component.detailedCauseCombo =  jasmine.createSpyObj('detailedCauseCombo', ['ngOnChanges']);
-    component.event = new EventsModel() 
+    component.event = new EventsModel()
     component.event.eventTypeId = null;
     component.event.statusTypeId = "47c1e6db-6432-4f07-a415-933094b8fb25"
     component.event.date = "11/11/2020 11:11"
@@ -273,8 +278,8 @@ describe('CreateEventModalComponent', () => {
     expect(component.messageError).toBe('El campo Tipo es obligatorio')
   })
 
- it('Should show error message validate obligatory field date', () => {
-    component.event = new EventsModel() 
+  it('Should show error message validate obligatory field date', () => {
+    component.event = new EventsModel()
     component.event.eventTypeId = '123';
     component.event.statusTypeId = "47c1e6db-6432-4f07-a415-933094b8fb25"
     component.event.date = null
@@ -283,26 +288,26 @@ describe('CreateEventModalComponent', () => {
     expect(component.messageError).toBe('El campo Fecha / Hora es obligatorio')
   })
 
-  it('Should set null in event',() => {
-    const event = { itemData: null, isInteracted:true }
+  it('Should set null in event', () => {
+    const event = { itemData: null, isInteracted: true }
     component.causeCombo = new ComboboxComponent()
-    component.causeCombo.clean = () => {}
+    component.causeCombo.clean = () => { }
     component.onChangeCategory(event);
     expect(component.detailedCausesByCategory).toEqual([''])
   })
 
-  it('Should set a cause in event',() => {
-    const event = { itemData: "Cableado secundario AC o DC", isInteracted:true }
-    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.detailedCauses = detailedCausesMock;
+  it('Should set a cause in event', () => {
+    const event = { itemData: "Cableado secundario AC o DC", isInteracted: true }
+    component.causeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.detailedCauses = detailedCausesMock.slice();
     component.onChangeCategory(event);
     expect(component.detailedCausesByCategory.length).toEqual(8)
   })
 
   it('Should remove cause from event', () => {
-    const event = { itemData: "Cableado secundario AC o DC", isInteracted:true };
-    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.detailedCauses = detailedCausesMock;
+    const event = { itemData: "Cableado secundario AC o DC", isInteracted: true };
+    component.causeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.detailedCauses = detailedCausesMock.slice();
     component.onChangeCategory(event);
     expect(component.causeCombo.defaultValue).toBeUndefined()
     expect(component.event.causeType).toBeUndefined()
@@ -321,137 +326,135 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should set cause null', () => {
-    const cause = {itemData: null, isInteracted:true};
+    const cause = { itemData: null, isInteracted: true };
     component.onChangeCause(cause);
     expect(component.event.causeTypeId).toBeNull();
   })
 
   it('Should set cause ', () => {
-    component.event.causeType = new TypeValuesModel(); 
-    const cause = {itemData: {id:'123'}, isInteracted:true};
+    component.event.causeType = new TypeValuesModel();
+    const cause = { itemData: { id: '123' }, isInteracted: true };
     component.onChangeCause(cause);
     expect(component.event.causeTypeId).toEqual('123');
   })
 
   it('Should doesnt set cause  ', () => {
-    const cause = {itemData: {id:'123'}};
+    const cause = { itemData: { id: '123' } };
     component.onChangeCause(cause);
     expect(component.event.causeTypeId).not.toBeNull();
   })
 
   it('Should set element in combo', () => {
-    let event = [{value: 'test'}];
-    component.elementsCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    let event = [{ value: 'test' }];
+    component.elementsCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.onElementSelected(event);
     expect(component.elementsCombo.defaultValue).not.toBeNull();
   })
 
   it('Should set CND null', () => {
-    const event = {itemData: null, isInteracted:true};
+    const event = { itemData: null, isInteracted: true };
     component.onChangeClassification(event);
     expect(component.event.cndClassificationId).toBeNull();
     expect(component.dataAnalysis).toEqual('');
   })
 
   it('Should set CND different to null', () => {
-    const event = {itemData: {id:'123', description:'asdf[1]'}, isInteracted:true};
+    const event = { itemData: { id: '123', description: 'asdf[1]' }, isInteracted: true };
     component.onChangeClassification(event);
     expect(component.event.cndClassificationId).not.toBeNull();
     expect(component.dataAnalysis).toEqual('Si');
   })
 
   it('Should test if is not interacted (onChangeClassification)', () => {
-    const event = {itemData:'a',isInteracted: false}
+    const event = { itemData: 'a', isInteracted: false }
     component.onChangeClassification(event)
     expect(component.dataAnalysis).toEqual('');
   })
 
   it('Should clear event', () => {
-    component.descriptionTexBox =  jasmine.createSpyObj('TextBoxComponent', ['ngOnInit']);
-    component.DNAcombobox =  jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
-    component.frequencyCheckbox =  jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
-    component.voltageCheckbox =  jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
-    component.elementsCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.classificationCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.typeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.categoryCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    component.detailedCauseCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.descriptionTexBox = jasmine.createSpyObj('TextBoxComponent', ['ngOnInit']);
+    component.DNAcombobox = jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
+    component.frequencyCheckbox = jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
+    component.voltageCheckbox = jasmine.createSpyObj('CheckBoxComponent', ['ngOnInit']);
+    component.elementsCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.classificationCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.causeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.typeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.categoryCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    component.detailedCauseCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
     component.event = eventWithData;
+    component.resetCombobox = () => { };
     component.clearForm();
-    expect(component.event.eventTypeId && 
-           component.event.elementId && 
-           component.event.cndClassificationId && 
-           component.event.causeTypeId && 
-           component.event.description && 
-           component.event.cano).toBeUndefined();
+    expect(component.event.eventTypeId &&
+      component.event.elementId &&
+      component.event.cndClassificationId &&
+      component.event.causeTypeId &&
+      component.event.description &&
+      component.event.cano).toBeUndefined();
   })
 
   it('Should test if is not interacted (onChangeType)', () => {
-    const event = {itemData:'a',isInteracted: false}
+    const event = { itemData: 'a', isInteracted: false }
     component.onChangeType(event)
     expect(component).toBeTruthy();
   })
 
   it('Should test if is not interacted (onChangeCategory)', () => {
-    component.causeCombo =  jasmine.createSpyObj('ComboboxComponent', ['clean']);
-    const event = {itemData:'a',isInteracted: false}
-    component.detailedCauses = detailedCausesMock;
+    component.causeCombo = jasmine.createSpyObj('ComboboxComponent', ['clean']);
+    const event = { itemData: 'a', isInteracted: false }
+    component.detailedCauses = detailedCausesMock.slice();
     component.onChangeCategory(event)
     expect(component).toBeTruthy();
   })
 
-  it('Should call save service', () => {
-    component.createEventMode = true;
-    spyOn(eventsService ,'createEvent').and.returnValue(Promise.resolve([{id:"1"}]))
-    component.saveEvent({});
-    expect(eventsService.createEvent).toHaveBeenCalled();
-  })
-
   it('Should call update service', () => {
+    component.callAfterThen = () => { }
+    component.callAfterCatch = () => { };
     component.createEventMode = false;
-    spyOn(eventsService ,'updateEvent').and.returnValue(Promise.resolve([{id:"1"}]))
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.saveEvent({});
     expect(eventsService.updateEvent).toHaveBeenCalled();
   })
 
   it('Should call callAfterThen from service', () => {
-    component.callAfterThen = () => {}
-    component.callAfterCatch = () => {};
+    component.callAfterThen = () => { }
+    component.callAfterCatch = () => { };
     component.createEventMode = false;
-    spyOn(eventsService ,'updateEvent').and.returnValue(Promise.resolve());
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve());
     component.saveEvent({});
     expect(eventsService.updateEvent).toHaveBeenCalled();
   })
 
   it('Should call callAfterCatch from service', () => {
-    component.callAfterThen = () => {};
-    component.callAfterCatch = () => {};
+    component.callAfterThen = () => { };
+    component.callAfterCatch = () => { };
     component.createEventMode = true;
-    spyOn(eventsService ,'createEvent').and.returnValue(Promise.reject({status: 500}));
+    spyOn(eventsService, 'updateEvent').and.returnValue(Promise.reject({ status: 400 }));
     component.saveEvent({});
-    expect(eventsService.createEvent).toHaveBeenCalled();
+    expect(eventsService.updateEvent).toHaveBeenCalled();
   })
 
   it('Should call callAfterCatch', () => {
+    component.descriptionTexBox = jasmine.createSpyObj(TextBoxComponent, ['ngOnInit']);
     component.clearForm = () => true;
     component.callAfterCatch({});
     expect(component.callAfterCatch).toBeTruthy()
   });
 
   it('Should call callAfterThen', () => {
-    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.createEventModal = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.descriptionTexBox = jasmine.createSpyObj(TextBoxComponent, ['ngOnInit']);
     component.clearForm = () => true;
     component.callAfterThen();
     expect(component.callAfterThen).toBeTruthy()
   })
 
   it('Should show create event modal', () => {
-    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide','show']);
-    component.typeCombo =  jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
-    component.typeCombo.combobox =  jasmine.createSpyObj('ComboBox', ['showSpinner']);
-    component.dateTime =  jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    component.setStatus = () => {}
+    component.createEventModal = jasmine.createSpyObj('DialogComponent', ['hide', 'show']);
+    component.typeCombo = jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
+    component.typeCombo.combobox = jasmine.createSpyObj('ComboBox', ['showSpinner']);
+    component.dateTime = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    component.setStatus = () => { }
     component.typeCombo.defaultValue = undefined;
     component.showModal('modalNewEvents', true, null);
     const dateNow = component.utils.convertDate(new Date())
@@ -460,24 +463,24 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should show edit event modal', () => {
-    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide','show']);
-    component.typeCombo =  jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
-    component.typeCombo.combobox =  jasmine.createSpyObj('ComboBox', ['showSpinner']);
-    component.dateTime =  jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    component.setStatus = () => {}
-    component.setAllCombobox = () => {}
+    component.createEventModal = jasmine.createSpyObj('DialogComponent', ['hide', 'show']);
+    component.typeCombo = jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
+    component.typeCombo.combobox = jasmine.createSpyObj('ComboBox', ['showSpinner']);
+    component.dateTime = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    component.setStatus = () => { }
+    component.setAllCombobox = () => { }
     component.typeCombo.defaultValue = undefined;
     component.showModal('modalNewEvents', true, eventAllDataMock);
     expect(component.event.id).toEqual(eventAllDataMock.id)
   })
 
   it('Should set date form event object', () => {
-    component.createEventModal =  jasmine.createSpyObj('DialogComponent', ['hide','show']);
-    component.typeCombo =  jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
-    component.typeCombo.combobox =  jasmine.createSpyObj('ComboBox', ['showSpinner']);
-    component.dateTime =  jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
-    component.setStatus = () => {}
-    component.setAllCombobox = () => {}
+    component.createEventModal = jasmine.createSpyObj('DialogComponent', ['hide', 'show']);
+    component.typeCombo = jasmine.createSpyObj('typeCombo', ['ngOnChanges']);
+    component.typeCombo.combobox = jasmine.createSpyObj('ComboBox', ['showSpinner']);
+    component.dateTime = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    component.setStatus = () => { }
+    component.setAllCombobox = () => { }
     component.showModal('modalNewEvents', false, eventAllDataMock);
     expect(component.event.date).toEqual('2020-12-09T17:53:00')
   })

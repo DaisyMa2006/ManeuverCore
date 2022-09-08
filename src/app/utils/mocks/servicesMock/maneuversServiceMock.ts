@@ -1,13 +1,11 @@
 import { Injectable } from '@angular/core';
-import { Http, Response } from '@angular/http';
-import { ManiobrasModel } from '../../../model/maniobras.model';
 import { ConsignamentsMocks } from '@mocks/consignmentsMocks';
 import { AdditionalFieldsModalsMocks } from '@mocks/additionalFieldsModalsMock';
 
 @Injectable()
 export class ManeuversServiceMock {
 
-  constructor(private http: Http) { }
+  constructor() { }
 
   get(data: any): Promise<any> {
     return Promise.resolve("ok");

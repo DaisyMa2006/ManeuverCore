@@ -2,7 +2,7 @@
     [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : ((!isEditing || !blockComponent) ? 'disabledAll': '')">
     <div class="row"
         [ngClass]="((((validated.MANEUVER_AGREGAR_ACCIONES || (validated.MANEUVER_AGREGAR_ACCIONES_AGENTE && (flowStatus == statusCompare))) && isEditing) || typePanel == 'typicalsFlows') && (matrices!=undefined && matrices!='') && (elements != undefined && elements != null && elements.length > 0)) ? '' : 'disable-actions'">
-        <ul class="list-group list-group-horizontal-lg ulPadding">
+        <ul class="list-group list-group-horizontal-lg ulPaddingDisplay">
             <div class="chipModify hover" *ngFor="let actionGrop of actionGroupSelected; let posicion=index"
                 [ngClass]="[(posicion === numberActionSelected ? 'active' : ''), (actionGrop.id == verificationAction && selectedElements.length == 0 ? 'disable-actions' : '')]" (mouseover)='mouseOverActions(posicion)'
                 (mouseout)='mouseOutActions()'>
@@ -33,10 +33,8 @@
             </div>
             <div class="col-md-1-special"></div>
             <div class="col-md-1-special" title="Seleccionar acciones">
-                <!-- <ejs-tooltip #tooltip content="Seleccionar acciones"> -->
                     <span class="fontSizeButton pointer" (click)="selectOrDeselectAllActions($event)" 
                         [ngClass]="checkedAllActions ? 'sio-icon ico-checked color-purple' : 'sio-icon ico-check color-purple'"></span>
-                <!-- </ejs-tooltip> -->
             </div>
             <div class="col-md-1">
                 <span><strong>Instrucción</strong> </span><br>
@@ -69,6 +67,7 @@
                             [additionalFieldsArray]="additionalField" [blockComponent]="blockComponent"
                             [hiddenActionFilter]="hiddenActionFilter" [checkValidationTime]="checkValidationTime"
                             [validated]="validated" [typePanel]="typePanel" [allElementsInDb]="allElements"
+                            [allAdditionalFields]="allAdditionalFields"
                             (changeStartDate)="valueChangeStartDate($event,i)"
                             (changeElement)="valueChangeElement($event,i)" (onValidateAction)="validateAction($event)"
                             (changeTransition)="valueChangeTransition($event,i)" (onDeleteAction)="deleteAction($event)"

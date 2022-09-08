@@ -11,7 +11,6 @@ import { ElementsService } from 'src/app/api/services/sio/elements.service';
 // Components
 import { AdditionalFieldsEditComponent } from '../../edit/additional-fields-edit/additional-fields-edit.component';
 import { DraggableFooterErrorsEditComponent } from '../error/error.component';
-import { isNullOrUndefined } from 'util';
 import { ComboboxComponent } from '../../../combobox/combobox.component'
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { Subscription } from 'rxjs';
@@ -53,6 +52,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() isEditing: boolean;
   @Input() isCreatedStatus: boolean;
   @Input() index: number;
+  @Input() allAdditionalFields;
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();
@@ -110,6 +110,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   statusActionCompare: { inaction: string; ejecutada: string; created: string; approved: string; cancelado: string; };
   stylefile = false;
   stylefileValidated = false;
+  defaultValueAction: string = '';
 
   constructor(
     private flowService: FlowService,
@@ -125,13 +126,11 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   ngOnInit() {
     this.confirmationColor = environment.colors.confirmationColor;
     this.instructionColor = environment.colors.instructionColor;
-    if (isNullOrUndefined(this.action.verificationNote)) { this.action.verificationNote = ''; }
-    let actionSelectect = !isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
-    this.selectedAction = !isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
-    this.selectedElement = !isNullOrUndefined(this.action.elementName) ? this.action.elementName : 'Seleccione elemento';
-    if (this.selectedAction == 'Seleccione acción') {
-      this.action.actionTypeId = '';
-    }
+    if (this.utilities.isNullOrUndefined(this.action.verificationNote)) { this.action.verificationNote = ''; }
+    let actionSelectect = !this.utilities.isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
+    this.selectedAction = !this.utilities.isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
+    this.selectedElement = !this.utilities.isNullOrUndefined(this.action.elementName) ? this.action.elementName : 'Seleccione elemento';
+    this.defaultValueAction = this.selectedAction == 'Seleccione acción' ? '' : actionSelectect.id;
     this.setSubscribers();
     this.statusActionCompare = {
       'inaction': environment.type_values.statusEnEjecucionAction,
@@ -153,12 +152,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       this.stylefile = false;
       this.stylefileValidated = false;
     }
-
-
   }
   //desusbcrición 
   ngOnDestroy(): void {
-    if (!isNullOrUndefined(this.flowSubscription)) {
+    if (!this.utilities.isNullOrUndefined(this.flowSubscription)) {
       this.flowSubscription.unsubscribe();
     }
   }
@@ -166,7 +163,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   setSubscribers(): void {
     this.flowSubscription = this.flowService.flowObservable.subscribe(
       (value) => {
-        if (!isNullOrUndefined(value) && !this.flowSubscriptionInit) {
+        if (!this.utilities.isNullOrUndefined(value) && !this.flowSubscriptionInit) {
           this.flowSubscriptionInit = true;
           this.flow = value;
         }
@@ -206,7 +203,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     if (index > environment.valueIndexScroll) {
       let divContendor: string = 'draggablecontentedit' + (index - 5);
       let positionNewAction = document.getElementById(divContendor);
-      if (!isNullOrUndefined(positionNewAction)) {
+      if (!this.utilities.isNullOrUndefined(positionNewAction)) {
         positionNewAction.scrollIntoView();
       }
     }
@@ -231,7 +228,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   ngAfterViewInit() {
     this.setDetailedCausesFromMatrix(this.action.elementTypeId, this.action.elementId)
     this.setCheckboxPriorAuthorization();
-    if (!isNullOrUndefined(this.action)) {
+    if (!this.utilities.isNullOrUndefined(this.action)) {
       //Valida qu elas acciones esten cargadas y invoca función para posicionar scroll segun validaciones
       if (this.typePanel != 'typicalsFlows' && this.action.index == (this.actions.length - 1)) {
         this.validatePositionScroll(this.flow);
@@ -263,12 +260,13 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   valueChangeTransition(event) {
-    if (!isNullOrUndefined(event.itemData)) {
+    if (!this.utilities.isNullOrUndefined(event.itemData)) {
       this.selectedAction = event.itemData.value;
       this.action.actionTypeId = event.itemData != null ? event.itemData.id : undefined;
-      this.action.active = !isNullOrUndefined(event.itemData.id) ? event.itemData.id == this.verification_action ? false : true : true;
-      this.action.instructionTimeChecked = this.action.active == false ? true : this.action.instructionTimeChecked;
-      this.action.confirmationTimeChecked = this.action.active == false ? true : this.action.confirmationTimeChecked;
+      this.defaultValueAction = event.itemData != null ? event.itemData.id : '';
+      this.action.active = !this.utilities.isNullOrUndefined(event.itemData.id) ? event.itemData.id == this.verification_action ? false : true : true;
+      this.action.instructionTimeChecked = !this.action.active ? true : this.action.instructionTimeChecked;
+      this.action.confirmationTimeChecked = !this.action.active ? true : this.action.confirmationTimeChecked;
       this.changeTransition.emit(this.action);
       if (this.typePanel == 'maneuvers') {
         this.$additionalFieldsEdit.loadConsignmentAsociated(this.consignmentsList);
@@ -314,7 +312,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
 
   actionCompleteChangeCombobox(event: any, action: any): void {
     const elementIdAction = action.elementId;
-    if (!isNullOrUndefined(event && event.result && elementIdAction)) {
+    if (!this.utilities.isNullOrUndefined(event && event.result && elementIdAction)) {
       const elementDisabledByDefault = event.result.filter(value => value.id === elementIdAction && value.disabled === 'true');
       if (elementDisabledByDefault.length === 0) {
         event.result = event.result.filter(value => value.disabled !== 'true');
@@ -338,7 +336,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   collapseAction(index) {
     $(`#collapse-body${index}`).toggleClass("hidden-collpase-body");
     $(`#angle${index}`).toggleClass("rotate");
-    this.actions[index].aditionalFieldIsVisible = isNullOrUndefined(this.actions[index].aditionalFieldIsVisible) ? true : !this.actions[index].aditionalFieldIsVisible;
+    this.actions[index].aditionalFieldIsVisible = this.utilities.isNullOrUndefined(this.actions[index].aditionalFieldIsVisible) ? true : !this.actions[index].aditionalFieldIsVisible;
     this.$additionalFieldsEdit.actionList = JSON.parse(JSON.stringify(this.$additionalFieldsEdit.actionList));
   }
 
@@ -348,9 +346,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
 
   //Valida si el elemento pertenece al agente logueado
   validateCompany() {
-    this.user = isNullOrUndefined(this.user) ? this.auth.user() : this.user;
+    this.user = this.utilities.isNullOrUndefined(this.user) ? this.auth.user() : this.user;
     if (this.elements.length > 0) {
-      if (isNullOrUndefined(this.action.elementId)) { return this.permissionCopany = false; }
+      if (this.utilities.isNullOrUndefined(this.action.elementId)) { return !this.permissionCopany }
       let element = this.elements.find(item => item.id == this.action.elementId)
       //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
       this.permissionCopany = (this.user['companies'].companiaID == element.companyId);
@@ -359,12 +357,12 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
   //Valida si el elemento pertenece al agente logueado
   validateCompanyInit() {
-    this.user = isNullOrUndefined(this.user) ? this.auth.user() : this.user;
+    this.user = this.utilities.isNullOrUndefined(this.user) ? this.auth.user() : this.user;
     if (this.elements.length > 0 && this.actions.length > 0) {
       this.actions.forEach(action => {
         let element = this.elements.find(item => item.id == action.elementId)
         //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-        if (!isNullOrUndefined(element)) { action.validationCompany = (this.user['companies'].companiaID == element.companyId) }
+        if (!this.utilities.isNullOrUndefined(element)) { action.validationCompany = (this.user['companies'].companiaID == element.companyId) }
       });
     }
   }
@@ -492,7 +490,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
           this.action.instructionTimeChecked = this.action.instructionTime != null ? true : this.action.instructionTimeChecked;
           this.action.confirmationTime = this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c || this.action.actionTypeId == this.verification_action ? this.occurrenceTime : null;
-          this.action.confirmationTimeChecked = !isNullOrUndefined(this.action.confirmationTime);
+          this.action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(this.action.confirmationTime);
           if (this.action.withPriorAuthorization && this.action.actionTypeId != this.verification_action && (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms)) {
             this.action.statusTypeId = environment.type_values.statusEnEjecucionAction;
@@ -562,19 +560,20 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
 
   ngOnChanges(changes: SimpleChanges) {
     let value: SimpleChange = changes.elements;
-    if (!isNullOrUndefined(value)) {
-      if (!isNullOrUndefined(changes['elements'].currentValue) && changes['elements'].currentValue != '') {
+    if (!this.utilities.isNullOrUndefined(value)) {
+      if (!this.utilities.isNullOrUndefined(changes['elements'].currentValue) && changes['elements'].currentValue != '') {
         this.setAgent();
         let elementsType = this.elements.find(item => item.elementId == this.action.elementId);
-        if (!isNullOrUndefined(elementsType)) {
+        if (!this.utilities.isNullOrUndefined(elementsType)) {
           this.action.elementType = elementsType.elementType;
         }
         if (this.typePanel != "typicalsFlows")
           this.validateCompanyInit();
       }
     }
-    let actionSelectect = !isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
-    this.selectedAction = !isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
+    let actionSelectect = !this.utilities.isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
+    this.selectedAction = !this.utilities.isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
+    this.defaultValueAction = this.selectedAction == 'Seleccione acción' ? '' : actionSelectect.id;
     if (changes['actions'] != undefined) {
       if (changes['actions'].currentValue && (this.activateComboAction || this.activateComboElement)) {
         this.searchActionTypeId();
@@ -591,14 +590,14 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   searchActionTypeId() {
-    if (!isNullOrUndefined(this.action.transitions)) {
+    if (!this.utilities.isNullOrUndefined(this.action.transitions)) {
       let position = this.actions.indexOf(this.action);
       let found: any = this.actions[position].transitions.findIndex(item => item.id == this.action.actionTypeId);
 
       this.action.actionTypeId = found != -1 ? this.action.actionTypeId : null;
-      if (isNullOrUndefined(this.comboboxTransitions)) { this.comboboxTransitions = this.$comboboxTransitions }
+      if (this.utilities.isNullOrUndefined(this.comboboxTransitions)) { this.comboboxTransitions = this.$comboboxTransitions }
       if (found == -1)
-        if (!isNullOrUndefined(this.comboboxTransitions)) {
+        if (!this.utilities.isNullOrUndefined(this.comboboxTransitions)) {
           this.comboboxTransitions.clean();
           this.comboboxTransitions.value = this.action.actionTypeId;
         }

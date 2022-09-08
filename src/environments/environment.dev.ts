@@ -1,15 +1,18 @@
 export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
-  base_host: 'https://xmsioapi-maneuver-core-dev.azurewebsites.net/',
-  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dev.azurewebsites.net/',
-  base_hostweb: 'http://xmsioweb-main-dev.azurewebsites.net/',
+  base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
+  base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dckr-dev.azurewebsites.net/',
+  base_hostweb: 'https://xmsioweb-root-dev.azurewebsites.net/',
+  url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/suspension-flag/',
+  sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828496D919&sr=c&sig=RYW0Hl8n7mSZdK8bhmCbum5%2FwfGDsoIUeOc8vZZxlXc%3D',
   menu_url: '/proyectos/operaciones',
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
     StatusCauses: 'Causas cambio estado',
+    causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
@@ -30,6 +33,7 @@ export const environment = {
     elementsType:'Tipo Elemento',
     statusAction: 'Estado de Acciones de Maniobra', 
     causeToHide: 'Instrucción CND',
+    ensTypes:'Tipos de ENS',
     statusCreateAction: '6e8b871a-df99-4ef3-840f-1647f23a1ac5',
     statusApprovedAction: '3b606bb9-8edd-408d-89ff-4995699241c6',
     statusCanceladoAction: '51be3d12-b830-4edd-8bec-c221afa1117c',
@@ -155,6 +159,12 @@ export const environment = {
         description: "Verificación"
       }
     ],
+    actionShot: {
+      id: "87e90e50-a912-4e3d-967d-001b3cf5f9fe",
+      typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+      value: "Disparo",
+      description: "Disparo"
+    },
     matrixTypeActions: [{
       name: 'Acciones Cambio Estado',
       shortName: 'Estado',
@@ -417,7 +427,11 @@ export const environment = {
     },
     statusAuthorizationSome: "672093d9-b0dc-44aa-80b8-7559694ede86",
     statusAuthorizationNeither: "215b6ae6-e38e-4c1b-966d-67cb3b966600",
-    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102"
+    statusAuthorizationAll: "b3cbd49b-90f8-430b-bb47-854e95ea3102",
+    relativoAgente :{
+      id:'d8494177-e770-4dc7-8ef3-9042a26a8ead',
+      value:'Relativo al agente'
+    }
   },
 
   fieldsTypeNumber: [
@@ -617,6 +631,7 @@ export const environment = {
   actionOriginPanelIdVoltageControl: '61729763-ae41-480c-8573-fd3bec3e05cc',
   actionOriginPanelIdHistorical: '87c93011-6247-4a16-862f-4f8fd4cad547',
   actionOriginPanelIdTypicals: '00df3b6d-6779-46f5-a781-e92149ed7568',
+  actionOriginPanelIdGeneration: 'e23cc7d8-89e7-48d4-6da1-08d91f0e6f83',
 
   permissions: {
     "CARGAR_IMPACTO_OPERATIVO": "CARGAR IMPACTO OPERATIVO",
@@ -742,7 +757,15 @@ export const environment = {
     "ELIMINAR_MANIOBRA_TIPICA": "ELIMINAR MANIOBRA TIPICA",
     "EVM_CREAR_EVENTO_MAESTRO": "EVM CREAR EVENTO MAESTRO",
     "USUARIO_CND": "USUARIO CND",
-    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION"
+    "MANEUVER_VALIDAR_ACCION": "MANEUVER VALIDAR ACCION",
+    "CRUD_MODAL_SUSPENSIONES": "CRUD MODAL SUSPENSIONES",
+    "EDITAR_BANDERA_DNA" : "EDITAR BANDERA DNA",
+    "EDITAR_BANDERA_DNA_NO_CND" : "EDITAR BANDERA DNA NO CND",
+    "AGREGAR_APERTURAS_CONTINUAS" : "AGREGAR APERTURAS CONTINUAS",
+    "EDITAR_MODAL_SUSPENSION" : "EDITAR MODAL SUSPENSION",
+    "VER_MODAL_SUSPENSION" : "VER MODAL SUSPENSION",
+    "VER_MODAL_SUSPENSION_AGENTE_XM" : "VER MODAL SUSPENSION AGENTE XM",
+    "EDITAR_BANDERA_NPC" : "EDITAR BANDERA NPC"
   },
   colors:{
     confirmationColor: '#440099',
@@ -770,7 +793,7 @@ export const environment = {
     inExecution: "EnEjecucion",
     inExecutionSuspended: "Ejecucion_Suspendida"
   },
-
+  riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
   subSystemField: 'Subsistema',
   recomendationMaintenceValue: "MANTENIMIENTOS",
@@ -809,11 +832,16 @@ export const environment = {
 
   flagsAuthorization: {
     preAuthorizationAll: 'Todas',
+    preAuthorizationAllInfo: 'Todas Informadas',
     preAuthorizationSome: 'Algunas',
+    preAuthorizationSomeInfo: 'Algunas Informadas',
     preAuthorizationNeither: 'Ninguna'
   },
 
   filtersAffectationsView: ["(RD)", "(SpVision)", "(TDC)"],
 
-  statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5"
+  statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
+  statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
+  statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501",
+  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7"
 };

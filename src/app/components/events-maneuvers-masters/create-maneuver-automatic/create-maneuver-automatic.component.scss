@@ -1,0 +1,43 @@
+.maneuver-late{
+    padding: 5px 1px !important;
+}
+.maneuver-validated{
+    padding: 5px 1px !important;
+}
+.maneuver-finished {
+    padding: 5px 1px !important;
+}
+.maneuver-inaction {
+    padding: 5px 1px !important;
+}
+.maneuver-approved {
+    padding: 5px 1px !important;
+  }
+.maneuver-create {
+    padding: 5px 1px !important;
+  }
+.maneuver-solicitada {
+    padding: 5px 1px !important;
+  }
+.maneuver-canceled {
+    padding: 5px 1px !important;
+}
+.pointer{
+    cursor: pointer;
+}
+
+.maneuver-inconsistency{
+  /* #e96729 */
+  color: #ffffff;
+  border: 2px solid #ff6a13;
+  background-color: #ff6a13;
+  padding: 5px 1px !important;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.manever-selected {
+    border: 2px solid #440099;
+    background-color: #440099;
+}

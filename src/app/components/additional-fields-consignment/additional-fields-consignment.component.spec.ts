@@ -29,7 +29,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ 
+      declarations: [
         AdditionalFieldsConsignmentComponent,
         ConvertDateFormatPipe,
       ],
@@ -41,7 +41,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
       ],
       providers: [
         { provide: ManeuversService, useClass: ManeuversServiceMock },
-        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
         ActionsServiceEvent,
         Utils
       ],
@@ -50,12 +50,12 @@ describe('AdditionalFieldsConsignmentComponent', () => {
         CUSTOM_ELEMENTS_SCHEMA
       ]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {
-    maneuversService =  TestBed.get(ManeuversService);
-    actionsServiceEvent =  TestBed.get(ActionsServiceEvent);
+    maneuversService = TestBed.get(ManeuversService);
+    actionsServiceEvent = TestBed.get(ActionsServiceEvent);
     fixture = TestBed.createComponent(AdditionalFieldsConsignmentComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -63,7 +63,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
 
   it('should get default filters by date and element action', () => {
     component.action = actionsMock[0];
-    let realFiters = component.calculateDefaultFilter(); 
+    let realFiters = component.calculateDefaultFilter();
     expect(realFiters).toBeDefined();
   });
 
@@ -112,19 +112,19 @@ describe('AdditionalFieldsConsignmentComponent', () => {
   });
 
   it('should show modal and test service of consignmentsByDate', () => {
-    $.fn.hide = () => {}
-    $.fn.modal = () => {}
+    $.fn.hide = () => { }
+    $.fn.modal = () => { }
     let action = JSON.parse(JSON.stringify(actionsMock[0]));
     let panel = "maneuvers";
     spyOn(component, "getConsignmentsByDates");
-    spyOn(maneuversService,'getConsignmentsByDate').and.returnValue(Promise.resolve(consignamentsMocks.loadConsignamentMock()))
+    spyOn(maneuversService, 'getConsignmentsByDate').and.returnValue(Promise.resolve(consignamentsMocks.loadConsignamentMock()))
     component.show(action, panel);
     expect(component.getConsignmentsByDates).toHaveBeenCalled();
     expect(component.action).toEqual(action);
   });
 
   it('should test catch in service of consignmentsByDate', () => {
-    spyOn(maneuversService,'getConsignmentsByDate').and.returnValue(Promise.reject({status:'Prueba', statusText:'Prueba de catch'}));
+    spyOn(maneuversService, 'getConsignmentsByDate').and.returnValue(Promise.reject({ status: 'Prueba', statusText: 'Prueba de catch' }));
     component.getConsignmentsByDates([]);
     expect(maneuversService.getConsignmentsByDate).toHaveBeenCalled();
   });
@@ -132,7 +132,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
   it('should change button search when starDate is undefined', () => {
     component.startDateFilter = undefined;
     component.endDateFilter = "16/12/2020";
-    component.valueChangeStartDate(undefined);
+    component.valueChangeStartDate(null);
     expect(component.disabledButtonSearch).toBeTruthy();
   });
 
@@ -177,7 +177,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionsMock[0]));
     spyOn(component.addConsignmentAdditionalFields, "emit");
     component.addConsignment();
-    expect(component.addConsignmentAdditionalFields.emit).toHaveBeenCalledWith({"consignment": component.dataGridConsignment, "positionAction": component.action.position});
+    expect(component.addConsignmentAdditionalFields.emit).toHaveBeenCalledWith({ "consignment": component.dataGridConsignment, "positionAction": component.action.position });
   });
 
   it('should emit consignment when panel is undefined', () => {
@@ -186,7 +186,7 @@ describe('AdditionalFieldsConsignmentComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionsMock[0]));
     spyOn(actionsServiceEvent, "aditionalFields");
     component.addConsignment();
-    expect(actionsServiceEvent.aditionalFields).toHaveBeenCalledWith({"consignment": component.dataGridConsignment, "positionAction": component.action.position});
+    expect(actionsServiceEvent.aditionalFields).toHaveBeenCalledWith({ "consignment": component.dataGridConsignment, "positionAction": component.action.position });
   });
 
   it('should clear fields', () => {
@@ -200,5 +200,20 @@ describe('AdditionalFieldsConsignmentComponent', () => {
     component.cardFiltersCollapsed = true;
     component.collapseCardFilter();
     expect(component.cardFiltersCollapsed).toBeFalsy();
+  });
+
+  it('should begin', () => {
+    let args = {
+      requestType: 'filtering',
+      currentFilteringColumn: 'current',
+      columns: [
+        {
+          operator: '',
+          field: 'typeId'
+        }
+      ]
+    }
+    component.begin(args);
+    expect(args.columns[0].operator).toEqual('startswith');
   });
 });

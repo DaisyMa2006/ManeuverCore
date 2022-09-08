@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
-import { DialogComponent, TooltipComponent } from '@syncfusion/ej2-angular-popups';
+import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { SelectionSettingsModel } from '@syncfusion/ej2-grids';
 
 @Component({

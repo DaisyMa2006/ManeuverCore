@@ -3,9 +3,7 @@ import { GridComponent } from '@syncfusion/ej2-angular-grids';
 import { FlowService } from '../../../api/services/sio/flow.service';
 import { environment } from '../../../../environments/environment';
 import Utils from '../../../utils/utils';
-import { FlowModel } from 'src/app/model/Flow.model';
 import { DatePipe } from '@angular/common';
-import { isNullOrUndefined } from 'util';
 import { Router } from '@angular/router';
 import { ConsignmentFilterModel } from '../../../model/ConsignmentFilter.model';
 import { SignalRService } from 'src/app/events/signalr.service';
@@ -102,11 +100,11 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
   }
 
   recomendationsPiModeListener(recommendations) {
-    let recommendationsError = recommendations.data.filter(r => !r.isOk && !isNullOrUndefined(r.isOk));
+    let recommendationsError = recommendations.data.filter(r => !r.isOk && !this.utilities.isNullOrUndefined(r.isOk));
     if (recommendationsError.length > 0) {
       this.flowsForDay.forEach((flow, index) => {
-        if(!isNullOrUndefined(flow.consignmentImpact)){
-          let flowWithError = !isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x=> x == flow.consignmentImpact.consignmentId));
+        if(!this.utilities.isNullOrUndefined(flow.consignmentImpact)){
+          let flowWithError = !this.utilities.isNullOrUndefined(recommendationsError.flatMap(x => x.consignmentConsecutives).find(x=> x == flow.consignmentImpact.consignmentId));
           flow.receleError = flowWithError || flow.receleError;
         }        
       }
@@ -145,9 +143,9 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
     const dateConsult = datePipe.transform((this.dateCurrent + ' ' + timeDay).toString(), 'yyyy-MM-dd HH:mm:ss');
 
     const actionsWithPreAutorization = flow.actions.length > 0 ? flow.actions.find(item => item.withPriorAuthorization == true) : undefined;
-    flow['preAutorization'] = actionsWithPreAutorization != undefined ? true : false;
+    flow['preAutorization'] = actionsWithPreAutorization != undefined;
 
-    flow['receleIsPresent'] = !isNullOrUndefined(flow.consignmentImpact) ? flow.consignmentImpact.recele : false;
+    flow['receleIsPresent'] = !this.utilities.isNullOrUndefined(flow.consignmentImpact) ? flow.consignmentImpact.recele : false;
 
     if (flow.statusTypeId == environment.approved) {
       const dateManeuverDelayed = datePipe.transform(new Date(flow.startDate).getTime() - (environment.timeManeuverSecuence * 60 * 1000), 'yyyy-MM-dd HH:mm:ss');
@@ -177,7 +175,7 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
   }
 
   redirectManeuver(flow) {
-    if (isNullOrUndefined(flow.eventId)) {
+    if (this.utilities.isNullOrUndefined(flow.eventId)) {
       this.consigmentsFilter.Consecutive = flow.consignmentId;
       this.consigmentsFilter.ScheduledStartDate = flow.startDate;
       let group = (flow.consignmentGroup != null ? flow.consignmentGroup.groupNumber : 0).toString();

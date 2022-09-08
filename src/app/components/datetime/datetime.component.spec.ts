@@ -29,15 +29,8 @@ describe('DatetimeComponent', () => {
 
   it('should test change', () => {
     spyOn(component.valueChange, 'emit');
-    component.change({});
-    expect(component.valueChange.emit).toHaveBeenCalledWith({});
-  });
-
-  it('should test focus', () => {
-    component.defaultTab = 'time';
-    component.dateValue = undefined;
-    spyOn(component, 'change');
-    component.focus({});
-    expect(component.change).toHaveBeenCalledWith(component.dateValue);
+    var newDate = new Date();
+    component.change(newDate);
+    expect(component.valueChange.emit).toHaveBeenCalled();
   });
 });

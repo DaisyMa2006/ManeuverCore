@@ -76,13 +76,17 @@ describe('ModalEditTimesComponent', () => {
     let selectedActions = actionsMock.slice();
     $.fn.modal = () => { }
     component.modalOptions.show = () => { }
+    component.instructionTimeDateTime = jasmine.createSpyObj('instructionTimeDateTime', ['setValue','ngOnInit']);
+    component.ocurrenceTimeDateTime = jasmine.createSpyObj('ocurrenceTimeDateTime', ['setValue','ngOnInit']);
+    component.confirmationTimeDateTime = jasmine.createSpyObj('confirmationTimeDateTime', ['setValue','ngOnInit']);
     component.showModal(action, selectedActions);
     expect(component.action).toEqual(action);
   });
 
   it('test change value in instruction time', () => {
-    component.ocurrenceTime = component.utils.convertDate("09/13/2021 16:35");
-    component.valueChangeInstructionTime(new Date("09/13/2021 15:35"));
+    component.instructionTime = "13/09/2021 12:35";
+    component.ocurrenceTime = "13/09/2021 16:35";
+    component.valueChangeInstructionTime("13/09/2021 15:35");
     expect(component.instructionTime).toBeLessThan(component.ocurrenceTime);
   });
 
@@ -95,12 +99,13 @@ describe('ModalEditTimesComponent', () => {
 
   it('test change value in ocurrence time', () => {
     component.action = actionsMock[0];
-    component.instructionTime = component.utils.convertDate("09/13/2021 15:35");
-    component.confirmationTime = component.utils.convertDate("09/13/2021 17:35");
+    component.instructionTime = "13/09/2021 15:35";
+    component.confirmationTime = "13/09/2021 17:35";
+    component.ocurrenceTime = "13/09/2021 16:35";
     component.instructionTimeIsDisable = () => { return true }
     component.confirmationTimeIsDisable = () => { return true }
-    component.valueChangeOcurrenceTime(new Date("09/13/2021 16:35"));
-    expect(component.ocurrenceTime).toEqual(component.utils.convertDate("09/13/2021 16:35"));
+    component.valueChangeOcurrenceTime("13/09/2021 16:35");
+    expect(component.ocurrenceTime).toEqual("13/09/2021 16:35");
   });
 
   it('should change value in occurrence time when the others times are null', () => {
@@ -108,7 +113,7 @@ describe('ModalEditTimesComponent', () => {
     component.confirmationTime = null;
     component.instructionTimeIsDisable = () => { return false }
     component.confirmationTimeIsDisable = () => { return false }
-    component.valueChangeOcurrenceTime(new Date("09/13/2021 16:35"));
+    component.valueChangeOcurrenceTime(new Date("13/09/2021 16:35"));
     expect(component.showAlert && component.showAlert3).toBeFalsy();
   });
 
@@ -121,8 +126,12 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('test change value in confirmation time', () => {
-    component.valueChangeConfirmationTime(new Date());
-    expect(component.confirmationTime).toEqual(component.utils.convertDate(new Date()));
+    component.instructionTime = "13/09/2021 15:35";
+    component.confirmationTime = "13/09/2021 16:35";
+    component.ocurrenceTime = "13/09/2021 16:35";
+
+    component.valueChangeConfirmationTime(new Date("13/09/2021 16:35"));
+    expect(component.confirmationTime).toEqual("13/09/2021 16:35");
   });
 
   it('should delete times when the occurence time is null', () => {
@@ -171,6 +180,9 @@ describe('ModalEditTimesComponent', () => {
     component.instructionTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
     component.ocurrenceTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
     component.confirmationTimeDateTime = jasmine.createSpyObj('DatetimeComponent', ['change', 'ngOnInit']);
+    component.instructionTimeDateTime.ngOnInit = () => { };
+    component.ocurrenceTimeDateTime.ngOnInit = () => { };
+    component.confirmationTimeDateTime.ngOnInit = () => { };
     component.action = actionsMock.slice()[0];
     component.action.disabledInstructionTime = false;
     component.restartOnInitDateTimeComponents();
@@ -184,7 +196,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test errorTime method when time is Confirmacion', () => {
-    component.validated = [{USUARIO_CND: false}];
+    component.validated = [{ USUARIO_CND: false }];
     component.startDateToValidate = moment().add(2, 'day');
     let date = moment().add(1, 'day');
     component.errorTime(date, 'confirmación');
@@ -192,7 +204,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test errorTime method when time is Ocurrencia', () => {
-    component.validated = [{USUARIO_CND: false}];
+    component.validated = [{ USUARIO_CND: false }];
     component.startDateToValidate = moment().add(2, 'day');
     let date = moment().add(1, 'day');
     component.errorTime(date, 'instrucción');
@@ -200,7 +212,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test errorTime method when time is Instruccion', () => {
-    component.validated = [{USUARIO_CND: false}];
+    component.validated = [{ USUARIO_CND: false }];
     component.startDateToValidate = moment().add(2, 'day');
     let date = moment().add(1, 'day');
     component.errorTime(date, 'ocurrencia');
@@ -208,7 +220,7 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('should test closeModal method', () => {
-    component.restartOnInitDateTimeComponents = () => {}
+    component.restartOnInitDateTimeComponents = () => { }
     component.closeModal();
     expect(component.showAlert).toBeFalsy();
   });

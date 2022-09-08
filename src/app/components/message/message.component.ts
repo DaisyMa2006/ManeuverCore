@@ -17,10 +17,12 @@ export class MessageComponent implements OnInit {
   @Output() dataChange = new EventEmitter<any>();
 
   constructor() {
-
+    // This is intentional
   }
 
-  ngOnInit() { }
+  ngOnInit() { 
+    // This is intentional
+  }
 
   closeAlert(): void{
     this.data.visibility = false;

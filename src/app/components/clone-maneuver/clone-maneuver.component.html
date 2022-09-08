@@ -12,17 +12,20 @@
               <div class="row m-0">
                 <div class="col-md-4">
                     <label class="titleModalClone m-0">Fechas de Clonación</label>
-                    <kendo-calendar #calendar [(value)]="dateValue" *ngIf="modalShow" [min]="min" [max]="max" (valueChange)="valueChangeDate($event)" (click)="dateClick()"></kendo-calendar>
-
-                    <div class=" mx-0 p-2 my-2 container-info sio-card-dark card" *ngIf="datesToShow.length > 0">
-                        <div class="row rowHeight" *ngFor="let dateClone of datesToShow">
-                            <div class="col-md-6">
+                    <ejs-calendar *ngIf="modalShow" #calendar 
+                        locale="es-CO" 
+                        [min]="min" 
+                        [max]="max"
+                        [(value)]="dateValue"  
+                        (change)="valueChangeDate($event)"
+                        [isMultiSelection]='true'>
+                    </ejs-calendar>
+                    <div class=" mx-0 pr-3 py-1 my-2 container-info sio-card-dark card " *ngIf="datesToShow.length > 0">
+                        <div class="row rowHeight">
+                            <div class="col-md-6" *ngFor="let dateClone of datesToShow">
                                 <div class="pl-2 pr-2 bd-highlight text-info-detalle">{{dateClone.dateLeft}}</div>
                             </div>
-                            <div class="col-md-6" *ngIf="dateClone.dateRight != undefined">
-                                <div class="pl-2 pr-2 bd-highlight text-info-detalle">{{dateClone.dateRight}}</div>
-                            </div>
-                        </div>
+                        </div>                        
                     </div>
                 </div>
                 <div class="col-md-8">

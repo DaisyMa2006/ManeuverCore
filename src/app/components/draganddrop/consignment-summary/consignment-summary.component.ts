@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ToolbarItems } from '@syncfusion/ej2-grids';
 import * as moment from 'moment';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
@@ -6,51 +6,58 @@ import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
-import { isNullOrUndefined } from 'util';
 import Utilities from 'src/app/utils/utilities';
+import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
+import { AuthenticationService } from '@auth/authentication.service';
 @Component({
   selector: 'consignment-summary',
   templateUrl: './consignment-summary.component.html',
   styleUrls: ['./consignment-summary.component.scss', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
 export class ConsignmentSummaryComponent implements OnInit {
+  @ViewChild('suspensionModal') public $suspensionModal: SuspensionModalComponent;
   dataListConsigment: any;
   @Input() validated: any;
   @Input() flow;
   @Input() dateFilter;
-  utilities = new Utilities();
+  utilities;
   cardConsignmentsCollapsed: boolean = true;
   public toolbarOptions: ToolbarItems[];
   public filterSettings: any;
   public sioAlert: any;
+  public user: any;
   constructor(private maneuversService: ManeuversService,
     private loadingScreenService: LoadingScreenService,
-    private readonly sioAlertService: SioAlertService,) {
+    private readonly sioAlertService: SioAlertService,
+    private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
+    this.utilities = new Utilities();
   }
 
   ngOnInit() {
     this.filterSettings = { type: 'Excel' };
     this.toolbarOptions = ['ColumnChooser'];
+    this.user = this.auth.user();
   }
   /**
    * valida la fecha menor y fecha mayor de las afectaciones
    * @param consigmentList lista de consignaciones
    */
   consigmentDatesForAffectation(consigmentList) {
+    let utilities = this.utilities;
     let dataList = consigmentList.map(consingment => {
       if (consingment.affectations.length > 1) {
         consingment.dateMin = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
-          let valueOne = isNullOrUndefined(affectationOne.scheduledStartDate) ? moment(affectationOne) : moment(affectationOne.scheduledStartDate);
-          let valueTwo = isNullOrUndefined(affectationTwo.scheduledStartDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledStartDate);
-          return valueOne <= valueTwo ? isNullOrUndefined(affectationOne.scheduledStartDate) ? affectationOne : affectationOne.scheduledStartDate :
-            isNullOrUndefined(affectationTwo.scheduledStartDate) ? affectationTwo : affectationTwo.scheduledStartDate;
+          let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? moment(affectationOne) : moment(affectationOne.scheduledStartDate);
+          let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledStartDate);
+          return valueOne <= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? affectationOne : affectationOne.scheduledStartDate :
+          utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? affectationTwo : affectationTwo.scheduledStartDate;
         });
         consingment.dateMax = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
-          let valueOne = isNullOrUndefined(affectationOne.scheduledEndDate) ? moment(affectationOne) : moment(affectationOne.scheduledEndDate);
-          let valueTwo = isNullOrUndefined(affectationTwo.scheduledEndDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledEndDate);
-          return valueOne >= valueTwo ? isNullOrUndefined(affectationOne.scheduledEndDate) ? affectationOne : affectationOne.scheduledEndDate :
-            isNullOrUndefined(affectationTwo.scheduledEndDate) ? affectationTwo : affectationTwo.scheduledEndDate;
+          let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? moment(affectationOne) : moment(affectationOne.scheduledEndDate);
+          let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledEndDate);
+          return valueOne >= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? affectationOne : affectationOne.scheduledEndDate :
+          utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? affectationTwo : affectationTwo.scheduledEndDate;
         });
       } else {
         if (consingment.affectations.length == 1) {
@@ -74,7 +81,7 @@ export class ConsignmentSummaryComponent implements OnInit {
     updatedData.date = updatedData.date = moment(this.dateFilter).format('YYYY-MM-DD');
     switch (option) {
       case 1:
-        if (isNullOrUndefined(dataGridSelect.consignmentImpact.dna))
+        if (this.utilities.isNullOrUndefined(dataGridSelect.consignmentImpact.dna))
           updatedData.dna = true;
         else
           if (dataGridSelect.consignmentImpact.dna)
@@ -111,6 +118,10 @@ export class ConsignmentSummaryComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Se ha producido un error al actualizar la consignación " + updatedData.consignmentId));
         this.loadingScreenService.stopLoading();
       });
+  }
+
+  updateSuspension(dataGridSelect, date){
+    this.$suspensionModal.showModal(this.dataListConsigment, dataGridSelect, date);
   }
 
   /**

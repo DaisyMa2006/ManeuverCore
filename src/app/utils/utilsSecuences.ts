@@ -1,4 +1,3 @@
-import { flow } from 'lodash';
 import * as moment from 'moment'
 import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
@@ -92,10 +91,14 @@ export default class UtilsSecuences {
   maneuverSecuence(data: any) {
     this.flowStatusList = [];
     const min = environment.timeManeuverSecuence * 60 * 1000;
+    const minDelayed = environment.delayed * 60 * 1000;
     const timeServer = moment().format('YYYY/MM/DD HH:mm:ss');
     const timeDay = timeServer.substring(11, 19);
     let dateCurrent = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
     const dateConsult = moment((dateCurrent + ' ' + timeDay).toString()).format('YYYY/MM/DD HH:mm:ss');
+    const canceledStates = ["Cancelada","Reprogramada","Ejecucion_Suspendida"];
+    let inconsistencyGroups = this.setInconsistencyGroups(data,canceledStates);
+
     data.forEach(flowmaneuver => {
       flowmaneuver.param = '';
       flowmaneuver.receleError = false;
@@ -107,15 +110,21 @@ export default class UtilsSecuences {
             flowmaneuver.flowStatusField = secuenceManeuver.flowStatusName;
           }         
           const dateProgIni = moment((new Date(secuenceManeuver.startDate).getTime() - (min))).format('YYYY/MM/DD HH:mm:ss');
-          if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
+          const dateProgFin = moment((new Date(secuenceManeuver.endDate).getTime() - (minDelayed))).format('YYYY/MM/DD HH:mm:ss');
+          if(!isNullOrUndefined((canceledStates.find(statusName => statusName == flowmaneuver.actualStatus.value) ) ||
+           (inconsistencyGroups.find(group=>group.flowConsignmentGroup.groupNumber == flowmaneuver.flowConsignmentGroup.groupNumber)))
+          && (secuenceManeuver.flowStatusName !='Finalizada' && secuenceManeuver.flowStatusName !='Cancelada' && secuenceManeuver.flowStatusName !='Validada')) {
+            secuenceManeuver['classColor'] = 'maneuver-inconsistency';
+          }else if ((secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) 
+                || (secuenceManeuver.flowStatusId === environment.inaction && (dateConsult >= dateProgFin))) {
             secuenceManeuver['classColor'] = 'maneuver-late';
-          } else {
+          }else {
             secuenceManeuver['classColor'] = secuenceManeuver.flowStatusName === 'Creada' ? 'maneuver-create' :
               secuenceManeuver.flowStatusName === 'Aprobada' ? 'maneuver-approved' :
                 secuenceManeuver.flowStatusName === 'Solicitada' ? 'maneuver-solicitada' :
                   secuenceManeuver.flowStatusName === 'En Ejecución' ? 'maneuver-inaction' :
-                    secuenceManeuver.flowStatusName === 'Cancelada' ? 'maneuver-canceled' :
-                      secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' : 'maneuver-validated';
+                    secuenceManeuver.flowStatusName === 'Finalizada' ? 'maneuver-finished' :
+                      secuenceManeuver.flowStatusName === 'Cancelada' ? 'maneuver-canceled': 'maneuver-validated';
           }
         });
       } else {
@@ -124,7 +133,19 @@ export default class UtilsSecuences {
       }
       this.listSecuences(data);
     });
+
   }
+
+  setInconsistencyGroups(consigments,canceledStates){
+    const inconsistencyConsigments = consigments.filter(itemconsigment=> canceledStates.some(statusName => statusName == itemconsigment.actualStatus.value));
+    let inconsistencyGroups = [];
+    if(inconsistencyConsigments.length > 0)
+    {
+      inconsistencyGroups = inconsistencyConsigments.filter(group => group.flowConsignmentGroup.groupNumber != 0);
+    }
+    return inconsistencyGroups;
+  }
+
 
   /*Calcula bandera para la columna pre autorizacion de las consignaciones*/
   calculateFlagPreAuthorization(data) {
@@ -134,9 +155,9 @@ export default class UtilsSecuences {
         let preAuthorizationAll = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.statusAuthorizationAll);
         let preAuthorizationSome = consignment.flows.filter(itemFlow => itemFlow.statusAuthorizationId == environment.type_values.statusAuthorizationSome);
         if(preAuthorizationAll.length == consignment.flows.length) {
-          consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationAll;
+          consignment.flagAuthorization = consignment.consignmentImpact.preAuthorization ? environment.flagsAuthorization.preAuthorizationAllInfo : environment.flagsAuthorization.preAuthorizationAll;
         }else if(preAuthorizationSome.length > 0 || preAuthorizationAll.length > 0) {
-          consignment.flagAuthorization = environment.flagsAuthorization.preAuthorizationSome;
+          consignment.flagAuthorization = consignment.consignmentImpact.preAuthorization ? environment.flagsAuthorization.preAuthorizationSomeInfo : environment.flagsAuthorization.preAuthorizationSome;
         }
       }
     });
@@ -220,6 +241,7 @@ export default class UtilsSecuences {
     dataGrid[index].consignmentImpact.hasSuspencion = data.consignmentImpact.suspencion;
     dataGrid[index].consignmentImpact.suspencion = data.consignmentImpact.suspencion;
     dataGrid[index].consignmentImpact.dna = data.consignmentImpact.dna;
+    dataGrid[index].consignmentImpact.preAuthorization = data.consignmentImpact.preAuthorization;
     //Agrega nuevas maniobras en tiempo real
     if (dataGrid[index].flows.length < data.flows.length) {
       let flowsNew = Math.max(dataGrid[index].flows.length, data.flows.length);
