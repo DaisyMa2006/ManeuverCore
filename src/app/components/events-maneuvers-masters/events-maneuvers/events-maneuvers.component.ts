@@ -806,9 +806,20 @@ export class EventsManeuversComponent implements OnInit {
     this.maxDateFilter = event;
   }
 
+  validateMethodGet(){
+    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+      this.getEventsFilterForDateRange();
+    }
+    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+      this.searchEventsByElement(this.dateStart,this.dateEnd,this.searchEventByElements);
+    }
+    if ((this.utilities.isNullOrUndefined(this.dateStart) || this.utilities.isNullOrUndefined(this.dateEnd)) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+      this.searchEventsByElement(null,null,this.searchEventByElements);
+    }
+  }
+
   //filtra por fecha
   getEventsFilterForDateRange() {
-    if (this.dateStart != null && this.dateEnd != null) {
       this.loadingScreenService.startLoading();
       this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd HH:mm'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd HH:mm'))
         .then((data) => {
@@ -822,7 +833,6 @@ export class EventsManeuversComponent implements OnInit {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
           this.loadingScreenService.stopLoading();
         });
-    }
   }
 
   /* istanbul ignore next */
@@ -1440,12 +1450,12 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Busqueda en DB de eventos con realación al elemento
    */
-  searchEventsByElement(){
+  searchEventsByElement(dateStart,dateEnd,searchEventByElements){
     this.loadingScreenService.startLoading();
     let filters = {
-      startDate: isUndefined(this.dateStart) ? null : moment(this.dateStart).format('YYYY-MM-DDTHH:mm:ss'),
-      endDate: isUndefined(this.dateEnd) ? null : moment(this.dateEnd).format('YYYY-MM-DDTHH:mm:ss'),
-      element: this.searchEventByElements,
+      startDate: isUndefined(dateStart) ? null : moment(this.dateStart).format('YYYY-MM-DDTHH:mm:ss'),
+      endDate: isUndefined(dateEnd) ? null : moment(this.dateEnd).format('YYYY-MM-DDTHH:mm:ss'),
+      element: searchEventByElements,
       numberResults: 30
     }
     this.eventManerversControllerService.getEventsByFilters(filters).subscribe(resp =>{
