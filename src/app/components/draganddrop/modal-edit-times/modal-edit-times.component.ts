@@ -118,11 +118,12 @@ export class ModalEditTimesComponent implements OnInit {
       } else {
         this.showAlert = false;
       }
-      if (this.whithConfirmationTime) {
+      if (this.whithConfirmationTime && !this.utilities.isNullOrUndefined(this.confirmationTime)) {
         newValueComponent <= confirmationTimeConverted ? this.showAlert3 = false : this.showAlert2 = true;
       } else {
         this.showAlert3 = false;
       }
+      
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
 
     } else if (this.action.statusTypeId != environment.type_values.statusValidatedAction) {
@@ -175,11 +176,11 @@ export class ModalEditTimesComponent implements OnInit {
         this.loadingScreenService.startLoading();
         this.selectedActions.push(JSON.parse(JSON.stringify(this.action)));
         this.selectedActions.forEach((actionSave, i) => {
-          actionSave.instructionTime = moment(this.action.instructionTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm');
+          actionSave.instructionTime = !this.utilities.isNullOrUndefined(this.action.instructionTime) ? moment(this.action.instructionTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm') : null;
           actionSave.instructionTimeChecked = this.action.instructionTimeChecked;
-          actionSave.occurrenceTime = moment(this.action.occurrenceTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm');
+          actionSave.occurrenceTime = !this.utilities.isNullOrUndefined(this.action.occurrenceTime) ? moment(this.action.occurrenceTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm') : null;
           actionSave.occurrenceTimeChecked = this.action.occurrenceTimeChecked;
-          actionSave.confirmationTime = moment(this.action.confirmationTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm');
+          actionSave.confirmationTime = !this.utilities.isNullOrUndefined(this.action.confirmationTime) ? moment(this.action.confirmationTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm') : null;
           actionSave.confirmationTimeChecked = this.action.confirmationTimeChecked;
           actionSave.statusTypeId = this.action.statusTypeId;
           this.actionService.updateFields(actionSave, actionSave.id, this.validated.USUARIO_CND)
