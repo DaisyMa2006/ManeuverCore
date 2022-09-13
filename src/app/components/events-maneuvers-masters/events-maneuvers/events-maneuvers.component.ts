@@ -567,13 +567,19 @@ export class EventsManeuversComponent implements OnInit {
     if(!this.utilities.isNullOrUndefined(this.elementEventClone)){
       this.event = {...this.elementEventClone};
       this.event.id = Guid.create().toString();
+      this.event.consecutive = null;
       this.event.date = moment().format("MM/DD/YYYY HH:mm") 
+      this.event.statusType = null; 
       this.event.statusTypeId ="47c1e6db-6432-4f07-a415-933094b8fb25"; 
       this.event.isNew = true;
       this.actionsInEventClone = [...this.event.actionsTemporary];
+      this.event.eventType = null;
+      this.event.flowIds = [];
+      this.event.flows = [];
       this.event.actionsTemporary = [];
       this.loadingScreenService.startLoading();
-        this.eventManerversControllerService.createEvent(this.event).then(() => {
+        this.eventManerversControllerService.createEvent(this.event).then((data) => {
+          setTimeout(() => {
             if(this.actionsInEventClone.length > 0){
               this.countActons = 0;
               this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
@@ -582,6 +588,7 @@ export class EventsManeuversComponent implements OnInit {
               this.openWindowActionsInEdit(this.event);
               this.loadingScreenService.stopLoading();
             }
+          }, 500);
         })
         .catch(errorEvent => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
