@@ -203,10 +203,7 @@ eventData: any [] = [];
       this.actionsTemporary = [];
       actionsDetailsByEvent.forEach(action => {
         let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
-        console.log('actionsDetailsByEvent', actionsDetailsByEvent);
-        console.log('dataForPush', dataForPush);
         if (!isNullOrUndefined(dataForPush)) {
-          debugger
           dataForPush[0].modeEdition = dataForPush[1].modeEdition = this.actionClone == 'true' ? true : false;
           if (this.actionsTemporary.length == 0)
             this.actionsTemporary.push(dataForPush);
