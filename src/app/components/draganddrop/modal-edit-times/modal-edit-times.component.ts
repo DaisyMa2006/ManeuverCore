@@ -82,18 +82,15 @@ export class ModalEditTimesComponent implements OnInit {
   }
 
   valueChangeInstructionTime(event: any) {
-    
     var newValueComponent = null; 
     if (!this.utilities.isNullOrUndefined(event)) {
       newValueComponent = event; 
+      this.instructionTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
       if (newValueComponent != null) {
         this.showAlert = false;
         if (!this.utilities.isNullOrUndefined(this.ocurrenceTime)) {
           var ocurrenceTimeConverted = moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();
-          newValueComponent >= ocurrenceTimeConverted ? this.showAlert1 = false : this.showAlert = true;
-          if (!this.showAlert) {
-            this.instructionTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
-          }
+          ocurrenceTimeConverted >= newValueComponent ? this.showAlert1 = false : this.showAlert = true;
         }
         this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
       }
@@ -109,6 +106,7 @@ export class ModalEditTimesComponent implements OnInit {
     var newValueComponent = null; 
     if (!this.utilities.isNullOrUndefined(event)) {
       newValueComponent = event;
+      this.ocurrenceTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
       var instructionTimeConverted = moment(this.instructionTime, 'DD/MM/YYYY HH:mm').toDate();
       var confirmationTimeConverted = moment(this.confirmationTime, 'DD/MM/YYYY HH:mm').toDate();
       this.showAlert1 = false;
@@ -125,10 +123,6 @@ export class ModalEditTimesComponent implements OnInit {
       } else {
         this.showAlert3 = false;
       }
-
-      if (!this.showAlert1 && !this.showAlert2) {
-        this.ocurrenceTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
-      }
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
 
     } else if (this.action.statusTypeId != environment.type_values.statusValidatedAction) {
@@ -144,6 +138,7 @@ export class ModalEditTimesComponent implements OnInit {
     var newValueComponent = null; 
     if (!this.utilities.isNullOrUndefined(event)) {
       newValueComponent = event;
+      this.confirmationTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
 
       this.ocurrenceTime = this.utilities.isNullOrUndefined(this.ocurrenceTime) ? this.confirmationTime : this.ocurrenceTime;
       this.instructionTime = this.utilities.isNullOrUndefined(this.instructionTime) ? this.confirmationTime : this.instructionTime;
@@ -155,11 +150,6 @@ export class ModalEditTimesComponent implements OnInit {
         newValueComponent >= ocurrenceTimeConverted ? this.showAlert2 = false : this.showAlert3 = true;
         this.showAlert = ocurrenceTimeConverted < instructionTimeConverted;
       }
-
-      if (!this.showAlert3) {
-        this.confirmationTime = moment(newValueComponent).format('DD/MM/YYYY HH:mm');
-      }
-
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
     } else if (this.action.statusTypeId != environment.type_values.statusValidatedAction) {
       this.clearTimeConfirmation();
@@ -183,13 +173,13 @@ export class ModalEditTimesComponent implements OnInit {
 
       if (this.compareActionTimeChanges(this.clonedAction)) {
         this.loadingScreenService.startLoading();
-        this.selectedActions.push(this.action);
+        this.selectedActions.push(JSON.parse(JSON.stringify(this.action)));
         this.selectedActions.forEach((actionSave, i) => {
-          actionSave.instructionTime = this.action.instructionTime;
+          actionSave.instructionTime = moment(this.action.instructionTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm');
           actionSave.instructionTimeChecked = this.action.instructionTimeChecked;
-          actionSave.occurrenceTime = this.action.occurrenceTime;
+          actionSave.occurrenceTime = moment(this.action.occurrenceTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm');
           actionSave.occurrenceTimeChecked = this.action.occurrenceTimeChecked;
-          actionSave.confirmationTime = this.action.confirmationTime;
+          actionSave.confirmationTime = moment(this.action.confirmationTime, 'DD/MM/YYYY HH:mm').format('MM/DD/YYYY HH:mm');
           actionSave.confirmationTimeChecked = this.action.confirmationTimeChecked;
           actionSave.statusTypeId = this.action.statusTypeId;
           this.actionService.updateFields(actionSave, actionSave.id, this.validated.USUARIO_CND)
