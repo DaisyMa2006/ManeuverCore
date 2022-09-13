@@ -211,7 +211,9 @@ describe('WindowNewEvent', () => {
 
   it('loadObjectActionsTemporary', () => {
     component.actionsTemporary = [];
-    component.loadObjectActionsTemporary(eventActionTemporaryMock[0]);
+    let dataActionsTemporaryTest = eventActionTemporaryMock[0];
+    dataActionsTemporaryTest.actionsTemporary = [...dataActionsTemporaryTest.actionsTemporary[0][0]]
+    component.loadObjectActionsTemporary(dataActionsTemporaryTest);
     expect(component.actionsTemporary.length).toBeGreaterThan(0);
   });
 
@@ -404,6 +406,16 @@ describe('WindowNewEvent', () => {
     const date = moment().toDate();
     component.onChangeAvailable(date, actionsTemporaryValidated.slice());
     expect(actionsTemporaryValidated.slice()[0].available).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+  it('onChangeUnavailable', () => {
+    const date = moment().toDate();
+    component.onChangeUnavailable(date, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].unavailable).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+  it('onChangeOperative', () => {
+    const date = moment().toDate();
+    component.onChangeOperative(date, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].operative).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();

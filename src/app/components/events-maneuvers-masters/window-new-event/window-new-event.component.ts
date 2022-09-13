@@ -99,6 +99,7 @@ eventData: any [] = [];
   countActons: number;
   editActionsAll: boolean = true;
   typeEventCheckOne: boolean = true;
+  actionClone: string;
 
   constructor(private loadingScreenService: LoadingScreenService,
               private signalRService: SignalRService,
@@ -110,6 +111,7 @@ eventData: any [] = [];
               private eventManerversControllerService: EventsService,
               private actionsTemporaryService: ActionsTemporaryService) {
                 this.eventUrlId = this.route.snapshot.paramMap.get("id")
+                this.actionClone = this.route.snapshot.paramMap.get("action");
                 this.sioAlert = new sioAlertMessage(sioAlertService);
               }
 
@@ -125,7 +127,7 @@ eventData: any [] = [];
   loadEventForDB() {
     this.eventManerversControllerService.getEventById(this.eventUrlId).then((data) => {
       if(!isNullOrUndefined(data)){
-        this.editActionsAll = false;
+        this.editActionsAll = this.actionClone == 'true' ? true : false;
         if(!isNullOrUndefined(data.element)){this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,data.element];}
         this.definedValuesForDefault(data.id,moment(data.date).format('MM/DD/YYYY HH:mm'),data.statusTypeId,data.eventTypeId,data.dna,data.description,data.element,false);
         this.loadObjectActionsTemporary(data);
@@ -202,6 +204,7 @@ eventData: any [] = [];
       actionsDetailsByEvent.forEach(action => {
         let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
         if (!isNullOrUndefined(dataForPush)) {
+          dataForPush[0].modeEdition = dataForPush[1].modeEdition = this.actionClone == 'true' ? true : false;
           if (this.actionsTemporary.length == 0)
             this.actionsTemporary.push(dataForPush);
           else {

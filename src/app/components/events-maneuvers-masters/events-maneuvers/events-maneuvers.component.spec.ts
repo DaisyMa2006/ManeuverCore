@@ -915,4 +915,87 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.entryMode({mode: false});
     expect(component).toBeTruthy();
   });
+
+  it('cloneEventWithActions', () => {
+    component.selectedEvents = [...eventMock.slice()];
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve());
+    spyOn(component, 'clickedSave');
+    component.cloneEventWithActions();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('cloneEventWithActions Error', () => {
+    component.selectedEvents = [...eventMock.slice()];
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({ status: 400 }));
+    spyOn(component, 'clickedSave');
+    component.cloneEventWithActions();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('setActionsForDefault', () => {
+    component.selectedEvents = [...eventMock.slice()];
+    component.event = component.selectedEvents[0];
+    component.user = {name: 'SIO_PRUEBAS'};
+    let dataReturn = component.setActionsForDefault(component.selectedEvents[0].actionsTemporary);
+    expect(dataReturn.length).toBeGreaterThan(0);
+  });
+
+  it('inputChangeElementEvent', () => {
+    component.inputChangeElementEvent({value: 'Alferez'});
+    expect(component.searchEventByElements).toBeDefined();
+  });
+
+  it('inputChangeElementEvent null', () => {
+    component.inputChangeElementEvent({value: ''});
+    expect(component.searchEventByElements).not.toBeDefined();
+  });
+
+  it('searchEventsByElement', () => {
+    spyOn(eventsService, 'getEventsByFilters').and.returnValue(of(eventActionTemporaryMock.slice()));
+    component.searchEventsByElement('Alferez');
+    expect(eventsService.getEventsByFilters).toHaveBeenCalled();
+  });
+
+  it('validateMethodGet dateStart and dateEnd', () => {
+    component.dateStart = component.dateEnd = moment().toDate();
+    component.searchEventByElements = null;
+    spyOn(component, 'getEventsFilterForDateRange');
+    component.validateMethodGet();
+    expect(component.getEventsFilterForDateRange).toHaveBeenCalled();
+  });
+
+  it('validateMethodGet searchEventByElements,dateStart and dateEnd', () => {
+    component.dateStart = component.dateEnd = moment().toDate();
+    component.searchEventByElements = 'Alferez';
+    spyOn(component, 'getEventsFilterForDateRange');
+    component.validateMethodGet();
+    expect(component.getEventsFilterForDateRange).toHaveBeenCalled();
+  });
+
+  it('validateMethodGet searchEventByElements', () => {
+    component.dateStart = component.dateEnd = null;
+    component.searchEventByElements = 'Alferez';
+    spyOn(component, 'searchEventsByElement');
+    component.validateMethodGet();
+    expect(component.searchEventsByElement).toHaveBeenCalled();
+  });
+
+  it('hideOptionsInGRid Delete', () => {
+    component.selectedEvents = [...eventActionTemporaryMock.slice()];
+    component.hideOptionsInGRid();
+    expect(component.toolbar.length).toEqual(2);
+  });
+
+  it('hideOptionsInGRid Add', () => {
+    component.selectedEvents = [];
+    component.hideOptionsInGRid();
+    expect(component.toolbar.length).toEqual(1);
+  });
+
+  it('clearFilters', () => {
+    component.clearFilters();
+    expect(component.dateStart).toEqual(null);
+  });
+
+
 })

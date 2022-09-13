@@ -228,10 +228,7 @@ export class EventsManeuversComponent implements OnInit {
     this.loadDetailedCauses();
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
-    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                    { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
-                    { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
-                    { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }];
+    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }];
 
     try {
       this.causeType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeType);
@@ -495,10 +492,10 @@ export class EventsManeuversComponent implements OnInit {
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        window.open('eventos/evento-no-programado/'+ Guid.create().toString());
+        window.open('eventos/evento-no-programado/'+'false/'+ Guid.create().toString());
         break;
       case 'btnCloneEvents':
-        this.cloneEventWithActions(this.elementEventClone);
+        this.cloneEventWithActions();
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
@@ -565,25 +562,34 @@ export class EventsManeuversComponent implements OnInit {
    * Clonación de evento y acciones temporales
    * @param elementEventClone 
    */
-  cloneEventWithActions(elementEventClone: any) {
+  cloneEventWithActions() {
+    this.elementEventClone = this.selectedEvents[0];
     if(!this.utilities.isNullOrUndefined(this.elementEventClone)){
-      this.event = {...elementEventClone};
+      this.event = {...this.elementEventClone};
       this.event.id = Guid.create().toString();
+      this.event.consecutive = null;
       this.event.date = moment().format("MM/DD/YYYY HH:mm") 
+      this.event.statusType = null; 
       this.event.statusTypeId ="47c1e6db-6432-4f07-a415-933094b8fb25"; 
       this.event.isNew = true;
       this.actionsInEventClone = [...this.event.actionsTemporary];
+      this.event.eventType = null;
+      this.event.flowIds = [];
+      this.event.flows = [];
       this.event.actionsTemporary = [];
       this.loadingScreenService.startLoading();
-        this.eventManerversControllerService.createEvent(this.event).then(() => {
+        this.eventManerversControllerService.createEvent(this.event).then((data) => {
+          setTimeout(() => {
             if(this.actionsInEventClone.length > 0){
               this.countActons = 0;
               this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
               this.clickedSave(this.event.actionsTemporary[this.countActons], true);
+              this.clearFilters();
             }else{
-              this.openWindowActionsInEdit(this.event);
+              this.openWindowActionsInEdit(this.event, false);
               this.loadingScreenService.stopLoading();
             }
+          }, 500);
         })
         .catch(errorEvent => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
@@ -629,6 +635,7 @@ export class EventsManeuversComponent implements OnInit {
     action.dna = actionClone.dna;
     action.order = index;
     action.isNew = true;
+    action.userEditing = this.user.name;
     return action;
   }
   /**
@@ -649,8 +656,8 @@ export class EventsManeuversComponent implements OnInit {
    * Redirecciona a nueva ventana evento no programado
    * @param data 
    */
-  openWindowActionsInEdit(data){
-    window.open('eventos/evento-no-programado/'+ data.id);
+  openWindowActionsInEdit(data, action){
+    window.open('eventos/evento-no-programado/'+ action +'/'+ data.id);
   }
 
   messageSio() {
@@ -736,8 +743,26 @@ export class EventsManeuversComponent implements OnInit {
     if (this.selectedEvents.length == 1) {
       this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
     }
+    this.hideOptionsInGRid();
     this.validateRowSelection(this.selectedEvents);
   }
+
+  hideOptionsInGRid() {
+    if(this.selectedEvents.length == 1){
+      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
+                          { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
+                          { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
+                          { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }]];
+      return
+    }
+    if(this.selectedEvents.length == 0){
+      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }]];
+      return
+    }
+    this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
+                        { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }]];
+  }
+
   /**
    * metodo del grid. obtiene los registros seleccionados del grid
    * @param args:
@@ -747,6 +772,7 @@ export class EventsManeuversComponent implements OnInit {
     if (this.selectedEvents.length == 1) {
       this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
     }
+    this.hideOptionsInGRid();
     this.validateRowSelection(this.selectedEvents);
   }
   /**
@@ -806,12 +832,26 @@ export class EventsManeuversComponent implements OnInit {
     this.maxDateFilter = event;
   }
 
+  validateMethodGet(){
+    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+      this.getEventsFilterForDateRange();
+    }
+    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+      this.getEventsFilterForDateRange();
+    }
+    if ((this.utilities.isNullOrUndefined(this.dateStart) || this.utilities.isNullOrUndefined(this.dateEnd)) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+      this.searchEventsByElement(this.searchEventByElements);
+    }
+  }
+
   //filtra por fecha
   getEventsFilterForDateRange() {
-    if (this.dateStart != null && this.dateEnd != null) {
       this.loadingScreenService.startLoading();
       this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd HH:mm'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd HH:mm'))
         .then((data) => {
+          if(!this.utilities.isNullOrUndefined(this.searchEventByElements)){
+            data = [...this.filterEventsForElementField(data)];
+          }
           this.elementObject(data);
           data = this.utilsSecuences.listSecuences(data);
           this.maneuverSecuence(data);
@@ -822,7 +862,13 @@ export class EventsManeuversComponent implements OnInit {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
           this.loadingScreenService.stopLoading();
         });
-    }
+  }
+  filterEventsForElementField(data: any) {
+    const arraySearchStrings = this.searchEventByElements.split('%');
+    arraySearchStrings.forEach(stringSearch => {
+      data = [...data.filter(ev => ev.elementName.includes(stringSearch))];
+    });
+    return data;
   }
 
   /* istanbul ignore next */
@@ -1097,7 +1143,7 @@ export class EventsManeuversComponent implements OnInit {
             this.countActons++;
             if(this.countActons == this.actionsInEventClone.length){
               this.loadingScreenService.stopLoading();
-              this.openWindowActionsInEdit(this.event);
+              this.openWindowActionsInEdit(this.event,true);
             }else{
               if(this.countActons < this.actionsInEventClone.length){
                 this.clickedSave(this.event.actionsTemporary[this.countActons], true);
@@ -1432,7 +1478,7 @@ export class EventsManeuversComponent implements OnInit {
    */
   inputChangeElementEvent(event) {
     if (this.utilities.isNullOrUndefined(event.value) || event.value == '') {
-      this.searchEventByElements = event.value;
+      this.searchEventByElements = undefined;
       return;
     }
     this.searchEventByElements = event.value.toUpperCase();
@@ -1440,18 +1486,16 @@ export class EventsManeuversComponent implements OnInit {
   /**
    * Busqueda en DB de eventos con realación al elemento
    */
-  searchEventsByElement(){
+  searchEventsByElement(searchEventByElements){
     this.loadingScreenService.startLoading();
     let filters = {
-      startDate: isUndefined(this.dateStart) ? null : moment(this.dateStart).format('YYYY-MM-DDTHH:mm:ss'),
-      endDate: isUndefined(this.dateEnd) ? null : moment(this.dateEnd).format('YYYY-MM-DDTHH:mm:ss'),
-      element: this.searchEventByElements,
+      element: searchEventByElements,
       numberResults: 30
     }
-    this.eventManerversControllerService.getEventsByFilters(filters).subscribe(resp =>{
-      this.listEventsClone = [...this.loadObjectActionsTemporary(resp)];
-      this.$listEvents.clean();
-      this.elementEventClone = null;
+    this.eventManerversControllerService.getEventsByFilters(filters).subscribe(data =>{
+      this.elementObject(data);
+      this.eventsData = [...this.loadObjectActionsTemporary(data)];
+      this.maneuverSecuence(this.eventsData);
       this.loadingScreenService.stopLoading();
     },
     errorListEvent=>{
@@ -1459,11 +1503,11 @@ export class EventsManeuversComponent implements OnInit {
       this.loadingScreenService.stopLoading();
     })
   }
-  /**
-   * Selección de eventos segun elemento seleccionado
-   * @param event 
-   */
-  onChangeSelectEvent(event){
-    this.elementEventClone = event.itemData;
+
+  clearFilters(){
+    this.dateStart = null;
+    this.dateEnd = null;
+    this.searchEventByElements = null;
   }
+
 }
