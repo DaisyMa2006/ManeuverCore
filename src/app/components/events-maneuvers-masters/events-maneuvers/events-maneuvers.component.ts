@@ -492,7 +492,7 @@ export class EventsManeuversComponent implements OnInit {
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        window.open('eventos/evento-no-programado/'+ Guid.create().toString());
+        window.open('eventos/evento-no-programado/'+'false/'+ Guid.create().toString());
         break;
       case 'btnCloneEvents':
         this.cloneEventWithActions();
@@ -584,8 +584,9 @@ export class EventsManeuversComponent implements OnInit {
               this.countActons = 0;
               this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
               this.clickedSave(this.event.actionsTemporary[this.countActons], true);
+              this.clearFilters();
             }else{
-              this.openWindowActionsInEdit(this.event);
+              this.openWindowActionsInEdit(this.event, false);
               this.loadingScreenService.stopLoading();
             }
           }, 500);
@@ -634,6 +635,7 @@ export class EventsManeuversComponent implements OnInit {
     action.dna = actionClone.dna;
     action.order = index;
     action.isNew = true;
+    action.userEditing = this.user.name;
     return action;
   }
   /**
@@ -654,8 +656,8 @@ export class EventsManeuversComponent implements OnInit {
    * Redirecciona a nueva ventana evento no programado
    * @param data 
    */
-  openWindowActionsInEdit(data){
-    window.open('eventos/evento-no-programado/'+ data.id);
+  openWindowActionsInEdit(data, action){
+    window.open('eventos/evento-no-programado/'+ action +'/'+ data.id);
   }
 
   messageSio() {
@@ -1141,7 +1143,7 @@ export class EventsManeuversComponent implements OnInit {
             this.countActons++;
             if(this.countActons == this.actionsInEventClone.length){
               this.loadingScreenService.stopLoading();
-              this.openWindowActionsInEdit(this.event);
+              this.openWindowActionsInEdit(this.event,true);
             }else{
               if(this.countActons < this.actionsInEventClone.length){
                 this.clickedSave(this.event.actionsTemporary[this.countActons], true);

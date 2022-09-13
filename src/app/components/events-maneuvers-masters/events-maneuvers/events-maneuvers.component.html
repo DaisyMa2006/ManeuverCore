@@ -258,7 +258,7 @@
                     <e-column field='elementId' headerText='Elemento Id' [visible]="false"></e-column>
                     <e-column width='40'>
                         <ng-template #template let-data>
-                            <em class='sio-icon ico-visualizar color-purple pointer' (click)="openWindowActionsInEdit(data)"></em>
+                            <em class='sio-icon ico-visualizar color-purple pointer' (click)="openWindowActionsInEdit(data, false)"></em>
                         </ng-template>
                     </e-column>
                     <e-column field='date' headerText='Fecha/hora' width='110' editType='datepickeredit'>
