@@ -192,7 +192,8 @@ export const eventMock: Array<any> = [
       "element": null
    }
 ]
-export const eventActionTemporaryMock: Array<any> = [
+export const eventActionTemporaryMock: Array<any> = 
+[
    {
      "id": "3ac96924-30f0-4b46-688b-08d994a3dc27",
      "eventTypeId": "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e",
@@ -390,6 +391,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeChangeAvailability": null,
            "newAvailability": null,
            "elementCausingId": null,
+           "modeEdition": false,
            "causeSuspendedExecutionId": null,
            "causeSuspendedExecution": null,
            "fileDocumentNumber": null,
@@ -461,6 +463,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeStatusId": null,
            "causeStatus": null,
            "consignmentId": null,
+           "modeEdition": false,
            "causeChangeAvailabilityId": null,
            "causeChangeAvailability": null,
            "newAvailability": null,
@@ -538,6 +541,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeStatusId": null,
            "causeStatus": null,
            "consignmentId": null,
+           "modeEdition": false,
            "causeChangeAvailabilityId": null,
            "causeChangeAvailability": null,
            "newAvailability": null,
@@ -613,6 +617,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeStatusId": null,
            "causeStatus": null,
            "consignmentId": null,
+           "modeEdition": false,
            "causeChangeAvailabilityId": null,
            "causeChangeAvailability": null,
            "newAvailability": null,

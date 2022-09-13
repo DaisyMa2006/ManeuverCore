@@ -1509,11 +1509,5 @@ export class EventsManeuversComponent implements OnInit {
     this.dateEnd = null;
     this.searchEventByElements = null;
   }
-  /**
-   * Selección de eventos segun elemento seleccionado
-   * @param event 
-   */
-  onChangeSelectEvent(event){
-    this.elementEventClone = event.itemData;
-  }
+
 }
