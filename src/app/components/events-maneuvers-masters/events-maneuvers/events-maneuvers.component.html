@@ -266,6 +266,16 @@
                             {{data.date | date :'dd/MM/yyyy HH:mm'}}
                         </ng-template>
                     </e-column>
+                    <e-column field='elementObject.name' headerText='Elemento' width='150'>
+                        <ng-template #template let-data>
+                            {{data.elementObject.name}}
+                        </ng-template>
+                    </e-column>
+                    <e-column field='description' headerText='Descripción' width='110'>
+                        <ng-template #template let-data>
+                            {{data.infoAditional.description}}
+                        </ng-template>
+                    </e-column>
                     <e-column field='eventType.value' headerText='Tipo de evento' width='110'></e-column>
                     <e-column field='statusType.value' headerText='Estado' width='90'>
                         <ng-template #template let-data>
@@ -276,16 +286,6 @@
                     <e-column field='elementObject.subareaName' headerText='Area' width='70'>
                         <ng-template #template let-data>
                             {{data.elementObject.subareaName}}
-                        </ng-template>
-                    </e-column>
-                    <e-column field='elementObject.name' headerText='Elemento' width='150'>
-                        <ng-template #template let-data>
-                            {{data.elementObject.name}}
-                        </ng-template>
-                    </e-column>
-                    <e-column field='description' headerText='Descripción' width='110'>
-                        <ng-template #template let-data>
-                            {{data.infoAditional.description}}
                         </ng-template>
                     </e-column>
                     <e-column headerText='Secuencia maniobra' width='150'>
