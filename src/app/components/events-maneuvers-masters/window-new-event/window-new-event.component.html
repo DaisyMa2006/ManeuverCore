@@ -224,10 +224,13 @@
                                                   </div>
                                               </div>
                                           </div>
-                                          <div class="col-md-1-event-actions">
-                                            <br>
-                                            <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
-                                        </div>
+                                            <div class="col-md-1-event-actions-end">
+                                                <br>
+                                                <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
+                                            </div>
+                                            <div class="mt-4 mx-0">
+                                                <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;"></em>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-md-1">
@@ -324,9 +327,12 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div class="col-md-1-event-actions"> <br> 
+                                                  <div class="col-md-1-event-actions-end"> <br> 
                                                     <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
                                                  </div>
+                                                 <div class="mt-4 mx-0">
+                                                    <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;"></em>
+                                                </div>
                                               </div>
                                               <div class="row d-flex justify-content-end mr-4">
                                                 <span class="sio-message-error" *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>

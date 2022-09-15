@@ -326,6 +326,10 @@ eventData: any [] = [];
     if(!isNullOrUndefined(event.value)){
       this.event.eventTypeId = event.value;
       this.optionOne = (event.value == this.eventsTypes[0].id); 
+      this.actionsTemporary.forEach(act =>{
+        act[0].actionTypeId = (this.event.eventTypeId == this.eventsTypes[0].id && act[0].actionTypeId == environment.type_values.actionsTypical[0].id) ? environment.type_values.actionShot.id : 
+        (this.event.eventTypeId == this.eventsTypes[1].id && act[0].actionTypeId == environment.type_values.actionShot.id) ? environment.type_values.actionsTypical[0].id : act[0].actionTypeId;
+      })
     }
   }
 
@@ -471,7 +475,7 @@ eventData: any [] = [];
     }
     const arraySearchStrings = this.searchElementsEvent.split('%');
     let elementsFilter = [...this.allElements];
-    arraySearchStrings.forEach(stringSearch => {elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));});
+    arraySearchStrings.forEach(stringSearch => { elementsFilter = elementsFilter.filter(ef => (!this.utilities.isNullOrUndefined(ef.name) && ef.name.includes(stringSearch))); });
     this.listFilteredElementsEvent = [...this.functionOrderList(elementsFilter)];
     this.replicateList();
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
