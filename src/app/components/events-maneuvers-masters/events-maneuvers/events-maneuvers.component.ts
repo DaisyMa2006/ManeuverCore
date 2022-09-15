@@ -866,7 +866,7 @@ export class EventsManeuversComponent implements OnInit {
   filterEventsForElementField(data: any) {
     const arraySearchStrings = this.searchEventByElements.split('%');
     arraySearchStrings.forEach(stringSearch => {
-      data = [...data.filter(ev => ev.elementName.includes(stringSearch))];
+      data = [...data.filter(ev => (!this.utilities.isNullOrUndefined(ev.elementName) && ev.elementName.includes(stringSearch)))];
     });
     return data;
   }
