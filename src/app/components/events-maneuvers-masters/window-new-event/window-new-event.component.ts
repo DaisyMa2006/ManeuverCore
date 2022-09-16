@@ -1033,6 +1033,30 @@ eventData: any [] = [];
     });
     this.massProcessingAll = false;
   }
+
+  replicateTimesFromIcon(data){
+    let actionsForMassProcessing = [];
+    if(data.instructionTime > data.occurrenceTime || data.instructionTime > data.confirmationTime || data.occurrenceTime > data.confirmationTime)
+      this.generateMessageSioNotification('error', '', 'Verificar los tiempos ingresados.', true, true, false);
+    this.actionsTemporary.forEach(actions => {
+      let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
+      if(actionsWithMassProcessing.length > 0)
+        actionsForMassProcessing.push(actionsWithMassProcessing);
+    });
+    actionsForMassProcessing.forEach(afm =>{
+      afm.forEach(a => {
+            a.instructionTime = data.instructionTime;
+            a.occurrenceTime = data.occurrenceTime;
+            a.confirmationTime = data.confirmationTime;
+            a.instructionTimeChecked = !this.utilities.isNullOrUndefined(data.instructionTime);
+            a.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(data.occurrenceTime);
+            a.confirmationTimeChecked = !this.utilities.isNullOrUndefined(data.confirmationTime);
+      })
+      // this.clickedSave(afm,false);
+    });
+    this.massProcessingAll = false;
+  }
+
   onChangeValueDNA(event) {
     this.event.dna = Number.parseFloat(event.value).toFixed(2);
   }
