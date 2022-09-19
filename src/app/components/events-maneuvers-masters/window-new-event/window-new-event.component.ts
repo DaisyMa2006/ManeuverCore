@@ -1052,7 +1052,7 @@ eventData: any [] = [];
             a.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(data.occurrenceTime);
             a.confirmationTimeChecked = !this.utilities.isNullOrUndefined(data.confirmationTime);
       })
-      // this.clickedSave(afm,false);
+      this.clickedSave(afm,false);
     });
     this.massProcessingAll = false;
   }

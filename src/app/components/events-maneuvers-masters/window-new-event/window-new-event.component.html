@@ -61,11 +61,11 @@
                         </div>
                         <div class="col-md-2">
                             <span class="label"><strong>Elemento </strong></span><br>
-                            <ejs-multiselect id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent'
+                            <ejs-multiselect id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent' [allowFiltering]="true"
                                 [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'
-                                [mode]='"CheckBox"' [showDropDownIcon]='true' showSelectAll='true'
+                                [mode]='"CheckBox"' [showDropDownIcon]='true' [enableSelectionOrder]="true" showSelectAll='true'
                                 [filterBarPlaceholder]='"Busqueda de elementos"'
-                                (change)="onChangeSelectElementEvent($event)" [enableSelectionOrder]='false'>
+                                (change)="onChangeSelectElementEvent($event)">
                             </ejs-multiselect>
                         </div>
                         <div class="col-md-1">
