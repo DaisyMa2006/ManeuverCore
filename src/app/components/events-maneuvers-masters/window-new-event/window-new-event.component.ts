@@ -242,13 +242,8 @@ eventData: any [] = [];
   orderActionsInrealtime() {
     let actionsTemporaryCompare = JSON.parse(JSON.stringify(this.actionsTemporary));
     let actionsUnchanged = [];
-    this.actionsTemporary.forEach((actions, index) =>{   
-      if((isNullOrUndefined(actions[0].instructionTime)&& isNullOrUndefined(actions[1].instructionTime)) && (isNullOrUndefined(actions[0].occurrenceTime) && isNullOrUndefined(actions[1].occurrenceTime)) && (isNullOrUndefined(actions[0].confirmationTime) && isNullOrUndefined(actions[1].confirmationTime)) &&
-          (!actions[0].instructionTimeChecked && !actions[1].instructionTimeChecked) && (!actions[0].occurrenceTimeChecked && !actions[1].occurrenceTimeChecked) && (!actions[0].confirmationTimeChecked && !actions[1].confirmationTimeChecked) &&
-            (isNullOrUndefined(actions[0].available) && isNullOrUndefined(actions[1].available)) && (isNullOrUndefined(actions[0].unavailable) && isNullOrUndefined(actions[1].unavailable)) && (isNullOrUndefined(actions[0].operative) && isNullOrUndefined(actions[1].operative)) && 
-              (!actions[0].availableTimeChecked && !actions[1].availableTimeChecked) && (!actions[0].unavailableTimeChecked && !actions[1].unavailableTimeChecked) && (!actions[0].operativeTimeChecked && !actions[1].operativeTimeChecked) &&
-                (isNullOrUndefined(actions[0].elementId) && isNullOrUndefined(actions[1].elementId)) && (isNullOrUndefined(actions[0].description) && isNullOrUndefined(actions[1].description)) && 
-                (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTypical[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTypical[9].id))){
+    this.actionsTemporary.forEach((actions) =>{   
+      if(this.validateActionForDefault(actions)){
                   let indexDelete = actionsTemporaryCompare.findIndex(ad => ad[0].actionObjectId == actions[0].actionObjectId)
                   actionsTemporaryCompare.splice(indexDelete,1);
                   actionsUnchanged.push(actions);
@@ -259,6 +254,15 @@ eventData: any [] = [];
       this.actionsTemporary = [...actionsTemporaryCompare];
     }
     this.actionsTemporary = [...this.actionsTemporary];
+  }
+
+  validateActionForDefault(actions){
+    return ((isNullOrUndefined(actions[0].instructionTime)&& isNullOrUndefined(actions[1].instructionTime)) && (isNullOrUndefined(actions[0].occurrenceTime) && isNullOrUndefined(actions[1].occurrenceTime)) && (isNullOrUndefined(actions[0].confirmationTime) && isNullOrUndefined(actions[1].confirmationTime)) &&
+    (!actions[0].instructionTimeChecked && !actions[1].instructionTimeChecked) && (!actions[0].occurrenceTimeChecked && !actions[1].occurrenceTimeChecked) && (!actions[0].confirmationTimeChecked && !actions[1].confirmationTimeChecked) &&
+      (isNullOrUndefined(actions[0].available) && isNullOrUndefined(actions[1].available)) && (isNullOrUndefined(actions[0].unavailable) && isNullOrUndefined(actions[1].unavailable)) && (isNullOrUndefined(actions[0].operative) && isNullOrUndefined(actions[1].operative)) && 
+        (!actions[0].availableTimeChecked && !actions[1].availableTimeChecked) && (!actions[0].unavailableTimeChecked && !actions[1].unavailableTimeChecked) && (!actions[0].operativeTimeChecked && !actions[1].operativeTimeChecked) &&
+          (isNullOrUndefined(actions[0].elementId) && isNullOrUndefined(actions[1].elementId)) && (isNullOrUndefined(actions[0].description) && isNullOrUndefined(actions[1].description)) && 
+          (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTypical[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTypical[9].id)))
   }
   /**
    * trigger event real time in update actionsTemporary
@@ -410,9 +414,24 @@ eventData: any [] = [];
   }
 
   insertActionsFromEvent(){
+    let deleteActions = [];
     let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
     if(elements.length > 0){
       elements.forEach(element => { this.addNewActionsInEventCreated(this.event,element); });
+      let actionsTemporaryCompare = JSON.parse(JSON.stringify(this.actionsTemporary));
+      this.actionsTemporary.forEach((actions) =>{   
+        if(this.validateActionForDefault(actions)){
+          let indexDelete = actionsTemporaryCompare.findIndex(ad => ad[0].actionObjectId == actions[0].actionObjectId);
+          if(!actionsTemporaryCompare[indexDelete][0].isNew){
+            this.actionsTemporaryService.deleteActionTemporary([actionsTemporaryCompare[indexDelete][0].id, actionsTemporaryCompare[indexDelete][1].id]).subscribe(deleteResp => {
+              if (!deleteResp)
+                this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');
+            }, deteleteError => { this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError)); })
+          }
+          actionsTemporaryCompare.splice(indexDelete,1);
+        }
+      });
+      this.actionsTemporary = [...actionsTemporaryCompare];
     }
   }
   //Agrega acciones temporales desde creación de eventos
@@ -424,9 +443,7 @@ eventData: any [] = [];
   //define tipos de acciones al momento de crear acciones
   defineActionsForEvent(element){
     let actions = [];
-    let validatedString = element.typeId.toUpperCase();
-    let typeElement = !validatedString.includes('BAHIA');
-    if(typeElement){
+    if(!element.typeId.toUpperCase().includes('BAHIA')){
       actions.push({action: environment.type_values.actionsTypical[3].id, validatedTypeElement: false});
       actions.push({action:environment.type_values.actionsTypical[7].id, validatedTypeElement: false});
     }else{
@@ -468,6 +485,7 @@ eventData: any [] = [];
   //Busqueda de elementos de eventos
   searchContentElementEvent() {
     this.loadingScreenService.startLoading();
+    this.elementsCheck.clear();
     if (isNullOrUndefined(this.searchElementsEvent) || this.searchElementsEvent == ''){
       this.listFilteredElementsEvent = [...this.allElements];
       setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
@@ -575,10 +593,10 @@ eventData: any [] = [];
           if (deleteResp) 
             this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
           else { this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.'); }
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 600);
         }, deteleteError => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 600);
         })
       }
     });
@@ -846,6 +864,13 @@ eventData: any [] = [];
   }
   onChangeOcurrenceTime(event, data: ActionsTemporaryModel) {
     data.occurrenceTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
+    if(data.occurrenceTimeChecked && ((data.actionTypeId == environment.type_values.disponible || data.actionTypeId == environment.indisponible) 
+        || (!this.utilities.isNullOrUndefined(data.elementId) && !data.elementTypeId.toUpperCase().includes('BAHIA')))){
+      data.instructionTime = data.confirmationTime = data.occurrenceTime;
+    }
+    if(data.occurrenceTimeChecked &&  data.actionTypeId == environment.type_values.actionShot.id){
+      data.instructionTime = data.occurrenceTime;
+    }
   }
   onChangeConfirmationTime(event, data: ActionsTemporaryModel) {
     data.confirmationTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
@@ -1008,6 +1033,30 @@ eventData: any [] = [];
     });
     this.massProcessingAll = false;
   }
+
+  replicateTimesFromIcon(data){
+    let actionsForMassProcessing = [];
+    if(data.instructionTime > data.occurrenceTime || data.instructionTime > data.confirmationTime || data.occurrenceTime > data.confirmationTime)
+      this.generateMessageSioNotification('error', '', 'Verificar los tiempos ingresados.', true, true, false);
+    this.actionsTemporary.forEach(actions => {
+      let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
+      if(actionsWithMassProcessing.length > 0)
+        actionsForMassProcessing.push(actionsWithMassProcessing);
+    });
+    actionsForMassProcessing.forEach(afm =>{
+      afm.forEach(a => {
+            a.instructionTime = data.instructionTime;
+            a.occurrenceTime = data.occurrenceTime;
+            a.confirmationTime = data.confirmationTime;
+            a.instructionTimeChecked = !this.utilities.isNullOrUndefined(data.instructionTime);
+            a.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(data.occurrenceTime);
+            a.confirmationTimeChecked = !this.utilities.isNullOrUndefined(data.confirmationTime);
+      })
+      this.clickedSave(afm,false);
+    });
+    this.massProcessingAll = false;
+  }
+
   onChangeValueDNA(event) {
     this.event.dna = Number.parseFloat(event.value).toFixed(2);
   }
