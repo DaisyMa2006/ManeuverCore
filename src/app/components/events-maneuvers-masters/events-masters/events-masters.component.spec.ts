@@ -23,7 +23,7 @@ import { of, throwError } from 'rxjs';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 
-fdescribe('EventsMastersComponent', () => {
+describe('EventsMastersComponent', () => {
   let component: EventsMastersComponent;
   let fixture: ComponentFixture<EventsMastersComponent>;
   let actionService: ActionService;
@@ -169,7 +169,6 @@ fdescribe('EventsMastersComponent', () => {
   });
 
   it('should test toolbarClick when the button selected is btnExcelExport', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
     let args = {item: {id: 'btnExcelExport'}};
     component.exportQueryToExcel = () => {}
     spyOn(component, 'exportQueryToExcel');
@@ -280,7 +279,6 @@ fdescribe('EventsMastersComponent', () => {
   });
 
   it('Should get data to export', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
     component.getDataToExcelExport(eventMasters.slice())
     expect(component).toBeTruthy();
   })
