@@ -23,7 +23,7 @@ import { of, throwError } from 'rxjs';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 
-fdescribe('EventsMastersComponent', () => {
+describe('EventsMastersComponent', () => {
   let component: EventsMastersComponent;
   let fixture: ComponentFixture<EventsMastersComponent>;
   let actionService: ActionService;
