@@ -108,7 +108,7 @@ export class SuspensionModalComponent implements OnInit {
     this.clearForm();
     this.clearAfterSave();
     let elementConsignment = this.allElements.find(e => e.id == dataGridSelect.element.id);
-    this.causeList = elementConsignment.system != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
+    this.causeList = elementConsignment.esquemaCalidad != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     this.loadingScreenService.startLoading();
     this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
       if(resp.length > 0){
@@ -132,6 +132,7 @@ export class SuspensionModalComponent implements OnInit {
       }else{
         if(this.validated.CRUD_MODAL_SUSPENSIONES){
           this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
+          this.dataOld = [];
           this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
         }
       }
@@ -348,15 +349,15 @@ export class SuspensionModalComponent implements OnInit {
 
     this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
       if(resp){
-        this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
-          this.closeModal();
-          this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
-          this.loadingScreenService.stopLoading();
-        },
-        () => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
-          this.loadingScreenService.stopLoading();
-        });
+          this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
+            this.closeModal();
+            this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
+            this.loadingScreenService.stopLoading();
+          },
+          () => {
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
+            this.loadingScreenService.stopLoading();
+          });
       }else{
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser({status:400}));
         this.loadingScreenService.stopLoading();

@@ -49,14 +49,14 @@
     <!-- button verification note -->
     <div class="col-md-1-special"
         [ngClass]="[action.deleted ? 'deleted' : '',(typePanel == 'typicalsFlows' ? '' : (((isEditing || blockComponent || checkValidationTime) && (validated.MANEUVER_EDITAR_NOTA_VERIFICACION || (validated.MANEUVER_EDITAR_NOTA_VERIFICACION_AGENTE && action.validationCompany && isCreatedStatus))) ? '' : 'disabled-class'))]">
-        <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'">
+        <!-- <ejs-tooltip [content]="action.verificationNote.length > 0 ? action.verificationNote : 'Nota de verificación'"> -->
             <div class="right-button paddingNote" (click)="openModalVerificationNote()" title="{{action.verificationNote}}">
                 <em *ngIf='action.verificationNote === ""; else noteActive' class="sio-icon ico-sin-nota-verificacion"></em>
                 <ng-template #noteActive>
                     <em class="sio-icon ico-con-nota-verificacion color-blue" style="font-size: 1.7rem;"></em>
                 </ng-template>
             </div>
-        </ejs-tooltip>
+        <!-- </ejs-tooltip> -->
     </div>
     <div class="col-md-1-special paddingCheck" [ngClass]="action.deleted ? 'deleted' : ''">
         <span class="fontSizeButton" (click)="selectOrDeselectAction($event)"

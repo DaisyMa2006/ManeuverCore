@@ -192,7 +192,8 @@ export const eventMock: Array<any> = [
       "element": null
    }
 ]
-export const eventActionTemporaryMock: Array<any> = [
+export const eventActionTemporaryMock: Array<any> = 
+[
    {
      "id": "3ac96924-30f0-4b46-688b-08d994a3dc27",
      "eventTypeId": "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e",
@@ -390,6 +391,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeChangeAvailability": null,
            "newAvailability": null,
            "elementCausingId": null,
+           "modeEdition": false,
            "causeSuspendedExecutionId": null,
            "causeSuspendedExecution": null,
            "fileDocumentNumber": null,
@@ -461,6 +463,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeStatusId": null,
            "causeStatus": null,
            "consignmentId": null,
+           "modeEdition": false,
            "causeChangeAvailabilityId": null,
            "causeChangeAvailability": null,
            "newAvailability": null,
@@ -538,6 +541,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeStatusId": null,
            "causeStatus": null,
            "consignmentId": null,
+           "modeEdition": false,
            "causeChangeAvailabilityId": null,
            "causeChangeAvailability": null,
            "newAvailability": null,
@@ -613,6 +617,7 @@ export const eventActionTemporaryMock: Array<any> = [
            "causeStatusId": null,
            "causeStatus": null,
            "consignmentId": null,
+           "modeEdition": false,
            "causeChangeAvailabilityId": null,
            "causeChangeAvailability": null,
            "newAvailability": null,
@@ -1160,7 +1165,8 @@ export const actionsTemporaryValidated: Array<any> = [
       "elementCompanyShortName": "CELSIA COLOMBIA",
       "available": "12/21/2021 09:05",
       "dna": "203.00",
-      "description": "melendez"
+      "description": "melendez",
+      "massProcessing": true
    },
    {
       "instructionTimeChecked": true,
@@ -1198,7 +1204,90 @@ export const actionsTemporaryValidated: Array<any> = [
       "elementCompanyShortName": "CELSIA COLOMBIA",
       "available": "12/21/2021 09:05",
       "dna": "203.00",
-      "description": "melendez"
+      "description": "melendez",
+      "massProcessing": true
+   }
+]
+export const actionsTemporaryValidatedForDefault: Array<any> = [
+   {
+      "instructionTimeChecked": false,
+      "occurrenceTimeChecked": false,
+      "confirmationTimeChecked": false,
+      "withPriorAuthorization": false,
+      "hidden": false,
+      "locked": false,
+      "errorElement": false,
+      "errorActionsOne": false,
+      "errorActionsTwo": false,
+      "modeEdition": false,
+      "completed": true,
+      "error": false,
+      "blockTime": true,
+      "isNew": true,
+      "active": true,
+      "deleted": false,
+      "selected": false,
+      "disabledInstructionTime": false,
+      "timesLocked": false,
+      "optionsAreVisible": false,
+      "aditionalFieldIsVisible": false,
+      "disabledAction": false,
+      "id": "12bca405-680a-718e-9250-ae036855f929",
+      "eventId": "311a6b02-3346-43c1-4ba1-08d98d7c2c1b",
+      "actionObjectId": "870538a2-801a-c054-08f0-6f2f5d48f685",
+      "actionTypeId": "f1871341-78e5-40e0-b3ae-ac80c2c32916",
+      "confirmationTime": null,
+      "instructionTime": null,
+      "occurrenceTime": null,
+      "userEditing": null,
+      "elementId": null,
+      "elementTypeId": null,
+      "elementCompanyName": null,
+      "elementCompanyShortName": null,
+      "available": null,
+      "dna": null,
+      "description": null,
+      "massProcessing": true
+   },
+   {
+      "instructionTimeChecked": false,
+      "occurrenceTimeChecked": false,
+      "confirmationTimeChecked": false,
+      "withPriorAuthorization": false,
+      "hidden": false,
+      "locked": false,
+      "errorElement": false,
+      "errorActionsOne": false,
+      "errorActionsTwo": false,
+      "modeEdition": false,
+      "completed": true,
+      "error": false,
+      "blockTime": true,
+      "isNew": true,
+      "active": true,
+      "deleted": false,
+      "selected": false,
+      "disabledInstructionTime": false,
+      "timesLocked": false,
+      "optionsAreVisible": false,
+      "aditionalFieldIsVisible": false,
+      "disabledAction": false,
+      "id": "2ef4414c-6302-fd53-d686-47e6a0234ddd",
+      "eventId": "311a6b02-3346-43c1-4ba1-08d98d7c2c1b",
+      "actionObjectId": "870538a2-801a-c054-08f0-6f2f5d48f685",
+      "actionTypeId": "df866346-4a16-4aa9-86f9-2f83c8599ca7",
+      "confirmationTime": null,
+      "instructionTime": null,
+      "occurrenceTime": null,
+      "userEditing": null,
+      "elementId": null,
+      "elementTypeId": null,
+      "elementCompanyName": null,
+      "elementCompanyShortName": null,
+      "available": null,
+      "dna": null,
+      "description": null,
+      "massProcessing": true
    }
 ]
 

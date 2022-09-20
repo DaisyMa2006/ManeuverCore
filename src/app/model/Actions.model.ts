@@ -61,7 +61,7 @@ export class ActionsModel extends Deserializable {
     unavailableActionId:string;
     subSystemUnavailableAction:string;
     cneZone: boolean;
-
+    qualityScheme: string;
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
     actionType: TypeValueModel;
     dateMin: string;
@@ -95,6 +95,7 @@ export class ActionsModel extends Deserializable {
     disabledAction: boolean = false;
     daysBetween: any;
     plantCEN: string;
+    reverseNotificationGenerated: boolean;
 
     //#region Informacion Adicional
     notification?: NotificationModel;
@@ -128,4 +129,5 @@ export class CreateActionsParams extends Deserializable {
     system: string;
     originPanelId: string;
     originPanel: string;
+    qualityScheme: string;
 }

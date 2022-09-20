@@ -1,0 +1,39 @@
+<div class="control-section">
+    <ejs-dialog #modalbulkUploadElements
+        [width]='widthModalbulkUploadElements'
+        [animationSettings]='animationSettingsOpenAffectations'
+        [showCloseIcon]='true'
+        [position]='position'
+        [visible]='false'
+        [isModal]='true'
+        allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>        
+            <div class="dialogContent modal-docs">
+                <div class="row col-md-12" hidden='true'>
+                    <input #file type="file" accept=".xls,.xlsx,.xlsm" (change)="onSuccess($event.target.files)">
+                </div>
+                <div class="row mx-1">
+                    <div class="card sio-card-dark col-md-12"> 
+                        <div class="my-2">
+                            <a id="browse" (click)="file.click()" class="upload-button item-toolbar pointer">
+                                <em class="sio-icon ico-agregar mx-1"></em>
+                                Elegir archivo
+                            </a>  
+                            <span class="file-name">
+                                {{fileName}}        
+                            </span>   
+                        </div>                      
+                        <span class="m-1 sio-message-error" *ngIf="messageError != ''">{{ messageError }}</span>                   
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="unSelectFile()">Cancelar</button>           
+            <button type="button" (click)="decodifyFile()" class="btn sio-btn-primary m-1" [disabled]="disableLoadFile">Aceptar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

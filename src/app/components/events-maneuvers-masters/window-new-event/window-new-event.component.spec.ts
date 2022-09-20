@@ -13,11 +13,12 @@ import { TypeValuesService } from '@services/sio/type-values.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { RadioButtonComponent } from '@syncfusion/ej2-angular-buttons';
+import { MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
 import { actionsMock } from '@utils/mocks/actionsMock';
 import { objectPermissionsMock } from '@utils/mocks/authMock';
 import { elementsIndexDbMock } from '@utils/mocks/elementsMock';
-import { actionsTemporaryValidated, eventActionTemporaryMock, eventMock } from '@utils/mocks/eventsMock';
+import { actionsTemporaryValidated, actionsTemporaryValidatedForDefault, eventActionTemporaryMock, eventMock } from '@utils/mocks/eventsMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import { DbServiceMock } from '@utils/mocks/servicesMock/DbServiceMock';
 import { statusEventMock } from '@utils/mocks/statusMock';
@@ -211,7 +212,9 @@ describe('WindowNewEvent', () => {
 
   it('loadObjectActionsTemporary', () => {
     component.actionsTemporary = [];
-    component.loadObjectActionsTemporary(eventActionTemporaryMock[0]);
+    let dataActionsTemporaryTest = eventActionTemporaryMock[0];
+    dataActionsTemporaryTest.actionsTemporary = [...dataActionsTemporaryTest.actionsTemporary[0][0]]
+    component.loadObjectActionsTemporary(dataActionsTemporaryTest);
     expect(component.actionsTemporary.length).toBeGreaterThan(0);
   });
 
@@ -322,6 +325,7 @@ describe('WindowNewEvent', () => {
   });
 
   it('searchContentElementEvent', () => {
+    component.elementsCheck = jasmine.createSpyObj(MultiSelectComponent, ['clear']);
     component.searchElementsEvent = 'Azul';
     component.allElements = elementsIndexDbMock.slice();
     component.searchContentElementEvent();
@@ -329,6 +333,7 @@ describe('WindowNewEvent', () => {
   });
 
   it('searchContentElementEvent with null', () => {
+    component.elementsCheck = jasmine.createSpyObj(MultiSelectComponent, ['clear']);
     component.searchElementsEvent = null;
     component.allElements = elementsIndexDbMock.slice();
     component.searchContentElementEvent();
@@ -404,6 +409,16 @@ describe('WindowNewEvent', () => {
     const date = moment().toDate();
     component.onChangeAvailable(date, actionsTemporaryValidated.slice());
     expect(actionsTemporaryValidated.slice()[0].available).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+  it('onChangeUnavailable', () => {
+    const date = moment().toDate();
+    component.onChangeUnavailable(date, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].unavailable).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
+  })
+  it('onChangeOperative', () => {
+    const date = moment().toDate();
+    component.onChangeOperative(date, actionsTemporaryValidated.slice());
+    expect(actionsTemporaryValidated.slice()[0].operative).toEqual(moment(date).format('MM/DD/YYYY HH:mm'));
   })
   it('onChangeInstructionTime', () => {
     const date = moment().toDate();
@@ -525,13 +540,39 @@ describe('WindowNewEvent', () => {
   })
 
   it('insertActionsFromEvent', () => {
-    component.actionsTemporary = [];
+    component.actionsTemporary = [actionsTemporaryValidatedForDefault.slice()];
     component.elementsForEvent = [];
     component.elementsFind = [elementsIndexDbMock.slice()[0]];
     component.event = eventActionTemporaryMock.slice()[0];
     component.user = {name: 'Sio_Pruebas01'};
     component.insertActionsFromEvent();
     expect(component.actionsTemporary.length).toBeGreaterThan(0);
+  })
+
+  it('insertActionsFromEvent with serivces deleteActionTemporary', () => {
+    component.actionsTemporary = [actionsTemporaryValidatedForDefault.slice()];
+    component.actionsTemporary[0][0].isNew = false;
+    component.actionsTemporary[0][1].isNew = false;
+    component.elementsForEvent = [];
+    spyOn(actionsTemporaryService, 'deleteActionTemporary').and.returnValue(of(true));
+    component.elementsFind = [elementsIndexDbMock.slice()[0]];
+    component.event = eventActionTemporaryMock.slice()[0];
+    component.user = {name: 'Sio_Pruebas01'};
+    component.insertActionsFromEvent();
+    expect(actionsTemporaryService.deleteActionTemporary).toHaveBeenCalled();
+  })
+
+  it('insertActionsFromEvent with serivces deleteActionTemporary Error', () => {
+    component.actionsTemporary = [actionsTemporaryValidatedForDefault.slice()];
+    component.actionsTemporary[0][0].isNew = false;
+    component.actionsTemporary[0][1].isNew = false;
+    component.elementsForEvent = [];
+    spyOn(actionsTemporaryService, 'deleteActionTemporary').and.returnValue(throwError({ status: 400 }));
+    component.elementsFind = [elementsIndexDbMock.slice()[0]];
+    component.event = eventActionTemporaryMock.slice()[0];
+    component.user = {name: 'Sio_Pruebas01'};
+    component.insertActionsFromEvent();
+    expect(actionsTemporaryService.deleteActionTemporary).toHaveBeenCalled();
   })
 
   it('replicateTimes instructionTime', () => {
@@ -646,4 +687,23 @@ describe('WindowNewEvent', () => {
     component.onChangeSelectAction({ value: null, isInteracted: true }, actionsTemporaryValidated.slice()[0], 2);
     expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual(null);
   })
+
+  it('replicateTimesFromIcon', () => {
+    component.clickedSave = () => {};
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.replicateTimesFromIcon(actionsTemporaryValidated.slice()[0]);
+    expect(component.massProcessingAll).toEqual(false);
+  })
+
+  it('replicateTimesFromIcon error in times', () => {
+    component.clickedSave = () => {};
+    spyOn(component, 'generateMessageSioNotification');
+    let dataEvent = actionsTemporaryValidated.slice()[0];
+    dataEvent.instructionTime = moment().toDate();
+    component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.replicateTimesFromIcon(dataEvent);
+    expect(component.generateMessageSioNotification).toHaveBeenCalled();
+  })
+
+
 });

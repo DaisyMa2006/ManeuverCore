@@ -30,6 +30,18 @@ export class ElementsServiceMock {
     return Promise.resolve('ok');
   }
 
+  getAllSubsystems(): Promise<any> {
+    return Promise.resolve('ok');
+  }
+
+  getCompanies(): Promise<any> { 
+    return Promise.resolve('ok');
+  }
+
+  getSubstations(): Promise<any> { 
+    return Promise.resolve('ok');
+  }
+
   
   private extractArrayData(res: Response) {
     let body = res.json();

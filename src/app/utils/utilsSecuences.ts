@@ -3,11 +3,13 @@ import { environment } from 'src/environments/environment';
 import { isNullOrUndefined } from 'util';
 import { ManiobrasModel } from '../model/maniobras.model';
 import utils from '../utils/utils';
+import Utilities from 'src/app/utils/utilities';
 
 export default class UtilsSecuences {
   utils = new utils();
   realTimeResult: any;
   flowStatusList : Array<string> = [];
+  utilities = new Utilities();
   //obtiene arrays segun el estado del flow
   listSecuences(data) {
     let flowOrderOne = new Array<any>();
@@ -243,27 +245,36 @@ export default class UtilsSecuences {
     dataGrid[index].consignmentImpact.dna = data.consignmentImpact.dna;
     dataGrid[index].consignmentImpact.preAuthorization = data.consignmentImpact.preAuthorization;
     //Agrega nuevas maniobras en tiempo real
-    if (dataGrid[index].flows.length < data.flows.length) {
-      let flowsNew = Math.max(dataGrid[index].flows.length, data.flows.length);
-      for (let item = 0; item < flowsNew; item++) {
-        dataGrid[index].flows[item] = data.flows[item];
-      }
+    let consignmentGroup = dataGrid.filter(dc => (!this.utilities.isNullOrUndefined(dc.flowConsignmentGroup.flowGroupConsecutive) && !this.utilities.isNullOrUndefined(data.flowConsignmentGroup) 
+    && (dc.flowConsignmentGroup.flowGroupConsecutive == data.flowConsignmentGroup.flowGroupConsecutive)));
+    if(consignmentGroup.length > 0){
+      consignmentGroup.forEach(consignment => {
+        const indexInData = dataGrid.findIndex(itemConsigment => itemConsigment.id == consignment.id);
+        if(indexInData != -1){     
+          this.setNewFlowsInConsigments(dataGrid,indexInData,data);     
+        }   
+      });
+    }else{
+      this.setNewFlowsInConsigments(dataGrid,index,data);
     }
     this.maneuverSecuence(dataGrid);
     this.calculateFlagPreAuthorization(dataGrid);
     dataGrid = [...dataGrid];
   }
   /**
-   * Se actualiza data desde los flujos de maniobra
-   * @param consignmentSend 
+   * Agrega nuevas maniobras en tiempo real
+   * @param dataGrid 
+   * @param index 
+   * @param data 
    */
-  editedFromFlow(dataGrid, consignmentSend) {
-    consignmentSend.forEach((dataConsignment, indexConsignmentSend) => {
-      const index = dataGrid.findIndex(item => item.consecutive === dataConsignment.consecutive);
-      if (index !== -1) {
-        const data = consignmentSend.map((dataConsignmentItem: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignmentItem))[indexConsignmentSend];
-        this.setDataRealtime(dataGrid, index, data);
-        //Elimina maniobras en tiempo real
+  setNewFlowsInConsigments(dataGrid,index,data){
+    if (dataGrid[index].flows.length < data.flows.length) {
+      let flowsNew = Math.max(dataGrid[index].flows.length, data.flows.length);
+      for (let item = 0; item < flowsNew; item++) {
+        dataGrid[index].flows[item] = data.flows[item];
+      }
+    }
+    else{
         if (dataGrid[index].flows.length > data.flows.length) {
           let itemLess = 0;
           const flowsLength = dataGrid[index].flows.length;
@@ -277,19 +288,20 @@ export default class UtilsSecuences {
             }
           }
         }
+    }
+  }
+  /**
+   * Se actualiza data desde los flujos de maniobra
+   * @param consignmentSend 
+   */
+  editedFromFlow(dataGrid, consignmentSend) {
+    consignmentSend.forEach((dataConsignment, indexConsignmentSend) => {
+      const index = dataGrid.findIndex(item => item.consecutive === dataConsignment.consecutive);
+      if (index !== -1) {
+        const data = consignmentSend.map((dataConsignmentItem: ManiobrasModel) => new ManiobrasModel().deserialize(dataConsignmentItem))[indexConsignmentSend];
+        this.setDataRealtime(dataGrid, index, data);
         //Valida los cambios de estado en tiempo real
         if (dataGrid[index].flows.length > 0 && data.flows.length > 0) {
-          // dataGrid[index].flows.forEach(dataGrid => {
-          //   data.flows.forEach(dataFlows => {
-          //     if (dataGrid.flowId === dataFlows.flowId) {
-          //       dataGrid.flowId = dataFlows.flowId;
-          //       dataGrid.flowStatusId = dataFlows.flowStatusId;
-          //       dataGrid.flowStatusName = dataFlows.flowStatusName;
-          //       dataGrid.startDate = dataFlows.startDate;
-          //       dataGrid.endDate = dataFlows.endDate;
-          //     }
-          //   });
-          // });
           dataGrid[index].flows = [...data.flows];
         }
         this.maneuverSecuence(dataGrid);
