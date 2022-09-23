@@ -794,6 +794,18 @@ eventData: any [] = [];
      }
   }
   //Sección de cambios en formulario
+  onChangeTrafficLight(arrayActions: Array<ActionsTemporaryModel>){
+    if(this.utilities.isNullOrUndefined(arrayActions[0].operative)){
+      arrayActions[0].operative = arrayActions[1].operative = moment().format('MM/DD/YYYY HH:mm');
+    }else{
+      arrayActions[0].operative = arrayActions[1].operative = null;
+      arrayActions[0].operativeTimeChecked = arrayActions[1].operativeTimeChecked = false;
+    } 
+    if (!arrayActions[0].isNew) {
+      this.editActionsService(arrayActions, arrayActions, false);
+    }
+  }
+
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
     if (!event.isInteracted) { return; }
     arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
