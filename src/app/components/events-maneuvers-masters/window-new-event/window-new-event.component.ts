@@ -204,7 +204,9 @@ eventData: any [] = [];
       actionsDetailsByEvent.forEach(action => {
         let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
         if (!isNullOrUndefined(dataForPush)) {
-          dataForPush[0].modeEdition = dataForPush[1].modeEdition = this.actionClone == 'true' ? true : false;
+          if(this.actionClone == 'true' || this.utilities.isNullOrUndefined(dataForPush[0].userEditing) || dataForPush[0].userEditing == this.user.name){
+            dataForPush[0].modeEdition = dataForPush[1].modeEdition = true;
+          }
           if (this.actionsTemporary.length == 0)
             this.actionsTemporary.push(dataForPush);
           else {
@@ -470,7 +472,7 @@ eventData: any [] = [];
     action.order = index == 0 ? 1 : 2;
     action.isNew = true; 
     action.modeEdition = true;
-    action.userEditing = this.user.name;
+    action.userEditing = this.event.isNew ? null : this.user.name;
     return action;
   }
 
@@ -522,7 +524,7 @@ eventData: any [] = [];
     action.validatedTypeElement = true;
     action.isNew = true;
     action.modeEdition = true;
-    action.userEditing = this.user.name;
+    action.userEditing = this.event.isNew ? null : this.user.name;
     return action;
   }
 
@@ -664,6 +666,7 @@ eventData: any [] = [];
       this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => {
         action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
         if (action.userEditing == this.user.name) {
+          actionsData.length == 2 ? actionsData[0].userEditing = actionsData[1].userEditing = this.user.name : actionsData[0].userEditing = this.user.name;
           this.setCheckTimeClickedSave(actionsData);
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
