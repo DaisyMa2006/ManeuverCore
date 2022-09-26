@@ -69,6 +69,7 @@ export class WindowNewEvent implements OnInit {
   optionOne: boolean = true;
   priorAuthorizationAll: boolean = false;
   massProcessingAll: boolean = false;
+  lite: boolean = true;
   actionsTemporary: any[] = [];
 //
 validated: any;
@@ -1044,7 +1045,9 @@ eventData: any [] = [];
           }
         }
       })
-      this.clickedSave(afm,false);
+      debugger
+      if(!afm[0].isNew)
+        this.clickedSave(afm,false);
     });
     this.massProcessingAll = false;
   }
@@ -1129,6 +1132,10 @@ eventData: any [] = [];
 
   closeWindow(){
     window.close();
+  }
+
+  loadView(){
+    this.lite = !this.lite;
   }
 
   generateMessageSioNotification(typeNotification: string, titleNotification: string, message: string, closeButton: boolean, cancelButton: boolean, confirmButton: boolean) {
