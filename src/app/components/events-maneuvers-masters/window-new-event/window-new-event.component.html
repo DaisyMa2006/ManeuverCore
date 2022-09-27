@@ -51,7 +51,7 @@
                                 (blur)="inputChangeEvent($event)">
                             </ejs-textbox>
                         </div>
-                        <div class="pt-4 m-1">
+                        <div class="pt-4 m-1" [ngClass]="{'disable-div': (allElements.length == 0)}">
                             <ejs-tooltip #tooltip content="Buscar Elementos">
                                 <span class="pointer" (click)="searchContentElementEvent()">
                                     <em class="sio-icon ico-buscar sio-icon-searchs color-purple"

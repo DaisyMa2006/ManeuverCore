@@ -1054,8 +1054,10 @@ eventData: any [] = [];
 
   replicateTimesFromIcon(data){
     let actionsForMassProcessing = [];
-    if(data.instructionTime > data.occurrenceTime || data.instructionTime > data.confirmationTime || data.occurrenceTime > data.confirmationTime)
+    if((data.instructionTime > data.occurrenceTime || data.instructionTime > data.confirmationTime ) || data.occurrenceTime > data.confirmationTime){
       this.generateMessageSioNotification('error', '', 'Verificar los tiempos ingresados.', true, true, false);
+      return
+    }
     this.actionsTemporary.forEach(actions => {
       let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
       if(actionsWithMassProcessing.length > 0)
