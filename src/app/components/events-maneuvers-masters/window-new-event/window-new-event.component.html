@@ -116,13 +116,18 @@
                     <div *ngFor="let actionDetail of actionsTemporary">
                         <div *ngFor="let detail of actionDetail; let i=index">
                             <div class="col-md-12 py-1">
-                                <div  id="actionGeneral" class="row" *ngIf="i == 0 && !lite">
+                                <div  id="actionGeneral" class="row" *ngIf="i == 0 && !detail.compact">
                                     <div class="col-md-3 mr-4 my-3 ml-3">
                                         <div class="row">
-                                            <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
-                                            || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
-                                            || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
-                                             ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'" (click)="onChangeTrafficLight(actionDetail)"></div>
+                                            <ejs-tooltip>
+                                                <ng-template #content>
+                                                    {{detail.operative | date:'dd/MM/yy HH:mm'}}
+                                                </ng-template>
+                                                <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
+                                                || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
+                                                || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
+                                                 ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'" (click)="onChangeTrafficLight(actionDetail)"></div>
+                                            </ejs-tooltip>
                                         </div>
                                     </div>
                                     <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
@@ -144,7 +149,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="actionsOne" class="row" *ngIf="i == 0 && !lite">
+                            <div id="actionsOne" class="row" *ngIf="i == 0 && !detail.compact">
                                 <div class="col-md-12">
                                   <div class="row">
                                     <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
@@ -246,12 +251,12 @@
                                         </div>
                                     </div>
                                     <div class="col-md-1">
-                                        <em class="d-flex justify-content-end pointer" [ngClass]="lite ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'" (click)="loadView()"></em>
+                                        <em class="d-flex justify-content-end pointer" [ngClass]="detail.compact ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'" (click)="loadView(actionDetail)"></em>
                                     </div>
                                   </div>
                                 </div>
                               </div>
-                              <div id="actionsSecond" class="row" *ngIf="i == 1 && !lite">
+                              <div id="actionsSecond" class="row" *ngIf="i == 1 && !detail.compact">
                                   <div class="col-md-12 py-1" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                       <div class="row">
                                           <div class="col-md-11">
@@ -357,7 +362,7 @@
                                   </div>
                               </div>
 
-                            <div id="actionsOneLite" class="row" *ngIf="i == 0 && lite">
+                            <div id="actionsOneLite" class="row" *ngIf="i == 0 && detail.compact">
                                 <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                     <div class="col-md-10 d-flex justify-content-end">
                                         <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
@@ -432,22 +437,26 @@
                                         </div>
                                     </div>
                                     <div class="col-md-1">
-                                        <em class="d-flex justify-content-end pointer" [ngClass]="lite ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'" (click)="loadView()"></em>
+                                        <em class="d-flex justify-content-end pointer" [ngClass]="detail.compact ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'" (click)="loadView(actionDetail)"></em>
                                     </div>
                                   </div>
                                 </div>
                               </div>
-                              <div id="actionsSecondLite" class="row" *ngIf="i == 1 && lite">
+                              <div id="actionsSecondLite" class="row" *ngIf="i == 1 && detail.compact">
                                   <div class="col-md-12" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                       <div class="row">
                                           <div class="col-md-11">
                                               <div class="row col-md-12">
                                                 <div class="col-md-1" style="max-width: 4.3% !important;">
+                                                    <ejs-tooltip>
+                                                        <ng-template #content>
+                                                            {{detail.operative | date:'dd/MM/yy HH:mm'}}
+                                                        </ng-template>
                                                         <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
                                                         || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
                                                         || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
                                                          ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'" (click)="onChangeTrafficLight(actionDetail)"></div>
-    
+                                                    </ejs-tooltip>
                                                 </div>
                                                   <div class="col-md-2 px-0 mr-1 max-width-agent">
                                                       <span class="label"><strong>Agente</strong></span><br>
