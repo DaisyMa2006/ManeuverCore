@@ -127,7 +127,7 @@ eventData: any [] = [];
   }
   loadEventForDB() {
     this.eventManerversControllerService.getEventById(this.eventUrlId).then((data) => {
-      if(!isNullOrUndefined(data)){
+      if(!this.utilities.isNullOrUndefined(data)){
         this.editActionsAll = this.actionClone == 'true' ? true : false;
         if(!isNullOrUndefined(data.element)){this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,data.element];}
         this.definedValuesForDefault(data.id,moment(data.date).format('MM/DD/YYYY HH:mm'),data.statusTypeId,data.eventTypeId,data.dna,data.description,data.element,false);
@@ -205,6 +205,7 @@ eventData: any [] = [];
       actionsDetailsByEvent.forEach(action => {
         let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
         if (!isNullOrUndefined(dataForPush)) {
+          dataForPush[0].compact = dataForPush[1].compact = true;
           if(this.actionClone == 'true' || this.utilities.isNullOrUndefined(dataForPush[0].userEditing) || dataForPush[0].userEditing == this.user.name){
             dataForPush[0].modeEdition = dataForPush[1].modeEdition = true;
           }
@@ -474,6 +475,7 @@ eventData: any [] = [];
     action.isNew = true; 
     action.modeEdition = true;
     action.userEditing = this.event.isNew ? null : this.user.name;
+    action.compact = false;
     return action;
   }
 
@@ -526,6 +528,7 @@ eventData: any [] = [];
     action.isNew = true;
     action.modeEdition = true;
     action.userEditing = this.event.isNew ? null : this.user.name;
+    action.compact = false;
     return action;
   }
 
@@ -1136,8 +1139,8 @@ eventData: any [] = [];
     window.close();
   }
 
-  loadView(){
-    this.lite = !this.lite;
+  loadView(actionsData){
+    actionsData[0].compact = actionsData[1].compact = !actionsData[0].compact;
   }
 
   generateMessageSioNotification(typeNotification: string, titleNotification: string, message: string, closeButton: boolean, cancelButton: boolean, confirmButton: boolean) {

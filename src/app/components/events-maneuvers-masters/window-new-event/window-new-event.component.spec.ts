@@ -720,9 +720,10 @@ describe('WindowNewEvent', () => {
   })
 
   it('loadView', () => {
-    component.lite = false;
-    component.loadView();
-    expect(component.lite).toBeTrue();
+    let dataTest = actionsTemporaryValidated.slice();
+    dataTest[0].compact = false;
+    component.loadView(dataTest);
+    expect(dataTest[0].compact).toBeTrue();
   })
 
 
