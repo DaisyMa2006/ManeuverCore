@@ -705,5 +705,25 @@ describe('WindowNewEvent', () => {
     expect(component.generateMessageSioNotification).toHaveBeenCalled();
   })
 
+  it('onChangeTrafficLight', () => {
+    spyOn(component, 'editActionsService');
+    component.onChangeTrafficLight(actionsTemporaryValidated.slice());
+    expect(component.editActionsService).toHaveBeenCalled();
+  })
+
+  it('onChangeTrafficLight operative null', () => {
+    spyOn(component, 'editActionsService');
+    let dataEvent = actionsTemporaryValidated.slice()[0];
+    dataEvent.operative = moment().toDate();
+    component.onChangeTrafficLight(actionsTemporaryValidated.slice());
+    expect(component.editActionsService).toHaveBeenCalled();
+  })
+
+  it('loadView', () => {
+    component.lite = false;
+    component.loadView();
+    expect(component.lite).toBeTrue();
+  })
+
 
 });
