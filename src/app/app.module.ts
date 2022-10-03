@@ -1,3 +1,4 @@
+import { EventsMastersValidityComponent } from './components/events-maneuvers-masters/events-masters-validity/events-masters-validity.component';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -239,6 +240,7 @@ import { ModalValidateElementComponent } from './components/modal-validate-eleme
     ModalNotificationValidatedComponent,
     ModalBulkUploadElementsComponent,
     ModalValidateElementComponent,
+    EventsMastersValidityComponent,
   ],
   entryComponents: [
     MessageComponent
