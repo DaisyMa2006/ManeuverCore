@@ -481,7 +481,6 @@ export class CreateEventMasterComponent implements OnInit {
       this.allElements = elements[0]; 
     }).catch((error) => {
       console.log(error);
-      
     });
   }
 
