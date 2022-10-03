@@ -213,7 +213,7 @@ describe('WindowNewEvent', () => {
   it('loadObjectActionsTemporary', () => {
     component.actionsTemporary = [];
     let dataActionsTemporaryTest = eventActionTemporaryMock[0];
-    dataActionsTemporaryTest.actionsTemporary = [...dataActionsTemporaryTest.actionsTemporary[0][0]]
+    dataActionsTemporaryTest.actionsTemporary = [...dataActionsTemporaryTest.actionsTemporary[0]]
     component.loadObjectActionsTemporary(dataActionsTemporaryTest);
     expect(component.actionsTemporary.length).toBeGreaterThan(0);
   });
@@ -703,6 +703,27 @@ describe('WindowNewEvent', () => {
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.replicateTimesFromIcon(dataEvent);
     expect(component.generateMessageSioNotification).toHaveBeenCalled();
+  })
+
+  it('onChangeTrafficLight', () => {
+    spyOn(component, 'editActionsService');
+    component.onChangeTrafficLight(actionsTemporaryValidated.slice());
+    expect(component.editActionsService).toHaveBeenCalled();
+  })
+
+  it('onChangeTrafficLight operative null', () => {
+    spyOn(component, 'editActionsService');
+    let dataEvent = actionsTemporaryValidated.slice()[0];
+    dataEvent.operative = moment().toDate();
+    component.onChangeTrafficLight(actionsTemporaryValidated.slice());
+    expect(component.editActionsService).toHaveBeenCalled();
+  })
+
+  it('loadView', () => {
+    let dataTest = actionsTemporaryValidated.slice();
+    dataTest[0].compact = false;
+    component.loadView(dataTest);
+    expect(dataTest[0].compact).toBeTrue();
   })
 
 
