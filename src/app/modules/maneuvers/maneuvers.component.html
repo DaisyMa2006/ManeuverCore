@@ -218,7 +218,7 @@
                             <ng-template #template let-data>
                                 <div (mouseover)="realEndDateConsignationValidation(data)">
                                     <div
-                                        *ngIf="(((realEndDateConsignmentIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realEndDateConsignmentIsOk && validated.REGISTRAR_FECHAS_REALES)); else showModalEndDate">
+                                    *ngIf="(((realEndDateConsignmentIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realEndDateConsignmentIsOk && validated.REGISTRAR_FECHAS_REALES)); else showModalEndDate">
                                         <div class="ponter" (click)="openCalendarEndRealDate(data)" data-toggle="modal"
                                             data-target="#endRealDateModal">
                                             <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
