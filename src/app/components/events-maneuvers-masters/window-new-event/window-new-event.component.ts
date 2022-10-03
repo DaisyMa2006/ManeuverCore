@@ -231,11 +231,11 @@ eventData: any [] = [];
     if(this.event.id == actionsTemporary[0].eventId){
       let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
       if(indexAction == -1){
-        actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+        actionsTemporary.forEach(action => { action.modeEdition = ((action.userEditing == this.user.name) || (this.utilities.isNullOrUndefined(action.userEditing))); });
         this.actionsTemporary.push(actionsTemporary);
       }else{
         this.actionsTemporary[indexAction].forEach(action => { 
-          action.modeEdition = (action.userEditing == this.user.name); 
+          action.modeEdition = ((action.userEditing == this.user.name) || (this.utilities.isNullOrUndefined(action.userEditing))); 
           action.massProcessing = false;
         });
       }
@@ -275,15 +275,19 @@ eventData: any [] = [];
   updateActionsTemporaryModeListener(actionsTemporary){
     let indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
     if(indexActions != -1 && actionsTemporary.length == 2){
-      actionsTemporary.forEach(action => { action.modeEdition = (action.userEditing == this.user.name); });
+      actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing)); 
+      actionsTemporary[0].compact = actionsTemporary[1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
       this.actionsTemporary[indexActions] = [...actionsTemporary];
     }
     else
       if(indexActions != -1 && actionsTemporary.length == 1){
         let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
         if(indexAction != -1){
-          actionsTemporary[0].modeEdition = (actionsTemporary[0].userEditing == this.user.name);
           this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+          this.actionsTemporary[indexActions][0].userEditing = this.actionsTemporary[indexActions][1].userEditing = actionsTemporary[0].userEditing;
+          this.actionsTemporary[indexActions][0].modeEdition = this.actionsTemporary[indexActions][1].modeEdition =  ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing)); 
+          this.actionsTemporary[indexActions][0].compact = this.actionsTemporary[indexActions][1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact; 
+          this.actionsTemporary = [...this.actionsTemporary];
         }
       }
   }             
@@ -309,6 +313,7 @@ eventData: any [] = [];
             actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
           this.generateMessageSioNotification('error', '', 'El usuario '+ actionsTemporary[0].userEditing +' te ha sacado del modo de edición.', true, true, false);
           }
+          actionsTemporary[0].compact = actionsTemporary[1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexAction][0].compact) ? true : this.actionsTemporary[indexAction][0].compact;
           this.actionsTemporary[indexAction] = [...actionsTemporary];
         }
       }
