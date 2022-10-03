@@ -143,7 +143,7 @@
                                                 <em [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, true)"></em>
                                             </div>
                                         </div>
-                                        <div class="col-md-10 d-flex justify-content-end">
+                                        <div class="col-md-11 d-flex justify-content-end">
                                             <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
                                         </div>
                                     </div>
@@ -257,9 +257,9 @@
                                 </div>
                               </div>
                               <div id="actionsSecond" class="row" *ngIf="i == 1 && !detail.compact">
-                                  <div class="col-md-12 py-1" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                                  <div class="col-md-12 py-1">
                                       <div class="row">
-                                          <div class="col-md-11">
+                                          <div class="col-md-11"  [ngClass]="detail.modeEdition ?'':'disable-div'">
                                               <div class="row col-md-12">
                                                   <div class="col-md-2 px-0 mr-1">
                                                       <span class="label"><strong>Agente</strong></span><br>
@@ -344,7 +344,7 @@
                                                     <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;" (click)="replicateTimesFromIcon(detail)"></em>
                                                 </div>
                                               </div>
-                                              <div class="row d-flex justify-content-end mr-4">
+                                              <div class="row d-flex justify-content-end mr-3">
                                                 <span class="sio-message-error" *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>
                                               </div>
                                           </div>
@@ -363,8 +363,8 @@
                               </div>
 
                             <div id="actionsOneLite" class="row" *ngIf="i == 0 && detail.compact">
-                                <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
-                                    <div class="col-md-10 d-flex justify-content-end">
+                                <div class="col-md-12">
+                                    <div class="col-md-11 d-flex justify-content-end">
                                         <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
                                     </div>
                                 </div>
@@ -443,9 +443,9 @@
                                 </div>
                               </div>
                               <div id="actionsSecondLite" class="row" *ngIf="i == 1 && detail.compact">
-                                  <div class="col-md-12" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                                  <div class="col-md-12">
                                       <div class="row">
-                                          <div class="col-md-11">
+                                          <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                               <div class="row col-md-12">
                                                 <div class="col-md-1" style="max-width: 4.3% !important;">
                                                     <ejs-tooltip>
@@ -529,7 +529,7 @@
                                                     <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;" (click)="replicateTimesFromIcon(detail)"></em>
                                                 </div>
                                               </div>
-                                              <div class="row d-flex justify-content-end mr-4">
+                                              <div class="row d-flex justify-content-end mr-2">
                                                 <span class="sio-message-error" *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>
                                               </div>
                                           </div>
