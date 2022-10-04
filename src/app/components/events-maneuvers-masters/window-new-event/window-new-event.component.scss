@@ -24,6 +24,11 @@
     max-width: 8.666667%;
 }
 
+.col-md-2-event-lite{
+    flex: 0 0 16.666667%;
+    max-width: 8.3%;
+}
+
 .col-md-1-event-actions{
     flex: 0 0 8.333333%;
     max-width: 5.333333%;
@@ -69,12 +74,17 @@
     max-width: 10.333333%;
 }
 
-.ml-3-header {
-    padding-left: 0.8rem !important;
+.col-md-5-header {
+    flex: 0 0 40.8% !important;
+    max-width: 40.8% !important;
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
 }
 
-.ml-4-header {
-    margin-left: 4.8rem !important;
+.max-width-agent{
+    max-width: 14.2% !important;
 }
 
 @media screen and (max-width: 1600px) { 
@@ -82,11 +92,21 @@
         margin-left: 3rem !important;
     }
 
-    .ml-3-header {
-        padding-left: 0.5rem !important;
+    .col-md-5-header {
+        flex: 0 0 41.3% !important;
+        max-width: 41.3% !important;
+        position: relative;
+        width: 100%;
+        padding-right: 15px;
+        padding-left: 15px;
     }
 
-    .ml-4-header {
-        margin-left: 3.8rem !important;
+    .col-md-2-event-lite{
+        flex: 0 0 16.666667%;
+        max-width: 8.666667%;
+    }
+
+    .max-width-agent{
+        max-width: 14% !important;
     }
 }
