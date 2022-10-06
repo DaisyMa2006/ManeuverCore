@@ -43,6 +43,13 @@ import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
         return this.httpClient.post('masterEvent/validateEvents', EventsToDelete)
     }
 
+    getUnavailabilitiesMasterEvents(){
+        return this.httpClient.get('masterEvent/get-events-open');
+    }
+    finalizeEventsMaster(){
+        return this.httpClient.post('masterEvent/finalize-master-events',{});
+    }
+
     private extractArrayData(res: Response) {
         let body = res.json();
         return body ||  [];
