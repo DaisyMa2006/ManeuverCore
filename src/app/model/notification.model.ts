@@ -3,4 +3,5 @@ export class NotificationModel {
     companyName: string;
     companyShortName: string;
     userName: string;
+    isUserCND: boolean;
 }
