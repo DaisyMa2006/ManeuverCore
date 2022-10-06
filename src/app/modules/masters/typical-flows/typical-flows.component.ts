@@ -119,6 +119,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       this.companiesList = data;
     });
     this.elementsService.getSubstations().subscribe((data) => {
+      console.log(data); //Substations list ************************************************************************
         this.substationsList = data;
         this.subAreaList = data;
     });

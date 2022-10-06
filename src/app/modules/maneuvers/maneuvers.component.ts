@@ -248,7 +248,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   tooltipShowView: string = "Vista: Afectaciones día";
   agentSuspension: boolean;
 
-
   constructor(
     private formBuider: FormBuilder,
     private maneuversService: ManeuversService,
@@ -1405,13 +1404,15 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // Si no existe registro real de fecha/hora de inicio para una consignación o si existe al menos un elemento 
   // adicional con fecha de inicio real y sin fecha de finalización real, no se habilitará el registro
   // de la respectiva fecha/hora real final de la consignación.
-  realEndDateConsignationValidation(data: any) {
+  realEndDateConsignationValidation(data: any) {    
     const index = this.data.findIndex(item => item.consecutive == data.id);
-    const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations;
+    const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation => environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) &&data.elementId == typeAffectation.elementId);
+
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
     const elementsithRealStartDates = element.filter(startDate => startDate.realStartDate != null).length;
     if (!this.utilities.isNullOrUndefined(this.data[index].realStartDate) && ((this.data[index].actualStatus.value === 'Aprobada') || (this.data[index].actualStatus.value === 'EnEjecucion') || (this.data[index].actualStatus.value === 'Ejecutada'))) {
-      if ((elementsithRealStartDates == 0 && elementsWithRealEndDate == 0) || (elementsithRealStartDates == element.length && elementsWithRealEndDate == element.length)) {
+
+      if ((element.length == 0) || (elementsithRealStartDates == element.length && elementsWithRealEndDate == element.length)) {
         this.realEndDateConsignmentIsOk = true;
       } else {
         this.realEndDateConsignmentIsOk = false;
