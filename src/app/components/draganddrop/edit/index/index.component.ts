@@ -80,6 +80,10 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   statusCompare: string;
   user: object;
   flow: any;
+  actionsCountRecursive: number;
+  actionsToSetTime = [];
+  actionEventClicked: any;
+  timeTypeClicked: string;
   get actions(): Array<any> {
     return this._actions;
   }
@@ -572,6 +576,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   editModeListenerAction(actions: any) {
     this.actionsServiceEvent.changeTime(true);
     actions.forEach(action => {
+      action["agentClass"] = this.getCssAgent(action.elementId);  
       let selectedAction = this.actions[action.order].selected;
       this.actions[action.order] = action;
       this.actions[action.order].daysBetween = this.utils.betweenTwoDates(this.flow.startDate, action.scheduledStartDate);
@@ -1293,8 +1298,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   valueChangeInstructionTime(event) {
     if (this.checkValidationTime) {
-      let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
-      this.setTimesActions(positionActionInArray, event, 'instructionTime');
+      this.actionsCountRecursive = 0;
+      this.actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
+      this.actionEventClicked = event;
+      this.timeTypeClicked = 'instructionTime';
+      this.setTimesActions(this.actionEventClicked, this.timeTypeClicked);
     } else {
       this.updateFieldsService(event.action, false);
     }
@@ -1302,8 +1310,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   valueChangeOccurrenceTime(event) {
     if (this.checkValidationTime) {
-      let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
-      this.setTimesActions(positionActionInArray, event, 'occurrenceTime');
+      this.actionsCountRecursive = 0;
+      this.actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
+      this.actionEventClicked = event;
+      this.timeTypeClicked = 'occurrenceTime';
+      this.setTimesActions(this.actionEventClicked, this.timeTypeClicked);
     } else {
       if (event.action.causeOperationalId == environment.event && this.typePanel == 'event' && (event.action.actionType.typeId == environment.co || event.action.actionType.typeId == environment.pvq ||
         event.action.actionType.typeId == environment.cop || event.action.actionType.typeId == environment.ms)) {
@@ -1317,60 +1328,62 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   valueChangeConfirmationTime(event) {
     if (this.checkValidationTime) {
-      let positionActionInArray = this.actions.findIndex(itemAction => itemAction.id == event.action.id);
-      this.setTimesActions(positionActionInArray, event, 'confirmationTime');
+      this.actionsCountRecursive = 0;
+      this.actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
+      this.actionEventClicked = event;
+      this.timeTypeClicked = 'confirmationTime';
+      this.setTimesActions(this.actionEventClicked, this.timeTypeClicked);
     } else {
       this.updateFieldsService(event.action, false);
     }
   }
 
-  setTimesActions(positionActionInArray, infoActionToSet, timeSet) {
-    let actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
-    actionsToSetTime.push(infoActionToSet.action);
-    actionsToSetTime.forEach(actionToSetTime => {
-      if (infoActionToSet.instructionTimeChecked) {
-        actionToSetTime.instructionTimeChecked = true;
-      } else {
-        this.cleanErrorInActions(actionToSetTime.id);
-        switch (timeSet) {
-          case 'instructionTime':
-            if ((!actionToSetTime.disabledInstructionTime || (actionToSetTime.disabledInstructionTime && actionToSetTime.causeOperationalId == environment.event && this.typePanel == 'event')) && this.utilities.isNullOrUndefined(actionToSetTime.instructionTime)) {
-              actionToSetTime.instructionTime = infoActionToSet.dateTimeSelected;
-              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
-              this.updateFieldsService(actionToSetTime, false);
-            }
-            break;
-          case 'occurrenceTime':
-            if (this.utilities.isNullOrUndefined(actionToSetTime.occurrenceTime)) {
-              actionToSetTime.occurrenceTime = infoActionToSet.dateTimeSelected;
-              actionToSetTime.occurrenceTimeChecked = true;
-              actionToSetTime.confirmationTime = actionToSetTime.actionType.typeId == environment.ce || actionToSetTime.actionType.typeId == environment.c || actionToSetTime.actionTypeId == environment.verification_action ? actionToSetTime.occurrenceTime : null;
-              actionToSetTime.confirmationTimeChecked = !this.utilities.isNullOrUndefined(actionToSetTime.confirmationTime);
-              actionToSetTime.instructionTimeChecked = true;
-              actionToSetTime.instructionTime = this.utilities.isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.occurrenceTime : actionToSetTime.instructionTime;
-              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
-              let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
-              this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-              this.updateFieldsService(actionToSetTime, false);
-            }
-            break;
-          case 'confirmationTime':
-            if (this.utilities.isNullOrUndefined(actionToSetTime.confirmationTime)) {
-              actionToSetTime.confirmationTimeChecked = true;
-              actionToSetTime.confirmationTime = infoActionToSet.dateTimeSelected;
-              actionToSetTime.occurrenceTime = actionToSetTime.occurrenceTime == null ? actionToSetTime.confirmationTime : actionToSetTime.occurrenceTime;
-              actionToSetTime.occurrenceTimeChecked = actionToSetTime.occurrenceTime != null ? true : actionToSetTime.occurrenceTimeChecked;
-              actionToSetTime.instructionTime = this.utilities.isNullOrUndefined(actionToSetTime.instructionTime) ? actionToSetTime.confirmationTime : actionToSetTime.instructionTime;
-              actionToSetTime.instructionTimeChecked = actionToSetTime.instructionTime != null ? true : actionToSetTime.instructionTimeChecked;
-              actionToSetTime.statusTypeId = this.setStatusActionWhenSetTimes(timeSet, actionToSetTime);
-              let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
-              this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
-              this.updateFieldsService(actionToSetTime, false);
-            }
-            break;
-        }
+  setTimesActions(infoActionToSet, timeSet) {
+    if(this.actionsToSetTime.length == 0)
+      this.actionsToSetTime.push(infoActionToSet.action);
+
+    if (infoActionToSet.instructionTimeChecked) {
+      this.actionsToSetTime[this.actionsCountRecursive].instructionTimeChecked = true;
+    } else {
+      this.cleanErrorInActions(this.actionsToSetTime[this.actionsCountRecursive].id);
+      switch (timeSet) {
+        case 'instructionTime':
+          if ((!this.actionsToSetTime[this.actionsCountRecursive].disabledInstructionTime || (this.actionsToSetTime[this.actionsCountRecursive].disabledInstructionTime && this.actionsToSetTime[this.actionsCountRecursive].causeOperationalId == environment.event && this.typePanel == 'event')) && this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].instructionTime)) {
+            this.actionsToSetTime[this.actionsCountRecursive].instructionTime = infoActionToSet.dateTimeSelected;
+            this.actionsToSetTime[this.actionsCountRecursive].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actionsToSetTime[this.actionsCountRecursive]);
+            this.updateFieldsService(this.actionsToSetTime[this.actionsCountRecursive], false);
+          }
+          break;
+        case 'occurrenceTime':
+          if (this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime)) {
+            this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime = infoActionToSet.dateTimeSelected;
+            this.actionsToSetTime[this.actionsCountRecursive].occurrenceTimeChecked = true;
+            this.actionsToSetTime[this.actionsCountRecursive].confirmationTime = this.actionsToSetTime[this.actionsCountRecursive].actionType.typeId == environment.ce || this.actionsToSetTime[this.actionsCountRecursive].actionType.typeId == environment.c || this.actionsToSetTime[this.actionsCountRecursive].actionTypeId == environment.verification_action ? this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime : null;
+            this.actionsToSetTime[this.actionsCountRecursive].confirmationTimeChecked = !this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].confirmationTime);
+            this.actionsToSetTime[this.actionsCountRecursive].instructionTimeChecked = true;
+            this.actionsToSetTime[this.actionsCountRecursive].instructionTime = this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].instructionTime) ? this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime : this.actionsToSetTime[this.actionsCountRecursive].instructionTime;
+            this.actionsToSetTime[this.actionsCountRecursive].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actionsToSetTime[this.actionsCountRecursive]);
+            let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions);
+            this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+            this.updateFieldsService(this.actionsToSetTime[this.actionsCountRecursive], false);
+          }
+          break;
+        case 'confirmationTime':
+          if (this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].confirmationTime)) {
+            this.actionsToSetTime[this.actionsCountRecursive].confirmationTimeChecked = true;
+            this.actionsToSetTime[this.actionsCountRecursive].confirmationTime = infoActionToSet.dateTimeSelected;
+            this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime = this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime == null ? this.actionsToSetTime[this.actionsCountRecursive].confirmationTime : this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime;
+            this.actionsToSetTime[this.actionsCountRecursive].occurrenceTimeChecked = this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime != null ? true : this.actionsToSetTime[this.actionsCountRecursive].occurrenceTimeChecked;
+            this.actionsToSetTime[this.actionsCountRecursive].instructionTime = this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].instructionTime) ? this.actionsToSetTime[this.actionsCountRecursive].confirmationTime : this.actionsToSetTime[this.actionsCountRecursive].instructionTime;
+            this.actionsToSetTime[this.actionsCountRecursive].instructionTimeChecked = this.actionsToSetTime[this.actionsCountRecursive].instructionTime != null ? true : this.actionsToSetTime[this.actionsCountRecursive].instructionTimeChecked;
+            this.actionsToSetTime[this.actionsCountRecursive].statusTypeId = this.setStatusActionWhenSetTimes(timeSet, this.actionsToSetTime[this.actionsCountRecursive]);
+            let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+            this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked);
+            this.updateFieldsService(this.actionsToSetTime[this.actionsCountRecursive], false);
+          }
+          break;
       }
-    });
+    }
   }
 
   cleanErrorInActions(idAction) {
@@ -1461,6 +1474,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actionService.updateFields(action, action.id, this.validated.USUARIO_CND)
       .then(() => {
         this.loadingScreenService.stopLoading();
+        if(this.actionsToSetTime.length > 1){
+          this.actionsCountRecursive++;
+          if(this.actionsCountRecursive != this.actionsToSetTime.length){
+            this.setTimesActions(this.actionEventClicked, this.timeTypeClicked)
+          }
+        }
         if (changeTimeModal) {
           this.cndChangeTime = true;
           this.actionCND = action;
