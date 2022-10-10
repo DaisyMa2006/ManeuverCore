@@ -20,6 +20,7 @@ import { SioAlertModel } from '@shared/model/sio-alert.model';
 import * as XLSX from 'xlsx';
 import Utils from '@utils/utils';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { EventsMastersValidityComponent } from '../events-masters-validity/events-masters-validity.component';
 
 @Component({
   selector: 'events-masters',
@@ -68,6 +69,7 @@ export class EventsMastersComponent implements OnInit {
   agents: Array<any> = [];
   utils: any;
   private sioAlert: any;
+  @ViewChild(EventsMastersValidityComponent, { static: false }) public eventMastersValidity: EventsMastersValidityComponent;
 
   constructor(private actionService: ActionService,
     private typeValuesService: TypeValuesService,
@@ -93,6 +95,7 @@ export class EventsMastersComponent implements OnInit {
   setToolbarGrid(arg:Array<string>){
     let toolbar:(ToolbarItems | ItemModel)[];
     toolbar = [{ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' },
+      { text: 'Vigencias', tooltipText: 'Vigencias', prefixIcon: 'sio-icon ico-pendientes-01', id: 'btnValidity', align: 'Right' },
       { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' },
       { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
       { text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left' },
@@ -109,7 +112,7 @@ export class EventsMastersComponent implements OnInit {
     this.pageSettings = { pageSizes: true, pageSize: 20 };
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filterSettings = { type: 'Menu' };
-    let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport'];
+    let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnValidity', 'btnLoadEns', 'btnExcelExport'];
     this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
     this.toolbarOptions = this.setToolbarGrid(buttons);
   }
@@ -268,6 +271,9 @@ export class EventsMastersComponent implements OnInit {
       case 'btnGenerate':
         this.generateAutomaticMasterEvent();
         break;
+      case 'btnValidity':
+        this.eventMastersValidity.showModal();
+        break;
     }
   }
 
@@ -288,11 +294,11 @@ export class EventsMastersComponent implements OnInit {
 
   validateButtonsGrid() {
     if(this.grid.getSelectedRecords().length > 0){
-      let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
+      let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate','btnValidity', 'btnLoadEns', 'btnExcelExport']
       this.toolbarOptions = this.setToolbarGrid(buttons);
       setTimeout(() => { this.enableOrDisableButtons(); }, 40);
     }else{
-      let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
+      let buttons = ['btnNewEventsMasters', 'btnGenerate','btnValidity', 'btnLoadEns', 'btnExcelExport']
       this.toolbarOptions = this.setToolbarGrid(buttons);
       setTimeout(() => { this.enableOrDisableButtons(); }, 40);
     }
