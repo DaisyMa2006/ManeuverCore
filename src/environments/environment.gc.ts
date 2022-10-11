@@ -892,7 +892,7 @@ export const environment = {
 
   systemsList : ["Demanda", "Otros Equipos", "Sdl", "Stn", "Str", "Generación"],
   qualitySchemeList : ["Stn","Str","Nulo"],
-  typeIdList : ["Derivación", "BahiaOP", "LineaOP", "TransformadorOP"],
+  typeIdList : ["Derivación", "BahiaOp", "LineaOP", "TransformadorOP"],
   typeAffectations: ["(AP)", "(RD)", "(CamBarra)", "(D)", "(DD)", "(DA)", "(OpeDeg)"]
   
 };
