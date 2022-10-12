@@ -298,6 +298,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     this.action.elementType = event.itemData != null ? event.itemData.elementType : undefined;
     this.setDetailedCausesFromMatrix(this.action.elementType, this.action.elementId);
     this.changeElement.emit(this.action);
+    this.$additionalFieldsEdit.loadAditionalFields(this.action);
     if (this.action.actionTypeId != null && this.typePanel != "typicalsFlows") {
       this.$additionalFieldsEdit.updateDataConsignment(this.action);
       this.$additionalFieldsEdit.updateDataDetailedCauses();
