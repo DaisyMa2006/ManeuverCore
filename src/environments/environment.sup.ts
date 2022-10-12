@@ -866,7 +866,7 @@ export const environment = {
     },
     {
       method: "validateTypeId",
-      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOP, LineaOP y TransformadorOP", "El campo TypeId es obligatorio"]
+      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOp, LineaOP y TransformadorOP", "El campo TypeId es obligatorio"]
     },
     {
       method: "validateCompany",
@@ -892,7 +892,7 @@ export const environment = {
 
   systemsList : ["Demanda", "Otros Equipos", "Sdl", "Stn", "Str", "Generación"],
   qualitySchemeList : ["Stn","Str","Nulo"],
-  typeIdList : ["Derivación", "BahiaOP", "LineaOP", "TransformadorOP"],
+  typeIdList : ["Derivación", "BahiaOp", "LineaOP", "TransformadorOP"],
   typeAffectations: ["(AP)", "(RD)", "(CamBarra)", "(D)", "(DD)", "(DA)", "(OpeDeg)"]
   
 };

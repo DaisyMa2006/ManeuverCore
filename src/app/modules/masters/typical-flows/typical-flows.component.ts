@@ -553,7 +553,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
     return new Promise((resolve) => {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateTensionSE").errors;
       let errorInFile = posibleErrors[0];
-      let ep = new RegExp('^\\d+$');
+      let ep = new RegExp('^[0-9]+|\.[0-9]+$');
       if(!ep.test(TensionSE))
         errorInFile = posibleErrors[1];
       else if(TensionSE == '')
