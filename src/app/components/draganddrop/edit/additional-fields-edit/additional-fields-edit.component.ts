@@ -1254,6 +1254,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         break;
       case environment.cambioDisponibilidad:
         this.availabalityValue = 1;
+        this.numberFieldProperties.max = 99;
         break;
       case environment.finalizaCambioDisponibilidad:
         this.getAvailableByActionsHistory().then(()=>{});
