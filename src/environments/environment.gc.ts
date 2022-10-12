@@ -866,7 +866,7 @@ export const environment = {
     },
     {
       method: "validateTypeId",
-      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOP, LineaOP y TransformadorOP", "El campo TypeId es obligatorio"]
+      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOp, LineaOP y TransformadorOP", "El campo TypeId es obligatorio"]
     },
     {
       method: "validateCompany",
