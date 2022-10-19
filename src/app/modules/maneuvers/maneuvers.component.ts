@@ -511,6 +511,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   editConsigmentByFlowListener(consignment) {
+    console.log("Ejecutando real time Prox maniobra");
+    console.log(consignment);    
     let indexConsiment = this.data.findIndex(itemConsigment => itemConsigment.id == consignment.id);
     if (indexConsiment != -1) {
 
@@ -542,7 +544,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  editManeuverModeListener(flowEdited){
+  editManeuverModeListener(flowEdited){   
     let consigmenteindex = this.data.findIndex(itemConsigment => itemConsigment.id == flowEdited.flow.consignmentId);
     if(consigmenteindex != -1){
       let flowIndex = this.data[consigmenteindex].flows.findIndex(flowItem => flowItem.consecutive == flowEdited.flow.consecutive);
@@ -1838,7 +1840,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
               } else { this.errorFileRecele(); }
             },
               error => {
-                this.errorFileRecele();
+                this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));                
               });
         }
         else {
