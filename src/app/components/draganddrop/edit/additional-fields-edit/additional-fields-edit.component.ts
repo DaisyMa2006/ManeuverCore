@@ -19,6 +19,7 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import { Guid } from 'guid-typescript';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { Subscription } from 'rxjs';
+import { ActionService } from '@services/sio/action.service';
 
 declare var require: any
 var $ = require('jquery');
@@ -92,11 +93,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
   subsystemsNoOperative = { elementId: '', subSystems: [] };
   loadSubsystemsSuscription: Subscription;
   equiposCausantesForModal = [];
+  availabalityValue = 0;
+  actionsHistory = [];
+  elementIdSearchAction : string = '';
 
   constructor(
     private typeValuesService: TypeValuesService,
     private elementsService: ElementsService,
     private sioAlertService: SioAlertService,
+    private actionService: ActionService,
     private loadingScreenService: LoadingScreenService,
     private route: ActivatedRoute,
     private actionsServiceEvent: ActionsServiceEvent) {
@@ -615,8 +620,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.number.forEach(itemNumber => {
       this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
       defaultValueNewAvailability = this.getDefaultValue(itemNumber.description);
-      if (this.action.actionTypeId == environment.finalizaCambioDisponibilidad || this.action.actionTypeId == environment.type_values.disponible) { defaultValueNewAvailability = 100 }
-      else { this.enabledInput = false; }
+      if(itemNumber.label == "Disponibilidad [%]" || itemNumber.label == "Disponibilidad [MW]"){
+        this.getAvailabilityByActionType();
+        defaultValueNewAvailability = this.availabalityValue;
+      }
       this.numberFields.push([itemNumber, defaultValueNewAvailability]);
       this.setValueNumber(defaultValueNewAvailability, itemNumber.label)
     });
@@ -939,7 +946,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   disabledNewAvailability(status) {
-    let inputNewAvailability = $(`#Disponibilidad${this.action.position}`)
+    let inputNewAvailability = $(`#Disponibilidad${this.action.position} :input`)
     if (status) { inputNewAvailability.attr('disabled', 'disabled') }
     else { inputNewAvailability.removeAttr('disabled') }
   }
@@ -1232,5 +1239,87 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   updateCneZoneEvent() {
     this.updateCneZone.emit(this.action);
+  }
+
+  getAvailabilityByActionType(){
+    let disabledAvailability = false;
+    switch (this.action.actionTypeId) {
+      case environment.indisponible:
+        this.availabalityValue = 0;
+        disabledAvailability = true;
+        break;
+      case environment.type_values.disponible:
+        this.availabalityValue = 100;
+        disabledAvailability = true;
+        break;
+      case environment.cambioDisponibilidad:
+        this.availabalityValue = 1;
+        this.numberFieldProperties.max = 99;
+        this.numberFieldProperties.min = 1;
+        break;
+      case environment.finalizaCambioDisponibilidad:
+        this.getAvailableByActionsHistory().then(()=>{});
+        break;
+    }
+    this.setValueAvailability();
+    if(this.action.actionTypeId != environment.finalizaCambioDisponibilidad){
+      this.disabledNewAvailability(disabledAvailability);
+    }
+  }
+
+  getAvailableByActionsHistory(){
+    return new Promise((resolve)=>{
+      this.availabalityValue = 100;
+    this.numberFieldProperties.max = 100;
+    this.numberFieldProperties.min = 0;
+    const paramsActions = {
+      elementIds : [this.action.elementId],
+      limitTo : 1000,
+      sourceCND : true
+    }
+      this.actionService.filterActions(paramsActions).then((data) => {
+        this.actionsHistory = data;
+        this.searchAvailability();
+        this.setValueAvailability();
+        this.loadingScreenService.stopLoading();
+        resolve(true);
+      })
+      .catch((err) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(err));
+      });
+    })
+    
+  }
+
+  searchAvailability(){
+    this.actionsHistory.sort((a, b) => (a.occurrenceTime > b.occurrenceTime ? -1 : 1));
+    let actionsByElement = this.actionsHistory.filter(x=> x.elementId == this.action.elementId && (x.actionTypeId == environment.cambioDisponibilidad || x.actionTypeId == environment.finalizaCambioDisponibilidad));
+    actionsByElement.sort((a, b) => (a.occurrenceTime > b.occurrenceTime ? -1 : 1));
+    let actionSearch = [];
+    let disabledAvailability = false;
+    for(let i=0; i<actionsByElement.length; i++){
+      if(actionsByElement['actionTypeId'] == environment.finalizaCambioDisponibilidad){
+        actionSearch.push(i);
+      }else if(actionSearch.length == 0){
+          this.availabalityValue = actionsByElement[i].newAvailability;
+          this.numberFieldProperties.max = this.availabalityValue;
+          this.elementIdSearchAction = this.action.elementId;
+          disabledAvailability = true;      
+        break;
+      }
+    }
+    this.disabledNewAvailability(disabledAvailability);
+  }
+
+  setValueAvailability(value : any = null){
+    if(this.actionList && this.actionList.length > 0){
+      const index = this.actionList[1].findIndex(x=>x[0].fieldName == "NewAvailability");
+      if(index != -1){
+        this.actionList[1][index][1] = value == null ? this.availabalityValue : value;
+        this.actionList = [...this.actionList];
+        this.copyActionList = [...this.actionList];
+      }
+    }
   }
 }

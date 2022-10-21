@@ -53,7 +53,7 @@
             <label id="numberField{{action.position}}" for="field1"
                 class="fieldHeading hide-div">{{item[0].label}}:</label>
             <ejs-numerictextbox #numericTextBox
-                id="{{item[0].label | ReplaceCharacteres: '[%]':'' | replace :' ':'' |  removeAccent}}{{action.position}}"
+                id="{{item[0].label | ReplaceCharacteres: '[%]':'' | ReplaceCharacteres: '[MW]':'' | replace :' ':'' |  removeAccent}}{{action.position}}"
                 [showSpinButton]='false' validateDecimalOnType='true' value='{{item[1]}}'
                 [decimals]='numberFieldProperties.decimals' strictMode="numberFieldProperties.strictMode"
                 [max]="numberFieldProperties.max" [min]="numberFieldProperties.min"

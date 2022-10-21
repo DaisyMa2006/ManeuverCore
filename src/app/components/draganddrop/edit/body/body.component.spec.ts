@@ -590,7 +590,7 @@ describe('BodyComponent', () => {
       item: { innerText: 'a' }
     }
 
-    const childComponent = jasmine.createSpyObj('$additionalFieldsEdit', ['disableCauseOperational', 'loadSuplementarySchemes', 'updateDataConsignment', 'updateDataDetailedCauses']);
+    const childComponent = jasmine.createSpyObj('$additionalFieldsEdit', ['disableCauseOperational', 'loadSuplementarySchemes', 'updateDataConsignment', 'updateDataDetailedCauses','loadAditionalFields']);
     component['editUtils'].elementExistInList = () => { return true }
     component.$additionalFieldsEdit = childComponent;
     const data = {
@@ -611,7 +611,7 @@ describe('BodyComponent', () => {
       },
       item: { innerText: 'a' }
     }
-    const childComponent = jasmine.createSpyObj('$additionalFieldsEdit', ['disableCauseOperational', 'loadSuplementarySchemes', 'updateDataConsignment', 'updateDataDetailedCauses']);
+    const childComponent = jasmine.createSpyObj('$additionalFieldsEdit', ['disableCauseOperational', 'loadSuplementarySchemes', 'updateDataConsignment', 'updateDataDetailedCauses','loadAditionalFields']);
     component['editUtils'].elementExistInList = () => { return true }
     component.$additionalFieldsEdit = childComponent;
     spyOn(elementsService, 'getElementById').and.returnValue(Promise.reject({ status: 500 }))
