@@ -511,8 +511,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   editConsigmentByFlowListener(consignment) {
-    console.log("Ejecutando real time Prox maniobra");
-    console.log(consignment);    
     let indexConsiment = this.data.findIndex(itemConsigment => itemConsigment.id == consignment.id);
     if (indexConsiment != -1) {
 

@@ -199,7 +199,7 @@ eventData: any [] = [];
   }
   //Carga data de las acciones temporales
   loadObjectActionsTemporary(data) {
-   if (data.actionsTemporary.length != 0) {
+    if (data.actionsTemporary.length != 0) {
       let actionsDetailsByEvent = [...data.actionsTemporary];
       this.actionsTemporary = [];
       actionsDetailsByEvent.forEach(action => {

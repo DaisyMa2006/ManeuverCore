@@ -50,11 +50,11 @@
                 </e-column>
                 <e-column field='observationSuspension' headerText='Observaciones' width='140'>
                     <ng-template #template let-data>
-                        <div *ngIf="!data.modeEdition; else observationEdit">
+                        <div id="observation" *ngIf="!data.modeEdition; else observationEdit">
                             {{data.observation}}
                         </div>
                         <ng-template #observationEdit>
-                            <div>
+                            <div id="observationEdit">
                                 <input class="e-input" type="text" value="{{data.observation}}" (input)="changeObservation($event.target)" maxlength="50"/>
                             </div>
                         </ng-template>
@@ -62,7 +62,7 @@
                 </e-column>
                 <e-column  headerText='Acciones' width='90'>
                     <ng-template #template let-data>
-                        <div [ngClass]="{'disabled': !validated.EDITAR_MODAL_SUSPENSION}">
+                        <div id="optionsSuspension" [ngClass]="{'disabled': !validated.EDITAR_MODAL_SUSPENSION}">
                             <span (click)="clickedEdit(data)"  class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition">                
                             </span>
                             <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                

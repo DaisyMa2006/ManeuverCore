@@ -153,7 +153,7 @@
                                 <div class="col-md-12">
                                   <div class="row">
                                     <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
-                                        <div class="row col-md-12">
+                                        <div id="actionOne" class="row col-md-12">
                                           <div class="col-md-1-field pr-0" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
                                               <span class="label" *ngIf="detail.modeEdition"><strong>Buscar</strong></span><br>
                                               <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
@@ -187,7 +187,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-2-event-actions ml-4">
+                                            <div id="actionOne" class="col-md-2-event-actions ml-4">
                                               <span class="label"><strong></strong></span><br>
                                               <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 1)" 
                                               [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
@@ -198,7 +198,7 @@
                                               <br>
                                               <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)" *ngIf="detail.validatedTypeElement"></ejs-checkbox>
                                           </div>
-                                          <div class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                                          <div id="actionInstructionOne" class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                               <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined) && (detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') 
                                                                             && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'))">
                                                   <div>
@@ -213,7 +213,7 @@
                                                   </div>
                                               </div>
                                           </div>
-                                          <div class="col-md-2-event-actions mr-4">
+                                          <div id="occurrenceTimeOne" class="col-md-2-event-actions mr-4">
                                               <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                   <div>
                                                       <span class="label"><strong></strong></span><br>
@@ -227,7 +227,7 @@
                                                   </div>
                                               </div>
                                           </div>
-                                          <div class="col-md-2-event-actions mr-4">
+                                          <div id="confirmationTimeOne" class="col-md-2-event-actions mr-4">
                                               <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
                                                   <div>
                                                       <span class="label"><strong></strong></span><br>
@@ -241,11 +241,11 @@
                                                   </div>
                                               </div>
                                           </div>
-                                            <div class="col-md-1-event-actions-end">
+                                            <div id="checkboxOne" class="col-md-1-event-actions-end">
                                                 <br>
                                                 <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
                                             </div>
-                                            <div class="mt-4 mx-0">
+                                            <div id="replicateTimeOne" class="mt-4 mx-0">
                                                 <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;" (click)="replicateTimesFromIcon(detail)"></em>
                                             </div>
                                         </div>
@@ -444,7 +444,7 @@
                               </div>
                               <div id="actionsSecondLite" class="row" *ngIf="i == 1 && detail.compact">
                                   <div class="col-md-12">
-                                      <div class="row">
+                                      <div  id="actionsSecondLite2" class="row">
                                           <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                               <div class="row col-md-12">
                                                 <div class="col-md-1" style="max-width: 4.3% !important;">
@@ -469,7 +469,7 @@
                                                     </dropdownlist>
                                                     <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                                   </div>
-                                                  <div id="idActionDiv" class="col-md-2-event-lite ml-4">
+                                                  <div id="idActionDiv2" class="col-md-2-event-lite ml-4">
                                                       <span class="label"><strong></strong></span><br>
                                                       <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 2)" 
                                                       [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
@@ -480,9 +480,9 @@
                                                       <br>
                                                       <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)" *ngIf="detail.validatedTypeElement"></ejs-checkbox>
                                                   </div>
-                                                  <div id="divInstructionId" class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                                                  <div id="divInstructionId2" class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                                       <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
-                                                          <div id="instructionId">
+                                                          <div id="instructionId2">
                                                               <span class="label"><strong></strong></span><br>
                                                               <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
                                                                   [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
@@ -494,9 +494,9 @@
                                                           </div>
                                                         </div>
                                                   </div>
-                                                  <div id="divOccurrenceId" class="col-md-2-event-actions mr-3">
+                                                  <div id="divOccurrenceId2" class="col-md-2-event-actions mr-3">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                          <div id="occurrenceId">
+                                                          <div id="occurrenceId2">
                                                               <span class="label"><strong></strong></span><br>
                                                               <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
                                                                   [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
@@ -508,9 +508,9 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div id="divConfirmationId" class="col-md-2-event-actions mr-4" style="max-width: 9% !important;">
+                                                  <div id="divConfirmationId2" class="col-md-2-event-actions mr-4" style="max-width: 9% !important;">
                                                       <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
-                                                          <div id="confirmationId">
+                                                          <div id="confirmationId2">
                                                               <span class="label"><strong></strong></span><br>
                                                               <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
                                                                   [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
