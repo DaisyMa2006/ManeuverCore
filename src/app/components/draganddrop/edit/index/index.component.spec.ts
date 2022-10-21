@@ -597,43 +597,47 @@ describe('DraggableEditComponent', () => {
 
   it('should test setTimesActions method when instructionTimeChecked is true', () => {
     component.actions = actionsMock.slice();
+    component.actionsCountRecursive = 0;
     let action = {instructionTimeChecked: true, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
-    component.setTimesActions(0, action, 'instructionTime');
+    component.setTimesActions(action, 'instructionTime');
     expect(component.actions[0].instructionTimeChecked).toBeTruthy();
   });
 
   it('should set times in actions when timeSet is instructionTime', () => {
     component.cleanErrorInActions = () => {}
+    component.actionsCountRecursive = 0;
     component.actions = actionsMock.slice();
     component.actions[0].disabledInstructionTime = false;
     component.actions[0].instructionTime = undefined;
     let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
     spyOn(component, 'updateFieldsService');
-    component.setTimesActions(0, action, 'instructionTime');
+    component.setTimesActions(action, 'instructionTime');
     expect(component.updateFieldsService).toHaveBeenCalled();
   });
 
   it('should set times in actions when timeSet is occurrenceTime', () => {
     component.cleanErrorInActions = () => {}
+    component.actionsCountRecursive = 0;
     component.actions = actionsMock.slice();
     component.actions[0].disabledInstructionTime = false;
     component.actions[0].occurrenceTime = undefined;
     component.actions[0].actionType.typeId = environment.ce;
     let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
     spyOn(component, 'updateFieldsService');
-    component.setTimesActions(0, action, 'occurrenceTime');
+    component.setTimesActions(action, 'occurrenceTime');
     expect(component.updateFieldsService).toHaveBeenCalled();
   });
 
   it('should set times in actions when timeSet is confirmationTime', () => {
     component.cleanErrorInActions = () => {}
+    component.actionsCountRecursive = 0;
     component.actions = actionsMock.slice();
     component.actions[0].disabledInstructionTime = false;
     component.actions[0].confirmationTime = undefined;
     component.actions[0].actionType.typeId = environment.co;
     let action = {instructionTimeChecked: false, dateTimeSelected: '2021-01-19T15:05:00', action: component.actions[0]}
     spyOn(component, 'updateFieldsService');
-    component.setTimesActions(0, action, 'confirmationTime');
+    component.setTimesActions(action, 'confirmationTime');
     expect(component.updateFieldsService).toHaveBeenCalled();
   });
 
@@ -1163,6 +1167,7 @@ describe('DraggableEditComponent', () => {
 
   it('Shold test editModeListenerAction',() => {
     component.getTransitionsByAction = () => []
+    component.getCssAgent = () => {return {cssClass: 'agent-first', nameAgent: ''}}
     spyOn(actionServiceEvent,'changeTime');
     component.actionCNDchange = () => {};
     const childComponent = jasmine.createSpyObj('DraggableContentEditComponent', ['$body']);

@@ -1341,8 +1341,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   setTimesActions(infoActionToSet, timeSet) {
     if(this.actionsToSetTime.length == 0)
       this.actionsToSetTime.push(infoActionToSet.action);
-
-    if (infoActionToSet.instructionTimeChecked) {
+      if (infoActionToSet.instructionTimeChecked) {
       this.actionsToSetTime[this.actionsCountRecursive].instructionTimeChecked = true;
     } else {
       this.cleanErrorInActions(this.actionsToSetTime[this.actionsCountRecursive].id);

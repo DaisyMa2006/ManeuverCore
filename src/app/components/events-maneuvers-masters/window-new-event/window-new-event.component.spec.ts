@@ -213,7 +213,7 @@ describe('WindowNewEvent', () => {
   it('loadObjectActionsTemporary', () => {
     component.actionsTemporary = [];
     let dataActionsTemporaryTest = eventActionTemporaryMock[0];
-    dataActionsTemporaryTest.actionsTemporary = [...dataActionsTemporaryTest.actionsTemporary[0]]
+    dataActionsTemporaryTest.actionsTemporary = [...dataActionsTemporaryTest.actionsTemporary[0][0]];
     component.loadObjectActionsTemporary(dataActionsTemporaryTest);
     expect(component.actionsTemporary.length).toBeGreaterThan(0);
   });
