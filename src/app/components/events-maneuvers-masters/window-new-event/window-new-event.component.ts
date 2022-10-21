@@ -128,7 +128,7 @@ eventData: any [] = [];
   loadEventForDB() {
     this.eventManerversControllerService.getEventById(this.eventUrlId).then((data) => {
       if(!this.utilities.isNullOrUndefined(data)){
-        this.editActionsAll = this.actionClone == 'true' ? true : false;
+        // this.editActionsAll = this.actionClone == 'true' ? true : false;
         if(!isNullOrUndefined(data.element)){this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,data.element];}
         this.definedValuesForDefault(data.id,moment(data.date).format('MM/DD/YYYY HH:mm'),data.statusTypeId,data.eventTypeId,data.dna,data.description,data.element,false);
         this.loadObjectActionsTemporary(data);
@@ -888,11 +888,11 @@ eventData: any [] = [];
   }
   onChangeOcurrenceTime(event, data: ActionsTemporaryModel) {
     data.occurrenceTime = isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
-    if(data.occurrenceTimeChecked && ((data.actionTypeId == environment.type_values.disponible || data.actionTypeId == environment.indisponible) 
+    if(((data.actionTypeId == environment.type_values.disponible || data.actionTypeId == environment.indisponible) 
         || (!this.utilities.isNullOrUndefined(data.elementId) && !data.elementTypeId.toUpperCase().includes('BAHIA')))){
       data.instructionTime = data.confirmationTime = data.occurrenceTime;
     }
-    if(data.occurrenceTimeChecked &&  data.actionTypeId == environment.type_values.actionShot.id){
+    if(data.actionTypeId == environment.type_values.actionShot.id){
       data.instructionTime = data.occurrenceTime;
     }
   }
