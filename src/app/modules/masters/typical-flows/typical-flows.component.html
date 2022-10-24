@@ -4,7 +4,7 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-8 sio-grid-12">
+                    <div id="gridTipicas" class="col-8 sio-grid-12">
                         <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
                             <ejs-grid #gridElements 
                                 [toolbar]='toolbar'
@@ -72,7 +72,7 @@
                             </ejs-grid>
                         </ejs-tooltip>
                     </div>
-                    <div class="col-4 sio-grid-12">
+                    <div id="gridTipicas2" class="col-4 sio-grid-12">
                         <ejs-grid #gridTypicalFlowTypes 
                             [sortSettings]='sortOptionsTypicalFlowTypes' 
                             [allowSelection]="true" 
