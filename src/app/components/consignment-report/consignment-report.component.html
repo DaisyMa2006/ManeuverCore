@@ -190,7 +190,7 @@
                                                         class="sio-icon ico-autorizacion"></em>
                                                 </div>
                                             </div>
-                                            <ng-template #dontShowModalrol>
+                                            <ng-template id="templateImpact2" #dontShowModalrol>
                                                 <em [ngClass]="data.consignmentImpact.operativeImpact ? 'color-purple' : 'color-gray'"
                                                     class="sio-icon ico-autorizacion"></em>
                                             </ng-template>
@@ -199,7 +199,7 @@
                                     <e-column field='consignmentImpact.recele' headerText='RE' [filter]='filter'
                                         width='30'>
                                         <ng-template id="templateManeuvers" #template let-dataConsignment>
-                                            <div class="circle pointer"
+                                            <div id="templateManeuvers2" class="circle pointer"
                                                 [ngClass]="dataConsignment.receleError ? 'circleRed' : 'circle'"
                                                 *ngIf="dataConsignment.consignmentImpact.recele; else templateNameOne"
                                                 (click)="redirectToRecele(dataConsignment)">
@@ -207,7 +207,7 @@
                                                     href="/recele/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{dateConsult | replace:'/':'-'}}/{{'null'}}"
                                                     target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
                                             </div>
-                                            <ng-template #templateNameOne>
+                                            <ng-template id="templateManeuvers3" #templateNameOne>
                                                 <img [src]="'img/iconos/ico_unavailable.png' | assetUrl" width="10"
                                                     alt="No" />
                                             </ng-template>
@@ -216,15 +216,14 @@
                                     <e-column field='flowConsignmentGroup.groupNumber' headerText='GRP'
                                         [filter]='filter' width='35' [visible]='false'>
                                         <ng-template id="templateGroup" #template let-dataConsignment>
-                                            <div
-                                                *ngIf="dataConsignment.flowConsignmentGroup.groupNumber != 0; else templateNameThree">
-                                                <div class="d-inline-flex p-2">
-                                                    <div class="circle">
+                                            <div id="templateGroup2" *ngIf="dataConsignment.flowConsignmentGroup.groupNumber != 0; else templateNameThree">
+                                                <div id="templateGrou3" class="d-inline-flex p-2">
+                                                    <div id="templateGroup4" class="circle">
                                                         <span><strong>{{dataConsignment.flowConsignmentGroup.groupNumber}}</strong></span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <ng-template #templateNameThree>
+                                            <ng-template id="templateGroup5" #templateNameThree>
                                                 ...
                                             </ng-template>
                                         </ng-template>
@@ -234,9 +233,9 @@
                                     <e-column headerText='SEC' width='150'>
                                         <ng-template id="templateManeuversReports" #template let-dataConsignment>
                                             <div id="reportManeuver" class="row col-md-12">
-                                                 <div class="my-auto" *ngFor="let flow of dataConsignment.flows; let i = index">
+                                                 <div id="reportManeuver2" class="my-auto" *ngFor="let flow of dataConsignment.flows; let i = index">
                                                     <ejs-tooltip *ngIf="i < 4">
-                                                        <ng-template #content>
+                                                        <ng-template id="reportManeuver3" #content>
                                                             <div id="contentTooltip" class="toolbarContainer">
                                                                 <p class="colorLetter">
                                                                     {{flow.consecutive}}
@@ -247,7 +246,7 @@
                                                                 </p>
                                                             </div>
                                                         </ng-template>
-                                                        <div class="pointer"
+                                                        <div id="reportManeuver4" class="pointer"
                                                             target="_blank"
                                                             [ngClass]="[flow.classColor, i % 2 == 0? 'mx-1': '']" 
                                                             (click)="redirectTo(dataConsignment,flow)">
@@ -258,8 +257,8 @@
                                                  <div class="my-auto">
                                                     <ejs-tooltip id="tooltipReport" content="Detalle maniobras" *ngIf="dataConsignment.flows.length > 4">
                                                         <div id="createContainer" class="create-container-div">
-                                                            <div class="my-2 ml-1 pointer">
-                                                                <span class="bg-sio-white-gray p-1 rounded text-light"
+                                                            <div id="createContainer2" class="my-2 ml-1 pointer">
+                                                                <span id="createContainer3" class="bg-sio-white-gray p-1 rounded text-light"
                                                                     (click)="modalFlows(dataConsignment.flows, dataConsignment, dataConsignment.consecutive, dataConsignment.flowConsignmentGroup.groupNumber)"
                                                                     data-toggle="modal" data-target="#modalFlowsReport"> ... </span>
                                                             </div>
@@ -269,7 +268,7 @@
                                                  <div class="my-auto">
                                                     <ejs-tooltip id="tooltipCreate" content="Crear Maniobra"
                                                         *ngIf="(!['Ejecutada', 'Cancelada'].includes(dataConsignment.actualStatus.value) && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
-                                                        <div class="text-right sio-mt-8 ml-1 pointer"
+                                                        <div  id="tooltipCreate2" class="text-right sio-mt-8 ml-1 pointer"
                                                             (click)="modalCreateManeuver(dataConsignment)">
                                                             <em class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
                                                         </div>
@@ -295,8 +294,8 @@
                                     <e-column field='aditionalInfo' headerText='Detalle' [filter]='filter' width='90'>
                                     </e-column>
                                     <e-column field='scheduledStartDate' headerText='Fecha Inicio' width='100'>
-                                        <ng-template #template let-dataAfectations>
-                                            <span>
+                                        <ng-template id="scheduledStartDateId" #template let-dataAfectations>
+                                            <span id="scheduledStartDateId2">
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                 [ngClass]="'color-'+dataAfectations.flag.flagStartColorId"></em>
                                                 {{dataAfectations.scheduledStartDate | ddMMyyyy}}
@@ -304,8 +303,8 @@
                                         </ng-template>
                                     </e-column>
                                     <e-column field='scheduledEndDate' headerText='Fecha Fin' width='100'>
-                                        <ng-template #template let-dataAfectations>
-                                            <span>
+                                        <ng-template id="scheduledEndDateId" #template let-dataAfectations>
+                                            <span id="scheduledEndDateId2">
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                 [ngClass]="'color-'+dataAfectations.flag.flagEndColorId"></em>
                                                 {{dataAfectations.scheduledEndDate | ddMMyyyy}}

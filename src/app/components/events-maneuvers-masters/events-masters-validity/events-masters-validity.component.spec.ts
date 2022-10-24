@@ -8,13 +8,14 @@ import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacor
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
+import { of, throwError } from 'rxjs';
 
 import { EventsMastersValidityComponent } from './events-masters-validity.component';
 
 describe('EventsMastersValidityComponent', () => {
   let component: EventsMastersValidityComponent;
   let fixture: ComponentFixture<EventsMastersValidityComponent>;
-
+  let eventsMastersService: EventsMastersService;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
@@ -40,11 +41,38 @@ describe('EventsMastersValidityComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EventsMastersValidityComponent);
+    eventsMastersService = TestBed.get(EventsMastersService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
-
+  
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('showModal', () => {
+    component.getUnavailabilitiesMasterEvents = () => {};
+    component.modalMastersEventValidity = jasmine.createSpyObj('DialogComponent', ['show']);
+    component.showModal();
+    expect(component.modalMastersEventValidity.show).toHaveBeenCalled();
+  });
+
+  it('closeModal', () => {
+    component.modalMastersEventValidity = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.closeModal();
+    expect(component.modalMastersEventValidity.hide).toHaveBeenCalled();
+  });
+
+  it('getUnavailabilitiesMasterEvents', () => {
+    spyOn(eventsMastersService,'getUnavailabilitiesMasterEvents').and.returnValue(of([]));
+    component.getUnavailabilitiesMasterEvents();
+    expect(eventsMastersService.getUnavailabilitiesMasterEvents).toHaveBeenCalled();
+  });
+
+  it('getUnavailabilitiesMasterEvents => Error', () => {
+    spyOn(eventsMastersService,'getUnavailabilitiesMasterEvents').and.returnValue(throwError({ status: 400 }));
+    component.getUnavailabilitiesMasterEvents();
+    expect(eventsMastersService.getUnavailabilitiesMasterEvents).toHaveBeenCalled();
+  });
+
 });
