@@ -1,5 +1,3 @@
-import { FlowModel } from 'src/app/model/Flow.model';
-
 export class FlowsMocks {
    loadFlowMock() {
       return FlowMock;
