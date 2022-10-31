@@ -1109,6 +1109,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
 
     updatedData.CauseRealEndDateChangeId = this.model.CauseRealEndDateChangeId;
+    
     if (this.showAlert === false && this.showAlert1 === false && this.validateConsignmentForChangeState(updatedData)) {
       this.saveChangeConsignment(updatedData);
       this.callServiceUpdateAdffectations(updatedData, 'updateDateEnd');
@@ -2042,10 +2043,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let errorInUpdateConsingment: number = 0;
     if (updatedConsignment.NewStatusId == environment.consignmentState.executed) {
       let consignmentsGroupFilter = this.data.some(consignment => consignment.flowConsignmentGroup.flowGroupConsecutive == consignmentUpdate.flowConsignmentGroup.flowGroupConsecutive && consignment.consecutive != consignmentUpdate.consecutive && consignment.actualStatusId != environment.consignmentState.executed);
-      let affectationsIniciated = consignmentUpdate.affectations.some(affectationItem => !this.utilities.isNullOrUndefined(affectationItem.realStartDate) && this.utilities.isNullOrUndefined(affectationItem.realEndDate));
+      
+      // let affectationsIniciated = consignmentUpdate.affectations.some(affectationItem => !this.utilities.isNullOrUndefined(affectationItem.realStartDate) && this.utilities.isNullOrUndefined(affectationItem.realEndDate));
+      
       maneuversConsignment = consignmentsGroupFilter ? false : consignmentUpdate.flows.some(flowItem => (flowItem.flowStatusId == environment.approved) || (flowItem.flowStatusId == environment.inaction));
       //Presentación de errores segun maniobras, afectaciones y cambios de estado
-      errorInUpdateConsingment = affectationsIniciated ? 1 : this.utilities.isNullOrUndefined(consignmentUpdate.realEndDate) && this.utilities.isNullOrUndefined(updatedConsignment.RealEndDate) ? 2 :
+      errorInUpdateConsingment = this.utilities.isNullOrUndefined(consignmentUpdate.realEndDate) && this.utilities.isNullOrUndefined(updatedConsignment.RealEndDate) ? 2 :
         maneuversConsignment && this.utilities.isNullOrUndefined(updatedConsignment.RealEndDate) ? 3 : maneuversConsignment && !this.utilities.isNullOrUndefined(updatedConsignment.RealEndDate) ? 4 : 0;
 
     } else if (updatedConsignment.NewStatusId == environment.consignmentState.cancelled || updatedConsignment.NewStatusId == environment.consignmentState.reprogrammed) {
