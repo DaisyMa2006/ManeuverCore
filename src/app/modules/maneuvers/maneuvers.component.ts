@@ -232,7 +232,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   lockValidate: any;
   utilities = new Utilities();
   sioAlert
-  dateChangeValue: Date;
+  dateChangeValue: Date = new Date();
   messageError: boolean = false;
   updateDateService: any;
   saveAuthorization: boolean;
@@ -798,31 +798,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.$selectGroup.showModal(consignmentSelected, 'consignmentPanel');
   }
 
-  openActualStatus(data: any) {
-    this.loadingScreenService.startLoading();
-    this.clearForm();
-    this.model.ActualStatusId = data.actualStatus.Id;
-    this.model.CauseRealStartDateChangeId = data.causeStatusChangeId;
-    this.model.CauseStatusChangeId = data.causeStatusChangeId;
-    this.model.ActualStatus = data.actualStatus;
-    const ConsignmentSelected = this.data.filter((item) => item.id === data.id)[0];
-    this.formModalCauseStatus.controls['observation'].setValue(ConsignmentSelected.statusChangeObservation);
-    this.model.Id = data.id;
-    this.model.Consecutive = data.consecutive;
-    this.statusToShow = [ConsignmentSelected.actualStatus.id];
-    this.model.NewStatusId = ConsignmentSelected.actualStatus.id;
-    this.model.StatusChangeDate = data.statusChangeDate;
-    this.updateDateService = this.model.UpdateDate = data.updateDate;
-    this.model.UpdateRealDate = data.updateRealDate;
-    this.statusCauseValue = this.utilities.isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
-    this.dateChangeValue = new Date();
-    this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));
-    setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-    this.actualStatusModal.show();
-  }
-
   changeDate(event) {
-    this.model.UpdateDate = this.updateDateService;
+    //this.model.UpdateDate = this.updateDateService;
     if (!this.utilities.isNullOrUndefined(this.model.UpdateDate) && this.model.UpdateDate != '') {
       this.timeValid(event, new Date(this.model.UpdateDate));
     }
@@ -835,6 +812,30 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       return this.messageError = true;
     }
+  }
+
+  openActualStatus(data: any) {    
+    this.loadingScreenService.startLoading();
+    this.clearForm();
+    this.model.ActualStatusId = data.actualStatus.Id;
+    this.model.CauseRealStartDateChangeId = data.causeStatusChangeId;
+    //this.model.CauseStatusChangeId = data.causeStatusChangeId;
+    this.model.CauseStatusChangeId = this.model.CauseStatusChangeId;
+    this.model.ActualStatus = data.actualStatus;
+    const ConsignmentSelected = this.data.filter((item) => item.id === data.id)[0];
+    this.formModalCauseStatus.controls['observation'].setValue(ConsignmentSelected.statusChangeObservation);
+    this.model.Id = data.id;
+    this.model.Consecutive = data.consecutive;
+    this.statusToShow = [ConsignmentSelected.actualStatus.id];
+    this.model.NewStatusId = ConsignmentSelected.actualStatus.id;
+    this.model.StatusChangeDate = data.statusChangeDate;
+    this.updateDateService = this.model.UpdateDate = data.updateDate;
+    this.model.UpdateRealDate = data.updateRealDate;
+    this.statusCauseValue = this.utilities.isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
+    //this.dateChangeValue = new Date();
+    this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));
+    setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+    this.actualStatusModal.show();
   }
 
   // Valida al cambiar el evento fecha si la fecha real inicial es mayor o igual a la
