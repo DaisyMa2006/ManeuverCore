@@ -2037,6 +2037,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.modalFlow.flows = flows;
   }
 
+  /* istanbul ignore next */
   validateConsignmentForChangeState(updatedConsignment) {
     let changeStatusConsignment = true;
     let consignmentUpdate = this.data.find(consignmentItem => consignmentItem.consecutive == updatedConsignment.Consecutive);
