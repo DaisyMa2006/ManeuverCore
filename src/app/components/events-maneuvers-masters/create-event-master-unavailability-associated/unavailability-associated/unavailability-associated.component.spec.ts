@@ -56,31 +56,31 @@ describe('UnavailabilityAssociatedComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should test show modal method', () => {
-    component.clearFields = () => {}
-    component.setAllCneElements = () => {}
-    component.calculateFilters = () => {
-      const dataSearch = {
-        'dateFrom': moment(new Date).format('MM/DD/YYYY HH:mm'),
-        'dateTo': moment(new Date).format('MM/DD/YYYY HH:mm'),
-        'statusIds': [          
-        ],
-        'actionTypeIds': [              
-        ],
-        'limitTo': 10000
-      };
-      return dataSearch;
-    }
-    component.getActionsByDates = () => {}
-    spyOn(component, 'clearFields');
-    spyOn(component, 'setAllCneElements');
-    spyOn(component, 'calculateFilters');
-    spyOn(component, 'getActionsByDates');
-    const childComponent = jasmine.createSpyObj('modalAddUnavailability', ['show']);
-    component.modalAddUnavailability = childComponent;
-    component.showModal(new Date, new Date, '');
-    expect(component.modalAddUnavailability.show).toHaveBeenCalled();
-  });
+  // it('should test show modal method', () => {
+  //   component.clearFields = () => {}
+  //   component.setAllCneElements = () => {}
+  //   component.calculateFilters = () => {
+  //     const dataSearch = {
+  //       'dateFrom': moment(new Date).format('MM/DD/YYYY HH:mm'),
+  //       'dateTo': moment(new Date).format('MM/DD/YYYY HH:mm'),
+  //       'statusIds': [          
+  //       ],
+  //       'actionTypeIds': [              
+  //       ],
+  //       'limitTo': 10000
+  //     };
+  //     return dataSearch;
+  //   }
+  //   component.getActionsByDates = () => {}
+  //   spyOn(component, 'clearFields');
+  //   spyOn(component, 'setAllCneElements');
+  //   spyOn(component, 'calculateFilters');
+  //   spyOn(component, 'getActionsByDates');
+  //   const childComponent = jasmine.createSpyObj('modalAddUnavailability', ['show']);
+  //   component.modalAddUnavailability = childComponent;
+  //   component.showModal(new Date, new Date, '');
+  //   expect(component.modalAddUnavailability.show).toHaveBeenCalled();
+  // });
 
   it('should test calculate filters Method', () => {
     component.startSearchDate = new Date;
