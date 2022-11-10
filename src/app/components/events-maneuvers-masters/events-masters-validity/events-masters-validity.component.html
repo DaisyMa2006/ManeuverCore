@@ -21,9 +21,7 @@
                                     </ng-template>
                                 </e-column>
                                 <e-column field='occurrenceTime' headerText='Fecha Ocurrencia' width='200' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
-                                    <ng-template #template let-unavailabilitie>
-                                        <span [ngClass]="{'red-text': unavailabilitie.actionTypeName == 'Disponible'}">{{unavailabilitie.occurrenceTime | date: 'dd/MM/yyyy HH:mm:ss'}}</span>
-                                    </ng-template>
+
                                 </e-column>
                                 <e-column field='elementName' headerText='Activo' width='150' [filter]='filter' textAlign="left">
                                 </e-column>
