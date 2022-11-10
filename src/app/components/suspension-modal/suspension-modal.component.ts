@@ -391,9 +391,10 @@ export class SuspensionModalComponent implements OnInit {
 
   createObjectDataOldSuspension(data){
     var returnOldObject = [];
+    if(!isNullOrUndefined(data)){
     data.forEach(old => {
       returnOldObject.push(this.createObjectFlagSuspension(old));
-    });
+    });}
     return returnOldObject;
   }
 }
