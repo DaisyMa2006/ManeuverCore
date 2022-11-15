@@ -456,6 +456,7 @@ export const environment = {
     {id:"bfcdf803-be2e-4761-b1bf-cbf4569af39d", description:"Causa Evento-Sistema electrico de potencia"},
     {id:"876e5122-46fd-4bb5-ac79-c8586150f28e", description:"Causa Evento-Sistemas secundarios, proteccion, teleproteccion y control"}
   ],
+  
   eventClasificationCND:[
     {id:'e60b93c1-dd16-41bc-884f-183561e0d7f7'},
     {id:'17513abb-c58e-4004-a8f3-eb46b966b6bd'},
