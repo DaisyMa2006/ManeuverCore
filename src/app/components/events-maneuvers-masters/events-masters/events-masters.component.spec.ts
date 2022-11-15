@@ -138,7 +138,7 @@ describe('EventsMastersComponent', () => {
   it('should show modal edit event master when the events selected are 1', () => {
     let args = {item: {id: 'btnEditEventsMasters'}};
     component.modalCreateOrEditEventsMaster = jasmine.createSpyObj('modalCreateOrEditEventsMaster', ['showModal']);
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [{id:1}]}
     component.toolbarClick(args);
     expect(component.modalCreateOrEditEventsMaster.showModal).toHaveBeenCalled();
@@ -181,7 +181,7 @@ describe('EventsMastersComponent', () => {
   });
   
   it('should test when select a row in grid', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => {return [{id:1}]};
     let buttons = [ 'btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport' ]
     component.enableOrDisableButtons = () => {}
@@ -190,7 +190,7 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should test when select many row in grid', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => {return [{id:1}, {id:2}]};
     let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
     component.enableOrDisableButtons = () => {}
@@ -199,7 +199,7 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should test when deselect many row in grid', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => {return []};
     let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnLoadEns', 'btnExcelExport']
     component.enableOrDisableButtons = () => {}
@@ -239,14 +239,14 @@ describe('EventsMastersComponent', () => {
 
   it('should not delete events masters', () => {
     spyOn(eventsMastersService, 'deleteEvents').and.returnValue(throwError({ status: 400 }));
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created}, {id:2, statusTypeId: environment.statusForEventMaster.created}]}
     component.deleteEvents();
     expect(eventsMastersService.deleteEvents).toHaveBeenCalled();
   });
 
   it('should not delete events masters 1', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [] }
     spyOn(sioAlertService, 'alert');
     component.deleteEvents();
@@ -265,14 +265,14 @@ describe('EventsMastersComponent', () => {
 
   it('should not validate events masters', () => {
     spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({ status: 400 }));
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created}, {id:2, statusTypeId: environment.statusForEventMaster.created}]}
     component.validateEvents();
     expect(eventsMastersService.validateEvents).toHaveBeenCalled();
   });
 
   it('should not validate events masters 1', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [] }
     spyOn(sioAlertService, 'alert');
     component.validateEvents();
