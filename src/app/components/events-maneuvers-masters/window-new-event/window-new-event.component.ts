@@ -633,15 +633,19 @@ eventData: any [] = [];
     this.loadingScreenService.startLoading();
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
+    this.setStatusEvent();
+    if (actionsData[0].isNew)
+      this.saveActionsService(actionsData, multiple);
+    else
+      this.editActionsService(actionsData, actionsData, multiple);
+  }
+
+  setStatusEvent(){
     let stateEvent = this.asignationOfStateForEvent();
     if(this.event.statusTypeId != stateEvent){
       this.event.statusTypeId = stateEvent;
       this.updateEvent(this.event);
     }
-    if (actionsData[0].isNew)
-      this.saveActionsService(actionsData, multiple);
-    else
-      this.editActionsService(actionsData, actionsData, multiple);
   }
 
   asignationOfStateForEvent(): string {
@@ -995,6 +999,7 @@ eventData: any [] = [];
           this.generateMessageSioNotification('error', '', 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
         } else {
           if (clickedInstruction && !data.isNew) {
+            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         }
@@ -1013,6 +1018,7 @@ eventData: any [] = [];
       if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
         if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           if (clickedOcurrence && !data.isNew) {
+            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         } else {
@@ -1036,6 +1042,7 @@ eventData: any [] = [];
       if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
         if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           if (clickedConfirmation && !data.isNew) {
+            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         } else {
