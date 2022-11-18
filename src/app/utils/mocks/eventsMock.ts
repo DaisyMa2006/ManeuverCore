@@ -4079,7 +4079,7 @@ export const eventAllDataMock = JSON.parse(`
       "order":4,
       "disabled":false
    },
-   "cndClassificationId":"b233e378-9a53-49cd-beb4-bedec8b26548",
+   "cndClassificationId":"17513abb-c58e-4004-a8f3-eb46b966b6bd",
    "cndClassification":null,
    "cano":false,
    "hasDNA":true,
@@ -4108,7 +4108,8 @@ export const eventAllDataMock = JSON.parse(`
       ],
       "companyId":"Cia0296",
       "companyName":"XM S.A E.S.P",
-      "companyShortName":"XM"
+      "companyShortName":"XM",
+      "esquemaCalidad": "Str"
    },
    "elementObject":{
       "id":"Aso2046",

@@ -67,7 +67,10 @@ export class EventsMastersValidityComponent implements OnInit {
   getUnavailabilitiesMasterEvents() {
     this.loadingScreenService.startLoading();
     this.eventsMastersService.getUnavailabilitiesMasterEvents().subscribe((data : any[]) => {
-      this.unavailabilities = data;
+      this.unavailabilities = data.map(function(unavailability){
+        unavailability.occurrenceTime = new Date(unavailability.occurrenceTime);
+        return unavailability;
+      });
       this.loadingScreenService.stopLoading();
     },
     (error) => {
@@ -109,7 +112,7 @@ export class EventsMastersValidityComponent implements OnInit {
     this.pageSettings = { pageSizes: true, pageSize: 20 };
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filterSettings = { type: 'Menu' };
-    this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
+    this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm:ss' };
   }
 
   swEventsWithAvailability(){

@@ -2,6 +2,7 @@ export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
+  //base_host: 'http://localhost:55504/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dckr-dev.azurewebsites.net/',
   base_hostweb: 'https://xmsioweb-root-dev.azurewebsites.net/',
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/suspension-flag/',
@@ -454,6 +455,16 @@ export const environment = {
     {id:"96b577f1-25ea-40cd-8516-c6d3a34f7cb8", description:"Causa Evento-Otros"},
     {id:"bfcdf803-be2e-4761-b1bf-cbf4569af39d", description:"Causa Evento-Sistema electrico de potencia"},
     {id:"876e5122-46fd-4bb5-ac79-c8586150f28e", description:"Causa Evento-Sistemas secundarios, proteccion, teleproteccion y control"}
+  ],
+  
+  eventClasificationCND:[
+    {id:'e60b93c1-dd16-41bc-884f-183561e0d7f7'},
+    {id:'17513abb-c58e-4004-a8f3-eb46b966b6bd'},
+    {id:'bfd8329a-115f-4a3f-9c31-9380f6cea1ad'},
+    {id:'bc8cc560-8961-4554-9219-c0b881f98303'},
+    {id:'cba2db6b-e8e5-48b8-b8de-5017533609aa'},
+    {id:'d0141075-89da-4c4e-a8d1-3db948ad20df'},
+    {id:'e8ae4b30-bf67-424e-9e06-231e212ec40c'}
   ],
 
   actionsWithFieldsValue: { 
