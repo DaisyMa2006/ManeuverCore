@@ -101,6 +101,9 @@ eventData: any [] = [];
   editActionsAll: boolean = true;
   typeEventCheckOne: boolean = true;
   actionClone: string;
+  countActionsForState: number;
+  countActionsForStateFinalized: number;
+  countActionsForCreate: number;
 
   constructor(private loadingScreenService: LoadingScreenService,
               private signalRService: SignalRService,
@@ -193,6 +196,7 @@ eventData: any [] = [];
     this.event.description = description;
     if(!isNullOrUndefined(element)){
       this.event.elementId = element.id;
+      this.event.elementName = element.name;
       this.elementsCheck.value = [element.id];
     }
     this.event.isNew = isNew;
@@ -422,6 +426,10 @@ eventData: any [] = [];
       });
   }
 
+  updateEvent(event) {
+    this.eventManerversControllerService.updateEvent(event).catch(error => console.error(error));
+  }
+
   insertActionsFromEvent(){
     let deleteActions = [];
     let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
@@ -625,10 +633,43 @@ eventData: any [] = [];
     this.loadingScreenService.startLoading();
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
+    this.setStatusEvent();
     if (actionsData[0].isNew)
       this.saveActionsService(actionsData, multiple);
     else
       this.editActionsService(actionsData, actionsData, multiple);
+  }
+
+  setStatusEvent(){
+    let stateEvent = this.asignationOfStateForEvent();
+    if(this.event.statusTypeId != stateEvent){
+      this.event.statusTypeId = stateEvent;
+      this.updateEvent(this.event);
+    }
+  }
+
+  asignationOfStateForEvent(): string {
+    let resultValidation = environment.typesEventManeuvers[0].id;
+    let countActionsConfirmation = 0;
+    let countActionsInstruction = 0;
+    let countActionsOcurrence = 0;
+    this.actionsTemporary.forEach(actions =>{
+      if(actions.filter(action => !this.utilities.isNullOrUndefined(action.confirmationTime)).length === 2){
+        countActionsConfirmation++;
+      }
+      if(actions.filter(action => !this.utilities.isNullOrUndefined(action.instructionTime)).length != 0 && countActionsInstruction === 0){
+        countActionsInstruction++;
+      }
+      if(actions.filter(action => !this.utilities.isNullOrUndefined(action.occurrenceTime)).length != 0 && countActionsOcurrence === 0){
+        countActionsOcurrence++;
+      }
+    });
+    if(this.actionsTemporary.length == countActionsConfirmation)
+      resultValidation =  environment.typesEventManeuvers[2].id;
+    else if(countActionsInstruction != 0 || countActionsOcurrence != 0)
+            resultValidation =  environment.typesEventManeuvers[1].id;
+
+    return resultValidation;
   }
 
   editionOfUser(arrayActions, user, edition: boolean) {
@@ -958,6 +999,7 @@ eventData: any [] = [];
           this.generateMessageSioNotification('error', '', 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
         } else {
           if (clickedInstruction && !data.isNew) {
+            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         }
@@ -976,6 +1018,7 @@ eventData: any [] = [];
       if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
         if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           if (clickedOcurrence && !data.isNew) {
+            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         } else {
@@ -999,6 +1042,7 @@ eventData: any [] = [];
       if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
         if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           if (clickedConfirmation && !data.isNew) {
+            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         } else {
