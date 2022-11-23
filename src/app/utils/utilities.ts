@@ -90,4 +90,13 @@ export default class convertString {
     isNullOrUndefined(value) {
         return value === null || value === undefined
     }
+
+    getIsGeneretorElement(typeElement) {
+        return (typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadTermica
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadEolica
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadHidraulica
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadSolar
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.planta
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.recurso)
+    }
 }

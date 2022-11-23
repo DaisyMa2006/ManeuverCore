@@ -20,6 +20,7 @@ import { Guid } from 'guid-typescript';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { Subscription } from 'rxjs';
 import { ActionService } from '@services/sio/action.service';
+import * as moment from 'moment';
 
 declare var require: any
 var $ = require('jquery');
@@ -96,6 +97,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
   availabalityValue = 0;
   actionsHistory = [];
   elementIdSearchAction : string = '';
+  isGeneratorElement = false;
+  disabledAvailabilityField = false;
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -224,13 +227,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.number.forEach(itemNumber => {
       this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
+      if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
+        ValueNewAvailability = this.action.newAvailability;
+        this.numberFieldProperties.max = ValueNewAvailability;
+        this.numberFields.push([itemNumber, ValueNewAvailability]);debugger;
+        this.setValueNumber(ValueNewAvailability, itemNumber.label);
+      }
       ValueNewAvailability = action[value]
       this.numberFields.push([itemNumber, ValueNewAvailability]);
-      if (this.action.actionTypeId == environment.finalizaCambioDisponibilidad || this.action.actionTypeId == environment.type_values.disponible) {
-        setTimeout(() => {
-          this.disabledNewAvailability(true)
-        }, 1000);
-      }
     });
   }
 
@@ -490,6 +494,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.actions = this.additionalFieldsUtils.equipoCausante(this.actions, this.allElements)
 
     this.filterAdditionalFieldsByAction(this.allAdditionalFields, action);
+    this.setIsGenerator();
     this.loadAndSetNumberFields();
     this.loadAndSetTextFields();
     this.loadAndSetListFields(action)
@@ -517,11 +522,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
         if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
           this.loadAdditionalFieldByCause(cause, false);
         }
-        if (this.action.actionTypeId == environment.indisponible || this.action.actionTypeId == environment.finalizaCambioDisponibilidad || this.action.actionTypeId == environment.type_values.disponible) {
-          setTimeout(() => {
-            this.disabledNewAvailability(true);
-          }, 1000);
-        }
+        setTimeout(() => {
+          this.disabledNewAvailability(this.disabledAvailabilityField);
+        }, 1000);
         if (this.typePanel != "typicalsFlows")
           this.isForceCause(this.action.causeOperationalId);
         this.validateEmptyFields(this.actionList, null);
@@ -618,14 +621,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
   loadAndSetNumberFields() {
     let defaultValueNewAvailability = 0;
     this.number.forEach(itemNumber => {
-      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
       defaultValueNewAvailability = this.getDefaultValue(itemNumber.description);
       if(itemNumber.label == "Disponibilidad [%]" || itemNumber.label == "Disponibilidad [MW]"){
         this.getAvailabilityByActionType();
         defaultValueNewAvailability = this.availabalityValue;
       }
+      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
       this.numberFields.push([itemNumber, defaultValueNewAvailability]);
-      this.setValueNumber(defaultValueNewAvailability, itemNumber.label)
+      this.setValueNumber(this.action.actionTypeId == environment.finalizaCambioDisponibilidad ? this.availabalityValue : defaultValueNewAvailability, itemNumber.label);
     });
   }
 
@@ -934,7 +937,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     setTimeout(() => {
       this.validateEmptyFields(this.actionList, null);
       this.disabledOriginField(disabledOriginInput)
-      this.disabledNewAvailability(disabledNewAvailability)
+      //this.disabledNewAvailability(disabledNewAvailability)
     }, 1000);
     this.actionList = this.copyActionList;
   }
@@ -1243,14 +1246,17 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   getAvailabilityByActionType(){
     let disabledAvailability = false;
+    this.disabledAvailabilityField = false;
     switch (this.action.actionTypeId) {
       case environment.indisponible:
         this.availabalityValue = 0;
         disabledAvailability = true;
+        this.disabledAvailabilityField = true;
         break;
       case environment.type_values.disponible:
         this.availabalityValue = 100;
         disabledAvailability = true;
+        this.disabledAvailabilityField = true;
         break;
       case environment.cambioDisponibilidad:
         this.availabalityValue = 1;
@@ -1261,17 +1267,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.getAvailableByActionsHistory().then(()=>{});
         break;
     }
-    this.setValueAvailability();
-    if(this.action.actionTypeId != environment.finalizaCambioDisponibilidad){
-      this.disabledNewAvailability(disabledAvailability);
-    }
+    //this.setValueAvailability();
   }
 
   getAvailableByActionsHistory(){
     return new Promise((resolve)=>{
-      this.availabalityValue = 100;
-    this.numberFieldProperties.max = 100;
-    this.numberFieldProperties.min = 0;
     const paramsActions = {
       elementIds : [this.action.elementId],
       limitTo : 1000,
@@ -1280,7 +1280,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.actionService.filterActions(paramsActions).then((data) => {
         this.actionsHistory = data;
         this.searchAvailability();
-        this.setValueAvailability();
         this.loadingScreenService.stopLoading();
         resolve(true);
       })
@@ -1293,33 +1292,51 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   searchAvailability(){
-    this.actionsHistory.sort((a, b) => (a.occurrenceTime > b.occurrenceTime ? -1 : 1));
-    let actionsByElement = this.actionsHistory.filter(x=> x.elementId == this.action.elementId && (x.actionTypeId == environment.cambioDisponibilidad || x.actionTypeId == environment.finalizaCambioDisponibilidad));
+    let timeSearch = this.action.occurrenceTime ? this.action.occurrenceTime : this.action.scheduledStartDate; 
+    let actionsByElement = this.actionsHistory.filter(x=> moment(x.occurrenceTime).isSameOrBefore(moment(timeSearch, "DD/MM/YYYY HH:mm")) &&  x.elementId == this.action.elementId && x.actionTypeId == environment.cambioDisponibilidad);  
     actionsByElement.sort((a, b) => (a.occurrenceTime > b.occurrenceTime ? -1 : 1));
-    let actionSearch = [];
     let disabledAvailability = false;
-    for(let i=0; i<actionsByElement.length; i++){
-      if(actionsByElement['actionTypeId'] == environment.finalizaCambioDisponibilidad){
-        actionSearch.push(i);
-      }else if(actionSearch.length == 0){
-          this.availabalityValue = actionsByElement[i].newAvailability;
-          this.numberFieldProperties.max = this.availabalityValue;
-          this.elementIdSearchAction = this.action.elementId;
-          disabledAvailability = true;      
-        break;
-      }
+    if(actionsByElement.length > 0){
+      this.availabalityValue = actionsByElement[0].newAvailability;
+      this.numberFieldProperties.max = this.availabalityValue;
+      disabledAvailability = true;  
+      this.disabledAvailabilityField = true;
+    }else{
+      this.availabalityValue = 100;
+    this.numberFieldProperties.max = 100;
+    this.numberFieldProperties.min = 0;
+    this.setIsGenerator();
+      disabledAvailability = this.isGeneratorElement ? false : true; 
+      this.disabledAvailabilityField = this.isGeneratorElement ? false : true; 
     }
-    this.disabledNewAvailability(disabledAvailability);
+    this.setValueAvailability();
   }
 
-  setValueAvailability(value : any = null){
+  setValueAvailability(value : any = null){debugger;
     if(this.actionList && this.actionList.length > 0){
       const index = this.actionList[1].findIndex(x=>x[0].fieldName == "NewAvailability");
       if(index != -1){
         this.actionList[1][index][1] = value == null ? this.availabalityValue : value;
         this.actionList = [...this.actionList];
         this.copyActionList = [...this.actionList];
+        this.numberFields[index][1] = this.actionList[1][index][1];
       }
     }
+  }
+
+  setLabelAvailability(){debugger;
+    if(this.actionList && this.actionList.length > 0){
+      console.log("Lista",this.actionList)
+      const index = this.actionList[1].findIndex(x=>x[0].label.includes("Disponibilidad ["));
+      if(index != -1){
+        this.actionList[1][index][0]["label"] = this.isGeneratorElement ? "Disponibilidad [MW]" : "Disponibilidad [%]"
+        this.actionList = [...this.actionList];
+        this.copyActionList = [...this.actionList];
+      }
+    }
+    
+  }
+  setIsGenerator(){
+    this.isGeneratorElement = this.utilities.getIsGeneretorElement(this.action.elementTypeId);
   }
 }
