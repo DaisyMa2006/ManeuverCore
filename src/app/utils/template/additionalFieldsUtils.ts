@@ -111,7 +111,7 @@ export default class additionalFieldsUtils {
     description = description.replace(' ', '').normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace('[%]', '')
     switch (description) {
       case environment.fieldsTypeNumber[0].name:
-        numberFieldProperties = this.setNumericProperties(0, 100, true, 1, numberFieldProperties)
+        numberFieldProperties = this.setNumericProperties(numberFieldProperties.min, numberFieldProperties.max, true, 1, numberFieldProperties)
         return numberFieldProperties
 
       case environment.fieldsTypeNumber[1].name:
@@ -121,7 +121,7 @@ export default class additionalFieldsUtils {
 
       case environment.fieldsTypeNumber[3].name:
       case environment.fieldsTypeNumber[4].name:
-        numberFieldProperties =  this.setNumericProperties(0,999999999999,true,0,numberFieldProperties)
+        numberFieldProperties =  this.setNumericProperties(numberFieldProperties.min,999999999999,true,0,numberFieldProperties)
         return numberFieldProperties
 
       default:
