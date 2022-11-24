@@ -1312,8 +1312,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.setValueAvailability();
   }
 
-  setValueAvailability(value : any = null){debugger;
+  setValueAvailability(value : any = null){
     if(this.actionList && this.actionList.length > 0){
+      console.log("Lista",JSON.stringify(this.actionList))
       const index = this.actionList[1].findIndex(x=>x[0].fieldName == "NewAvailability");
       if(index != -1){
         this.actionList[1][index][1] = value == null ? this.availabalityValue : value;
@@ -1324,9 +1325,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
   }
 
-  setLabelAvailability(){debugger;
+  setLabelAvailability(){
     if(this.actionList && this.actionList.length > 0){
-      console.log("Lista",this.actionList)
+      console.log("Lista",JSON.stringify(this.actionList))
       const index = this.actionList[1].findIndex(x=>x[0].label.includes("Disponibilidad ["));
       if(index != -1){
         this.actionList[1][index][0]["label"] = this.isGeneratorElement ? "Disponibilidad [MW]" : "Disponibilidad [%]"
