@@ -358,7 +358,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
     flow.endDate = this.setFormatDates(dateToClone, flowToClone.endDate.substring(11, 16));
     flow.realStartDate = null;
     flow.realEndDate = null;
-    flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.approved : environment.created;
+    flow.statusTypeId = this.validated['CREAR_MANIOBRA_APROBADA'] ? environment.requested : environment.created;
     flow.userEditing = flowToClone.userEditing;
     flow.description = flowToClone.description;
     flow.eventId = flowToClone.eventId;

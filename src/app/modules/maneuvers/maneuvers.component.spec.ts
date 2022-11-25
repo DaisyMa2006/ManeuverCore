@@ -1570,11 +1570,20 @@ describe('ManeuversComponent', () => {
     expect(result).not.toBeNull();
   })
 
+  it('should open redirectLinkManeuvers on new window', () => {
+    // spyOn(router, 'navigateByUrl');
+    spyOn(window, 'open');
+    component.date = '2020-02-23';
+    component.redirectLinkManeuvers(JSON.parse(JSON.stringify(dataConsignametFlows.loadConsignamentMock()[0])), JSON.parse(JSON.stringify(flowsMock[0])));
+    expect(window.open).toHaveBeenCalled();
+    // expect(router.navigateByUrl).toHaveBeenCalled();
+  });
+
   it('should open consignment report modal', () => {
-    spyOn(router, 'navigateByUrl');
+    spyOn(window, 'open');
     component.dataGridReport = [{ consecutive: '1' }];
     component.openconsignmentReportModal({ consecutive: '1' });
-    expect(router.navigateByUrl).toHaveBeenCalled();
+    expect(window.open).toHaveBeenCalled();
   });
 
   it('should test classifyOperationalImpact method', () => {
