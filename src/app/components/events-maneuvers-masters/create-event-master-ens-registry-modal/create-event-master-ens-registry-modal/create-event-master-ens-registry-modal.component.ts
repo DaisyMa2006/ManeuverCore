@@ -4,6 +4,7 @@ import { MarketModel } from '@models/market.model';
 import { TypeValuesModel } from '@models/type-values.model';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { Guid } from 'guid-typescript';
+import * as moment from 'moment';
 import Utilities from 'src/app/utils/utilities';
 
 @Component({
@@ -44,6 +45,7 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
   utilities = new Utilities();
 
   @Output() addOrEditENSRegistry = new EventEmitter();
+  publicationDate: string;
 
 
   constructor() { 
@@ -162,6 +164,7 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
     masterEventsEnergyNotSupplied.ensValue = this.ensValue;
     masterEventsEnergyNotSupplied.pensValue = this.pensValue;
     masterEventsEnergyNotSupplied.period = this.periodSelectedId; 
+    masterEventsEnergyNotSupplied.publicationDate = this.utilities.isNullOrUndefined(this.publicationDate) ? moment().format("MM/DD/YYYY HH:mm") : this.publicationDate; 
     return masterEventsEnergyNotSupplied;
   }
 
@@ -170,9 +173,10 @@ export class CreateEventMasterEnsRegistryModalComponent implements OnInit {
     this.marketSelectedSigla = this.masterEnsToEditing.marketInitials;
     this.marketSelectedCompania = this.masterEnsToEditing.marketName;
     this.typeSelectedId = this.masterEnsToEditing.ensTypeId;
-    this.typeSelectedValue = this.masterEnsToEditing.ensType
-    this.ensValue = this.masterEnsToEditing.ensValue
-    this.pensValue = this.masterEnsToEditing.pensValue
-    this.periodSelectedId = this.masterEnsToEditing.period
+    this.typeSelectedValue = this.masterEnsToEditing.ensType;
+    this.ensValue = this.masterEnsToEditing.ensValue;
+    this.pensValue = this.masterEnsToEditing.pensValue;
+    this.periodSelectedId = this.masterEnsToEditing.period;
+    this.publicationDate = this.masterEnsToEditing.publicationDate;
   }
 }
