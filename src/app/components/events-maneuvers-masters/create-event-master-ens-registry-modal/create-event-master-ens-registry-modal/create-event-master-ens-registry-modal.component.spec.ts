@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CreateEventMasterEnsRegistryModalComponent } from './create-event-master-ens-registry-modal.component';
 
-fdescribe('CreateEventMasterEnsRegistryModalComponent', () => {
+describe('CreateEventMasterEnsRegistryModalComponent', () => {
   let component: CreateEventMasterEnsRegistryModalComponent;
   let fixture: ComponentFixture<CreateEventMasterEnsRegistryModalComponent>;
 
