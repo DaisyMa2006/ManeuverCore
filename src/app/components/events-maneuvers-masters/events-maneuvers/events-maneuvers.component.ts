@@ -227,7 +227,7 @@ export class EventsManeuversComponent implements OnInit {
     this.loadDetailedCauses();
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
-    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }];
+    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }, 'ColumnChooser'];
 
     try {
       this.causeType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeType);
@@ -255,7 +255,9 @@ export class EventsManeuversComponent implements OnInit {
       .then((data) => {
         this.elementObject(data);
         data = this.utilsSecuences.listSecuences(data);
+        this.extractRequireAnalysis(data);
         this.eventsData = [...this.loadObjectActionsTemporary(data)];
+        console.log(this.eventsData)
         this.maneuverSecuence(this.eventsData);
         this.TempFilter();
         this.loadingScreenService.stopLoading();
@@ -319,15 +321,26 @@ export class EventsManeuversComponent implements OnInit {
    * @param data 
    */
   elementObject(data: any) {
-    data.forEach(element => {
-      element.elementObject = {
-        "id": element.elementId,
-        "name": element.elementName,
-        "subareaName": element.elementSubareaName
+    data.forEach(event => {
+      event.elementObject = {
+        "id": event.elementId,
+        "name": event.elementName,
+        "subareaName": event.elementSubareaName,
+        "agent": !this.utilities.isNullOrUndefined(event.element) ? event.element.companyShortName : null,
       };
-      element.infoAditional = {
-        "description": element.description,
+      event.infoAditional = {
+        "description": event.description,
       }
+    });
+  }
+
+  extractRequireAnalysis(events: any) {
+    events.forEach(event => {
+      if(event.cndClassificationId == null) {
+        event.classification = ''
+        return
+      }
+      event.classification = environment.eventClasificationCND.some(c => c.id == event.cndClassificationId) ? 'Si' : 'No'
     });
   }
   /* istanbul ignore next */
@@ -751,15 +764,15 @@ export class EventsManeuversComponent implements OnInit {
       this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
                           { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
                           { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
-                          { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }]];
+                          { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }], 'ColumnChooser'];
       return
     }
     if(this.selectedEvents.length == 0){
-      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }]];
+      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }], 'ColumnChooser'];
       return
     }
     this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                        { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }]];
+                        { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }], 'ColumnChooser'];
   }
 
   /**
@@ -1506,12 +1519,13 @@ export class EventsManeuversComponent implements OnInit {
   onChangeTrafficLight(arrayActions: Array<ActionsTemporaryModel>){
     if(this.utilities.isNullOrUndefined(arrayActions[0].operative)){
       arrayActions[0].operative = arrayActions[1].operative = moment().format('MM/DD/YYYY HH:mm');
+      arrayActions[0].operativeTimeChecked = arrayActions[1].operativeTimeChecked = true;
     }else{
       arrayActions[0].operative = arrayActions[1].operative = null;
       arrayActions[0].operativeTimeChecked = arrayActions[1].operativeTimeChecked = false;
     } 
     if (!arrayActions[0].isNew) {
-      // this.editActionsService(arrayActions, arrayActions, false);
+      this.editActionsService(arrayActions, arrayActions);
     }
   }
 
