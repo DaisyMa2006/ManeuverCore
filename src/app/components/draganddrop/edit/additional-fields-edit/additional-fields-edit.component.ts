@@ -1323,6 +1323,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
     this.action.disableAvailabilityField = this.disabledAvailabilityField;
     this.setValueAvailability();
+    setTimeout(() => {
+      this.disabledNewAvailability(this.action.disableAvailabilityField)
+    }, 1000);
   }
 
   setValueAvailability(value : any = null){
