@@ -410,6 +410,7 @@ export const environment = {
     ////////////////////////////////////////////////////////////////////////
     causaCambioOperativo: 'Causa Cambio Operativo Maniobra',
     consignacionAsociada: 'Consignación Asociada',
+    consignacion: 'Consignación',
     equipoCausante: {
       description: 'Equipo Causante',
       label: 'Elemento Indisponible',

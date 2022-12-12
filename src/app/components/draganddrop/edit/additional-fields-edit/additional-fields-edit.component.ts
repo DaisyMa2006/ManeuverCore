@@ -276,7 +276,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
   setListField(action) {
     var promises = [];
     return new Promise((resolve) => {
-      this.list.filter(item => item.description.toLowerCase() == environment.type_values.consignacionAsociada.toLowerCase())
+      this.list.filter(item => item.description.toLowerCase() == environment.type_values.consignacionAsociada
+                        ||  item.description.toLowerCase() == environment.type_values.consignacion.toLowerCase())
         .forEach(itemList => {
           let fieldNameAction = this.convertString.lowerCaseFirstLetter(itemList.fieldName)
           let ValueList = action[fieldNameAction];
@@ -577,7 +578,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
       var promises = [];
       let consignmentList = this.GroupConsignmentList.filter(consignment => consignment.element == action.elementId);
 
-      this.list.filter(item => item.description.toLowerCase() == environment.type_values.consignacionAsociada.toLowerCase())
+      this.list.filter(item => item.description.toLowerCase() == environment.type_values.consignacionAsociada.toLowerCase()
+                              ||  item.description.toLowerCase() == environment.type_values.consignacion.toLowerCase())
         .forEach(itemList => {
           this.listFields.push([[consignmentList, isNullOrUndefined(action.consignmentId) ? '' : action.consignmentId], itemList.label]);
         });
