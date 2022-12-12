@@ -223,7 +223,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   setNumberField(action) {
-    let ValueNewAvailability;
+    let ValueNewAvailability = 0;
     this.number.forEach(itemNumber => {
       this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
@@ -233,8 +233,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.numberFields.push([itemNumber, ValueNewAvailability]);debugger;
         this.setValueNumber(ValueNewAvailability, itemNumber.label);
       }else{
-        ValueNewAvailability = action[value]
+        ValueNewAvailability = action[value];
         this.numberFields.push([itemNumber, ValueNewAvailability]);
+        this.setValueNumber(ValueNewAvailability, itemNumber.label);
       }
       setTimeout(() => {
         this.disabledNewAvailability(this.action.disableAvailabilityField);
@@ -633,10 +634,30 @@ export class AdditionalFieldsEditComponent implements OnInit {
         defaultValueNewAvailability = this.availabalityValue;
         this.action.disableAvailabilityField = this.disabledAvailabilityField;
       }
+
+      if(itemNumber.label == "DNA [MWh]"){
+        defaultValueNewAvailability = 0;
+      }
+      
       this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
-      this.numberFields.push([itemNumber, defaultValueNewAvailability]);
-      this.setValueNumber(this.action.actionTypeId == environment.finalizaCambioDisponibilidad ? this.availabalityValue : defaultValueNewAvailability, itemNumber.label);
+      const validatePush = this.validatePushNumberField(itemNumber.label);
+      if(validatePush){
+        this.numberFields.push([itemNumber, defaultValueNewAvailability]);
+        this.setValueNumber(this.action.actionTypeId == environment.finalizaCambioDisponibilidad ? this.availabalityValue : defaultValueNewAvailability, itemNumber.label);
+      }
+      setTimeout(() => {
+        this.disabledNewAvailability(this.action.disableAvailabilityField)
+      }, 1000);
+    
     });
+  }
+
+  validatePushNumberField(label: string){
+    let validate = true;
+    if(this.action.system == "Generación" && label == "DNA [MWh]"){
+      validate = false;
+    }
+    return validate;
   }
 
   filterAdditionalFieldsByAction(data, action) {
