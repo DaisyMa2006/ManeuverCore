@@ -57,6 +57,7 @@
                 [showSpinButton]='false' validateDecimalOnType='true' value='{{item[1]}}'
                 [decimals]='numberFieldProperties.decimals' strictMode="numberFieldProperties.strictMode"
                 [max]="numberFieldProperties.max" [min]="numberFieldProperties.min"
+                [format]="numberFieldProperties.format"
                 (blur)='valueChangeNumber($event, item[0])'></ejs-numerictextbox>
         </div>
     </div>
