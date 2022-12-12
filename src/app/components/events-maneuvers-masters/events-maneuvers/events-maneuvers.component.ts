@@ -41,7 +41,6 @@ import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
-import { isUndefined } from 'lodash';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 declare var require: any;
@@ -1502,6 +1501,18 @@ export class EventsManeuversComponent implements OnInit {
       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorListEvent));
       this.loadingScreenService.stopLoading();
     })
+  }
+
+  onChangeTrafficLight(arrayActions: Array<ActionsTemporaryModel>){
+    if(this.utilities.isNullOrUndefined(arrayActions[0].operative)){
+      arrayActions[0].operative = arrayActions[1].operative = moment().format('MM/DD/YYYY HH:mm');
+    }else{
+      arrayActions[0].operative = arrayActions[1].operative = null;
+      arrayActions[0].operativeTimeChecked = arrayActions[1].operativeTimeChecked = false;
+    } 
+    if (!arrayActions[0].isNew) {
+      // this.editActionsService(arrayActions, arrayActions, false);
+    }
   }
 
   clearFilters(){
