@@ -636,6 +636,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
       this.numberFields.push([itemNumber, defaultValueNewAvailability]);
       this.setValueNumber(this.action.actionTypeId == environment.finalizaCambioDisponibilidad ? this.availabalityValue : defaultValueNewAvailability, itemNumber.label);
+      setTimeout(() => {
+        this.disabledNewAvailability(this.action.disableAvailabilityField)
+      }, 1000);
     });
   }
 
