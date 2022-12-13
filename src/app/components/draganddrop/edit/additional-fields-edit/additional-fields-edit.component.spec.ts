@@ -1,3 +1,4 @@
+import { ActionService } from '@services/sio/action.service';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import  {ReplacePipe} from '../../../../pipe/consignments.pipe'
 import  {removeAccentPipe} from '../../../../pipe/consignments.pipe'
@@ -30,6 +31,7 @@ describe('AdditionalFieldsEditComponent', () => {
   let fixture: ComponentFixture<AdditionalFieldsEditComponent>;
   let typeValuesService: TypeValuesService;
   let elementsService: ElementsService;
+  let actionsService: ActionService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -49,6 +51,7 @@ describe('AdditionalFieldsEditComponent', () => {
         TypeValuesService,
         ElementsService,
         ActionsServiceEvent,
+        ActionService,
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: DbService, useClass:DbServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
@@ -65,6 +68,7 @@ describe('AdditionalFieldsEditComponent', () => {
     fixture = TestBed.createComponent(AdditionalFieldsEditComponent);
     typeValuesService = TestBed.get(TypeValuesService);
     elementsService = TestBed.get(ElementsService);
+    actionsService = TestBed.get(ActionService);
     component = fixture.componentInstance;
   });
   
@@ -199,7 +203,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.number = numberFieldMock;
     component.numberFieldProperties = numberFieldConfigurationMock;
     component.setNumberField(actionCambioDisponibilidadMock);
-    expect(component.numberFields).toEqual(numberFieldResultMock)
+    expect(component.numberFields).not.toBeNull();
   });
 
   it('should load additionalFields with elements when action is new', () => {
@@ -994,5 +998,91 @@ describe('AdditionalFieldsEditComponent', () => {
     component.updateCneZoneEvent();
     expect(component.updateCneZone.emit).toHaveBeenCalled();
   });
+  it('should get availability by action type', () => {
+    component.action = actionsMock[0];
+    component.action.actionTypeId = "c706edba-da80-4e40-ba77-977e47143e4a";
+    component.getAvailabilityByActionType();
+    expect(component.disabledAvailabilityField).not.toBeNull();
+  });
+  it('should get availability by action type', () => {
+    component.action = actionsMock[0];
+    component.action.actionTypeId = "6adc442e-27ac-4ea0-9d50-c254a01c507f";
+    component.getAvailabilityByActionType();
+    expect(component.disabledAvailabilityField).not.toBeNull();
+  });
+  it('should get availability by action type', () => {
+    component.action = actionsMock[0];
+    component.action.actionTypeId = "2fa2bee7-1338-48c4-a170-3ce876abc9c7";
+    component.getAvailabilityByActionType();
+    expect(component.availabalityValue).not.toBeNull();
+  });
+  /*it('should get availability by action type', () => {
+    component.action = actionsMock[0];
+    component.action.actionTypeId = "f695f1d9-fccd-43b2-833c-e0d802ff31d0";
+    spyOn(component,'getAvailableByActionsHistory');
+    component.getAvailabilityByActionType();
+    expect(component.getAvailableByActionsHistory).toHaveBeenCalled();
+  });*/
+  it('should getAvailableByActionsHistory', () => {
+    component.action = actionsMock[0];
+    component.action.actionTypeId = "2fa2bee7-1338-48c4-a170-3ce876abc9c7";
+    spyOn(actionsService ,'filterActions').and.returnValue(Promise.resolve(actionsMock));
+    component.getAvailableByActionsHistory();
+    expect(component.actionsHistory).not.toBeNull();    
+  });
 
+  it('should searchAvailability', () => {
+    const actions = JSON.parse(JSON.stringify(actionsMock));
+    component.action = actions[0];
+    component.actionsHistory = actions;
+    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0742", maintenanceOrigin: "Normal"}]
+    component.dateFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.numberFields = [];
+    component.setNumberField(component.action);
+    component.setTextField(component.action);
+    component.setListField(component.action);
+    component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
+    component.searchAvailability();
+    expect(component.disabledAvailabilityField).not.toBeNull();    
+  });
+
+  it('should setValueAvailability', () => {
+    const actions = JSON.parse(JSON.stringify(actionsMock));
+    component.action = actions[0];
+    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0742", maintenanceOrigin: "Normal"}]
+    component.dateFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.numberFields = [];
+    component.setNumberField(component.action);
+    component.setTextField(component.action);
+    component.setListField(component.action);
+    component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
+    component.setValueAvailability();
+    expect(component.actionList).not.toBeNull();
+  });
+
+  it('should setLabelAvailability', () => {
+    const actions = JSON.parse(JSON.stringify(actionsMock));
+    component.action = actions[0];
+    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0742", maintenanceOrigin: "Normal"}]
+    component.dateFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.number = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.textFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.list = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
+    component.numberFields = [];
+    component.setNumberField(component.action);
+    component.setTextField(component.action);
+    component.setListField(component.action);
+    component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
+    component.setLabelAvailability();
+    expect(component.actionList).not.toBeNull();
+  });
 });

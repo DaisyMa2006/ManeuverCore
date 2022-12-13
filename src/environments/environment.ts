@@ -412,6 +412,7 @@ export const environment = {
     ////////////////////////////////////////////////////////////////////////
     causaCambioOperativo: 'Causa Cambio Operativo Maniobra',
     consignacionAsociada: 'Consignación Asociada',
+    consignacion: 'Consignación',
     equipoCausante: {
       description: 'Equipo Causante',
       label: 'Elemento Indisponible',
@@ -441,7 +442,8 @@ export const environment = {
     { name: "ValorMW" },
     { name: "ValorMVAR" },
     { name: "ValorkV" },
-    { name: "ValorTAP" }
+    { name: "ValorTAP" },
+    { name: "DNA[MWh]" }
   ],
 
   eventCategories:[
@@ -905,6 +907,14 @@ export const environment = {
   systemsList : ["Demanda", "Otros Equipos", "Sdl", "Stn", "Str", "Generación"],
   qualitySchemeList : ["Stn","Str","Nulo"],
   typeIdList : ["Derivación", "BahiaOp", "LineaOP", "TransformadorOP"],
-  typeAffectations: ["(AP)", "(RD)", "(CamBarra)", "(D)", "(DD)", "(DA)", "(DP)", "(OpeDeg)"]
+  typeAffectations: ["(AP)", "(RD)", "(CamBarra)", "(D)", "(DD)", "(DA)", "(DP)", "(OpeDeg)"],
   
+  disabledPriorAuthorizeElementsTypes: {
+    recurso: "Recurso",
+    unidadEolica: "UnidadEolica",
+    unidadSolar: "UnidadSolar",
+    unidadTermica: "UnidadTermica",
+    unidadHidraulica:"UnidadHidraulica",
+    planta:"Planta"
+  },
 };
