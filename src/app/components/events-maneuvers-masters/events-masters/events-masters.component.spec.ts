@@ -208,6 +208,8 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should clear filters', () => {
+    component.startDateFilter = jasmine.createSpyObj('startDateFilter', ['setValue']); 
+    component.finishDate = jasmine.createSpyObj('finishDate', ['setValue']); 
     component.operadorValue = [{id:1}];
     component.clearSearch();
     expect(component.operadorValue.length).toEqual(0);
