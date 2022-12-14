@@ -290,7 +290,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           let fieldNameAction = this.convertString.lowerCaseFirstLetter(itemList.fieldName)
           let ValueList = action[fieldNameAction];
           this.searchAndSetEquiposCausantes(ValueList)
-          let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
+          let elementEquipoCausante = this.action.equiposCausantes?.filter(item => item.id == ValueList)[0];
           let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
           this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
           this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
@@ -1305,7 +1305,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   searchAvailability(){
     let timeSearch = this.action.occurrenceTime ? this.action.occurrenceTime : this.action.scheduledStartDate; 
-    let actionsByElement = this.actionsHistory.filter(x=> moment(x.scheduledStartDate).isSameOrBefore(moment(timeSearch, "DD/MM/YYYY HH:mm")) &&  x.elementId == this.action.elementId && x.actionTypeId == environment.cambioDisponibilidad);  
+    let actionsByElement = this.actionsHistory.filter(x=> moment(x.scheduledStartDate).isSameOrBefore(moment(timeSearch)) &&  x.elementId == this.action.elementId && x.actionTypeId == environment.cambioDisponibilidad);
     actionsByElement.sort((a, b) => (a.scheduledStartDate > b.scheduledStartDate ? -1 : 1));
     let disabledAvailability = false;
     if(actionsByElement.length > 0){
