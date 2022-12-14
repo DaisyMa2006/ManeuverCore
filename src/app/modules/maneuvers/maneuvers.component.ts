@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment';
 import { AffectationModel } from '../../model/Affectations.model';
 import { DateTimeServiceEvent } from '../../events/datetime.service.Event';
 import { LoadingScreenService } from '../../api/services/sio/loading-screen.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { ConsignmentFilterModel } from 'src/app/model/ConsignmentFilter.model';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
@@ -633,8 +633,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   async openconsignmentReportModal(data) {
-    let getObjectData = { panel: 'maneuvers', consignmentId: data.consecutive, data: encodeURIComponent(JSON.stringify(data)), dataGridReport: encodeURIComponent(JSON.stringify(this.dataGridReport)), dateConsult: this.consigmentsFilter };
-    this.router.navigateByUrl("/maniobras/detalle-consignaciones", { state: getObjectData });
+    let objectData = {
+      panel: 'maneuvers', 
+      consignmentId: data.consecutive, 
+      dataGridReport: (JSON.stringify(this.dataGridReport)),
+      dateConsult: this.consigmentsFilter.ScheduledStartDate
+    }
+    localStorage.setItem('dataObjectReport', JSON.stringify(objectData));
+    window.open("/maniobras/detalle-consignaciones");
   }
 
   openCalendarStartRealDate(data: any) {
@@ -1301,7 +1307,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.TempFilter();
     let statusFilter = JSON.parse(JSON.stringify(this.consigmentsFilter.ActualStatusIds));
     this.maneuversService.get(this.consigmentsFilter)
-      .then((data) => {
+      .then((data) => {        
         if (!this.utilities.isNullOrUndefined(this.multiselect)) {
           this.multiselect.value = statusFilter;
         }
@@ -1803,11 +1809,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  /**
-   * Lectura de archivo excel y conversion a Json
-   * @param file
-   */
-  parseExcel(file) {
+  /* istanbul ignore next */
+  parseExcel(file) { //Lectura de archivo excel y conversion a Json
     const date = new Date(this.date);
     const latestDate = this.datePipe.transform(date, 'yyyy-MM-dd');
     const DayWeek = new Array('Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado');
@@ -1968,6 +1971,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.loadingScreenService.stopLoading();
       });
   }
+
   /**
    * redirecciona a flujos de maniobras en nueva pestaña
    * @param data 

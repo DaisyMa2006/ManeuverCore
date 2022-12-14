@@ -85,26 +85,40 @@ describe('ConsignmentReportComponent', () => {
       callback({data:[{isOk:true}]});
     }
     component.utilsSecuences.asignationStructFlag = () => true;
+    let store = {};
+    const mockLocalStorage = {
+      getItem: (key: string): string => {
+        return key in store ? store[key] : null;
+      },
+      setItem: (key: string, value: string) => {
+        store[key] = `${value}`;
+      },
+      removeItem: (key: string) => {
+        delete store[key];
+      },
+      clear: () => {
+        store = {};
+      }
+    };
+
+    spyOn(localStorage, 'getItem').and.callFake(mockLocalStorage.getItem);
+    spyOn(localStorage, 'setItem').and.callFake(mockLocalStorage.setItem);
+    spyOn(localStorage, 'removeItem').and.callFake(mockLocalStorage.removeItem);
+
+    const objectData = {
+      panel: 'maneuvers',
+      consignmentId: 'C0097843',
+      dataGridReport: JSON.stringify(consignmentsMocks.loadConsignamentMock()),
+      dateConsult: '05-05-2021'
+    }
+
+    localStorage.setItem('dataObjectReport', JSON.stringify(objectData));
+
     fixture.detectChanges();
+
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('should test ngOninit', () => {
-    component.dataUrlConstructor = {
-      extras: {
-        state: {
-          panel: 'maneuvers',
-          consignmentId: 'C0097843',
-          data: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock()[0])),
-          dataGridReport: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock())),
-          dateConsult: '05-05-2021'
-        }
-      }
-    }
-    component.ngOnInit();
     expect(component).toBeTruthy();
   });
 
@@ -221,7 +235,7 @@ describe('ConsignmentReportComponent', () => {
 
   it('should redirect to link', () => {
     spyOn(router, 'navigate');
-    component.purl = null;
+    component.purl = '/maniobras/tablero-control-ejecuciones';
     component.redirectLink();
     expect(router.navigate).toHaveBeenCalledWith([component.purl]);
   });

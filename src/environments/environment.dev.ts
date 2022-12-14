@@ -410,6 +410,7 @@ export const environment = {
     ////////////////////////////////////////////////////////////////////////
     causaCambioOperativo: 'Causa Cambio Operativo Maniobra',
     consignacionAsociada: 'Consignación Asociada',
+    consignacion: 'Consignación',
     equipoCausante: {
       description: 'Equipo Causante',
       label: 'Elemento Indisponible',
@@ -903,6 +904,14 @@ export const environment = {
   systemsList : ["Demanda", "Otros Equipos", "Sdl", "Stn", "Str", "Generación"],
   qualitySchemeList : ["Stn","Str","Nulo"],
   typeIdList : ["Derivación", "BahiaOp", "LineaOP", "TransformadorOP"],
-  typeAffectations: ["(AP)", "(RD)", "(CamBarra)", "(D)", "(DD)", "(DA)", "(OpeDeg)"]
-
+  typeAffectations: ["(AP)", "(RD)", "(CamBarra)", "(D)", "(DD)", "(DA)", "(DP)", "(OpeDeg)"],
+  
+  disabledPriorAuthorizeElementsTypes: {
+    recurso: "Recurso",
+    unidadEolica: "UnidadEolica",
+    unidadSolar: "UnidadSolar",
+    unidadTermica: "UnidadTermica",
+    unidadHidraulica:"UnidadHidraulica",
+    planta:"Planta"
+  },
 };
