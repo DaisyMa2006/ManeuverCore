@@ -417,7 +417,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   getCssAgent(elementId){
     var element = this.elements.find(item => item.elementId == elementId);
-    var agent = element.company;
+    var agent = element?.company;
     var indxListTypeAgent = this.cloneListTypeAgents.findIndex(p=>p.nameAgent == agent);
     if(indxListTypeAgent == -1 ) {
       var indxEmpty = this.cloneListTypeAgents.findIndex(p=>p.nameAgent == '');
@@ -613,7 +613,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (this.elements.length > 0 && this.actions.length > 0) {
       let element = this.elements.find(item => item.id == this.actions[order].elementId);
       //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-      this.actions[order].validationCompany = (this.user['companies'].companiaID == element.companyId);
+      this.actions[order].validationCompany = (this.user['companies'].companiaID == element?.companyId);
     }
   }
 
