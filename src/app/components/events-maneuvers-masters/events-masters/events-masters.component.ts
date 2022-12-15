@@ -21,6 +21,7 @@ import * as XLSX from 'xlsx';
 import Utils from '@utils/utils';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { EventsMastersValidityComponent } from '../events-masters-validity/events-masters-validity.component';
+import { DateComponent } from '@components/date/date.component';
 
 @Component({
   selector: 'events-masters',
@@ -33,6 +34,8 @@ export class EventsMastersComponent implements OnInit {
   /**Filtros de consulta */
   public dateStartFilter: string = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
   public dateEndFilter: string = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
+  @ViewChild('startDateFilter') public startDateFilter: DateComponent;
+  @ViewChild('finishDate') public finishDate: DateComponent;
   @ViewChild('multiselectOperador', { static: false }) public multiselectOperador: MultiSelectComponent;
   @ViewChild('multiselectClassification', { static: false }) public multiselectClassification: MultiSelectComponent;
   public operadorList: Array<any> = [];
@@ -189,7 +192,7 @@ export class EventsMastersComponent implements OnInit {
 
   changeStartDateFilter(event) {
     this.dateStartFilter = moment(event).format('MM/DD/YYYY');
-    this.dateEndFilter = this.dateStartFilter > this.dateEndFilter ? this.dateStartFilter :this.dateEndFilter;
+    this.dateEndFilter = this.dateStartFilter > this.dateEndFilter ? this.dateStartFilter : this.dateEndFilter;
   }
 
   changeEndDateFilter(event) {
@@ -307,6 +310,8 @@ export class EventsMastersComponent implements OnInit {
   clearSearch() {
     this.dateStartFilter = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
     this.dateEndFilter = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
+    this.startDateFilter.setValue(new Date(this.dateStartFilter));
+    this.finishDate.setValue(new Date(this.dateEndFilter));
     this.operadorValue = [];
     this.classificationValue = [];
   }

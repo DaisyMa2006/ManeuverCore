@@ -189,6 +189,7 @@ describe('CreateManeuverAutomaticComponent', () => {
     component.validated = {USUARIO_CND: true}
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve({flow: {id: '1'}}));
     spyOn(component, 'validateTransitions').and.returnValue(Promise.resolve());
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.createOrEditManeuver();
     expect(component.validateTransitions).toHaveBeenCalled();
   });

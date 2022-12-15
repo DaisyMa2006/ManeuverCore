@@ -440,7 +440,8 @@ export const environment = {
     { name: "ValorMW" },
     { name: "ValorMVAR" },
     { name: "ValorkV" },
-    { name: "ValorTAP" }
+    { name: "ValorTAP" },
+    { name: "DNA[MWh]" }
   ],
 
   eventCategories:[
