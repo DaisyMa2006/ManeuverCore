@@ -229,7 +229,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
       if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
         ValueNewAvailability = this.action.newAvailability;
-        this.numberFieldProperties.max = ValueNewAvailability;
+        this.numberFieldProperties.max = ValueNewAvailability > 100 ? ValueNewAvailability : (this.action.actionTypeId == environment.cambioDisponibilidad ? 99 : 100);
         this.numberFields.push([itemNumber, ValueNewAvailability]);
         this.setValueNumber(ValueNewAvailability, itemNumber.label);
       }else{
