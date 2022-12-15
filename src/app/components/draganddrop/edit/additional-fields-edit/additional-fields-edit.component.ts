@@ -229,8 +229,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
       if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
         ValueNewAvailability = this.action.newAvailability;
-        this.numberFieldProperties.max = ValueNewAvailability > 100 ? ValueNewAvailability : (this.action.actionTypeId == environment.cambioDisponibilidad ? 99 : 100);
-        this.numberFields.push([itemNumber, ValueNewAvailability]);
+        this.getMaxAvailability();
+        this.numberFields.push([itemNumber, ValueNewAvailability]);debugger;
         this.setValueNumber(ValueNewAvailability, itemNumber.label);
       }else{
         ValueNewAvailability = action[value]
@@ -240,6 +240,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.disabledNewAvailability(this.action.disableAvailabilityField);
       }, 1000);
     });
+  }
+
+  getMaxAvailability(){
+    let maxAvailability = this.action.actionTypeId == environment.cambioDisponibilidad ? 99 : 100;
+    if(this.action.newAvailability > 100){
+      maxAvailability = this.action.newAvailability;
+    }
+    this.numberFieldProperties.max = maxAvailability;
   }
 
   setValueText(data, label) {
