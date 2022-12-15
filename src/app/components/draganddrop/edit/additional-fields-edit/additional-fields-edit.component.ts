@@ -225,7 +225,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
   setNumberField(action) {
     let ValueNewAvailability = 0;
     this.number.forEach(itemNumber => {
-      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
+      this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
+      itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
       if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
         ValueNewAvailability = this.action.newAvailability;
@@ -639,7 +640,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
         defaultValueNewAvailability = 0;
       }
       
-      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
+      this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
+      itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
       const validatePush = this.validatePushNumberField(itemNumber.label);
       if(validatePush){
         this.numberFields.push([itemNumber, defaultValueNewAvailability]);
