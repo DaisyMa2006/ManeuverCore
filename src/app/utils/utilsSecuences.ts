@@ -135,7 +135,7 @@ export default class UtilsSecuences {
       }
       this.listSecuences(data);
     });
-
+    data = [...data];
   }
 
   setInconsistencyGroups(consigments,canceledStates){
@@ -257,9 +257,8 @@ export default class UtilsSecuences {
     }else{
       this.setNewFlowsInConsigments(dataGrid,index,data);
     }
-    this.maneuverSecuence(dataGrid);
     this.calculateFlagPreAuthorization(dataGrid);
-    dataGrid = [...dataGrid];
+    this.maneuverSecuence(dataGrid);
   }
   /**
    * Agrega nuevas maniobras en tiempo real
@@ -304,9 +303,8 @@ export default class UtilsSecuences {
         if (dataGrid[index].flows.length > 0 && data.flows.length > 0) {
           dataGrid[index].flows = [...data.flows];
         }
-        this.maneuverSecuence(dataGrid);
         this.calculateFlagPreAuthorization(dataGrid);
-        dataGrid = [...dataGrid];
+        this.maneuverSecuence(dataGrid);
       }
     });
   }
@@ -338,9 +336,8 @@ export default class UtilsSecuences {
       dataGrid[index].updateRealDate = data.updateRealDate;
       dataGrid[index].statusChangeObservation = data.statusChangeObservation;
       dataGrid[index].flows = this.updateDataFlowConsignment(dataGrid, index, data.flows);
-      this.maneuverSecuence(dataGrid);
       this.calculateFlagPreAuthorization(dataGrid);
-      dataGrid = [...dataGrid];
+      this.maneuverSecuence(dataGrid);
     }
   }
 
@@ -385,6 +382,7 @@ export default class UtilsSecuences {
           }
         }
       }
+      dataGrid = [...dataGrid];
     }
   }
 

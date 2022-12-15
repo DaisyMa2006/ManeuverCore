@@ -482,7 +482,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editConsigmentModeListener(consignmentSend) {
     this.utilsSecuences.editConsigmentModeListener(this.data, this.realTimeResult, this.dateRealTime, consignmentSend);
-    this.data = [...this.data];
     this.showAffectations.affectationsView(this.data);
   }
 
@@ -492,8 +491,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
-    this.data = [...this.data];
     this.showAffectations.affectationsView(this.data);
+    this.data = [...this.data]
   }
   /**
    * trigger event real time in update
@@ -506,7 +505,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   editReceleListener(consignments) {
     this.utilsSecuences.updateDataWhenLoadRecele(consignments, this.data, this.realTimeResult, this.dateRealTime);
-    this.data = [...this.data];
     this.showAffectations.affectationsView(this.data);
   }
 
@@ -532,8 +530,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
                 itemConsignment.redColorNextManueverTime = resposeData[responseIndex].redColorNextManueverTime;
               }
             });
-          }       
-          this.data = [...this.data];
+          }   
+          this.data[indexConsiment] = {...this.data[indexConsiment]};    
         })
         .catch((error) => {
           this.loadingScreenService.stopLoading();
@@ -542,7 +540,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  editManeuverModeListener(flowEdited){   
+  editManeuverModeListener(flowEdited){
     let consigmenteindex = this.data.findIndex(itemConsigment => itemConsigment.id == flowEdited.flow.consignmentId);
     if(consigmenteindex != -1){
       let flowIndex = this.data[consigmenteindex].flows.findIndex(flowItem => flowItem.consecutive == flowEdited.flow.consecutive);
@@ -569,7 +567,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.data[consigmenteindex].flows[flowIndex].flowStatusId = flowEdited.flow.statusTypeId;
     this.data[consigmenteindex].flows[flowIndex].statusType = flowEdited.flow.statusType;  
     this.utilsSecuences.maneuverSecuence(this.data);
-    this.data = [...this.data];
   }
 
   callManeuverSecuence(timeSecuence: any) {
@@ -577,7 +574,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const minutes = new Date(timeSecuence).getMinutes();
     if (seconds === 0) {
       this.utilsSecuences.maneuverSecuence(this.data);
-      this.data = [...this.data];
     }
     if (minutes === 0 && seconds === 0) {
       this.getReceleConsignmet();
