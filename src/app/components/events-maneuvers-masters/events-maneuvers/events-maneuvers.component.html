@@ -275,7 +275,7 @@
                             {{data.date | date :'dd/MM/yyyy HH:mm'}}
                         </ng-template>
                     </e-column>
-                    <e-column field='elementObject.name' headerText='Elemento' width='150'>
+                    <e-column field='elementObject.name' headerText='Elemento' width='170'>
                         <ng-template #template let-data>
                             {{data.elementObject.name}}
                         </ng-template>
@@ -290,7 +290,7 @@
                             {{data.infoAditional.description}}
                         </ng-template>
                     </e-column>
-                    <e-column field='dna' headerText='DNA' width='80'>
+                    <e-column field='withDNA' headerText='DNA' width='50'>
                     </e-column>
                     <e-column field='eventType.value' headerText='Tipo de evento' width='110'></e-column>
                     <e-column field='statusType.value' headerText='Estado' width='90'>
@@ -308,8 +308,8 @@
                             {{data.elementObject.subareaName}}
                         </ng-template>
                     </e-column>
-                    <e-column field='consecutive' headerText='Consecutivo' [visible]="false" width='110'></e-column>
-                    <e-column headerText='Secuencia maniobra' width='150'>
+                    <e-column field='consecutive' headerText='Consecutivo' [visible]="false" width='90'></e-column>
+                    <e-column headerText='Secuencia maniobra' width='130'>
                         <ng-template #template let-data>
                             <div class="row col-md-12">
                                 <div class="div-secuencias d-inline-flex sio-mt-10">

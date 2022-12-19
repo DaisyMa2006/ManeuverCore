@@ -42,7 +42,7 @@ import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetim
 import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
 import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
-
+import * as XLSX from 'xlsx';
 declare var require: any;
 const $ = require('jquery');
 @Component({
@@ -227,7 +227,9 @@ export class EventsManeuversComponent implements OnInit {
     this.loadDetailedCauses();
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
-    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }, 'ColumnChooser'];
+    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
+                    { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
+                    'ColumnChooser'];
 
     try {
       this.causeType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeType);
@@ -336,10 +338,15 @@ export class EventsManeuversComponent implements OnInit {
 
   extractRequireAnalysis(events: any) {
     events.forEach(event => {
+      this.detailedCauses.forEach(cause => {
+      if (cause.data.some(data => data.id === event.causeTypeId)) {
+        event.category = cause.description;
+      }});
       if(event.cndClassificationId == null) {
         event.classification = ''
         return
       }
+      event.cndClassification = this.classificationList.find(c => c.id == event.cndClassificationId);
       event.classification = environment.eventClasificationCND.some(c => c.id == event.cndClassificationId) ? 'Si' : 'No'
     });
   }
@@ -509,6 +516,9 @@ export class EventsManeuversComponent implements OnInit {
       case 'btnCloneEvents':
         this.cloneEventWithActions();
         break;
+      case 'btnExcelExport':
+        this.exportQueryToExcel();
+        break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
         let rowsSelected = this.grid.getSelectedRecords().length
@@ -569,6 +579,89 @@ export class EventsManeuversComponent implements OnInit {
         });
         break;
     }
+  }
+  /* istanbul ignore next */
+  exportQueryToExcel() {
+    this.getDataToExcelExport(this.eventsData)
+      .then((dataExportObject: any) => {
+        const wb = XLSX.utils.book_new();
+        const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportObject.dataToExport);
+
+        ws["!cols"] = dataExportObject.colsLength;
+        XLSX.utils.book_append_sheet(wb, ws, 'Eventos');
+        XLSX.writeFile(wb, 'Eventos.xlsx');
+      })
+      .catch((error) => {
+        console.error('error in method getDataToExcelExport', error);
+      });
+  }
+
+  getDataToExcelExport(dataExportSort) {
+    return new Promise((resolve) => {
+      let dataToExport: Array<any> = [];
+      let colsLength: Array<any> = [];
+      let colsWidth = {
+        'Fecha/hora': { width: 0 },
+        'Elemento': { width: 0 },
+        'Agente': { width: 0 },
+        'Zona CNE': { width: 0 },
+        'Descripción': { width: 0 },
+        'DNA': { width: 0 },
+        'Frecuencia': { width: 0 },
+        'Tensión': { width: 0 },
+        'Tipo de evento': { width: 0 },
+        'Estado': { width: 0 },
+        'Análisis por acuerdo': { width: 0 },
+        'Clasificación CND': { width: 0 },
+        'Categoría': { width: 0 },
+        'Causa detallada': { width: 0 },
+        'Area': { width: 0 },
+        'Consecutivo': { width: 0 }
+      };
+
+      dataExportSort.forEach((event: any) => {
+        dataToExport.push({
+          'Fecha/hora': this.setColumnWidth(colsWidth, 'Fecha/hora', moment(event.date).format('DD/MM/YYYY HH:mm')),
+          'Elemento': this.setColumnWidth(colsWidth, 'Elemento', event.elementObject.name),
+          'Agente': this.setColumnWidth(colsWidth, 'Agente', event.elementObject.agent),
+          'Zona CNE': this.setColumnWidth(colsWidth, 'Zona CNE', this.utilities.isNullOrUndefined(event.elementObject.id) ? null : this.utilities.isNullOrUndefined(event.cano) ? null : event.cano ? 'Si' : 'No'),
+          'Descripción': this.setColumnWidth(colsWidth, 'Descripción', event.infoAditional.description),
+          'DNA': this.setColumnWidth(colsWidth, 'DNA', event.withDNA),
+          'Frecuencia': this.setColumnWidth(colsWidth, 'Frecuencia', event.withFrecuencyEvents),
+          'Tensión': this.setColumnWidth(colsWidth, 'Tensión', event.withVoltageEvents),
+          'Tipo de evento': this.setColumnWidth(colsWidth, 'Tipo de evento', event.eventType.value),
+          'Estado': this.setColumnWidth(colsWidth, 'Estado', event.statusType.value),
+          'Análisis por acuerdo': this.setColumnWidth(colsWidth, 'Análisis por acuerdo', event.classification),
+          'Clasificación CND': this.setColumnWidth(colsWidth, 'Clasificación CND',this.utilities.isNullOrUndefined(event.cndClassification) ? null : event.cndClassification.value),
+          'Categoría': this.setColumnWidth(colsWidth, 'Categoría', event.category),
+          'Causa detallada': this.setColumnWidth(colsWidth, 'Causa detallada',this.utilities.isNullOrUndefined(event.causeType) ? null : event.causeType.value),
+          'Area': this.setColumnWidth(colsWidth, 'Area', event.elementObject.subareaName),
+          'Consecutivo': this.setColumnWidth(colsWidth, 'Consecutivo', event.consecutive)
+        });
+      });
+
+      Object.keys(colsWidth).forEach(key => {
+        colsLength.push({ wch: colsWidth[key].width + 2 });
+      })
+
+      resolve({ "dataToExport": dataToExport, "colsLength": colsLength });
+    });
+  }
+  setColumnWidth(columns: any, columnId: string, valueToValidate: any) {
+
+    columns = this.utilities.isNullOrUndefined(columns) ? {} : columns;
+
+    if (columns[columnId].width <= 0) {
+      columns[columnId].width = columnId.length;
+    }
+
+    if (!this.utilities.isNullOrUndefined(valueToValidate)) {
+      if (valueToValidate.toString().length > columns[columnId].width) {
+        columns[columnId].width = valueToValidate.toString().length;
+      }
+    }
+
+    return valueToValidate;
   }
   /**
    * Clonación de evento y acciones temporales
@@ -764,15 +857,21 @@ export class EventsManeuversComponent implements OnInit {
       this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
                           { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
                           { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
-                          { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }], 'ColumnChooser'];
+                          { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }],
+                          { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
+                          'ColumnChooser'];
       return
     }
     if(this.selectedEvents.length == 0){
-      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }], 'ColumnChooser'];
+      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }],
+      { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },'ColumnChooser'];
       return
     }
     this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                        { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }], 'ColumnChooser'];
+                        { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' },
+                        ],
+                        { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
+                        'ColumnChooser'];
   }
 
   /**

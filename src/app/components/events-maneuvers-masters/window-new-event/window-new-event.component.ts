@@ -1097,7 +1097,6 @@ eventData: any [] = [];
           }
         }
       })
-      debugger
       if(!afm[0].isNew)
         this.clickedSave(afm,false);
     });

@@ -230,7 +230,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
         ValueNewAvailability = this.action.newAvailability;
         this.numberFieldProperties.max = ValueNewAvailability;
-        this.numberFields.push([itemNumber, ValueNewAvailability]);debugger;
+        this.numberFields.push([itemNumber, ValueNewAvailability]);
         this.setValueNumber(ValueNewAvailability, itemNumber.label);
       }else{
         ValueNewAvailability = action[value];
