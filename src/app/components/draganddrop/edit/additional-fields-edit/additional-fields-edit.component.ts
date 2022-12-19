@@ -225,12 +225,13 @@ export class AdditionalFieldsEditComponent implements OnInit {
   setNumberField(action) {
     let ValueNewAvailability = 0;
     this.number.forEach(itemNumber => {
-      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
+      this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
+      itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
       if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
         ValueNewAvailability = this.action.newAvailability;
-        this.numberFieldProperties.max = ValueNewAvailability;
-        this.numberFields.push([itemNumber, ValueNewAvailability]);
+        this.getMaxAvailability();
+        this.numberFields.push([itemNumber, ValueNewAvailability]);debugger;
         this.setValueNumber(ValueNewAvailability, itemNumber.label);
       }else{
         ValueNewAvailability = action[value];
@@ -241,6 +242,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.disabledNewAvailability(this.action.disableAvailabilityField);
       }, 1000);
     });
+  }
+
+  getMaxAvailability(){
+    let maxAvailability = this.action.actionTypeId == environment.cambioDisponibilidad ? 99 : 100;
+    if(this.action.newAvailability > 100){
+      maxAvailability = this.action.newAvailability;
+    }
+    this.numberFieldProperties.max = maxAvailability;
   }
 
   setValueText(data, label) {
@@ -291,7 +300,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           let fieldNameAction = this.convertString.lowerCaseFirstLetter(itemList.fieldName)
           let ValueList = action[fieldNameAction];
           this.searchAndSetEquiposCausantes(ValueList)
-          let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
+          let elementEquipoCausante = this.action.equiposCausantes?.filter(item => item.id == ValueList)[0];
           let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
           this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
           this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
@@ -639,7 +648,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
         defaultValueNewAvailability = 0;
       }
       
-      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
+      this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
+      itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
       const validatePush = this.validatePushNumberField(itemNumber.label);
       if(validatePush){
         this.numberFields.push([itemNumber, defaultValueNewAvailability]);
@@ -1323,7 +1333,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   searchAvailability(){
     let timeSearch = this.action.occurrenceTime ? this.action.occurrenceTime : this.action.scheduledStartDate; 
-    let actionsByElement = this.actionsHistory.filter(x=> moment(x.scheduledStartDate).isSameOrBefore(moment(timeSearch, "DD/MM/YYYY HH:mm")) &&  x.elementId == this.action.elementId && x.actionTypeId == environment.cambioDisponibilidad);  
+    let actionsByElement = this.actionsHistory.filter(x=> moment(x.scheduledStartDate).isSameOrBefore(moment(timeSearch)) &&  x.elementId == this.action.elementId && x.actionTypeId == environment.cambioDisponibilidad);
     actionsByElement.sort((a, b) => (a.scheduledStartDate > b.scheduledStartDate ? -1 : 1));
     let disabledAvailability = false;
     if(actionsByElement.length > 0){
