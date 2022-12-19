@@ -258,10 +258,9 @@ export class EventsManeuversComponent implements OnInit {
         this.elementObject(data);
         data = this.utilsSecuences.listSecuences(data);
         this.extractRequireAnalysis(data);
-        this.eventsData = [...this.loadObjectActionsTemporary(data)];
-        console.log(this.eventsData)
         this.maneuverSecuence(this.eventsData);
         this.TempFilter();
+        this.eventsData = [...this.loadObjectActionsTemporary(data)];
         this.loadingScreenService.stopLoading();
       })
       .catch((error) => {

@@ -107,6 +107,12 @@ describe('WindowNewEvent', () => {
     fixture.detectChanges();
     expect(component).toBeTruthy();
   });
+
+  it('loadEnableDeafult', () => {
+    component.loadEnableDeafult();
+    expect(component.actionsEvents.length).toBeGreaterThan(0);
+  });
+
   it('newActionsTemporaryModeListener', () => {
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [];
@@ -116,6 +122,7 @@ describe('WindowNewEvent', () => {
     component.newActionsTemporaryModeListener(actionsTemporaryValidated.slice());
     expect(component.actionsTemporary.length).toEqual(1);
   });
+
   it('newActionsTemporaryModeListener with data actionsTemporary []', () => {
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
@@ -124,18 +131,21 @@ describe('WindowNewEvent', () => {
     component.newActionsTemporaryModeListener(actionsTemporaryValidated.slice());
     expect(component.actionsTemporary.length).toEqual(1);
   });
+
   it('updateActionsTemporaryModeListener', () => {
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.updateActionsTemporaryModeListener(actionsTemporaryValidated.slice());
     expect(component.actionsTemporary.length).toEqual(1);
   });
+
   it('updateActionsTemporaryModeListener for one action', () => {
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.updateActionsTemporaryModeListener([actionsTemporaryValidated.slice()[0]]);
     expect(component.actionsTemporary.length).toEqual(1);
   });
+
   it('deleteActionsTemporaryModeListener', () => {
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.deleteActionsTemporaryModeListener([actionsTemporaryValidated.slice()[0].id]);
@@ -229,13 +239,14 @@ describe('WindowNewEvent', () => {
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.clickedSave = () => {};
     component.clickedSaveAll();
-    expect(component.countActons).toBe(0);
+    expect(component.countAcitons).toBe(0);
   });
 
   it('validateForm', () => {
     component.elementsForEvent = [];
     component.elementsFind = elementsIndexDbMock.slice(0,2);
     component.event.date = moment().format('DD/MM/YYYY HH:mm');
+    component.event.isNew = true;
     spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve());
     component.validateForm();
     expect(eventsService.createEvent).toHaveBeenCalled();
@@ -251,6 +262,7 @@ describe('WindowNewEvent', () => {
     component.elementsForEvent = [];
     component.elementsFind = [];
     component.event.date = moment().format('DD/MM/YYYY HH:mm');
+    component.event.isNew = true;
     spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({status: 400}));
     component.validateForm();
     expect(eventsService.createEvent).toHaveBeenCalled();
@@ -266,6 +278,7 @@ describe('WindowNewEvent', () => {
     component.elementsForEvent = elementsIndexDbMock.slice(3,5);
     component.elementsFind = elementsIndexDbMock.slice(0,2);
     component.event.date = moment().format('DD/MM/YYYY HH:mm');
+    component.event.isNew = true;
     component.validateForm();
     expect(eventsService.createEvent).toHaveBeenCalled();
   });
@@ -634,8 +647,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('onChangeValueDNA', () => {
-    component.onChangeValueDNA({ value: 25 });
-    expect(component.event.dna).toBeDefined();
+    component.onChangeValueDNA();
+    expect(component.event.hasDNA).toBeDefined();
   });
 
   it('onChangeValueDNA', () => {
