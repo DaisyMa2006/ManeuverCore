@@ -201,8 +201,6 @@ export class CreateEventModalComponent implements OnInit {
     }else{
       this.classificationCombo.defaultValue = event.cndClassificationId;
     }
-    event.hasDNA = !this.utilities.isNullOrUndefined(event.dna) ? true : false;
-    // this.categoryCombo.combobox.value = null;
     this.dataAnalysis = this.extractRequireAnalysis(event.cndClassificationId);
     this.detailedCauses.forEach(cause => {
       if (cause.data.some(data => data.id === event.causeTypeId)) {

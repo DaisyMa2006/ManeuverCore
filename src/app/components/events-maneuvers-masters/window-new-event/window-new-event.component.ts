@@ -48,6 +48,7 @@ export class WindowNewEvent implements OnInit {
   @ViewChild('elementsCheck') public elementsCheck: MultiSelectComponent;
   public fields: Object = { text: 'name', value: 'id' };
   public elementsSelected = new Array<string>();
+  public popupWidth:string = '590px';
   /**Globals */
   @ViewChild('radioButtonOne') public radioButtonOne: RadioButtonComponent;
   @ViewChild('radioButtonTwo') public radioButtonTwo: RadioButtonComponent;
@@ -63,7 +64,10 @@ export class WindowNewEvent implements OnInit {
   listFilteredElementsEvent: any[] = [];
   listFilteredElements: any[] = [];
   elementsFind: any[];
-  elementsForEvent: any[];
+  elementsForEvent: any[] = [];
+  elementsUnavailable: any[] = [];
+  elementsShooting: any[] = [];
+  elementsOpen: any[] = [];
   messageError: string;
   filter: string = '';
   optionOne: boolean = true;
@@ -97,7 +101,7 @@ eventData: any [] = [];
    @ViewChild('listActionsTwo') public $listActionsTwo: DropdownlistComponent;
   eventUrlId: string;
   validatedTypeElement: boolean = false;
-  countActons: number;
+  countAcitons: number;
   editActionsAll: boolean = true;
   typeEventCheckOne: boolean = true;
   actionClone: string;
@@ -131,14 +135,21 @@ eventData: any [] = [];
   loadEventForDB() {
     this.eventManerversControllerService.getEventById(this.eventUrlId).then((data) => {
       if(!this.utilities.isNullOrUndefined(data)){
-        // this.editActionsAll = this.actionClone == 'true' ? true : false;
-        if(!isNullOrUndefined(data.element)){this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,data.element];}
-        this.definedValuesForDefault(data.id,moment(data.date).format('MM/DD/YYYY HH:mm'),data.statusTypeId,data.eventTypeId,data.dna,data.description,data.element,false);
+        let element = null;
+        if(!this.utilities.isNullOrUndefined(data.element)){
+          this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,data.element];
+          element = data.element;
+        }
+        if(this.utilities.isNullOrUndefined(data.element) && !this.utilities.isNullOrUndefined(data.elementId)){
+          this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,{id: data.elementId,name:data.elementName}];
+          element = {id: data.elementId,name:data.elementName}
+        }
+        this.definedValuesForDefault(data.id,moment(data.date).format('MM/DD/YYYY HH:mm'),data.statusTypeId,data.eventTypeId,data.hasDNA,data.description,element,false);
         this.loadObjectActionsTemporary(data);
       }
     }).catch(errorEvent =>{
       if(errorEvent.status == '404'){
-        this.definedValuesForDefault(this.eventUrlId,moment().format('MM/DD/YYYY HH:mm'),environment.statusEventInCreated,this.eventsTypes[0].id,null,'',null,true);
+        this.definedValuesForDefault(this.eventUrlId,moment().format('MM/DD/YYYY HH:mm'),environment.statusEventInCreated,this.eventsTypes[0].id,false,'',null,true);
         this.clickedAdd(2);
       }
     })
@@ -184,7 +195,7 @@ eventData: any [] = [];
     });
   }
   //Define valores por defecto del evento
-  definedValuesForDefault(eventUrlId,date,status,eventTypeId,dna,description,element,isNew) {
+  definedValuesForDefault(eventUrlId,date,status,eventTypeId,hasDNA,description,element,isNew) {
     this.event.id = eventUrlId;
     this.dateTime.date = moment(date).toDate();
     this.event.date = date;
@@ -192,9 +203,9 @@ eventData: any [] = [];
     this.event.eventTypeId = eventTypeId;
     this.radioButtonOne.checked = (eventTypeId == this.eventsTypes[0].id);
     this.radioButtonTwo.checked = (eventTypeId == this.eventsTypes[1].id);
-    this.event.dna = dna;
+    this.event.hasDNA = hasDNA;
     this.event.description = description;
-    if(!isNullOrUndefined(element)){
+    if(!this.utilities.isNullOrUndefined(element)){
       this.event.elementId = element.id;
       this.event.elementName = element.name;
       this.elementsCheck.value = [element.id];
@@ -324,6 +335,7 @@ eventData: any [] = [];
   }
 
   validateForm(){
+    this.clearArrays();
     if (isNullOrUndefined(this.event.date) || this.event.date == "aN/aN/NaN aN:aN") {
       this.messageError = 'El campo Fecha / Hora es obligatorio';
     }else{
@@ -377,12 +389,38 @@ eventData: any [] = [];
     if (this.elementsForEvent.length > 0){
       this.elementsForEvent = [...this.functionOrderList(this.elementsForEvent)];
       this.setElementForEvent(this.elementsForEvent[0]);
-    } 
-    else
-      if(this.elementsFind.length > 0){
-        this.elementsFind = [...this.functionOrderList(this.elementsFind)];
-        this.setElementForEvent(this.elementsFind[0]);
-      }
+      return
+    }
+    if(this.elementsUnavailable.length > 0){
+      this.elementsUnavailable = [...this.functionOrderList(this.elementsUnavailable)];
+      this.setElementForEvent(this.elementsUnavailable[0]);
+      return
+    }
+    if(this.elementsShooting.length > 0){
+      this.elementsShooting = [...this.functionOrderList(this.elementsShooting)];
+      this.setElementForEvent(this.elementsShooting[0]);
+      return
+    }
+    if(this.elementsOpen.length > 0){
+      this.elementsOpen = [...this.functionOrderList(this.elementsOpen)];
+      this.setElementForEvent(this.elementsOpen[0]);
+      return
+    }
+    if(this.elementsFind.length > 0){
+      this.elementsFind = [...this.functionOrderList(this.elementsFind)];
+      this.setElementForEvent(this.elementsFind[0]);
+      return
+    }
+  }
+  getElementsByActionsForEvent(){
+    this.actionsTemporary.forEach(actionElement =>{
+      if(actionElement[0].actionTypeId == environment.type_values.actionShot.id)
+        this.elementsShooting.push(this.allElements.find(ae => ae.id == actionElement[0].elementId)) 
+      if(actionElement[0].actionTypeId == environment.type_values.actionsTypical[3].id)
+        this.elementsUnavailable.push(this.allElements.find(ae => ae.id == actionElement[0].elementId)) 
+      if(actionElement[0].actionTypeId == environment.type_values.actionsTypical[0].id)
+        this.elementsOpen.push(this.allElements.find(ae => ae.id == actionElement[0].elementId)) 
+    })
   }
     /**
    * Ordena la lista de acciones pares
@@ -409,29 +447,46 @@ eventData: any [] = [];
   }
   //Guardado de evento
   saveEvent(event) {
+    this.getElementsByActionsForEvent();
     this.viewElementForEvent();
     this.loadingScreenService.startLoading();
-      this.eventManerversControllerService.createEvent(event).then(() => {
-        this.event.isNew = false;
-        if(this.actionsTemporary.length == 0) 
+      if(this.event.isNew){
+        //Creación de eventos
+        this.eventManerversControllerService.createEvent(event).then(() => {
+          this.event.isNew = false;
+          this.saveActionsTemporary();
+        })
+        .catch(errorEventCreate => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEventCreate));
           this.loadingScreenService.stopLoading();
-          this.countActons = 0;
-          this.actionsTemporary.forEach(actions =>{
-            this.clickedSave(actions, true);
-          })
-      })
-      .catch(errorEvent => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
-        this.loadingScreenService.stopLoading();
-      });
+        });
+      }
+      else{
+        //Edición de eventos
+        this.eventManerversControllerService.updateEvent(event).then(() => {
+          this.saveActionsTemporary();
+        })
+        .catch(errorEventEdit => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEventEdit))
+          this.loadingScreenService.stopLoading();
+        });
+      }
   }
-
+  //Guardado de acciones tras crear o editar el evento
+  saveActionsTemporary(){
+    if(this.actionsTemporary.length == 0) 
+    this.loadingScreenService.stopLoading();
+    this.countAcitons = 0;
+    this.actionsTemporary.forEach(actions =>{
+      this.clickedSave(actions, true);
+    })
+  }
+  //Actualiza los cambios de estado
   updateEvent(event) {
     this.eventManerversControllerService.updateEvent(event).catch(error => console.error(error));
   }
 
   insertActionsFromEvent(){
-    let deleteActions = [];
     let elements = [...this.functionOrderList(this.elementsForEvent.concat(this.elementsFind))];
     if(elements.length > 0){
       elements.forEach(element => { this.addNewActionsInEventCreated(this.event,element); });
@@ -622,14 +677,15 @@ eventData: any [] = [];
   }
 
   clickedSaveAll(){
-    this.countActons = 0;
+    this.validateForm();
+    this.countAcitons = 0;
     this.actionsTemporary.forEach(actions =>{
       this.clickedSave(actions, true);
     })
   }
 
   clickedSave(actionsData, multiple) {
-    this.countActons = 0;
+    this.countAcitons = 0;
     this.loadingScreenService.startLoading();
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
@@ -692,8 +748,8 @@ eventData: any [] = [];
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
         if (resp) {
           if(multiple){
-            this.countActons++;
-            if(this.countActons == this.actionsTemporary.length){
+            this.countAcitons++;
+            if(this.countAcitons == this.actionsTemporary.length){
               this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
               this.loadingScreenService.stopLoading();
             }
@@ -721,8 +777,8 @@ eventData: any [] = [];
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
               if(multiple){
-                this.countActons++;
-                if(this.countActons == this.actionsTemporary.length){
+                this.countAcitons++;
+                if(this.countAcitons == this.actionsTemporary.length){
                   this.loadingScreenService.stopLoading();
                   this.sioAlert.userMessages('success', 'Las acciones se editaron con exito.');
                 }
@@ -1128,8 +1184,8 @@ eventData: any [] = [];
     this.massProcessingAll = false;
   }
 
-  onChangeValueDNA(event) {
-    this.event.dna = Number.parseFloat(event.value).toFixed(2);
+  onChangeValueDNA() {
+    this.event.hasDNA = !this.event.hasDNA;
   }
 
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {
@@ -1181,6 +1237,13 @@ eventData: any [] = [];
           dataListElement.data = this.listFilteredElementsEvent;
       }
     })
+  }
+
+  clearArrays(){
+    this.elementsUnavailable = [];
+    this.elementsShooting = [];
+    this.elementsOpen = [];
+    this.elementsOpen = [];
   }
 
   closeWindow(){
