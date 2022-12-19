@@ -491,6 +491,31 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.$createEventModal.titleModal).toEqual('Editar reporte')
   })
 
+  it('clickHandler -> btnExcelExport', () => {
+    let args;
+    args = {
+      item: {
+        id: 'btnExcelExport'
+      }
+    }
+    component.exportQueryToExcel = () => { }
+    component.clickHandler(args);
+    expect(component).toBeTruthy()
+  })
+
+  it('clickHandler -> btnCloneEvents', () => {
+    let args;
+    args = {
+      item: {
+        id: 'btnCloneEvents'
+      }
+    }
+    component.cloneEventWithActions = () => { }
+    component.clickHandler(args);
+    expect(component).toBeTruthy()
+  })
+
+
   it('Shouldnt set modal edit event', () => {
     let args;
     args = {
@@ -642,6 +667,19 @@ describe('Test in EventsManeuversComponent: ', () => {
     spyOn(component, 'addNewActionsInEventSelected');
     component.clickedAdd({});
     expect(component.addNewActionsInEventSelected).toHaveBeenCalled();
+  })
+
+  it('clickedSave success saveActionsService', () => {
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true))
+    component.countActons = 1;
+    component.openWindowActionsInEdit = () => {};
+    component.event = eventMock.slice();
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = true;
+    data[1].isNew = true;
+    component.actionsInEventClone = data;
+    component.saveActionsService(data, true);
+    expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
 
   it('clickedSave success', () => {
@@ -983,13 +1021,13 @@ describe('Test in EventsManeuversComponent: ', () => {
   it('hideOptionsInGRid Delete', () => {
     component.selectedEvents = [...eventActionTemporaryMock.slice()];
     component.hideOptionsInGRid();
-    expect(component.toolbar.length).toEqual(2);
+    expect(component.toolbar.length).toEqual(4);
   });
 
   it('hideOptionsInGRid Add', () => {
     component.selectedEvents = [];
     component.hideOptionsInGRid();
-    expect(component.toolbar.length).toEqual(1);
+    expect(component.toolbar.length).toEqual(3);
   });
 
   it('clearFilters', () => {
@@ -997,5 +1035,22 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.dateStart).toEqual(null);
   });
 
+  it('Should get data to export', () => {
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
+    component.getDataToExcelExport(eventMock.slice())
+    expect(component).toBeTruthy();
+  })
 
+  it('onChangeTrafficLight true', () => {
+    let dataActionsTemporary = actionsTemporaryValidated.slice();
+    component.onChangeTrafficLight(dataActionsTemporary)
+    expect(dataActionsTemporary[0].operativeTimeChecked ).toBeTrue();
+  })
+
+  it('onChangeTrafficLight false', () => {
+    let dataActionsTemporary = actionsTemporaryValidated.slice();
+    dataActionsTemporary[0].operative = moment().format('MM/DD/YYYY HH:mm');
+    component.onChangeTrafficLight(dataActionsTemporary)
+    expect(dataActionsTemporary[0].operativeTimeChecked).toBeFalse();
+  })
 })
