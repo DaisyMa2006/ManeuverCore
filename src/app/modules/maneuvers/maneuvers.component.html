@@ -587,7 +587,7 @@
                                 Fecha de inicio
                                 <span class="sio-required">*</span>
                             </label>
-                            <datetime #calendar id="realStartDate" (valueChange)='changeStartRealDate($event)'
+                            <datetime #calendarConsignament id="realStartDate" (valueChange)='changeStartRealDate($event)'
                                 [date]='realStartDateConsignmentValue'>
                             </datetime>                          
                         </div> 
@@ -752,7 +752,7 @@
                                     [ngClass]="'color-'+flagColor"></em>
                             </div>
                             <div class="flex-shrink-1 w-100">
-                                <datetime #calendar id="realStartDate"
+                                <datetime #calendarAffectation id="realStartDate"
                                     (valueChange)='changeStartRealDateElement($event)'
                                     [date]='realStartDateElementValue'>
                                 </datetime>

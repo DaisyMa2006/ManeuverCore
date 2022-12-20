@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment';
 import { AffectationModel } from '../../model/Affectations.model';
 import { DateTimeServiceEvent } from '../../events/datetime.service.Event';
 import { LoadingScreenService } from '../../api/services/sio/loading-screen.service';
-import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ConsignmentFilterModel } from 'src/app/model/ConsignmentFilter.model';
 import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
@@ -23,7 +23,6 @@ import { MultiSelectComponent, ComboBoxComponent } from '@syncfusion/ej2-angular
 import * as XLSX from 'xlsx';
 import { DatePipe } from '@angular/common';
 import { SignalRService } from 'src/app/events/signalr.service';
-import { ClockService } from 'src/app/api/services/sio/clock.service';
 import { AuthenticationService } from './../../auth/authentication.service';
 import { ConsignmentReportComponent } from 'src/app/components/consignment-report/consignment-report.component';
 import { FlowModel } from 'src/app/model/Flow.model';
@@ -42,6 +41,7 @@ import { OpenAffectationsComponent } from 'src/app/components/modal-open-affecta
 import 'bootstrap';
 import { AffectationsViewComponent } from '@components/affectations-view/affectations-view.component';
 import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
+import { DatetimeComponent } from '@components/datetime/datetime.component';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -89,6 +89,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
   @ViewChild('showAffectations') showAffectations: AffectationsViewComponent;
+  @ViewChild('calendarAffectation') calendarAffectation: DatetimeComponent;
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';
@@ -253,7 +254,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     private maneuversService: ManeuversService,
     private flowService: FlowService,
     private receleService: ReceleService,
-    private clockService: ClockService,
     private dateTimeServiceEvent: DateTimeServiceEvent,
     private loadingScreenService: LoadingScreenService,
     private route: ActivatedRoute,
@@ -261,7 +261,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     private signalRService: SignalRService,
     private datepipe: DatePipe,
     private auth: AuthenticationService,
-    private router: Router,
     private signalrRecelePI: SignalrRecelePI,
     private readonly sioAlertService: SioAlertService,
     @Inject(ViewContainerRef,
@@ -894,9 +893,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const fFinProgramadaAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.ScheduledEndDate);
     this.showAlert = this.showAlert1 = this.showAlert2 = this.showAlert3 = false;
     //Rules of dates in affectations
-    this.showAlert = (fIniRealAfectacion < fIniProgramadaAfectacion); //fecha inicio real de la afectaciones debe ser mayor a fecha inicio programada de la afectacion
-
-    if (!this.showAlert) this.showAlert1 = (fIniRealAfectacion < fIniRealConsignation); //fecha inicio real de la afectaciones debe ser mayor o igual a  la fecha inicio real de la consignacion
+    console.log(this.affectations.CauseRealStartDateChangeId)
+    if(this.affectations.CauseRealStartDateChangeId != '287458b4-50ce-489a-a965-019e2dd43dfb'){
+      this.showAlert = (fIniRealAfectacion < fIniProgramadaAfectacion); //fecha inicio real de la afectaciones debe ser mayor a fecha inicio programada de la afectacion
+    }
+    if (!this.showAlert) 
+      this.showAlert1 = (fIniRealAfectacion < fIniRealConsignation); //fecha inicio real de la afectaciones debe ser mayor o igual a  la fecha inicio real de la consignacion
 
     if (!this.showAlert && !this.showAlert1) {
       if (this.utilities.isNullOrUndefined(fFinRealAfectacion)) this.showAlert2 = (fIniRealAfectacion > fFinProgramadaAfectacion);//fecha inicio real de la afectaciones debe ser menor o igual a  la fecha fin programada de la afectacion
@@ -909,8 +911,20 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeStartDateStatusElement(event: any) {
-    if (event.itemData != undefined && event.itemData != null) this.affectations.CauseRealStartDateChangeId = event.itemData.id;
-    else this.affectations.CauseRealStartDateChangeId = "";
+    if (event.itemData != undefined && event.itemData != null) {
+      this.affectations.CauseRealStartDateChangeId = event.itemData.id;
+      const fIniRealAff = this.utils.convertStringDateToEpochTime(this.affectations.RealStartDate);
+      const fIniProgrAff = this.utils.convertStringDateToEpochTime(this.affectations.ScheduledStartDate);
+      if(this.affectations.CauseRealStartDateChangeId != '287458b4-50ce-489a-a965-019e2dd43dfb' && (fIniRealAff < fIniProgrAff)){
+        this.calendarAffectation.setValue(moment(this.affectations.ScheduledStartDate).toDate());
+        this.realStartDateElementValue = moment(this.affectations.ScheduledStartDate).format('YYYY-MM-DDTHH:mm:ss');
+        this.affectations.RealStartDate = this.realStartDateElementValue;
+      }
+      this.showAlert = this.showAlert1 = this.showAlert2 = this.showAlert3 = false;
+      this.disabledButtonSaveModalDates = false;
+    }
+    else 
+      this.affectations.CauseRealStartDateChangeId = "";
   }
 
   changeEndDateStatusElement(event: any) {

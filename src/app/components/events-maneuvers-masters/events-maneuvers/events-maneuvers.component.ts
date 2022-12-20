@@ -228,7 +228,7 @@ export class EventsManeuversComponent implements OnInit {
     this.loadClassificationEvent();
     this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
     this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                    { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
+                    { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },
                     'ColumnChooser'];
 
     try {
@@ -515,8 +515,8 @@ export class EventsManeuversComponent implements OnInit {
       case 'btnCloneEvents':
         this.cloneEventWithActions();
         break;
-      case 'btnExcelExport':
-        this.exportQueryToExcel();
+      case 'btnExcelExportEvents':
+        this.exportQueryToExcelEvents();
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
@@ -580,26 +580,26 @@ export class EventsManeuversComponent implements OnInit {
     }
   }
   /* istanbul ignore next */
-  exportQueryToExcel() {
-    this.getDataToExcelExport(this.eventsData)
-      .then((dataExportObject: any) => {
+  exportQueryToExcelEvents() {
+    this.getDataToExcelExportEvents(this.eventsData)
+      .then((dataExportEventObject: any) => {
         const wb = XLSX.utils.book_new();
-        const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportObject.dataToExport);
+        const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportEventObject.dataToExport);
 
-        ws["!cols"] = dataExportObject.colsLength;
+        ws["!cols"] = dataExportEventObject.colsLength;
         XLSX.utils.book_append_sheet(wb, ws, 'Eventos');
         XLSX.writeFile(wb, 'Eventos.xlsx');
       })
       .catch((error) => {
-        console.error('error in method getDataToExcelExport', error);
+        console.error('error in method getDataToExcelExportEvents', error);
       });
   }
 
-  getDataToExcelExport(dataExportSort) {
+  getDataToExcelExportEvents(dataEventExportSort) {
     return new Promise((resolve) => {
-      let dataToExport: Array<any> = [];
-      let colsLength: Array<any> = [];
-      let colsWidth = {
+      let dataEventToExport: Array<any> = [];
+      let colLength: Array<any> = [];
+      let colWidth = {
         'Fecha/hora': { width: 0 },
         'Elemento': { width: 0 },
         'Agente': { width: 0 },
@@ -618,49 +618,43 @@ export class EventsManeuversComponent implements OnInit {
         'Consecutivo': { width: 0 }
       };
 
-      dataExportSort.forEach((event: any) => {
-        dataToExport.push({
-          'Fecha/hora': this.setColumnWidth(colsWidth, 'Fecha/hora', moment(event.date).format('DD/MM/YYYY HH:mm')),
-          'Elemento': this.setColumnWidth(colsWidth, 'Elemento', event.elementObject.name),
-          'Agente': this.setColumnWidth(colsWidth, 'Agente', event.elementObject.agent),
-          'Zona CNE': this.setColumnWidth(colsWidth, 'Zona CNE', this.utilities.isNullOrUndefined(event.elementObject.id) ? null : this.utilities.isNullOrUndefined(event.cano) ? null : event.cano ? 'Si' : 'No'),
-          'Descripción': this.setColumnWidth(colsWidth, 'Descripción', event.infoAditional.description),
-          'DNA': this.setColumnWidth(colsWidth, 'DNA', event.withDNA),
-          'Frecuencia': this.setColumnWidth(colsWidth, 'Frecuencia', event.withFrecuencyEvents),
-          'Tensión': this.setColumnWidth(colsWidth, 'Tensión', event.withVoltageEvents),
-          'Tipo de evento': this.setColumnWidth(colsWidth, 'Tipo de evento', event.eventType.value),
-          'Estado': this.setColumnWidth(colsWidth, 'Estado', event.statusType.value),
-          'Análisis por acuerdo': this.setColumnWidth(colsWidth, 'Análisis por acuerdo', event.classification),
-          'Clasificación CND': this.setColumnWidth(colsWidth, 'Clasificación CND',this.utilities.isNullOrUndefined(event.cndClassification) ? null : event.cndClassification.value),
-          'Categoría': this.setColumnWidth(colsWidth, 'Categoría', event.category),
-          'Causa detallada': this.setColumnWidth(colsWidth, 'Causa detallada',this.utilities.isNullOrUndefined(event.causeType) ? null : event.causeType.value),
-          'Area': this.setColumnWidth(colsWidth, 'Area', event.elementObject.subareaName),
-          'Consecutivo': this.setColumnWidth(colsWidth, 'Consecutivo', event.consecutive)
+      dataEventExportSort.forEach((event: any) => {
+        dataEventToExport.push({
+          'Fecha/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha/hora', moment(event.date).format('DD/MM/YYYY HH:mm')),
+          'Elemento': this.setColumnWidthForHeaders(colWidth, 'Elemento', event.elementObject.name),
+          'Agente': this.setColumnWidthForHeaders(colWidth, 'Agente', event.elementObject.agent),
+          'Zona CNE': this.setColumnWidthForHeaders(colWidth, 'Zona CNE', this.utilities.isNullOrUndefined(event.elementObject.id) ? null : this.utilities.isNullOrUndefined(event.cano) ? null : event.cano ? 'Si' : 'No'),
+          'Descripción': this.setColumnWidthForHeaders(colWidth, 'Descripción', event.infoAditional.description),
+          'DNA': this.setColumnWidthForHeaders(colWidth, 'DNA', event.withDNA),
+          'Frecuencia': this.setColumnWidthForHeaders(colWidth, 'Frecuencia', event.withFrecuencyEvents),
+          'Tensión': this.setColumnWidthForHeaders(colWidth, 'Tensión', event.withVoltageEvents),
+          'Tipo de evento': this.setColumnWidthForHeaders(colWidth, 'Tipo de evento', event.eventType.value),
+          'Estado': this.setColumnWidthForHeaders(colWidth, 'Estado', event.statusType.value),
+          'Análisis por acuerdo': this.setColumnWidthForHeaders(colWidth, 'Análisis por acuerdo', event.classification),
+          'Clasificación CND': this.setColumnWidthForHeaders(colWidth, 'Clasificación CND',this.utilities.isNullOrUndefined(event.cndClassification) ? null : event.cndClassification.value),
+          'Categoría': this.setColumnWidthForHeaders(colWidth, 'Categoría', event.category),
+          'Causa detallada': this.setColumnWidthForHeaders(colWidth, 'Causa detallada',this.utilities.isNullOrUndefined(event.causeType) ? null : event.causeType.value),
+          'Area': this.setColumnWidthForHeaders(colWidth, 'Area', event.elementObject.subareaName),
+          'Consecutivo': this.setColumnWidthForHeaders(colWidth, 'Consecutivo', event.consecutive)
         });
       });
-
-      Object.keys(colsWidth).forEach(key => {
-        colsLength.push({ wch: colsWidth[key].width + 2 });
+      Object.keys(colWidth).forEach(key => {
+        colLength.push({ wch: colWidth[key].width + 2 });
       })
-
-      resolve({ "dataToExport": dataToExport, "colsLength": colsLength });
+      resolve({ "dataToExport": dataEventToExport, "colsLength": colLength });
     });
   }
-  setColumnWidth(columns: any, columnId: string, valueToValidate: any) {
-
-    columns = this.utilities.isNullOrUndefined(columns) ? {} : columns;
-
-    if (columns[columnId].width <= 0) {
-      columns[columnId].width = columnId.length;
+  setColumnWidthForHeaders(column: any, columnsId: string, valueEventToValidate: any) {
+    column = this.utilities.isNullOrUndefined(column) ? {} : column;
+    if (column[columnsId].width <= 0) {
+      column[columnsId].width = columnsId.length;
     }
-
-    if (!this.utilities.isNullOrUndefined(valueToValidate)) {
-      if (valueToValidate.toString().length > columns[columnId].width) {
-        columns[columnId].width = valueToValidate.toString().length;
+    if (!this.utilities.isNullOrUndefined(valueEventToValidate)) {
+      if (valueEventToValidate.toString().length > column[columnsId].width) {
+        column[columnsId].width = valueEventToValidate.toString().length;
       }
     }
-
-    return valueToValidate;
+    return valueEventToValidate;
   }
   /**
    * Clonación de evento y acciones temporales
@@ -857,19 +851,19 @@ export class EventsManeuversComponent implements OnInit {
                           { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
                           { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
                           { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }],
-                          { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
+                          { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },
                           'ColumnChooser'];
       return
     }
     if(this.selectedEvents.length == 0){
       this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }],
-      { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },'ColumnChooser'];
+      { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },'ColumnChooser'];
       return
     }
     this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
                         { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' },
                         ],
-                        { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
+                        { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },
                         'ColumnChooser'];
   }
 
