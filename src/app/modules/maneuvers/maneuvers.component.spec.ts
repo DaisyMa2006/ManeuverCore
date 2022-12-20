@@ -1775,7 +1775,7 @@ describe('ManeuversComponent', () => {
 
 });
 
-fdescribe('LocalStorage ManeuversComponent', () => {
+describe('LocalStorage ManeuversComponent', () => {
 
   beforeAll(() => {
     let store = {};
