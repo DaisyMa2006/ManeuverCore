@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ManeuversComponent } from './maneuvers.component'
-import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, inject, Component } from '@angular/core';
+import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
 import { ConvertDateDDMMYYYY, ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { FormBuilder } from '@angular/forms';
@@ -28,9 +28,7 @@ import utils from 'src/app/utils/utils';
 import { AffectationModel } from 'src/app/model/Affectations.model';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
-import { ConsignmentFilterModel } from 'src/app/model/ConsignmentFilter.model';
 import UtilsSecuences from 'src/app/utils/utilsSecuences';
-import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { Router } from '@angular/router';
 import { FlowModel } from 'src/app/model/Flow.model';
@@ -923,6 +921,7 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should test changeStartDateStatusElement', () => {
+    component.calendarAffectation = jasmine.createSpyObj('DatetimeComponent', ['setValue']);
     const event = { itemData: { id: '1' } }
     component.changeStartDateStatusElement(event);
     expect(component.affectations.CauseRealStartDateChangeId).toEqual('1')
@@ -1776,7 +1775,7 @@ describe('ManeuversComponent', () => {
 
 });
 
-describe('LocalStorage ManeuversComponent', () => {
+fdescribe('LocalStorage ManeuversComponent', () => {
 
   beforeAll(() => {
     let store = {};
