@@ -4,7 +4,7 @@
     align-self: left;
 }
 
-#ErrorMessages, #SuccessMessages {
+.error-messages, #SuccessMessages {
     margin-left: -28px;
     margin-top: 5px;
     color: #949494;
@@ -21,3 +21,14 @@
 .error-rows {
     padding-top: 3%;
 }
+
+.error-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.errors {
+    margin-left: 10px;
+}
+

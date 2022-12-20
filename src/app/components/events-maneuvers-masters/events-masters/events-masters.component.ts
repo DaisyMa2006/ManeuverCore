@@ -634,7 +634,7 @@ export class EventsMastersComponent implements OnInit {
       let errorInFile = posibleErrors[0];
 
       if(!isNullOrUndefined(eventItem)) {
-        if(eventItem.statusTypeId.toLowerCase() != environment.StatusTypeIdValidated)
+        if(eventItem.statusTypeId.toLowerCase() != environment.StatusTypeIdValidated.toLocaleLowerCase())
         {
           errorInFile = posibleErrors[3];
         }

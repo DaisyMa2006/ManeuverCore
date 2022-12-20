@@ -23,7 +23,7 @@ export class ModalValidateEnsesComponent {
 
   showModal(ensesError,enesesAdded){
     this.countErrors = 0;
-    this.countEnses = enesesAdded;
+    this.countEnses = Number(enesesAdded);
     this.messageSuccess = 'Se cargaron exitosamente '+ enesesAdded.toString() +' de '+ensesError.length.toString()+' registros.';
     let message = "";
     let messages = "";

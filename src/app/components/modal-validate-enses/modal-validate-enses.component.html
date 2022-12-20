@@ -19,11 +19,19 @@
                     <span>{{messageSuccess}}</span>
                 </div>
             </div>
-            <div class="row error-rows" *ngIf="countErrors > 0">
+            <div class="row error-rows" *ngIf="countErrors > 0 && countEnses > 0">
                 <div class="col-md-2 col-sm-2">
                     <em class="d-flex justify-content-left sio-icon ico-notificacion-error notification-error"></em>
                 </div>
-                <div class="col-md-10 col-sm-10" Id="ErrorMessages">
+                <div class="col-md-10 col-sm-10 error-messages">
+                    <span [innerHTML]="messageError"></span>
+                </div>
+            </div>
+            <div *ngIf="countErrors > 0 && countEnses == 0">
+                <div class="row error-icon">
+                    <em class="d-flex justify-content-left sio-icon ico-notificacion-error notification-error"></em>
+                </div>
+                <div class="row" class="error-messages errors">
                     <span [innerHTML]="messageError"></span>
                 </div>
             </div>
