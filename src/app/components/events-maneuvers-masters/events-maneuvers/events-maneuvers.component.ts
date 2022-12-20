@@ -356,7 +356,6 @@ export class EventsManeuversComponent implements OnInit {
     this.signalRService.broadCastListener("DeleteEvent", this.deleteEventModeListener, this);
     this.signalRService.broadCastListener("actionsTemporary", this.updateActionsTemporaryModeListener, this);
     this.signalRService.broadCastListener("newActionsTemporary", this.newActionsTemporaryModeListener, this);
-    this.signalRService.broadCastListener("userActionsTemporary", this.updateUserAtionsTemporaryModeListener, this);
     this.signalRService.broadCastListener("deleteActionsTemporary", this.deleteActionsTemporaryModeListener, this);
     this.disable();
     $('#modalFlows').draggable({ handle: '.modal-header' }); // Acciona drag a modal
@@ -453,18 +452,7 @@ export class EventsManeuversComponent implements OnInit {
       }
     });
   }
-  /**
-   * trigger event real time in update user in actionsTemporary
-   * @param actionsTemporary 
-   */
-  updateUserAtionsTemporaryModeListener(actionsTemporary){
-    // let dataTemporary = [...this.eventsData];
-    // dataTemporary.forEach(event =>{
-    //   let indexAction = event.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-    //   if(indexAction != -1)
-    //     event.actionsTemporary[indexAction] = [...actionsTemporary];
-    // });
-  }
+
   /**
    * trigger event real time in update
    * @param eventDomain 
@@ -623,7 +611,7 @@ export class EventsManeuversComponent implements OnInit {
           'Fecha/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha/hora', moment(event.date).format('DD/MM/YYYY HH:mm')),
           'Elemento': this.setColumnWidthForHeaders(colWidth, 'Elemento', event.elementObject.name),
           'Agente': this.setColumnWidthForHeaders(colWidth, 'Agente', event.elementObject.agent),
-          'Zona CNE': this.setColumnWidthForHeaders(colWidth, 'Zona CNE', this.utilities.isNullOrUndefined(event.elementObject.id) ? null : this.utilities.isNullOrUndefined(event.cano) ? null : event.cano ? 'Si' : 'No'),
+          'Zona CNE': this.setColumnWidthForHeaders(colWidth, 'Zona CNE',this.definedZonaCNE(event)),
           'Descripción': this.setColumnWidthForHeaders(colWidth, 'Descripción', event.infoAditional.description),
           'DNA': this.setColumnWidthForHeaders(colWidth, 'DNA', event.withDNA),
           'Frecuencia': this.setColumnWidthForHeaders(colWidth, 'Frecuencia', event.withFrecuencyEvents),
@@ -655,6 +643,15 @@ export class EventsManeuversComponent implements OnInit {
       }
     }
     return valueEventToValidate;
+  }
+
+  definedZonaCNE(event){
+    if(this.utilities.isNullOrUndefined(event.elementObject.id)) 
+      return null 
+    if(this.utilities.isNullOrUndefined(event.cano)) 
+      return null
+    
+    return event.cano ? 'Si' : 'No'
   }
   /**
    * Clonación de evento y acciones temporales

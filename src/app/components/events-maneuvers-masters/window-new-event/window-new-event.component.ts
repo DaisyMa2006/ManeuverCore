@@ -144,12 +144,20 @@ eventData: any [] = [];
           this.listFilteredElementsEvent =[...this.listFilteredElementsEvent,{id: data.elementId,name:data.elementName}];
           element = {id: data.elementId,name:data.elementName}
         }
-        this.definedValuesForDefault(data.id,moment(data.date).format('MM/DD/YYYY HH:mm'),data.statusTypeId,data.eventTypeId,data.hasDNA,data.description,element,false);
+        this.definedValuesForDefault(data,element,false);
         this.loadObjectActionsTemporary(data);
       }
     }).catch(errorEvent =>{
       if(errorEvent.status == '404'){
-        this.definedValuesForDefault(this.eventUrlId,moment().format('MM/DD/YYYY HH:mm'),environment.statusEventInCreated,this.eventsTypes[0].id,false,'',null,true);
+        const data = {
+          id: this.eventUrlId,
+          date: moment().format('MM/DD/YYYY HH:mm'),
+          statusTypeId: environment.statusEventInCreated,
+          eventTypeId: this.eventsTypes[0].id,
+          hasDNA: false,
+          description:''
+        }
+        this.definedValuesForDefault(data,null,true);
         this.clickedAdd(2);
       }
     })
@@ -195,16 +203,16 @@ eventData: any [] = [];
     });
   }
   //Define valores por defecto del evento
-  definedValuesForDefault(eventUrlId,date,status,eventTypeId,hasDNA,description,element,isNew) {
-    this.event.id = eventUrlId;
-    this.dateTime.date = moment(date).toDate();
-    this.event.date = date;
-    this.event.statusTypeId = status;
-    this.event.eventTypeId = eventTypeId;
-    this.radioButtonOne.checked = (eventTypeId == this.eventsTypes[0].id);
-    this.radioButtonTwo.checked = (eventTypeId == this.eventsTypes[1].id);
-    this.event.hasDNA = hasDNA;
-    this.event.description = description;
+  definedValuesForDefault(data,element,isNew) {
+    this.event.id = data.id;
+    this.dateTime.date = moment(data.date).toDate();
+    this.event.date = data.date;
+    this.event.statusTypeId = data.statusTypeId;
+    this.event.eventTypeId = data.eventTypeId;
+    this.radioButtonOne.checked = (data.eventTypeId == this.eventsTypes[0].id);
+    this.radioButtonTwo.checked = (data.eventTypeId == this.eventsTypes[1].id);
+    this.event.hasDNA = data.hasDNA;
+    this.event.description = data.description;
     if(!this.utilities.isNullOrUndefined(element)){
       this.event.elementId = element.id;
       this.event.elementName = element.name;
@@ -409,7 +417,6 @@ eventData: any [] = [];
     if(this.elementsFind.length > 0){
       this.elementsFind = [...this.functionOrderList(this.elementsFind)];
       this.setElementForEvent(this.elementsFind[0]);
-      return
     }
   }
   getElementsByActionsForEvent(){
@@ -475,7 +482,8 @@ eventData: any [] = [];
   //Guardado de acciones tras crear o editar el evento
   saveActionsTemporary(){
     if(this.actionsTemporary.length == 0) 
-    this.loadingScreenService.stopLoading();
+      this.loadingScreenService.stopLoading();
+    
     this.countAcitons = 0;
     this.actionsTemporary.forEach(actions =>{
       this.clickedSave(actions, true);
