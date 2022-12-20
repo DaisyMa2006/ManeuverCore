@@ -491,14 +491,14 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.$createEventModal.titleModal).toEqual('Editar reporte')
   })
 
-  it('clickHandler -> btnExcelExport', () => {
+  it('clickHandler -> btnExcelExportEvents', () => {
     let args;
     args = {
       item: {
-        id: 'btnExcelExport'
+        id: 'btnExcelExportEvents'
       }
     }
-    component.exportQueryToExcel = () => { }
+    component.exportQueryToExcelEvents = () => { }
     component.clickHandler(args);
     expect(component).toBeTruthy()
   })
@@ -1037,7 +1037,7 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('Should get data to export', () => {
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
-    component.getDataToExcelExport(eventMock.slice())
+    component.getDataToExcelExportEvents(eventMock.slice())
     expect(component).toBeTruthy();
   })
 
