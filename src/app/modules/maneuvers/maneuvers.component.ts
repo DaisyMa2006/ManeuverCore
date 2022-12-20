@@ -896,9 +896,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     console.log(this.affectations.CauseRealStartDateChangeId)
     if(this.affectations.CauseRealStartDateChangeId != '287458b4-50ce-489a-a965-019e2dd43dfb'){
       this.showAlert = (fIniRealAfectacion < fIniProgramadaAfectacion); //fecha inicio real de la afectaciones debe ser mayor a fecha inicio programada de la afectacion
-      if (!this.showAlert) 
-        this.showAlert1 = (fIniRealAfectacion < fIniRealConsignation); //fecha inicio real de la afectaciones debe ser mayor o igual a  la fecha inicio real de la consignacion
     }
+    if (!this.showAlert) 
+      this.showAlert1 = (fIniRealAfectacion < fIniRealConsignation); //fecha inicio real de la afectaciones debe ser mayor o igual a  la fecha inicio real de la consignacion
 
     if (!this.showAlert && !this.showAlert1) {
       if (this.utilities.isNullOrUndefined(fFinRealAfectacion)) this.showAlert2 = (fIniRealAfectacion > fFinProgramadaAfectacion);//fecha inicio real de la afectaciones debe ser menor o igual a  la fecha fin programada de la afectacion
@@ -913,7 +913,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   changeStartDateStatusElement(event: any) {
     if (event.itemData != undefined && event.itemData != null) {
       this.affectations.CauseRealStartDateChangeId = event.itemData.id;
-      if(this.affectations.CauseRealStartDateChangeId != '287458b4-50ce-489a-a965-019e2dd43dfb'){
+      const fIniRealAff = this.utils.convertStringDateToEpochTime(this.affectations.RealStartDate);
+      const fIniProgrAff = this.utils.convertStringDateToEpochTime(this.affectations.ScheduledStartDate);
+      if(this.affectations.CauseRealStartDateChangeId != '287458b4-50ce-489a-a965-019e2dd43dfb' && (fIniRealAff < fIniProgrAff)){
         this.calendarAffectation.setValue(moment(this.affectations.ScheduledStartDate).toDate());
         this.realStartDateElementValue = moment(this.affectations.ScheduledStartDate).format('YYYY-MM-DDTHH:mm:ss');
         this.affectations.RealStartDate = this.realStartDateElementValue;
