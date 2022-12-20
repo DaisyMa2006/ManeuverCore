@@ -950,4 +950,6 @@ export const environment = {
       errors: ["OK", "La fecha no es válida(Ej: 24/12/2022 14:07).","El campo Fecha de registro es obligatorio."]
     }
   ],
+
+  StatusTypeIdValidated: "EDFB190F-C84E-4DD0-B42E-0D0D32CD6A8F"
 };
