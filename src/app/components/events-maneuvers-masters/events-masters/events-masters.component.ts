@@ -21,6 +21,13 @@ import * as XLSX from 'xlsx';
 import Utils from '@utils/utils';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { EventsMastersValidityComponent } from '../events-masters-validity/events-masters-validity.component';
+import { ModalBulkUploadEnsComponent } from '@components/modal-bulk-upload-ens/modal-bulk-upload-ens.component';
+import { MarketService } from '@services/sio/market.service';
+import { ErrorEnsFileModel } from '@models/error-ens-file.model';
+import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSupplied.model';
+import { isNullOrUndefined } from '@syncfusion/ej2-base';
+import { Guid } from 'guid-typescript';
+import { ModalValidateEnsesComponent } from '@components/modal-validate-enses/modal-validate-enses.component';
 
 @Component({
   selector: 'events-masters',
@@ -35,6 +42,9 @@ export class EventsMastersComponent implements OnInit {
   public dateEndFilter: string = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY');
   @ViewChild('multiselectOperador', { static: false }) public multiselectOperador: MultiSelectComponent;
   @ViewChild('multiselectClassification', { static: false }) public multiselectClassification: MultiSelectComponent;
+  @ViewChild('modalBulkUploadEns') public modalBulkUploadEns: ModalBulkUploadEnsComponent;
+  @ViewChild('modalValidateEns') public modalValidateEns: ModalValidateEnsesComponent;
+
   public operadorList: Array<any> = [];
   public classificationList: Array<TypeValuesModel> = []
   public classifications: Array<TypeValuesModel> = []
@@ -62,6 +72,7 @@ export class EventsMastersComponent implements OnInit {
   cardFiltersCollapsed: boolean = false;
   utilities = new Utilities();
   eventsMaters: Array<EventsMastersModel> = [];
+  eventsMatersFile: Array<EventsMastersModel> = [];
   causes: { id:string; value: string; }[];
   validated: any;
   loginAgent: string = '';
@@ -69,6 +80,12 @@ export class EventsMastersComponent implements OnInit {
   agents: Array<any> = [];
   utils: any;
   private sioAlert: any;
+  marketList: Array<any> = [];
+  typeList: Array<any> = [];
+  errorInFile: Array<ErrorEnsFileModel> = [];
+  ensesToCreate: Array<MasterEventsEnergyNotSupplied> = [];
+  ensesInFile: Array<any> = [];
+
   @ViewChild(EventsMastersValidityComponent, { static: false }) public eventMastersValidity: EventsMastersValidityComponent;
 
   constructor(private actionService: ActionService,
@@ -77,7 +94,8 @@ export class EventsMastersComponent implements OnInit {
     private auth: AuthenticationService,
     private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
-    private typeValuesControllerService: TypeValuesControllerService,) { 
+    private typeValuesControllerService: TypeValuesControllerService,
+    private marketService: MarketService) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.utils = new Utils;
   }
@@ -88,6 +106,8 @@ export class EventsMastersComponent implements OnInit {
     this.getClassificationList();
     this.getCauses();
     this.searchEventsMasters();
+    this.getMarketList();
+    this.getTypeEnsList();
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();
   }
@@ -128,6 +148,10 @@ export class EventsMastersComponent implements OnInit {
     }else {
       this.grid.toolbarModule.enableItems(['btnNewEventsMasters'], true);
     }
+  }
+
+  openbulkUploadEnsModal(){
+    this.modalBulkUploadEns.showModal();
   }
 
   getAgents() {
@@ -216,6 +240,19 @@ export class EventsMastersComponent implements OnInit {
       this.grid.clearSelection();
       this.validateButtonsGrid();
     }, 500);
+    this.eventsMastersService.getAllMasterEventsByFilters(filtersEventsMasters)
+      .then((dataEventsMasters) => {
+        this.loadingScreenService.stopLoading();
+        this.eventsMatersFile = this.setEnsAndSortByDate(dataEventsMasters);
+      })
+      .catch((error) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+    setTimeout(() => {
+      this.grid.clearSelection();
+      this.validateButtonsGrid();
+    }, 500);
   }
 
   setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
@@ -273,6 +310,9 @@ export class EventsMastersComponent implements OnInit {
         break;
       case 'btnValidity':
         this.eventMastersValidity.showModal();
+        break;
+      case 'btnLoadEns':
+        this.openbulkUploadEnsModal();
         break;
     }
   }
@@ -450,5 +490,277 @@ export class EventsMastersComponent implements OnInit {
     }
 
     return valueToValidate;
+  }
+
+  getMarketList(){ 
+    this.marketService.getAllMarketList()
+      .then((data) => {        
+        this.marketList = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });      
+  } 
+
+  getTypeEnsList(){
+    try {
+      this.typeList = this.typeValuesControllerService.typeValuesFilter(environment.type_values.ensTypes);
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
+  }
+
+  ensFileEvent(ensInFile: Array<any>) {
+    this.ensesInFile = ensInFile;
+    var promises = [];
+    this.loadingScreenService.startLoading();
+    this.errorInFile = [];
+    this.ensesToCreate = [];
+    let columnsComplete = this.contColumnsInFile(ensInFile);
+    if(columnsComplete != "") {
+      this.loadingScreenService.stopLoading();
+      this.MessageErrorOrSuccessAlert("El archivo contiene una o mas filas incompletas en las filas " + columnsComplete + ".", "error", "", "text");
+    }
+    else
+    {
+      for(let i = 1; i < ensInFile.length; i++) {
+        let error = new ErrorEnsFileModel();
+        this.errorInFile.push(error);
+        let ensToCreate = new MasterEventsEnergyNotSupplied();
+        ensToCreate.id = Guid.create().toString();
+        this.ensesToCreate.push(ensToCreate);
+        for(let j = 0; j < ensInFile[i].length; j++) {
+          promises.push(
+            this[environment.methodsForLoadFile[j]](ensInFile[i][j], i-1)
+            .then((objectError) => {
+                this.errorInFile[objectError.position][objectError.parameter] = objectError.message;
+            })
+          );
+        }
+      }
+
+      Promise.all(promises).then(() => {
+        if(!this.utilities.isNullOrUndefined(this.errorInFile.find(itemError => Object.values(itemError).some(itemValue => itemValue != "0K")))) {
+          this.loadingScreenService.stopLoading();
+          this.modalBulkUploadEns.closeModal();
+          this.validateEnsesInFile(this.ensesToCreate);
+        }
+      });
+    }
+  }
+
+  validateEnsesInFile(enses) {
+    return new Promise(resolve => {
+      let promises = [];
+      let ensesCreate = new Array<MasterEventsEnergyNotSupplied>();
+      for(let i = 0; i < enses.length; i++) {
+        var removeIncompleteEnses=((!isNullOrUndefined(enses[i].id) && enses[i].id != '')
+        && (!isNullOrUndefined(enses[i].eventId) && enses[i].eventId != '')
+        && (!isNullOrUndefined(enses[i].ensTypeId) && enses[i].ensTypeId != '')
+        && (!isNullOrUndefined(enses[i].ensValue) && enses[i].ensValue != '')
+        && (!isNullOrUndefined(enses[i].pensValue) && enses[i].pensValue != '')
+        && (!isNullOrUndefined(enses[i].marketId) && enses[i].marketId != '')
+        && (!isNullOrUndefined(enses[i].marketInitials) && enses[i].marketInitials != '')
+        && (!isNullOrUndefined(enses[i].marketName) && enses[i].marketName != '')
+        && (!isNullOrUndefined(enses[i].publicationDate) && enses[i].publicationDate != ''));
+
+        if(removeIncompleteEnses)
+        {
+          ensesCreate.push(enses[i]);
+        }
+      }
+
+      Promise.all(promises).then(() => {
+        if(ensesCreate.length != 0)
+        {
+          this.eventsMastersService.addMasterEvents(ensesCreate).subscribe(data => {
+            this.loadingScreenService.stopLoading();
+            return new Promise(resolve => {
+              if(this.ensesInFile.length-1 == data.length)
+              {
+                this.MessageErrorOrSuccessAlert("El archivo fue cargado exitosamente.", "success", "", "text");
+              }
+              else
+              {
+                this.modalValidateEns.showModal(this.errorInFile,data.length);
+              }
+              resolve(data);
+            })
+          },
+          (error) => {
+            this.loadingScreenService.stopLoading();
+          }
+          );
+          resolve(ensesCreate);
+        }
+        else
+        {
+          this.modalValidateEns.showModal(this.errorInFile,0);
+        }
+      });
+    });
+  }
+
+  contColumnsInFile(ens) {
+    let contColumns = []
+    ens.forEach((itemGeneration, i) => {if(itemGeneration.length != 6) contColumns.push(i + 1)});
+    let filesIncomplete = ""
+    if(contColumns.length > 0) {
+      contColumns.forEach((item, i) => {
+        filesIncomplete = i == (contColumns.length - 1) &&  filesIncomplete != '' ? filesIncomplete + " y " + (item) : 
+          filesIncomplete != '' ? filesIncomplete + ", " + (item) : filesIncomplete + (item);
+      });
+    }
+    return filesIncomplete;
+  }
+
+  MessageErrorOrSuccessAlert(message: string, typeAlert: string, titleAlert: string, ModeMessageAlert: string) {
+    const alertModel = new SioAlertModel(
+      {
+        type: typeAlert,
+        title: titleAlert,
+        text: ModeMessageAlert == 'text' ? message : undefined,
+        html: ModeMessageAlert == 'html' ? message : undefined
+      }
+    );
+    this.sioAlertService.alert(alertModel);
+  }
+
+  validateEvent(consecutiveEvent, position)
+  {
+    return new Promise((resolve) => {
+      let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validateEvent").errors;
+      let eventItem = this.eventsMatersFile.find(itemList => itemList.consecutive == consecutiveEvent);
+      let errorInFile = posibleErrors[0];
+
+      if(!isNullOrUndefined(eventItem)) {
+        if(eventItem.statusTypeId.toLowerCase() != environment.StatusTypeIdValidated)
+        {
+          errorInFile = posibleErrors[3];
+        }
+        else
+        {
+          let duplicateEvent = this.ensesToCreate.find(item => item.eventId == eventItem.id);
+          let typeEnsAffected = this.typeList.find(x => x.value == 'Afectado');
+          let typeEnsCause = this.typeList.find(x => x.value == 'Causante');
+          if(!isNullOrUndefined(duplicateEvent))
+          {
+            this.ensesToCreate[position].ensTypeId = typeEnsAffected.id;
+          }
+          else
+          {
+            this.ensesToCreate[position].ensTypeId = typeEnsCause.id;
+          }
+          this.ensesToCreate[position].eventId = eventItem.id;
+        }
+      }else {
+        errorInFile = consecutiveEvent == '' ? posibleErrors[2] : posibleErrors[1];
+      }
+
+      resolve({position: position, parameter: "Event", message: errorInFile});
+    });
+  }
+
+  validateMc(market, position)
+  {
+    return new Promise((resolve) => {
+      let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validateMc").errors;
+      let marketItem = this.marketList.find(itemList => itemList.compania == market);
+      let errorInFile = posibleErrors[0];
+
+      if(!isNullOrUndefined(marketItem)) {
+        this.ensesToCreate[position].marketId = marketItem.objID1;
+        this.ensesToCreate[position].marketName = marketItem.compania;
+        this.ensesToCreate[position].marketInitials = marketItem.sigla;
+      }else {
+        errorInFile = market == '' ? posibleErrors[2] : posibleErrors[1];
+      }
+
+      resolve({position: position, parameter: "MC", message: errorInFile});
+    });
+  }
+
+  validatePeriod(period, position)
+  {
+    return new Promise((resolve) => {
+      let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validatePeriod").errors;
+      let errorInFile = posibleErrors[0];
+
+      var regex = /(\d+)/g;
+      var p = period.match(regex);
+
+      if(!isNullOrUndefined(p)) {
+        this.ensesToCreate[position].period = Number(p).toString();
+      }else {
+        errorInFile = period == '' ? posibleErrors[2] : posibleErrors[1];
+      }
+
+      resolve({position: position, parameter: "Period", message: errorInFile});
+    });
+  }
+  
+  validatePens(pens, position)
+  {
+    return new Promise((resolve) => {
+      let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validatePens").errors;
+      let errorInFile = posibleErrors[0];
+
+      let ep = new RegExp('^[0-9]+|,[0-9]+$');
+      if(ep.test(pens))
+      {
+        this.ensesToCreate[position].pensValue = Number(pens);
+      }else {
+        errorInFile = pens == '' ? posibleErrors[2] : posibleErrors[1];
+      }
+
+      resolve({position: position, parameter: "PENS", message: errorInFile});
+    });
+  }
+
+  validateEns(ens, position)
+  {
+    return new Promise((resolve) => {
+      let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validateEns").errors;
+      let errorInFile = posibleErrors[0];
+
+      let ep = new RegExp('^[0-9]+|,[0-9]+$');
+      if(ep.test(ens))
+      {
+        this.ensesToCreate[position].ensValue = Number(ens);
+      }else {
+        errorInFile = ens == '' ? posibleErrors[2] : posibleErrors[1];
+      }
+
+      resolve({position: position, parameter: "ENS", message: errorInFile});
+    });
+  }
+
+  validateDate(date, position)
+  {
+    return new Promise((resolve) => {
+      let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validateDate").errors;
+      let errorInFile = posibleErrors[0];
+
+      let ep = /^(0[1-9]|[1-2]\d|3[01])(\/)(0[1-9]|1[012])\2(\d{4})$/;
+      let dateValue = date.split(' ');
+      let epHour = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
+
+      if(dateValue.length == 2)
+      {
+        if(ep.test(dateValue[0]) && epHour.test(dateValue[1]))
+        {
+          let dateToCreate = dateValue[0].split('/');
+          this.ensesToCreate[position].publicationDate = dateToCreate[2]+"-"+dateToCreate[1]+"-"+dateToCreate[0]+" "+dateValue[1];
+        }else {
+          errorInFile = date == '' ? posibleErrors[2] : posibleErrors[1];
+        }
+      }
+      else
+      {
+        errorInFile = posibleErrors[1];
+      }
+
+      resolve({position: position, parameter: "Publication date", message: errorInFile});
+    });
   }
 }
