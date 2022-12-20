@@ -709,7 +709,7 @@ export class EventsMastersComponent implements OnInit {
       let ep = new RegExp('^[0-9]+|,[0-9]+$');
       if(ep.test(pens))
       {
-        this.ensesToCreate[position].pensValue = Number(pens);
+        this.ensesToCreate[position].pensValue = Number(pens.toString().replace(',','.'));
       }else {
         errorInFile = pens == '' ? posibleErrors[2] : posibleErrors[1];
       }
@@ -727,7 +727,7 @@ export class EventsMastersComponent implements OnInit {
       let ep = new RegExp('^[0-9]+|,[0-9]+$');
       if(ep.test(ens))
       {
-        this.ensesToCreate[position].ensValue = Number(ens);
+        this.ensesToCreate[position].ensValue = Number(ens.toString().replace(',','.'));
       }else {
         errorInFile = ens == '' ? posibleErrors[2] : posibleErrors[1];
       }
