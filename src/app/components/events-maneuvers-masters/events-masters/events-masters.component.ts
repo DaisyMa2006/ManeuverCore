@@ -240,6 +240,7 @@ export class EventsMastersComponent implements OnInit {
       this.grid.clearSelection();
       this.validateButtonsGrid();
     }, 500);
+    this.loadingScreenService.startLoading();
     this.eventsMastersService.getAllMasterEventsByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
@@ -643,13 +644,13 @@ export class EventsMastersComponent implements OnInit {
           let duplicateEvent = this.ensesToCreate.find(item => item.eventId == eventItem.id);
           let typeEnsAffected = this.typeList.find(x => x.value == 'Afectado');
           let typeEnsCause = this.typeList.find(x => x.value == 'Causante');
-          if(!isNullOrUndefined(duplicateEvent))
+          if(isNullOrUndefined(duplicateEvent) && eventItem.masterEventsEnergyNotSupplied.length == 0)
           {
-            this.ensesToCreate[position].ensTypeId = typeEnsAffected.id;
+            this.ensesToCreate[position].ensTypeId = typeEnsCause.id;
           }
           else
           {
-            this.ensesToCreate[position].ensTypeId = typeEnsCause.id;
+            this.ensesToCreate[position].ensTypeId = typeEnsAffected.id;
           }
           this.ensesToCreate[position].eventId = eventItem.id;
         }
