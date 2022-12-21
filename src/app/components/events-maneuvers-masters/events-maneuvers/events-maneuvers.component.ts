@@ -100,6 +100,12 @@ export class EventsManeuversComponent implements OnInit {
   eventTypes: string;
   eventDescription: string;
   user: any;
+
+  notification: boolean = false;
+  eventsNotDelete: string = '';
+  messageDelete: string = '';
+  validateDelete: any = null;
+
   public dateNow = this.utils.convertDateWithHours(new Date());
   /**
    * Viewchilds de componentes fecha 
@@ -351,8 +357,8 @@ export class EventsManeuversComponent implements OnInit {
   }
   /* istanbul ignore next */
   ngAfterViewInit() {
-    this.signalRService.broadCastListener("AddEvent", this.addEventModeListener, this);
-    this.signalRService.broadCastListener('EditEvent_', this.editEventModeListener, this);
+    this.signalRService.broadCastListener("AddEvent", this.addEditEventModeListener, this);
+    this.signalRService.broadCastListener('EditEvent_', this.addEditEventModeListener, this);
     this.signalRService.broadCastListener("DeleteEvent", this.deleteEventModeListener, this);
     this.signalRService.broadCastListener("actionsTemporary", this.updateActionsTemporaryModeListener, this);
     this.signalRService.broadCastListener("newActionsTemporary", this.newActionsTemporaryModeListener, this);
@@ -383,15 +389,7 @@ export class EventsManeuversComponent implements OnInit {
       this.grid.editSettings.allowDeleting = false;
     }
   }
-  /**
-   * trigger event real time in add
-   * @param data 
-   */
-  addEventModeListener(data) {
-    if (this.utilities.isNullOrUndefined(this.dateFilter)) {
-      this.listEventInit();
-    }
-  }
+
   /**
    * trigger event real time in delete
    * @param id 
@@ -454,10 +452,10 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   /**
-   * trigger event real time in update
+   * trigger event real time in update and add
    * @param eventDomain 
    */
-  editEventModeListener(eventDomain) {
+  addEditEventModeListener(eventDomain) {
     if (this.utilities.isNullOrUndefined(this.dateFilter)) {
       this.listEventInit();
     }
@@ -525,43 +523,7 @@ export class EventsManeuversComponent implements OnInit {
         );
         this.sioAlertService.alert(alertquestion).then(result => {
           if (result.value) {
-            let notification: boolean = false;
-            let eventsNotDelete: string = '';
-            let message: string = '';
-            let validateDelete: any = null;
-            this.deleteFlag = true;
-            this.selectedEvents = this.grid.getSelectedRecords();
-            this.selectedEvents.forEach(event => {
-              validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
-              if (validateDelete.length == 0) {
-                this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
-                  this.grid.clearSelection();
-                })
-                  .catch((error) => {
-                    this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-                  });
-              } else {
-                eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
-                message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
-                notification = true;
-                args.cancel = true;
-              }
-            });
-            if (notification) {
-              const eventalerterror = new SioAlertModel(
-                {
-                  type: "error",
-                  title: "Notificación por eliminación de eventos",
-                  text: message,
-                  showCloseButton: false,
-                  showCancelButton: false,
-                  showConfirmButton: true
-                }
-              );
-              var lastChar = message.substr(message.length - 1);
-              message = lastChar == ',' ? message.slice(0, -1) : message;
-              this.sioAlertService.alert(eventalerterror).then();
-            }
+            this.requestTypeDelete(args);
           }
         });
         break;
@@ -783,44 +745,44 @@ export class EventsManeuversComponent implements OnInit {
   async actionBegin(args: SaveEventArgs) {
     if (args.requestType == 'refresh') { this.grid.clearSelection() }
     if (args.requestType === 'delete') {
-      let notification: boolean = false;
-      let eventsNotDelete: string = '';
-      let message: string = '';
-      let validateDelete: any = null;
-      this.deleteFlag = true;
-      this.selectedEvents = this.grid.getSelectedRecords();
-      this.selectedEvents.forEach(event => {
-        validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
-        if (validateDelete.length == 0) {
-          this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
-            this.grid.clearSelection();
-          })
-            .catch((error) => {
-              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-            });
-        } else {
-          eventsNotDelete = ' ' + event.consecutive + ',' + eventsNotDelete;
-          message = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + eventsNotDelete;
-          notification = true;
-          args.cancel = true;
-        }
-      });
-      if (notification) {
-        const Notificationalert = new SioAlertModel(
-          {
-            type: "error",
-            title: "Notificación por eliminación de eventos",
-            text: message,
-            showCloseButton: false,
-            showCancelButton: false,
-            showConfirmButton: true
-          }
-        );
-        var lastChar = message.substr(message.length - 1);
-        message = lastChar == ',' ? message.slice(0, -1) : message;
-        this.sioAlertService.alert(Notificationalert).then();
-      }
+      this.requestTypeDelete(args);
 
+    }
+  }
+
+  requestTypeDelete(args: any) {
+    this.deleteFlag = true;
+    this.selectedEvents = this.grid.getSelectedRecords();
+    this.selectedEvents.forEach(event => {
+      this.validateDelete = event.flows.filter(item => item.flowStatusId == environment.inaction || item.flowStatusId == environment.finished || item.flowStatusId == environment.validated || item.flowStatusId == environment.approved);
+      if (this.validateDelete.length == 0) {
+        this.eventManerversControllerService.deleteEvent(event.id).then(resp => {
+          this.grid.clearSelection();
+        })
+          .catch((error) => {
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          });
+      } else {
+        this.eventsNotDelete = ' ' + event.consecutive + ',' + this.eventsNotDelete;
+        this.messageDelete = 'No es posible eliminar los eventos debido a que poseen secuencias de maniobras en los estados (Aprobada,En Ejecución, Finalizada, Validada):' + this.eventsNotDelete;
+        this.notification = true;
+        args.cancel = true;
+      }
+    });
+    if (this.notification) {
+      const Notificationalert = new SioAlertModel(
+        {
+          type: "error",
+          title: "Notificación por eliminación de eventos",
+          text: this.messageDelete,
+          showCloseButton: false,
+          showCancelButton: false,
+          showConfirmButton: true
+        }
+      );
+      var lastChar = this.messageDelete.substr(this.messageDelete.length - 1);
+      this.messageDelete = lastChar == ',' ? this.messageDelete.slice(0, -1) : this.messageDelete;
+      this.sioAlertService.alert(Notificationalert).then();
     }
   }
 
@@ -999,7 +961,22 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    this.flow.description = (!this.utilities.isNullOrUndefined(data.elementName)) ? data.elementName.length > 50 ? data.elementName.slice(0, 50) : data.elementName : '';
+    if(!this.utilities.isNullOrUndefined(data.elementName))
+    {
+      if(data.elementName.length > 50) 
+      {
+        this.flow.description = data.elementName.slice(0, 50);
+      } 
+      else 
+      {
+        this.flow.description = data.elementName;
+      }
+    }
+    else 
+    {
+      this.flow.description='';
+    };
+    
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
@@ -1326,25 +1303,30 @@ export class EventsManeuversComponent implements OnInit {
     if (!this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime)) {
       if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate() || moment(action.instructionTime).toDate() > moment(action.confirmationTime).toDate()) {
         this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia y ser menor o igual a la hora de confirmación.', true, true, false);
-        return this.changeErrorTime = true;
+        this.changeErrorTime = true;
+        return;
       }
       if (moment(action.occurrenceTime).toDate() < moment(action.instructionTime).toDate() || moment(action.occurrenceTime).toDate() > moment(action.confirmationTime).toDate()) {
         this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de la acción debe ser mayor o igual a la hora de instrucción y menor o igual a la hora de confirmación.', true, true, false);
-        return this.changeErrorTime = true;
+        this.changeErrorTime = true;
+        return;
       }
       if (moment(action.confirmationTime).toDate() > moment(moment().format('MM/DD/YYYY HH:mm')).toDate()) {
         this.generateMessageSioNotification('error', '', 'La hora de confirmación de la acción debe ser menor o igual a la hora del sistema.', true, true, false);
-        return this.changeErrorTime = true;
+        this.changeErrorTime = true;
+        return;
       }
     } else {
       if (!this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime)) {
         if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate()) {
           this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia.', true, true, false);
-          return this.changeErrorTime = true;
+          this.changeErrorTime = true;
+          return;
         }
         if (moment(action.occurrenceTime).toDate() < moment(action.instructionTime).toDate()) {
           this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de la acción debe ser mayor a la hora de instrucción.', true, true, false);
-          return this.changeErrorTime = true;
+          this.changeErrorTime = true;
+          return;
         }
       }
     }
