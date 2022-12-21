@@ -172,10 +172,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       callback('foo');
     }
     component.eventsData = dataServiceEvents.loadMock();
-    component.addEventModeListener = function () {
-      component.eventsData = dataServiceEvents.loadMock();
-    }
-    component.editEventModeListener = function () {
+    component.addEditEventModeListener = function () {
       component.eventsData = dataServiceEvents.loadMock();
     }
     component.deleteEventModeListener = function () {
@@ -191,7 +188,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       callback('foo');
     }
     component.eventsData = dataServiceEvents.loadMock();
-    component.addEventModeListener(dataServiceEvents.addMock());
+    component.addEditEventModeListener(dataServiceEvents.addMock());
     expect(component.eventsData.length).toEqual(1);
   });
 
@@ -201,7 +198,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       callback('foo');
     }
     component.eventsData = dataServiceEvents.loadMock();
-    component.editEventModeListener(dataServiceEvents.loadEditMock()[0]);
+    component.addEditEventModeListener(dataServiceEvents.loadEditMock()[0]);
     expect(component.eventsData.length).toEqual(dataServiceEvents.loadEditMock().length);
   });
 
