@@ -348,9 +348,8 @@ export default class UtilsSecuences {
     let updateFlows = dataGrid[consignmentPosition].flows.map(flowItem => {
       let findFlow = flows.find(item => item.flowId == flowItem.flowId);
       if (!isNullOrUndefined(findFlow)) {
-        flowItem = findFlow;
+        return findFlow;
       }
-      return flowItem;
     });
     return updateFlows;
   }
