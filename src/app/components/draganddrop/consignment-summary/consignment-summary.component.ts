@@ -50,14 +50,57 @@ export class ConsignmentSummaryComponent implements OnInit {
         consingment.dateMin = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
           let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? moment(affectationOne) : moment(affectationOne.scheduledStartDate);
           let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledStartDate);
-          return valueOne <= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? affectationOne : affectationOne.scheduledStartDate :
-          utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? affectationTwo : affectationTwo.scheduledStartDate;
+          /*return valueOne <= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? affectationOne : affectationOne.scheduledStartDate :
+          utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? affectationTwo : affectationTwo.scheduledStartDate;*/
+
+          if(valueOne <= valueTwo)
+          { 
+            if(utilities.isNullOrUndefined(affectationOne.scheduledStartDate))
+            { 
+              return affectationOne;
+            }
+            else
+            { 
+              return affectationOne.scheduledStartDate;
+            }
+          }
+          else
+          {
+            if(utilities.isNullOrUndefined(affectationTwo.scheduledStartDate))
+            { 
+              return affectationTwo;
+            }
+            else
+            { 
+              return affectationTwo.scheduledStartDate;
+            }
+          }
         });
         consingment.dateMax = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
           let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? moment(affectationOne) : moment(affectationOne.scheduledEndDate);
           let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledEndDate);
-          return valueOne >= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? affectationOne : affectationOne.scheduledEndDate :
-          utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? affectationTwo : affectationTwo.scheduledEndDate;
+          if(valueOne >= valueTwo)
+          {
+            if(utilities.isNullOrUndefined(affectationOne.scheduledEndDate))
+            {
+              return affectationOne;
+            }				
+            else
+            {			
+              return affectationOne.scheduledEndDate;
+            }
+          }
+          else
+          {
+            if(utilities.isNullOrUndefined(affectationTwo.scheduledEndDate))
+            {
+              return affectationTwo;
+            }	
+            else
+            {
+              return affectationTwo.scheduledEndDate;
+            }
+          }
         });
       } else {
         if (consingment.affectations.length == 1) {
