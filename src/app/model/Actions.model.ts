@@ -99,8 +99,8 @@ export class ActionsModel extends Deserializable {
 
     //#region Informacion Adicional
     notification?: NotificationModel;
-    disableAvailabilityField: boolean;
-    dna: number;
+    disableAvailabilityField?: boolean;
+    dna?: number;
     //#endregion
 
     constructor() {

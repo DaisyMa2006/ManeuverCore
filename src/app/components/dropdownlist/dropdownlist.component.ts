@@ -35,6 +35,7 @@ export class DropdownlistComponent implements OnInit {
   @Input() enabled: boolean;
   @Input() enableClear: boolean = true;
   @Input() value: any;
+  @Input() valuePopupWidth: any;
   @Input() id: any;
   @Input() description: any;
   @Input() defaultValue: any;

@@ -124,6 +124,12 @@ export default class additionalFieldsUtils {
         numberFieldProperties =  this.setNumericProperties(numberFieldProperties.min,999999999999,true,0,numberFieldProperties)
         return numberFieldProperties
 
+      case environment.fieldsTypeNumber[5].name:
+        const format = "#.#"
+        numberFieldProperties =  this.setNumericProperties(0,999999999999,true,20,numberFieldProperties)
+        numberFieldProperties['format'] = format
+        return numberFieldProperties
+
       default:
         numberFieldProperties =  this.setNumericProperties(0,0,false,1,numberFieldProperties)
         return numberFieldProperties

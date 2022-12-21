@@ -18,7 +18,7 @@
                     <div class="col-md-2">
                         <label class="title m-0">Fecha inicial</label>
                         <div class="div-date d-block mt-1">
-                            <date id="startDateFilter" [date]="dateStartFilter" [format]="'dd/MM/yyyy'"
+                            <date #startDateFilter id="startDateFilter" [date]="dateStartFilter" [format]="'dd/MM/yyyy'"
                                 (valueChange)="changeStartDateFilter($event)">
                             </date>
                         </div>
@@ -26,8 +26,7 @@
                     <div class="col-md-2">
                         <label class="title m-0">Fecha final</label>
                         <div class="div-date d-block mt-1">
-                            <date id="EndDateFilter" [date]="dateEndFilter" [min]="dateStartFilter" [format]="'dd/MM/yyyy'"
-                                (valueChange)="changeEndDateFilter($event)">
+                            <date #finishDate id="finishDate" [date]="dateEndFilter" [format]="'dd/MM/yyyy'" (valueChange)="changeEndDateFilter($event)">
                             </date>
                         </div>
                     </div>

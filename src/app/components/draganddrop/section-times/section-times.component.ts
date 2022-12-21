@@ -215,19 +215,46 @@ export class SectionTimesComponent implements OnInit{
     let dateNow = new Date().getTime();
     let StartDateManeuver = new Date(this.startDateManeuver).getTime();
     let EndDateManeuver = new Date(this.endDateManeuver).getTime();
-    this.realStartDateTooltip = this.realStartDateManeuver !== null && this.realStartDateManeuver !== undefined ?
-      this.datePipe.transform(this.realStartDateManeuver, 'dd-MM-yyyy HH:mm') : 'Ingrese fecha inicio real';
+    this.realStartDateTooltip = this.getRealStartDateTooltip();
 
-    this.realEndDateTooltip = this.realEndDateManeuver !== null && this.realStartDateManeuver !== undefined ?
-      this.datePipe.transform(this.realEndDateManeuver, 'dd-MM-yyyy HH:mm') : 'Ingrese fecha fin real';
+    this.realEndDateTooltip = this.getRealEndDateTooltip();
 
-    this.flagDateColorStart = dateNow < StartDateManeuver && this.realStartDateManeuver == null ? '' :
-      dateNow > StartDateManeuver && this.realStartDateManeuver == null ? 'blue' :
-        this.realStartDateManeuver !== null && this.realStartDateManeuver !== undefined ? 'gray' : '';
+    this.flagDateColorStart = this.getColorFlagStartDate(dateNow, StartDateManeuver)
 
-    this.flagDateColorEnd = dateNow < EndDateManeuver && this.realEndDateManeuver == null ? '' :
-      dateNow > EndDateManeuver && this.realEndDateManeuver == null ? 'blue' :
-        this.realEndDateManeuver !== null && this.realEndDateManeuver !== undefined ? 'gray' : '';
+    this.flagDateColorEnd = this.getColorFlagEndDate(dateNow, EndDateManeuver);
+  }
+
+  getRealStartDateTooltip(){
+    let startDateTooltip = 'Ingrese fecha inicio real';
+    if(this.realStartDateManeuver !== null && this.realStartDateManeuver !== undefined){
+      startDateTooltip = this.datePipe.transform(this.realStartDateManeuver, 'dd-MM-yyyy HH:mm');
+    }
+    return startDateTooltip;
+  }
+  getRealEndDateTooltip(){
+    let endDateTooltip = 'Ingrese fecha fin real';
+    if(this.realEndDateManeuver !== null && this.realStartDateManeuver !== undefined){
+      endDateTooltip = this.datePipe.transform(this.realEndDateManeuver, 'dd-MM-yyyy HH:mm');
+    }
+    return endDateTooltip;
+  }
+  getColorFlagStartDate(dateNow, StartDateManeuver){
+    let colorStartDate = '';
+    if(dateNow > StartDateManeuver && this.realStartDateManeuver == null){
+      colorStartDate = 'blue';
+    }else if(this.realStartDateManeuver !== null && this.realStartDateManeuver !== undefined){
+      colorStartDate = 'gray';
+    }
+    return colorStartDate;
+  }
+  getColorFlagEndDate(dateNow, EndDateManeuver){
+    let colorEndDate = '';
+    if(dateNow > EndDateManeuver && this.realEndDateManeuver == null){
+      colorEndDate = 'blue';
+    }else if(this.realEndDateManeuver !== null && this.realEndDateManeuver !== undefined ){
+      colorEndDate = 'gray';
+    }
+    return colorEndDate;
   }
 
   mouseOverCalendarStartRealDate() {
