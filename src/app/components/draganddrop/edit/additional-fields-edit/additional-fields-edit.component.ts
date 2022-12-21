@@ -720,7 +720,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   getListElementCausing(listElementCausingFilter) {
-    listElementCausingFilter.length > 0 ? listElementCausingFilter[0] == '' ? [] : listElementCausingFilter : [];
     if (listElementCausingFilter.length > 0) {
       return listElementCausingFilter[0] == '' ? [] : listElementCausingFilter;
     }
