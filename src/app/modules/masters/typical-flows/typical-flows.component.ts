@@ -81,7 +81,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   subsystemElementsList: Array<SubsystemElementModel> = [];
   subSystemsByElement: Array<SubsystemModel> = [];
   subsystemsElement: Array<SubsystemElementModel> = [];
-  elementNames: Array<Boolean> = [];
+  elementNames: Array<boolean> = [];
 
   constructor(
     public typicalFlowService: TypicalFlowService,
