@@ -753,8 +753,10 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.typeValuesService.getTemplateStatus(status)
       .then((data) => {
         this.typeStatus = data;
-        this.statusTypeId = (this.flow.statusTypeId == environment.cancelledStatus || this.flow.statusTypeId == environment.validated) ?
-          this.flow.statusTypeId : !this.utilities.isNullOrUndefined(this.flowStatus.statusTypeId) ? this.flowStatus.statusTypeId : this.flow.statusTypeId;
+        this.statusTypeId = this.flow.statusTypeId;
+        if (this.flow.statusTypeId == environment.cancelledStatus || this.flow.statusTypeId == environment.validated){
+          this.statusTypeId = this.flow.statusTypeId
+        }
         this.sendDataStatusInEdit = {
           "typeStatus": this.typeStatus,
           "statusTypeId": this.statusTypeId
@@ -1004,7 +1006,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
   clearElementsForPersistInDB() {
     for (let action of this.flow.actions) {
-    // for (let index = 0; index < this.flow.actions.length; index++) {
       let indexActionElement = this.elementsForPersistInDB.findIndex(e => e == action.elementId);
       if(indexActionElement != -1)
         this.elementsForPersistInDB.splice(indexActionElement,1);
@@ -1165,10 +1166,19 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   //limpiar formulario
   clearForm() {
-    if (this.typePanel != 'typicalsFlows')
-      this.statusTypeId == environment.initialStatusTemplate || !this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA) ? this.typePanel == "maneuvers" ? this.setTemplateValues() : this.setTemplateValuesEvent() : this.changeEditMode();
-    else
+     if (this.typePanel != 'typicalsFlows'){
+      if(this.statusTypeId == environment.initialStatusTemplate || !this.hasPermission(environment.permissions.EDICION_AUTOMATICA_MANIOBRA)){
+        if(this.typePanel == "maneuvers"){
+          this.setTemplateValues()
+        }else{
+          this.setTemplateValuesEvent()
+        }
+      }else{
+        this.changeEditMode();
+      }
+    }else{
       this.setTemplateValuesTypicals();
+    }
   }
 
   //Is priorAuthorization

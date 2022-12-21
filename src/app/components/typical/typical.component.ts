@@ -164,7 +164,6 @@ export class TypicalComponent implements OnInit {
     if (this.actionsSend != null) {
       //Validación de acciones con campos adicionales para asignación del id de la consignación
       for (let actionSend of this.actionsSend) {
-      // for (let i = 0; i < this.actionsSend.length; i++) {
         let compara = environment.associateConsignmentForAction.filter(item => item.id === actionSend.actionType.id);
         if (compara.length > 0) {
           if (actionSend.actionType.id === compara[0].id) {

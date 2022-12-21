@@ -1,8 +1,6 @@
 import { Component, Input, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
-import * as moment from 'moment';
 import { ErrorFileElementsModel } from 'src/app/model/error-file-elements.model';
-import { environment } from 'src/environments/environment';
 import Utilities from 'src/app/utils/utilities';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
 
@@ -62,65 +60,57 @@ export class ModalValidateElementComponent implements OnInit {
   setDataInGrid(elementsError) {
     this.dataElementError = [];
     elementsError.forEach(objectError => {
+      var dataError = new ErrorFileElementsModel();
       if(objectError.name != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.name;
         this.dataElementError.push(dataError);
       }
       if(objectError.system != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.system;
         this.dataElementError.push(dataError);
       }
       if(objectError.encapsulated != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.encapsulated;
         this.dataElementError.push(dataError);
       }
       if(objectError.typeId != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.typeId;
         this.dataElementError.push(dataError);
       }
       if(objectError.companySName != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.companySName;
         this.dataElementError.push(dataError);
       }
       if(objectError.subarea != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.subarea;
         this.dataElementError.push(dataError);
       }
       if(objectError.TensionSE != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.TensionSE;
         this.dataElementError.push(dataError);
       }
       if(objectError.substation != 'OK')
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.substation;
         this.dataElementError.push(dataError);
       }
       if(isNullOrUndefined(objectError.sioSubsystemElements))
       {
-        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.SubSystem;
         this.dataElementError.push(dataError);        

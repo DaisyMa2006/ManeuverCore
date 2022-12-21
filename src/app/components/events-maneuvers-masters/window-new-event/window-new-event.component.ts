@@ -364,10 +364,16 @@ eventData: any [] = [];
       this.event.eventTypeId = event.value;
       this.optionOne = (event.value == this.eventsTypes[0].id); 
       this.actionsTemporary.forEach(act =>{
-        act[0].actionTypeId = (this.event.eventTypeId == this.eventsTypes[0].id && act[0].actionTypeId == environment.type_values.actionsTypical[0].id) ? environment.type_values.actionShot.id : 
-        (this.event.eventTypeId == this.eventsTypes[1].id && act[0].actionTypeId == environment.type_values.actionShot.id) ? environment.type_values.actionsTypical[0].id : act[0].actionTypeId;
+        act[0].actionTypeId = this.getActionTypeId(act);
       })
     }
+  }
+
+  getActionTypeId(act) {
+    if (this.event.eventTypeId == this.eventsTypes[0].id && act[0].actionTypeId == environment.type_values.actionsTypical[0].id) {
+      return environment.type_values.actionShot.id;
+    }
+    return (this.event.eventTypeId == this.eventsTypes[1].id && act[0].actionTypeId == environment.type_values.actionShot.id) ? environment.type_values.actionsTypical[0].id : act[0].actionTypeId;
   }
 
   descriptionHandler(event) {
@@ -780,7 +786,11 @@ eventData: any [] = [];
       this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => {
         action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
         if (action.userEditing == this.user.name) {
-          actionsData.length == 2 ? actionsData[0].userEditing = actionsData[1].userEditing = this.user.name : actionsData[0].userEditing = this.user.name;
+          if(actionsData.length == 2)
+            actionsData[0].userEditing = actionsData[1].userEditing = this.user.name;
+          else
+            actionsData[0].userEditing = this.user.name;
+
           this.setCheckTimeClickedSave(actionsData);
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
@@ -844,25 +854,30 @@ eventData: any [] = [];
     if (!isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime)) {
       if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate() || moment(action.instructionTime).toDate() > moment(action.confirmationTime).toDate()) {
         this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia y ser menor o igual a la hora de confirmación.', true, true, false);
-        return this.changeErrorTime = true;
+        this.changeErrorTime = true;
+        return 
       }
       if (moment(action.occurrenceTime).toDate() < moment(action.instructionTime).toDate() || moment(action.occurrenceTime).toDate() > moment(action.confirmationTime).toDate()) {
         this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de la acción debe ser mayor o igual a la hora de instrucción y menor o igual a la hora de confirmación.', true, true, false);
-        return this.changeErrorTime = true;
+        this.changeErrorTime = true;
+        return 
       }
       if (moment(action.confirmationTime).toDate() > moment(moment().format('MM/DD/YYYY HH:mm')).toDate()) {
         this.generateMessageSioNotification('error', '', 'La hora de confirmación de la acción debe ser menor o igual a la hora del sistema.', true, true, false);
-        return this.changeErrorTime = true;
+        this.changeErrorTime = true;
+        return 
       }
     } else {
       if (!isNullOrUndefined(action.instructionTime) && !isNullOrUndefined(action.occurrenceTime)) {
         if (moment(action.instructionTime).toDate() > moment(action.occurrenceTime).toDate()) {
           this.generateMessageSioNotification('error', '', 'La hora de instrucción de la acción debe ser menor o igual a la hora de ocurrencia.', true, true, false);
-          return this.changeErrorTime = true;
+          this.changeErrorTime = true;
+          return 
         }
         if (moment(action.occurrenceTime).toDate() < moment(action.instructionTime).toDate()) {
           this.generateMessageSioNotification('error', '', 'La hora de ocurrencia de la acción debe ser mayor a la hora de instrucción.', true, true, false);
-          return this.changeErrorTime = true;
+          this.changeErrorTime = true;
+          return 
         }
       }
     }
@@ -1120,15 +1135,24 @@ eventData: any [] = [];
       this.replicateTimes(data.confirmationTime,'confirmationTime');
     }
   }
-
-  replicateTimes(time,option){
+  getActionsToReplicate(){
     let actionsForMassProcessing = [];
     this.actionsTemporary.forEach(actions => {
       let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
       if(actionsWithMassProcessing.length > 0)
         actionsForMassProcessing.push(actionsWithMassProcessing);
     });
-    actionsForMassProcessing.forEach(afm =>{
+    return actionsForMassProcessing;
+  }
+
+  replicateTimes(time,option){
+    this.getActionsToReplicate();
+    // this.actionsTemporary.forEach(actions => {
+    //   let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
+    //   if(actionsWithMassProcessing.length > 0)
+    //     actionsForMassProcessing.push(actionsWithMassProcessing);
+    // });
+    this.getActionsToReplicate().forEach(afm =>{
       afm.forEach(a => {
         if(option == 'instructionTime'){
           if(isNullOrUndefined(a.instructionTime)){
@@ -1168,17 +1192,11 @@ eventData: any [] = [];
   }
 
   replicateTimesFromIcon(data){
-    let actionsForMassProcessing = [];
     if((data.instructionTime > data.occurrenceTime || data.instructionTime > data.confirmationTime ) || data.occurrenceTime > data.confirmationTime){
       this.generateMessageSioNotification('error', '', 'Verificar los tiempos ingresados.', true, true, false);
       return
     }
-    this.actionsTemporary.forEach(actions => {
-      let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
-      if(actionsWithMassProcessing.length > 0)
-        actionsForMassProcessing.push(actionsWithMassProcessing);
-    });
-    actionsForMassProcessing.forEach(afm =>{
+    this.getActionsToReplicate().forEach(afm =>{
       afm.forEach(a => {
             a.instructionTime = data.instructionTime;
             a.occurrenceTime = data.occurrenceTime;
