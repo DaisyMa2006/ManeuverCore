@@ -1787,28 +1787,25 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // Evento tooltip para Grid y childrenGrid
   headerCellInfo(args: QueryCellInfoEventArgs) {
     if (args.column.field === 'element.companyShortName') {
-      let companyShortNameTooltip = new Tooltip({
+      return new Tooltip({
         closeDelay: 3,
         opensOn: 'Auto',
         content: args.data['element']['companyName'].toString()
       }, args.cell as HTMLTableRowElement);
-      return companyShortNameTooltip;
     }
     if (args.column.field === 'shorName') {
-      let shortNameTooltip = new Tooltip({
+      return new Tooltip({
         closeDelay: 3,
         opensOn: 'Auto',
         content: args.data['company'].toString()
       }, args.cell as HTMLTableRowElement);
-      return shortNameTooltip;
     }
     if (args.column.field === 'urlTypeElement') {
-      let urlTypeElementTooltip = new Tooltip({
+      return new Tooltip({
         closeDelay: 3,
         opensOn: 'Auto',
         content: args.data['type'].toString()
       }, args.cell as HTMLTableRowElement);
-      return urlTypeElementTooltip;
     }
   }
   /**
