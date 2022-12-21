@@ -1787,25 +1787,28 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // Evento tooltip para Grid y childrenGrid
   headerCellInfo(args: QueryCellInfoEventArgs) {
     if (args.column.field === 'element.companyShortName') {
-      new Tooltip({
+      let companyShortNameTooltip = new Tooltip({
         closeDelay: 3,
         opensOn: 'Auto',
         content: args.data['element']['companyName'].toString()
       }, args.cell as HTMLTableRowElement);
+      return companyShortNameTooltip;
     }
     if (args.column.field === 'shorName') {
-      new Tooltip({
+      let shortNameTooltip = new Tooltip({
         closeDelay: 3,
         opensOn: 'Auto',
         content: args.data['company'].toString()
       }, args.cell as HTMLTableRowElement);
+      return shortNameTooltip;
     }
     if (args.column.field === 'urlTypeElement') {
-      new Tooltip({
+      let urlTypeElementTooltip = new Tooltip({
         closeDelay: 3,
         opensOn: 'Auto',
         content: args.data['type'].toString()
       }, args.cell as HTMLTableRowElement);
+      return urlTypeElementTooltip;
     }
   }
   /**
@@ -2124,7 +2127,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   getManeuversConsignmentOtherRule(statusConsignment,maneuversConsignment) {
-    statusConsignment ? 5 : maneuversConsignment ? 6 : 0;
     if (statusConsignment) {
       return 5;
     }
