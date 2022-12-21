@@ -148,7 +148,6 @@ export class SioUploadFilesComponent implements OnInit, AfterViewChecked {
   
   async removeByName(fileName, clearAll){
     if(!isNullOrUndefined(fileName) && fileName != ''){
-      let error = false;
       await this.UploadService.removeFiles([fileName])
       .then((resp) => {
         if(resp && resp.status == '200'){
@@ -156,12 +155,9 @@ export class SioUploadFilesComponent implements OnInit, AfterViewChecked {
           this.uploadInput.emit(null);
           if(clearAll)
             this.uploadObj.clearAll();          
-  
-        }else{
-          error = true;
         }
       }).catch(function(e){
-        error = true;
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(e));
       });
     }
   }
