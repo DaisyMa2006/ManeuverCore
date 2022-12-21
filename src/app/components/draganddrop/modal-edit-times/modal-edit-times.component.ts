@@ -90,7 +90,11 @@ export class ModalEditTimesComponent implements OnInit {
         this.showAlert = false;
         if (!this.utilities.isNullOrUndefined(this.ocurrenceTime)) {
           var ocurrenceTimeConverted = moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();
-          ocurrenceTimeConverted >= newValueComponent ? this.showAlert1 = false : this.showAlert = true;
+          if(ocurrenceTimeConverted >= newValueComponent) {
+            this.showAlert1 = false;
+          } else {
+            this.showAlert1 = true;
+          }
         }
         this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
       }
@@ -114,12 +118,20 @@ export class ModalEditTimesComponent implements OnInit {
       this.setDisabledTimeValues();
 
       if (this.withInstructionTime) {
-        newValueComponent >= instructionTimeConverted? this.showAlert = false : this.showAlert1 = true;
+        if(newValueComponent >= instructionTimeConverted) {
+          this.showAlert = false;
+        } else {
+          this.showAlert1 = true;
+        }
       } else {
         this.showAlert = false;
       }
       if (this.whithConfirmationTime && !this.utilities.isNullOrUndefined(this.confirmationTime)) {
-        newValueComponent <= confirmationTimeConverted ? this.showAlert3 = false : this.showAlert2 = true;
+        if (newValueComponent <= confirmationTimeConverted) {
+          this.showAlert3 = false;
+        } else {
+          this.showAlert2 = true;
+        }
       } else {
         this.showAlert3 = false;
       }
@@ -147,8 +159,12 @@ export class ModalEditTimesComponent implements OnInit {
       this.showAlert3 = false;
       if (this.withOccurrencesTime) {
         var instructionTimeConverted = moment(this.instructionTime, 'DD/MM/YYYY HH:mm').toDate();
-        var ocurrenceTimeConverted =  moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();        
-        newValueComponent >= ocurrenceTimeConverted ? this.showAlert2 = false : this.showAlert3 = true;
+        var ocurrenceTimeConverted =  moment(this.ocurrenceTime, 'DD/MM/YYYY HH:mm').toDate();    
+        if (newValueComponent >= ocurrenceTimeConverted) {
+          this.showAlert2 = false;
+        } else {
+          this.showAlert3 = true;
+        }
         this.showAlert = ocurrenceTimeConverted < instructionTimeConverted;
       }
       this.disableButtonSave = !this.showAlert && !this.showAlert1 && !this.showAlert2 && !this.showAlert3;
@@ -169,10 +185,16 @@ export class ModalEditTimesComponent implements OnInit {
       this.action.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(this.action.occurrenceTime);
       this.action.confirmationTime = this.confirmationTime;
       this.action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(this.action.confirmationTime);
-      this.action.statusTypeId = this.utilities.isNullOrUndefined(this.action.instructionTime) ? environment.type_values.statusApprovedAction :
-        !this.utilities.isNullOrUndefined(this.action.confirmationTime) ? environment.type_values.statusEjecutadaAction : environment.type_values.statusEnEjecucionAction;
 
-      if (this.compareActionTimeChanges(this.clonedAction)) {
+      if (this.utilities.isNullOrUndefined(this.action.instructionTime)) {
+        environment.type_values.statusApprovedAction;
+      } else if (!this.utilities.isNullOrUndefined(this.action.confirmationTime)) {
+        environment.type_values.statusEjecutadaAction;
+      } else {
+        environment.type_values.statusEnEjecucionAction;
+      }
+      
+        if (this.compareActionTimeChanges(this.clonedAction)) {
         this.loadingScreenService.startLoading();
         this.selectedActions.push(JSON.parse(JSON.stringify(this.action)));
         this.selectedActions.forEach((actionSave, i) => {
