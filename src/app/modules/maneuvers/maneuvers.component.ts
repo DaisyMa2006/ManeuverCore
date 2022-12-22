@@ -710,7 +710,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     if (!this.utilities.isNullOrUndefined(this.data[index].affectations[indexAfect].realStartDate)) {
       return this.data[index].affectations[indexAfect].realStartDate;
     }
-    return !this.utilities.isNullOrUndefined(this.data[index].realStartDate) ? this.data[index].realStartDate : this.data[index].affectations[indexAfect].scheduledStartDate;
+    return !this.utilities.isNullOrUndefined(this.data[index].affectations[indexAfect].realStartDate) ? this.data[index].affectations[indexAfect].realStartDate : this.data[index].affectations[indexAfect].scheduledStartDate;
   }
 
   openCalendarEndRealDate(data: any) {
