@@ -691,7 +691,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.dateTimeServiceEvent.minDateChange(this.data[index].affectations[indexAfect].scheduledStartDate);
     this.cleanDate = !(this.utilities.isNullOrUndefined(this.data[index].affectations[indexAfect].realStartDate));
     this.flagColor = this.data[index].affectations[indexAfect].flagStartColor;
-    this.statusStartDateElement = this.utilities.isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealStartDateChangeId) ? environment.defaultCauseConsingment : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
+    this.statusStartDateElement = this.data[index].affectations[indexAfect].causeRealStartDateChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultCauseConsingment : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
     //update affectations
     this.affectations.id = this.data[index].affectations[indexAfect].id;
     this.affectations.consignmentId = this.data[index].affectations[indexAfect].consignmentId;
@@ -699,7 +699,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.ScheduledEndDate = this.data[index].affectations[indexAfect].scheduledEndDate;
     this.affectations.RealEndDate = this.data[index].affectations[indexAfect].realEndDate;
     this.affectations.RealStartDate = this.realStartDateElementValue;
-    this.affectations.CauseRealStartDateChangeId = this.utilities.isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealStartDateChangeId) ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
+    this.affectations.CauseRealStartDateChangeId = this.data[index].affectations[indexAfect].causeRealStartDateChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
@@ -785,7 +785,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.RealEndDate = this.realEndDateElementValue;
     this.affectations.RealStartDate = this.data[index].affectations[indexAfect].realStartDate;
     this.affectations.ScheduledEndDate = this.data[index].affectations[indexAfect].scheduledEndDate;
-    this.affectations.CauseRealEndDateChangeId = this.utilities.isNullOrUndefined(this.data[index].affectations[indexAfect].causeRealEndDateChangeId) ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealEndDateChangeId;
+    this.affectations.CauseRealEndDateChangeId = this.data[index].affectations[indexAfect].causeRealEndDateChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealEndDateChangeId;
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
@@ -887,31 +887,35 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // Valida al cambiar el evento fecha si la fecha real inicial de la afectación es mayor o igual a
   // la fecha inicial programada de la afectación
   changeStartRealDateElement(event: any) {
-    this.disabledButtonSaveModalDates = false;
-    this.affectations.RealStartDate = moment(event).format('MM/DD/YYYY HH:mm');
-    //conversion de fechas a milisegundos
-    const fIniRealAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.RealStartDate);
-    const fFinRealAfectacion = this.utilities.isNullOrUndefined(this.affectations.RealEndDate) ? this.affectations.RealEndDate : this.utils.convertStringDateToEpochTime(this.affectations.RealEndDate);
-    const fIniRealConsignation = this.utils.convertStringDateToEpochTime(this.model.RealStartDate);
-    const fIniProgramadaAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.ScheduledStartDate);
-    const fFinProgramadaAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.ScheduledEndDate);
-    this.showAlert = this.showAlert1 = this.showAlert2 = this.showAlert3 = false;
-    //Rules of dates in affectations
-    console.log(this.affectations.CauseRealStartDateChangeId)
-    if(this.affectations.CauseRealStartDateChangeId != '287458b4-50ce-489a-a965-019e2dd43dfb'){
-      this.showAlert = (fIniRealAfectacion < fIniProgramadaAfectacion); //fecha inicio real de la afectaciones debe ser mayor a fecha inicio programada de la afectacion
-    }
-    if (!this.showAlert) 
-      this.showAlert1 = (fIniRealAfectacion < fIniRealConsignation); //fecha inicio real de la afectaciones debe ser mayor o igual a  la fecha inicio real de la consignacion
-
-    if (!this.showAlert && !this.showAlert1) {
-      if (this.utilities.isNullOrUndefined(fFinRealAfectacion)) this.showAlert2 = (fIniRealAfectacion > fFinProgramadaAfectacion);//fecha inicio real de la afectaciones debe ser menor o igual a  la fecha fin programada de la afectacion
-      else
-        if (!this.showAlert && !this.showAlert1) this.showAlert3 = (fIniRealAfectacion > fFinRealAfectacion);//fecha inicio real de la afectaciones debe ser menor o igual a  la fecha fin real de la afectacion
-    }
-    if (this.showAlert || this.showAlert1 || this.showAlert2 || this.showAlert3) {
+    if(this.utilities.isNullOrUndefined(event)){
       this.disabledButtonSaveModalDates = true;
+      return
     }
+      this.disabledButtonSaveModalDates = false;
+      this.affectations.RealStartDate = moment(event).format('MM/DD/YYYY HH:mm');
+      //conversion de fechas a milisegundos
+      const fIniRealAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.RealStartDate);
+      const fFinRealAfectacion = this.utilities.isNullOrUndefined(this.affectations.RealEndDate) ? this.affectations.RealEndDate : this.utils.convertStringDateToEpochTime(this.affectations.RealEndDate);
+      const fIniRealConsignation = this.utils.convertStringDateToEpochTime(this.model.RealStartDate);
+      const fIniProgramadaAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.ScheduledStartDate);
+      const fFinProgramadaAfectacion = this.utils.convertStringDateToEpochTime(this.affectations.ScheduledEndDate);
+      this.showAlert = this.showAlert1 = this.showAlert2 = this.showAlert3 = false;
+      //Rules of dates in affectations
+      if(this.affectations.CauseRealStartDateChangeId != '287458b4-50ce-489a-a965-019e2dd43dfb'){
+        this.showAlert = (fIniRealAfectacion < fIniProgramadaAfectacion); //fecha inicio real de la afectaciones debe ser mayor a fecha inicio programada de la afectacion
+      }
+      if (!this.showAlert) 
+        this.showAlert1 = (fIniRealAfectacion < fIniRealConsignation); //fecha inicio real de la afectaciones debe ser mayor o igual a  la fecha inicio real de la consignacion
+  
+      if (!this.showAlert && !this.showAlert1) {
+        if (this.utilities.isNullOrUndefined(fFinRealAfectacion)) this.showAlert2 = (fIniRealAfectacion > fFinProgramadaAfectacion);//fecha inicio real de la afectaciones debe ser menor o igual a  la fecha fin programada de la afectacion
+        else
+          if (!this.showAlert && !this.showAlert1) this.showAlert3 = (fIniRealAfectacion > fFinRealAfectacion);//fecha inicio real de la afectaciones debe ser menor o igual a  la fecha fin real de la afectacion
+      }
+      if (this.showAlert || this.showAlert1 || this.showAlert2 || this.showAlert3) {
+        this.disabledButtonSaveModalDates = true;
+      }
+      
   }
 
   changeStartDateStatusElement(event: any) {
@@ -966,6 +970,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeEndRealDateElement(event: any) {
+    if(this.utilities.isNullOrUndefined(event)){
+      this.disabledButtonSaveModalDates = true;
+      return
+    }
     this.disabledButtonSaveModalDates = false;
     this.affectations.RealEndDate = moment(event).format('MM/DD/YYYY HH:mm');
     //conversion de fechas a milisegundos
@@ -1041,7 +1049,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         ScheduledStartDate: !this.utilities.isNullOrUndefined(this.model.ScheduledStartDate) && this.utilities.isNullOrUndefined(this.affectations.ScheduledStartDate) ? this.model.ScheduledStartDate : this.affectations.ScheduledStartDate,
         ScheduledEndDate: !this.utilities.isNullOrUndefined(this.model.ScheduledEndDate) && this.utilities.isNullOrUndefined(this.affectations.ScheduledEndDate) ? this.model.ScheduledEndDate : this.affectations.ScheduledEndDate,
         RealDate: !this.utilities.isNullOrUndefined(updatedData.RealStartDate) ? updatedData.RealStartDate : updatedData.RealEndDate,
-        CauseRealStartDateChangeId: this.utilities.isNullOrUndefined(updatedData.CauseRealStartDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealStartDateChangeId,
+        CauseRealStartDateChangeId: this.utilities.isNullOrUndefined(updatedData.causeRealStartDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealStartDateChangeId,
         CauseRealEndDateChangeId: this.utilities.isNullOrUndefined(updatedData.CauseRealEndDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealEndDateChangeId
       };
       let updatedDataAffectations = new Array<AffectationModel>();
