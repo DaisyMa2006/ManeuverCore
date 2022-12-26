@@ -1,4 +1,5 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, ViewChild } from '@angular/core';
+import { DatePicker } from '@syncfusion/ej2-angular-calendars';
 import { L10n, loadCldr } from '@syncfusion/ej2-base';
 loadCldr(require("cldr-data/main/es-CO/numbers.json"),
   require("cldr-data/main/es-CO/ca-gregorian.json"),
@@ -23,6 +24,9 @@ export class DateComponent implements OnInit {
 
   @Output() valueChange = new EventEmitter();
 
+  @ViewChild('calendar')
+  public datetimepicker: DatePicker;
+
   public dateValue: Date = new Date();
   public minDate: Date;
   public maxDate: Date;
@@ -40,6 +44,10 @@ export class DateComponent implements OnInit {
     this.dateValue = this.date != null  && this.date != undefined ? new Date(this.date) : null;
   }
 
+  setValue(newValue: Date) {
+    this.date = newValue;
+    this.datetimepicker.value = newValue;
+  }
 
   public loadComponent() {
     L10n.load({

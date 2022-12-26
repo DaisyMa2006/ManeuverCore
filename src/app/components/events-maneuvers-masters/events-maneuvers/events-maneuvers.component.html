@@ -56,12 +56,12 @@
         </div>
         <div class="sio-grid-12">
             <ejs-grid #grid id='Grid' [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
-                [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings"
+                [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings" [showColumnChooser]="true"
                 [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
                 [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsData'
                 [allowTextWrap]='true' [editSettings]='editSettings' [toolbar]='toolbar' (detailDataBound)="loadDataActionSelect($event)"
                 (toolbarClick)='clickHandler($event)' (actionBegin)='actionBegin($event)' (load)='onLoad()'
-                (rowSelected)='rowSelected($event)' (rowDeselected)='rowDeselected($event)'
+                (rowSelected)='rowSelected($event)' (rowDeselected)='rowDeselected($event)' 
                 [height]='height.eventos'>
                 <ng-template #detailTemplate let-data>
                     <div *ngFor="let actionDetail of data.actionsTemporary">
@@ -69,17 +69,28 @@
                             <div id="actionsOne" class="row" *ngIf="i == 0">
                                 <div class="col-md-12">
                                   <div class="row">
+                                    <div class="col-ligth" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                                        <ejs-tooltip>
+                                            <ng-template #content>
+                                                {{detail.operative | date:'dd/MM/yy HH:mm'}}
+                                            </ng-template>
+                                            <div class="circle-ligth" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
+                                            || (actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
+                                            || (actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
+                                             ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'" (click)="onChangeTrafficLight(actionDetail)"></div>
+                                        </ejs-tooltip>
+                                      </div> 
                                     <div class="col-md-10" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div class="row col-md-12">
-                                          <div class="col-event-actions">
+                                          <div  [ngClass]="(detail.modeEdition) ? 'col-event-actions-two' : 'col-event-actions'">
                                               <span class="label" *ngIf="detail.modeEdition"><strong>Buscar Elementos</strong></span><br>
                                               <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)" *ngIf="detail.modeEdition">
                                               </ejs-textbox>
                                           </div>
-                                          <div class="flex-shrink-1 m-auto">
+                                          <div [ngClass]="(detail.modeEdition) ? 'margin-search-edit' : 'margin-search'">
                                               <ejs-tooltip #tooltip content="Buscar Elementos">
                                                   <span class="pointer" (click)="searchContentElement(data.actionsTemporary, detail.actionObjectId)" *ngIf="detail.modeEdition">
-                                                      <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
+                                                      <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 12px;"></em>
                                                   </span>
                                               </ejs-tooltip>
                                           </div>
@@ -108,7 +119,7 @@
                                               <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                           </div>
                                           <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
-                                              <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                                              <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a' && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'">
                                                   <div id="eventInstrutionId">
                                                       <span class="label"><strong>Instrucción</strong></span><br>
                                                       <datetimekendo #instruction class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
@@ -151,7 +162,7 @@
                                           </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-event-options">
                                       <span (click)="clickedAdd(data)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="detail.modeEdition">                
                                       </span>
                                       <span (click)="clickedEdit(actionDetail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!detail.modeEdition">                
@@ -169,36 +180,36 @@
                               <div id="actionsSecond" class="row" *ngIf="i == 1">
                                   <div class="col-md-12" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                       <div class="row">
-                                          <div class="col-md-10">
+                                          <div class="col-md-11">
                                               <div class="row col-md-12">
                                                   <div class="col-event-actions">
                                                       <span class="label"><strong>Agente</strong></span><br>
                                                       <span>{{detail.elementCompanyShortName}}</span>
                                                   </div>
-                                                  <div class="flex-shrink-1 m-auto"></div>
-                                                  <div class="col-md-3">
+                                                  <div class="col-event-space"></div>
+                                                  <div class="col-event-description">
                                                       <span class="label"><strong>Observaciones</strong></span><br>
                                                       <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true' [value]='detail.description' (input)='onChangeDescription($event, actionDetail)' maxlength='30'>
                                                       </ejs-textbox>
                                                     </div>
-                                                  <div class="col-md-1 p-0">
+                                                  <div class="col-md-1">
                                                           <span class="label"><strong>DNA</strong></span><br>
                                                           <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.##'
                                                           [value]="detail.dna" min="0" max="99999" step="1.00" (change)="onChangeValueDNA($event, actionDetail)">
                                                         </ejs-numerictextbox>
                                                   </div>
-                                                  <div class="col-md-2-event-actions ml-2">
+                                                  <div class="col-md-2-event-actions-two ml-2">
                                                       <span class="label"><strong>Acción *</strong></span><br>
                                                       <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 2)" 
                                                       [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
                                                       </dropdownlist>
                                                       <span class="sio-message-error" *ngIf="detail.errorActionsTwo">El campo Acción es obligatorio.</span>
                                                   </div>
-                                                  <div class="col-md-1-event-actions ml-4">
+                                                  <div class="col-md-1-event-actions-two ml-4">
                                                       <br>
                                                       <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)"></ejs-checkbox>
                                                   </div>
-                                                  <div class="col-md-2-event-actions pr-1 mr-1" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                                                  <div class="col-md-2-event-actions-two" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                           <div id="divEventInstructionIdTwo">
                                                               <span class="label"><strong>Instrucción</strong></span><br>
@@ -212,7 +223,7 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div class="col-md-2-event-actions">
+                                                  <div class="col-md-2-event-actions-two">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
                                                           <div id="divEventOccurrenceIdTwo">
                                                               <span class="label"><strong>Ocurrencia</strong></span><br>
@@ -226,7 +237,7 @@
                                                           </div>
                                                       </div>
                                                   </div>
-                                                  <div class="col-md-2-event-actions">
+                                                  <div class="col-md-2-event-actions-two">
                                                       <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
                                                           <div id="divEventConfirmationIdTwo">
                                                               <span class="label"><strong>Confirmación</strong></span><br>
@@ -251,10 +262,10 @@
                 </ng-template>
                 <e-columns>
                     <e-column type='checkbox' width='40'></e-column>
-                    <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true'>
+                    <e-column field='id' headerText='Id' width='180' [visible]="false" isPrimaryKey='true' [showInColumnChooser]="false">
                     </e-column>
-                    <e-column field='elementId' headerText='Elemento Id' [visible]="false"></e-column>
-                    <e-column width='40'>
+                    <e-column field='elementId' headerText='Elemento Id' [visible]="false" [showInColumnChooser]="false"></e-column>
+                    <e-column width='40' [showInColumnChooser]="false">
                         <ng-template #template let-data>
                             <em class='sio-icon ico-visualizar color-purple pointer' (click)="openWindowActionsInEdit(data, false)"></em>
                         </ng-template>
@@ -264,9 +275,14 @@
                             {{data.date | date :'dd/MM/yyyy HH:mm'}}
                         </ng-template>
                     </e-column>
-                    <e-column field='elementObject.name' headerText='Elemento' width='150'>
+                    <e-column field='elementObject.name' headerText='Elemento' width='170'>
                         <ng-template #template let-data>
                             {{data.elementObject.name}}
+                        </ng-template>
+                    </e-column>
+                    <e-column field='elementObject.agent' headerText='Agente' [visible]="false" width='100'>
+                        <ng-template #template let-data>
+                            {{data.elementObject.agent}}
                         </ng-template>
                     </e-column>
                     <e-column field='description' headerText='Descripción' width='110'>
@@ -274,19 +290,26 @@
                             {{data.infoAditional.description}}
                         </ng-template>
                     </e-column>
+                    <e-column field='withDNA' headerText='DNA' width='50'>
+                    </e-column>
                     <e-column field='eventType.value' headerText='Tipo de evento' width='110'></e-column>
                     <e-column field='statusType.value' headerText='Estado' width='90'>
                         <ng-template #template let-data>
                             {{data.statusType.value}}
                         </ng-template>
                     </e-column>
-                    <e-column field='elementObject.subareaName' headerText='Area' width='70'>
+                    <e-column field='classification' headerText='Análisis por acuerdo' width='130'>
+                        <ng-template #template let-data>
+                            {{data.classification}}
+                        </ng-template>
+                    </e-column>
+                    <e-column field='elementObject.subareaName' headerText='Area' [visible]="false" width='70'>
                         <ng-template #template let-data>
                             {{data.elementObject.subareaName}}
                         </ng-template>
                     </e-column>
-                    <e-column field='consecutive' headerText='Consecutivo' width='80'></e-column>
-                    <e-column headerText='Secuencia maniobra' width='150'>
+                    <e-column field='consecutive' headerText='Consecutivo' [visible]="false" width='90'></e-column>
+                    <e-column headerText='Secuencia maniobra' width='130'>
                         <ng-template #template let-data>
                             <div class="row col-md-12">
                                 <div class="div-secuencias d-inline-flex sio-mt-10">

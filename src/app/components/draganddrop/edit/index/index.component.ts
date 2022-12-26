@@ -417,7 +417,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   getCssAgent(elementId){
     var element = this.elements.find(item => item.elementId == elementId);
-    var agent = element.company;
+    var agent = element?.company;
     var indxListTypeAgent = this.cloneListTypeAgents.findIndex(p=>p.nameAgent == agent);
     if(indxListTypeAgent == -1 ) {
       var indxEmpty = this.cloneListTypeAgents.findIndex(p=>p.nameAgent == '');
@@ -613,7 +613,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (this.elements.length > 0 && this.actions.length > 0) {
       let element = this.elements.find(item => item.id == this.actions[order].elementId);
       //validación de edición de tiempos solo si el agente del usuario logueado es igual al agente del elemento
-      this.actions[order].validationCompany = (this.user['companies'].companiaID == element.companyId);
+      this.actions[order].validationCompany = (this.user['companies'].companiaID == element?.companyId);
     }
   }
 
@@ -707,7 +707,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     action.validation = false;
     action.statusTypeId = environment.type_values.statusCreateAction;
     action.plantCEN = this.getPlantCEN(action.elementId);
-    !this.utilities.isNullOrUndefined(this.indexAction) ? this.actions.splice(length, 0, action) : this.actions = [...this.actions, action];
+    
+    if(!this.utilities.isNullOrUndefined(this.indexAction)) {
+      this.actions.splice(length, 0, action)
+    } else {
+      this.actions = [...this.actions, action];
+    }
+
     if (!this.utilities.isNullOrUndefined(elementSelected)) {
       this.actions[action.index].elementType = this.elements.find(item => item.elementId === elementSelected).elementType;
     }
@@ -1597,7 +1603,18 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     }
     if (!this.utilities.isNullOrUndefined(event.elementId)) {
       let _action = this.actions.find(action => action.id === event.id);
-      const elementType = event.elementId !== undefined ? (_action !== undefined ? !this.utilities.isNullOrUndefined(_action.elementType) ? _action.elementType : _action.elementTypeId : null) : null;
+      let elementType;
+
+      if(event.elementId !== undefined) {
+        if(_action !== undefined && !this.utilities.isNullOrUndefined(_action.elementType)) {
+          elementType = _action.elementType;
+        } else {
+          elementType = _action.elementTypeId;
+        }
+      } else {
+        elementType = null;
+      }
+
       let positionInActions = this.actions.findIndex(item => item.id === event.id);
       let transitions = this.getTransitionsByAction(elementType, this.actions[positionInActions].actionType.typeId);
       this.actions[positionInActions].transitions = transitions;
@@ -1896,7 +1913,15 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           });
           this.lastActionsInDb = this.lastActionsInDb.concat(lastActionsInDb);
           if ((this.callTypicalsOrHistoricals || valueChangeOfParam == 'changeDate' || valueChangeOfParam == 'loadInit' || valueChangeOfParam == 'validateTransitionsWhenUpdateFlow') && (cont == dataConsult.length)) {
-            this.actionsServiceEvent.validateTransitions(valueChangeOfParam == 'changeDate' ? 'changeScheduledStartDate' : valueChangeOfParam == 'loadInit' ? 'validateTransitionsInit' : valueChangeOfParam == 'validateTransitionsWhenUpdateFlow' ? 'validateTransitionsWhenUpdateFlow' : 'validateActionsTypicalsOrHistoricals');
+            if(valueChangeOfParam == 'changeDate') {
+              this.actionsServiceEvent.validateTransitions('changeScheduledStartDate');
+            } else if(valueChangeOfParam == 'loadInit') {
+              this.actionsServiceEvent.validateTransitions('validateTransitionsInit');
+            } else if(valueChangeOfParam == 'validateTransitionsWhenUpdateFlow') {
+              this.actionsServiceEvent.validateTransitions('validateTransitionsWhenUpdateFlow');
+            } else {
+              this.actionsServiceEvent.validateTransitions('validateActionsTypicalsOrHistoricals');
+            }
           }
         })
     });
