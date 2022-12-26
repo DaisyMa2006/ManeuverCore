@@ -805,6 +805,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeDate(event) {
+    console.log('change', new Date(event));
     //this.model.UpdateDate = this.updateDateService;
     if (!this.utilities.isNullOrUndefined(this.model.UpdateDate) && this.model.UpdateDate != '') {
       this.timeValid(event, new Date(this.model.UpdateDate));
@@ -820,7 +821,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
-  openActualStatus(data: any) {    
+  openActualStatus(data: any) {   
+    console.log('data', data);
+    console.log('date', this.dateChangeValue);
+     
     this.loadingScreenService.startLoading();
     this.clearForm();
     this.model.ActualStatusId = data.actualStatus.Id;
@@ -838,7 +842,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.updateDateService = this.model.UpdateDate = data.updateDate;
     this.model.UpdateRealDate = data.updateRealDate;
     this.statusCauseValue = this.utilities.isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
-    //this.dateChangeValue = new Date();
+    this.dateChangeValue = new Date();
     this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
     this.actualStatusModal.show();
@@ -1134,6 +1138,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   updateActualStatus() {
+    console.log('guardar', this.model.UpdateDate);
+    
     const updatedData = new ConsignacionesModel();
     updatedData.Id = this.model.Id;
     updatedData.Consecutive = this.model.Consecutive;
