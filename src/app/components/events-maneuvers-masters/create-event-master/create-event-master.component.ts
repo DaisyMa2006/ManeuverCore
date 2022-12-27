@@ -96,6 +96,7 @@ export class CreateEventMasterComponent implements OnInit {
   allCneZones:  Array<any> = [];
   actionsEvent: Array <MasterEventsAction> = [];
   allElements:  Array<any> = [];
+  masterEventBeforeEdit: EventsMastersModel;
   
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
@@ -136,7 +137,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.startDateEvent = moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm');
     this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
     this.endDateEvent = moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')
-    this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
+    this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName)?.id;
     this.defaultStatus = dataEditEvent.statusTypeId;
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
     this.clearEnsRecords(this.showEnsGrid);
@@ -146,10 +147,12 @@ export class CreateEventMasterComponent implements OnInit {
     this.checkDNA = dataEditEvent.masterEventAditionalInfo.hasDNA;
     this.checkENS = dataEditEvent.masterEventAditionalInfo.hasENS;
     this.checkCNO = dataEditEvent.masterEventAditionalInfo.hasCNO;
-    this.actionsEvent = [...dataEditEvent.masterEventsActions];
+    this.actionsEvent = JSON.parse(JSON.stringify(dataEditEvent.masterEventsActions));
     this.ensAllRecords = [...dataEditEvent.masterEventsEnergyNotSupplied];
     this.createOrEdit = false;
     this.calculateClassifications(this.defaultCause);
+    this.masterEventBeforeEdit = JSON.parse(JSON.stringify(this.editEventMasterModel()));
+    this.masterEventBeforeEdit.masterEventAditionalInfo.companyShortName = JSON.parse(JSON.stringify(dataEditEvent.masterEventAditionalInfo.companyShortName));
   }
 
   /* istanbul ignore next */
@@ -263,7 +266,7 @@ export class CreateEventMasterComponent implements OnInit {
 
   onChangeENS(event) {
     this.checkENS = event.checked;
-    this.checkCNO = this.checkENS ? !this.checkENS : this.checkCNO;
+    this.checkCNO = !this.checkENS;
     this.checksMessage = '';   
   }
 
@@ -328,7 +331,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.dataEditEvent.cndClassificationId = this.defaultClassification;
 
     this.dataEditEvent.masterEventAditionalInfo.endDate = this.endDateEvent;
-    this.dataEditEvent.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
+    this.dataEditEvent.masterEventAditionalInfo.companyShortName = this.dataEditEvent.masterEventAditionalInfo.companyShortName;
     this.dataEditEvent.masterEventAditionalInfo.hasDNA = this.checkDNA;
     this.dataEditEvent.masterEventAditionalInfo.hasENS = this.checkENS;
     this.dataEditEvent.masterEventAditionalInfo.hasCNO = this.checkCNO;
@@ -362,15 +365,56 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   editEventMaster() {
-    let eventMaster = this.editEventMasterModel();
-    this.loadingScreenService.startLoading();
-    this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
+    let eventMaster = JSON.parse(JSON.stringify(this.editEventMasterModel()));
+    let swValidate = true;
+    if(eventMaster.masterEventsActions.length == 0 && eventMaster.checkENS){
+      swValidate= false;
+      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser guardado porque no tiene acciones asociadas.', false));
+    }
+    if(swValidate){
+      if(this.masterEventBeforeEdit?.statusTypeId == environment.statusForEventMaster.validated){
+        if(!this.compareObject(eventMaster, this.masterEventBeforeEdit)){
+          eventMaster.statusTypeId = environment.statusForEventMaster.created;
+        }
+      }
+      this.loadingScreenService.startLoading();
+      this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
         this.createOrEditThen('edit');
       },
       (error) => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+    }
+  }
+
+  questionNotification(notification, textTittle, message, confirmation) {
+    return new SioAlertModel(
+      {
+        type: notification,
+        title: textTittle,
+        text: message,
+        showConfirmButton: confirmation
+      }
+    );
+  }
+
+  compareObject(object1, object2){
+    const keysObject = JSON.parse(JSON.stringify(Object.keys(object1)));
+    let resultCompare = true;
+    keysObject.forEach(element => {
+      if(typeof object1[element] === "object" && object1[element] != null){
+          if(!this.compareObject(object1[element], object2[element])){
+            resultCompare = false;
+            return false;
+          }
+        
+      }else if(JSON.stringify(object1[element]) != JSON.stringify(object2[element])){
+        resultCompare = false;
+        return false;
+      }
+    });
+    return resultCompare;
   }
 
   createOrEditThen(callMethod) {
