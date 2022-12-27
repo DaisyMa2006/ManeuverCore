@@ -452,7 +452,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.actionsServiceEvent.onchangeTransitionsActions.subscribe({
       next: (data: any) => {
         if (data == 'getAllTransitions') {
-          this.actions.forEach(action => {
+          this.actions?.forEach(action => {
             if (!this.utilities.isNullOrUndefined(action.elementId) || !this.utilities.isNullOrUndefined(action.actionTypeId)) {
               let transitions = this.getTransitionsByAction(action.elementTypeId, action.actionType.typeId);
               if (transitions !== undefined) {

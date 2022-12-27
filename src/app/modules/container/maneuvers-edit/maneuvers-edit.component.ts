@@ -43,6 +43,7 @@ import { ConsignmentSummaryComponent } from 'src/app/components/draganddrop/cons
 import * as moment from 'moment';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { ActionFieldService } from '@services/sio/action-filed.service';
+import { ModalResultTextComponent } from '@components/modal-result-text/modal-result-text.component';
 
 declare var require: any;
 const $ = require('jquery');
@@ -126,6 +127,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   @ViewChild(ModalActionsOperativesComponent) $createActionsOperativesModal: ModalActionsOperativesComponent;
   @ViewChild(ModalValidateActionComponent) modalValidateLinks: ModalValidateActionComponent;
   @ViewChild(ConsignmentSummaryComponent) $consignmentSummary: ConsignmentSummaryComponent;
+  @ViewChild(ModalResultTextComponent) modalResultText: ModalResultTextComponent;
 
   eventSubscription: any;
 
@@ -973,14 +975,19 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                       }
                     }
                   } else {
-                    const successalert = new SioAlertModel(
-                      {
-                        type: "success",
-                        text: 'Maniobra guardada de forma exitosa.'
-                      }
-                    );
+                    if(response['messageActionInMasterEvent'] != null && response['messageActionInMasterEvent'] != ""){
+                      this.showModalActionInEventMaster(response['messageActionInMasterEvent']);
+                    }else{
+                      const successalert = new SioAlertModel(
+                        {
+                          type: "success",
+                          text: 'Maniobra guardada de forma exitosa.'
+                        }
+                      );
+                      this.sioAlertService.alert(successalert);
+                    }
 
-                    this.sioAlertService.alert(successalert);
+                    
                   }
                 })
                 .catch((err) => {
@@ -1141,6 +1148,16 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       .catch((error) => {
         this.loadingScreenService.stopLoading();
       });
+  }
+
+  showModalActionInEventMaster(message:string){
+    let dataAlert : any = {
+      type : 'info',
+      message : message
+    } 
+    this.modalResultText.widthModalResult = '900px';
+    this.modalResultText.titleModalResult = ""
+    this.modalResultText.showModalResultText(dataAlert.type, dataAlert.message);
   }
 
   deleteActionNoActive() {
