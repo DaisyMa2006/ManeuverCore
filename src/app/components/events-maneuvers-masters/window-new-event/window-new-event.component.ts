@@ -572,8 +572,10 @@ eventData: any [] = [];
   //Busqueda de elementos de eventos
   searchContentElementEvent() {
     this.loadingScreenService.startLoading();
-    this.elementsCheck.clear();
-    if (isNullOrUndefined(this.searchElementsEvent) || this.searchElementsEvent == ''){
+    if(!this.utilities.isNullOrUndefined(this.elementsCheck.value))
+      this.elementsCheck.clear();
+      
+    if (this.utilities.isNullOrUndefined(this.searchElementsEvent) || this.searchElementsEvent == ''){
       this.listFilteredElementsEvent = [...this.allElements];
       setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
       return
