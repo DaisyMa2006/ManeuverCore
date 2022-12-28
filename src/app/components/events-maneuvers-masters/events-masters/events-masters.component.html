@@ -81,7 +81,21 @@
             [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)' 
             (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
             <e-columns>
-                <e-column type='checkbox' width='40'></e-column>
+                <ng-container *ngIf="dateMasterEvent && consecutiveMasterEvent">
+                    <e-column field=''  headerText='' width='40' textAlign='Center' [allowFiltering]='false'>
+                        <ng-template #template let-data>
+                            <div>
+                                <ejs-checkbox id="check" name="check" [checked]="data.selected" (change)="onchangeCheck(data)">
+                                </ejs-checkbox>
+                            </div>
+                        </ng-template>
+                    </e-column>
+                </ng-container>
+
+                <ng-container *ngIf="!(dateMasterEvent && consecutiveMasterEvent)">
+                    <e-column type='checkbox' width='40'></e-column>
+                </ng-container>
+                
                 <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
                 <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='50'></e-column>
                 <e-column field='date' headerText='Fecha inicio / hora' width='70' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
@@ -107,3 +121,5 @@
 
 <create-event-master [agentList]="agents" [classifications]="classifications" [statusEvent]="statusEvent" [causeList]="causes"
     [validated] ="validated" [loginAgent]="loginAgent" (createOrEditEvent)="createOrEditEvent()"></create-event-master>
+
+<app-modal-result-text></app-modal-result-text>

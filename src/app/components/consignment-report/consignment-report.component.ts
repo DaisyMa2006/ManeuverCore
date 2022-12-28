@@ -132,14 +132,6 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
 
     if (this.data != null) {
       const dataConsignment: Array<any> = [this.data];
-      const dataConsignmentEdit: Array<any> = [this.data[0]];
-      // if (!this.utilities.isNullOrUndefined(this.dataUrl.purl)) {
-      //   this.purl = decodeURIComponent(this.dataUrl.purl);
-      //   this.dataConsignment = dataConsignmentEdit;
-      // }
-      // else {
-      //   this.dataConsignment = dataConsignment;
-      // }
       this.dataConsignment = dataConsignment;
 
       const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
@@ -171,9 +163,8 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     let updateFlows = this.dataGridReport[consignmentPosition].flows.map(flowItem => {
       let findFlow = flows.find(item => item.flowId == flowItem.flowId);
       if (!this.utilities.isNullOrUndefined(findFlow)) {
-        flowItem = findFlow;
+        return findFlow;
       }
-      return flowItem;
     });
     return updateFlows;
   }
