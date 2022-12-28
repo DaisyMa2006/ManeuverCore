@@ -172,7 +172,6 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should test toolbarClick when the button selected is btnExcelExport', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
     let args = {item: {id: 'btnExcelExport'}};
     component.exportQueryToExcel = () => {}
     spyOn(component, 'exportQueryToExcel');
@@ -358,7 +357,6 @@ describe('EventsMastersComponent', () => {
   });*/
 
   it('Should get data to export', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
     component.getDataToExcelExport(eventMasters.slice())
     expect(component).toBeTruthy();
   })
