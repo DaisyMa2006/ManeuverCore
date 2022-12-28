@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild, AfterViewInit, ChangeDetectorRef, AfterContentChecked } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectorRef, AfterContentChecked } from '@angular/core';
 import { MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { GridComponent, PageSettingsModel, SearchSettingsModel, ToolbarItems } from '@syncfusion/ej2-angular-grids';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
@@ -416,6 +416,17 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     }
   }
 
+  makeAlertResultValidateEvents(arraysResultForValidate, messageDefault:string){
+    let messageMasterEventRejected = "";
+    if(arraysResultForValidate['masterEventsRejected'].length > 0){
+      messageMasterEventRejected = this.makeMessageMasterEventsRejected(arraysResultForValidate)
+    }
+    return {
+      type : arraysResultForValidate['masterEventsRejected'].length == 0 ? 'success' : 'info',
+      message : arraysResultForValidate['masterEventsRejected'].length == 0 ? messageDefault : messageMasterEventRejected
+    }
+  }
+
   validateEvents() {
     let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
     let arraysResultForValidate = this.getMasterEventsNoApplyValidate(eventsSelected);
@@ -424,15 +435,8 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       this.loadingScreenService.startLoading();
       this.eventsMastersService.validateEvents(eventsSelected).subscribe(() => {
         this.loadingScreenService.stopLoading();
-        let messageMasterEventRejected = "";
-        if(arraysResultForValidate['masterEventsRejected'].length > 0){
-          messageMasterEventRejected = this.makeMessageMasterEventsRejected(arraysResultForValidate)
-        }
-        let dataAlert : any = {
-          type : arraysResultForValidate['masterEventsRejected'].length == 0 ? 'success' : 'info',
-          message : arraysResultForValidate['masterEventsRejected'].length == 0 ? 'Los eventos seleccionados en estado Creado fueron validados con éxito.' : messageMasterEventRejected
-        }
-        this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, false))
+        const dataAlert = this.makeAlertResultValidateEvents(arraysResultForValidate, 'Los eventos seleccionados en estado Creado fueron validados con éxito.');
+        this.sioAlertService.alert(this.questionNotification(dataAlert['type'], '', dataAlert['message'], false))
         .then(() => {
           this.grid.clearSelection();
           this.searchEventsMasters();
@@ -443,14 +447,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
     }else {
-      let messageMasterEventRejected = "";
-      if(arraysResultForValidate['masterEventsRejected'].length > 0){
-        messageMasterEventRejected = this.makeMessageMasterEventsRejected(arraysResultForValidate)
-      }
-      let dataAlert : any = {
-        type : arraysResultForValidate['masterEventsRejected'].length == 0 ? 'success' : 'info',
-        message : arraysResultForValidate['masterEventsRejected'].length == 0 ? 'No se encontraron eventos en estado Creado para validar.' : messageMasterEventRejected
-      }
+      const dataAlert = this.makeAlertResultValidateEvents(arraysResultForValidate, 'No se encontraron eventos en estado Creado para validar.');
       this.sioAlertService.alert(this.questionNotification('info', '', dataAlert.message, false));
     }
   }
@@ -483,11 +480,10 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   getMasterEventsNoApplyValidate(masterEvents:any[]){
     const masterEventsRejected = masterEvents.filter(x=> x['masterEventsActions'].length == 0 && x['hasENS']);
     const masterEventsToValidate = masterEvents.filter(x => !masterEventsRejected.includes(x));
-    const arraysResult = {
+    return {
       masterEventsToValidate : masterEventsToValidate,
       masterEventsRejected : masterEventsRejected
     };
-    return arraysResult;
   }
 
   /* istanbul ignore next */
