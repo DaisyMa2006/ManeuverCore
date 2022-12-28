@@ -6,7 +6,7 @@ import { DialogComponent } from '@syncfusion/ej2-angular-popups';
   templateUrl: './modal-result-text.component.html',
   styleUrls: ['./modal-result-text.component.scss']
 })
-export class ModalResultTextComponent implements OnInit {
+export class ModalResultTextComponent {
 
   public widthModalResult = '90%';
   public animationSettingsResult = { effect: 'None' };
@@ -18,11 +18,6 @@ export class ModalResultTextComponent implements OnInit {
   messageResult: any;
 
   @ViewChild('notificationResult') modalNotificationResult: DialogComponent;
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
 
   showModalResultText(type, message){
     this.typeIcon = type;

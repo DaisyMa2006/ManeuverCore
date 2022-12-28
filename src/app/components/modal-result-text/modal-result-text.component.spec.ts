@@ -22,4 +22,14 @@ describe('ModalResultTextComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it('should showModalResultText', () => {
+    component.modalNotificationResult.show = ()=>{};
+    component.showModalResultText('info','Prueba');
+    expect(component).toBeTruthy();
+  });
+
+  it('should closeModalResult', () => {
+    component.modalNotificationResult.hide = ()=>{};
+    component.closeModalResult();
+  });
 });
