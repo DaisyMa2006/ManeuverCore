@@ -185,14 +185,6 @@ export class ModalEditTimesComponent implements OnInit {
       this.action.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(this.action.occurrenceTime);
       this.action.confirmationTime = this.confirmationTime;
       this.action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(this.action.confirmationTime);
-
-      if (this.utilities.isNullOrUndefined(this.action.instructionTime)) {
-        environment.type_values.statusApprovedAction;
-      } else if (!this.utilities.isNullOrUndefined(this.action.confirmationTime)) {
-        environment.type_values.statusEjecutadaAction;
-      } else {
-        environment.type_values.statusEnEjecucionAction;
-      }
       
         if (this.compareActionTimeChanges(this.clonedAction)) {
         this.loadingScreenService.startLoading();
