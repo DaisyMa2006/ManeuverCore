@@ -490,8 +490,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    */
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.data, consignmentSend);
-    this.showAffectations.affectationsView(this.data);
-    this.data = [...this.data]
+    this.showAffectations.affectationsView(this.data);    
+    this.editConsigmentByFlowListener(consignmentSend[0].id);
+    this.data = [...this.data];
   }
   /**
    * trigger event real time in update
@@ -507,19 +508,19 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.showAffectations.affectationsView(this.data);
   }
 
-  editConsigmentByFlowListener(consignment) {
-    let indexConsiment = this.data.findIndex(itemConsigment => itemConsigment.id == consignment.id);
+  editConsigmentByFlowListener(consignmentId) {    
+    let indexConsiment = this.data.findIndex(itemConsigment => itemConsigment.id == consignmentId);
     if (indexConsiment != -1) {
 
       let filterConsigment: ConsignmentFilterModel = new ConsignmentFilterModel();
-      filterConsigment.Consecutive = consignment.id;
+      filterConsigment.Consecutive = consignmentId;
       filterConsigment.ActualStatusIds = [];
       filterConsigment.ScheduledStartDate = this.date;
-      filterConsigment.ActualStatusIds = null;
-
+      filterConsigment.ActualStatusIds = null;    
       this.maneuversService.get(filterConsigment)
         .then((resposeData) => {
-          let responseIndex = resposeData.findIndex(itemConsigment => itemConsigment.id == consignment.id);
+         
+          let responseIndex = resposeData.findIndex(itemConsigment => itemConsigment.id == consignmentId);
           this.data[indexConsiment].nextManueverTime = resposeData[responseIndex].nextManueverTime;
           this.data[indexConsiment].redColorNextManueverTime = resposeData[responseIndex].redColorNextManueverTime;
           if(this.data[indexConsiment].flowConsignmentGroup.groupNumber > 0){
@@ -529,8 +530,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
                 itemConsignment.redColorNextManueverTime = resposeData[responseIndex].redColorNextManueverTime;
               }
             });
-          }   
-          this.data[indexConsiment] = {...this.data[indexConsiment]};    
+          } 
+          this.data = [...this.data];
         })
         .catch((error) => {
           this.loadingScreenService.stopLoading();
@@ -811,7 +812,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeDate(event) {
-    //this.model.UpdateDate = this.updateDateService;
     if (!this.utilities.isNullOrUndefined(this.model.UpdateDate) && this.model.UpdateDate != '') {
       this.timeValid(event, new Date(this.model.UpdateDate));
     }
@@ -827,10 +827,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     return this.messageError;
   }
 
-  openActualStatus(data: any) {   
-    console.log('data', data);
-    console.log('date', this.dateChangeValue);
-     
+  openActualStatus(data: any) {    
     this.loadingScreenService.startLoading();
     this.clearForm();
     this.model.ActualStatusId = data.actualStatus.Id;
@@ -1172,8 +1169,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   updateActualStatus() {
-    console.log('guardar', this.model.UpdateDate);
-    
     const updatedData = new ConsignacionesModel();
     updatedData.Id = this.model.Id;
     updatedData.Consecutive = this.model.Consecutive;
