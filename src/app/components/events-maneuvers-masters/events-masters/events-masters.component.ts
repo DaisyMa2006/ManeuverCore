@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectorRef, AfterContentChecked } from '@angular/core';
 import { MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { GridComponent, PageSettingsModel, SearchSettingsModel, ToolbarItems } from '@syncfusion/ej2-angular-grids';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
@@ -22,13 +22,14 @@ import Utils from '@utils/utils';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { EventsMastersValidityComponent } from '../events-masters-validity/events-masters-validity.component';
 import { DateComponent } from '@components/date/date.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'events-masters',
   templateUrl: './events-masters.component.html',
   styleUrls: ['./events-masters.component.scss', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"]
 })
-export class EventsMastersComponent implements OnInit {
+export class EventsMastersComponent implements OnInit, AfterContentChecked {
   @Input() statusEvent;
   
   /**Filtros de consulta */
@@ -73,14 +74,16 @@ export class EventsMastersComponent implements OnInit {
   utils: any;
   private sioAlert: any;
   @ViewChild(EventsMastersValidityComponent, { static: false }) public eventMastersValidity: EventsMastersValidityComponent;
-
+  dateMasterEvent: any;
+  consecutiveMasterEvent: any;
   constructor(private actionService: ActionService,
     private typeValuesService: TypeValuesService,
     private sioAlertService: SioAlertService,
     private auth: AuthenticationService,
     private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
-    private typeValuesControllerService: TypeValuesControllerService,) { 
+    private typeValuesControllerService: TypeValuesControllerService,
+    private route: ActivatedRoute, private changeDedectionRef: ChangeDetectorRef) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.utils = new Utils;
   }
@@ -90,9 +93,52 @@ export class EventsMastersComponent implements OnInit {
     this.getAgents();
     this.getClassificationList();
     this.getCauses();
+    const dateMasterEvent = this.route.snapshot.paramMap.get('dateMasterEvent');
+    const consecutiveMasterEvent = this.route.snapshot.paramMap.get('consecutiveMasterEvent');
+    this.dateMasterEvent = this.route.snapshot.paramMap.get('dateMasterEvent');
+    this.consecutiveMasterEvent = this.route.snapshot.paramMap.get('consecutiveMasterEvent');
+    if(dateMasterEvent && consecutiveMasterEvent){
+      this.dateStartFilter = moment(moment(new Date(dateMasterEvent))).format('MM/DD/YYYY');
+      this.dateEndFilter = moment(moment(new Date(dateMasterEvent))).format('MM/DD/YYYY');
+    }
     this.searchEventsMasters();
+    const masterEvent = this.findMasterEventByConsecutive(consecutiveMasterEvent);
+    
+    if(masterEvent.length > 0){
+      this.onchangeCheck(masterEvent);
+    }
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();
+  }
+
+  onchangeCheck(eventMaster){
+    const indexEventMaster = this.eventsMaters.findIndex(item => item.id == eventMaster.id);
+    const checkValue = !this.eventsMaters[indexEventMaster]['selected'];
+    this.eventsMaters[indexEventMaster]['selected'] = checkValue;
+    eventMaster = this.eventsMaters[indexEventMaster];
+    let masterEventsselected = this.grid.getSelectedRecords();
+    console.log("Check",checkValue)
+    if(checkValue){
+      masterEventsselected = masterEventsselected.concat([indexEventMaster]); 
+    }else{
+      masterEventsselected = masterEventsselected.filter(x=> x['id'] != eventMaster.id);
+    }
+    let selecteds = masterEventsselected.map(x=> {
+      if(typeof x !== "number"){
+        return this.eventsMaters.findIndex(item => item.id == x['id']);
+      }
+      return parseInt(x+"")
+    })
+    selecteds = JSON.parse(JSON.stringify(selecteds));
+    this.grid.selectRows(selecteds);
+    this.eventsMaters = JSON.parse(JSON.stringify(this.eventsMaters));
+  }
+
+  ngAfterContentChecked(): void {
+    this.changeDedectionRef.detectChanges();
+  }
+  findMasterEventByConsecutive(consecutive:string){
+    return this.eventsMaters.filter(x=>x.consecutive == consecutive);
   }
 
   setToolbarGrid(arg:Array<string>){
@@ -210,15 +256,15 @@ export class EventsMastersComponent implements OnInit {
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
         this.eventsMaters = this.setEnsAndSortByDate(dataEventsMasters);
+        if(this.dateMasterEvent && this.consecutiveMasterEvent){
+          this.onchangeCheck(this.eventsMaters[this.eventsMaters.findIndex(item => item.consecutive == this.consecutiveMasterEvent)]);
+          this.validateButtonsGrid();
+        }
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    setTimeout(() => {
-      this.grid.clearSelection();
-      this.validateButtonsGrid();
-    }, 500);
   }
 
   setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
@@ -366,25 +412,74 @@ export class EventsMastersComponent implements OnInit {
     }
   }
 
+  makeAlertResultValidateEvents(arraysResultForValidate, messageDefault:string){
+    let messageMasterEventRejected = "";
+    if(arraysResultForValidate['masterEventsRejected'].length > 0){
+      messageMasterEventRejected = this.makeMessageMasterEventsRejected(arraysResultForValidate)
+    }
+    return {
+      type : arraysResultForValidate['masterEventsRejected'].length == 0 ? 'success' : 'info',
+      message : arraysResultForValidate['masterEventsRejected'].length == 0 ? messageDefault : messageMasterEventRejected
+    }
+  }
+
   validateEvents() {
     let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
+    let arraysResultForValidate = this.getMasterEventsNoApplyValidate(eventsSelected);
+    eventsSelected = arraysResultForValidate['masterEventsToValidate'];
     if(eventsSelected.length > 0) {
       this.loadingScreenService.startLoading();
       this.eventsMastersService.validateEvents(eventsSelected).subscribe(() => {
         this.loadingScreenService.stopLoading();
-        this.sioAlertService.alert(this.questionNotification('success', '', 'Los eventos seleccionados en estado Creado fueron validados con éxito.', false))
-          .then(() => {
-            this.grid.clearSelection();
-            this.searchEventsMasters();
-          });
+        const dataAlert = this.makeAlertResultValidateEvents(arraysResultForValidate, 'Los eventos seleccionados en estado Creado fueron validados con éxito.');
+        this.sioAlertService.alert(this.questionNotification(dataAlert['type'], '', dataAlert['message'], false))
+        .then(() => {
+          this.grid.clearSelection();
+          this.searchEventsMasters();
+        });
       },
       (error) => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
     }else {
-      this.sioAlertService.alert(this.questionNotification('info', '', 'No se encontraron eventos en estado Creado para validar.', false));
+      const dataAlert = this.makeAlertResultValidateEvents(arraysResultForValidate, 'No se encontraron eventos en estado Creado para validar.');
+      this.sioAlertService.alert(this.questionNotification('info', '', dataAlert.message, false));
     }
+  }
+
+  makeMessageMasterEventsRejected(arraysResultForValidate){
+    const eventsForValidate = arraysResultForValidate['masterEventsToValidate'];
+    const eventsRejected = arraysResultForValidate['masterEventsRejected'];
+    const masterEventsRejected = eventsRejected.map(x=> x['consecutive']);
+    let message:string = "Se validaron con éxito ";
+    if(eventsRejected.length > 0){
+      const concatMessage : string = this.concatList(masterEventsRejected);
+      message = message + eventsForValidate.length + " de " + (eventsForValidate.length + eventsRejected.length) +
+      ", los eventos " + concatMessage + " no se validaron porque no tienen acciones asociadas";
+    }
+    return message
+  }
+
+  concatList(list : string[]){
+    let message : string = "";
+    for(let i=0; i<list.length; i++){
+      if(i==0){
+        message = message + list[i];
+      }else{
+        message = message + ((i == list.length -1) ? " y " : ", ") + list[i];
+      }
+    }
+    return message;
+  }
+
+  getMasterEventsNoApplyValidate(masterEvents:any[]){
+    const masterEventsRejected = masterEvents.filter(x=> x['masterEventsActions'].length == 0 && x['hasENS']);
+    const masterEventsToValidate = masterEvents.filter(x => !masterEventsRejected.includes(x));
+    return {
+      masterEventsToValidate : masterEventsToValidate,
+      masterEventsRejected : masterEventsRejected
+    };
   }
 
   /* istanbul ignore next */
@@ -449,7 +544,7 @@ export class EventsMastersComponent implements OnInit {
     }
 
     if (!this.utilities.isNullOrUndefined(valueToValidate)) {
-      if (valueToValidate.toString().length > columns[columnId].width) {
+      if (valueToValidate.toString()?.length > columns[columnId].width) {
         columns[columnId].width = valueToValidate.toString().length;
       }
     }

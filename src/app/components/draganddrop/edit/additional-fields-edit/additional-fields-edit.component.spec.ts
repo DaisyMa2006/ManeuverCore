@@ -299,6 +299,7 @@ describe('AdditionalFieldsEditComponent', () => {
     let action = JSON.parse(JSON.stringify(actionMock));
     component.updateDataConsignment(action)
     let indexActionList = component.actionList[3].findIndex(item => item[1].toLowerCase() == environment.type_values.associateConsignment.description.toLowerCase());
+    console.log("Prueba ds", component.actionList)
     expect(component.actionList[3][indexActionList][0][0]).toEqual(component.GroupConsignmentList);
   });
 
