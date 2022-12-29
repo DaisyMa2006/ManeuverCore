@@ -764,4 +764,9 @@ export class EventsMastersComponent implements OnInit {
       resolve({position: position, parameter: "Publication date", message: errorInFile});
     });
   }
+
+  showModalAfterValidate()
+  {
+    this.modalBulkUploadEns.showModal();
+  }
 }

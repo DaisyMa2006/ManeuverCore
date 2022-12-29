@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
 import { environment } from '@environments/environment';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 
@@ -7,8 +7,10 @@ import { DialogComponent } from '@syncfusion/ej2-angular-popups';
   templateUrl: './modal-validate-enses.component.html',
   styleUrls: ['./modal-validate-enses.component.scss']
 })
-export class ModalValidateEnsesComponent {
+export class ModalValidateEnsesComponent{
 
+  @Output() showModalUpload = new EventEmitter();
+  
   messageError: string;
   messageSuccess: string;
   dataGenerationError: Array<any> = [];
@@ -16,6 +18,7 @@ export class ModalValidateEnsesComponent {
   countEnses = 0;
 
   @ViewChild('modalValidateEns', { static: false }) public modalValidateEns: DialogComponent;
+  
   public widthModalValidateEns = '35%';
   public heightModalValidateEns = '70%';
   public animationSettingsEns = { effect: 'None' };
@@ -76,6 +79,7 @@ export class ModalValidateEnsesComponent {
 
   closeModal() {
     this.modalValidateEns.hide();
+    this.showModalUpload.emit();
   }
 
 }
