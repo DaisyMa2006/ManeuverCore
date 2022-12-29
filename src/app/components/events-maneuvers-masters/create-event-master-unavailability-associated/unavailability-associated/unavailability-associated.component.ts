@@ -9,7 +9,6 @@ import { SioNotification } from 'src/app/shared/interface/notification.interface
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { GridComponent, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
-import { NgbAccordion } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'unavailability-associated',
@@ -150,13 +149,22 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       elementName: action.elementName,
       elementId: action.elementId,
       elementTypeId: action.elementTypeId,
-      detail: this.utilities.isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin, 
+      detail: this.getDetail(action), 
       statusValue: action.statusType.value, 
       statusId: action.statusTypeId,
       actionTypeName: action.actionType.value,
       elementCompanyShortName : action.elementCompanyShortName,
       occurrenceTime : action.occurrenceTime
     };
+  }
+
+  getDetail(action): string{
+    if(this.utilities.isNullOrUndefined (action.causeOrigin)){
+      return this.utilities.isNullOrUndefined(action.causeOperational) ? '' : action.causeOperational.description ;
+    }
+    else{
+      return action.causeOrigin;
+    }     
   }
 
   valueChangeStartDate(event) {

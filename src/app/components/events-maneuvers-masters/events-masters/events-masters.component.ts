@@ -265,10 +265,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    setTimeout(() => {
-      this.grid.clearSelection();
-      this.validateButtonsGrid();
-    }, 500);
   }
 
   setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
