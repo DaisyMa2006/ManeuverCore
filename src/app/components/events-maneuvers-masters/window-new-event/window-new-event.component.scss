@@ -87,6 +87,15 @@
     max-width: 14.2% !important;
 }
 
+.col-1-special{
+    flex: 0 0 3%;
+    max-width: 3%;
+}
+.col-md-2-special{
+    flex: 0 0 9.333333%;
+    max-width: 9.333333%;
+}
+
 @media screen and (max-width: 1600px) { 
     .margin-full{
         margin-left: 3rem !important;

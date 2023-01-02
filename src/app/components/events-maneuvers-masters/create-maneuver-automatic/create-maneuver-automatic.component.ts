@@ -345,8 +345,12 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       action.instructionTimeChecked = !this.utilities.isNullOrUndefined(action.instructionTime);
       action.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(action.occurrenceTime);
       action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(action.confirmationTime);
-      action.statusTypeId = !this.utilities.isNullOrUndefined(action.confirmationTime) ? environment.type_values.statusEjecutadaAction : 
-        !this.utilities.isNullOrUndefined(action.instructionTime) || !this.utilities.isNullOrUndefined(action.occurrenceTime) ? environment.type_values.statusEnEjecucionAction : environment.type_values.statusApprovedAction;
+      action.statusTypeId = environment.type_values.statusApprovedAction;
+      if(!this.utilities.isNullOrUndefined(action.confirmationTime)){
+        action.statusTypeId = environment.type_values.statusEjecutadaAction;
+      }else if(!this.utilities.isNullOrUndefined(action.instructionTime) || !this.utilities.isNullOrUndefined(action.occurrenceTime)){
+        action.statusTypeId = environment.type_values.statusEnEjecucionAction
+      }      
       action.verificationNote = action.causeOperationalId == this.eventCause ? action.description : null;
       action.description = null;
     });
@@ -368,27 +372,47 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     let dateMajor = '';
     actions.forEach((itemAction,i) => {
       if(i == 0) {
-        dateMajor = !this.utilities.isNullOrUndefined(itemAction.confirmationTime) ? itemAction.confirmationTime : 
-          !this.utilities.isNullOrUndefined(itemAction.occurrenceTime) ? itemAction.occurrenceTime : 
-          !this.utilities.isNullOrUndefined(itemAction.instructionTime) ? itemAction.instructionTime : itemAction.scheduledStartDate;
+        dateMajor = this.getDateMajor(itemAction);
       }else {
-        dateMajor = moment(dateMajor).isBefore(itemAction.confirmationTime) ? itemAction.confirmationTime :
-          moment(dateMajor).isBefore(itemAction.occurrenceTime) ? itemAction.occurrenceTime :
-          moment(dateMajor).isBefore(itemAction.instructionTime) ? itemAction.instructionTime :
-          moment(dateMajor).isBefore(itemAction.scheduledStartDate) ? itemAction.scheduledStartDate : dateMajor;
+        dateMajor = this.getDateMajorIsBefore(itemAction, dateMajor);
       }
     });
     return moment(dateMajor).format("MM/DD/YYYY HH:mm");
   }
 
+  getDateMajor(itemAction){
+    let dateMajor = itemAction.scheduledStartDate;
+    if(!this.utilities.isNullOrUndefined(itemAction.confirmationTime)){
+      dateMajor = itemAction.confirmationTime;
+    }else if(!this.utilities.isNullOrUndefined(itemAction.occurrenceTime)){
+      dateMajor = itemAction.occurrenceTime
+    }else if(!this.utilities.isNullOrUndefined(itemAction.instructionTime)){
+      dateMajor = itemAction.instructionTime;
+    }
+    return dateMajor;
+  }
+
+  getDateMajorIsBefore(itemAction, dateMajor){
+    if(moment(dateMajor).isBefore(itemAction.confirmationTime)){
+      dateMajor = itemAction.confirmationTime;
+    }else if(moment(dateMajor).isBefore(itemAction.occurrenceTime)){
+      dateMajor = itemAction.occurrenceTime;
+    }else if(moment(dateMajor).isBefore(itemAction.instructionTime)){
+      dateMajor = itemAction.instructionTime;
+    }else{
+      dateMajor = moment(dateMajor).isBefore(itemAction.scheduledStartDate) ? itemAction.scheduledStartDate : dateMajor;
+    }
+    return dateMajor;          
+  }
+
   setStatusFlow(actions) {
     let status = environment.approved;
     let contActions = 0;
-    for(let i = 0; i < actions.length; i++) {
-      if(!this.utilities.isNullOrUndefined(actions[i].confirmationTime)) {
+    for (let action of actions) {
+      if(!this.utilities.isNullOrUndefined(action.confirmationTime)) {
         contActions++
         status = environment.inaction;
-      }else if(!this.utilities.isNullOrUndefined(actions[i].instructionTime) || !this.utilities.isNullOrUndefined(actions[i].occurrenceTime)) {
+      }else if(!this.utilities.isNullOrUndefined(action.instructionTime) || !this.utilities.isNullOrUndefined(action.occurrenceTime)) {
         status = environment.inaction;
         break;
       }

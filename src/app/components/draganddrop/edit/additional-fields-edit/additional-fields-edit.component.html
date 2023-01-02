@@ -55,9 +55,9 @@
             <ejs-numerictextbox #numericTextBox
                 id="{{item[0].label | ReplaceCharacteres: '[%]':'' | ReplaceCharacteres: '[MW]':'' | replace :' ':'' |  removeAccent}}{{action.position}}"
                 [showSpinButton]='false' validateDecimalOnType='true' value='{{item[1]}}'
-                [decimals]='numberFieldProperties.decimals' strictMode="numberFieldProperties.strictMode"
-                [max]="numberFieldProperties.max" [min]="numberFieldProperties.min"
-                [format]="numberFieldProperties.format"
+                decimals="{{item[0].numberFieldProperties.decimals}}" strictMode="{{item[0].numberFieldProperties.strictMode}}"
+                max="{{item[0].numberFieldProperties.max}}" min="{{item[0].numberFieldProperties.min}}"
+                format="{{item[0].numberFieldProperties.format}}"
                 (blur)='valueChangeNumber($event, item[0])'></ejs-numerictextbox>
         </div>
     </div>

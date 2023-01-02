@@ -8,7 +8,6 @@ import Utils from '../../../../utils/utils';
 //Services
 import { TypeValuesService } from '../../../../api/services/sio/type-values.service';
 import { ElementsService } from '../../../../api/services/sio/elements.service';
-import { isNullOrUndefined } from '@syncfusion/ej2-base';
 import convertString from '../../../../utils/utilities';
 import { ComboboxComponent } from 'src/app/components/combobox/combobox.component';
 import { NumericTextBox } from '@syncfusion/ej2-inputs';
@@ -21,6 +20,7 @@ import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import { Subscription } from 'rxjs';
 import { ActionService } from '@services/sio/action.service';
 import * as moment from 'moment';
+import { isNullOrUndefined } from '@syncfusion/ej2-base';
 
 declare var require: any
 var $ = require('jquery');
@@ -225,12 +225,13 @@ export class AdditionalFieldsEditComponent implements OnInit {
   setNumberField(action) {
     let ValueNewAvailability = 0;
     this.number.forEach(itemNumber => {
-      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
+      this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
+      itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
       if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
         ValueNewAvailability = this.action.newAvailability;
-        this.numberFieldProperties.max = ValueNewAvailability;
-        this.numberFields.push([itemNumber, ValueNewAvailability]);debugger;
+        this.getMaxAvailability();
+        this.numberFields.push([itemNumber, ValueNewAvailability]);
         this.setValueNumber(ValueNewAvailability, itemNumber.label);
       }else{
         ValueNewAvailability = action[value];
@@ -241,6 +242,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.disabledNewAvailability(this.action.disableAvailabilityField);
       }, 1000);
     });
+  }
+
+  getMaxAvailability(){
+    let maxAvailability = this.action.actionTypeId == environment.cambioDisponibilidad ? 99 : 100;
+    if(this.action.newAvailability > 100){
+      maxAvailability = this.action.newAvailability;
+    }
+    this.numberFieldProperties.max = maxAvailability;
   }
 
   setValueText(data, label) {
@@ -268,7 +277,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.textFields.forEach(item => {      
       let value = this.convertString.lowerCaseFirstLetter(item.fieldName);
       if (item.label != environment.type_values.numeroRadicado.description) {
-        textValue = item.label != environment.type_values.cneZone.description ? action[value] : !action[value] ? 'No' : 'Si';
+        if(item.label != environment.type_values.cneZone.description)
+          textValue =  action[value];
+        else
+          textValue = !action[value] ? 'No' : 'Si';
+
         this.textFieldsList.push([item, textValue]);
       }
     });
@@ -291,7 +304,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           let fieldNameAction = this.convertString.lowerCaseFirstLetter(itemList.fieldName)
           let ValueList = action[fieldNameAction];
           this.searchAndSetEquiposCausantes(ValueList)
-          let elementEquipoCausante = this.action.equiposCausantes.filter(item => item.id == ValueList)[0];
+          let elementEquipoCausante = this.action.equiposCausantes?.filter(item => item.id == ValueList)[0];
           let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
           this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
           this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
@@ -639,7 +652,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
         defaultValueNewAvailability = 0;
       }
       
-      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
+      this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
+      itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
       const validatePush = this.validatePushNumberField(itemNumber.label);
       if(validatePush){
         this.numberFields.push([itemNumber, defaultValueNewAvailability]);
@@ -682,10 +696,13 @@ export class AdditionalFieldsEditComponent implements OnInit {
               this.equiposCausantesForModal.forEach(elementField => {
                 if (isNullOrUndefined(listElementCausingFilter.find(itemListElement => itemListElement.id == elementField.id))) {
                   let itemEmpty = listElementCausingFilter.findIndex(itemListEmpty => itemListEmpty == '');
-                  itemEmpty != -1 ? listElementCausingFilter[itemEmpty] = elementField : listElementCausingFilter.push(elementField);
+                  if(itemEmpty != -1)
+                   listElementCausingFilter[itemEmpty] = elementField;
+                  else
+                   listElementCausingFilter.push(elementField);
                 }
               });
-              this.actionList[3][index][0][0] = listElementCausingFilter.length > 0 ? listElementCausingFilter[0] == '' ? [] : listElementCausingFilter : [];
+              this.actionList[3][index][0][0] = this.getListElementCausing(listElementCausingFilter);
               let unavailableActionId = this.actionList[3][index][0][0].find(itemList => itemList.idAction == this.action.unavailableActionId);
               this.action.unavailableActionId = isNullOrUndefined(unavailableActionId) ? null : unavailableActionId.idAction;
               this.action.elementCausingId = isNullOrUndefined(this.action.unavailableActionId) ? null : this.action.elementCausingId;
@@ -700,6 +717,13 @@ export class AdditionalFieldsEditComponent implements OnInit {
         }
       }
     }
+  }
+
+  getListElementCausing(listElementCausingFilter) {
+    if (listElementCausingFilter.length > 0) {
+      return listElementCausingFilter[0] == '' ? [] : listElementCausingFilter;
+    }
+    return [];
   }
 
   async clearValue(position, id, value?) {
@@ -843,7 +867,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
                       let indexEquiposCausantes = this.actionList[3].findIndex(list => list[1] == environment.type_values.equipoCausante.label)
                       this.actionList[3][indexEquiposCausantes][0][1] = event.itemData.description;
                       let indexField = this.actionList[3].findIndex(itemField => itemField[1] == environment.subSystemField);
-                      indexField != -1 ? this.actionList[3][indexField] = subSystemField : this.actionList[3].push(subSystemField);
+                      if(indexField != -1)
+                        this.actionList[3][indexField] = subSystemField;
+                      else
+                        this.actionList[3].push(subSystemField);
+
                       this.actionList[3] = JSON.parse(JSON.stringify(this.actionList[3]));
                       this.copyActionList = JSON.parse(JSON.stringify(this.actionList));
                       this.compareValuesToReplace(this.originalActionList);
@@ -899,7 +927,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
     res = environment.type_values.aditional_Fields_DefaultValue.filter(item => item.description == description)[0];
     if (isNullOrUndefined(res)) { return null; }
     if (!isNullOrUndefined(res.defaultValue)) { return res.defaultValue; }
-    return this.typePanel == "event" ? res.defaultValueEvent : (this.typePanel == "maneuvers" ? res.defaultValueManeuver : res.defaultValueTypical);
+    return this.getReturnDefaultValue(res);
+  }
+
+  getReturnDefaultValue(res) {
+    if (this.typePanel == "event") {
+      return res.defaultValueEvent;
+    }
+    return this.typePanel == "maneuvers" ? res.defaultValueManeuver : res.defaultValueTypical;
   }
 
 
@@ -910,7 +945,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
 
     let disabledOriginInput;
-    let disabledNewAvailability;
     this.listFields = []
     this.numberFields = []
     this.dateFields = [];
@@ -921,12 +955,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
       this.copyActionList = this.additionalFieldsUtils.hideEsp(this.copyActionList);
       if (this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id) {
-        disabledOriginInput = true
-        disabledNewAvailability = false;
+        disabledOriginInput = true;
       }
       if (this.action.actionTypeId == environment.type_values.indisponible.id) {
-        disabledOriginInput = true
-        disabledNewAvailability = true;
+        disabledOriginInput = true;
       }
     }
     else if (cause == environment.event) {
@@ -935,8 +967,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.copyActionList = this.additionalFieldsUtils.hideEsp(this.copyActionList);
 
       if (this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id) {
-        disabledOriginInput = true
-        disabledNewAvailability = false;
+        disabledOriginInput = true;
         if ((this.action.causeOrigin == environment.type_values.riesgoVidaHumana.description) || (this.action.causeOrigin == environment.type_values.catastrofeNatural.description) || (this.action.causeOrigin == environment.type_values.ActoTerrorismo.description)) {
           this.copyActionList = this.additionalFieldsUtils.showDocumentFiled(this.copyActionList, this.originalActionList);
         }
@@ -945,7 +976,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
         }
       }
       if (this.action.actionTypeId == environment.type_values.indisponible.id) {
-        disabledNewAvailability = true;
         if ((this.action.causeOrigin == environment.type_values.riesgoVidaHumana.description) || (this.action.causeOrigin == environment.type_values.catastrofeNatural.description) || (this.action.causeOrigin == environment.type_values.ActoTerrorismo.description)) {
           this.copyActionList = this.additionalFieldsUtils.showDocumentFiled(this.copyActionList, this.originalActionList);
         }
@@ -965,7 +995,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
     setTimeout(() => {
       this.validateEmptyFields(this.actionList, null);
       this.disabledOriginField(disabledOriginInput)
-      //this.disabledNewAvailability(disabledNewAvailability)
     }, 1000);
     this.actionList = this.copyActionList;
   }
@@ -1273,18 +1302,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   getAvailabilityByActionType(){
-    let disabledAvailability = false;
     this.disabledAvailabilityField = false;
     switch (this.action.actionTypeId) {
       case environment.indisponible:
         this.availabalityValue = 0;
-        disabledAvailability = true;
         this.disabledAvailabilityField = true;
         break;
       case environment.type_values.disponible:
         this.availabalityValue = 100;
         this.numberFieldProperties.max = 100;
-        disabledAvailability = true;
         this.disabledAvailabilityField = true;
         break;
       case environment.cambioDisponibilidad:
@@ -1293,11 +1319,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.numberFieldProperties.min = 1;
         break;
       case environment.finalizaCambioDisponibilidad:
-        this.getAvailableByActionsHistory().then(()=>{});
+        this.getAvailableByActionsHistory();
         break;
     }
     this.action.disableAvailabilityField = this.disabledAvailabilityField;
-    //this.setValueAvailability();
   }
 
   getAvailableByActionsHistory(){
@@ -1323,29 +1348,28 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   searchAvailability(){
     let timeSearch = this.action.occurrenceTime ? this.action.occurrenceTime : this.action.scheduledStartDate; 
-    let actionsByElement = this.actionsHistory.filter(x=> moment(x.scheduledStartDate).isSameOrBefore(moment(timeSearch, "DD/MM/YYYY HH:mm")) &&  x.elementId == this.action.elementId && x.actionTypeId == environment.cambioDisponibilidad);  
+    let actionsByElement = this.actionsHistory.filter(x=> moment(x.scheduledStartDate).isSameOrBefore(moment(timeSearch)) &&  x.elementId == this.action.elementId && x.actionTypeId == environment.cambioDisponibilidad);
     actionsByElement.sort((a, b) => (a.scheduledStartDate > b.scheduledStartDate ? -1 : 1));
-    let disabledAvailability = false;
     if(actionsByElement.length > 0){
       this.availabalityValue = actionsByElement[0].newAvailability;
       this.numberFieldProperties.max = this.availabalityValue;
-      disabledAvailability = true;  
       this.disabledAvailabilityField = true;
     }else{
       this.availabalityValue = 100;
     this.numberFieldProperties.max = 100;
     this.numberFieldProperties.min = 0;
     this.setIsGenerator();
-      disabledAvailability = this.isGeneratorElement ? false : true; 
       this.disabledAvailabilityField = this.isGeneratorElement ? false : true; 
     }
     this.action.disableAvailabilityField = this.disabledAvailabilityField;
     this.setValueAvailability();
+    setTimeout(() => {
+      this.disabledNewAvailability(this.action.disableAvailabilityField)
+    }, 1000);
   }
 
   setValueAvailability(value : any = null){
     if(this.actionList && this.actionList.length > 0){
-      console.log("Lista",JSON.stringify(this.actionList))
       const index = this.actionList[1].findIndex(x=>x[0].fieldName == "NewAvailability");
       if(index != -1){
         this.actionList[1][index][1] = value == null ? this.availabalityValue : value;

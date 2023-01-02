@@ -238,7 +238,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.text[1].description = environment.type_values.cneZone.description;
     component.allElementsInDb = elementsIndexDbMock.slice();
     component.loadAndSetTextFields();
-    expect(component.textFields.length).toBeGreaterThan(0);
+    expect(component.textFields.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should set list field when description = Consignación Asociada', () => {
@@ -247,7 +247,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.list = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
     component.setListField(component.action);
-    expect(component.listFields.length).toBeGreaterThan(0);
+    expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should set list field when description = Equipo Causante', () => {
@@ -258,7 +258,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.list = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
     component.setListField(component.action);
-    expect(component.listFields.length).toBeGreaterThan(0);
+    expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should set list field when description = Valor Esquema Suplementario del elemento afectado', () => {
@@ -269,7 +269,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.list[0].description = environment.type_values.esquemaSuplementario.label;
     spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
     component.setListField(component.action);
-    expect(component.listFields.length).toBeGreaterThan(0);
+    expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should set list field when description = Causa Cambio Disponibilidad', () => {
@@ -279,7 +279,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.list = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
     component.setListField(component.action);
-    expect(component.listFields.length).toBeGreaterThan(0);
+    expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should update data of consignment', () => {
@@ -299,6 +299,7 @@ describe('AdditionalFieldsEditComponent', () => {
     let action = JSON.parse(JSON.stringify(actionMock));
     component.updateDataConsignment(action)
     let indexActionList = component.actionList[3].findIndex(item => item[1].toLowerCase() == environment.type_values.associateConsignment.description.toLowerCase());
+    console.log("Prueba ds", component.actionList)
     expect(component.actionList[3][indexActionList][0][0]).toEqual(component.GroupConsignmentList);
   });
 

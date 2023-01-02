@@ -39,13 +39,13 @@
                                 maxlength='200' (input)='descriptionHandler($event)' [value]='event.description'>
                             </ejs-textbox>
                         </div>
-                        <div class="col-1">
+                        <div class="col-1-special">
                             <span class="label"><strong>DNA</strong></span><br>
-                            <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.##'
-                             min="0" max="99999" step="1.00" [value]="event.dna" (change)="onChangeValueDNA($event)">
-                          </ejs-numerictextbox>
+                            <span (click)="onChangeValueDNA()"
+                            [ngClass]="event.hasDNA ? 'color-purple':'color-gray'" class="ponter sio-icon ico-ig-mayor-umbral sio-icon-auth">
+                            </span>
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-md-2-special">
                             <span class="label"><strong>Buscar Elementos</strong></span><br>
                             <ejs-textbox #textbox class="mt-0 mr-0" placeholder="Buscar Elementos" [enabled]='true'
                                 (blur)="inputChangeEvent($event)">
@@ -59,10 +59,10 @@
                                 </span>
                             </ejs-tooltip>
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-md-4">
                             <span class="label"><strong>Elemento </strong></span><br>
                             <ejs-multiselect id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent' [allowFiltering]="true"
-                                [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'
+                                [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'  [popupWidth]='popupWidth'
                                 [mode]='"CheckBox"' [showDropDownIcon]='true' [enableSelectionOrder]="true" showSelectAll='true'
                                 [filterBarPlaceholder]='"Busqueda de elementos"'
                                 (change)="onChangeSelectElementEvent($event)">
@@ -169,7 +169,7 @@
                                             <div class="col-md-3 mr-1">
                                               <span class="label"><strong>Elemento *</strong></span><br>
                                               <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
-                                              [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId">
+                                              [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId" [valuePopupWidth]="'590px'">
                                               </dropdownlist>
                                               <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                             </div>
@@ -465,7 +465,7 @@
                                                   <div class="col-md-3 mr-1">
                                                     <span class="label"><strong>Elemento *</strong></span><br>
                                                     <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
-                                                    [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId">
+                                                    [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId" [valuePopupWidth]="'590px'">
                                                     </dropdownlist>
                                                     <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                                   </div>

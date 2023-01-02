@@ -3,16 +3,13 @@ import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
-import { ActionsModel } from '@models/Actions.model';
 import { ActionService } from '@services/sio/action.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { actionsToAvailable } from '@utils/mocks/actionsMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
-import { data } from 'jquery';
-import * as moment from 'moment';
-import { of } from 'rxjs';
+
 
 import { UnavailabilityAssociatedComponent } from './unavailability-associated.component';
 
@@ -56,31 +53,27 @@ describe('UnavailabilityAssociatedComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  // it('should test show modal method', () => {
-  //   component.clearFields = () => {}
-  //   component.setAllCneElements = () => {}
-  //   component.calculateFilters = () => {
-  //     const dataSearch = {
-  //       'dateFrom': moment(new Date).format('MM/DD/YYYY HH:mm'),
-  //       'dateTo': moment(new Date).format('MM/DD/YYYY HH:mm'),
-  //       'statusIds': [          
-  //       ],
-  //       'actionTypeIds': [              
-  //       ],
-  //       'limitTo': 10000
-  //     };
-  //     return dataSearch;
-  //   }
-  //   component.getActionsByDates = () => {}
-  //   spyOn(component, 'clearFields');
-  //   spyOn(component, 'setAllCneElements');
-  //   spyOn(component, 'calculateFilters');
-  //   spyOn(component, 'getActionsByDates');
-  //   const childComponent = jasmine.createSpyObj('modalAddUnavailability', ['show']);
-  //   component.modalAddUnavailability = childComponent;
-  //   component.showModal(new Date, new Date, '');
-  //   expect(component.modalAddUnavailability.show).toHaveBeenCalled();
-  // });
+  it('should test show modal method', () => {
+    component.dateRealStart = jasmine.createSpyObj('dateRealStart', ['setValue']);
+    component.dateRealEnd = jasmine.createSpyObj('dateRealEnd', ['setValue']);
+    component.clearFields = () => {}
+    component.setAllCneElements = () => {}   
+    component.getActionsByDates = () => {}
+    spyOn(component, 'clearFields');
+    spyOn(component, 'setAllCneElements');   
+    spyOn(component, 'getActionsByDates');
+    const childComponent = jasmine.createSpyObj('modalAddUnavailability', ['show']);
+    component.modalAddUnavailability = childComponent;
+    component.showModal(new Date, new Date, '');
+    expect(component.modalAddUnavailability.show).toHaveBeenCalled();
+  });
+
+  
+  it('should test getDetail Method', () => {
+    let action = {causeOrigin:"Descripcion de prueba"};
+    let result = component.getDetail(action);
+    expect(result).toEqual('Descripcion de prueba');
+  });  
 
   it('should test calculate filters Method', () => {
     component.startSearchDate = new Date;

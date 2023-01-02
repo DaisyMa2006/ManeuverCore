@@ -82,13 +82,28 @@ export class TimeAutomaticComponent {
           this.getActionsAssociated(this.actionIndexSelected);
           this.getArrayActionsReverse();
 
-          this.TypeTimeAssociated = this.data[this.indexActions].typeTimeAssociatedId.toLocaleLowerCase() === this.instructionTime.toLocaleLowerCase() ? 1 :
-            this.data[this.indexActions].typeTimeAssociatedId.toLocaleLowerCase() === this.occurrenceTime.toLocaleLowerCase() ? 2 :
-              this.data[this.indexActions].typeTimeAssociatedId.toLocaleLowerCase() === this.confirmationTime.toLocaleLowerCase() ? 3 : null;
+          if (this.data[this.indexActions].typeTimeAssociatedId.toLocaleLowerCase() === this.instructionTime.toLocaleLowerCase()) {
+            this.TypeTimeAssociated = 1;
+          } else if (this.data[this.indexActions].typeTimeAssociatedId.toLocaleLowerCase() === this.occurrenceTime.toLocaleLowerCase()) {
+            this.TypeTimeAssociated = 2;
+          } else if (this.data[this.indexActions].typeTimeAssociatedId.toLocaleLowerCase() === this.confirmationTime.toLocaleLowerCase()) {
+            this.TypeTimeAssociated = 3;
+          } else {
+            this.TypeTimeAssociated = null;
+          }
+
           this.getTypeTimeAssociated(this.TypeTimeAssociated);
-          this.ParentTypeTimeAssociated = this.data[this.indexActions].parentTypeTimeAssociatedId.toLocaleLowerCase() === this.instructionTime.toLocaleLowerCase() ? 1 :
-            this.data[this.indexActions].parentTypeTimeAssociatedId.toLocaleLowerCase() === this.occurrenceTime.toLocaleLowerCase() ? 2 :
-              this.data[this.indexActions].parentTypeTimeAssociatedId.toLocaleLowerCase() === this.confirmationTime.toLocaleLowerCase() ? 3 : null;
+
+          if (this.data[this.indexActions].parentTypeTimeAssociatedId.toLocaleLowerCase() === this.instructionTime.toLocaleLowerCase()) {
+            this.ParentTypeTimeAssociated = 1;
+          } else if (this.data[this.indexActions].parentTypeTimeAssociatedId.toLocaleLowerCase() === this.occurrenceTime.toLocaleLowerCase()) {
+            this.ParentTypeTimeAssociated = 2;
+          } else if (this.data[this.indexActions].parentTypeTimeAssociatedId.toLocaleLowerCase() === this.confirmationTime.toLocaleLowerCase()) {
+            this.ParentTypeTimeAssociated = 3;
+          } else {
+            this.ParentTypeTimeAssociated = null;
+          }
+
           this.dataMessageActions.visibility = false;
         }
         else if (!this.action || this.action.index != this.indexActions) {
@@ -186,18 +201,30 @@ export class TimeAutomaticComponent {
 
   saveTimesActions(action) {
     try {
-      if (this.arrayActionsReverse.length > 0) {
-        this.actionsModel.typeTimeAssociatedId = this.TypeTimeAssociated === 1 ? this.instructionTime :
-          this.TypeTimeAssociated === 2 ? this.occurrenceTime :
-            this.TypeTimeAssociated === 3 ? this.confirmationTime : null;
+      if (this.arrayActionsReverse.length > 0) {          
+        if (this.TypeTimeAssociated === 1) {
+          this.actionsModel.typeTimeAssociatedId = this.instructionTime;
+        } else if (this.TypeTimeAssociated === 2) {
+          this.actionsModel.typeTimeAssociatedId = this.occurrenceTime;
+        } else if (this.TypeTimeAssociated === 3) {
+          this.actionsModel.typeTimeAssociatedId = this.confirmationTime;
+        } else {
+          this.actionsModel.typeTimeAssociatedId = null;
+        }
 
         this.actionsModel.parentTimeActionId = this.actionIndexSelected !== null ? this.actionIndexSelected.id : null;
 
         this.actionsModel.order = this.indexActions;
 
-        this.actionsModel.parentTypeTimeAssociatedId = this.ParentTypeTimeAssociated === 1 ? this.instructionTime :
-          this.ParentTypeTimeAssociated === 2 ? this.occurrenceTime :
-            this.ParentTypeTimeAssociated === 3 ? this.confirmationTime : null;
+        if (this.ParentTypeTimeAssociated === 1) {
+          this.actionsModel.parentTypeTimeAssociatedId = this.instructionTime;
+        } else if (this.ParentTypeTimeAssociated === 2) {
+          this.actionsModel.parentTypeTimeAssociatedId = this.occurrenceTime;
+        } else if (this.ParentTypeTimeAssociated === 3) {
+          this.actionsModel.parentTypeTimeAssociatedId = this.confirmationTime;
+        } else {
+          this.actionsModel.parentTypeTimeAssociatedId = null;
+        }
 
         this.actionsModel.id = action.id;
 

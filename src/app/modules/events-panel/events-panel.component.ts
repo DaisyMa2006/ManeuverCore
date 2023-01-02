@@ -1,27 +1,41 @@
-import { Component, OnInit } from '@angular/core';
+import { EventsMastersComponent } from './../../components/events-maneuvers-masters/events-masters/events-masters.component';
+import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { environment } from 'src/environments/environment';
 import Utilities from 'src/app/utils/utilities';
+import { TabComponent } from '@syncfusion/ej2-angular-navigations';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'events-panel',
   templateUrl: './events-panel.component.html',
   styleUrls: ['./events-panel.component.scss']
 })
-export class EventsPanelComponent implements OnInit {
+export class EventsPanelComponent implements OnInit, AfterViewInit {
   statusEventMasters: Array<any> = [];
   statusEventManeuvers: Array<any> = [];
   utilities = new Utilities();
+  @ViewChild('actionCause') public tabs: TabComponent;
+  @ViewChild(EventsMastersComponent) masterEvents: EventsMastersComponent;
+  isMasterEvent = false;
   private sioAlert: any
   constructor(private typeValuesService: TypeValuesService,
-    private sioAlertService: SioAlertService,) { 
+    private sioAlertService: SioAlertService, private route: ActivatedRoute) { 
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
   ngOnInit() {
     this.getStatusEvent();
+  }
+
+  ngAfterViewInit() {
+    const dateMasterEvent = this.route.snapshot.paramMap.get('dateMasterEvent');
+    const consecutiveMasterEvent = this.route.snapshot.paramMap.get('consecutiveMasterEvent');
+    if (dateMasterEvent && consecutiveMasterEvent) {
+      this.tabs.selectedItem = 1;
+    }
   }
 
   getStatusEvent() {
