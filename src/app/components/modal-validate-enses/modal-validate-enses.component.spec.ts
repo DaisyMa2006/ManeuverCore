@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { environment } from '@environments/environment';
-//import { errorInFile, errorInFileEmpty, oneErrorInFile } from '@utils/mocks/generationsInFileMock';
+import { errorInFile, OneErrorInTheFile } from '@utils/mocks/eventsMastersInFileMock';
 import { ModalValidateEnsesComponent } from './modal-validate-enses.component';
 
 
@@ -25,11 +24,10 @@ describe('ModalValidateEnsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  /*it('should show the modal', () => {
+  it('should show the modal', () => {
     component.modalValidateEns = jasmine.createSpyObj('modalValidateEns', ['show']);
-    component.showModal(errorInFile,0);
-    component.showModal(errorInFileEmpty,0);
-    component.showModal(oneErrorInFile,0);
+    component.showModal(errorInFile,1);
+    component.showModal(OneErrorInTheFile,0);
     expect(component.modalValidateEns.show).toHaveBeenCalled();
   });
 
@@ -37,5 +35,6 @@ describe('ModalValidateEnsComponent', () => {
     component.modalValidateEns = jasmine.createSpyObj('modalValidateEns', ['hide']);
     component.closeModal();
     expect(component.modalValidateEns.hide).toHaveBeenCalled();
-  });*/
+  });
+  
 });

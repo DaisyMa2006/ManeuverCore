@@ -1,21 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { fileData } from '@mocks/elementsInFileMock';
+import { masterEventsInFile } from '@utils/mocks/eventsMastersInFileMock';
+import { ModalBulkUploadEnsComponent } from './modal-bulk-upload-ens.component';
 
-import { ModalBulkUploadElementsComponent } from './modal-bulk-upload-elements.component';
 
-describe('ModalBulkUploadElementsComponent', () => {
-  let component: ModalBulkUploadElementsComponent;
-  let fixture: ComponentFixture<ModalBulkUploadElementsComponent>;
+describe('ModalBulkUploadEnsComponent', () => {
+  let component: ModalBulkUploadEnsComponent;
+  let fixture: ComponentFixture<ModalBulkUploadEnsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ModalBulkUploadElementsComponent ]
+      declarations: [ ModalBulkUploadEnsComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ModalBulkUploadElementsComponent);
+    fixture = TestBed.createComponent(ModalBulkUploadEnsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -26,9 +26,9 @@ describe('ModalBulkUploadElementsComponent', () => {
 
   it('should show modal', () => {
     component.file = jasmine.createSpyObj('file', ['nativeElement']);
-    component.modalbulkUploadElements = jasmine.createSpyObj('modalbulkUpdloadElements', ['show']);
+    component.modalbulkUploadEns = jasmine.createSpyObj('modalBulkUploadEnsComponent', ['show']);
     component.showModal();
-    expect(component.modalbulkUploadElements.show).toHaveBeenCalled();
+    expect(component.modalbulkUploadEns.show).toHaveBeenCalled();
   });
 
   it('should unSelect File', () => {
@@ -38,15 +38,15 @@ describe('ModalBulkUploadElementsComponent', () => {
   });
 
   it('should decodify file', () => {
-    component.dataFile = JSON.parse(JSON.stringify(fileData));
-    spyOn(component.elementsFile, 'emit');
+    component.dataFile = JSON.parse(JSON.stringify(masterEventsInFile));
+    spyOn(component.ensFile, 'emit');
     component.decodifyFile();
-    expect(component.elementsFile.emit).toHaveBeenCalled();
+    expect(component.ensFile.emit).toHaveBeenCalled();
   });
 
   it('should hide modal', () => {
-    component.modalbulkUploadElements = jasmine.createSpyObj('modalbulkUploadElements', ['hide']);
+    component.modalbulkUploadEns = jasmine.createSpyObj('modalbulkUploadEns', ['hide']);
     component.closeModal();
-    expect(component.modalbulkUploadElements.hide).toHaveBeenCalled();
+    expect(component.modalbulkUploadEns.hide).toHaveBeenCalled();
   });
 });
