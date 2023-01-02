@@ -21,7 +21,6 @@ import * as XLSX from 'xlsx';
 import Utils from '@utils/utils';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { EventsMastersValidityComponent } from '../events-masters-validity/events-masters-validity.component';
-<<<<<<< HEAD
 import { ModalBulkUploadEnsComponent } from '@components/modal-bulk-upload-ens/modal-bulk-upload-ens.component';
 import { MarketService } from '@services/sio/market.service';
 import { ErrorEnsFileModel } from '@models/error-ens-file.model';
@@ -29,10 +28,8 @@ import { MasterEventsEnergyNotSupplied } from '@models/event-master-EnergyNotSup
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
 import { Guid } from 'guid-typescript';
 import { ModalValidateEnsesComponent } from '@components/modal-validate-enses/modal-validate-enses.component';
-=======
 import { DateComponent } from '@components/date/date.component';
 import { ActivatedRoute } from '@angular/router';
->>>>>>> develop
 
 @Component({
   selector: 'events-masters',
@@ -103,11 +100,8 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
     private typeValuesControllerService: TypeValuesControllerService,
-<<<<<<< HEAD
-    private marketService: MarketService) { 
-=======
+    private marketService: MarketService,
     private route: ActivatedRoute, private changeDedectionRef: ChangeDetectorRef) { 
->>>>>>> develop
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.utils = new Utils;
   }
@@ -126,16 +120,13 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       this.dateEndFilter = moment(moment(new Date(dateMasterEvent))).format('MM/DD/YYYY');
     }
     this.searchEventsMasters();
-<<<<<<< HEAD
     this.getMarketList();
     this.getTypeEnsList();
-=======
     const masterEvent = this.findMasterEventByConsecutive(consecutiveMasterEvent);
     
     if(masterEvent.length > 0){
       this.onchangeCheck(masterEvent);
     }
->>>>>>> develop
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();
   }
@@ -298,7 +289,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-<<<<<<< HEAD
     setTimeout(() => {
       this.grid.clearSelection();
       this.validateButtonsGrid();
@@ -317,8 +307,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       this.grid.clearSelection();
       this.validateButtonsGrid();
     }, 500);
-=======
->>>>>>> develop
   }
 
   setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {

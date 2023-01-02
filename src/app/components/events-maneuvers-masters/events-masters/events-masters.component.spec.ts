@@ -363,7 +363,6 @@ describe('EventsMastersComponent', () => {
   it('Should get data to export', () => {
     component.getDataToExcelExport(eventMasters.slice())
     expect(component).toBeTruthy();
-<<<<<<< HEAD
   });
 
   it('should load the events masters file', () => {
@@ -402,8 +401,6 @@ describe('EventsMastersComponent', () => {
     component.showModalAfterValidate();
     expect(component.modalBulkUploadEns.showModal).toHaveBeenCalled();
   });
-=======
-  })
 
   it('Should get concatList', () => {
     const result = component.concatList(["prueba1","prueba2", "prueba3"]);
@@ -648,8 +645,4 @@ describe('EventsMastersComponent', () => {
     component.generateAutomaticMasterEvent();
     expect(eventsMastersService.generateAutomaticMasterEvent).toHaveBeenCalled();
   });
-
-  
-  
->>>>>>> develop
 });
