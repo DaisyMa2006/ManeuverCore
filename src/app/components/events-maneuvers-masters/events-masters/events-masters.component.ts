@@ -658,20 +658,20 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     return new Promise(resolve => {
       let promises = [];
       let ensesCreate = new Array<MasterEventsEnergyNotSupplied>();
-      for(let i = 0; i < enses.length; i++) {
-        var removeIncompleteEnses=((!isNullOrUndefined(enses[i].id) && enses[i].id != '')
-        && (!isNullOrUndefined(enses[i].eventId) && enses[i].eventId != '')
-        && (!isNullOrUndefined(enses[i].ensTypeId) && enses[i].ensTypeId != '')
-        && (!isNullOrUndefined(enses[i].ensValue) && enses[i].ensValue != '')
-        && (!isNullOrUndefined(enses[i].pensValue) && enses[i].pensValue != '')
-        && (!isNullOrUndefined(enses[i].marketId) && enses[i].marketId != '')
-        && (!isNullOrUndefined(enses[i].marketInitials) && enses[i].marketInitials != '')
-        && (!isNullOrUndefined(enses[i].marketName) && enses[i].marketName != '')
-        && (!isNullOrUndefined(enses[i].publicationDate) && enses[i].publicationDate != ''));
+      for(let ens of enses) {
+        var removeIncompleteEnses=((!isNullOrUndefined(ens.id) && ens.id != '')
+        && (!isNullOrUndefined(ens.eventId) && ens.eventId != '')
+        && (!isNullOrUndefined(ens.ensTypeId) && ens.ensTypeId != '')
+        && (!isNullOrUndefined(ens.ensValue) && ens.ensValue != '')
+        && (!isNullOrUndefined(ens.pensValue) && ens.pensValue != '')
+        && (!isNullOrUndefined(ens.marketId) && ens.marketId != '')
+        && (!isNullOrUndefined(ens.marketInitials) && ens.marketInitials != '')
+        && (!isNullOrUndefined(ens.marketName) && ens.marketName != '')
+        && (!isNullOrUndefined(ens.publicationDate) && ens.publicationDate != ''));
 
         if(removeIncompleteEnses)
         {
-          ensesCreate.push(enses[i]);
+          ensesCreate.push(ens);
         }
       }
 
@@ -680,7 +680,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         {
           this.eventsMastersService.addMasterEvents(ensesCreate).subscribe(data => {
             this.loadingScreenService.stopLoading();
-            return new Promise(resolve => {
+            return new Promise(() => {
               if(this.ensesInFile.length-1 == data.length)
               {
                 this.MessageErrorOrSuccessAlert("El archivo fue cargado exitosamente.", "success", "", "text");
@@ -712,8 +712,17 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     let filesIncomplete = ""
     if(contColumns.length > 0) {
       contColumns.forEach((item, i) => {
-        filesIncomplete = i == (contColumns.length - 1) &&  filesIncomplete != '' ? filesIncomplete + " y " + (item) : 
-          filesIncomplete != '' ? filesIncomplete + ", " + (item) : filesIncomplete + (item);
+        if(i == (contColumns.length - 1) &&  filesIncomplete != '')
+        {
+          filesIncomplete = filesIncomplete + " y " + (item); 
+        }else if(filesIncomplete != '') 
+        { 
+          filesIncomplete = filesIncomplete + ", " + (item) ;
+        }
+        else
+        {
+          filesIncomplete = filesIncomplete + (item);
+        }
       });
     }
     return filesIncomplete;
