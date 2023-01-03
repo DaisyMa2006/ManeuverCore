@@ -112,21 +112,77 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.consignmentImpact = new OperativeImpactLevelModel();
   }
 
-  ngOnInit() {     
+  ngOnInit() {   
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    this.dataUrl =  JSON.parse(localStorage.getItem('dataObjectReport'));
+    this.getFiltersQueryPanel();
+
+    // this.dataUrl =  JSON.parse(localStorage.getItem('dataObjectReport'));
+    // this.pageSettings = { pageSizes: true, pageSize: 10 };
+    // this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
+    // this.filterSettings = { type: 'Excel' };
+    // this.filter = { type: 'Excel' };
+    // this.selectionSettings = { mode: 'Both' };
+    // this.typePanel = this.dataUrl.panel;
+    // this.consignmentId = this.dataUrl.consignmentId;
+    // this.dateConsult = this.dataUrl.dateConsult; //abc
+    // this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
+    // this.dataGridReportN = JSON.parse(this.dataUrl.dataGridReport);
+    // this.data = this.dataGridReportN.find(consigment => consigment.id == this.consignmentId);
+
+    // if (this.utilities.isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
+
+    // if (this.data != null) {
+    //   const dataConsignment: Array<any> = [this.data];
+    //   this.dataConsignment = dataConsignment;
+
+    //   const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
+    //   if (this.utilities.isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
+    //   this.dataAfectations = dataFilter[0].affectations;
+    //   this.dataGridReport = [...this.dataGridReportN];
+    //   this.consecutiveConsignment = this.consignmentId;
+    //   this.functionGrid(this.dataGridReport);
+    // }
+  }
+
+  getFiltersQueryPanel() {
+    let filtersQuery = JSON.parse(localStorage.getItem('TempFilter'));
+    let filterSend = JSON.parse(localStorage.getItem('dataFilters'));
+    console.log('filtersTest', filterSend);
+    this.maneuversService.get(filtersQuery).then((data) => {
+      this.dataUrl = data;
+      this.setFiltersReport(filterSend);
+    }).catch((error) => {
+      console.log('error', error);
+    });
+  }
+
+  setFiltersReport(filters) {
+    //this.dataUrl =  JSON.parse(localStorage.getItem('dataObjectReport'));
+    let local =  JSON.parse(localStorage.getItem('dataObjectReport'));
+    let vlocal =  JSON.parse(local.dataGridReport);
+    console.log('local', vlocal);
+    console.log('service', this.dataUrl);
     this.pageSettings = { pageSizes: true, pageSize: 10 };
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filterSettings = { type: 'Excel' };
     this.filter = { type: 'Excel' };
     this.selectionSettings = { mode: 'Both' };
-    this.typePanel = this.dataUrl.panel;
-    this.consignmentId = this.dataUrl.consignmentId;
-    this.dateConsult = this.dataUrl.dateConsult;
+
+    this.typePanel = filters.panel;
+    this.consignmentId = filters.consignmentId;
+    this.dateConsult = filters.dateConsult;
     this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
-    this.dataGridReportN = JSON.parse(this.dataUrl.dataGridReport);
+    this.dataGridReportN = this.dataUrl;
+
+    // this.typePanel = this.dataUrl.panel;
+    // this.consignmentId = this.dataUrl.consignmentId;
+    // this.dateConsult = this.dataUrl.dateConsult;
+    // this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
+    // this.dataGridReportN = JSON.parse(this.dataUrl.dataGridReport);
+
     this.data = this.dataGridReportN.find(consigment => consigment.id == this.consignmentId);
+    console.log('dataFind', this.data);
 
     if (this.utilities.isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
 

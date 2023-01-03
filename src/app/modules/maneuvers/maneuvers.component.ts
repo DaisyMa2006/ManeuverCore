@@ -638,7 +638,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       dataGridReport: (JSON.stringify(this.dataGridReport)),
       dateConsult: this.consigmentsFilter.ScheduledStartDate
     }
+
+    let objectTest = {
+      panel: 'maneuvers', 
+      consignmentId: data.consecutive,
+      dateConsult: this.consigmentsFilter.ScheduledStartDate
+    }
     localStorage.setItem('dataObjectReport', JSON.stringify(objectData));
+    localStorage.setItem('dataFilters', JSON.stringify(objectTest));
     window.open("/maniobras/detalle-consignaciones");
   }
 
@@ -831,10 +838,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     return this.messageError;
   }
 
-  openActualStatus(data: any) {   
-    console.log('data', data);
-    console.log('date', this.dateChangeValue);
-     
+  openActualStatus(data: any) {     
     this.loadingScreenService.startLoading();
     this.clearForm();
     this.model.ActualStatusId = data.actualStatus.Id;
@@ -1167,9 +1171,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.saveChangeConsignment(updatedData);
   }
 
-  updateActualStatus() {
-    console.log('guardar', this.model.UpdateDate);
-    
+  updateActualStatus() {    
     const updatedData = new ConsignacionesModel();
     updatedData.Id = this.model.Id;
     updatedData.Consecutive = this.model.Consecutive;
