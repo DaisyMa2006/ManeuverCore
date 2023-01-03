@@ -22,6 +22,7 @@ import { environment } from '@environments/environment';
 import { Observable, of, throwError } from 'rxjs';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
+import { eventsList, marketList, masterEventsInFile, masterEventsInFileIncomplete, typeList } from '@utils/mocks/eventsMastersInFileMock';
 
 describe('EventsMastersComponent', () => {
   let component: EventsMastersComponent;
@@ -125,6 +126,9 @@ describe('EventsMastersComponent', () => {
     spyOn(eventsMastersService, 'getEventsMastersByFilters').and.returnValue(Promise.resolve(eventMasters.slice()));
     component.searchEventsMasters();
     expect(eventsMastersService.getEventsMastersByFilters).toHaveBeenCalled();
+    spyOn(eventsMastersService, 'getAllMasterEventsByFilters').and.returnValue(Promise.resolve(eventMasters.slice()));
+    component.searchEventsMasters();
+    expect(eventsMastersService.getAllMasterEventsByFilters).toHaveBeenCalled();
   });
 
   it('should show modal create event master', () => {
@@ -340,26 +344,63 @@ describe('EventsMastersComponent', () => {
     expect(spyQuestion).toHaveBeenCalled();
   });
 
-  /*fit('should not validate events masters', () => {
+  it('should not validate events masters', () => {
     spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({ status: 400 }));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created}, {id:2, statusTypeId: environment.statusForEventMaster.created}]}
     component.validateEvents();
     expect(eventsMastersService.validateEvents).toHaveBeenCalled();
-  });*/
+  });
 
-  /*fit('should not validate events masters 1', () => {
+  it('should not validate events masters 1', () => {
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [] }
     spyOn(sioAlertService, 'alert');
     component.validateEvents();
     expect(sioAlertService.alert).toHaveBeenCalled();
-  });*/
+  });
 
   it('Should get data to export', () => {
     component.getDataToExcelExport(eventMasters.slice())
     expect(component).toBeTruthy();
-  })
+  });
+
+  it('should load the events masters file', () => {
+    let masterEvents = JSON.parse(JSON.stringify(masterEventsInFile));
+    component.validated = [{ 'USUARIO_CND': false }];
+    component.user = [];
+    component.user.company = [];
+    component.user.company.companiaID = "Cia5862";
+    let events = JSON.parse(JSON.stringify(eventsList));
+    component.eventsMatersFile = events;
+    let marketsList = JSON.parse(JSON.stringify(marketList));
+    component.marketList = marketsList;
+    let typesList = JSON.parse(JSON.stringify(typeList));
+    component.typeList = typesList;
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
+    component.modalBulkUploadEns = jasmine.createSpyObj('modalBulkUploadEns', ['closeModal']);
+    component.modalValidateEns = jasmine.createSpyObj('modalValidateEns', ['showModal']);
+    component.ensFileEvent(masterEvents);
+    expect(component.ensesToCreate.length).toBeGreaterThan(0);
+  });
+
+  it('should load the events masters file incomplete', () => {
+    let masterEvents = JSON.parse(JSON.stringify(masterEventsInFileIncomplete));
+    component.validated = [{ 'USUARIO_CND': false }];
+    component.user = [];
+    component.user.company = [];
+    component.user.company.companiaID = "Cia5862";
+    component.modalBulkUploadEns = jasmine.createSpyObj('modalBulkUploadEns', ['closeModal']);
+    component.modalValidateEns = jasmine.createSpyObj('modalValidateEns', ['showModal']);
+    component.ensFileEvent(masterEvents);
+    expect(component).toBeTruthy();
+  });
+
+  it('should load the events masters file after validate them', () => {
+    component.modalBulkUploadEns = jasmine.createSpyObj('modalBulkUploadEns', ['showModal']);
+    component.showModalAfterValidate();
+    expect(component.modalBulkUploadEns.showModal).toHaveBeenCalled();
+  });
 
   it('Should get concatList', () => {
     const result = component.concatList(["prueba1","prueba2", "prueba3"]);
@@ -604,7 +645,4 @@ describe('EventsMastersComponent', () => {
     component.generateAutomaticMasterEvent();
     expect(eventsMastersService.generateAutomaticMasterEvent).toHaveBeenCalled();
   });
-
-  
-  
 });

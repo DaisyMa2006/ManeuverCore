@@ -1,0 +1,43 @@
+<div class="control-section">
+    <ejs-dialog #modalValidateEns class="modal"
+    [width]='widthModalValidateEns'
+    [height]="heightModalValidateEns"
+    [animationSettings]='animationSettingsEns'
+    [showCloseIcon]='true'
+    [position]='position'
+    [visible]='false'
+    [isModal]='true'
+    allowDragging='true'>
+        <ng-template #header>
+        </ng-template>
+        <ng-template #content>
+            <div class="row success-rows" *ngIf="countEnses > 0">
+                <div class="col-md-2 col-sm-2">
+                    <em class="d-flex justify-content-left sio-icon ico-notificacion-valida notification-success"></em>
+                </div>
+                <div class="col-md-10 col-sm-10" id="SuccessMessages">
+                    <span>{{messageSuccess}}</span>
+                </div>
+            </div>
+            <div class="row error-rows" *ngIf="countErrors > 0 && countEnses > 0">
+                <div class="col-md-2 col-sm-2">
+                    <em class="d-flex justify-content-left sio-icon ico-notificacion-error notification-error"></em>
+                </div>
+                <div class="col-md-10 col-sm-10 error-messages">
+                    <span [innerHTML]="messageError"></span>
+                </div>
+            </div>
+            <div *ngIf="countErrors > 0 && countEnses == 0">
+                <div class="row error-icon">
+                    <em class="d-flex justify-content-left sio-icon ico-notificacion-error notification-error"></em>
+                </div>
+                <div class="row" class="error-messages errors">
+                    <span [innerHTML]="messageError"></span>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" data-dismiss="modal" (click)="closeModal()">Cerrar</button>
+        </ng-template>
+    </ejs-dialog>    
+</div>
