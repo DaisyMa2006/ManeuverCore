@@ -280,7 +280,7 @@ describe('CreateEventMasterComponent', () => {
     expect(component.editEventMaster).toHaveBeenCalled();
   });
 
-  it('should test service when this retur for the catch', () => {
+  it('should test service when this retur for the catch', () => { //Falla
     spyOn(eventsMastersService, 'createEvent').and.returnValue(Promise.reject({status: 500}));
     component.createEventMasterModel = () => {return new EventsMastersModel()}
     component.createEventMaster();

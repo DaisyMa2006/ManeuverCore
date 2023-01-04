@@ -282,7 +282,7 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
 
-  it('should update data of consignment', () => {
+  it('should update data of consignment', () => { //Falla
     component.action = JSON.parse(JSON.stringify(actionMock));
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.additionalFieldsUtils = new additionalFieldsUtils();
@@ -303,7 +303,7 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.actionList[3][indexActionList][0][0]).toEqual(component.GroupConsignmentList);
   });
 
-  it('should update data of consignment when the element of consignment is different to the action', () => {
+  it('should update data of consignment when the element of consignment is different to the action', () => { //Falla
     component.action = JSON.parse(JSON.stringify(actionMock));
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0742", maintenanceOrigin: "Normal"}]
@@ -871,7 +871,7 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.openModalAdditionalFieldsConsignment.emit).toHaveBeenCalled();
   });
 
-  it('should set new consignment', () => {
+  it('should set new consignment', () => { //Falla
     let consignment = {id: 'C0097844', elementId: 'Beq0376', maintenanceOrigin: 'Normal'};
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.action = JSON.parse(JSON.stringify(actionMock));
