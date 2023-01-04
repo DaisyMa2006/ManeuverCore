@@ -344,21 +344,21 @@ describe('EventsMastersComponent', () => {
     expect(spyQuestion).toHaveBeenCalled();
   });
 
-  /*fit('should not validate events masters', () => {
+  it('should not validate events masters', () => {
     spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({ status: 400 }));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created}, {id:2, statusTypeId: environment.statusForEventMaster.created}]}
     component.validateEvents();
     expect(eventsMastersService.validateEvents).toHaveBeenCalled();
-  });*/
+  });
 
-  /*fit('should not validate events masters 1', () => {
+  it('should not validate events masters 1', () => {
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [] }
     spyOn(sioAlertService, 'alert');
     component.validateEvents();
     expect(sioAlertService.alert).toHaveBeenCalled();
-  });*/
+  });
 
   it('Should get data to export', () => {
     component.getDataToExcelExport(eventMasters.slice())
