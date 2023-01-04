@@ -558,10 +558,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           action.selected = false;
           action.index = action.order;
           action.position = indT.toString();
+          action.active = false;
           if (action.actionTypeId != environment.verification_action)
             action.active = true;
-          else
-            action.active = false;
           //carga de elementos para las acciones
           const countPartnersElements = this.partnersElements.filter(element => element.id === action.elementId).length;
           if (countPartnersElements < 1) {
@@ -579,10 +578,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         });
 
         const index = this.flow.actions.findIndex(item => item.withPriorAuthorization === true);
+        this.PriorAuthorizationIsOn = true;
         if (index === -1) {
           this.PriorAuthorizationIsOn = false;
-        } else {
-          this.PriorAuthorizationIsOn = true;
         }
         this.getTransitions();
 
@@ -707,19 +705,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
               }
               this.elementsService.getSubsystems(data.elementId)
                 .then((element) => {
-                  if (element.length != 0) {
-                    element.forEach(subsystem => {
-                      subsystem.elements.forEach(elementItem => {
-                        let indexElement = this.partnersElements.findIndex(item => item.id == elementItem.id);
-                        if (indexElement == -1) {
-                          this.partnersElements.push(this.createElementPartner(elementItem));
-                        }
-                      });
-                    });
-                    this.setElementsInCurrentElements();
-                  } else {
-                    this.setElementsInCurrentElements();
-                  }
+                  this.pushElementInPartners(element);
                 })
                 .catch((error) => {
                   this.loadingScreenService.stopLoading();
@@ -738,6 +724,22 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.loadingScreenService.stopLoading();
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  pushElementInPartners(element){
+    if (element.length != 0) {
+      element.forEach(subsystem => {
+        subsystem.elements.forEach(elementItem => {
+          let indexElement = this.partnersElements.findIndex(item => item.id == elementItem.id);
+          if (indexElement == -1) {
+            this.partnersElements.push(this.createElementPartner(elementItem));
+          }
+        });
+      });
+      this.setElementsInCurrentElements();
+    } else {
+      this.setElementsInCurrentElements();
+    }
   }
 
   setElementsInCurrentElements() {
@@ -943,52 +945,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
               this.flowService.update(this.flow, this.validated.USUARIO_CND, this.dateFilter)
                 .then((response) => {
                   const data = { ...response.flow };
-                  this.flow = data;
-                  this.initialFlow = JSON.parse(JSON.stringify(data));
-                  this.initialActions = JSON.parse(JSON.stringify(this.flow.actions));
-                  this.statusTypeId = this.flow.statusTypeId;
-                  this.statusTemplate(this.statusTypeId);
-                  this.getTransitions();
-                  this.enableDisableDeleteButton(data.statusType.description);
-                  this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
-                  this.actions = this.flow.actions;
-                  this.loadingScreenService.stopLoading();
-                  this.saveNewActionsOperative = false;
-                  this.$draggableEdit.checkedAllActions = false;
-
-                  if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
-                    const restLinks = response.noUpdatesActions.filter(f => typeof(f) != 'string');
-                    if(restLinks && restLinks.length > 0){
-                      this.links = restLinks;
-                      this.modalValidateLinks.open();                      
-                    }else{
-                      const restCND = response.noUpdatesActions.filter(f => typeof(f) == 'string');
-                      if(restCND && restCND.length > 0){
-                        const successalert = new SioAlertModel(
-                          {
-                            type: "error",
-                            text: restCND[0]
-                          }
-                        );
-    
-                        this.sioAlertService.alert(successalert);              
-                      }
-                    }
-                  } else {
-                    if(response['messageActionInMasterEvent'] != null && response['messageActionInMasterEvent'] != ""){
-                      this.showModalActionInEventMaster(response['messageActionInMasterEvent']);
-                    }else{
-                      const successalert = new SioAlertModel(
-                        {
-                          type: "success",
-                          text: 'Maniobra guardada de forma exitosa.'
-                        }
-                      );
-                      this.sioAlertService.alert(successalert);
-                    }
-
-                    
-                  }
+                  this.workWithResponseFlowUpdate(data,response);
                 })
                 .catch((err) => {
                   this.loadingScreenService.stopLoading();
@@ -1010,6 +967,54 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       .catch((error) => {
         this.loadingScreenService.stopLoading();
       });
+  }
+  workWithResponseFlowUpdate(data, response){
+    this.flow = data;
+    this.initialFlow = JSON.parse(JSON.stringify(data));
+    this.initialActions = JSON.parse(JSON.stringify(this.flow.actions));
+    this.statusTypeId = this.flow.statusTypeId;
+    this.statusTemplate(this.statusTypeId);
+    this.getTransitions();
+    this.enableDisableDeleteButton(data.statusType.description);
+    this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
+    this.actions = this.flow.actions;
+    this.loadingScreenService.stopLoading();
+    this.saveNewActionsOperative = false;
+    this.$draggableEdit.checkedAllActions = false;
+
+    if (response.noUpdatesActions && response.noUpdatesActions.length > 0) {
+      const restLinks = response.noUpdatesActions.filter(f => typeof(f) != 'string');
+      if(restLinks && restLinks.length > 0){
+        this.links = restLinks;
+        this.modalValidateLinks.open();                      
+      }else{
+        const restCND = response.noUpdatesActions.filter(f => typeof(f) == 'string');
+        if(restCND && restCND.length > 0){
+          const successalert = new SioAlertModel(
+            {
+              type: "error",
+              text: restCND[0]
+            }
+          );
+
+          this.sioAlertService.alert(successalert);              
+        }
+      }
+    } else {
+      if(response['messageActionInMasterEvent'] != null && response['messageActionInMasterEvent'] != ""){
+        this.showModalActionInEventMaster(response['messageActionInMasterEvent']);
+      }else{
+        const successalert = new SioAlertModel(
+          {
+            type: "success",
+            text: 'Maniobra guardada de forma exitosa.'
+          }
+        );
+        this.sioAlertService.alert(successalert);
+      }
+
+      
+    }
   }
   clearElementsForPersistInDB() {
     for (let action of this.flow.actions) {
