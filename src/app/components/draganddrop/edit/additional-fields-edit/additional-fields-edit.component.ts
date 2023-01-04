@@ -154,17 +154,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           this.loadSubsystemsSuscription = this.actionsServiceEvent.onLoadSubSystems.subscribe({
             next: (subsystems: any) => {
               this.subsystemsNoOperative.subSystems = subsystems;
-              if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
-                this.loadSubsystemsSuscription.unsubscribe();
-              }
-
-              if (this.action.isNew) {
-                this.loadAditionalFields(this.action)
-              }
-              else {
-                this.setAdditionalFields(this.action);
-                this.valuesWereSetted = true;
-              }
+              this.stepsOnLoadSubsystems();
             }
           });
         }
@@ -173,6 +163,20 @@ export class AdditionalFieldsEditComponent implements OnInit {
           this.actionsServiceEvent.loadSubSystems([]);
         }
       }
+    }
+  }
+
+  stepsOnLoadSubsystems(){
+    if (!isNullOrUndefined(this.loadSubsystemsSuscription)) {
+      this.loadSubsystemsSuscription.unsubscribe();
+    }
+
+    if (this.action.isNew) {
+      this.loadAditionalFields(this.action)
+    }
+    else {
+      this.setAdditionalFields(this.action);
+      this.valuesWereSetted = true;
     }
   }
 
@@ -359,30 +363,17 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 fields = fields.filter(itemFields => !itemFields.disabled);
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
                 fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action)
-                if (item.description == environment.type_values.detailedCauses) {
-                  ValueList = action['causeOrigin'];
-                  fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
-                  if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
-                    if (fields.length > 0) {
-                      let field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
-                      if (!isNullOrUndefined(field)) {
-                        ValueList = field.id;
-                      }
-                      else { ValueList = null; }
-                    }
-                    else { ValueList = null; }
-                  }
-                }
+                this.setValueListWhenCausadetallada(item, ValueList, fields, action);
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
                 valueInDB = fields.filter(field => field.id == ValueList)[0];
+                let description = '';
+                let idValueDB = null;
                 if (valueInDB != undefined) {
-                  this.listFields.push([[fields, valueInDB.description], item.label]);
-                  this.setValueList(valueInDB.id, item.label);
+                  description = valueInDB.description;
+                  idValueDB = valueInDB.id;
                 }
-                else {
-                  this.listFields.push([[fields, ''], item.label]);
-                  this.setValueList(null, item.label);
-                }
+                this.listFields.push([[fields, description], item.label]);
+                this.setValueList(idValueDB, item.label);
               })
               .catch((error) => {
                 this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -390,6 +381,23 @@ export class AdditionalFieldsEditComponent implements OnInit {
         }
       });
     return promises;
+  }
+
+  setValueListWhenCausadetallada(item, ValueList, fields, action){
+    if (item.description == environment.type_values.detailedCauses) {
+      ValueList = action['causeOrigin'];
+      fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
+      if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
+        if (fields.length > 0) {
+          let field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
+          if (!isNullOrUndefined(field)) {
+            ValueList = field.id;
+          }
+          else { ValueList = null; }
+        }
+        else { ValueList = null; }
+      }
+    }
   }
 
   updateDataConsignment(action) {    
