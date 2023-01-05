@@ -910,26 +910,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.flow.userEditing = '';
           this.flow.description = this.flowDescription;
           this.flow.actions = this.deleteActionNoActive();
-          if (this.flow.statusTypeId === environment.approved) {
-            this.flow.actions.forEach(item => {
-              item.statusTypeId = environment.type_values.statusApprovedAction;
-            });
-          }
-          if (this.flow.statusTypeId === environment.inaction) {
-            this.flow.realEndDate = this.$sectionTimes.lastStatus == environment.finished ? null : this.flow.realEndDate;
-            this.flow.actions.forEach(item => {
-              item.statusTypeId = item.statusTypeId == environment.type_values.statusCreateAction ? environment.type_values.statusApprovedAction : item.statusTypeId;
-            });
-          }
-          if (this.flow.statusTypeId === environment.cancelledStatus) {
-            this.flow.actions.forEach(item => {
-              item.statusTypeId = environment.type_values.statusCanceladoAction;
-            });
-          }
-          if (this.flow.statusTypeId === environment.validated) {
-            if(!this.statusValidateInActionsBeforeSave(this.flow.actions))
-              return false;
-          }
+          this.setStatusActionInflow();
           this.createUtils.checkCompletedField(this.actions)
             .then(() => {
               this.flow.actions = this.createNewActions(this.flow.actions);
@@ -950,7 +931,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                 .catch((err) => {
                   this.loadingScreenService.stopLoading();
                   this.error = true;
-                  this.dataMessageUpdate.visibility = true;
+                  this.dataMessageUpdate['visibility'] = true;
                   this.dataMessageUpdate.message = err.message;
                   this.dataMessageUpdate.class = 'alert alert-danger';
                 });
@@ -968,6 +949,30 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.loadingScreenService.stopLoading();
       });
   }
+
+  setStatusActionInflow(){
+    if (this.flow.statusTypeId === environment.approved) {
+      this.flow.actions.forEach(item => {
+        item.statusTypeId = environment.type_values.statusApprovedAction;
+      });
+    }
+    if (this.flow.statusTypeId === environment.inaction) {
+      this.flow.realEndDate = this.$sectionTimes.lastStatus == environment.finished ? null : this.flow.realEndDate;
+      this.flow.actions.forEach(item => {
+        item.statusTypeId = item.statusTypeId == environment.type_values.statusCreateAction ? environment.type_values.statusApprovedAction : item.statusTypeId;
+      });
+    }
+    if (this.flow.statusTypeId === environment.cancelledStatus) {
+      this.flow.actions.forEach(item => {
+        item.statusTypeId = environment.type_values.statusCanceladoAction;
+      });
+    }
+    if (this.flow.statusTypeId === environment.validated) {
+      if(!this.statusValidateInActionsBeforeSave(this.flow.actions))
+        return false;
+    }
+  }
+
   workWithResponseFlowUpdate(data, response){
     this.flow = data;
     this.initialFlow = JSON.parse(JSON.stringify(data));
@@ -1062,6 +1067,15 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         message = 'Verificar los campos adicionales de las acciones ' + messageField + ' dado que no es posible validar la secuencia';
       }
     }
+    this.setActionsIfOk(validate, message, actions, respValidate);
+    if (this.$draggableEdit.indexActionForChangeCnd != -1) {
+      this.flow.statusTypeId = environment.finished;
+      this.flow.actions[this.$draggableEdit.indexActionForChangeCnd].statusTypeId = environment.type_values.statusEditAction;
+    }
+    return true;
+  }
+
+  setActionsIfOk(validate, message, actions, respValidate){
     if (validate) {
       const alertModelerror = new SioAlertModel(
         {
@@ -1077,11 +1091,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       if(actions.length > 1)
         this.flow.actions = respValidate.validActions;
     }
-    if (this.$draggableEdit.indexActionForChangeCnd != -1) {
-      this.flow.statusTypeId = environment.finished;
-      this.flow.actions[this.$draggableEdit.indexActionForChangeCnd].statusTypeId = environment.type_values.statusEditAction;
-    }
-    return true;
   }
 
   setAdditionalFieldsList(actions: Array<any>) {
@@ -1290,13 +1299,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       changesInActions = false;
     else {
       for (let index = 0; index < this.initialActions.length; index++) {
-        for(const key in this.initialActions[index]){
-          if(typeof this.initialActions[index][key]  != 'object'){
-            if(this.initialActions[index][key] != this.lastActions[index][key]) {
-              changesInActions = false;
-            }
-          }
-        }
+        changesInActions = this.validateIfChangeAction(index);
         if (!changesInActions) {
           break;
         }
@@ -1319,6 +1322,18 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     } else {
       return true;
     }
+  }
+
+  validateIfChangeAction(index){
+    let changesInActions = true;
+    for(const key in this.initialActions[index]){
+      if(typeof this.initialActions[index][key]  != 'object'){
+        if(this.initialActions[index][key] != this.lastActions[index][key]) {
+          changesInActions = false;
+        }
+      }
+    }
+    return changesInActions;
   }
 
   buttonReturnBoardControl(stateButton, url) {
@@ -1364,20 +1379,20 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
 
   setNullActionValueToCompare() {
     this.initialActions.forEach(item => {
-      this.dataToCompareCommonAction(item);
-      if (this.typePanel != "typicalsFlows")
-        this.dataToCompareManeuverAction(item);
-      else
-        this.dataToCompareTypicalAction(item);
+      this.compareManeuverActionTypicalActio(item);
     });
 
     this.lastActions.forEach(item => {
-      this.dataToCompareCommonAction(item);
+      this.compareManeuverActionTypicalActio(item);
+    });
+  }
+
+  compareManeuverActionTypicalActio(item){
+    this.dataToCompareCommonAction(item);
       if (this.typePanel != "typicalsFlows")
         this.dataToCompareManeuverAction(item);
       else
         this.dataToCompareTypicalAction(item);
-    });
   }
 
   dataToCompareCommonAction(item) {
@@ -1427,11 +1442,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   deleteParametersOutOfModel(array) {
-    for (let i = 0; i < array.length; i++) {
-      let propertiesObj = Object.keys(array[i]);
+    for (let value of array) {
+      let propertiesObj = Object.keys(value);
       propertiesObj.forEach(function (property) {
         if (/^[A-Z]/.test(property)) {
-          delete array[i][property];
+          delete value[property];
         }
       });
     }
@@ -1622,18 +1637,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   createNewActionsOperativeOrNotOperative() {
     this.loadingScreenService.startLoading();
     if(!this.utilities.isNullOrUndefined(this.actions)) {
-      let actionsDisponible = [];
-      let actionsInDisponible = [];
-      for (let i = 0; i < this.actions.length; i++) {
-        if (this.actions[i].actionTypeId == environment.type_values.disponible && this.actions[i].index != -1 &&
-          this.utilities.isNullOrUndefined(actionsDisponible.find(itemActionDisponible => itemActionDisponible.elementId == this.actions[i].elementId))) {
-          actionsDisponible.push(this.actions[i]);
-        } else if (this.actions[i].actionTypeId == environment.indisponible && this.utilities.isNullOrUndefined(actionsInDisponible.find(itemActionInDisponible => itemActionInDisponible.elementId == this.actions[i].elementId)) &&
-          (this.allElements.find(itemElement => itemElement.id == this.actions[i].elementId)).cano != '' && this.actions[i].index != -1) {
-          actionsInDisponible.push(this.actions[i]);
-        }
-      }
-  
+      const resultGetActions = this.getActionsDisponibleIndisponible();
+      let actionsDisponible = resultGetActions['actionsDisponible'];
+      let actionsInDisponible = resultGetActions['actionsInDisponible'];
       if ((actionsDisponible.length > 0 || actionsInDisponible.length > 0) && !this.saveNewActionsOperative) {
         this.getDataForCreateActions(actionsDisponible, actionsInDisponible)
           .then((actionsOperatives: any) => {
@@ -1650,6 +1656,24 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     } else {
       this.flowServiceEvent.updateFlowWhenLoadActions(true);
     }
+  }
+
+  getActionsDisponibleIndisponible(){
+    let actionsDisponible = [];
+    let actionsInDisponible = [];
+    for (let action of this.actions) {
+      if (action.actionTypeId == environment.type_values.disponible && action.index != -1 &&
+        this.utilities.isNullOrUndefined(actionsDisponible.find(itemActionDisponible => itemActionDisponible.elementId == action.elementId))) {
+        actionsDisponible.push(action);
+      } else if (action.actionTypeId == environment.indisponible && this.utilities.isNullOrUndefined(actionsInDisponible.find(itemActionInDisponible => itemActionInDisponible.elementId == action.elementId)) &&
+        (this.allElements.find(itemElement => itemElement.id == action.elementId)).cano != '' && action.index != -1) {
+        actionsInDisponible.push(action);
+      }
+    }
+    for (let i = 0; i < this.actions.length; i++) {
+      
+    }
+    return {actionsDisponible: actionsDisponible, actionsInDisponible : actionsInDisponible};
   }
 
   getDataForCreateActions(actionsDisponible, actionsInDisponible) {
@@ -1694,35 +1718,40 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     actionsDisponible.forEach(actionDisponible => {
       let actionsNotOperative = notOperativeActions.filter(itemAction => (itemAction.elementCausingId == actionDisponible.elementId && itemAction.qualityScheme == actionDisponible.qualityScheme && !this.utilities.isNullOrUndefined(itemAction.qualityScheme)));
       if (!this.utilities.isNullOrUndefined(actionsNotOperative) && actionsNotOperative.length > 0) {
-        let actionsOperative = [];
-        actionsNotOperative.forEach(actionNotOperative => {
-          let elementInfo = {
-            elementId: actionNotOperative.elementId,
-            elementName: actionNotOperative.elementName,
-            elementTypeId: actionNotOperative.elementTypeId,
-            elementCompanyName: actionNotOperative.elementCompanyName,
-            elementCompanyShortName: actionNotOperative.elementCompanyShortName,
-            system: actionNotOperative.system,
-            esquemaCalidad: actionNotOperative.qualityScheme,
-            cano: ''
-          };
-          let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
-          if (operativeActions.length > 0) {
-            let dateFilter = !this.utilities.isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
-            let actionOperativeFind = operativeActions.find(item => ((!this.utilities.isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!this.utilities.isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == actionNotOperative.elementId);
-            if (this.utilities.isNullOrUndefined(actionOperativeFind)) {
-              actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
-            }
-          } else {
-            actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
-          }
-        });
+        const actionsOperative = this.pushActionsOperative(actionsNotOperative, operativeActions, actionDisponible);
         if (!this.utilities.isNullOrUndefined(actionsOperative) && actionsOperative.length > 0) {
           actionsOperativeByAction.push({ idActionDisponible: actionDisponible.id, actionsToCreate: actionsOperative });
         }
       }
     });
     return actionsOperativeByAction;
+  }
+
+  pushActionsOperative(actionsNotOperative, operativeActions, actionDisponible){
+    let actionsOperative = [];
+    actionsNotOperative.forEach(actionNotOperative => {
+      let elementInfo = {
+        elementId: actionNotOperative.elementId,
+        elementName: actionNotOperative.elementName,
+        elementTypeId: actionNotOperative.elementTypeId,
+        elementCompanyName: actionNotOperative.elementCompanyName,
+        elementCompanyShortName: actionNotOperative.elementCompanyShortName,
+        system: actionNotOperative.system,
+        esquemaCalidad: actionNotOperative.qualityScheme,
+        cano: ''
+      };
+      let transitionsByAction = this.$draggableEdit.getTransitionsByAction(elementInfo.elementTypeId, environment.ce);
+      if (operativeActions.length > 0) {
+        let dateFilter = !this.utilities.isNullOrUndefined(actionNotOperative.occurrenceTime) ? actionNotOperative.occurrenceTime : actionNotOperative.scheduledStartDate;
+        let actionOperativeFind = operativeActions.find(item => ((!this.utilities.isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!this.utilities.isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == actionNotOperative.elementId);
+        if (this.utilities.isNullOrUndefined(actionOperativeFind)) {
+          actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
+        }
+      } else {
+        actionsOperative.push(this.createNewActionModel(elementInfo, actionDisponible, environment.operativo, transitionsByAction));
+      }
+    });
+    return actionsOperative;
   }
 
   setActionsNotOperative(actionInDisponible, subSystems) {
@@ -1812,35 +1841,38 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           });
         });
       }
-
-      if (!this.utilities.isNullOrUndefined(actionsOperatives.dataForNotOperativeAction) && actionsOperatives.dataForNotOperativeAction.length > 0) {
-        actionsOperatives.dataForNotOperativeAction.forEach(actionNotOperativeItem => {
-          let indexActionInDisponible = this.actions.findIndex(itemAction => itemAction.id == actionNotOperativeItem.idActionInDisponible);
-          actionNotOperativeItem.actionsToCreate.forEach(actionToCreateInDisponible => {
-            this.actions.splice(indexActionInDisponible + 1, 0, actionToCreateInDisponible);
-            if (this.utilities.isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateInDisponible.elementId))) {
-              this.$draggableEdit.elements.push({
-                id: actionToCreateInDisponible.elementId,
-                elementId: actionToCreateInDisponible.elementId,
-                value: actionToCreateInDisponible.elementName,
-                description: actionToCreateInDisponible.elementName,
-                elementType: actionToCreateInDisponible.elementTypeId,
-                company: actionToCreateInDisponible.elementCompanyShortName,
-                companyName: actionToCreateInDisponible.elementCompanyName,
-                system: actionToCreateInDisponible.system,
-                esquemaCalidad: actionToCreateInDisponible.qualityScheme,
-                disabled: 'false'
-              });
-            }
-          });
-        });
-      }
+      this.makeDataForElement(actionsOperatives);
       this.$draggableEdit.elementsPartners = this.$draggableEdit.elements.slice();
       this.actions = this.changePositionActions(this.actions);
       this.$draggableEdit.actions = [...this.actions];
       this.saveNewActionsOperative = true;
     }
     this.flowServiceEvent.updateFlowWhenLoadActions(true);
+  }
+
+  makeDataForElement(actionsOperatives){
+    if (!this.utilities.isNullOrUndefined(actionsOperatives.dataForNotOperativeAction) && actionsOperatives.dataForNotOperativeAction.length > 0) {
+      actionsOperatives.dataForNotOperativeAction.forEach(actionNotOperativeItem => {
+        let indexActionInDisponible = this.actions.findIndex(itemAction => itemAction.id == actionNotOperativeItem.idActionInDisponible);
+        actionNotOperativeItem.actionsToCreate.forEach(actionToCreateInDisponible => {
+          this.actions.splice(indexActionInDisponible + 1, 0, actionToCreateInDisponible);
+          if (this.utilities.isNullOrUndefined(this.$draggableEdit.elements.find(itemElementPartner => itemElementPartner.id == actionToCreateInDisponible.elementId))) {
+            this.$draggableEdit.elements.push({
+              id: actionToCreateInDisponible.elementId,
+              elementId: actionToCreateInDisponible.elementId,
+              value: actionToCreateInDisponible.elementName,
+              description: actionToCreateInDisponible.elementName,
+              elementType: actionToCreateInDisponible.elementTypeId,
+              company: actionToCreateInDisponible.elementCompanyShortName,
+              companyName: actionToCreateInDisponible.elementCompanyName,
+              system: actionToCreateInDisponible.system,
+              esquemaCalidad: actionToCreateInDisponible.qualityScheme,
+              disabled: 'false'
+            });
+          }
+        });
+      });
+    }
   }
 
   changePositionActions(actions) {
