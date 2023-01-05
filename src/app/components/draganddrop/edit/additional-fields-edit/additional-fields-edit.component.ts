@@ -849,37 +849,41 @@ export class AdditionalFieldsEditComponent implements OnInit {
     
     var filterData = this.list.filter(item => item.label == label);
     if (filterData != undefined) {
-      filterData.forEach(field => {
-        switch (label) {
-          case environment.type_values.associateConsignment.description:
-            let value = !isNullOrUndefined(event.itemData) ? event.itemData.description : null
-            this.action[this.convertString.lowerCaseFirstLetter(field.fieldName)] = value;
-            this.getOriginValueFromConsignment(value);
-            break;
-
-          case environment.type_values.esquemaSuplementario.description:
-
-            this.action['espId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.id;
-            this.action['espName'] = isNullOrUndefined(event.itemData) ? null : event.itemData.description;
-            this.action['espElementId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.protectedElementId;
-
-            break;
-
-          case environment.type_values.detailedCause.label:
-            if (event.itemData == null) { return }
-            this.valueChangeListWhenCausaDetallada(event, cause);
-            break;
-
-          default:
-            this.valueChangeListWhenDefault(event, field, label, cause);
-            break;
-        }
-      });
+      this.setListByAction(filterData, event, label, cause);
     }
     if (label == environment.subSystemField) {
       this.action.subSystemUnavailableAction = event.itemData.value;
     }
     this.validateEmptyFields(null, event);
+  }
+
+  setListByAction(filterData, event, label, cause){
+    filterData.forEach(field => {
+      switch (label) {
+        case environment.type_values.associateConsignment.description:
+          let value = !isNullOrUndefined(event.itemData) ? event.itemData.description : null
+          this.action[this.convertString.lowerCaseFirstLetter(field.fieldName)] = value;
+          this.getOriginValueFromConsignment(value);
+          break;
+
+        case environment.type_values.esquemaSuplementario.description:
+
+          this.action['espId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.id;
+          this.action['espName'] = isNullOrUndefined(event.itemData) ? null : event.itemData.description;
+          this.action['espElementId'] = isNullOrUndefined(event.itemData) ? null : event.itemData.protectedElementId;
+
+          break;
+
+        case environment.type_values.detailedCause.label:
+          if (event.itemData == null) { return }
+          this.valueChangeListWhenCausaDetallada(event, cause);
+          break;
+
+        default:
+          this.valueChangeListWhenDefault(event, field, label, cause);
+          break;
+      }
+    });
   }
 
   setActionListForSubsystem(event, subSystemField){
@@ -1083,74 +1087,102 @@ export class AdditionalFieldsEditComponent implements OnInit {
     else if (event != null && additionalField == null) {
       emptyFieldCount = 0;//contador de campos faltantes
       //Validacion de los campos tipo lista en campos adicionales dinamicos
-      this.list.forEach(item => {
-        if (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != null && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != undefined) {
-          if (event.itemData != null && event.itemData != undefined) {
-            this.emptyField = (event.itemData == null)
-            emptyFieldCount = !this.emptyField ? emptyFieldCount : emptyFieldCount++;
-          } else {
-            this.emptyField = (this.action[item.fieldName] == null);
-            emptyFieldCount = !this.emptyField ? emptyFieldCount : emptyFieldCount++;
-          }
-        } else { emptyFieldCount++; }
-      })
+      emptyFieldCount = this.validateEmptyFieldForList(emptyFieldCount, event);
       //Validacion de los campos de texto en campos adicionales dinamicos
-      this.textFields.forEach(item => {
-        if (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != '' && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != null) {
-          if (event.srcElement == undefined || event.srcElement == null) {
-            this.emptyField = (this.action[item.fieldName] == '');
-          } else {
-            this.emptyField = (event.srcElement.value == '');
-          }
-          emptyFieldCount = this.emptyField ? emptyFieldCount++ : emptyFieldCount;
-        } else { emptyFieldCount++; }
-      })
+      emptyFieldCount = this.validateEmptyFieldForText(emptyFieldCount, event);
       //Validacion de los campos tipo numerico en campos adicionales dinamicos
-      this.numberFields.forEach(item => {
-        if (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != null) {
-          if (event.srcElement == undefined || event.srcElement == null) {
-            this.emptyField = this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] < 0;
-          } else {
-            this.emptyField = (event.srcElement.value.replace('%', '') == '');
-          }
-          if (this.emptyField) {
-            emptyFieldCount++;
-          }
-        } else { emptyFieldCount++; }
-      })
+      emptyFieldCount = this.validateEmptyFieldForNumber(emptyFieldCount, event);
       this.emptyField = (emptyFieldCount != 0);
     }
     else {
       emptyFieldCount = 0;//contador de campos faltantes
       //Validacion de los campos tipo lista en campos adicionales dinamicos
-      this.list.forEach(item => {
-        if (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != null && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != undefined) {
-          this.emptyField = (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] == null);
-          emptyFieldCount = !this.emptyField ? emptyFieldCount : emptyFieldCount++;
-        } else { emptyFieldCount++; }
-      })
+      emptyFieldCount = this.validateEmptyFieldForListForDynamicFields(emptyFieldCount);
 
       //Validacion de los campos de texto en campos adicionales dinamicos
-      this.textFieldsList.forEach(item => {
-        if (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != '' && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != null) {
-          this.emptyField = (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] == '');
-          emptyFieldCount = this.emptyField ? emptyFieldCount++ : emptyFieldCount;
-        } else {
-          emptyFieldCount++;
-        }
-      })
+      emptyFieldCount = this.validateEmptyFieldForTextForDynamicFields(emptyFieldCount);
       //Validacion de los campos tipo numerico en campos adicionales dinamicos
-      this.numberFields.forEach(item => {
-        if (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != null) {
-          this.emptyField = (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)].toString().length == 0);
-          if (this.emptyField) {
-            emptyFieldCount++;
-          }
-        } else { emptyFieldCount++; }
-      })
+      emptyFieldCount = this.validateEmptyFieldForNumberForDynamicFields(emptyFieldCount);
       this.emptyField = (emptyFieldCount != 0)
     }
     this.colorChange(this.emptyField);
+  }
+
+  validateEmptyFieldForList(emptyFieldCount, event){
+    this.list.forEach(item => {
+      if (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != null && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != undefined) {
+        if (event.itemData != null && event.itemData != undefined) {
+          this.emptyField = (event.itemData == null)
+          emptyFieldCount = !this.emptyField ? emptyFieldCount : emptyFieldCount++;
+        } else {
+          this.emptyField = (this.action[item.fieldName] == null);
+          emptyFieldCount = !this.emptyField ? emptyFieldCount : emptyFieldCount++;
+        }
+      } else { emptyFieldCount++; }
+    })
+    return emptyFieldCount;
+  }
+  validateEmptyFieldForListForDynamicFields(emptyFieldCount){
+    this.list.forEach(item => {
+      if (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != null && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != undefined) {
+        this.emptyField = (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] == null);
+        emptyFieldCount = !this.emptyField ? emptyFieldCount : emptyFieldCount++;
+      } else { emptyFieldCount++; }
+    })
+    return emptyFieldCount;
+  }
+  validateEmptyFieldForText(emptyFieldCount, event){
+    this.textFields.forEach(item => {
+      if (this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != '' && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] != null) {
+        if (event.srcElement == undefined || event.srcElement == null) {
+          this.emptyField = (this.action[item.fieldName] == '');
+        } else {
+          this.emptyField = (event.srcElement.value == '');
+        }
+        emptyFieldCount = this.emptyField ? emptyFieldCount++ : emptyFieldCount;
+      } else { emptyFieldCount++; }
+    });
+    return emptyFieldCount;
+  }
+
+  validateEmptyFieldForTextForDynamicFields(emptyFieldCount){
+    this.textFieldsList.forEach(item => {
+      if (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != '' && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != null) {
+        this.emptyField = (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] == '');
+        emptyFieldCount = this.emptyField ? emptyFieldCount++ : emptyFieldCount;
+      } else {
+        emptyFieldCount++;
+      }
+    });
+    return emptyFieldCount;
+  }
+
+  validateEmptyFieldForNumber(emptyFieldCount, event){
+    this.numberFields.forEach(item => {
+      if (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != null) {
+        if (event.srcElement == undefined || event.srcElement == null) {
+          this.emptyField = this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] < 0;
+        } else {
+          this.emptyField = (event.srcElement.value.replace('%', '') == '');
+        }
+        if (this.emptyField) {
+          emptyFieldCount++;
+        }
+      } else { emptyFieldCount++; }
+    })
+    return emptyFieldCount;
+  }
+
+  validateEmptyFieldForNumberForDynamicFields(emptyFieldCount){
+    this.numberFields.forEach(item => {
+      if (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != undefined && this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)] != null) {
+        this.emptyField = (this.action[this.convertString.lowerCaseFirstLetter(item[0].fieldName)].toString().length == 0);
+        if (this.emptyField) {
+          emptyFieldCount++;
+        }
+      } else { emptyFieldCount++; }
+    })
+    return emptyFieldCount;
   }
 
   validateEmptyFieldsIfIsNew(additionalField){
