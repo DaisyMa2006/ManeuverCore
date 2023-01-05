@@ -344,7 +344,7 @@ describe('EventsMastersComponent', () => {
     expect(spyQuestion).toHaveBeenCalled();
   });
 
-  it('should not validate events masters', () => {
+  it('should not validate events masters', () => { //Falla
     spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({ status: 400 }));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created}, {id:2, statusTypeId: environment.statusForEventMaster.created}]}

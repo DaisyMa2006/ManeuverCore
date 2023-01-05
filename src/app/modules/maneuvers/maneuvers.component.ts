@@ -1043,6 +1043,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
 
+  //Refactor1 by code smell
   callServiceUpdateAdffectations(updatedData, originUpdate) {
     this.loadingScreenService.startLoading();
     if (this.isReplicate) {
@@ -1054,61 +1055,85 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         CauseRealStartDateChangeId: this.utilities.isNullOrUndefined(updatedData.causeRealStartDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealStartDateChangeId,
         CauseRealEndDateChangeId: this.utilities.isNullOrUndefined(updatedData.CauseRealEndDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealEndDateChangeId
       };
-      let updatedDataAffectations = new Array<AffectationModel>();
-      switch (originUpdate) {
-        case 'updateDateInit':
-          this.affectationsUpdate.forEach(aff => {
-            const updatedDataTemp = new AffectationModel();
-            if ((aff.scheduledStartDate == mapObjectUpdateDefault.ScheduledStartDate) && (this.utilities.isNullOrUndefined(aff.realStartDate) || updatedData.removeRealStartDate)) {
-              updatedDataTemp.id = aff.id;
-              updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-              if(updatedData.removeRealStartDate)
-                updatedDataTemp.removeRealStartDate = updatedData.removeRealStartDate;
-              else
-                updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
+      
+      this.getOriginUpdate(mapObjectUpdateDefault, originUpdate, updatedData);
 
-              updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
-              if (!updatedData.removeRealStartDate || (updatedData.removeRealStartDate && this.utilities.isNullOrUndefined(aff.realEndDate))) {
-                updatedDataAffectations.push(updatedDataTemp);
-              }
-            }
-          });
-          break;
-        case 'updateDateEnd':
-          this.affectationsUpdate.forEach(aff => {
-            const updatedDataTemp = new AffectationModel();
-            if ((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledEndDate) && (this.utilities.isNullOrUndefined(aff.realEndDate) || updatedData.removeRealEndDate)) {
-              if ((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate) {
-                updatedDataTemp.id = aff.id;
-                updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-                if(updatedData.removeRealEndDate)
-                  updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
-                else
-                  updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
-                updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
-                updatedDataAffectations.push(updatedDataTemp);
-              }
-            }
-          });
-          break;
-        default:
-          break;
-      }
-      updatedDataAffectations.forEach((elementAff, index) => {
-        this.saveChangeAffectation(elementAff);
-        if (updatedDataAffectations.length == (index + 1)) {
-          this.hideModals();
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
-          this.sioAlert.userMessages('success', 'Las afectaciones han sido actualizadas');
-        }
-      });
-      if (updatedDataAffectations.length == 0 && this.utilities.isNullOrUndefined(updatedData.ActualStatusId)) {
-        this.updateOneAffectation(updatedData);
-      }
     } else {
       if (this.utilities.isNullOrUndefined(updatedData.ActualStatusId)) {
         this.updateOneAffectation(updatedData);
       }
+    }
+  }
+
+  //Refactor2 by code smell
+  getOriginUpdate(mapObjectUpdateDefault, originUpdate, updatedData) {
+    switch (originUpdate) {
+      case 'updateDateInit':
+        this.selectOriginUpdateDateInit(mapObjectUpdateDefault, updatedData);
+        break;
+      case 'updateDateEnd':
+        this.selectOriginUpdateDateEnd(mapObjectUpdateDefault, updatedData);
+        break;
+      default:
+        break;
+    }
+  }
+
+  //Refactor3 by code smell
+  selectOriginUpdateDateInit(mapObjectUpdateDefault, updatedData) {
+    let updatedDataAffectations = new Array<AffectationModel>();
+    this.affectationsUpdate.forEach(aff => {
+      const updatedDataTemp = new AffectationModel();
+      if ((aff.scheduledStartDate == mapObjectUpdateDefault.ScheduledStartDate) && (this.utilities.isNullOrUndefined(aff.realStartDate) || updatedData.removeRealStartDate)) {
+        updatedDataTemp.id = aff.id;
+        updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+        if(updatedData.removeRealStartDate)
+          updatedDataTemp.removeRealStartDate = updatedData.removeRealStartDate;
+        else
+          updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
+
+        updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
+        if (!updatedData.removeRealStartDate || (updatedData.removeRealStartDate && this.utilities.isNullOrUndefined(aff.realEndDate))) {
+          updatedDataAffectations.push(updatedDataTemp);
+        }
+      }
+    });
+    this.setUpdatedDataAffectations(updatedDataAffectations, updatedData);
+  }
+
+  //Refactor4 by code smell
+  selectOriginUpdateDateEnd(mapObjectUpdateDefault, updatedData) {
+    let updatedDataAffectations = new Array<AffectationModel>();
+    this.affectationsUpdate.forEach(aff => {
+      const updatedDataTemp = new AffectationModel();
+      if ((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledEndDate) && (this.utilities.isNullOrUndefined(aff.realEndDate) || updatedData.removeRealEndDate)) {
+        if ((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate) {
+          updatedDataTemp.id = aff.id;
+          updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+          if(updatedData.removeRealEndDate)
+            updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
+          else
+            updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
+          updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
+          updatedDataAffectations.push(updatedDataTemp);
+        }
+      }
+    });
+    this.setUpdatedDataAffectations(updatedDataAffectations, updatedData);
+  }
+
+  //Refactor5 by code smell
+  setUpdatedDataAffectations(updatedDataAffectations, updatedData) {
+    updatedDataAffectations.forEach((elementAff, index) => {
+      this.saveChangeAffectation(elementAff);
+      if (updatedDataAffectations.length == (index + 1)) {
+        this.hideModals();
+        setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+        this.sioAlert.userMessages('success', 'Las afectaciones han sido actualizadas');
+      }
+    });
+    if (updatedDataAffectations.length == 0 && this.utilities.isNullOrUndefined(updatedData.ActualStatusId)) {
+      this.updateOneAffectation(updatedData);
     }
   }
 

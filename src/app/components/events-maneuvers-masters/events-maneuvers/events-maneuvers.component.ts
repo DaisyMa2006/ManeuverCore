@@ -961,21 +961,15 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    if(!this.utilities.isNullOrUndefined(data.elementName))
-    {
-      if(data.elementName.length > 50) 
-      {
+    if(!this.utilities.isNullOrUndefined(data.elementName)) {
+      if(data.elementName.length > 50) {
         this.flow.description = data.elementName.slice(0, 50);
-      } 
-      else 
-      {
+      } else {
         this.flow.description = data.elementName;
       }
-    }
-    else 
-    {
+    } else {
       this.flow.description='';
-    };
+    }
     
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
@@ -1217,20 +1211,7 @@ export class EventsManeuversComponent implements OnInit {
       this.setCheckTimeClickedSave(actionsData);
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
         if (resp) {
-          if(newEvent){
-            this.countActons++;
-            if(this.countActons == this.actionsInEventClone.length){
-              this.loadingScreenService.stopLoading();
-              this.openWindowActionsInEdit(this.event,true);
-            }else{
-              if(this.countActons < this.actionsInEventClone.length){
-                this.clickedSave(this.event.actionsTemporary[this.countActons], true);
-              }
-            }
-          }else{
-            this.loadingScreenService.stopLoading();
-            this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
-          }
+          this.saveActionSuccess(newEvent);
         }
       },
         error => {
@@ -1238,6 +1219,24 @@ export class EventsManeuversComponent implements OnInit {
           this.loadingScreenService.stopLoading();
         })
     } else { this.loadingScreenService.stopLoading(); }
+  }
+
+  //Refactor by code smell
+  saveActionSuccess(newEvent) {
+    if(newEvent){
+      this.countActons++;
+      if(this.countActons == this.actionsInEventClone.length){
+        this.loadingScreenService.stopLoading();
+        this.openWindowActionsInEdit(this.event,true);
+      }else{
+        if(this.countActons < this.actionsInEventClone.length){
+          this.clickedSave(this.event.actionsTemporary[this.countActons], true);
+        }
+      }
+    }else{
+      this.loadingScreenService.stopLoading();
+      this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
+    }
   }
 
   editActionsService(actionsData, actionsArray) {
