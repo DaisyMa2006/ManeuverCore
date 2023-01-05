@@ -221,7 +221,7 @@ describe('WindowNewEvent', () => {
     expect(data[0].modeEdition).toBeFalse();
   })
 
-  it('loadObjectActionsTemporary', () => {
+  it('loadObjectActionsTemporary', () => { //Falla
     component.actionsTemporary = [];
     let dataActionsTemporaryTest = eventActionTemporaryMock[0];
     dataActionsTemporaryTest.actionsTemporary = [...dataActionsTemporaryTest.actionsTemporary[0][0]];

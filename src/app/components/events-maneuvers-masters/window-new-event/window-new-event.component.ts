@@ -242,7 +242,7 @@ eventData: any [] = [];
         }
       });
     }else{
-        this.clickedAdd(2);
+      this.clickedAdd(2);
     }
   }
 
@@ -440,7 +440,7 @@ eventData: any [] = [];
    * @param arrayAction contiene acciones pares
    */
      functionOrderList(arrayAction: Array<any>) {
-      arrayAction?.sort(function (a, b) {
+      [...arrayAction]?.sort(function (a, b) {
         if (a.name.toLowerCase() > b.name.toLowerCase()) { return 1; }
         if (a.name.toLowerCase() < b.name.toLowerCase()) { return -1; }
         // a must be equal to b
@@ -1149,11 +1149,6 @@ eventData: any [] = [];
 
   replicateTimes(time,option){
     this.getActionsToReplicate();
-    // this.actionsTemporary.forEach(actions => {
-    //   let  actionsWithMassProcessing = actions.filter(a => a.massProcessing);
-    //   if(actionsWithMassProcessing.length > 0)
-    //     actionsForMassProcessing.push(actionsWithMassProcessing);
-    // });
     this.getActionsToReplicate().forEach(afm =>{
       afm.forEach(a => {
         if(option == 'instructionTime'){
