@@ -1670,9 +1670,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         actionsInDisponible.push(action);
       }
     }
-    for (let i = 0; i < this.actions.length; i++) {
-      
-    }
     return {actionsDisponible: actionsDisponible, actionsInDisponible : actionsInDisponible};
   }
 
