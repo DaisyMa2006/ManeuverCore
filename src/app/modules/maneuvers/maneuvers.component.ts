@@ -1067,50 +1067,62 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   //Refactor2 by code smell
   getOriginUpdate(mapObjectUpdateDefault, originUpdate, updatedData) {
-    let updatedDataAffectations = new Array<AffectationModel>();
     switch (originUpdate) {
       case 'updateDateInit':
-        this.affectationsUpdate.forEach(aff => {
-          const updatedDataTemp = new AffectationModel();
-          if ((aff.scheduledStartDate == mapObjectUpdateDefault.ScheduledStartDate) && (this.utilities.isNullOrUndefined(aff.realStartDate) || updatedData.removeRealStartDate)) {
-            updatedDataTemp.id = aff.id;
-            updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-            if(updatedData.removeRealStartDate)
-              updatedDataTemp.removeRealStartDate = updatedData.removeRealStartDate;
-            else
-              updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
-
-            updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
-            if (!updatedData.removeRealStartDate || (updatedData.removeRealStartDate && this.utilities.isNullOrUndefined(aff.realEndDate))) {
-              updatedDataAffectations.push(updatedDataTemp);
-            }
-          }
-        });
+        this.selectOriginUpdateDateInit(mapObjectUpdateDefault, updatedData);
         break;
       case 'updateDateEnd':
-        this.affectationsUpdate.forEach(aff => {
-          const updatedDataTemp = new AffectationModel();
-          if ((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledEndDate) && (this.utilities.isNullOrUndefined(aff.realEndDate) || updatedData.removeRealEndDate)) {
-            if ((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate) {
-              updatedDataTemp.id = aff.id;
-              updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-              if(updatedData.removeRealEndDate)
-                updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
-              else
-                updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
-              updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
-              updatedDataAffectations.push(updatedDataTemp);
-            }
-          }
-        });
+        this.selectOriginUpdateDateEnd(mapObjectUpdateDefault, updatedData);
         break;
       default:
         break;
     }
-    this.setUpdatedDataAffectations(updatedDataAffectations, updatedData);
   }
 
   //Refactor3 by code smell
+  selectOriginUpdateDateInit(mapObjectUpdateDefault, updatedData) {
+    let updatedDataAffectations = new Array<AffectationModel>();
+    this.affectationsUpdate.forEach(aff => {
+      const updatedDataTemp = new AffectationModel();
+      if ((aff.scheduledStartDate == mapObjectUpdateDefault.ScheduledStartDate) && (this.utilities.isNullOrUndefined(aff.realStartDate) || updatedData.removeRealStartDate)) {
+        updatedDataTemp.id = aff.id;
+        updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+        if(updatedData.removeRealStartDate)
+          updatedDataTemp.removeRealStartDate = updatedData.removeRealStartDate;
+        else
+          updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
+
+        updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
+        if (!updatedData.removeRealStartDate || (updatedData.removeRealStartDate && this.utilities.isNullOrUndefined(aff.realEndDate))) {
+          updatedDataAffectations.push(updatedDataTemp);
+        }
+      }
+    });
+    this.setUpdatedDataAffectations(updatedDataAffectations, updatedData);
+  }
+
+  //Refactor4 by code smell
+  selectOriginUpdateDateEnd(mapObjectUpdateDefault, updatedData) {
+    let updatedDataAffectations = new Array<AffectationModel>();
+    this.affectationsUpdate.forEach(aff => {
+      const updatedDataTemp = new AffectationModel();
+      if ((aff.scheduledEndDate == mapObjectUpdateDefault.ScheduledEndDate) && (this.utilities.isNullOrUndefined(aff.realEndDate) || updatedData.removeRealEndDate)) {
+        if ((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate) {
+          updatedDataTemp.id = aff.id;
+          updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+          if(updatedData.removeRealEndDate)
+            updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
+          else
+            updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
+          updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
+          updatedDataAffectations.push(updatedDataTemp);
+        }
+      }
+    });
+    this.setUpdatedDataAffectations(updatedDataAffectations, updatedData);
+  }
+
+  //Refactor5 by code smell
   setUpdatedDataAffectations(updatedDataAffectations, updatedData) {
     updatedDataAffectations.forEach((elementAff, index) => {
       this.saveChangeAffectation(elementAff);
