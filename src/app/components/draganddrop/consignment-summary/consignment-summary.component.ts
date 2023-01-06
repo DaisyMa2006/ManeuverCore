@@ -50,8 +50,6 @@ export class ConsignmentSummaryComponent implements OnInit {
         consingment.dateMin = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
           let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? moment(affectationOne) : moment(affectationOne.scheduledStartDate);
           let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledStartDate);
-          /*return valueOne <= valueTwo ? utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? affectationOne : affectationOne.scheduledStartDate :
-          utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? affectationTwo : affectationTwo.scheduledStartDate;*/
 
           if(valueOne <= valueTwo)
           { 

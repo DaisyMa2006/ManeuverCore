@@ -221,7 +221,7 @@ export class SuspensionModalComponent implements OnInit {
     this.causeValueSelect = data.causeValue;
     this.observation = data.observation;
     const indexData = this.data.findIndex(s => s.id == data.id);
-    this.data.forEach(item => { item.modeEdition = !(item.id != this.data[indexData].id) });
+    this.data.forEach(item => { item.modeEdition = item.id == this.data[indexData].id });
     this.data = [...this.data];
   }
 
@@ -392,9 +392,10 @@ export class SuspensionModalComponent implements OnInit {
 
   createObjectDataOldSuspension(data){
     var returnOldObject = [];
+    if(!isNullOrUndefined(data)){
     data.forEach(old => {
       returnOldObject.push(this.createObjectFlagSuspension(old));
-    });
+    });}
     return returnOldObject;
   }
 }

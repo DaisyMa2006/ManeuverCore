@@ -1,0 +1,34 @@
+.notification-error {
+    font-size: 2.3rem !important;
+    color: #f27474;
+    align-self: left;
+}
+
+.error-messages, #SuccessMessages {
+    margin-left: -28px;
+    margin-top: 5px;
+    color: #949494;
+    font-weight: normal;
+    font-size: 0.875rem;
+}
+
+.notification-success {
+    font-size: 2.3rem !important;
+    color: #a5dc86;
+    align-self: left;
+}
+
+.error-rows {
+    padding-top: 3%;
+}
+
+.error-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.errors {
+    margin-left: 10px;
+}
+
