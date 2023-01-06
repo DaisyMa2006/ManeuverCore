@@ -25,7 +25,7 @@ import { maneuversMocksService } from '@utils/mocks/maneuversMocks';
 import { ReceleService } from '@services/sio/recele.service';
 import { of } from 'rxjs';
 
-fdescribe('ConsignmentReportComponent', () => {
+describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
   let fixture: ComponentFixture<ConsignmentReportComponent>;
   let consignmentsMocks = new ConsignamentsMocks();
