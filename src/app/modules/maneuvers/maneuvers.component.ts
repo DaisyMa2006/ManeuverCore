@@ -632,19 +632,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   async openconsignmentReportModal(data) {
-    let objectData = {
-      panel: 'maneuvers', 
-      consignmentId: data.consecutive, 
-      dataGridReport: (JSON.stringify(this.dataGridReport)),
-      dateConsult: this.consigmentsFilter.ScheduledStartDate
-    }
-
     let objectTest = {
       panel: 'maneuvers', 
       consignmentId: data.consecutive,
       dateConsult: this.consigmentsFilter.ScheduledStartDate
     }
-    localStorage.setItem('dataObjectReport', JSON.stringify(objectData));
     localStorage.setItem('dataFilters', JSON.stringify(objectTest));
     window.open("/maniobras/detalle-consignaciones");
   }
