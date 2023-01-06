@@ -112,23 +112,43 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.consignmentImpact = new OperativeImpactLevelModel();
   }
 
-  ngOnInit() {     
+  ngOnInit() {   
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    this.dataUrl =  JSON.parse(localStorage.getItem('dataObjectReport'));
+    this.getFiltersQueryPanel();
+  }
+
+  //Consulta las consignaciones para el reporte
+  getFiltersQueryPanel() {
+    let filtersQuery = JSON.parse(localStorage.getItem('TempFilter'));
+    let filterSend = JSON.parse(localStorage.getItem('dataFilters'));
+    this.maneuversService.get(filtersQuery).then((data) => {
+      data = this.utilsSecuences.listSecuences(data);
+      this.dataUrl = data;
+      this.utilsSecuences.maneuverSecuence(this.dataUrl);
+      this.utilsSecuences.asignationStructFlag(this.dataUrl);
+      this.utilsSecuences.calculateFlagPreAuthorization(this.dataUrl);
+      this.setFiltersReport(filterSend);
+    }).catch((error) => {
+      console.log('error', error);
+    });
+  }
+
+  /* istanbul ignore next */
+  setFiltersReport(filters) {
     this.pageSettings = { pageSizes: true, pageSize: 10 };
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filterSettings = { type: 'Excel' };
     this.filter = { type: 'Excel' };
     this.selectionSettings = { mode: 'Both' };
-    this.typePanel = this.dataUrl.panel;
-    this.consignmentId = this.dataUrl.consignmentId;
-    this.dateConsult = this.dataUrl.dateConsult;
-    this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
-    this.dataGridReportN = JSON.parse(this.dataUrl.dataGridReport);
-    this.data = this.dataGridReportN.find(consigment => consigment.id == this.consignmentId);
 
-    if (this.utilities.isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
+    this.typePanel = filters.panel;
+    this.consignmentId = filters.consignmentId;
+    this.dateConsult = filters.dateConsult;
+    this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
+    this.dataGridReportN = this.dataUrl;
+
+    this.data = this.dataGridReportN.find(consigment => consigment.id == this.consignmentId);
 
     if (this.data != null) {
       const dataConsignment: Array<any> = [this.data];
@@ -271,7 +291,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.gridReportConsignment.selectionModule.selectRows(rowIndex);
   }
 
-  rowSelected(args: any) {
+  rowSelected(args: any) {    
     let dataSelect = this.utilities.isNullOrUndefined(args.data.flag) ? args.data[0] : args.data;
     const dataFilter = this.dataConsultConsignment.filter(item => item.consecutive == dataSelect['consecutive']);
     this.dataConsignment = [dataSelect];
@@ -299,10 +319,10 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   redirectLink() {    
     if (this.typePanel == 'maneuvers') { //if (this.typePanel == 'maneuvers' && this.utilities.isNullOrUndefined(this.purl))
       this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
-    } // else {
-    //   this.router.navigate([this.purl]);
-    // }
-    localStorage.removeItem('dataObjectReport');
+    } else {
+      this.router.navigate([this.purl]);
+    }
+    localStorage.removeItem('dataFilters');
   }
 
   //Invocación a modal de flujos de maniobra
