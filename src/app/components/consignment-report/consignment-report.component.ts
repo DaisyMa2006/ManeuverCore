@@ -118,6 +118,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.getFiltersQueryPanel();
   }
 
+  //Consulta las consignaciones para el reporte
   getFiltersQueryPanel() {
     let filtersQuery = JSON.parse(localStorage.getItem('TempFilter'));
     let filterSend = JSON.parse(localStorage.getItem('dataFilters'));
