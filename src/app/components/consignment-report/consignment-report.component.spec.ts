@@ -233,8 +233,16 @@ describe('ConsignmentReportComponent', () => {
     expect(dataOrder[0].scheduledStartDate).toContain("2013-08-15T08:00:00");
   });
 
-  it('should redirect to link', () => {
+  it('should redirect to link else', () => {
     spyOn(router, 'navigate');
+    component.purl = '/maniobras/tablero-control-ejecuciones';
+    component.redirectLink();
+    expect(router.navigate).toHaveBeenCalledWith([component.purl]);
+  });
+
+  it('should redirect to link if', () => {
+    spyOn(router, 'navigate');
+    component.typePanel = 'maneuvers';
     component.purl = '/maniobras/tablero-control-ejecuciones';
     component.redirectLink();
     expect(router.navigate).toHaveBeenCalledWith([component.purl]);
@@ -337,4 +345,16 @@ describe('ConsignmentReportComponent', () => {
     component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
     expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
   });
+
+  it('Should test searchConsignments', () => {
+    spyOn(maneuversService, 'get').and.returnValue(Promise.resolve([]));
+    component.utilsSecuences = new UtilsSecuences();
+    component.utilsSecuences.maneuverSecuence = () => { }
+    component.utilsSecuences.listSecuences = () => true
+    component.utilsSecuences.asignationStructFlag = () => { }
+    component.utilsSecuences.calculateFlagPreAuthorization = () => { }
+    component.getFiltersQueryPanel();
+    expect(maneuversService.get).toHaveBeenCalled();
+  });
+
 });

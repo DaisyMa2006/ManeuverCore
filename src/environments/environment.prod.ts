@@ -915,4 +915,41 @@ export const environment = {
     unidadHidraulica:"UnidadHidraulica",
     planta:"Planta"
   },
+
+  methodsForLoadFile: [
+    "validateEvent", "validateMc", "validatePeriod", "validatePens", "validateEns", "validateDate"
+  ],
+
+  errorsInFileByField: [
+    {
+      method: "general",
+      errors:["El archivo no cumple con la estructura especificada en la fila ", ", columna "]
+    },
+    {
+      method: "validateEvent",
+      errors:["OK", "El evento no está registrado.", "El campo Evento es obligatorio.", "El evento debe estar en estado validado para cargar el ENS."]
+    },
+    {
+      method: "validateMc",
+      errors:["OK", "El mercado no está registrado.", "El campo MC es obligatorio."]
+    },
+    {
+      method: "validatePeriod",
+      errors:["OK", "El periodo no es válido(Ej: P01).", "El campo Periodo es obligatorio."]
+    },
+    {
+      method: "validatePens",
+      errors:["OK", "El PENS no es válido.", "El campo PENS es obligatorio."]
+    },
+    {
+      method: "validateEns",
+      errors: ["OK", "El ENS no es válido.", "El campo ENS es obligatorio."]
+    },
+    {
+      method: "validateDate",
+      errors: ["OK", "La fecha no es válida(Ej: 24/12/2022 14:07).","El campo Fecha de registro es obligatorio."]
+    }
+  ],
+
+  StatusTypeIdValidated: "EDFB190F-C84E-4DD0-B42E-0D0D32CD6A8F"
 };

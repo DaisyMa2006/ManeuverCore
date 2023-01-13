@@ -17,6 +17,7 @@ const routes: Routes = [
   { path: mf + SioManeuRoutes.tableroControl.url, component: ManeuversComponent },
   { path: mf + SioManeuRoutes.tableroControl.url + '/:consigmentId', component: ManeuversComponent },
   { path: mf + SioManeuRoutes.eventos.url, component: EventsPanelComponent },
+  { path: mf + SioManeuRoutes.eventos.url + '/:dateMasterEvent/:consecutiveMasterEvent', component: EventsPanelComponent },
   { path: mf + SioManeuRoutes.eventos.url + '/evento-no-programado/:action/:id', component: WindowNewEvent },
 
   { path: mf + ':panel/:id', component: ManeuversEditComponent },

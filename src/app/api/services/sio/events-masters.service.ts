@@ -1,6 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Http, Response } from "@angular/http";
+import { MasterEventsEnergyNotSupplied } from "@models/event-master-EnergyNotSupplied.model";
 import { Observable } from "rxjs";
 import { EventsMastersModel } from "src/app/model/event-master.model";
 import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
@@ -10,6 +11,18 @@ import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
   })
   export class EventsMastersService {
     constructor(private http: Http, private httpClient: HttpClient) { } 
+
+    getAllMasterEventsByFilters(filters: FiltersEventsMasters): Promise<any>{
+        return this.http
+        .post('masterEvent/GetAllMasterEvents', filters)
+        .toPromise()
+        .then(this.extractArrayData)
+        .catch(this.handleError);
+    }
+
+    addMasterEvents(enses: Array<MasterEventsEnergyNotSupplied>): Observable<any>{
+        return this.httpClient.post('masterEvent/AddMasterEventsEnergyNotsupplied', enses)
+    }
 
     getEventsMastersByFilters(filters: FiltersEventsMasters): Promise<any>{
         return this.http
