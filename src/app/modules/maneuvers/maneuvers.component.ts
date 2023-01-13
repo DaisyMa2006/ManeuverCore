@@ -248,6 +248,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   showAffectationsView: boolean = false;
   tooltipShowView: string = "Vista: Afectaciones día";
   agentSuspension: boolean;
+  userConst: any;
 
   constructor(
     private formBuider: FormBuilder,
@@ -312,6 +313,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.sioAlert.userMessages(typeMessage, message);
     }
     this.user = this.auth.user();//obtiene la información de loggin del usuario
+    const user = {...this.user};
+    this.userConst = {'userId': user['id'], 'userName': user['name']}
     if (localStorage.getItem('TempTextCons') != null) {
       this.search.text = localStorage.getItem('TempTextCons');
       this.grid.search(localStorage.getItem('TempTextCons'));
@@ -1210,7 +1213,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveChangeConsignment(consigmentData: ConsignacionesModel) {
     this.loadingScreenService.startLoading();
     const dateService = moment(this.date).format('YYYY-MM-DD');
-    this.maneuversService.updateFields(consigmentData, dateService, this.user['name'])
+    this.maneuversService.updateFields(consigmentData, dateService, this.userConst.userId, this.userConst.userName)
       .then(() => {
         this.hideModals();
         this.loadingScreenService.stopLoading();
