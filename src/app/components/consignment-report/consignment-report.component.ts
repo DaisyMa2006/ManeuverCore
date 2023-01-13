@@ -115,7 +115,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   ngOnInit() {   
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    this.getFiltersQueryPanel();
+    this.getFiltersQueryPanel();//Consulta las consignaciones
   }
 
   //Consulta las consignaciones para el reporte
