@@ -1,3 +1,4 @@
+import { MasterEventsAction } from '@models/event-master-actions.model';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
@@ -176,6 +177,7 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should test toolbarClick when the button selected is btnExcelExport', () => {
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
     let args = {item: {id: 'btnExcelExport'}};
     component.exportQueryToExcel = () => {}
     spyOn(component, 'exportQueryToExcel');
@@ -347,7 +349,7 @@ describe('EventsMastersComponent', () => {
   it('should not validate events masters', () => { //Falla
     spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({ status: 400 }));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
-    component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created}, {id:2, statusTypeId: environment.statusForEventMaster.created}]}
+    component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : []}, {id:2, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : []}]}
     component.validateEvents();
     expect(eventsMastersService.validateEvents).toHaveBeenCalled();
   });
