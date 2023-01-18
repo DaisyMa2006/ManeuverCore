@@ -399,6 +399,9 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   compareObject(object1, object2){
+    if((object1 == undefined && object2 != undefined) || (object2 == undefined && object1 != undefined)){
+      return false;
+    }
     const keysObject = JSON.parse(JSON.stringify(Object.keys(object1)));
     let resultCompare = true;
     keysObject.forEach(element => {

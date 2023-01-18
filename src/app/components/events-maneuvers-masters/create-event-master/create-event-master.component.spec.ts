@@ -446,4 +446,16 @@ describe('CreateEventMasterComponent', () => {
     const resultCompare = component.compareObject(obj1, obj2)
     expect(resultCompare).toBeFalse();
   });
+  it('should compare object with object1 undefined', () => {
+    const obj1 = undefined;
+    const obj2 = {name:{first: "Juanito2"}};
+    const resultCompare = component.compareObject(obj1, obj2)
+    expect(resultCompare).toBeFalse();
+  });
+  it('should compare object with object2 undefined', () => {
+    const obj1 = {name:{first: "Juanito1"}};
+    const obj2 = undefined;
+    const resultCompare = component.compareObject(obj1, obj2)
+    expect(resultCompare).toBeFalse();
+  });
 });
