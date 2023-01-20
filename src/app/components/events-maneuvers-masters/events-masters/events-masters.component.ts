@@ -122,11 +122,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     this.searchEventsMasters();
     this.getMarketList();
     this.getTypeEnsList();
-    const masterEvent = this.findMasterEventByConsecutive(consecutiveMasterEvent);
-    
-    if(masterEvent.length > 0){
-      this.onchangeCheck(masterEvent);
-    }
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();
   }
@@ -150,7 +145,9 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       return parseInt(x+"")
     })
     selecteds = JSON.parse(JSON.stringify(selecteds));
-    this.grid.selectRows(selecteds);
+    setTimeout(() => {
+      this.grid.selectRows(selecteds);
+    }, 500);
     this.eventsMaters = JSON.parse(JSON.stringify(this.eventsMaters));
   }
 
@@ -280,19 +277,19 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
         this.eventsMaters = this.setEnsAndSortByDate(dataEventsMasters);
+        setTimeout(() => {
+          this.grid.clearSelection();
+          this.validateButtonsGrid();
+        }, 500);
         if(this.dateMasterEvent && this.consecutiveMasterEvent){
           this.onchangeCheck(this.eventsMaters[this.eventsMaters.findIndex(item => item.consecutive == this.consecutiveMasterEvent)]);
-          this.validateButtonsGrid();
         }
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    setTimeout(() => {
-      this.grid.clearSelection();
-      this.validateButtonsGrid();
-    }, 500);
+    
     this.loadingScreenService.startLoading();
     this.eventsMastersService.getAllMasterEventsByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {
@@ -303,10 +300,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    setTimeout(() => {
-      this.grid.clearSelection();
-      this.validateButtonsGrid();
-    }, 500);
   }
 
   setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
