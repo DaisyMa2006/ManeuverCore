@@ -795,7 +795,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let errorInFile = posibleErrors[0];
 
       var regex = /(\d+)/g;
-      var p = period.match(regex);
+      var p = String(period).match(regex);
 
       if(!isNullOrUndefined(p)) {
         this.ensesToCreate[position].period = Number(p).toString();
