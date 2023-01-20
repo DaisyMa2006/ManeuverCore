@@ -283,6 +283,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         }, 500);
         if(this.dateMasterEvent && this.consecutiveMasterEvent){
           this.onchangeCheck(this.eventsMaters[this.eventsMaters.findIndex(item => item.consecutive == this.consecutiveMasterEvent)]);
+          this.validateButtonsGrid();
         }
       })
       .catch((error) => {
