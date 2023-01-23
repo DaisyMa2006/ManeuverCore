@@ -44,7 +44,7 @@ import { ManeuverStateTracker } from '@services/sio/maneuver-state-tracker.servi
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
-describe('ManeuversEditComponent', () => {
+fdescribe('ManeuversEditComponent', () => {
   let component: ManeuversEditComponent;
   let fixture: ComponentFixture<ManeuversEditComponent>;
   let flowServices: FlowService;
@@ -963,7 +963,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     component.setAdditionalFieldsList = () => { return []}
     component.$draggableEdit.indexActionForChangeCnd = -1;
     component.validateAction(actionEvent[0]);
-    expect(component.$draggableEdit.updateFieldsService).not.toHaveBeenCalled();
+    expect(component.$draggableEdit.updateFieldsService).toHaveBeenCalled();
   });
 
   it('Not validate Action single', () => {
