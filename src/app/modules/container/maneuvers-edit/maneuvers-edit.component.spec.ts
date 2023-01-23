@@ -44,7 +44,7 @@ import { ManeuverStateTracker } from '@services/sio/maneuver-state-tracker.servi
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
-fdescribe('ManeuversEditComponent', () => {
+describe('ManeuversEditComponent', () => {
   let component: ManeuversEditComponent;
   let fixture: ComponentFixture<ManeuversEditComponent>;
   let flowServices: FlowService;
