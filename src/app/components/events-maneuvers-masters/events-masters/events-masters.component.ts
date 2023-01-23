@@ -122,11 +122,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     this.searchEventsMasters();
     this.getMarketList();
     this.getTypeEnsList();
-    const masterEvent = this.findMasterEventByConsecutive(consecutiveMasterEvent);
-    
-    if(masterEvent.length > 0){
-      this.onchangeCheck(masterEvent);
-    }
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();
   }
@@ -150,7 +145,9 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       return parseInt(x+"")
     })
     selecteds = JSON.parse(JSON.stringify(selecteds));
-    this.grid.selectRows(selecteds);
+    setTimeout(() => {
+      this.grid.selectRows(selecteds);
+    }, 500);
     this.eventsMaters = JSON.parse(JSON.stringify(this.eventsMaters));
   }
 
@@ -280,6 +277,10 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       .then((dataEventsMasters) => {
         this.loadingScreenService.stopLoading();
         this.eventsMaters = this.setEnsAndSortByDate(dataEventsMasters);
+        setTimeout(() => {
+          this.grid.clearSelection();
+          this.validateButtonsGrid();
+        }, 500);
         if(this.dateMasterEvent && this.consecutiveMasterEvent){
           this.onchangeCheck(this.eventsMaters[this.eventsMaters.findIndex(item => item.consecutive == this.consecutiveMasterEvent)]);
           this.validateButtonsGrid();
@@ -289,10 +290,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    setTimeout(() => {
-      this.grid.clearSelection();
-      this.validateButtonsGrid();
-    }, 500);
+    
     this.loadingScreenService.startLoading();
     this.eventsMastersService.getAllMasterEventsByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {
@@ -303,10 +301,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
-    setTimeout(() => {
-      this.grid.clearSelection();
-      this.validateButtonsGrid();
-    }, 500);
   }
 
   setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
@@ -801,7 +795,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let errorInFile = posibleErrors[0];
 
       var regex = /(\d+)/g;
-      var p = period.match(regex);
+      var p = String(period).match(regex);
 
       if(!isNullOrUndefined(p)) {
         this.ensesToCreate[position].period = Number(p).toString();
@@ -856,10 +850,14 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let errorInFile = posibleErrors[0];
 
       let ep = /^(0[1-9]|[1-2]\d|3[01])(\/)(0[1-9]|1[012])\2(\d{4})$/;
-      let dateValue = date.split(' ');
+
+      if(ep.test(date))
+      {
+        var dateValue = date.split(' ');
+      }
       let epHour = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
 
-      if(dateValue.length == 2)
+      if(!isNullOrUndefined(dateValue) && dateValue.length == 2)
       {
         if(ep.test(dateValue[0]) && epHour.test(dateValue[1]))
         {

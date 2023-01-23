@@ -997,7 +997,7 @@
                         </label>
                         <dropdownlist [data]="statusCauses" [text]="'Seleccione el estado actual'"
                             (valueChange)="changeCause($event)" [value]="'id'" [description]="'value'"
-                            [defaultValue]="statusCauseValue" [enableClear]="false"></dropdownlist>
+                            [defaultValue]="model.CauseStatusChangeId" [enableClear]="false"></dropdownlist>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="title">
