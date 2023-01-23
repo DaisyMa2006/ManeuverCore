@@ -313,8 +313,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.sioAlert.userMessages(typeMessage, message);
     }
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    const user = {...this.user};
-    this.userConst = {'userId': user['id'], 'userName': user['name']}
+    const dataUser: any = JSON.parse(localStorage.getItem('userInfo'));
+    this.userConst = {'userId': dataUser.id, 'userName': dataUser.name};
     if (localStorage.getItem('TempTextCons') != null) {
       this.search.text = localStorage.getItem('TempTextCons');
       this.grid.search(localStorage.getItem('TempTextCons'));
