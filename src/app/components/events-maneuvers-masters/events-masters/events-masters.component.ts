@@ -850,11 +850,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let errorInFile = posibleErrors[0];
 
       let ep = /^(0[1-9]|[1-2]\d|3[01])(\/)(0[1-9]|1[012])\2(\d{4})$/;
-
-      if(ep.test(date))
-      {
-        var dateValue = date.split(' ');
-      }
+      var dateValue = String(date).split(' ');
       let epHour = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
 
       if(!isNullOrUndefined(dateValue) && dateValue.length == 2)
