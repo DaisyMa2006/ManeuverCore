@@ -1693,5 +1693,25 @@ describe('DraggableEditComponent', () => {
     component.selectedOnActionEvent(component.actions[0]);
     expect(component.getContentIndex).toHaveBeenCalled();
   });
+
+  it('should showModalWhenActionInEventMaster', () => {
+    component.$modalResultTextActionInMasterEvent = jasmine.createSpyObj('$modalResultTextActionInMasterEvent', ['widthModalResult','titleModalResult','showModalResultText']);
+    component.showModalWhenActionInEventMaster("Prueba");
+    expect(component.$modalResultTextActionInMasterEvent.widthModalResult).toBe('900px');
+  });
+
+  it('should showModalActionInMasterEvent', () => {
+    const spyModal = spyOn(component, 'showModalWhenActionInEventMaster');
+    component.showModalActionInMasterEvent("Prueba");
+    expect(spyModal).toHaveBeenCalled();
+  });
+
+  it('should showModalActionInMasterEvent with message', () => {
+    const spyModal = spyOn(component, 'showModalWhenActionInEventMaster');
+    component.showModalActionInMasterEvent("");
+    expect(spyModal).not.toHaveBeenCalled();
+  });
+  
+  
 });
 
