@@ -21,6 +21,7 @@ export class ModalEditTimesComponent implements OnInit {
 
   @Input() validated: any;
   @Output() changeTimeAction = new EventEmitter();
+  @Output() showActionInMasterEvent = new EventEmitter<string>();
   @ViewChild('instructionTimeDateTime') public instructionTimeDateTime: DatetimeComponent;
   @ViewChild('ocurrenceTimeDateTime') public ocurrenceTimeDateTime: DatetimeComponent;
   @ViewChild('confirmationTimeDateTime') public confirmationTimeDateTime: DatetimeComponent;
@@ -198,10 +199,13 @@ export class ModalEditTimesComponent implements OnInit {
           actionSave.confirmationTimeChecked = this.action.confirmationTimeChecked;
           actionSave.statusTypeId = this.action.statusTypeId;
           this.actionService.updateFields(actionSave, actionSave.id, this.validated.USUARIO_CND)
-            .then(() => {
+            .then((resp) => {
               if (i == this.selectedActions.length - 1) {
                 this.loadingScreenService.stopLoading();
                 this.hideModal();
+              }
+              if(resp['messageActionInMasterEvent'] != null && resp['messageActionInMasterEvent'] != ""){
+                this.showActionInMasterEvent.emit(resp['messageActionInMasterEvent']);
               }
             })
             .catch((error) => {
