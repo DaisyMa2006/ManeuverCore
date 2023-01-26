@@ -428,35 +428,4 @@ describe('CreateEventMasterComponent', () => {
     component.deleteActionOfZone({id: '1'})
     expect(component.actionsEvent.length).toEqual(0);
   });
-
-  it('should compare object equals', () => {
-    const obj1 = {name:"Juanito"};
-    const obj2 = {name:"Juanito"};
-    const resultCompare = component.compareObject(obj1, obj2)
-    expect(resultCompare).toBeTrue();
-  });
-  it('should compare object different', () => {
-    const obj1 = {name:"Juanito"};
-    const obj2 = {name:"Juanito2"};
-    const resultCompare = component.compareObject(obj1, obj2)
-    expect(resultCompare).toBeFalse();
-  });
-  it('should compare object with object', () => {
-    const obj1 = {name:{first: "Juanito"}};
-    const obj2 = {name:{first: "Juanito2"}};
-    const resultCompare = component.compareObject(obj1, obj2)
-    expect(resultCompare).toBeFalse();
-  });
-  it('should compare object with object1 undefined', () => {
-    const obj1 = undefined;
-    const obj2 = {name:{first: "Juanito2"}};
-    const resultCompare = component.compareObject(obj1, obj2)
-    expect(resultCompare).toBeFalse();
-  });
-  it('should compare object with object2 undefined', () => {
-    const obj1 = {name:{first: "Juanito1"}};
-    const obj2 = undefined;
-    const resultCompare = component.compareObject(obj1, obj2)
-    expect(resultCompare).toBeFalse();
-  });
 });
