@@ -399,7 +399,8 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   compareObject(object1, object2){
-    if((object1 == undefined && object2 != undefined) || (object2 == undefined && object1 != undefined)){
+    const initialValidation = [(object1.length != object2.length), (object1 == undefined && object2 != undefined), (object2 == undefined && object1 != undefined)];
+    if(initialValidation.includes(true)){
       return false;
     }
     const keysObject = JSON.parse(JSON.stringify(Object.keys(object1)));
