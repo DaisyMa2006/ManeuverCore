@@ -90,11 +90,17 @@
         <div class="col-md-1 px-0" style="max-width: 4.333333% !important;">
             <span class="label"><strong>Acción *</strong></span><br>
         </div>
-        <div class="col-md-1 px-0" style="max-width: 4% !important;">
-            <span class="label"><strong>MA/MC</strong></span><br>
+        <div class="col-md-1 px-0" style="max-width: 2% !important;">
+            <span class="label"><strong>MA</strong></span><br>
         </div>
-        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 4.333333% !important;">
-            <ejs-checkbox #checkbox [checked]="priorAuthorizationAll" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
+        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.7% !important;">
+            <ejs-checkbox #checkbox [checked]="priorAuthorizationAllMA" (change)="onChangeCheckHeader($event, 'priorAuthorizationMA')"></ejs-checkbox>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 2% !important;">
+            <span class="label"><strong>MC</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 2.4% !important;">
+            <ejs-checkbox #checkbox [checked]="priorAuthorizationAllMC" (change)="onChangeCheckHeader($event, 'priorAuthorizationMC')"></ejs-checkbox>
         </div>
         <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
             <span class="label"><strong>Instrucción</strong></span><br>
@@ -105,8 +111,17 @@
         <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
             <span class="label"><strong>Confirmación</strong></span><br>
         </div>
-        <div class="col-md-1" style="padding-left: 33px !important;" [ngClass]="{'disable-div': !editActionsAll}">
-            <ejs-checkbox #checkbox [checked]="massProcessingAll" (change)="onChangeCheckHeader($event, 'massProcessing')"></ejs-checkbox>
+        <div class="col-md-1 px-0" style="max-width: 1% !important;">
+            <span class="label"><strong>A</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.6% !important;">
+            <ejs-checkbox #checkbox [checked]="massProcessingAllA" (change)="onChangeCheckHeader($event, 'massProcessingA')"></ejs-checkbox>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 1% !important;">
+            <span class="label"><strong>C</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.7% !important;">
+            <ejs-checkbox #checkbox [checked]="massProcessingAllC" (change)="onChangeCheckHeader($event, 'massProcessingC')"></ejs-checkbox>
         </div>
     </div>
     <div class="card sio-card round-border">
