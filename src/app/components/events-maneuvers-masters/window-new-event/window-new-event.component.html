@@ -77,7 +77,40 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-5-header">
+        <div class="col-md-5 pl-5 pr-0 element-header">
+            <span class="label"><strong>Elemento *</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 4.333333% !important;">
+            <span class="label"><strong>Acción *</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 4% !important;">
+            <span class="label"><strong>MA/MC</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 4.1% !important;">
+            <ejs-checkbox #checkbox [checked]="priorAuthorizationAll" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
+            <span class="label"><strong>Instrucción</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
+            <span class="label"><strong>Ocurrencia</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0 confirmation-header">
+            <span class="label"><strong>Confirmación</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 1% !important; padding-top: 2px;">
+            <span class="label"><strong>A</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.6% !important;">
+            <ejs-checkbox #checkbox [checked]="massProcessingAllA" (change)="onChangeCheckHeader($event, 'massProcessingA')"></ejs-checkbox>
+        </div>
+        <div class="col-md-1 px-0" style="max-width: 1% !important; padding-top: 2px;">
+            <span class="label"><strong>C</strong></span><br>
+        </div>
+        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.2% !important;">
+            <ejs-checkbox #checkbox [checked]="massProcessingAllC" (change)="onChangeCheckHeader($event, 'massProcessingC')"></ejs-checkbox>
+        </div>
+        <div class="col-md-1 padding-set-buttons">
             <span (click)="clickedAdd(1)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="editActionsAll">                
             </span>
             <span (click)="clickedEditAndCancelAll(true)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!editActionsAll">                
@@ -86,42 +119,6 @@
             </span>
             <span (click)="clickedEditAndCancelAll(false)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="editActionsAll">                
             </span>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 4.333333% !important;">
-            <span class="label"><strong>Acción *</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 2% !important;">
-            <span class="label"><strong>MA</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.7% !important;">
-            <ejs-checkbox #checkbox [checked]="priorAuthorizationAllMA" (change)="onChangeCheckHeader($event, 'priorAuthorizationMA')"></ejs-checkbox>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 2% !important;">
-            <span class="label"><strong>MC</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 2.4% !important;">
-            <ejs-checkbox #checkbox [checked]="priorAuthorizationAllMC" (change)="onChangeCheckHeader($event, 'priorAuthorizationMC')"></ejs-checkbox>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
-            <span class="label"><strong>Instrucción</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
-            <span class="label"><strong>Ocurrencia</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
-            <span class="label"><strong>Confirmación</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 1% !important;">
-            <span class="label"><strong>A</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.6% !important;">
-            <ejs-checkbox #checkbox [checked]="massProcessingAllA" (change)="onChangeCheckHeader($event, 'massProcessingA')"></ejs-checkbox>
-        </div>
-        <div class="col-md-1 px-0" style="max-width: 1% !important;">
-            <span class="label"><strong>C</strong></span><br>
-        </div>
-        <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.7% !important;">
-            <ejs-checkbox #checkbox [checked]="massProcessingAllC" (change)="onChangeCheckHeader($event, 'massProcessingC')"></ejs-checkbox>
         </div>
     </div>
     <div class="card sio-card round-border">
@@ -132,7 +129,7 @@
                         <div *ngFor="let detail of actionDetail; let i=index">
                             <div class="col-md-12 py-1">
                                 <div  id="actionGeneral" class="row" *ngIf="i == 0 && !detail.compact">
-                                    <div class="col-md-3 mr-4 my-3 ml-3">
+                                    <div class="col-md-1 m-3 max-width-agent-full">
                                         <div class="row">
                                             <ejs-tooltip>
                                                 <ng-template #content>
@@ -145,7 +142,23 @@
                                             </ejs-tooltip>
                                         </div>
                                     </div>
-                                    <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                                    <div class="max-width-search px-0 mr-1" style="font-size: 13px;">
+                                        <span class="label"></span><br>
+                                        <span><strong>{{detail.elementCompanyShortName}}</strong></span>
+                                    </div>
+                                    <div class="col-md-1-field pr-0" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
+                                        <span class="label" *ngIf="detail.modeEdition"><strong>Buscar</strong></span><br>
+                                        <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
+                                        </ejs-textbox>
+                                    </div>
+                                    <div class="pt-4 m-1" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
+                                        <ejs-tooltip #tooltip content="Buscar Elementos">
+                                            <span class="pointer" (click)="searchContentElement(actionDetail, detail.actionObjectId)">
+                                                <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
+                                            </span>
+                                        </ejs-tooltip>
+                                    </div>
+                                    <div class="col-md-5 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div class="row" *ngIf="detail.validatedTypeElement">
                                             <div>
                                                 <span class="label"><strong>Operativo&nbsp;&nbsp;&nbsp;</strong></span><br>
@@ -169,20 +182,8 @@
                                   <div class="row">
                                     <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div id="actionOne" class="row col-md-12">
-                                          <div class="col-md-1-field pr-0" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
-                                              <span class="label" *ngIf="detail.modeEdition"><strong>Buscar</strong></span><br>
-                                              <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
-                                              </ejs-textbox>
-                                          </div>
-                                          <div class="pt-4 m-1" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
-                                              <ejs-tooltip #tooltip content="Buscar Elementos">
-                                                  <span class="pointer" (click)="searchContentElement(actionDetail, detail.actionObjectId)">
-                                                      <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
-                                                  </span>
-                                              </ejs-tooltip>
-                                          </div>
-                                            <div class="col-md-3 mr-1">
-                                              <span class="label"><strong>Elemento *</strong></span><br>
+                                            <div class="col-md-4 mr-1 max-width-element-full">
+                                              <span class="label"></span><br>
                                               <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
                                               [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId" [valuePopupWidth]="'590px'">
                                               </dropdownlist>
@@ -276,11 +277,7 @@
                                       <div class="row">
                                           <div class="col-md-11"  [ngClass]="detail.modeEdition ?'':'disable-div'">
                                               <div class="row col-md-12">
-                                                  <div class="col-md-2 px-0 mr-1">
-                                                      <span class="label"><strong>Agente</strong></span><br>
-                                                      <span>{{detail.elementCompanyShortName}}</span>
-                                                  </div>
-                                                  <div class="col-md-2 mr-4 pl-0">
+                                                  <div class="col-md-4 mr-1" style="padding-left: 4rem !important; max-width: 32.8% !important;">
                                                       <span class="label"><strong>Observaciones</strong></span><br>
                                                       <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true' [value]='detail.description' (input)='onChangeDescription($event, actionDetail)' maxlength='30'>
                                                       </ejs-textbox>
@@ -379,15 +376,25 @@
 
                             <div id="actionsOneLite" class="row" *ngIf="i == 0 && detail.compact">
                                 <div class="col-md-12">
-                                    <div class="col-md-11 d-flex justify-content-end">
-                                        <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
                                   <div class="row">
                                     <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div class="row col-md-12 pt-0 mt-0">
-                                            <div class="col-md-6" style="max-width: 43.9% !important;"></div>
+                                            <div class="col-md-1 pt-3" style="max-width: 4.3% !important;">
+                                                <ejs-tooltip>
+                                                    <ng-template #content>
+                                                        {{detail.operative | date:'dd/MM/yy HH:mm'}}
+                                                    </ng-template>
+                                                    <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
+                                                    || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
+                                                    || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
+                                                     ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'" (click)="onChangeTrafficLight(actionDetail)"></div>
+                                                </ejs-tooltip>
+                                            </div>
+                                              <div class="col-md-2 px-0 mr-1 max-width-agent"  style="font-size: 13px;">
+                                                  <span class="label"></span><br>
+                                                  <span><strong>{{detail.elementCompanyShortName}}</strong></span>
+                                              </div>
+                                            <div class="col-md-3" style="max-width: 23.3% !important;"></div>
                                             <div class="col-md-2-event-lite ml-4">
                                               <span class="label"><strong></strong></span><br>
                                               <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 1)" 
@@ -462,25 +469,10 @@
                                       <div  id="actionsSecondLite2" class="row">
                                           <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                               <div class="row col-md-12">
-                                                <div class="col-md-1" style="max-width: 4.3% !important;">
-                                                    <ejs-tooltip>
-                                                        <ng-template #content>
-                                                            {{detail.operative | date:'dd/MM/yy HH:mm'}}
-                                                        </ng-template>
-                                                        <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
-                                                        || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
-                                                        || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
-                                                         ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'" (click)="onChangeTrafficLight(actionDetail)"></div>
-                                                    </ejs-tooltip>
-                                                </div>
-                                                  <div class="col-md-2 px-0 mr-1 max-width-agent">
-                                                      <span class="label"><strong>Agente</strong></span><br>
-                                                      <span>{{detail.elementCompanyShortName}}</span>
-                                                  </div>
-                                                  <div class="col-md-3 mr-1">
-                                                    <span class="label"><strong>Elemento *</strong></span><br>
+                                                  <div class="col-md-5 mr-1 padding-element-card">
+                                                    <span class="label"></span><br>
                                                     <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
-                                                    [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId" [valuePopupWidth]="'590px'">
+                                                    [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId">
                                                     </dropdownlist>
                                                     <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                                   </div>

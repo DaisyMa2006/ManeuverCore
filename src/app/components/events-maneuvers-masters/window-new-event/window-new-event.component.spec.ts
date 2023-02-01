@@ -704,9 +704,10 @@ describe('WindowNewEvent', () => {
 
   it('replicateTimesFromIcon', () => {
     component.clickedSave = () => {};
+    spyOn(component,'clickedSave');
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.replicateTimesFromIcon(actionsTemporaryValidated.slice()[0]);
-    expect(component.massProcessingAll).toEqual(false);
+    expect(component.clickedSave).toHaveBeenCalled();
   })
 
   it('replicateTimesFromIcon error in times', () => {

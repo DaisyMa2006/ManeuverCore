@@ -72,8 +72,7 @@ export class WindowNewEvent implements OnInit {
   messageError: string;
   filter: string = '';
   optionOne: boolean = true;
-  priorAuthorizationAllMA: boolean = false;
-  priorAuthorizationAllMC: boolean = false;
+  priorAuthorizationAll: boolean = false;
   massProcessingAllA: boolean = false;
   massProcessingAllC: boolean = false;
   lite: boolean = true;
@@ -322,12 +321,6 @@ eventData: any [] = [];
    * Valida los checkbox masivos seleccionados localmente
    */
   validateCheckAllSelected(){
-    if(this.priorAuthorizationAllMA){
-      this.onChangeCheckHeader({checked: true}, 'priorAuthorizationMA');
-    }
-    if(this.priorAuthorizationAllMC){
-      this.onChangeCheckHeader({checked: true}, 'priorAuthorizationMC');
-    }
     if(this.massProcessingAllA){
       this.onChangeCheckHeader({checked: true}, 'massProcessingA');
     }
@@ -784,6 +777,7 @@ eventData: any [] = [];
       actionsData[0].isNew = actionsData[1].isNew = false;
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
         if (resp) {
+          this.priorAuthorizationAll = false;
           if(multiple){
             this.countAcitons++;
             if(this.countAcitons == this.actionsTemporary.length){
@@ -817,6 +811,7 @@ eventData: any [] = [];
           this.setCheckTimeClickedSave(actionsData);
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
+              this.priorAuthorizationAll = false;
               if(multiple){
                 this.countAcitons++;
                 if(this.countAcitons == this.actionsTemporary.length){
@@ -1017,13 +1012,9 @@ eventData: any [] = [];
     this.actionsTemporary.forEach(actions =>{
       let checkUserEditing = actions.some(action => action.userEditing == this.user.name || isNullOrUndefined(action.userEditing));
       if(checkUserEditing){
-        if(option == 'priorAuthorizationMA'){
-          this.priorAuthorizationAllMA = event.checked;
-          actions[0].withPriorAuthorization = event.checked;
-        }
-        if(option == 'priorAuthorizationMC'){
-          this.priorAuthorizationAllMC = event.checked;
-          actions[1].withPriorAuthorization = event.checked;
+        if(option == 'priorAuthorization'){
+          this.priorAuthorizationAll = event.checked;
+          actions[0].withPriorAuthorization = actions[1].withPriorAuthorization = event.checked;
         }
         if(option == 'massProcessingA'){
           this.massProcessingAllA = event.checked;
