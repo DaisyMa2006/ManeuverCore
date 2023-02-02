@@ -132,7 +132,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     this.eventsMaters[indexEventMaster]['selected'] = checkValue;
     eventMaster = this.eventsMaters[indexEventMaster];
     let masterEventsselected = this.grid.getSelectedRecords();
-    console.log("Check",checkValue)
     if(checkValue){
       masterEventsselected = masterEventsselected.concat([indexEventMaster]); 
     }else{
