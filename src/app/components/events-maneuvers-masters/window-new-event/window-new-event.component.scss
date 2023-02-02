@@ -130,6 +130,13 @@
     max-width: 11.8%;
 }
 
+.heigth-div-actions{
+    line-height: 10px !important;
+}
+.width-div-actions{
+    max-width: 8.5% !important;
+}
+
 @media screen and (max-width: 1600px) { 
     .margin-full{
         margin-left: 0.6rem !important;
@@ -183,5 +190,9 @@
     .max-width-search{
         flex: 0 0 14%;
         max-width: 14%;
+    }
+
+    .width-div-actions{
+        max-width: 8.6% !important;
     }
 }

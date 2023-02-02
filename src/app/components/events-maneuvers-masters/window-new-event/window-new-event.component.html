@@ -374,12 +374,12 @@
                                   </div>
                               </div>
 
-                            <div id="actionsOneLite" class="row" *ngIf="i == 0 && detail.compact">
+                            <div id="actionsOneLite" class="row heigth-div-actions" *ngIf="i == 0 && detail.compact">
                                 <div class="col-md-12">
                                   <div class="row">
                                     <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
                                         <div class="row col-md-12 pt-0 mt-0">
-                                            <div class="col-md-1 pt-3" style="max-width: 4.3% !important;">
+                                            <div class="col-md-1 pt-0" style="max-width: 4.3% !important;">
                                                 <ejs-tooltip>
                                                     <ng-template #content>
                                                         {{detail.operative | date:'dd/MM/yy HH:mm'}}
@@ -453,7 +453,7 @@
                                                 <br>
                                                 <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
                                             </div>
-                                            <div class="mt-4 mx-0">
+                                            <div class="mt-2 mx-0">
                                                 <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;" (click)="replicateTimesFromIcon(detail)"></em>
                                             </div>
                                         </div>
@@ -464,7 +464,7 @@
                                   </div>
                                 </div>
                               </div>
-                              <div id="actionsSecondLite" class="row" *ngIf="i == 1 && detail.compact">
+                              <div id="actionsSecondLite" class="row heigth-div-actions" *ngIf="i == 1 && detail.compact">
                                   <div class="col-md-12">
                                       <div  id="actionsSecondLite2" class="row">
                                           <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
@@ -476,7 +476,7 @@
                                                     </dropdownlist>
                                                     <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
                                                   </div>
-                                                  <div id="idActionDiv2" class="col-md-2-event-lite ml-4">
+                                                  <div id="idActionDiv2" class="col-md-2-event-lite ml-4 width-div-actions">
                                                       <span class="label"><strong></strong></span><br>
                                                       <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 2)" 
                                                       [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
@@ -532,7 +532,7 @@
                                                   <div class="col-md-1-event-actions-end"> <br> 
                                                     <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
                                                  </div>
-                                                 <div class="mt-4 mx-0">
+                                                 <div class="mt-2 mx-0">
                                                     <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;" (click)="replicateTimesFromIcon(detail)"></em>
                                                 </div>
                                               </div>
