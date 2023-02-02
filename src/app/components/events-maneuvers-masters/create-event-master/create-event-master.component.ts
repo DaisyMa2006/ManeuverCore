@@ -353,10 +353,6 @@ export class CreateEventMasterComponent implements OnInit {
 
   createEventMaster() {
     let eventMaster = this.createEventMasterModel();
-    if(eventMaster.masterEventsActions.length == 0 && eventMaster.masterEventAditionalInfo.hasENS){
-      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser guardado porque no tiene acciones asociadas.', false));
-      return false;
-    }
     this.loadingScreenService.startLoading();
     this.eventsMastersService.createEvent(eventMaster)
       .then(() => {
@@ -370,14 +366,14 @@ export class CreateEventMasterComponent implements OnInit {
 
   editEventMaster() {
     let eventMaster = JSON.parse(JSON.stringify(this.editEventMasterModel()));
-    if(eventMaster.masterEventsActions.length == 0 && eventMaster.masterEventAditionalInfo.hasENS){
-      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser guardado porque no tiene acciones asociadas.', false));
-      return false;
-    }
     if(this.masterEventBeforeEdit?.statusTypeId == environment.statusForEventMaster.validated){
       if(!this.utils.compareObject(eventMaster, this.masterEventBeforeEdit)){
         eventMaster.statusTypeId = environment.statusForEventMaster.created;
       }
+    }
+    if(eventMaster.masterEventsActions.length == 0 && eventMaster.masterEventAditionalInfo.hasENS && eventMaster.statusTypeId == environment.statusForEventMaster.validated){
+      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser validado porque no tiene acciones asociadas.', false));
+      return false;
     }
     this.loadingScreenService.startLoading();
     this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
