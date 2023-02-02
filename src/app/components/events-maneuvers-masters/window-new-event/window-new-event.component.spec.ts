@@ -135,6 +135,8 @@ describe('WindowNewEvent', () => {
 
   it('updateActionsTemporaryModeListener', () => {
     component.user = {name: 'Sio_Pruebas01'};
+    component.massProcessingAllA = true;
+    component.massProcessingAllC = true;
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.updateActionsTemporaryModeListener(actionsTemporaryValidated.slice());
     expect(component.actionsTemporary.length).toEqual(1);
@@ -142,6 +144,8 @@ describe('WindowNewEvent', () => {
 
   it('updateActionsTemporaryModeListener for one action', () => {
     component.user = {name: 'Sio_Pruebas01'};
+    component.massProcessingAllA = false;
+    component.massProcessingAllC = false;
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.updateActionsTemporaryModeListener([actionsTemporaryValidated.slice()[0]]);
     expect(component.actionsTemporary.length).toEqual(1);
@@ -164,11 +168,14 @@ describe('WindowNewEvent', () => {
   });
 
   it('updateUserAtionsTemporaryModeListener for other user', () => {
-    component.user = {name: 'Sio_Pruebas01'};
+    component.user = {name: 'Sio_Pruebas02'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
-    component.actionsTemporary[0][0].userEditing = 'Sio_Pruebas02';
-    component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas02';
-    component.updateUserAtionsTemporaryModeListener([component.actionsTemporary[0][1],component.actionsTemporary[0][1]]);
+    let actionsTemporary = actionsTemporaryValidated.slice();
+    actionsTemporary[0].userEditing = actionsTemporary[1].userEditing = 'Sio_Pruebas02';
+    component.actionsTemporary[0][0].isNew = component.actionsTemporary[0][1].isNew = false;
+    component.actionsTemporary[0][0].userEditing = 'Sio_Pruebas01';
+    component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.updateUserAtionsTemporaryModeListener(actionsTemporary);
     expect(component.actionsTemporary[0][0].userEditing).not.toEqual(component.user.name);
   });
 
