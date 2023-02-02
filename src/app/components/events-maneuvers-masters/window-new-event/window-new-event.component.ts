@@ -72,7 +72,8 @@ export class WindowNewEvent implements OnInit {
   filter: string = '';
   optionOne: boolean = true;
   priorAuthorizationAll: boolean = false;
-  massProcessingAll: boolean = false;
+  massProcessingAllA: boolean = false;
+  massProcessingAllC: boolean = false;
   lite: boolean = true;
   actionsTemporary: any[] = [];
 //
@@ -313,6 +314,18 @@ eventData: any [] = [];
           this.actionsTemporary = [...this.actionsTemporary];
         }
       }
+    this.validateCheckAllSelected();
+  }
+  /**
+   * Valida los checkbox masivos seleccionados localmente
+   */
+  validateCheckAllSelected(){
+    if(this.massProcessingAllA){
+      this.onChangeCheckHeader({checked: true}, 'massProcessingA');
+    }
+    if(this.massProcessingAllC){
+      this.onChangeCheckHeader({checked: true}, 'massProcessingC');
+    }
   }             
   /**
    * trigger event real time in delete actionsTemporary
@@ -763,6 +776,7 @@ eventData: any [] = [];
       actionsData[0].isNew = actionsData[1].isNew = false;
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
         if (resp) {
+          this.priorAuthorizationAll = false;
           if(multiple){
             this.countAcitons++;
             if(this.countAcitons == this.actionsTemporary.length){
@@ -796,6 +810,7 @@ eventData: any [] = [];
           this.setCheckTimeClickedSave(actionsData);
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
+              this.priorAuthorizationAll = false;
               if(multiple){
                 this.countAcitons++;
                 if(this.countAcitons == this.actionsTemporary.length){
@@ -995,13 +1010,19 @@ eventData: any [] = [];
   onChangeCheckHeader(event,option){
     this.actionsTemporary.forEach(actions =>{
       let checkUserEditing = actions.some(action => action.userEditing == this.user.name || isNullOrUndefined(action.userEditing));
-      if(checkUserEditing && option == 'priorAuthorization'){
-        this.priorAuthorizationAll = true;
-        actions[0].withPriorAuthorization = actions[1].withPriorAuthorization = event.checked;
-      }
-      if(checkUserEditing && option == 'massProcessing'){
-        this.massProcessingAll = true;
-        actions[0].massProcessing = actions[1].massProcessing = event.checked;
+      if(checkUserEditing){
+        if(option == 'priorAuthorization'){
+          this.priorAuthorizationAll = event.checked;
+          actions[0].withPriorAuthorization = actions[1].withPriorAuthorization = event.checked;
+        }
+        if(option == 'massProcessingA'){
+          this.massProcessingAllA = event.checked;
+          actions[0].massProcessing = event.checked;
+        }
+        if(option == 'massProcessingC'){
+          this.massProcessingAllC = event.checked;
+          actions[1].massProcessing = event.checked;
+        }
       }
     })
   }
@@ -1148,7 +1169,6 @@ eventData: any [] = [];
   }
 
   replicateTimes(time,option){
-    this.getActionsToReplicate();
     this.getActionsToReplicate().forEach(afm =>{
       afm.forEach(a => {
         if(option == 'instructionTime'){
@@ -1185,7 +1205,6 @@ eventData: any [] = [];
       if(!afm[0].isNew)
         this.clickedSave(afm,false);
     });
-    this.massProcessingAll = false;
   }
 
   replicateTimesFromIcon(data){
@@ -1204,7 +1223,6 @@ eventData: any [] = [];
       })
       this.clickedSave(afm,false);
     });
-    this.massProcessingAll = false;
   }
 
   onChangeValueDNA() {

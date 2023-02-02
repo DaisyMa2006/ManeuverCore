@@ -28,7 +28,6 @@ import { of, throwError } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { SignalRService } from 'src/app/events/signalr.service';
-
 import { WindowNewEvent } from './window-new-event.component';
 
 describe('WindowNewEvent', () => {
@@ -135,6 +134,8 @@ describe('WindowNewEvent', () => {
 
   it('updateActionsTemporaryModeListener', () => {
     component.user = {name: 'Sio_Pruebas01'};
+    component.massProcessingAllA = true;
+    component.massProcessingAllC = true;
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.updateActionsTemporaryModeListener(actionsTemporaryValidated.slice());
     expect(component.actionsTemporary.length).toEqual(1);
@@ -142,6 +143,8 @@ describe('WindowNewEvent', () => {
 
   it('updateActionsTemporaryModeListener for one action', () => {
     component.user = {name: 'Sio_Pruebas01'};
+    component.massProcessingAllA = false;
+    component.massProcessingAllC = false;
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.updateActionsTemporaryModeListener([actionsTemporaryValidated.slice()[0]]);
     expect(component.actionsTemporary.length).toEqual(1);
@@ -166,6 +169,7 @@ describe('WindowNewEvent', () => {
   it('updateUserAtionsTemporaryModeListener for other user', () => {
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
+    component.actionsTemporary[0][0].isNew = component.actionsTemporary[0][1].isNew = false;
     component.actionsTemporary[0][0].userEditing = 'Sio_Pruebas02';
     component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas02';
     component.updateUserAtionsTemporaryModeListener([component.actionsTemporary[0][1],component.actionsTemporary[0][1]]);
@@ -704,9 +708,10 @@ describe('WindowNewEvent', () => {
 
   it('replicateTimesFromIcon', () => {
     component.clickedSave = () => {};
+    spyOn(component,'clickedSave');
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.replicateTimesFromIcon(actionsTemporaryValidated.slice()[0]);
-    expect(component.massProcessingAll).toEqual(false);
+    expect(component.clickedSave).toHaveBeenCalled();
   })
 
   it('replicateTimesFromIcon error in times', () => {

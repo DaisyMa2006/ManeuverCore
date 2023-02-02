@@ -147,7 +147,6 @@ export class CreateEventModalComponent implements OnInit {
         this.typeCombo.defaultValue = 'Evento red de transporte'
         if (this.typeCombo.combobox!=undefined) this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
       }
-      console.log('this.event: ',this.event);
       this.createEventModal.show();
     }else{
       this.showModalElementos();
