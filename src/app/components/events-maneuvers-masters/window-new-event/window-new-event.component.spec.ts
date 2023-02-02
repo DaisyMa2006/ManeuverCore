@@ -28,7 +28,6 @@ import { of, throwError } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { SignalRService } from 'src/app/events/signalr.service';
-
 import { WindowNewEvent } from './window-new-event.component';
 
 describe('WindowNewEvent', () => {
@@ -168,14 +167,12 @@ describe('WindowNewEvent', () => {
   });
 
   it('updateUserAtionsTemporaryModeListener for other user', () => {
-    component.user = {name: 'Sio_Pruebas02'};
+    component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
-    let actionsTemporary = actionsTemporaryValidated.slice();
-    actionsTemporary[0].userEditing = actionsTemporary[1].userEditing = 'Sio_Pruebas02';
     component.actionsTemporary[0][0].isNew = component.actionsTemporary[0][1].isNew = false;
-    component.actionsTemporary[0][0].userEditing = 'Sio_Pruebas01';
-    component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
-    component.updateUserAtionsTemporaryModeListener(actionsTemporary);
+    component.actionsTemporary[0][0].userEditing = 'Sio_Pruebas02';
+    component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas02';
+    component.updateUserAtionsTemporaryModeListener([component.actionsTemporary[0][1],component.actionsTemporary[0][1]]);
     expect(component.actionsTemporary[0][0].userEditing).not.toEqual(component.user.name);
   });
 
