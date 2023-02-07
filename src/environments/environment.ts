@@ -161,6 +161,62 @@ export const environment = {
         description: "Verificación"
       }
     ],
+    actionsTemporary: [
+      {
+        id: "f1871341-78e5-40e0-b3ae-ac80c2c32916",
+        typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+        value: "Abrir",
+        description: "Abrir"
+      },
+      {
+        id: "2708dafa-440f-44be-9455-4af1ad397993",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Despejar Campo",
+        description: "Despejar Campo"
+      },
+      {
+        id: "8ca5131a-b1c1-4365-b0cf-0b511930e0d8",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Aterrizar",
+        description: "Aterrizar"
+      },
+      {
+        id: "c706edba-da80-4e40-ba77-977e47143e4a",
+        typeId: "9303ce99-f32b-47e7-99b8-d233e17e21fb",
+        value: "Indisponible",
+        description: "Indisponible"
+      },
+      {
+        id: "2fa2bee7-1338-48c4-a170-3ce876abc9c7",
+        typeId: "9303ce99-f32b-47e7-99b8-d233e17e21fb",
+        value: "Cambio disponibilidad",
+        description: "Cambio disponibilidad"
+      },
+      {
+        id: "e40cd6ed-50a4-4163-9a51-77f67d67ef47",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Levantar Tierra",
+        description: "Levantar Tierra"
+      },
+      {
+        id: "fe0e1fda-ec94-4690-be63-988f70cda139",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Preparar Campo",
+        description: "Preparar Campo"
+      },
+      {
+        id: "6adc442e-27ac-4ea0-9d50-c254a01c507f",
+        typeId: "9303ce99-f32b-47e7-99b8-d233e17e21fb",
+        value: "Disponible",
+        description: "Disponible"
+      },
+      {
+        id: "df866346-4a16-4aa9-86f9-2f83c8599ca7",
+        typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+        value: "Cerrar",
+        description: "Cerrar"
+      }
+    ],
     actionShot: {
       id: "87e90e50-a912-4e3d-967d-001b3cf5f9fe",
       typeId: "e8416b20-b71b-4025-b67a-375188f48353",

@@ -259,20 +259,7 @@ export class EventsManeuversComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         this.loadingScreenService.stopLoading();
       });
-    this.eventManerversControllerService.getLastEvents('')
-      .then((data) => {
-        this.elementObject(data);
-        data = this.utilsSecuences.listSecuences(data);
-        this.extractRequireAnalysis(data);
-        this.TempFilter();
-        this.eventsData = [...this.loadObjectActionsTemporary(data)];
-        this.maneuverSecuence(this.eventsData);
-        this.loadingScreenService.stopLoading();
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        this.loadingScreenService.stopLoading();
-      });
+    this.loadEventsForDefault();
     this.filter = { type: "Excel" };
     this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
     this.pageSettings = { pageSizes: true, pageSize: 10 }
@@ -282,6 +269,23 @@ export class EventsManeuversComponent implements OnInit {
     this.editparams = { params: { popupHeight: '300px' } };
     this.validated = this.auth.objectPermissions();
     this.defaultDates();
+  }
+
+  loadEventsForDefault(){
+    this.eventManerversControllerService.getLastEvents('')
+    .then((data) => {
+      this.elementObject(data);
+      data = this.utilsSecuences.listSecuences(data);
+      this.extractRequireAnalysis(data);
+      this.TempFilter();
+      this.eventsData = [...this.loadObjectActionsTemporary(data)];
+      this.maneuverSecuence(this.eventsData);
+      this.loadingScreenService.stopLoading();
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      this.loadingScreenService.stopLoading();
+    });
   }
 
   loadEnableDeafult() {
@@ -877,6 +881,7 @@ export class EventsManeuversComponent implements OnInit {
   getEventsByDate(data) {
     this.elementObject(data);
     data = this.utilsSecuences.listSecuences(data);
+    this.extractRequireAnalysis(data);
     this.maneuverSecuence(data);
     this.eventsData = this.loadObjectActionsTemporary(data);
   }
@@ -1599,10 +1604,21 @@ export class EventsManeuversComponent implements OnInit {
     }
   }
 
+    /**
+   * redirecciona a flujos de maniobras en nueva pestaña
+   * @param flow 
+   */
+     redirectLinkManeuvers(flow) {
+      let url = '/maniobras/event/' + flow.flowId;
+      window.open(url, '_blank');
+    }
+
   clearFilters(){
+    this.loadingScreenService.startLoading();
     this.dateStart = null;
     this.dateEnd = null;
     this.searchEventByElements = null;
+    this.loadEventsForDefault();
   }
 
 }
