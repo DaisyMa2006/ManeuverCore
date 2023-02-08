@@ -900,7 +900,8 @@ export class EventsManeuversComponent implements OnInit {
     if(selectedDate.hour() == 0 && selectedDate.minutes() == 0)
       this.dateEnd = moment(moment(event).format('MM/DD/YYYY 23:59')).toDate();
     else
-    this.dateEnd = event;
+      this.dateEnd = event;
+      
     this.maxDateFilter = event;
   }
 
@@ -936,9 +937,7 @@ export class EventsManeuversComponent implements OnInit {
         });
   }
   filterEventsForElementField(data: any) {
-    console.log('por aca llegue')
     const arraySearchStrings = this.searchEventByElements.split('%');
-    console.log(arraySearchStrings)
     arraySearchStrings.forEach(stringSearch => {
       data = [...data.filter(ev => (!this.utilities.isNullOrUndefined(ev.elementName) && ev.elementName.includes(stringSearch)))];
     });
