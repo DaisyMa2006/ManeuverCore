@@ -801,6 +801,13 @@ describe('WindowNewEvent', () => {
     expect(component.elementsShooting).toBeDefined();
   })
 
+  it('getActionTypeId', () => {
+    component.actionsTemporary = [eventActionTemporaryMock.slice()[0].actionsTemporary];
+    component.actionsTemporary[0][0].actionTypeId = environment.type_values.actionShot.id;
+    const response = component.getActionTypeId(component.actionsTemporary[0]);
+    expect(response).toEqual('87e90e50-a912-4e3d-967d-001b3cf5f9fe');
+  })
+
   it('getElementsByActionsForEvent => Unavailable', () => {
     component.actionsTemporary = [eventActionTemporaryMock.slice()[0].actionsTemporary];
     component.actionsTemporary[0][0].actionTypeId = environment.type_values.actionsTypical[3].id;
