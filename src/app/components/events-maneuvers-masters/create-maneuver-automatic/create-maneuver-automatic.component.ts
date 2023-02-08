@@ -114,7 +114,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
         let actionsToConcat = actionsFilter.map(itemActionToConcat => {
           itemActionToConcat.causeOperationalId = environment.cndInstruction;
           if(itemActionToConcat.actionTypeId == environment.type_values.actionShot.id) {
-            itemActionToConcat.actionTypeId = environment.type_values.actionsTypical[0].id;
+            itemActionToConcat.actionTypeId = environment.type_values.actionsTemporary[0].id;
             itemActionToConcat.causeOperationalId = this.eventCause;
           }
           return itemActionToConcat;
@@ -156,7 +156,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   setActionType(actions) {
     actions.forEach(itemAction => {
-      itemAction.actionType = environment.type_values.actionsTypical.find(actionTypical => actionTypical.id == itemAction.actionTypeId);
+      itemAction.actionType = environment.type_values.actionsTemporary.find(actionTypical => actionTypical.id == itemAction.actionTypeId);
     });
     return actions;
   }

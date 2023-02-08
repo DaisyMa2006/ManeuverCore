@@ -259,20 +259,7 @@ export class EventsManeuversComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         this.loadingScreenService.stopLoading();
       });
-    this.eventManerversControllerService.getLastEvents('')
-      .then((data) => {
-        this.elementObject(data);
-        data = this.utilsSecuences.listSecuences(data);
-        this.extractRequireAnalysis(data);
-        this.TempFilter();
-        this.eventsData = [...this.loadObjectActionsTemporary(data)];
-        this.maneuverSecuence(this.eventsData);
-        this.loadingScreenService.stopLoading();
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        this.loadingScreenService.stopLoading();
-      });
+    this.loadEventsForDefault();
     this.filter = { type: "Excel" };
     this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
     this.pageSettings = { pageSizes: true, pageSize: 10 }
@@ -282,6 +269,23 @@ export class EventsManeuversComponent implements OnInit {
     this.editparams = { params: { popupHeight: '300px' } };
     this.validated = this.auth.objectPermissions();
     this.defaultDates();
+  }
+
+  loadEventsForDefault(){
+    this.eventManerversControllerService.getLastEvents('')
+    .then((data) => {
+      this.elementObject(data);
+      data = this.utilsSecuences.listSecuences(data);
+      this.extractRequireAnalysis(data);
+      this.TempFilter();
+      this.eventsData = [...this.loadObjectActionsTemporary(data)];
+      this.maneuverSecuence(this.eventsData);
+      this.loadingScreenService.stopLoading();
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      this.loadingScreenService.stopLoading();
+    });
   }
 
   loadEnableDeafult() {
@@ -877,6 +881,7 @@ export class EventsManeuversComponent implements OnInit {
   getEventsByDate(data) {
     this.elementObject(data);
     data = this.utilsSecuences.listSecuences(data);
+    this.extractRequireAnalysis(data);
     this.maneuverSecuence(data);
     this.eventsData = this.loadObjectActionsTemporary(data);
   }
@@ -891,7 +896,11 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   changeEndDateManeuver(event) {
-    this.dateEnd = event
+    const selectedDate = moment(event);
+    if(selectedDate.hour() == 0 && selectedDate.minutes() == 0)
+      this.dateEnd = moment(moment(event).format('MM/DD/YYYY 23:59')).toDate();
+    else
+    this.dateEnd = event;
     this.maxDateFilter = event;
   }
 
@@ -927,7 +936,9 @@ export class EventsManeuversComponent implements OnInit {
         });
   }
   filterEventsForElementField(data: any) {
+    console.log('por aca llegue')
     const arraySearchStrings = this.searchEventByElements.split('%');
+    console.log(arraySearchStrings)
     arraySearchStrings.forEach(stringSearch => {
       data = [...data.filter(ev => (!this.utilities.isNullOrUndefined(ev.elementName) && ev.elementName.includes(stringSearch)))];
     });
@@ -1384,6 +1395,7 @@ export class EventsManeuversComponent implements OnInit {
   onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
     if (!event.isInteracted) { return; }
     data.actionTypeId = event.value;
+    console.log('data.actionTypeId: ', data.actionTypeId)
     if (this.utilities.isNullOrUndefined(data.actionTypeId)) {
       data.instructionTime = data.occurrenceTime = data.confirmationTime = null;
       data.instructionTimeChecked = data.occurrenceTimeChecked = data.confirmationTimeChecked = false;
@@ -1409,6 +1421,7 @@ export class EventsManeuversComponent implements OnInit {
   instructionTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedInstruction: boolean) {
     this.changeErrorTime = this.saveActionsDefault = false;
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
+    console.log('data.instructionTime: ',data.instructionTime);
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
     if (!this.utilities.isNullOrUndefined(data.instructionTime)) {
       if (Date.parse(data.instructionTime) > Date.parse(this.utils.convertDate(new Date()))) {
@@ -1599,10 +1612,21 @@ export class EventsManeuversComponent implements OnInit {
     }
   }
 
+    /**
+   * redirecciona a flujos de maniobras en nueva pestaña
+   * @param flow 
+   */
+     redirectLinkManeuvers(flow) {
+      let url = '/maniobras/event/' + flow.flowId;
+      window.open(url, '_blank');
+    }
+
   clearFilters(){
+    this.loadingScreenService.startLoading();
     this.dateStart = null;
     this.dateEnd = null;
     this.searchEventByElements = null;
+    this.loadEventsForDefault();
   }
 
 }
