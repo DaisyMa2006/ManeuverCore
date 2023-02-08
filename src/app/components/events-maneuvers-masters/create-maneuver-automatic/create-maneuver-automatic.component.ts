@@ -157,8 +157,30 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   setActionType(actions) {
     actions.forEach(itemAction => {
       itemAction.actionType = environment.type_values.actionsTemporary.find(actionTypical => actionTypical.id == itemAction.actionTypeId);
+      this.setCauses(itemAction);
     });
     return actions;
+  }
+
+  setCauses(action){
+    if(action.actionTypeId == environment.type_values.actionsTemporary[0].id){
+      action.causeOperationalId = environment.eventCause;
+    }
+    if(action.actionTypeId == environment.type_values.actionsTemporary[3].id){
+      action.causeOperationalId = environment.eventCause;
+      action.causeOrigin = 'Causa forzado';
+      action.newAvailability = 0;
+      action.dna = 0;
+    }
+    if(action.actionTypeId == environment.type_values.actionsTemporary[7].id){
+      action.causeOperationalId = environment.eventCause;
+      action.newAvailability = 100;
+    }
+    if(action.actionTypeId == environment.type_values.actionsTemporary[4].id){
+      action.causeOperationalId = environment.eventCause;
+      action.causeOrigin = 'Causa forzado';
+      action.newAvailability = 50;
+    }
   }
 
   setLessDateOfActions(actions): string {
