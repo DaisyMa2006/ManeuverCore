@@ -796,7 +796,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       var regex = /(\d+)/g;
       var p = String(period).match(regex);
 
-      if(!isNullOrUndefined(p)) {
+      if(!isNullOrUndefined(p) && (Number(p) <=24 && Number(p) > 0)) {
         this.ensesToCreate[position].period = Number(p).toString();
       }else {
         errorInFile = period == '' ? posibleErrors[2] : posibleErrors[1];
@@ -813,7 +813,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let errorInFile = posibleErrors[0];
 
       let ep = new RegExp('^[0-9]+|,[0-9]+$');
-      if(ep.test(pens))
+      if(ep.test(pens) && String(pens).includes(","))
       {
         this.ensesToCreate[position].pensValue = Number(pens.toString().replace(',','.'));
       }else {
@@ -831,7 +831,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let errorInFile = posibleErrors[0];
 
       let ep = new RegExp('^[0-9]+|,[0-9]+$');
-      if(ep.test(ens))
+      if(ep.test(ens) && String(ens).includes(","))
       {
         this.ensesToCreate[position].ensValue = Number(ens.toString().replace(',','.'));
       }else {

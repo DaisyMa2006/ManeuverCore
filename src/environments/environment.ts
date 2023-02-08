@@ -985,7 +985,7 @@ export const environment = {
     },
     {
       method: "validateEvent",
-      errors:["OK", "El evento no está registrado.", "El campo Evento es obligatorio.", "El evento debe estar en estado validado para cargar el ENS."]
+      errors:["OK", "El evento no está registrado.", "El campo # Evento es obligatorio.", "El evento debe estar en estado validado para cargar el ENS."]
     },
     {
       method: "validateMc",
@@ -993,19 +993,19 @@ export const environment = {
     },
     {
       method: "validatePeriod",
-      errors:["OK", "El periodo no es válido(Ej: P01).", "El campo Periodo es obligatorio."]
+      errors:["OK", "El periodo no es válido(Ej: P01). Verifique que el periodo esté entre 1 y 24.", "El campo period es obligatorio."]
     },
     {
       method: "validatePens",
-      errors:["OK", "El PENS no es válido.", "El campo PENS es obligatorio."]
+      errors:["OK", "El PENS no es válido. Use la coma como separador decimal.", "El campo PENS es obligatorio."]
     },
     {
       method: "validateEns",
-      errors: ["OK", "El ENS no es válido.", "El campo ENS es obligatorio."]
+      errors: ["OK", "El ENS no es válido. Use la coma como separador decimal.", "El campo ENS es obligatorio."]
     },
     {
       method: "validateDate",
-      errors: ["OK", "La fecha no es válida(Ej: 24/12/2022 14:07).","El campo Fecha de registro es obligatorio."]
+      errors: ["OK", "La fecha no es válida(Ej: 24/12/2022 14:07).","El campo fecha_registro es obligatorio."]
     }
   ],
 
