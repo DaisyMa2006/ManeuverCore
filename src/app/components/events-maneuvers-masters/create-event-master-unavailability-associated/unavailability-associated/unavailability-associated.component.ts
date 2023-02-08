@@ -102,7 +102,8 @@ export class UnavailabilityAssociatedComponent implements OnInit {
         environment.type_values.disponible    
       ],
       'limitTo': 10000,
-      sourceCND : true
+      sourceCND : false,
+      sourceAgents: true
     };
   }
 
