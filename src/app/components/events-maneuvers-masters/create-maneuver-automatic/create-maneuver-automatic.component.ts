@@ -170,11 +170,13 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       action.causeOperationalId = environment.eventCause;
       action.causeOrigin = 'Causa forzado';
       action.newAvailability = 0;
+      action.disableAvailabilityField = true;
       action.dna = 0;
     }
     if(action.actionTypeId == environment.type_values.actionsTemporary[7].id){
       action.causeOperationalId = environment.eventCause;
       action.newAvailability = 100;
+      action.disableAvailabilityField = true;
     }
     if(action.actionTypeId == environment.type_values.actionsTemporary[4].id){
       action.causeOperationalId = environment.eventCause;
