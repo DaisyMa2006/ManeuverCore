@@ -565,16 +565,20 @@ describe('Test in EventsManeuversComponent: ', () => {
   });
 
   it('Should setted dateEnd Value', () => {
-    const event = moment("2020-12-01T05:00:00.000Z").toDate();
-    spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{ id: "1" }]))
+    const event = moment().toDate();
     component.changeEndDateManeuver(event);
-    expect(component.dateEnd).toEqual(new Date("2020-12-01T05:00:00.000Z"));
+    expect(component.dateEnd).toEqual(event);
+  });
+
+  it('Should setted dateEnd Value 23:59', () => {
+    const event = moment(moment().format('MM/DD/YYYY 00:00')).toDate();
+    component.changeEndDateManeuver(event);
+    expect(component.dateEnd).toEqual(moment(moment(event).format('MM/DD/YYYY 23:59')).toDate());
   });
 
   it('Should filter elements bi DateRange', () => {
     component.dateStart = new Date("2020-12-01T05:00:00.000Z");
     component.dateEnd = new Date("2020-12-02T05:00:00.000Z");
-
     component.utilsSecuences = utilsSecuences;
     component.utilsSecuences.listSecuences = () => []
     spyOn(eventsService, 'getEventsByDateRange').and.returnValue(Promise.resolve([{ id: "1" }]))
@@ -755,6 +759,17 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual('idAction');
   })
 
+  it('redirectLinkManeuvers', () => {
+    component.redirectLinkManeuvers({flowId: '1' });
+    expect(component).toBeTruthy();
+  })
+
+  it('openWindowActionsInEdit', () => {
+    component.openWindowActionsInEdit({id: '1' },'new');
+    expect(component).toBeTruthy();
+  })
+
+
   it('onChangeValueDNA', () => {
     component.onChangeValueDNA({ value: 256.36 }, actionsTemporaryValidated.slice());
     expect(actionsTemporaryValidated[0].dna).toEqual('256.36');
@@ -909,6 +924,14 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.elementsEvents = [];
     component.searchContentElement(data, id);
     expect(component.searchElements).toBeNull();
+  });
+
+  it('should test filterEventsForElementField method', () => {
+    let data = dataServiceEvents.loadMock().slice();
+    data[0].elementName = 'Alferez 1'
+    component.searchEventByElements = 'Alferez%1';
+    const response = component.filterEventsForElementField(data);
+    expect(response.length).toBeGreaterThan(0);
   });
   
   it('newActionsTemporaryModeListener', () => {

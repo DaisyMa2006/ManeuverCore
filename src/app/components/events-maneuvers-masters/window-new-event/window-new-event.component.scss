@@ -96,9 +96,50 @@
     max-width: 9.333333%;
 }
 
+.element-header{
+    max-width: 39.1% !important;
+    padding-left: 6.4rem !important;
+}
+
+.confirmation-header{
+    max-width: 9.222222% !important; 
+    flex: 0 0 9.222222% !important;
+}
+
+.padding-element-card{
+    padding-left: 4.4rem !important;
+}
+
+.padding-set-buttons{
+    padding-left: 11.3rem !important;
+}
+
+.max-width-agent-full{
+    flex: 0 0 2.2%;
+    max-width: 2.2%;
+}
+
+.max-width-element-full{
+    padding-left: 4rem !important;
+    flex: 0 0 32.777777% !important;
+    max-width: 32.777777% !important;
+}
+
+.max-width-search{
+    flex: 0 0 11.8%;
+    max-width: 11.8%;
+}
+
+.heigth-div-actions{
+    line-height: 10px !important;
+}
+.width-div-actions{
+    max-width: 8.5% !important;
+}
+
 @media screen and (max-width: 1600px) { 
     .margin-full{
-        margin-left: 3rem !important;
+        margin-left: 0.6rem !important;
     }
 
     .col-md-5-header {
@@ -117,5 +158,41 @@
 
     .max-width-agent{
         max-width: 14% !important;
+    }
+
+    .element-header{
+        max-width: 39.6% !important;
+        padding-left: 5.7rem !important;
+    }
+    .confirmation-header{
+        max-width: 9.555555% !important; 
+        flex: 0 0 9.555555% !important;
+    }
+
+    .padding-element-card{
+        padding-left: 3.8rem !important;
+    }
+
+    .padding-set-buttons{
+        padding-left: 8.6rem !important;
+    }
+
+    .max-width-agent-full{
+        flex: 0 0 1%;
+        max-width: 1%;
+    }
+    .max-width-element-full{
+        padding-left: 4rem !important;
+        flex: 0 0 32.777777% !important;
+        max-width: 32.777777% !important;
+    }
+
+    .max-width-search{
+        flex: 0 0 14%;
+        max-width: 14%;
+    }
+
+    .width-div-actions{
+        max-width: 8.6% !important;
     }
 }
