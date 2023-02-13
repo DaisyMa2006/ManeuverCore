@@ -660,6 +660,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         && (!isNullOrUndefined(ens.marketId) && ens.marketId != '')
         && (!isNullOrUndefined(ens.marketInitials) && ens.marketInitials != '')
         && (!isNullOrUndefined(ens.marketName) && ens.marketName != '')
+        && (!isNullOrUndefined(ens.period) && ens.period != '')
         && (!isNullOrUndefined(ens.publicationDate) && ens.publicationDate != ''));
 
         if(removeIncompleteEnses)
