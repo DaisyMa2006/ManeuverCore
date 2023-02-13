@@ -1,3 +1,4 @@
+import { ModalResultTextComponent } from './../../../modal-result-text/modal-result-text.component';
 import { Component, OnInit, Input, Output, ViewChild, ViewChildren, QueryList, EventEmitter, AfterViewInit, ElementRef, SimpleChanges, SimpleChange, OnDestroy } from '@angular/core';
 import { ActionsModel, CreateActionsParams } from '../../../../model/Actions.model';
 import { ElementControllerService } from '../../../../db/controller/element.controller.service';
@@ -150,6 +151,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @ViewChild('sidebar') sidebar: SidebarComponent;
   @ViewChild(ModalValidateActionComponent) modalValidateLinks: ModalValidateActionComponent;
   @ViewChild('modalElementos') public modalElementos: ElementsComponent;
+  @ViewChild(ModalResultTextComponent) $modalResultTextActionInMasterEvent: ModalResultTextComponent;
 
   private utils: any;
   createUtils: CreateUtils;
@@ -2053,5 +2055,20 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     }
 
     return cen;
+  }
+
+  showModalWhenActionInEventMaster(message:string){
+    let dataAlertInfo : any = {
+      type : 'info',
+      message : message
+    } 
+    this.$modalResultTextActionInMasterEvent.widthModalResult = '900px';
+    this.$modalResultTextActionInMasterEvent.titleModalResult = ""
+    this.$modalResultTextActionInMasterEvent.showModalResultText(dataAlertInfo.type, dataAlertInfo.message);
+  }
+  showModalActionInMasterEvent(message:string){
+    if(message != null && message != ""){
+      this.showModalWhenActionInEventMaster(message);
+    }
   }
 }

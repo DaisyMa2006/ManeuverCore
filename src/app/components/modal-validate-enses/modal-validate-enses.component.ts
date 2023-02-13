@@ -36,7 +36,7 @@ export class ModalValidateEnsesComponent{
       if(ensesError[i].Event != 'OK')
       {
         this.countErrors++;
-        message = message + "</br>" + this.countErrors.toString() + ". " + posibleErrors[0] + (i+1).toString() + posibleErrors[1] + "Event.</br>";
+        message = message + "</br>" + this.countErrors.toString() + ". " + posibleErrors[0] + (i+1).toString() + posibleErrors[1] + "# Evento.</br>";
         message = message + "&nbsp;&nbsp;" + this.countErrors.toString() + " .1. " + ensesError[i].Event + "</br>";
       }
 
@@ -45,6 +45,13 @@ export class ModalValidateEnsesComponent{
         this.countErrors++;
         message = message + "</br>" + this.countErrors.toString() + ". " + posibleErrors[0] + (i+1).toString() + posibleErrors[1] + "MC.</br>";
         message = message + "&nbsp;&nbsp;" + this.countErrors.toString() + ".1. " + ensesError[i].MC + "</br>";
+      }
+
+      if(ensesError[i].Period != 'OK')
+      {
+        this.countErrors++;
+        message = message + "</br>" + this.countErrors.toString() + ". " + posibleErrors[0] + (i+1).toString() + posibleErrors[1] + "period.</br>";
+        message = message + "&nbsp;&nbsp;" + this.countErrors.toString() + ".1. " + ensesError[i].Period + "</br>";
       }
 
       if(ensesError[i].PENS != 'OK')
@@ -64,7 +71,7 @@ export class ModalValidateEnsesComponent{
       if(ensesError[i]["Publication date"] != 'OK')
       {
         this.countErrors++;
-        message = message + "</br>" + this.countErrors.toString() + ". " + posibleErrors[0] + (i+1).toString() + posibleErrors[1] + "Publication date.</br>";
+        message = message + "</br>" + this.countErrors.toString() + ". " + posibleErrors[0] + (i+1).toString() + posibleErrors[1] + "fecha_registro.</br>";
         message = message + "&nbsp;&nbsp;" + this.countErrors.toString() + ".1. " + ensesError[i]["Publication date"] + "</br>";
       }
     }

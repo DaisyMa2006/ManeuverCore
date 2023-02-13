@@ -24,6 +24,7 @@ import { CneZoneService } from '@services/sio/cne-zone.service';
 import { Guid } from 'guid-typescript';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import Utils from '@utils/utils';
 
 @Component({
   selector: 'create-event-master',
@@ -97,6 +98,7 @@ export class CreateEventMasterComponent implements OnInit {
   actionsEvent: Array <MasterEventsAction> = [];
   allElements:  Array<any> = [];
   masterEventBeforeEdit: EventsMastersModel;
+  utils = new Utils();
   
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
@@ -351,10 +353,6 @@ export class CreateEventMasterComponent implements OnInit {
 
   createEventMaster() {
     let eventMaster = this.createEventMasterModel();
-    if(eventMaster.masterEventsActions.length == 0 && eventMaster.masterEventAditionalInfo.hasENS){
-      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser guardado porque no tiene acciones asociadas.', false));
-      return false;
-    }
     this.loadingScreenService.startLoading();
     this.eventsMastersService.createEvent(eventMaster)
       .then(() => {
@@ -368,14 +366,14 @@ export class CreateEventMasterComponent implements OnInit {
 
   editEventMaster() {
     let eventMaster = JSON.parse(JSON.stringify(this.editEventMasterModel()));
-    if(eventMaster.masterEventsActions.length == 0 && eventMaster.masterEventAditionalInfo.hasENS){
-      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser guardado porque no tiene acciones asociadas.', false));
-      return false;
-    }
     if(this.masterEventBeforeEdit?.statusTypeId == environment.statusForEventMaster.validated){
-      if(!this.compareObject(eventMaster, this.masterEventBeforeEdit)){
+      if(!this.utils.compareObject(eventMaster, this.masterEventBeforeEdit)){
         eventMaster.statusTypeId = environment.statusForEventMaster.created;
       }
+    }
+    if(eventMaster.masterEventsActions.length == 0 && eventMaster.masterEventAditionalInfo.hasENS && eventMaster.statusTypeId == environment.statusForEventMaster.validated){
+      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser validado porque no tiene acciones asociadas.', false));
+      return false;
     }
     this.loadingScreenService.startLoading();
     this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
@@ -396,28 +394,7 @@ export class CreateEventMasterComponent implements OnInit {
         showConfirmButton: confirmation
       }
     );
-  }
-
-  compareObject(object1, object2){
-    if((object1 == undefined && object2 != undefined) || (object2 == undefined && object1 != undefined)){
-      return false;
-    }
-    const keysObject = JSON.parse(JSON.stringify(Object.keys(object1)));
-    let resultCompare = true;
-    keysObject.forEach(element => {
-      if(typeof object1[element] === "object" && object1[element] != null){
-          if(!this.compareObject(object1[element], object2[element])){
-            resultCompare = false;
-            return false;
-          }
-        
-      }else if(JSON.stringify(object1[element]) != JSON.stringify(object2[element])){
-        resultCompare = false;
-        return false;
-      }
-    });
-    return resultCompare;
-  }
+  } 
 
   createOrEditThen(callMethod) {
     this.loadingScreenService.stopLoading();

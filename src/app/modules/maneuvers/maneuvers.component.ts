@@ -89,7 +89,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('selectGroup') public $selectGroup: ConsignmentGroupComponent;
   @ViewChild('consignmentReport') consignmentReport: ConsignmentReportComponent;
   @ViewChild('showAffectations') showAffectations: AffectationsViewComponent;
-  @ViewChild('calendarAffectation') calendarAffectation: DatetimeComponent;
+  @ViewChild('calendarAffectation') calendarAffectation: DatetimeComponent; 
   public showCloseIcon = true;
   public animationSettings = { effect: 'None' };
   public tittleNotification = 'Notificación';
@@ -313,8 +313,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.sioAlert.userMessages(typeMessage, message);
     }
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    const user = {...this.user};
-    this.userConst = {'userId': user['id'], 'userName': user['name']}
+    const dataUser: any = JSON.parse(localStorage.getItem('userInfo'));
+    this.userConst = {'userId': dataUser.unique_name, 'userName': dataUser.name};
     if (localStorage.getItem('TempTextCons') != null) {
       this.search.text = localStorage.getItem('TempTextCons');
       this.grid.search(localStorage.getItem('TempTextCons'));
@@ -843,10 +843,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.model.NewStatusId = ConsignmentSelected.actualStatus.id;
     this.model.StatusChangeDate = data.statusChangeDate;
     this.updateDateService = this.model.UpdateDate = data.updateDate;
-    this.model.UpdateRealDate = data.updateRealDate;
-    this.statusCauseValue = this.utilities.isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
+    this.model.UpdateRealDate = data.updateRealDate;    
+    this.statusCauseValue = this.utilities.isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) || ConsignmentSelected.causeStatusChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
+    this.model.CauseStatusChangeId = this.statusCauseValue;
     this.dateChangeValue = new Date();
-    this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));
+    this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));  
     setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
     this.actualStatusModal.show();
   }
@@ -1726,7 +1727,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.showAlertdelete2 = false;
     this.affectations.removeRealEndDate = undefined;
     this.affectations.removeRealStartDate = undefined;
-    this.isReplicate = false;
+    this.isReplicate = false;     
   }
 
   /* istanbul ignore next */

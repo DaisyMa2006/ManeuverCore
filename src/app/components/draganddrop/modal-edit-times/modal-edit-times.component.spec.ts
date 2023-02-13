@@ -162,6 +162,23 @@ describe('ModalEditTimesComponent', () => {
     expect(actionService.updateFields).toHaveBeenCalled();
   });
 
+  it('test save time action with message action in master event', () => {
+    component.action = actionsMock[0];
+    component.clonedAction = actionsMock[1];
+    const childComponentInstruction = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    const childComponentConfirmation = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    const childComponentOcurrence = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    component.instructionTimeDateTime = childComponentInstruction;
+    component.ocurrenceTimeDateTime = childComponentConfirmation;
+    component.confirmationTimeDateTime = childComponentOcurrence;
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve({messageActionInMasterEvent : "prueba"}));
+    component.compareActionTimeChanges = () => { return true }
+    $.fn.modal = () => { }
+    component.selectedActions = [actionsMock.slice()[1]];
+    component.saveTimeAction();
+    expect(actionService.updateFields).toHaveBeenCalled();
+  });
+
   it('should not save time action', () => {
     component.action = actionsMock[0];
     component.clonedAction = actionsMock[1];

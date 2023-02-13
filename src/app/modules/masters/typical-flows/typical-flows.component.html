@@ -34,7 +34,7 @@
                                     <e-column field='typeId' headerText='Tipo Elemento' width='15' textAlign='Center'>
                                         <ng-template #template let-data>
                                             <div class="icono-in-grid">
-                                                <span [class]="'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
+                                                <span [ngClass]="(data.typeId)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
                                             </div>
                                         </ng-template>
                                     </e-column>

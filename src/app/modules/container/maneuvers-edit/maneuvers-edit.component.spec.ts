@@ -963,7 +963,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     component.setAdditionalFieldsList = () => { return []}
     component.$draggableEdit.indexActionForChangeCnd = -1;
     component.validateAction(actionEvent[0]);
-    expect(component.$draggableEdit.updateFieldsService).not.toHaveBeenCalled();
+    expect(component.$draggableEdit.updateFieldsService).toHaveBeenCalled();
   });
 
   it('Not validate Action single', () => {

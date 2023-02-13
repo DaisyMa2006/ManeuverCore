@@ -72,7 +72,8 @@ export class WindowNewEvent implements OnInit {
   filter: string = '';
   optionOne: boolean = true;
   priorAuthorizationAll: boolean = false;
-  massProcessingAll: boolean = false;
+  massProcessingAllA: boolean = false;
+  massProcessingAllC: boolean = false;
   lite: boolean = true;
   actionsTemporary: any[] = [];
 //
@@ -171,7 +172,7 @@ eventData: any [] = [];
   }
   //Carga listado de acciones por defecto
   loadEnableDeafult() {
-    this.actionsEvents = environment.type_values.actionsTypical.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
+    this.actionsEvents = environment.type_values.actionsTemporary.filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
     this.actionsEvents.unshift(environment.type_values.actionShot);
   }
   //Obtiene el listado de estados de eventos
@@ -289,7 +290,7 @@ eventData: any [] = [];
       (isNullOrUndefined(actions[0].available) && isNullOrUndefined(actions[1].available)) && (isNullOrUndefined(actions[0].unavailable) && isNullOrUndefined(actions[1].unavailable)) && (isNullOrUndefined(actions[0].operative) && isNullOrUndefined(actions[1].operative)) && 
         (!actions[0].availableTimeChecked && !actions[1].availableTimeChecked) && (!actions[0].unavailableTimeChecked && !actions[1].unavailableTimeChecked) && (!actions[0].operativeTimeChecked && !actions[1].operativeTimeChecked) &&
           (isNullOrUndefined(actions[0].elementId) && isNullOrUndefined(actions[1].elementId)) && (isNullOrUndefined(actions[0].description) && isNullOrUndefined(actions[1].description)) && 
-          (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTypical[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTypical[9].id)))
+          (((actions[0].actionTypeId == environment.type_values.actionShot.id) || (actions[0].actionTypeId == environment.type_values.actionsTemporary[0].id)) && (actions[1].actionTypeId == environment.type_values.actionsTemporary[8].id)))
   }
   /**
    * trigger event real time in update actionsTemporary
@@ -313,6 +314,18 @@ eventData: any [] = [];
           this.actionsTemporary = [...this.actionsTemporary];
         }
       }
+    this.validateCheckAllSelected();
+  }
+  /**
+   * Valida los checkbox masivos seleccionados localmente
+   */
+  validateCheckAllSelected(){
+    if(this.massProcessingAllA){
+      this.onChangeCheckHeader({checked: true}, 'massProcessingA');
+    }
+    if(this.massProcessingAllC){
+      this.onChangeCheckHeader({checked: true}, 'massProcessingC');
+    }
   }             
   /**
    * trigger event real time in delete actionsTemporary
@@ -370,10 +383,10 @@ eventData: any [] = [];
   }
 
   getActionTypeId(act) {
-    if (this.event.eventTypeId == this.eventsTypes[0].id && act[0].actionTypeId == environment.type_values.actionsTypical[0].id) {
+    if (this.event.eventTypeId == this.eventsTypes[0].id && act[0].actionTypeId == environment.type_values.actionsTemporary[0].id) {
       return environment.type_values.actionShot.id;
     }
-    return (this.event.eventTypeId == this.eventsTypes[1].id && act[0].actionTypeId == environment.type_values.actionShot.id) ? environment.type_values.actionsTypical[0].id : act[0].actionTypeId;
+    return (this.event.eventTypeId == this.eventsTypes[1].id && act[0].actionTypeId == environment.type_values.actionShot.id) ? environment.type_values.actionsTemporary[0].id : act[0].actionTypeId;
   }
 
   descriptionHandler(event) {
@@ -429,9 +442,9 @@ eventData: any [] = [];
     this.actionsTemporary.forEach(actionElement =>{
       if(actionElement[0].actionTypeId == environment.type_values.actionShot.id)
         this.elementsShooting.push(this.allElements.find(ae => ae.id == actionElement[0].elementId)) 
-      if(actionElement[0].actionTypeId == environment.type_values.actionsTypical[3].id)
+      if(actionElement[0].actionTypeId == environment.type_values.actionsTemporary[3].id)
         this.elementsUnavailable.push(this.allElements.find(ae => ae.id == actionElement[0].elementId)) 
-      if(actionElement[0].actionTypeId == environment.type_values.actionsTypical[0].id)
+      if(actionElement[0].actionTypeId == environment.type_values.actionsTemporary[0].id)
         this.elementsOpen.push(this.allElements.find(ae => ae.id == actionElement[0].elementId)) 
     })
   }
@@ -530,11 +543,11 @@ eventData: any [] = [];
   defineActionsForEvent(element){
     let actions = [];
     if(!element.typeId.toUpperCase().includes('BAHIA')){
-      actions.push({action: environment.type_values.actionsTypical[3].id, validatedTypeElement: false});
-      actions.push({action:environment.type_values.actionsTypical[7].id, validatedTypeElement: false});
+      actions.push({action: environment.type_values.actionsTemporary[3].id, validatedTypeElement: false});
+      actions.push({action:environment.type_values.actionsTemporary[7].id, validatedTypeElement: false});
     }else{
-      actions.push({action: (this.event.eventTypeId == this.eventsTypes[0].id ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[0].id), validatedTypeElement: true});
-      actions.push({action:environment.type_values.actionsTypical[9].id, validatedTypeElement: true});
+      actions.push({action: (this.event.eventTypeId == this.eventsTypes[0].id ? environment.type_values.actionShot.id : environment.type_values.actionsTemporary[0].id), validatedTypeElement: true});
+      actions.push({action:environment.type_values.actionsTemporary[8].id, validatedTypeElement: true});
     }
     return actions;
   }
@@ -601,12 +614,12 @@ eventData: any [] = [];
   }
   //setera informacion en modelo de acciones para evento especifico
   setModelActionsTemporary(data,guidId,index){
-    const actionByEvent = this.event.eventTypeId == this.eventsTypes[0].id ? environment.type_values.actionShot.id : environment.type_values.actionsTypical[0].id;
+    const actionByEvent = this.event.eventTypeId == this.eventsTypes[0].id ? environment.type_values.actionShot.id : environment.type_values.actionsTemporary[0].id;
     let action = new ActionsTemporaryModel();
     action.id = Guid.create().toString();
     action.eventId = data.id;
     action.actionObjectId = guidId;
-    action.actionTypeId = index == 0 ? actionByEvent : environment.type_values.actionsTypical[9].id;
+    action.actionTypeId = index == 0 ? actionByEvent : environment.type_values.actionsTemporary[8].id;
     action.order = index == 0 ? 1 : 2;
     action.validatedTypeElement = true;
     action.isNew = true;
@@ -763,6 +776,7 @@ eventData: any [] = [];
       actionsData[0].isNew = actionsData[1].isNew = false;
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
         if (resp) {
+          this.priorAuthorizationAll = false;
           if(multiple){
             this.countAcitons++;
             if(this.countAcitons == this.actionsTemporary.length){
@@ -796,6 +810,7 @@ eventData: any [] = [];
           this.setCheckTimeClickedSave(actionsData);
           this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
             if (resp) {
+              this.priorAuthorizationAll = false;
               if(multiple){
                 this.countAcitons++;
                 if(this.countAcitons == this.actionsTemporary.length){
@@ -950,13 +965,13 @@ eventData: any [] = [];
     let validatedString = event.itemData.typeId.toUpperCase();
     if(!validatedString.includes('BAHIA')){
       arrayActions[0].available = arrayActions[0].unavailable = arrayActions[0].operative = arrayActions[1].available = arrayActions[1].unavailable = arrayActions[1].operative = null;
-      arrayActions[0].actionTypeId = environment.type_values.actionsTypical[3].id;
+      arrayActions[0].actionTypeId = environment.type_values.actionsTemporary[3].id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = false;
-      arrayActions[1].actionTypeId = environment.type_values.actionsTypical[7].id;
+      arrayActions[1].actionTypeId = environment.type_values.actionsTemporary[7].id;
     }else{
       arrayActions[0].actionTypeId = environment.type_values.actionShot.id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = true;
-      arrayActions[1].actionTypeId = environment.type_values.actionsTypical[9].id;
+      arrayActions[1].actionTypeId = environment.type_values.actionsTemporary[8].id;
     }
     if(!isNullOrUndefined(arrayActions[0].occurrenceTime))
       arrayActions[0].instructionTime = arrayActions[0].confirmationTime = arrayActions[0].occurrenceTime;
@@ -995,13 +1010,19 @@ eventData: any [] = [];
   onChangeCheckHeader(event,option){
     this.actionsTemporary.forEach(actions =>{
       let checkUserEditing = actions.some(action => action.userEditing == this.user.name || isNullOrUndefined(action.userEditing));
-      if(checkUserEditing && option == 'priorAuthorization'){
-        this.priorAuthorizationAll = true;
-        actions[0].withPriorAuthorization = actions[1].withPriorAuthorization = event.checked;
-      }
-      if(checkUserEditing && option == 'massProcessing'){
-        this.massProcessingAll = true;
-        actions[0].massProcessing = actions[1].massProcessing = event.checked;
+      if(checkUserEditing){
+        if(option == 'priorAuthorization'){
+          this.priorAuthorizationAll = event.checked;
+          actions[0].withPriorAuthorization = actions[1].withPriorAuthorization = event.checked;
+        }
+        if(option == 'massProcessingA'){
+          this.massProcessingAllA = event.checked;
+          actions[0].massProcessing = event.checked;
+        }
+        if(option == 'massProcessingC'){
+          this.massProcessingAllC = event.checked;
+          actions[1].massProcessing = event.checked;
+        }
       }
     })
   }
@@ -1148,7 +1169,6 @@ eventData: any [] = [];
   }
 
   replicateTimes(time,option){
-    this.getActionsToReplicate();
     this.getActionsToReplicate().forEach(afm =>{
       afm.forEach(a => {
         if(option == 'instructionTime'){
@@ -1185,7 +1205,6 @@ eventData: any [] = [];
       if(!afm[0].isNew)
         this.clickedSave(afm,false);
     });
-    this.massProcessingAll = false;
   }
 
   replicateTimesFromIcon(data){
@@ -1204,7 +1223,6 @@ eventData: any [] = [];
       })
       this.clickedSave(afm,false);
     });
-    this.massProcessingAll = false;
   }
 
   onChangeValueDNA() {

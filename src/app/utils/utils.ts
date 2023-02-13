@@ -227,4 +227,35 @@ export default class Utils {
         return reference - comparer;
       }
     }
+  
+  compareObject(object1, object2) {
+    let initialValidation = null;
+    if(object1 == undefined && object2 == undefined){
+      initialValidation = true;
+    }
+    if((object1 == undefined && object2 != undefined) || (object2 == undefined && object1 != undefined)){
+      initialValidation = false;
+    }
+    if(initialValidation == null && JSON.stringify(object1).length != JSON.stringify(object2).length){
+      initialValidation = false;
+    }
+    return initialValidation == null ? this.iterationForCompareObjects(object1,object2) : initialValidation;
+    
+  }
+  iterationForCompareObjects(object1, object2){
+    const keysObject = JSON.parse(JSON.stringify(Object.keys(object1)));
+    let resultCompare = true;
+    keysObject.forEach((element) => {
+      if (resultCompare && typeof object1[element] === 'object' && object1[element] != null) {
+        if (!this.compareObject(object1[element], object2[element])) {
+          resultCompare = false;
+          return false;
+        }
+      } else if(object1.length != object2.length && (JSON.stringify(object1[element]) != JSON.stringify(object2[element]))) {
+        resultCompare = false;
+        return false;
+      }
+    });
+    return resultCompare;
+  }
 }
