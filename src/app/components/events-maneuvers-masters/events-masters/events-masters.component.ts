@@ -89,6 +89,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   errorInFile: Array<ErrorEnsFileModel> = [];
   ensesToCreate: Array<MasterEventsEnergyNotSupplied> = [];
   ensesInFile: Array<any> = [];
+  filtersEventsMasters: FiltersEventsMasters = new FiltersEventsMasters();
 
   @ViewChild(EventsMastersValidityComponent, { static: false }) public eventMastersValidity: EventsMastersValidityComponent;
   dateMasterEvent: any;
@@ -290,14 +291,19 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
     
+    this.filtersEventsMasters = filtersEventsMasters;
+  }
+
+  loadAllEvents()
+  {
     this.loadingScreenService.startLoading();
-    this.eventsMastersService.getAllMasterEventsByFilters(filtersEventsMasters)
-      .then((dataEventsMasters) => {
-        this.loadingScreenService.stopLoading();
+    this.eventsMastersService.getAllMasterEventsByFilters(this.filtersEventsMasters)
+      .then((dataEventsMasters) => {     
         this.eventsMatersFile = this.setEnsAndSortByDate(dataEventsMasters);
+        this.loadingScreenService.stopLoading();  
       })
       .catch((error) => {
-        this.loadingScreenService.stopLoading();
+        this.loadingScreenService.stopLoading();  
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
@@ -359,6 +365,10 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.eventMastersValidity.showModal();
         break;
       case 'btnLoadEns':
+        if(this.eventsMatersFile.length == 0)
+        {
+          this.loadAllEvents();
+        }
         this.openbulkUploadEnsModal();
         break;
     }
