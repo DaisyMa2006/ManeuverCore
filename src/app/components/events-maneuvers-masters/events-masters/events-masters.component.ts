@@ -823,8 +823,8 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validatePens").errors;
       let errorInFile = posibleErrors[0];
 
-      let ep = new RegExp('^[0-9]+|,[0-9]+$');
-      if(ep.test(pens) && String(pens).includes(","))
+      let ep = new RegExp('^[0-9]+|(,|.)[0-9]+$');
+      if(ep.test(pens))
       {
         this.ensesToCreate[position].pensValue = Number(pens.toString().replace(',','.'));
       }else {
@@ -841,8 +841,8 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == "validateEns").errors;
       let errorInFile = posibleErrors[0];
 
-      let ep = new RegExp('^[0-9]+|,[0-9]+$');
-      if(ep.test(ens) && String(ens).includes(","))
+      let ep = new RegExp('^[0-9]+|(,|.)[0-9]+$');
+      if(ep.test(ens))
       {
         this.ensesToCreate[position].ensValue = Number(ens.toString().replace(',','.'));
       }else {
