@@ -1394,7 +1394,6 @@ export class EventsManeuversComponent implements OnInit {
   onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
     if (!event.isInteracted) { return; }
     data.actionTypeId = event.value;
-    console.log('data.actionTypeId: ', data.actionTypeId)
     if (this.utilities.isNullOrUndefined(data.actionTypeId)) {
       data.instructionTime = data.occurrenceTime = data.confirmationTime = null;
       data.instructionTimeChecked = data.occurrenceTimeChecked = data.confirmationTimeChecked = false;
@@ -1420,7 +1419,6 @@ export class EventsManeuversComponent implements OnInit {
   instructionTimeChecked(actionsArray, data: ActionsTemporaryModel, clickedInstruction: boolean) {
     this.changeErrorTime = this.saveActionsDefault = false;
     data.instructionTime = data.instructionTime == undefined ? this.utils.convertDate(new Date()) : data.instructionTime;
-    console.log('data.instructionTime: ',data.instructionTime);
     data.instructionTime = this.utils.convertDateFormatServer(data.instructionTime);
     if (!this.utilities.isNullOrUndefined(data.instructionTime)) {
       if (Date.parse(data.instructionTime) > Date.parse(this.utils.convertDate(new Date()))) {
