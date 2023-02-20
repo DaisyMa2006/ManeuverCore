@@ -228,13 +228,21 @@ export default class Utils {
       }
     }
   
-  compareObject(object1, object2) {
+  compareObject(object1, object2, arrayExclusion? : string[] ) {
+    object1 = {...object1};
+    object2 = {...object2};
     let initialValidation = null;
     if(object1 == undefined && object2 == undefined){
       initialValidation = true;
     }
     if((object1 == undefined && object2 != undefined) || (object2 == undefined && object1 != undefined)){
       initialValidation = false;
+    }
+    if(arrayExclusion != null && arrayExclusion.length > 0){
+      arrayExclusion.forEach(elementExclusion => {
+        object1[elementExclusion] = null;
+        object2[elementExclusion] = null;
+      });
     }
     if(initialValidation == null && JSON.stringify(object1).length != JSON.stringify(object2).length){
       initialValidation = false;
