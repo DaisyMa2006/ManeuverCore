@@ -367,7 +367,7 @@ export class CreateEventMasterComponent implements OnInit {
   editEventMaster() {
     let eventMaster = JSON.parse(JSON.stringify(this.editEventMasterModel()));
     if(this.masterEventBeforeEdit?.statusTypeId == environment.statusForEventMaster.validated){
-      if(!this.utils.compareObject(eventMaster, this.masterEventBeforeEdit)){
+      if(!this.utils.compareObject(eventMaster, this.masterEventBeforeEdit, ["masterEventsEnergyNotSupplied"])){
         eventMaster.statusTypeId = environment.statusForEventMaster.created;
       }
     }
