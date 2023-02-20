@@ -236,14 +236,16 @@ export class AdditionalFieldsEditComponent implements OnInit {
   setNumberField(action) {
     let ValueNewAvailability = 0;
     this.number.forEach(itemNumber => {
-      this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
+      this.getAvailabilityByActionType();
+      this.numberFieldProperties = this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, this.numberFieldProperties);
       itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
+      itemNumber = JSON.parse(JSON.stringify(itemNumber));
       let value = this.convertString.lowerCaseFirstLetter(itemNumber.fieldName)
       if (itemNumber.fieldName == environment.type_values.cambioDisponibilidad.name) {
         ValueNewAvailability = this.action.newAvailability;
         this.getMaxAvailability();
-        this.numberFields.push([itemNumber, ValueNewAvailability]);
         this.setValueNumber(ValueNewAvailability, itemNumber.label);
+        this.numberFields.push([itemNumber, ValueNewAvailability]);
       }else{
         ValueNewAvailability = action[value];
         this.numberFields.push([itemNumber, ValueNewAvailability]);
@@ -253,6 +255,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.disabledNewAvailability(this.action.disableAvailabilityField);
       }, 1000);
     });
+    this.number = JSON.parse(JSON.stringify(this.number));
   }
 
   getMaxAvailability(){
@@ -682,7 +685,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
       if(itemNumber.label == "DNA [MWh]"){
         defaultValueNewAvailability = 0;
       }
-      
       this.numberFieldProperties = JSON.parse(JSON.stringify(this.additionalFieldsUtils.numericTextBoxProperties(itemNumber.label, JSON.parse(JSON.stringify(this.numberFieldProperties)))));
       itemNumber['numberFieldProperties'] = JSON.parse(JSON.stringify(this.numberFieldProperties));
       const validatePush = this.validatePushNumberField(itemNumber.label);
@@ -796,6 +798,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   //se guardan los valores de los campos adicionales en cada acción para ser persistida en base de datos (valueChangeNumber(), valueChangeDate(), valueChangeText(), valueChangeList())
   valueChangeNumber(event, item) {
+    event.value = this.setValueByTypeActions(event.value);
     let value = event.value;
     if (!this.additionalFieldsUtils.allowNullValue(item.label)) {
       if (event.value == null || event.value == "") {
@@ -807,12 +810,24 @@ export class AdditionalFieldsEditComponent implements OnInit {
         value = 0
       }
     }
-
+    this.setValueNumber(value,item.label);
+    this.setValueAvailability(value);
+    this.$numericTextBox.element.value = value.toString();
     this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] = value;
     if (environment.nuevaDisponibilidad.description.toLowerCase() == item.description.toLowerCase()) {
       this.changeAvailability.emit();
     }
     this.validateEmptyFields(null, event);
+  }
+
+  setValueByTypeActions(value) {
+    if(this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id){
+      if(value > 99)
+        value = 99;
+      if(value < 1)
+        value = 1;
+    } 
+    return value;
   }
 
   setValueNumber(data, label) {
@@ -1462,7 +1477,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.actionList[1][index][1] = value == null ? this.availabalityValue : value;
         this.actionList = [...this.actionList];
         this.copyActionList = [...this.actionList];
-        this.numberFields[index][1] = this.actionList[1][index][1];
+        if(this.numberFields.length > 0)
+          this.numberFields[index][1] = this.actionList[1][index][1];
         this.setValueNumber(this.actionList[1][index][1], this.actionList[1][index][0].label);
       }
     }
