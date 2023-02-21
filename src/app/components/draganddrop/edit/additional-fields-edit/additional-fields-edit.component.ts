@@ -365,8 +365,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
               .then((fields) => {
                 fields = fields.filter(itemFields => !itemFields.disabled);
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
-                fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action)
-                this.setValueListWhenCausadetallada(item, ValueList, fields, action);
+                fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action);
+                if (item.description == environment.type_values.detailedCauses) {
+                  ValueList = action['causeOrigin'];
+                  fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
+                  this.setValueListWhenCausadetallada(item, ValueList, fields, action);
+                }                
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
                 valueInDB = fields.filter(field => field.id == ValueList)[0];
                 let description = '';
@@ -387,19 +391,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   setValueListWhenCausadetallada(item, ValueList, fields, action){
-    if (item.description == environment.type_values.detailedCauses) {
-      ValueList = action['causeOrigin'];
-      fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
-      if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
-        if (fields.length > 0) {
-          let field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
-          if (!isNullOrUndefined(field)) {
-            ValueList = field.id;
-          }
-          else { ValueList = null; }
+    if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
+      if (fields.length > 0) {
+        let field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
+        if (!isNullOrUndefined(field)) {
+          ValueList = field.id;
         }
         else { ValueList = null; }
       }
+      else { ValueList = null; }
     }
   }
 
