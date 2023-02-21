@@ -489,12 +489,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.isCreatedStatus = (this.statusTypeId == environment.initialStatusTemplate);
         this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!this.utilities.isNullOrUndefined(this.userEditing) && this.userEditing != '');
         this.isEditing = !this.hiddenButtonEditCancel;
-
         this.statusTemplate(this.statusTypeId);
-
         this.enableAcations = true;
         const index = this.flow.actions.findIndex(item => item.withPriorAuthorization);
         this.PriorAuthorizationIsOn = (index != -1);
+        this.flow.removeTimeValidation = (this.statusTypeId == environment.approved || this.statusTypeId == environment.inaction);
         this.checkValidationTime = this.flow.removeTimeValidation;
         let startDateAndEndDate = {
           "startDateManeuver": this.flow.startDate,
@@ -631,11 +630,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.isCreatedStatus = (this.statusTypeId == environment.initialStatusTemplate);
         this.hiddenButtonEditCancel = this.isCreatedStatus ? false : !(!this.utilities.isNullOrUndefined(this.userEditing) && this.userEditing != '');
         this.isEditing = !this.hiddenButtonEditCancel;
-
         this.statusTemplate(this.flow.statusTypeId);
         this.enableAcations = true;
         const index = this.flow.actions.findIndex(item => item.withPriorAuthorization);
         this.PriorAuthorizationIsOn = (index != -1);
+        this.flow.removeTimeValidation = (this.statusTypeId == environment.approved || this.statusTypeId == environment.inaction);
         this.checkValidationTime = this.flow.removeTimeValidation;
         let startDateAndEndDate = {
           "startDateManeuver": this.flow.startDate,
