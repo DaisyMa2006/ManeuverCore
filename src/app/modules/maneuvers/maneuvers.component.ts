@@ -606,14 +606,30 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
    * Busqueda de condignaciones por codigo o consecutivo
    */
   searchByConsecutive() {
-    if (this.search.text.length > 5) {
-      this.filterByConsigments.Consecutive = this.search.text;
-      this.filterByConsigments.ActualStatusIds = [];
-      this.filterByConsigments.ScheduledStartDate = this.date;
-      this.filterByConsigments.ActualStatusIds = null;
-      this.searchByConsignment();
-      if (!this.utilities.isNullOrUndefined(this.grid)) { this.grid.clearFiltering(); }
+    let searchString = this.search.text;
+    if (searchString.length > 5) {
+      if(searchString.search('C') != -1 || searchString.search('c') != -1){
+        this.searchConsignment(searchString);
+      }else{
+        if (searchString.length == 6) {
+          searchString = 'C0'+searchString;
+          this.searchConsignment(searchString);
+        }
+        if (this.search.text.length == 7) {
+          searchString = 'C'+searchString;
+          this.searchConsignment(searchString);
+        }
+      }
     }
+  }
+  searchConsignment(searchString){
+    console.log(this.search.text);
+    this.filterByConsigments.Consecutive = searchString;
+    this.filterByConsigments.ActualStatusIds = [];
+    this.filterByConsigments.ScheduledStartDate = this.date;
+    this.filterByConsigments.ActualStatusIds = null;
+    this.searchByConsignment();
+    if (!this.utilities.isNullOrUndefined(this.grid)) { this.grid.clearFiltering(); }
   }
 
   toolbarClick(args: ClickEventArgs): void {

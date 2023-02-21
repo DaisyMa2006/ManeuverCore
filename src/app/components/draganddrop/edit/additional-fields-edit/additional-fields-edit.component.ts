@@ -626,7 +626,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
       this.list.filter(item => item.domainTypeId != null)
         .forEach(itemList => {
-          defaultValueList = this.getDefaultValue(itemList.actionType.description);
+          defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description);
           promises.push(
             this.typeValuesService.getbytype(itemList.domainType.name)
               .then((fields) => {
@@ -1001,14 +1001,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
     res = environment.type_values.aditional_Fields_DefaultValue.filter(item => item.description == description)[0];
     if (isNullOrUndefined(res)) { return null; }
     if (!isNullOrUndefined(res.defaultValue)) { return res.defaultValue; }
-    return this.getReturnDefaultValue(res);
+    return this.getReturnDefaultValue();
   }
 
-  getReturnDefaultValue(res) {
+  getReturnDefaultValue() {
     if (this.typePanel == "event") {
-      return res.defaultValueEvent;
+      return environment.type_values.default_Value_Panel.defaultValueEvent;
     }
-    return this.typePanel == "maneuvers" ? res.defaultValueManeuver : res.defaultValueTypical;
+    return this.typePanel == "maneuvers" ? environment.type_values.default_Value_Panel.defaultValueManeuver : environment.type_values.default_Value_Panel.defaultValueTypical;
   }
 
 
