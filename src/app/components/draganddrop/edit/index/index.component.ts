@@ -677,6 +677,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   createAction(type: any, actionTypeId: any, consigmentId: any, elementSelected) {
+    console.log('createAction')
     const actionsParams = this.typePanel == 'typicalsFlows' ? new CreateTypicalsActionsParams() : new CreateActionsParams();
     actionsParams.elementId = elementSelected;
     actionsParams.PriorAuthorizationValue = this.PriorAuthorizationValue;

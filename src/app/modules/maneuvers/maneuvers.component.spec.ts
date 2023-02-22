@@ -415,7 +415,7 @@ describe('ManeuversComponent', () => {
   //     component.childtemplateFlagEnd.elementRef.nativeElement.propName).toEqual('template')
   // })
 
-  it('Should test searchByConsecutive', () => {
+  it('Should test searchByConsecutive C', () => {
     const childComponent = jasmine.createSpyObj('GridComponent', ['clearFiltering']);
     component.grid = childComponent;
     const search = {
@@ -427,7 +427,35 @@ describe('ManeuversComponent', () => {
     }
     component.search = search;
     component.searchByConsecutive();
-    expect(component.filterByConsigments.Consecutive).toEqual('123456')
+    expect(component.filterByConsigments.Consecutive).toEqual('C0123456')
+  })
+  it('Should test searchByConsecutive C0', () => {
+    const childComponent = jasmine.createSpyObj('GridComponent', ['clearFiltering']);
+    component.grid = childComponent;
+    const search = {
+      'text': '0123456',
+      'backwardStartRed': '',
+      'backwardEndRed': '',
+      'backwardStartYellow': '',
+      'backwardEndYellow': ''
+    }
+    component.search = search;
+    component.searchByConsecutive();
+    expect(component.filterByConsigments.Consecutive).toEqual('C0123456')
+  })
+  it('Should test searchByConsecutive', () => {
+    const childComponent = jasmine.createSpyObj('GridComponent', ['clearFiltering']);
+    component.grid = childComponent;
+    const search = {
+      'text': 'C01234',
+      'backwardStartRed': '',
+      'backwardEndRed': '',
+      'backwardStartYellow': '',
+      'backwardEndYellow': ''
+    }
+    component.search = search;
+    component.searchByConsecutive();
+    expect(component.filterByConsigments.Consecutive).toEqual('C01234')
   })
 
   // it('Should export excel file', () => {

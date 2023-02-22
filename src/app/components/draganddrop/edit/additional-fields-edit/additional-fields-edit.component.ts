@@ -369,7 +369,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 if (item.description == environment.type_values.detailedCauses) {
                   ValueList = action['causeOrigin'];
                   fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
-                  this.setValueListWhenCausadetallada(item, ValueList, fields, action);
+                  ValueList = this.setValueListWhenCausadetallada(ValueList, fields);
                 }                
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
                 valueInDB = fields.filter(field => field.id == ValueList)[0];
@@ -390,16 +390,16 @@ export class AdditionalFieldsEditComponent implements OnInit {
     return promises;
   }
 
-  setValueListWhenCausadetallada(item, ValueList, fields, action){
+  setValueListWhenCausadetallada(ValueList, fields): string{
     if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
       if (fields.length > 0) {
         let field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
         if (!isNullOrUndefined(field)) {
-          ValueList = field.id;
+          return field.id;
         }
-        else { ValueList = null; }
+        else { return null; }
       }
-      else { ValueList = null; }
+      else { return null; }
     }
   }
 
@@ -617,30 +617,17 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   loadAndSetListFields(action) {
     return new Promise((resolve) => {
-      let defaultValueField = null;
       let defaultValueList = null;
       var promises = [];
       let consignmentList = this.GroupConsignmentList.filter(consignment => consignment.element == action.elementId);
 
       this.listFilterByTypeValues(consignmentList, action);
 
-      this.list.filter(item => item.domainTypeId != null)
-        .forEach(itemList => {
-          defaultValueList = this.getDefaultValue(itemList.actionType.description);
+      this.list.filter(item => item.domainTypeId != null).forEach(itemList => {
+          defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description);
           promises.push(
-            this.typeValuesService.getbytype(itemList.domainType.name)
-              .then((fields) => {
-                fields = fields.filter(item => !item.disabled);
-                fields = this.additionalFieldsUtils.setCausesByPanel(fields, itemList.domainType.name, this.causesActivedByPanel);
-                fields = this.additionalFieldsUtils.setCausesByAction(fields, itemList.domainType.name, this.matrixActionCause, this.action)
-
-                if (itemList.description == environment.type_values.detailedCauses) {
-                  fields = this.detailedCausesByElementType
-                }
-                fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId)
-                defaultValueField = defaultValueList != null ? fields.filter(field => field.id == defaultValueList)[0] : '';
-                this.listFields.push([[fields, (defaultValueField != '' && !isNullOrUndefined(defaultValueField)) ? defaultValueField.description : defaultValueField], itemList.label])
-                this.setValueList((defaultValueField != '' && !isNullOrUndefined(defaultValueField)) ? defaultValueField.id : null, itemList.label)
+            this.typeValuesService.getbytype(itemList.domainType.name).then((fields) => {
+                this.setListValuesRf(fields,itemList,action,defaultValueList)
               })
               .catch((error) => {
                 this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -651,6 +638,21 @@ export class AdditionalFieldsEditComponent implements OnInit {
         resolve(true);
       });
     })
+  }
+
+  setListValuesRf(fields,itemList,action,defaultValueList){
+    let defaultValueField = null;
+    fields = fields.filter(item => !item.disabled);
+    fields = this.additionalFieldsUtils.setCausesByPanel(fields, itemList.domainType.name, this.causesActivedByPanel);
+    fields = this.additionalFieldsUtils.setCausesByAction(fields, itemList.domainType.name, this.matrixActionCause, this.action)
+
+    if (itemList.description == environment.type_values.detailedCauses) {
+      fields = this.detailedCausesByElementType
+    }
+    fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId)
+    defaultValueField = defaultValueList != null ? fields.filter(field => field.id == defaultValueList)[0] : '';
+    this.listFields.push([[fields, (defaultValueField != '' && !isNullOrUndefined(defaultValueField)) ? defaultValueField.description : defaultValueField], itemList.label])
+    this.setValueList((defaultValueField != '' && !isNullOrUndefined(defaultValueField)) ? defaultValueField.id : null, itemList.label)
   }
 
   listFilterByTypeValues(consignmentList, action){
@@ -1001,14 +1003,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
     res = environment.type_values.aditional_Fields_DefaultValue.filter(item => item.description == description)[0];
     if (isNullOrUndefined(res)) { return null; }
     if (!isNullOrUndefined(res.defaultValue)) { return res.defaultValue; }
-    return this.getReturnDefaultValue(res);
+    return this.getReturnDefaultValue();
   }
 
-  getReturnDefaultValue(res) {
+  getReturnDefaultValue() {
     if (this.typePanel == "event") {
-      return res.defaultValueEvent;
+      return environment.type_values.default_Value_Panel.defaultValueEvent;
     }
-    return this.typePanel == "maneuvers" ? res.defaultValueManeuver : res.defaultValueTypical;
+    return this.typePanel == "maneuvers" ? environment.type_values.default_Value_Panel.defaultValueManeuver : environment.type_values.default_Value_Panel.defaultValueTypical;
   }
 
 

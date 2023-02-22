@@ -258,6 +258,11 @@ export const environment = {
       id: '7d22d046-2880-4475-b738-5b339b8c9550'
     }
     ],
+    default_Value_Panel:{
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
     aditional_Fields_DefaultValue: [{
       description: 'Inicia Consignación',
       defaultValue: '83a4d5b0-1797-46f1-ab84-d1bedb988a70'
