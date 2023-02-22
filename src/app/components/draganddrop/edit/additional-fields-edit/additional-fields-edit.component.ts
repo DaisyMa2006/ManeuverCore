@@ -369,7 +369,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 if (item.description == environment.type_values.detailedCauses) {
                   ValueList = action['causeOrigin'];
                   fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
-                  this.setValueListWhenCausadetallada(item, ValueList, fields, action);
+                  ValueList = this.setValueListWhenCausadetallada(ValueList, fields);
                 }                
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
                 valueInDB = fields.filter(field => field.id == ValueList)[0];
@@ -390,16 +390,16 @@ export class AdditionalFieldsEditComponent implements OnInit {
     return promises;
   }
 
-  setValueListWhenCausadetallada(item, ValueList, fields, action){
+  setValueListWhenCausadetallada(ValueList, fields): string{
     if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
       if (fields.length > 0) {
         let field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
         if (!isNullOrUndefined(field)) {
-          ValueList = field.id;
+          return field.id;
         }
-        else { ValueList = null; }
+        else { return null; }
       }
-      else { ValueList = null; }
+      else { return null; }
     }
   }
 
