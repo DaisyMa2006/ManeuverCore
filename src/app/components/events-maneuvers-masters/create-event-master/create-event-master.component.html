@@ -21,7 +21,7 @@
                         <span class="m-1 sio-message-error" *ngIf="startDateMessage != ''">{{ startDateMessage }}</span>
                     </div>
                     <div class="col-md-3">
-                        <label class="title">Fecha / Hora fin <span class="sio-required">*</span></label>
+                        <label class="title">Fecha / Hora fin</label>
                         <datetime #endDateCreateZone
                             (valueChange)="onChangeEndDate($event)" 
                             [min]="startDateEvent"
