@@ -100,7 +100,7 @@
         </div>
       </div>
     </ng-template>
-    <ng-template #footerTemplate>
+    <ng-template *ngIf="this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION" #footerTemplate>
       <button type="button" class="btn sio-btn-secondary" (click)="closeModal()" data-dismiss="modal">Cancelar</button>
       <button type="button" (click)="validateEvent()" class="btn sio-btn-primary"
         [disabled]="blockButtonSave">Guardar</button>
