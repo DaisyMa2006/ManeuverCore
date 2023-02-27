@@ -17,6 +17,7 @@ import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-a
 import { SioUploadService } from '@components/sio-upload-files/sio-upload.service';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 
 @Component({
   selector: 'suspension-modal',
@@ -25,6 +26,8 @@ import { ElementControllerService } from 'src/app/db/controller/element.controll
 })
 export class SuspensionModalComponent implements OnInit {
   @Input() validated;
+  @ViewChild('startDate') public $startDate: DatetimeKendoComponent;
+  @ViewChild('endDate') public $endDate: DatetimeKendoComponent;
   /**Propiedades Grid */
   public data: any[] = [];
   public editSettings: Object;
@@ -33,7 +36,7 @@ export class SuspensionModalComponent implements OnInit {
   public sortOptions: Object;
   /**Modal TS*/
   @ViewChild('suspensionModal') public $suspensionModal: DialogComponent;
-  public widthModalCopyConsigment = '60%';
+  public widthModalCopyConsigment = '70%';
   public animationSettingsCopyConsigments = { effect: 'None' };
   public showCloseIconCopyConsigment = true;
   public position: object = { X: 'center', Y: 'top' };
@@ -45,7 +48,9 @@ export class SuspensionModalComponent implements OnInit {
   suspensionModel = new SuspensionsModel();
   causesSuspension = [];
   createSuspensions = [];
+  singleCreateSuspensions = [];
   updateSuspensions = [];
+  singleUpdateSuspensions = [];
   deleteSuspensions = [];
   causeList = [];
   dataGridSelect: any;
@@ -64,6 +69,7 @@ export class SuspensionModalComponent implements OnInit {
   fileDataSelect: any;
   fileLoad: any;
   deleteFiles: string[] = [];
+  checkCloseModal: any;
   constructor(private suspensionsService: SuspensionsService,
               private elementsService: ElementsService,
               private typeValuesService: TypeValuesService,
@@ -118,11 +124,12 @@ export class SuspensionModalComponent implements OnInit {
           this.dataOld = [...resp];
           if(this.validated.CRUD_MODAL_SUSPENSIONES){
             this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
-            this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
           }
         }else{
           const suspensionIndex = resp.findIndex(s => isNullOrUndefined(s.endDate));
           if(suspensionIndex != -1){
+            resp[suspensionIndex].isNew = false;
+            resp[suspensionIndex].isEditingEndDate = true;
             resp[suspensionIndex].endDate = moment().format('YYYY-MM-DDTHH:mm');
             this.updateSuspensions = [...this.updateSuspensions,resp[suspensionIndex]];
           }
@@ -133,9 +140,9 @@ export class SuspensionModalComponent implements OnInit {
         if(this.validated.CRUD_MODAL_SUSPENSIONES){
           this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
           this.dataOld = [];
-          this.createSuspensions = [...this.createSuspensions, this.suspensionModel];
         }
       }
+      this.definedPermissionLoadFile();
       this.loadingScreenService.stopLoading();
     },
     errorGetSuspensions => {
@@ -159,7 +166,19 @@ export class SuspensionModalComponent implements OnInit {
     this.suspensionModel.fileName = null;
     this.suspensionModel.isNew = true;
     this.suspensionModel.modeEdition = true;
+    this.suspensionModel.isEditingStartDate = true;
+    this.suspensionModel.isEditingEndDate = false;
     return this.suspensionModel;
+  }
+
+  definedPermissionLoadFile(){
+    this.data.forEach((permission) => {
+      if(this.validated.AGREGAR_ARCHIVO_SUSPENSION){
+        permission.loadFile = true;
+      }else{
+        permission.loadFile = this.validated.AGREGAR_ARCHIVO_SUSPENSION_AGENTE && (moment().toDate() <=  moment(permission.startDate,'YYYY-MM-DD 12:00').add(1,'d').toDate());
+      }
+    });
   }
 
   closeModal(){
@@ -170,46 +189,50 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clickedSave(data){
-    isNullOrUndefined(data.isNew) ? this.setDataBeforeUpdate(data) : this.setDataBeforeCreate(data);
+    if(!this.utilities.isNullOrUndefined(data.isNew)){
+      data.isNew ? this.setDataBeforeCreate(data) : this.setDataBeforeUpdate(data);
+      if(this.checkCloseModal)
+        data.isNew = false;
+    }else{
+      this.setDataBeforeUpdate(data);
+    }
     this.clickedCancel(data);
   }
 
   setDataBeforeCreate(data){
-    const indexSave = this.createSuspensions.findIndex(s => s.id == data.id);
-    if(indexSave != -1){
-      data.startDate = this.createSuspensions[indexSave].startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
-      data.endDate = this.createSuspensions[indexSave].endDate = isNullOrUndefined(this.endDate) ? this.endDate : moment(this.endDate).format('YYYY-MM-DDTHH:mm');
-      data.causeId = this.createSuspensions[indexSave].causeId = this.causeIdSelect;
-      data.causeValue = this.createSuspensions[indexSave].causeValue = this.causeValueSelect;
-      data.observation = this.createSuspensions[indexSave].observation = this.observation;
-      this.createSuspensions[indexSave].fileName = data.fileName;
-      this.createSuspensions = [...this.createSuspensions];
-    }
+    if(this.checkCloseModal)
+      this.singleCreateSuspensions = [...this.singleCreateSuspensions,data];
+    else
+      this.createSuspensions = [...this.createSuspensions,data];
   }
   setDataBeforeUpdate(data){
     const indexEdit = this.updateSuspensions.findIndex(s => s.id == data.id);
     if(indexEdit != -1){
-      data.startDate = this.updateSuspensions[indexEdit].startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
-      data.endDate = this.updateSuspensions[indexEdit].endDate = isNullOrUndefined(this.endDate) ? this.endDate : moment(this.endDate).format('YYYY-MM-DDTHH:mm');
-      data.causeId = this.updateSuspensions[indexEdit].causeId = this.causeIdSelect;
-      data.causeValue = this.updateSuspensions[indexEdit].causeValue = this.causeValueSelect;
-      data.observation = this.updateSuspensions[indexEdit].observation = this.observation;
-      this.updateSuspensions = [...this.updateSuspensions];
+      data.startDate = this.updateSuspensions[indexEdit].startDate = this.utilities.isNullOrUndefined(this.startDate) ? data.startDate :  moment(this.startDate).format('YYYY-MM-DDTHH:mm');
+      data.endDate = this.updateSuspensions[indexEdit].endDate = this.utilities.isNullOrUndefined(this.endDate) ? this.endDate : moment(this.endDate).format('YYYY-MM-DDTHH:mm');
+      data.causeId = this.updateSuspensions[indexEdit].causeId = this.utilities.isNullOrUndefined(this.causeIdSelect) ? data.causeId : this.causeIdSelect;
+      data.causeValue = this.updateSuspensions[indexEdit].causeValue = this.utilities.isNullOrUndefined(this.causeValueSelect) ? data.causeValue : this.causeValueSelect;
+      data.observation = this.updateSuspensions[indexEdit].observation = this.utilities.isNullOrUndefined(this.observation) ? data.observation : this.observation;
+      if(!this.checkCloseModal)
+        this.updateSuspensions = [...this.updateSuspensions];
     }else{
       data.startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
       data.endDate = isNullOrUndefined(this.endDate) ? this.endDate : moment(this.endDate).format('YYYY-MM-DDTHH:mm');
       data.causeId = this.causeIdSelect;
       data.causeValue = this.causeValueSelect;
-      data.observation = this.observation;
-      this.updateSuspensions = [...this.updateSuspensions, data];
+      data.observation = this.utilities.isNullOrUndefined(this.observation) ? data.observation : this.observation;
+      if(!this.checkCloseModal)
+        this.updateSuspensions = [...this.updateSuspensions, data];
     }
+    if(this.checkCloseModal)
+      this.singleUpdateSuspensions = [...this.singleUpdateSuspensions,data];
   }
 
-  createObjectForsaveSuspensions(){
+  createObjectForsaveSuspensions(createSuspensions,updateSuspensions,deleteSuspensions){
     return {
-      createSuspensions: this.createSuspensions,
-      updateSuspensions: this.updateSuspensions,
-      deleteSuspensions: this.deleteSuspensions
+      createSuspensions: createSuspensions,
+      updateSuspensions: updateSuspensions,
+      deleteSuspensions: deleteSuspensions
     }
   }
 
@@ -275,15 +298,45 @@ export class SuspensionModalComponent implements OnInit {
       this.errorStartDate = true;
   }
 
-  changeEndDate(event){
+  changeEndDate(event, data){
     this.endDate = this.validateDates(this.startDate, event, 'end');
+    this.$endDate.date = this.endDate;
+    data.endDate = this.endDate;
+  }
+
+  startDateEditChecked(data: SuspensionsModel ,check){
+    this.checkCloseModal = check;
+    if(this.utilities.isNullOrUndefined(this.startDate))
+      this.$startDate.date = moment().toDate();
+    data.isEditingEndDate = true;
+    data.isEditingStartDate = false;
+    data.modeEdition = true;
+    this.clickedSave(data);
+    this.saveSuspension();
+  }
+  endDateEditChecked(data, check){
+    this.checkCloseModal = check;
+    if(this.utilities.isNullOrUndefined(this.endDate)){
+      this.endDate = moment().toDate();
+      this.$endDate.date = this.endDate;
+      data.endDate = this.endDate;
+    }
+    data.isEditingEndDate = false;
+    data.isEditingStartDate = false;
+    data.modeEdition = false;
+    this.startDate = data.startDate;
+    this.causeIdSelect = data.causeId;
+    this.causeValueSelect = data.causeValue;
+    this.observation = data.observation;
+    this.clickedSave(data);
+    this.saveSuspension();
   }
 
   validateDates(dateOld, dateNew, type){
     this.errorStartDate = false;
     this.errorEndDate = false;
       if(type == 'start'){
-        if(!isNullOrUndefined(dateOld)){
+        if(!this.utilities.isNullOrUndefined(dateOld)){
           if(moment(dateOld).toDate() >= dateNew)
             this.errorStartDate = false;
           else
@@ -292,8 +345,8 @@ export class SuspensionModalComponent implements OnInit {
           this.errorStartDate = false;
       }
       if(type == 'end'){
-        if(!isNullOrUndefined(dateOld)){
-          if(!isNullOrUndefined(dateNew)){
+        if(!this.utilities.isNullOrUndefined(dateOld)){
+          if(!this.utilities.isNullOrUndefined(dateNew)){
             if(moment(dateOld).toDate() <= dateNew)
               this.errorEndDate = false;
             else
@@ -333,7 +386,11 @@ export class SuspensionModalComponent implements OnInit {
 
   saveSuspension(){
     this.loadingScreenService.startLoading();
-    var objectSaveSuspension = this.createObjectForsaveSuspensions();
+    let objectSaveSuspension: any = null;
+    if(this.singleCreateSuspensions.length > 0 || this.singleUpdateSuspensions.length > 0)
+      objectSaveSuspension = this.createObjectForsaveSuspensions(this.singleCreateSuspensions,this.singleUpdateSuspensions,[]);
+    else
+      objectSaveSuspension = this.createObjectForsaveSuspensions(this.createSuspensions,this.updateSuspensions,this.deleteSuspensions);
 
     if(this.deleteFiles.length > 0){
       this.deleteFiles.forEach(itemRomove =>{
@@ -346,27 +403,36 @@ export class SuspensionModalComponent implements OnInit {
         });
       })
     }
-
-    this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
-      if(resp){
-          this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
-            this.closeModal();
-            this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
-            this.loadingScreenService.stopLoading();
-          },
-          () => {
-            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
-            this.loadingScreenService.stopLoading();
-          });
-      }else{
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser({status:400}));
+    if(objectSaveSuspension.createSuspensions.length > 0 || objectSaveSuspension.updateSuspensions.length > 0 || objectSaveSuspension.deleteSuspensions.length > 0){
+      this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
+        if(resp){
+            this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
+              if(this.checkCloseModal){
+                objectSaveSuspension = null;
+                this.singleCreateSuspensions = [];
+                this.singleUpdateSuspensions = [];
+                this.checkCloseModal = false;
+              }else
+                this.closeModal();
+              this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
+              this.loadingScreenService.stopLoading();
+            },
+            () => {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
+              this.loadingScreenService.stopLoading();
+            });
+        }else{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser({status:400}));
+          this.loadingScreenService.stopLoading();
+        }
+      },
+      errorSuspensions =>{
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorSuspensions));
         this.loadingScreenService.stopLoading();
-      }
-    },
-    errorSuspensions =>{
-      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorSuspensions));
+      });
+    }
+    else
       this.loadingScreenService.stopLoading();
-    });
   }
 
   createObjectForService(newData, oldData){
@@ -392,7 +458,7 @@ export class SuspensionModalComponent implements OnInit {
 
   createObjectDataOldSuspension(data){
     var returnOldObject = [];
-    if(!isNullOrUndefined(data)){
+    if(!this.utilities.isNullOrUndefined(data)){
     data.forEach(old => {
       returnOldObject.push(this.createObjectFlagSuspension(old));
     });}
