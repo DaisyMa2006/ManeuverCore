@@ -1,58 +1,62 @@
-import { Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren} from '@angular/core';
+import {Component, OnInit, ViewChild, ViewContainerRef, Inject, ElementRef, Input, NgZone, QueryList, ViewChildren} from '@angular/core';
 import {
   PageService, PageSettingsModel, SearchSettingsModel, GridComponent, RowSelectEventArgs,
   SelectionSettingsModel, EditService, ToolbarItems,
   ToolbarService, SaveEventArgs, SelectionService
 } from '@syncfusion/ej2-angular-grids';
-import { ElementModel } from '../../../model/element.model';
-import utils from '../../../utils/utils'
-import { TypeValuesService } from '../../../api/services/sio/type-values.service'
-import { environment } from '../../../../environments/environment'
-import { TypeValuesModel } from '../../../model/type-values.model'
-import { EventsService } from '../../../api/services/sio/events.service'
-import { DialogComponent } from '@syncfusion/ej2-angular-popups';
-import { EmitType } from '@syncfusion/ej2-base';
-import { DatePipe } from '@angular/common';
+import {ElementModel} from '../../../model/element.model';
+import utils from '../../../utils/utils';
+import {TypeValuesService} from '../../../api/services/sio/type-values.service';
+import {environment} from '../../../../environments/environment';
+import {TypeValuesModel} from '../../../model/type-values.model';
+import {EventsService} from '../../../api/services/sio/events.service';
+import {DialogComponent} from '@syncfusion/ej2-angular-popups';
+import {EmitType} from '@syncfusion/ej2-base';
+import {DatePipe} from '@angular/common';
 //Services
-import { SignalRService } from 'src/app/events/signalr.service';
-import { ElementControllerService } from '../../../db/controller/element.controller.service';
-import { EventsModel } from 'src/app/model/events.model';
+import {SignalRService} from 'src/app/events/signalr.service';
+import {ElementControllerService} from '../../../db/controller/element.controller.service';
+import {EventsModel} from 'src/app/model/events.model';
 //Events
-import { EventManeuverServiceEvent } from '../../../events/events-maneuver.service.Event';
+import {EventManeuverServiceEvent} from '../../../events/events-maneuver.service.Event';
 import Utilities from 'src/app/utils/utilities';
-import { FlowModel } from 'src/app/model/Flow.model';
-import { FlowService } from '../../../api/services/sio/flow.service';
-import { Router } from '@angular/router';
-import { AuthenticationService } from 'src/app/auth/authentication.service';
-import { ModalFlowsComponent } from 'src/app/components/modal-flows/modal-flows.component';
+import {FlowModel} from 'src/app/model/Flow.model';
+import {FlowService} from '../../../api/services/sio/flow.service';
+import {Router} from '@angular/router';
+import {AuthenticationService} from 'src/app/auth/authentication.service';
+import {ModalFlowsComponent} from 'src/app/components/modal-flows/modal-flows.component';
 import UtilsSecuences from '../../../utils/utilsSecuences';
-import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
-import { SioAlertModel } from 'src/app/shared/model/sio-alert.model';
-import { ClickEventArgs, ItemModel } from '@syncfusion/ej2-angular-navigations';
-import { CreateEventModalComponent } from 'src/app/components/events-maneuvers-masters/create-event-modal/create-event-modal.component';
+import {SioAlertService} from 'src/app/shared/services/sio-alerts.service';
+import {SioAlertModel} from 'src/app/shared/model/sio-alert.model';
+import {ClickEventArgs, ItemModel} from '@syncfusion/ej2-angular-navigations';
+import {CreateEventModalComponent} from 'src/app/components/events-maneuvers-masters/create-event-modal/create-event-modal.component';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
-import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
-import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
+import {LoadingScreenService} from 'src/app/api/services/sio/loading-screen.service';
+import {ManeuversService} from 'src/app/api/services/sio/maneuvers.service';
 import * as moment from 'moment';
-import { DropdownlistComponent } from '@components/dropdownlist/dropdownlist.component';
-import { Guid } from 'guid-typescript';
-import { ActionsTemporaryModel } from '@models/ActionsTemporary.model';
-import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
-import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
-import { ManeuverInputModeComponent } from '../maneuver-input-mode/maneuver-input-mode.component';
-import { CreateManeuverAutomaticComponent } from '../create-maneuver-automatic/create-maneuver-automatic.component';
-import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import {DropdownlistComponent} from '@components/dropdownlist/dropdownlist.component';
+import {Guid} from 'guid-typescript';
+import {ActionsTemporaryModel} from '@models/ActionsTemporary.model';
+import {ActionsTemporaryService} from '@services/sio/actionTemporary.service';
+import {DatetimeKendoComponent} from '@shared/components/datetimeKendo/datetime.component';
+import {ManeuverInputModeComponent} from '../maneuver-input-mode/maneuver-input-mode.component';
+import {CreateManeuverAutomaticComponent} from '../create-maneuver-automatic/create-maneuver-automatic.component';
+import {TypeValuesControllerService} from 'src/app/db/controller/typevalues.controller.service';
 import * as XLSX from 'xlsx';
+
 declare var require: any;
 const $ = require('jquery');
+
 @Component({
   selector: 'events-maneuvers',
   templateUrl: './events-maneuvers.component.html',
-  styleUrls: ['./events-maneuvers.component.css', "../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss"],
+  styleUrls: ['./events-maneuvers.component.css', '../../../../../node_modules/@sio/utility-styleguide/sass/components/_cards.scss'],
   providers: [ToolbarService, EditService, PageService, SelectionService],
 })
 export class EventsManeuversComponent implements OnInit {
   @Input() statusEvent;
+  validateButtonsActions = true;
+  enableButtonsTemporal = true;
   utils = new utils();
 
   /**
@@ -90,8 +94,8 @@ export class EventsManeuversComponent implements OnInit {
   causeTypeId: string;
   causeType: TypeValuesModel;
   consecutive: string;
-  detailedCauses: Array<any> = []
-  classificationList: Array<TypeValuesModel> = []
+  detailedCauses: Array<any> = [];
+  classificationList: Array<TypeValuesModel> = [];
   statusCauseValue: string;
   elementsNow: string;
   elements: Array<any> = [];
@@ -108,7 +112,7 @@ export class EventsManeuversComponent implements OnInit {
 
   public dateNow = this.utils.convertDateWithHours(new Date());
   /**
-   * Viewchilds de componentes fecha 
+   * Viewchilds de componentes fecha
    */
   @ViewChild('instruction') public $instruction: DatetimeKendoComponent;
   @ViewChild('occurence') public $occurence: DatetimeKendoComponent;
@@ -120,11 +124,11 @@ export class EventsManeuversComponent implements OnInit {
    * Carga datos grid
    */
   @ViewChild('grid') public grid: GridComponent;
-  pageSettings: PageSettingsModel
+  pageSettings: PageSettingsModel;
   searchSettings: SearchSettingsModel;
   toolbarOptions: ToolbarItems[];
   selectionSettings: SelectionSettingsModel;
-  public sortOptions = { columns: [{ field: 'date', direction: 'Descending' }] };
+  public sortOptions = {columns: [{field: 'date', direction: 'Descending'}]};
   filter;
   eventsData: Array<any> = [];
   dateCause;
@@ -132,25 +136,25 @@ export class EventsManeuversComponent implements OnInit {
   id: number;
   title = 'Maniobras';
   isDirty = false;
-  statusValue
-  typeValue
+  statusValue;
+  typeValue;
   messageError;
   stateEventError;
   cardFiltersCollapsed: boolean = false;
   stateDateError;
   stateCauseError;
-  data: Array<any> = []
+  data: Array<any> = [];
   date = this.utils.convertDate(this.utils.getDateWithoutHours()).slice(0, 10);
-  filterSettings
+  filterSettings;
   model: EventsModel;
   stateNow;
   dateFilter: any = null;
   eventCategories: Array<any> = [];
   deleteFlag: boolean = false;
   public dataMessage = {
-    "message": '',
-    "class": '',
-    "visibility": false
+    'message': '',
+    'class': '',
+    'visibility': false
   };
   eventsFilter: EventsModel = new EventsModel();
   search: any = {
@@ -159,7 +163,7 @@ export class EventsManeuversComponent implements OnInit {
     'backwardEndRed': '',
     'backwardStartYellow': '',
     'backwardEndYellow': ''
-  }
+  };
   descriptionFlow: string = '';
   descriptionFlowAditional: string = '';
   public dateStart: Date;
@@ -172,25 +176,25 @@ export class EventsManeuversComponent implements OnInit {
   // Activa modal de notificación de error
   public aceptBtnClick: EmitType<object> = () => {
     this.modalNotification.hide();
-  }
-  @ViewChild(EventsManeuversComponent, { static: true } as any) maneu: ElementRef;
+  };
+  @ViewChild(EventsManeuversComponent, {static: true} as any) maneu: ElementRef;
   //Propiedades del modal de notificación
   @ViewChild('createEvent') $createEventModal: CreateEventModalComponent;
   public modalNotification: DialogComponent;
   public isModal: boolean = true;
   public showCloseIcon = true;
-  public animationSettings = { effect: 'None' };
+  public animationSettings = {effect: 'None'};
   public tittleNotification = 'Notificación';
   public heightModal = '30%';
   public widthModal = '30%';
   public messageNotification: string;
-  public aceptButtons = [{ click: this.aceptBtnClick.bind(this), buttonModel: { content: 'Aceptar', isPrimary: true } }];
+  public aceptButtons = [{click: this.aceptBtnClick.bind(this), buttonModel: {content: 'Aceptar', isPrimary: true}}];
   validated: any;
   height = {
     eventos: 350
   };
   message: string;
-  private sioAlert: any
+  private sioAlert: any;
   searchElements: any;
   actionsEvents: { id: string; typeId: string; value: string; description: string; }[];
   edition: boolean = false;
@@ -208,21 +212,21 @@ export class EventsManeuversComponent implements OnInit {
   actionsInEventClone: any[] = [];
 
   constructor(private signalRService: SignalRService,
-    private typeValuesService: TypeValuesService,
-    private maneuversService: ManeuversService,
-    private actionsTemporaryService: ActionsTemporaryService,
-    private elementControllerService: ElementControllerService,
-    private eventManeuverServiceEvent: EventManeuverServiceEvent,
-    private typeValuesControllerService: TypeValuesControllerService,
-    private eventManerversControllerService: EventsService,
-    private auth: AuthenticationService,
-    private datePipe: DatePipe,
-    private flowService: FlowService,
-    private router: Router,
-    private sioAlertService: SioAlertService,
-    private loadingScreenService: LoadingScreenService,
-    private ngZone: NgZone,
-    @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
+              private typeValuesService: TypeValuesService,
+              private maneuversService: ManeuversService,
+              private actionsTemporaryService: ActionsTemporaryService,
+              private elementControllerService: ElementControllerService,
+              private eventManeuverServiceEvent: EventManeuverServiceEvent,
+              private typeValuesControllerService: TypeValuesControllerService,
+              private eventManerversControllerService: EventsService,
+              private auth: AuthenticationService,
+              private datePipe: DatePipe,
+              private flowService: FlowService,
+              private router: Router,
+              private sioAlertService: SioAlertService,
+              private loadingScreenService: LoadingScreenService,
+              private ngZone: NgZone,
+              @Inject(ViewContainerRef) private viewContainerRef?: ViewContainerRef) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
 
   }
@@ -232,10 +236,27 @@ export class EventsManeuversComponent implements OnInit {
     this.loadEventCategories();
     this.loadDetailedCauses();
     this.loadClassificationEvent();
-    this.editSettings = { allowEditing: true, allowAdding: true, allowDeleting: true, mode: 'Dialog', showDeleteConfirmDialog: true, allowEditOnDblClick: false };
-    this.toolbar = [{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                    { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },
-                    'ColumnChooser'];
+    this.validated = this.auth.objectPermissions();
+    this.validateButtonsActions = this.validated.HABILTAR_BOTONES_TABLA_EVENTOS_MANIOBRAS;
+    this.enableButtonsTemporal = this.validated.HABILITAR_BOTONES_TEMPORALES_EVENTOS;
+    this.editSettings = {
+      allowEditing: true,
+      allowAdding: true,
+      allowDeleting: true,
+      mode: 'Dialog',
+      showDeleteConfirmDialog: true,
+      allowEditOnDblClick: false
+    };
+    this.toolbar = [
+      this.validateButtonsActions && {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
+      {
+        text: 'Exportar Excel',
+        tooltipText: 'Exportar Excel',
+        prefixIcon: 'sio-icon ico-exportar-excel',
+        id: 'btnExcelExportEvents',
+        align: 'Right'
+      },
+      'ColumnChooser'];
 
     try {
       this.causeType = this.typeValuesControllerService.typeValuesFilter(environment.type_values.causeType);
@@ -260,32 +281,31 @@ export class EventsManeuversComponent implements OnInit {
         this.loadingScreenService.stopLoading();
       });
     this.loadEventsForDefault();
-    this.filter = { type: "Excel" };
-    this.selectionSettings = { persistSelection: true, type: "Multiple", checkboxOnly: true };
-    this.pageSettings = { pageSizes: true, pageSize: 10 }
-    this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
+    this.filter = {type: 'Excel'};
+    this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
+    this.pageSettings = {pageSizes: true, pageSize: 10};
+    this.searchSettings = {fields: ['consecutive'], operator: 'contains', ignoreCase: true};
     this.toolbarOptions = ['ExcelExport'];
-    this.filterSettings = { type: 'Excel' };
-    this.editparams = { params: { popupHeight: '300px' } };
-    this.validated = this.auth.objectPermissions();
+    this.filterSettings = {type: 'Excel'};
+    this.editparams = {params: {popupHeight: '300px'}};
     this.defaultDates();
   }
 
-  loadEventsForDefault(){
+  loadEventsForDefault() {
     this.eventManerversControllerService.getLastEvents('')
-    .then((data) => {
-      this.elementObject(data);
-      data = this.utilsSecuences.listSecuences(data);
-      this.extractRequireAnalysis(data);
-      this.TempFilter();
-      this.eventsData = [...this.loadObjectActionsTemporary(data)];
-      this.maneuverSecuence(this.eventsData);
-      this.loadingScreenService.stopLoading();
-    })
-    .catch((error) => {
-      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      this.loadingScreenService.stopLoading();
-    });
+      .then((data) => {
+        this.elementObject(data);
+        data = this.utilsSecuences.listSecuences(data);
+        this.extractRequireAnalysis(data);
+        this.TempFilter();
+        this.eventsData = [...this.loadObjectActionsTemporary(data)];
+        this.maneuverSecuence(this.eventsData);
+        this.loadingScreenService.stopLoading();
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
+      });
   }
 
   loadEnableDeafult() {
@@ -295,7 +315,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   loadEventCategories() {
-    this.eventCategories = environment.eventCategories.map(item => item.description.slice(13))
+    this.eventCategories = environment.eventCategories.map(item => item.description.slice(13));
   }
 
   loadClassificationEvent() {
@@ -311,11 +331,12 @@ export class EventsManeuversComponent implements OnInit {
     environment.eventCategories.forEach(item => {
       this.typeValuesService.getbytype(item.description)
         .then(res => {
-          this.detailedCauses.push({ description: item.description.slice(13), data: res });
+          this.detailedCauses.push({description: item.description.slice(13), data: res});
         })
         .catch((error) => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
-    })
+    });
   }
+
   /**
    * carga inicial para la grid de eventos
    */
@@ -327,49 +348,52 @@ export class EventsManeuversComponent implements OnInit {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
+
   /**
    * Se crea objeto Element para realtime
-   * @param data 
+   * @param data
    */
   elementObject(data: any) {
     data.forEach(event => {
       event.elementObject = {
-        "id": event.elementId,
-        "name": event.elementName,
-        "subareaName": event.elementSubareaName,
-        "agent": !this.utilities.isNullOrUndefined(event.element) ? event.element.companyShortName : null,
+        'id': event.elementId,
+        'name': event.elementName,
+        'subareaName': event.elementSubareaName,
+        'agent': !this.utilities.isNullOrUndefined(event.element) ? event.element.companyShortName : null,
       };
       event.infoAditional = {
-        "description": event.description,
-      }
+        'description': event.description,
+      };
     });
   }
 
   extractRequireAnalysis(events: any) {
     events.forEach(event => {
       this.detailedCauses.forEach(cause => {
-      if (cause.data.some(data => data.id === event.causeTypeId)) {
-        event.category = cause.description;
-      }});
-      if(event.cndClassificationId == null) {
-        event.classification = ''
-        return
+        if (cause.data.some(data => data.id === event.causeTypeId)) {
+          event.category = cause.description;
+        }
+      });
+      if (event.cndClassificationId == null) {
+        event.classification = '';
+        return;
       }
-      event.cndClassification = this.classificationList.find(c => c.id == event.cndClassificationId);
-      event.classification = environment.eventClasificationCND.some(c => c.id == event.cndClassificationId) ? 'Si' : 'No'
+      event.cndClassification = this.classificationList.find(c => c.id === event.cndClassificationId);
+      event.classification = environment.eventClasificationCND.some(c => c.id === event.cndClassificationId) ? 'Si' : 'No';
     });
   }
+
   /* istanbul ignore next */
   ngAfterViewInit() {
-    this.signalRService.broadCastListener("AddEvent", this.addEditEventModeListener, this);
+    this.signalRService.broadCastListener('AddEvent', this.addEditEventModeListener, this);
     this.signalRService.broadCastListener('EditEvent_', this.addEditEventModeListener, this);
-    this.signalRService.broadCastListener("DeleteEvent", this.deleteEventModeListener, this);
-    this.signalRService.broadCastListener("actionsTemporary", this.updateActionsTemporaryModeListener, this);
-    this.signalRService.broadCastListener("newActionsTemporary", this.newActionsTemporaryModeListener, this);
-    this.signalRService.broadCastListener("deleteActionsTemporary", this.deleteActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener('DeleteEvent', this.deleteEventModeListener, this);
+    this.signalRService.broadCastListener('actionsTemporary', this.updateActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener('newActionsTemporary', this.newActionsTemporaryModeListener, this);
+    this.signalRService.broadCastListener('deleteActionsTemporary', this.deleteActionsTemporaryModeListener, this);
     this.disable();
-    $('#modalFlows').draggable({ handle: '.modal-header' }); // Acciona drag a modal
-    this.user = this.auth.user();//obtiene la información de loggin del usuario
+    $('#modalFlows').draggable({handle: '.modal-header'}); // Acciona drag a modal
+    this.user = this.auth.user();// obtiene la información de loggin del usuario
     this.loadEnableDeafult();
   }
 
@@ -380,13 +404,14 @@ export class EventsManeuversComponent implements OnInit {
   collapseCardFilter(): void {
     this.cardFiltersCollapsed = !this.cardFiltersCollapsed;
   }
-
   /**
    * deshabilita opciones crud en la grid de eventos
    */
   disable() {
-    const arg = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) &&
-      this.hasPermission(environment.permissions.EVENT_CREAR_EVENTO) && this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))
+    const arg = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) ||
+      this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) &&
+      this.hasPermission(environment.permissions.EVENT_CREAR_EVENTO) && this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) ||
+      this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE));
     if (!arg) {
       this.grid.editSettings.allowAdding = false;
       this.grid.editSettings.allowEditing = false;
@@ -396,7 +421,7 @@ export class EventsManeuversComponent implements OnInit {
 
   /**
    * trigger event real time in delete
-   * @param id 
+   * @param id
    */
   deleteEventModeListener(id: string) {
     if (this.utilities.isNullOrUndefined(this.dateFilter)) {
@@ -404,74 +429,85 @@ export class EventsManeuversComponent implements OnInit {
       this.maneuverSecuence(this.eventsData);
     }
   }
+
   /**
    * trigger event real time in new actionsTemporary
-   * @param actionsTemporary 
+   * @param actionsTemporary
    */
-  newActionsTemporaryModeListener(actionsTemporary){
-    let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
-    if(indexEvent != -1){
-      let indexAction = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      if(indexAction == -1){
-        actionsTemporary.forEach(action => { action.isNew = false; action.modeEdition = false; });
+  newActionsTemporaryModeListener(actionsTemporary) {
+    const indexEvent = this.eventsData.findIndex(action => action.id === actionsTemporary[0].eventId);
+    if (indexEvent !== -1) {
+      const indexAction = this.eventsData[indexEvent].actionsTemporary
+        .findIndex(action => action[0].actionObjectId === actionsTemporary[0].actionObjectId);
+      if (indexAction === -1) {
+        actionsTemporary.forEach(action => {
+          action.isNew = false;
+          action.modeEdition = false;
+        });
         this.eventsData[indexEvent].actionsTemporary.push(actionsTemporary);
-      }else{
-        this.eventsData[indexEvent].actionsTemporary[indexAction].forEach(action => { action.isNew = false; action.modeEdition = false; });
+      } else {
+        this.eventsData[indexEvent].actionsTemporary[indexAction].forEach(action => {
+          action.isNew = false;
+          action.modeEdition = false;
+        });
       }
     }
   }
+
   /**
    * trigger event real time in update actionsTemporary
-   * @param actionsTemporary 
+   * @param actionsTemporary
    */
-  updateActionsTemporaryModeListener(actionsTemporary){
-    let indexEvent = this.eventsData.findIndex(action => action.id == actionsTemporary[0].eventId);
-    if(indexEvent != -1){
-      let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-      if(indexActions != -1 && actionsTemporary.length == 2){
+  updateActionsTemporaryModeListener(actionsTemporary) {
+    const indexEvent = this.eventsData.findIndex(action => action.id === actionsTemporary[0].eventId);
+    if (indexEvent !== -1) {
+      const indexActions = this.eventsData[indexEvent].actionsTemporary
+        .findIndex(action => action[0].actionObjectId === actionsTemporary[0].actionObjectId);
+      if (indexActions !== -1 && actionsTemporary.length === 2) {
         actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = !this.saveActionsDefault;
         this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actionsTemporary];
+      } else if (indexActions !== -1 && actionsTemporary.length === 1) {
+        actionsTemporary[0].modeEdition = !this.saveActionsDefault;
+        const indexAction = this.eventsData[indexEvent].actionsTemporary[indexActions]
+          .findIndex(action => action.id === actionsTemporary[0].id);
+        this.eventsData[indexEvent].actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
       }
-      else
-        if(indexActions != -1 && actionsTemporary.length == 1){
-          actionsTemporary[0].modeEdition = !this.saveActionsDefault;
-          let indexAction = this.eventsData[indexEvent].actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
-          this.eventsData[indexEvent].actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
-        }
     }
   }
+
   /**
    * trigger event real time in delete actionsTemporary
-   * @param actionsTemporary 
+   * @param actionsTemporary
    */
-  deleteActionsTemporaryModeListener(actionsId){
-    this.eventsData.forEach(event =>{
-      let indexAction = event.actionsTemporary.findIndex(action => action[0].id == actionsId[0]);
-      if(indexAction != -1){
-        event.actionsTemporary.splice(indexAction,1);
-        if (event.actionsTemporary.length == 0)
+  deleteActionsTemporaryModeListener(actionsId) {
+    this.eventsData.forEach(event => {
+      const indexAction = event.actionsTemporary.findIndex(action => action[0].id === actionsId[0]);
+      if (indexAction !== -1) {
+        event.actionsTemporary.splice(indexAction, 1);
+        if (event.actionsTemporary.length === 0) {
           this.addNewActionsInEventSelected(event);
+        }
       }
     });
   }
 
   /**
    * trigger event real time in update and add
-   * @param eventDomain 
+   * @param eventDomain
    */
   addEditEventModeListener(eventDomain) {
     if (this.utilities.isNullOrUndefined(this.dateFilter)) {
       this.listEventInit();
     }
   }
-  
+
   /**
    * Carga de todos lo elementos en indexDB
    */
   getAllElements() {
     this.elementControllerService.index()
       .then((data) => {
-        data[0].forEach(function (element) {
+        data[0].forEach((element) => {
           if (element.substations == null) {
             element.substations = '';
           }
@@ -493,14 +529,15 @@ export class EventsManeuversComponent implements OnInit {
     }
 
   }
+
   /**
- * 
- * @param args tipos de eventos personalizados en grid
- */
+   *
+   * @param args tipos de eventos personalizados en grid
+   */
   clickHandler(args: ClickEventArgs): void {
     switch (args.item.id) {
       case 'btnNewEvents':
-        window.open('eventos/evento-no-programado/'+'false/'+ Guid.create().toString());
+        window.open('eventos/evento-no-programado/' + 'false/' + Guid.create().toString());
         break;
       case 'btnCloneEvents':
         this.cloneEventWithActions();
@@ -510,17 +547,18 @@ export class EventsManeuversComponent implements OnInit {
         break;
       case 'btnEditEvents':
         this.$createEventModal.titleModal = 'Editar reporte';
-        let rowsSelected = this.grid.getSelectedRecords().length
-        if (rowsSelected == 1) {
+        const rowsSelected = this.grid.getSelectedRecords().length;
+        if (rowsSelected === 1) {
           this.$createEventModal.showModal('modalNewEvents', false, this.selectedEvents[0]);
+        } else {
+          this.messageSio();
         }
-        else { this.messageSio() }
         break;
       case 'btnDeleteEvents':
         const alertquestion = new SioAlertModel(
           {
-            type: "question",
-            title: "",
+            type: 'question',
+            title: '',
             text: '¿Seguro que quieres eliminar el registro?',
             showConfirmButton: true
           }
@@ -533,6 +571,7 @@ export class EventsManeuversComponent implements OnInit {
         break;
     }
   }
+
   /* istanbul ignore next */
   exportQueryToExcelEvents() {
     this.getDataToExcelExportEvents(this.eventsData)
@@ -540,7 +579,7 @@ export class EventsManeuversComponent implements OnInit {
         const wb = XLSX.utils.book_new();
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportEventObject.dataToExport);
 
-        ws["!cols"] = dataExportEventObject.colsLength;
+        ws['!cols'] = dataExportEventObject.colsLength;
         XLSX.utils.book_append_sheet(wb, ws, 'Eventos');
         XLSX.writeFile(wb, 'Eventos.xlsx');
       })
@@ -554,22 +593,22 @@ export class EventsManeuversComponent implements OnInit {
       let dataEventToExport: Array<any> = [];
       let colLength: Array<any> = [];
       let colWidth = {
-        'Fecha/hora': { width: 0 },
-        'Elemento': { width: 0 },
-        'Agente': { width: 0 },
-        'Zona CNE': { width: 0 },
-        'Descripción': { width: 0 },
-        'DNA': { width: 0 },
-        'Frecuencia': { width: 0 },
-        'Tensión': { width: 0 },
-        'Tipo de evento': { width: 0 },
-        'Estado': { width: 0 },
-        'Análisis por acuerdo': { width: 0 },
-        'Clasificación CND': { width: 0 },
-        'Categoría': { width: 0 },
-        'Causa detallada': { width: 0 },
-        'Area': { width: 0 },
-        'Consecutivo': { width: 0 }
+        'Fecha/hora': {width: 0},
+        'Elemento': {width: 0},
+        'Agente': {width: 0},
+        'Zona CNE': {width: 0},
+        'Descripción': {width: 0},
+        'DNA': {width: 0},
+        'Frecuencia': {width: 0},
+        'Tensión': {width: 0},
+        'Tipo de evento': {width: 0},
+        'Estado': {width: 0},
+        'Análisis por acuerdo': {width: 0},
+        'Clasificación CND': {width: 0},
+        'Categoría': {width: 0},
+        'Causa detallada': {width: 0},
+        'Area': {width: 0},
+        'Consecutivo': {width: 0}
       };
 
       dataEventExportSort.forEach((event: any) => {
@@ -577,7 +616,7 @@ export class EventsManeuversComponent implements OnInit {
           'Fecha/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha/hora', moment(event.date).format('DD/MM/YYYY HH:mm')),
           'Elemento': this.setColumnWidthForHeaders(colWidth, 'Elemento', event.elementObject.name),
           'Agente': this.setColumnWidthForHeaders(colWidth, 'Agente', event.elementObject.agent),
-          'Zona CNE': this.setColumnWidthForHeaders(colWidth, 'Zona CNE',this.definedZonaCNE(event)),
+          'Zona CNE': this.setColumnWidthForHeaders(colWidth, 'Zona CNE', this.definedZonaCNE(event)),
           'Descripción': this.setColumnWidthForHeaders(colWidth, 'Descripción', event.infoAditional.description),
           'DNA': this.setColumnWidthForHeaders(colWidth, 'DNA', event.withDNA),
           'Frecuencia': this.setColumnWidthForHeaders(colWidth, 'Frecuencia', event.withFrecuencyEvents),
@@ -585,19 +624,21 @@ export class EventsManeuversComponent implements OnInit {
           'Tipo de evento': this.setColumnWidthForHeaders(colWidth, 'Tipo de evento', event.eventType.value),
           'Estado': this.setColumnWidthForHeaders(colWidth, 'Estado', event.statusType.value),
           'Análisis por acuerdo': this.setColumnWidthForHeaders(colWidth, 'Análisis por acuerdo', event.classification),
-          'Clasificación CND': this.setColumnWidthForHeaders(colWidth, 'Clasificación CND',this.utilities.isNullOrUndefined(event.cndClassification) ? null : event.cndClassification.value),
+          'Clasificación CND': this.setColumnWidthForHeaders(colWidth, 'Clasificación CND',
+            this.utilities.isNullOrUndefined(event.cndClassification) ? null : event.cndClassification.value),
           'Categoría': this.setColumnWidthForHeaders(colWidth, 'Categoría', event.category),
-          'Causa detallada': this.setColumnWidthForHeaders(colWidth, 'Causa detallada',this.utilities.isNullOrUndefined(event.causeType) ? null : event.causeType.value),
+          'Causa detallada': this.setColumnWidthForHeaders(colWidth, 'Causa detallada', this.utilities.isNullOrUndefined(event.causeType) ? null : event.causeType.value),
           'Area': this.setColumnWidthForHeaders(colWidth, 'Area', event.elementObject.subareaName),
           'Consecutivo': this.setColumnWidthForHeaders(colWidth, 'Consecutivo', event.consecutive)
         });
       });
       Object.keys(colWidth).forEach(key => {
-        colLength.push({ wch: colWidth[key].width + 2 });
-      })
-      resolve({ "dataToExport": dataEventToExport, "colsLength": colLength });
+        colLength.push({wch: colWidth[key].width + 2});
+      });
+      resolve({'dataToExport': dataEventToExport, 'colsLength': colLength});
     });
   }
+
   setColumnWidthForHeaders(column: any, columnsId: string, valueEventToValidate: any) {
     column = this.utilities.isNullOrUndefined(column) ? {} : column;
     if (column[columnsId].width <= 0) {
@@ -611,27 +652,26 @@ export class EventsManeuversComponent implements OnInit {
     return valueEventToValidate;
   }
 
-  definedZonaCNE(event){
-    if(this.utilities.isNullOrUndefined(event.elementObject.id)) 
-      return null 
-    if(this.utilities.isNullOrUndefined(event.cano)) 
-      return null
-    
-    return event.cano ? 'Si' : 'No'
+  definedZonaCNE(event) {
+    if (this.utilities.isNullOrUndefined(event.elementObject.id) || this.utilities.isNullOrUndefined(event.cano)) {
+      return null;
+    }
+    return event.cano ? 'Si' : 'No';
   }
+
   /**
    * Clonación de evento y acciones temporales
-   * @param elementEventClone 
+   * @param elementEventClone
    */
   cloneEventWithActions() {
     this.elementEventClone = this.selectedEvents[0];
-    if(!this.utilities.isNullOrUndefined(this.elementEventClone)){
+    if (!this.utilities.isNullOrUndefined(this.elementEventClone)) {
       this.event = {...this.elementEventClone};
       this.event.id = Guid.create().toString();
       this.event.consecutive = null;
-      this.event.date = moment().format("MM/DD/YYYY HH:mm") 
-      this.event.statusType = null; 
-      this.event.statusTypeId ="47c1e6db-6432-4f07-a415-933094b8fb25"; 
+      this.event.date = moment().format('MM/DD/YYYY HH:mm');
+      this.event.statusType = null;
+      this.event.statusTypeId = '47c1e6db-6432-4f07-a415-933094b8fb25';
       this.event.isNew = true;
       this.actionsInEventClone = [...this.event.actionsTemporary];
       this.event.eventType = null;
@@ -639,47 +679,50 @@ export class EventsManeuversComponent implements OnInit {
       this.event.flows = [];
       this.event.actionsTemporary = [];
       this.loadingScreenService.startLoading();
-        this.eventManerversControllerService.createEvent(this.event).then((data) => {
-          setTimeout(() => {
-            if(this.actionsInEventClone.length > 0){
-              this.countActons = 0;
-              this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
-              this.clickedSave(this.event.actionsTemporary[this.countActons], true);
-              this.clearFilters();
-            }else{
-              this.openWindowActionsInEdit(this.event, false);
-              this.loadingScreenService.stopLoading();
-            }
-          }, 500);
-        })
+      this.eventManerversControllerService.createEvent(this.event).then((data) => {
+        setTimeout(() => {
+          if (this.actionsInEventClone.length > 0) {
+            this.countActons = 0;
+            this.event.actionsTemporary = [...this.setActionsForDefault(this.actionsInEventClone)];
+            this.clickedSave(this.event.actionsTemporary[this.countActons], true);
+            this.clearFilters();
+          } else {
+            this.openWindowActionsInEdit(this.event, false);
+            this.loadingScreenService.stopLoading();
+          }
+        }, 500);
+      })
         .catch(errorEvent => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
           this.loadingScreenService.stopLoading();
         });
     }
   }
+
   /**
    * Creación de data por defecto
-   * @param actionsTemporary 
-   * @returns 
+   * @param actionsTemporary
+   * @returns
    */
   setActionsForDefault(actionsTemporary: any) {
     let actionsReturn = [];
-    actionsTemporary.forEach(actionTemporary =>{
-      let guidId = Guid.create().toString();
-      actionsReturn.push([this.setMActionsTemporaryForDefault(this.event,guidId,actionTemporary[0],1), this.setMActionsTemporaryForDefault(this.event,guidId,actionTemporary[1],2)]);
-    })
+    actionsTemporary.forEach(actionTemporary => {
+      const guidId = Guid.create().toString();
+      actionsReturn.push([this.setMActionsTemporaryForDefault(this.event, guidId, actionTemporary[0], 1),
+        this.setMActionsTemporaryForDefault(this.event, guidId, actionTemporary[1], 2)]);
+    });
     return actionsReturn;
   }
+
   /**
    * Set de modelo ActionsTemporaryModel en acciones clonadas
-   * @param data 
-   * @param guidId 
-   * @param actionClone 
-   * @param index 
-   * @returns 
+   * @param data
+   * @param guidId
+   * @param actionClone
+   * @param index
+   * @returns
    */
-  setMActionsTemporaryForDefault(data,guidId,actionClone,index){
+  setMActionsTemporaryForDefault(data, guidId, actionClone, index) {
     let action = new ActionsTemporaryModel();
     action.id = Guid.create().toString();
     action.eventId = data.id;
@@ -699,33 +742,36 @@ export class EventsManeuversComponent implements OnInit {
     action.userEditing = this.user.name;
     return action;
   }
+
   /**
    * Define si un elemento es tipo bahia
-   * @param elementTypeId 
-   * @returns 
+   * @param elementTypeId
+   * @returns
    */
   defineTypeElement(elementTypeId: any) {
     let returnIsBahia = false;
-    if(!this.utilities.isNullOrUndefined(elementTypeId))
+    if (!this.utilities.isNullOrUndefined(elementTypeId)) {
       returnIsBahia = elementTypeId.toUpperCase().includes('BAHIA');
-    else
+    } else {
       returnIsBahia = true;
+    }
 
     return returnIsBahia;
   }
+
   /**
    * Redirecciona a nueva ventana evento no programado
-   * @param data 
+   * @param data
    */
-  openWindowActionsInEdit(data, action){
-    window.open('eventos/evento-no-programado/'+ action +'/'+ data.id);
+  openWindowActionsInEdit(data, action) {
+    window.open('eventos/evento-no-programado/' + action + '/' + data.id);
   }
 
   messageSio() {
-    const texto = "Debe seleccionar un evento para editarlo";
+    const texto = 'Debe seleccionar un evento para editarlo';
     const alertModel = new SioAlertModel(
       {
-        type: "info",
+        type: 'info',
         text: texto
       }
     );
@@ -733,9 +779,9 @@ export class EventsManeuversComponent implements OnInit {
       .catch(err => {
         const alertModelMessage = new SioAlertModel(
           {
-            type: "error",
-            title: "",
-            text: "se produjo un error"
+            type: 'error',
+            title: '',
+            text: 'se produjo un error'
           }
         );
         this.sioAlertService.alert(alertModelMessage);
@@ -744,10 +790,12 @@ export class EventsManeuversComponent implements OnInit {
 
   /**
    * Acciones de eventos dentro de la grid
-   * @param args 
+   * @param args
    */
   async actionBegin(args: SaveEventArgs) {
-    if (args.requestType == 'refresh') { this.grid.clearSelection() }
+    if (args.requestType === 'refresh') {
+      this.grid.clearSelection();
+    }
     if (args.requestType === 'delete') {
       this.requestTypeDelete(args);
 
@@ -776,8 +824,8 @@ export class EventsManeuversComponent implements OnInit {
     if (this.notification) {
       const Notificationalert = new SioAlertModel(
         {
-          type: "error",
-          title: "Notificación por eliminación de eventos",
+          type: 'error',
+          title: 'Notificación por eliminación de eventos',
           text: this.messageDelete,
           showCloseButton: false,
           showCancelButton: false,
@@ -785,7 +833,7 @@ export class EventsManeuversComponent implements OnInit {
         }
       );
       var lastChar = this.messageDelete.substr(this.messageDelete.length - 1);
-      this.messageDelete = lastChar == ',' ? this.messageDelete.slice(0, -1) : this.messageDelete;
+      this.messageDelete = lastChar === ',' ? this.messageDelete.slice(0, -1) : this.messageDelete;
       this.sioAlertService.alert(Notificationalert).then();
     }
   }
@@ -801,7 +849,7 @@ export class EventsManeuversComponent implements OnInit {
    */
   rowSelected(args: RowSelectEventArgs) {
     this.selectedEvents = JSON.parse(JSON.stringify(this.grid.getSelectedRecords()));
-    if (this.selectedEvents.length == 1) {
+    if (this.selectedEvents.length === 1) {
       this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
     }
     this.hideOptionsInGRid();
@@ -809,25 +857,56 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   hideOptionsInGRid() {
-    if(this.selectedEvents.length == 1){
-      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                          { text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents' },
-                          { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents' }, 
-                          { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' }],
-                          { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },
-                          'ColumnChooser'];
-      return
+    if (!this.validateButtonsActions) {
+      this.toolbar = [...[],
+        {
+          text: 'Exportar Excel',
+          tooltipText: 'Exportar Excel',
+          prefixIcon: 'sio-icon ico-exportar-excel',
+          id: 'btnExcelExportEvents',
+          align: 'Right'
+        },
+        'ColumnChooser'];
+    }else{
+      if (this.selectedEvents.length === 1) {
+        this.toolbar = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
+          {text: 'Clonar', tooltipText: 'Clonar', prefixIcon: 'sio-icon ico-agregar', id: 'btnCloneEvents'},
+          {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
+          {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}],
+          {
+            text: 'Exportar Excel',
+            tooltipText: 'Exportar Excel',
+            prefixIcon: 'sio-icon ico-exportar-excel',
+            id: 'btnExcelExportEvents',
+            align: 'Right'
+          },
+          'ColumnChooser'];
+        return;
+      }
+      if (this.selectedEvents.length === 0) {
+        this.toolbar = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'}],
+          {
+            text: 'Exportar Excel',
+            tooltipText: 'Exportar Excel',
+            prefixIcon: 'sio-icon ico-exportar-excel',
+            id: 'btnExcelExportEvents',
+            align: 'Right'
+          }, 'ColumnChooser'];
+        return;
+      }
+
+      this.toolbar = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
+        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'},
+      ],
+        {
+          text: 'Exportar Excel',
+          tooltipText: 'Exportar Excel',
+          prefixIcon: 'sio-icon ico-exportar-excel',
+          id: 'btnExcelExportEvents',
+          align: 'Right'
+        },
+        'ColumnChooser'];
     }
-    if(this.selectedEvents.length == 0){
-      this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' }],
-      { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },'ColumnChooser'];
-      return
-    }
-    this.toolbar = [...[{ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents' },
-                        { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents' },
-                        ],
-                        { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExportEvents', align: 'Right' },
-                        'ColumnChooser'];
   }
 
   /**
@@ -836,12 +915,13 @@ export class EventsManeuversComponent implements OnInit {
    */
   rowDeselected(args: RowSelectEventArgs) {
     this.selectedEvents = this.grid.getSelectedRecords();
-    if (this.selectedEvents.length == 1) {
+    if (this.selectedEvents.length === 1) {
       this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
     }
     this.hideOptionsInGRid();
     this.validateRowSelection(this.selectedEvents);
   }
+
   /**
    * valida permisos y cantidad eventos seleccionados
    * @param rowSelects contiene los eventos seleccionados
@@ -851,8 +931,11 @@ export class EventsManeuversComponent implements OnInit {
       this.grid.editSettings.allowEditing = false;
       this.validateDeleteSelection(rowSelects);
     } else {
-      if (rowSelects.length != 0) {
-        let conditional = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) && ((rowSelects[0].statusTypeId == environment.statusEventInCreated) || (rowSelects[0].statusTypeId == environment.statusEventInAction))))
+      if (rowSelects.length !== 0) {
+        const conditional = (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) ||
+          (this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE) &&
+            ((rowSelects[0].statusTypeId === environment.statusEventInCreated) ||
+              (rowSelects[0].statusTypeId === environment.statusEventInAction))));
         if (conditional) {
           this.grid.editSettings.allowEditing = true;
         } else {
@@ -860,7 +943,10 @@ export class EventsManeuversComponent implements OnInit {
         }
         this.validateDeleteSelection(rowSelects);
       } else {
-        if ((this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE)) && (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))) {
+        if ((this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO) ||
+          this.hasPermission(environment.permissions.EVENT_EDITAR_EVENTO_AGENTE)) &&
+          (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) ||
+            this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE))) {
           this.grid.editSettings.allowEditing = true;
           this.grid.editSettings.allowDeleting = true;
         }
@@ -874,7 +960,9 @@ export class EventsManeuversComponent implements OnInit {
    */
   validateDeleteSelection(rowSelects) {
     rowSelects.forEach(event => {
-      this.grid.editSettings.allowDeleting = (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) || (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE) && (event.statusTypeId == environment.statusEventInCreated))) ? true : false;
+      this.grid.editSettings.allowDeleting = (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO) ||
+        (this.hasPermission(environment.permissions.EVENT_BORRAR_EVENTO_AGENTE) &&
+          (event.statusTypeId === environment.statusEventInCreated))) ? true : false;
     });
   }
 
@@ -887,25 +975,28 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   onModalClosed(event) {
-    if (event) this.grid.clearSelection();
+    if (event) {
+      this.grid.clearSelection();
+    }
   }
 
   changeStartDateManeuver(event) {
-    this.dateStart = event
-    this.minDateFilter = event
+    this.dateStart = event;
+    this.minDateFilter = event;
   }
 
   changeEndDateManeuver(event) {
     const selectedDate = moment(event);
-    if(selectedDate.hour() == 0 && selectedDate.minutes() == 0)
+    if (selectedDate.hour() == 0 && selectedDate.minutes() === 0) {
       this.dateEnd = moment(moment(event).format('MM/DD/YYYY 23:59')).toDate();
-    else
+    } else {
       this.dateEnd = event;
-      
+    }
+
     this.maxDateFilter = event;
   }
 
-  validateMethodGet(){
+  validateMethodGet() {
     if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && this.utilities.isNullOrUndefined(this.searchEventByElements)) {
       this.getEventsFilterForDateRange();
     }
@@ -919,23 +1010,24 @@ export class EventsManeuversComponent implements OnInit {
 
   //filtra por fecha
   getEventsFilterForDateRange() {
-      this.loadingScreenService.startLoading();
-      this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd HH:mm'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd HH:mm'))
-        .then((data) => {
-          if(!this.utilities.isNullOrUndefined(this.searchEventByElements)){
-            data = [...this.filterEventsForElementField(data)];
-          }
-          this.elementObject(data);
-          data = this.utilsSecuences.listSecuences(data);
-          this.maneuverSecuence(data);
-          this.eventsData = [...this.loadObjectActionsTemporary(data)];
-          this.loadingScreenService.stopLoading();
-        })
-        .catch((error) => {
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-          this.loadingScreenService.stopLoading();
-        });
+    this.loadingScreenService.startLoading();
+    this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd HH:mm'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd HH:mm'))
+      .then((data) => {
+        if (!this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+          data = [...this.filterEventsForElementField(data)];
+        }
+        this.elementObject(data);
+        data = this.utilsSecuences.listSecuences(data);
+        this.maneuverSecuence(data);
+        this.eventsData = [...this.loadObjectActionsTemporary(data)];
+        this.loadingScreenService.stopLoading();
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
+      });
   }
+
   filterEventsForElementField(data: any) {
     const arraySearchStrings = this.searchEventByElements.split('%');
     arraySearchStrings.forEach(stringSearch => {
@@ -971,16 +1063,16 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.realStartDate = null;
     this.flow.realEndDate = null;
     this.flow.actions = [];
-    if(!this.utilities.isNullOrUndefined(data.elementName)) {
-      if(data.elementName.length > 50) {
+    if (!this.utilities.isNullOrUndefined(data.elementName)) {
+      if (data.elementName.length > 50) {
         this.flow.description = data.elementName.slice(0, 50);
       } else {
         this.flow.description = data.elementName;
       }
     } else {
-      this.flow.description='';
+      this.flow.description = '';
     }
-    
+
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
@@ -1015,8 +1107,7 @@ export class EventsManeuversComponent implements OnInit {
         .catch((error) => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
         });
-    }
-    else {
+    } else {
       if (this.dateFilter != null) {
         localStorage.setItem('TempFilter', this.dateFilter);
       }
@@ -1025,14 +1116,17 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   get permissions() {
-    return environment.permissions
+    return environment.permissions;
   }
+
   hasPermission(permission): boolean {
     return this.auth.hasUserPermissions(permission);
   }
+
   hasRole(role): boolean {
     return this.auth.hasUserRoles(role);
   }
+
   //Fin de roles,permisos
 
   maneuverSecuence(data: any) {
@@ -1049,7 +1143,7 @@ export class EventsManeuversComponent implements OnInit {
           if (secuenceManeuver.flowStatusName === environment.aprobadaStatusConsingment && (dateConsult >= dateProgIni)) {
             secuenceManeuver['classColor'] = 'maneuver-late';
           } else {
-            secuenceManeuver['classColor'] = this.setClassButtonFlow(secuenceManeuver.flowStatusName)
+            secuenceManeuver['classColor'] = this.setClassButtonFlow(secuenceManeuver.flowStatusName);
           }
         });
       }
@@ -1059,9 +1153,12 @@ export class EventsManeuversComponent implements OnInit {
 
   setClassButtonFlow(status: string) {
     let classButtonFlow: string;
-    const statusSearched = environment.statusClassFlow.find(item => item.status === status)
-    if (!this.utilities.isNullOrUndefined(statusSearched)) { classButtonFlow = statusSearched.className; }
-    else { classButtonFlow = "maneuver-create" }
+    const statusSearched = environment.statusClassFlow.find(item => item.status === status);
+    if (!this.utilities.isNullOrUndefined(statusSearched)) {
+      classButtonFlow = statusSearched.className;
+    } else {
+      classButtonFlow = 'maneuver-create';
+    }
     return classButtonFlow;
   }
 
@@ -1082,12 +1179,13 @@ export class EventsManeuversComponent implements OnInit {
         actionsDetailsByEvent.forEach(action => {
           let dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
           if (!this.utilities.isNullOrUndefined(dataForPush)) {
-            if (event.actionsTemporary.length == 0)
+            if (event.actionsTemporary.length == 0) {
               event.actionsTemporary.push(dataForPush);
-            else {
+            } else {
               let index = event.actionsTemporary.findIndex(ap => ap[0].actionObjectId == dataForPush[0].actionObjectId);
-              if (index == -1)
+              if (index == -1) {
                 event.actionsTemporary.push(dataForPush);
+              }
             }
           }
         });
@@ -1104,10 +1202,10 @@ export class EventsManeuversComponent implements OnInit {
 
   addNewActionsInEventSelected(data) {
     let guidId = Guid.create().toString();
-    data.actionsTemporary.push([this.setModelActionsTemporary(data,guidId,0), this.setModelActionsTemporary(data,guidId,1)]);
+    data.actionsTemporary.push([this.setModelActionsTemporary(data, guidId, 0), this.setModelActionsTemporary(data, guidId, 1)]);
   }
 
-  setModelActionsTemporary(data,guidId,index){
+  setModelActionsTemporary(data, guidId, index) {
     let action = new ActionsTemporaryModel();
     action.id = Guid.create().toString();
     action.eventId = data.id;
@@ -1139,31 +1237,33 @@ export class EventsManeuversComponent implements OnInit {
     if (!arrayActions[0].isNew) {
       this.loadingScreenService.startLoading();
       this.actionsTemporaryService.getActionById(arrayActions[0].id).subscribe(action => {
-        this.loadingScreenService.stopLoading();
-        if (!this.utilities.isNullOrUndefined(action.userEditing)) {
-          if (action.userEditing == this.user.name) {
-            arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
-          } else {
-            const alertModel = new SioAlertModel(
-              {
-                type: "question",
-                text: "Acción editada por " + action.userEditing + " ¿Desea editarla de todas formas?",
-                showConfirmButton: true
+          this.loadingScreenService.stopLoading();
+          if (!this.utilities.isNullOrUndefined(action.userEditing)) {
+            if (action.userEditing == this.user.name) {
+              arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
+            } else {
+              const alertModel = new SioAlertModel(
+                {
+                  type: 'question',
+                  text: 'Acción editada por ' + action.userEditing + ' ¿Desea editarla de todas formas?',
+                  showConfirmButton: true
+                });
+              this.sioAlertService.alert(alertModel).then(result => {
+                if (result.value) {
+                  this.editionOfUser(arrayActions, this.user.name, true);
+                }
               });
-            this.sioAlertService.alert(alertModel).then(result => {
-              if (result.value) {
-                this.editionOfUser(arrayActions, this.user.name, true);
-              }
-            });
+            }
+          } else {
+            this.editionOfUser(arrayActions, this.user.name, true);
           }
-        } else {
-          this.editionOfUser(arrayActions, this.user.name, true);
-        }
-      },
+        },
         getActionError => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-        })
+          setTimeout(() => {
+            this.loadingScreenService.stopLoading();
+          }, 1000);
+        });
     } else {
       arrayActions[0].modeEdition = arrayActions[1].modeEdition = true;
     }
@@ -1173,22 +1273,28 @@ export class EventsManeuversComponent implements OnInit {
   clickedDelete(dataActions, data) {
     const alertModel = new SioAlertModel(
       {
-        type: "question",
-        text: "¿Seguro que quieres eliminar el registro?",
+        type: 'question',
+        text: '¿Seguro que quieres eliminar el registro?',
         showConfirmButton: true
       });
     this.sioAlertService.alert(alertModel).then(result => {
       if (result.value) {
         this.loadingScreenService.startLoading();
         this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id, dataActions[1].id]).subscribe(deleteResp => {
-          if (deleteResp) 
+          if (deleteResp) {
             this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
-          else { this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.'); }
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
+          } else {
+            this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');
+          }
+          setTimeout(() => {
+            this.loadingScreenService.stopLoading();
+          }, 1000);
         }, deteleteError => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
-          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-        })
+          setTimeout(() => {
+            this.loadingScreenService.stopLoading();
+          }, 1000);
+        });
       }
     });
   }
@@ -1196,23 +1302,24 @@ export class EventsManeuversComponent implements OnInit {
   clickedSave(actionsData, newEvent) {
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
-    if (actionsData[0].isNew)
+    if (actionsData[0].isNew) {
       this.saveActionsService(actionsData, newEvent);
-    else
+    } else {
       this.editActionsService(actionsData, actionsData);
+    }
   }
 
   editionOfUser(arrayActions, user, edition: boolean) {
     this.loadingScreenService.startLoading();
     arrayActions[0].userEditing = arrayActions[1].userEditing = user;
     this.actionsTemporaryService.editUserInActionTemporary(arrayActions).subscribe(() => {
-      arrayActions[0].modeEdition = arrayActions[1].modeEdition = edition;
-      this.loadingScreenService.stopLoading();
-    },
+        arrayActions[0].modeEdition = arrayActions[1].modeEdition = edition;
+        this.loadingScreenService.stopLoading();
+      },
       editionUserError => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(editionUserError));
         this.loadingScreenService.stopLoading();
-      })
+      });
   }
 
   saveActionsService(actionsData, newEvent) {
@@ -1220,30 +1327,32 @@ export class EventsManeuversComponent implements OnInit {
     if (this.validateFormBeforeSave(actionsData)) {
       this.setCheckTimeClickedSave(actionsData);
       this.actionsTemporaryService.createActionTemporary(actionsData).subscribe(resp => {
-        if (resp) {
-          this.saveActionSuccess(newEvent);
-        }
-      },
+          if (resp) {
+            this.saveActionSuccess(newEvent);
+          }
+        },
         error => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
           this.loadingScreenService.stopLoading();
-        })
-    } else { this.loadingScreenService.stopLoading(); }
+        });
+    } else {
+      this.loadingScreenService.stopLoading();
+    }
   }
 
   //Refactor by code smell
   saveActionSuccess(newEvent) {
-    if(newEvent){
+    if (newEvent) {
       this.countActons++;
-      if(this.countActons == this.actionsInEventClone.length){
+      if (this.countActons == this.actionsInEventClone.length) {
         this.loadingScreenService.stopLoading();
-        this.openWindowActionsInEdit(this.event,true);
-      }else{
-        if(this.countActons < this.actionsInEventClone.length){
+        this.openWindowActionsInEdit(this.event, true);
+      } else {
+        if (this.countActons < this.actionsInEventClone.length) {
           this.clickedSave(this.event.actionsTemporary[this.countActons], true);
         }
       }
-    }else{
+    } else {
       this.loadingScreenService.stopLoading();
       this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
     }
@@ -1253,40 +1362,50 @@ export class EventsManeuversComponent implements OnInit {
     this.loadingScreenService.startLoading();
     if (this.validateFormBeforeSave(actionsData)) {
       this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => {
-        action.userEditing = this.utilities.isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
-        if (action.userEditing == this.user.name) {
-          this.setCheckTimeClickedSave(actionsData);
-          if (this.saveActionsDefault) { actionsData[0].userEditing = actionsData[1].userEditing = null }
-          this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
-            if (resp) {
-              setTimeout(() => { this.loadingScreenService.stopLoading(); }, 1000);
-              this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
-              if (this.saveActionsDefault) {
-                actionsData[0].modeEdition = actionsData[1].modeEdition = false;
-                this.saveActionsDefault = false;
-              }
+          action.userEditing = this.utilities.isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
+          if (action.userEditing == this.user.name) {
+            this.setCheckTimeClickedSave(actionsData);
+            if (this.saveActionsDefault) {
+              actionsData[0].userEditing = actionsData[1].userEditing = null;
             }
-          },
-            error => {
-              this.loadingScreenService.stopLoading();
-              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-            })
-        } else {
-          this.generateMessageSioNotification('info', '', 'No es posible guardar. La acción esta siendo editada por el usuario ' + action.userEditing, true, true, false);
-          actionsArray.forEach(actionItem => { actionItem.modeEdition = false; });
-          this.loadingScreenService.stopLoading();
-        }
-      },
+            this.actionsTemporaryService.editActionTemporary(actionsData).subscribe(resp => {
+                if (resp) {
+                  setTimeout(() => {
+                    this.loadingScreenService.stopLoading();
+                  }, 1000);
+                  this.sioAlert.userMessages('success', 'La acción fue editada con exito.');
+                  if (this.saveActionsDefault) {
+                    actionsData[0].modeEdition = actionsData[1].modeEdition = false;
+                    this.saveActionsDefault = false;
+                  }
+                }
+              },
+              error => {
+                this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              });
+          } else {
+            this.generateMessageSioNotification('info', '', 'No es posible guardar. La acción esta siendo editada por el usuario ' + action.userEditing, true, true, false);
+            actionsArray.forEach(actionItem => {
+              actionItem.modeEdition = false;
+            });
+            this.loadingScreenService.stopLoading();
+          }
+        },
         getActionError => {
           this.loadingScreenService.stopLoading();
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
-        })
-    } else { this.loadingScreenService.stopLoading(); }
+        });
+    } else {
+      this.loadingScreenService.stopLoading();
+    }
   }
 
   validateFormBeforeSave(actionsData) {
     actionsData.forEach(action => {
-      if (action.withPriorAuthorization) action.instructionTime = action.occurrenceTime;
+      if (action.withPriorAuthorization) {
+        action.instructionTime = action.occurrenceTime;
+      }
       //Valida tiempos llenos para asignaci+ón de valores a nulos
       this.validateTimeNotNulls(action);
       //Validación de tiempos
@@ -1297,12 +1416,15 @@ export class EventsManeuversComponent implements OnInit {
 
   validateTimeNotNulls(action) {
     if (action.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && action.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') {
-      if (this.utilities.isNullOrUndefined(action.instructionTime) && this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime))
+      if (this.utilities.isNullOrUndefined(action.instructionTime) && this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime)) {
         action.instructionTime = action.occurrenceTime = action.confirmationTime;
-      if (this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime))
+      }
+      if (this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime)) {
         action.instructionTime = action.occurrenceTime;
-      if (this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime))
+      }
+      if (this.utilities.isNullOrUndefined(action.occurrenceTime) && !this.utilities.isNullOrUndefined(action.confirmationTime)) {
         action.occurrenceTime = action.confirmationTime;
+      }
     } else {
       action.instructionTime = action.confirmationTime = action.occurrenceTime;
     }
@@ -1352,34 +1474,37 @@ export class EventsManeuversComponent implements OnInit {
   clickedCancel(arrayActions: Array<ActionsTemporaryModel>) {
     const eventId = arrayActions[0].eventId;
     arrayActions[0].modeEdition = arrayActions[1].modeEdition = false;
-    if (!arrayActions[0].isNew){
+    if (!arrayActions[0].isNew) {
       this.editionOfUser(arrayActions, null, false);
-      this.actionsTemporaryService.GetActionObjectId(arrayActions[0].actionObjectId).subscribe(actions =>{
-        let indexEvent = this.eventsData.findIndex(action => action.id == actions[0].eventId);
-        if(indexEvent != -1){
-          let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actions[0].actionObjectId);
-          this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actions];
-        }
-      },
-      errorActions =>{
-        this.utilities.parseMessageServerInMessageUser(errorActions);
-      })
-    }else{
+      this.actionsTemporaryService.GetActionObjectId(arrayActions[0].actionObjectId).subscribe(actions => {
+          let indexEvent = this.eventsData.findIndex(action => action.id == actions[0].eventId);
+          if (indexEvent != -1) {
+            let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == actions[0].actionObjectId);
+            this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actions];
+          }
+        },
+        errorActions => {
+          this.utilities.parseMessageServerInMessageUser(errorActions);
+        });
+    } else {
       //Crea nuevo modelo de acciones para restaurar al modo inicial
       const id = Guid.create().toString();
-      let actionsTemporaryForDefault =[this.setModelActionsTemporary({"id":eventId},id,0),this.setModelActionsTemporary({"id":eventId},id,1)];
+      let actionsTemporaryForDefault = [this.setModelActionsTemporary({'id': eventId}, id, 0), this.setModelActionsTemporary({'id': eventId}, id, 1)];
       actionsTemporaryForDefault[0].modeEdition = actionsTemporaryForDefault[1].modeEdition = false;
       //Busqueda de posiciones de evento y acciones
       let indexEvent = this.eventsData.findIndex(action => action.id == arrayActions[0].eventId);
-      if(indexEvent != -1){
+      if (indexEvent != -1) {
         let indexActions = this.eventsData[indexEvent].actionsTemporary.findIndex(action => action[0].actionObjectId == arrayActions[0].actionObjectId);
         this.eventsData[indexEvent].actionsTemporary[indexActions] = [...actionsTemporaryForDefault];
       }
-     }
+    }
   }
+
   //Sección de cambios en formulario
   onChangeSelectElement(event, arrayActions: Array<ActionsTemporaryModel>) {
-    if (!event.isInteracted) { return; }
+    if (!event.isInteracted) {
+      return;
+    }
     arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
     arrayActions[0].elementName = arrayActions[1].elementName = event.itemData.name;
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
@@ -1388,30 +1513,40 @@ export class EventsManeuversComponent implements OnInit {
     arrayActions[0].qualityScheme = arrayActions[1].qualityScheme = event.itemData.esquemaCalidad;
     arrayActions[0].errorElement = arrayActions[1].errorElement = (this.utilities.isNullOrUndefined(arrayActions[0].elementId) && this.utilities.isNullOrUndefined(arrayActions[1].elementId));
   }
+
   onChangeAvailable(event, arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].available = arrayActions[1].available = moment(event).format('MM/DD/YYYY HH:mm');
   }
+
   onChangeSelectAction(event, data: ActionsTemporaryModel, order) {
-    if (!event.isInteracted) { return; }
+    if (!event.isInteracted) {
+      return;
+    }
     data.actionTypeId = event.value;
     if (this.utilities.isNullOrUndefined(data.actionTypeId)) {
       data.instructionTime = data.occurrenceTime = data.confirmationTime = null;
       data.instructionTimeChecked = data.occurrenceTimeChecked = data.confirmationTimeChecked = false;
-      if (order == 1)
+      if (order == 1) {
         this.$instruction.dateValue = this.$occurence.dateValue = this.$confirmation.dateValue = null;
-      if (order == 2)
+      }
+      if (order == 2) {
         this.$instructionTwo.dateValue = this.$occurenceTwo.dateValue = this.$confirmationTwo.dateValue = null;
+      }
     }
   }
+
   onChangePriorAuthorization(event, data) {
     data.withPriorAuthorization = event.checked;
   }
+
   onChangeInstructionTime(event, data: ActionsTemporaryModel) {
     data.instructionTime = this.utilities.isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
+
   onChangeOcurrenceTime(event, data: ActionsTemporaryModel) {
     data.occurrenceTime = this.utilities.isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
+
   onChangeConfirmationTime(event, data: ActionsTemporaryModel) {
     data.confirmationTime = this.utilities.isNullOrUndefined(event) ? event : moment(event).format('MM/DD/YYYY HH:mm');
   }
@@ -1463,9 +1598,9 @@ export class EventsManeuversComponent implements OnInit {
       } else {
         this.generateMessageSioNotification('error', '', 'La hora de confirmación de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
       }
-    }
-    else
+    } else {
       this.generateMessageSioNotification('error', '', 'La hora de confirmación de esta acción debe ser mayor o igual a la de ocurrencia o de instruccíon.', true, true, false);
+    }
   }
 
   onChangeValueDNA(event, arrayActions: Array<ActionsTemporaryModel>) {
@@ -1475,10 +1610,11 @@ export class EventsManeuversComponent implements OnInit {
   onChangeDescription(event, arrayActions: Array<ActionsTemporaryModel>) {
     arrayActions[0].description = arrayActions[1].description = event.value;
   }
+
   /**
    * Set variable de campo de busqueda elemento
-   * @param event 
-   * @returns 
+   * @param event
+   * @returns
    */
   inputChange(event) {
     if (this.utilities.isNullOrUndefined(event.value) || event.value == '') {
@@ -1487,27 +1623,32 @@ export class EventsManeuversComponent implements OnInit {
     }
     this.searchElements = event.value.toUpperCase();
   }
+
   /**
    * Filtra elementos segun string en acciones
-   * @param data 
-   * @param id 
-   * @returns 
+   * @param data
+   * @param id
+   * @returns
    */
   searchContentElement(data, id) {
     this.loadingScreenService.startLoading();
     let idActionNextListElement = null;
     if (data.length > 1) {
       const indexNextListElement = data.findIndex(at => at[0].actionObjectId == id);
-      if ((indexNextListElement + 1) < data.length)
+      if ((indexNextListElement + 1) < data.length) {
         idActionNextListElement = this.utilities.isNullOrUndefined(data[indexNextListElement + 1][0].elementId) ? data[indexNextListElement + 1][0].actionObjectId : null;
+      }
     }
     if (this.utilities.isNullOrUndefined(this.searchElements) || this.searchElements == '') {
       this.$listElements.forEach((e) => {
-        if (e.id == id || e.id == idActionNextListElement)
+        if (e.id == id || e.id == idActionNextListElement) {
           e.data = [...this.elementsEvents];
-      })
-      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
-      return
+        }
+      });
+      setTimeout(() => {
+        this.loadingScreenService.stopLoading();
+      }, 2000);
+      return;
     }
     const arraySearchStrings = this.searchElements.split('%');
     let elementsFilter = [...this.elementsEvents];
@@ -1515,20 +1656,24 @@ export class EventsManeuversComponent implements OnInit {
       elementsFilter = elementsFilter.filter(ef => ef.name.includes(stringSearch));
     });
     this.$listElements.forEach((e) => {
-      if (e.id == id || e.id == idActionNextListElement)
+      if (e.id == id || e.id == idActionNextListElement) {
         e.data = elementsFilter;
-    })
+      }
+    });
     this.searchElements = null;
-    setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+    setTimeout(() => {
+      this.loadingScreenService.stopLoading();
+    }, 2000);
   }
+
   /**
    * Set general en modelo de notificaciones
-   * @param typeNotification 
-   * @param titleNotification 
-   * @param message 
-   * @param closeButton 
-   * @param cancelButton 
-   * @param confirmButton 
+   * @param typeNotification
+   * @param titleNotification
+   * @param message
+   * @param closeButton
+   * @param cancelButton
+   * @param confirmButton
    */
   generateMessageSioNotification(typeNotification: string, titleNotification: string, message: string, closeButton: boolean, cancelButton: boolean, confirmButton: boolean) {
     const Notificationalert = new SioAlertModel(
@@ -1555,14 +1700,15 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   entryMode(entryMode) {
-    if(entryMode.mode) {
+    if (entryMode.mode) {
       this.maneuverModeInput.closeModal();
       this.maneuverAutomatic.user = this.user;
       this.maneuverAutomatic.showModal(entryMode.dataEvent);
-    }else {
-      this.saveManeuver(entryMode.dataEvent)
+    } else {
+      this.saveManeuver(entryMode.dataEvent);
     }
   }
+
   /**
    * Obtiene parametro ed busqueda para filtrar eventos por elemento
    * @param event string
@@ -1575,50 +1721,51 @@ export class EventsManeuversComponent implements OnInit {
     }
     this.searchEventByElements = event.value.toUpperCase();
   }
+
   /**
    * Busqueda en DB de eventos con realación al elemento
    */
-  searchEventsByElement(searchEventByElements){
+  searchEventsByElement(searchEventByElements) {
     this.loadingScreenService.startLoading();
     let filters = {
       element: searchEventByElements,
       numberResults: 30
-    }
-    this.eventManerversControllerService.getEventsByFilters(filters).subscribe(data =>{
-      this.elementObject(data);
-      this.eventsData = [...this.loadObjectActionsTemporary(data)];
-      this.maneuverSecuence(this.eventsData);
-      this.loadingScreenService.stopLoading();
-    },
-    errorListEvent=>{
-      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorListEvent));
-      this.loadingScreenService.stopLoading();
-    })
+    };
+    this.eventManerversControllerService.getEventsByFilters(filters).subscribe(data => {
+        this.elementObject(data);
+        this.eventsData = [...this.loadObjectActionsTemporary(data)];
+        this.maneuverSecuence(this.eventsData);
+        this.loadingScreenService.stopLoading();
+      },
+      errorListEvent => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorListEvent));
+        this.loadingScreenService.stopLoading();
+      });
   }
 
-  onChangeTrafficLight(arrayActions: Array<ActionsTemporaryModel>){
-    if(this.utilities.isNullOrUndefined(arrayActions[0].operative)){
+  onChangeTrafficLight(arrayActions: Array<ActionsTemporaryModel>) {
+    if (this.utilities.isNullOrUndefined(arrayActions[0].operative)) {
       arrayActions[0].operative = arrayActions[1].operative = moment().format('MM/DD/YYYY HH:mm');
       arrayActions[0].operativeTimeChecked = arrayActions[1].operativeTimeChecked = true;
-    }else{
+    } else {
       arrayActions[0].operative = arrayActions[1].operative = null;
       arrayActions[0].operativeTimeChecked = arrayActions[1].operativeTimeChecked = false;
-    } 
+    }
     if (!arrayActions[0].isNew) {
       this.editActionsService(arrayActions, arrayActions);
     }
   }
 
-    /**
+  /**
    * redirecciona a flujos de maniobras en nueva pestaña
-   * @param flow 
+   * @param flow
    */
-     redirectLinkManeuvers(flow) {
-      let url = '/maniobras/event/' + flow.flowId;
-      window.open(url, '_blank');
-    }
+  redirectLinkManeuvers(flow) {
+    let url = '/maniobras/event/' + flow.flowId;
+    window.open(url, '_blank');
+  }
 
-  clearFilters(){
+  clearFilters() {
     this.loadingScreenService.startLoading();
     this.dateStart = null;
     this.dateEnd = null;

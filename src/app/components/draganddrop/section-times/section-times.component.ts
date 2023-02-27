@@ -44,6 +44,8 @@ export class SectionTimesComponent implements OnInit{
   utils: any;
   alertDate: any;
   utilities = new Utilities();
+
+  buttonsEnabledSecuencia = true;
   @Input() validated: any;
   @Input() actions: Array<ActionsModel>;
   @Output() sendDatesInitials = new EventEmitter();
@@ -66,12 +68,15 @@ export class SectionTimesComponent implements OnInit{
   lastStatus: string;
   notChangeStatus: boolean = true;
 
+
   constructor(private formBuider: FormBuilder,
     private dragManeuverServiceEvent: DragManeuverServiceEvent,
     private auth: AuthenticationService,
     private datePipe: DatePipe
   ) {
     this.utils = new Utils();
+
+
   }
 
   ngOnInit() {
@@ -82,6 +87,7 @@ export class SectionTimesComponent implements OnInit{
     });
     this.functionflagDate();
     this.statusByOperator = environment.created;
+    this.buttonsEnabledSecuencia = !this.validated.PESTANA_SECUENCIA_PANEL_EVENTOS;
   }
 
   /**

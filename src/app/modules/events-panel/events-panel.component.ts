@@ -7,6 +7,7 @@ import { environment } from 'src/environments/environment';
 import Utilities from 'src/app/utils/utilities';
 import { TabComponent } from '@syncfusion/ej2-angular-navigations';
 import { ActivatedRoute } from '@angular/router';
+import { AuthenticationService } from '@auth/authentication.service';
 
 @Component({
   selector: 'events-panel',
@@ -20,14 +21,21 @@ export class EventsPanelComponent implements OnInit, AfterViewInit {
   @ViewChild('actionCause') public tabs: TabComponent;
   @ViewChild(EventsMastersComponent) masterEvents: EventsMastersComponent;
   isMasterEvent = false;
-  private sioAlert: any
+  private sioAlert: any;
+
+  validated = null;
+  enabledButtonsActions = false;
+
   constructor(private typeValuesService: TypeValuesService,
-    private sioAlertService: SioAlertService, private route: ActivatedRoute) { 
+              private sioAlertService: SioAlertService,
+              private authservice: AuthenticationService,
+              private route: ActivatedRoute) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
   ngOnInit() {
     this.getStatusEvent();
+    this.validated = this.authservice.objectPermissions();
   }
 
   ngAfterViewInit() {
@@ -39,19 +47,18 @@ export class EventsPanelComponent implements OnInit, AfterViewInit {
   }
 
   getStatusEvent() {
-    this.typeValuesService.getbytype(environment.type_values.statusEvent).
-      then((data) => {
-        data.forEach(itemStatus => {
-          if(itemStatus.id == environment.statusForEventMaster.created) {
-            this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
-            this.statusEventManeuvers.push(itemStatus);
-          }else if(itemStatus.id != environment.statusForEventMaster.validated) {
-            this.statusEventManeuvers.push(itemStatus);
-          }else {
-            this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
-          }
-        });
-      })
+    this.typeValuesService.getbytype(environment.type_values.statusEvent).then((data) => {
+      data.forEach(itemStatus => {
+        if (itemStatus.id === environment.statusForEventMaster.created) {
+          this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
+          this.statusEventManeuvers.push(itemStatus);
+        } else if (itemStatus.id !== environment.statusForEventMaster.validated) {
+          this.statusEventManeuvers.push(itemStatus);
+        } else {
+          this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
+        }
+      });
+    })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
