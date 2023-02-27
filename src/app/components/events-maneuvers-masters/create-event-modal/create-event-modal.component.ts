@@ -79,7 +79,7 @@ export class CreateEventModalComponent implements OnInit {
   rolesList: Array<any> = [];
   elementCanoText: any;
   expandlabel = 'col-md-2';
-
+  validated = null;
   constructor(private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
     private eventManerversControllerService: EventsService,
@@ -89,11 +89,14 @@ export class CreateEventModalComponent implements OnInit {
     this.event.date = this.date;
     this.typesList = environment.typesNewEvent;
     this.event.hasVoltageEvents = this.event.hasFrecuencyEvents = this.event.hasDNA = false;
+    this.validated = this.auth.objectPermissions();
+
   }
 
   ngOnInit() {
     $('#elementsModal').draggable({ handle: '.modal-header' });
     this.dataCANO = environment.yesNotList;
+
   }
 
   redirectLinkManeuvers(){
@@ -359,9 +362,8 @@ export class CreateEventModalComponent implements OnInit {
     this.event['infoAditional']= { description:event.value }
   }
 
-  
   validateEvent() {
-    this.messageError = ''
+    this.messageError = '';
     if (this.event.date == null || this.event.date == "aN/aN/NaN aN:aN") {
       this.messageError = 'El campo Fecha / Hora es obligatorio';
     }

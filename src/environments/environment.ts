@@ -842,17 +842,23 @@ export const environment = {
     "AGREGAR_ARCHIVO_SUSPENSION" : "AGREGAR ARCHIVO SUSPENSION",
     "VER_MODAL_SUSPENSION" : "VER MODAL SUSPENSION",
     "VER_MODAL_SUSPENSION_AGENTE_XM" : "VER MODAL SUSPENSION AGENTE XM",
-    "EDITAR_BANDERA_NPC" : "EDITAR BANDERA NPC"
+    "EDITAR_BANDERA_NPC" : "EDITAR BANDERA NPC",
+    HABILITAR_BOTONES_TABLA_EVENTOS_MANIOBRAS: 'HABILITAR BOTONES TABLA EVENTOS MANIOBRAS',
+    PANEL_CONTROL_EJECICONES_CREAR_MANIOBRAS: 'PANEL CONTROL EJECICONES CREAR MANIOBRAS',
+    PESTANA_SECUENCIA_PANEL_EVENTOS: 'PESTANA SECUENCIA PANEL EVENTOS',
+    BOTONES_EVENTOS_NO_PROGRAMADO_TEMPORALES: 'BOTONES EVENTOS NO PROGRAMADO TEMPORALES',
+    HABILITAR_BOTONES_TEMPORALES_EVENTOS: 'HABILITAR BOTONES TEMPORALES EVENTOS',
+    MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION: 'MODAL PANEL EVENTOS MANIOBRAS EDICION'
   },
-  colors:{
+  colors: {
     confirmationColor: '#440099',
     instructionColor: '#999999',
   },
   panelActions: {
-    "historical": 'Histórico',
-    "consignments": 'Consignaciones',
-    "events": 'Eventos',
-    "voltage": 'Control voltaje'
+    'historical': 'Histórico',
+    'consignments': 'Consignaciones',
+    'events': 'Eventos',
+    'voltage': 'Control voltaje'
   },
 
   receleCategoryCuts: 'CORTES  /   LIMITES DE INTERCAMBIO Y CORTES (MW)',
@@ -864,11 +870,11 @@ export const environment = {
   statusEventInCreated: '47c1e6db-6432-4f07-a415-933094b8fb25',
 
   consignmentState: {
-    executed: "Ejecutada", 
-    cancelled: "Cancelada", 
-    reprogrammed: "Reprogramada",
-    inExecution: "EnEjecucion",
-    inExecutionSuspended: "Ejecucion_Suspendida"
+    executed: 'Ejecutada',
+    cancelled: 'Cancelada',
+    reprogrammed: 'Reprogramada',
+    inExecution: 'EnEjecucion',
+    inExecutionSuspended: 'Ejecucion_Suspendida'
   },
   riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",

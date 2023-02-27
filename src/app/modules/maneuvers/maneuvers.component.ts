@@ -378,7 +378,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     };
     this.dragModal();
     this.validated = this.auth.objectPermissions();
-    this.showGrid = this.auth.hasUserPermissions(environment.permissions.VER_GRID);//Valida si debe o no mostrar la grid y consulta de inicio
+    this.showGrid = this.auth.hasUserPermissions(environment.permissions.VER_GRID);// Valida si debe o no mostrar la grid y consulta de inicio
     let consigmentId = this.route.snapshot.paramMap.get('consigmentId');
     if (this.showGrid) {
       if (consigmentId == null) {
