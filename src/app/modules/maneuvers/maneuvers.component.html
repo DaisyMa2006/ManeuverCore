@@ -113,12 +113,6 @@
                         Aperturas continuas
                     </a>
                     &nbsp;
-                    <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.AGRUPAR_CONSIGNACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
-                        <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
-                        Agrupar consignaciones
-                    </a>
-                    &nbsp;
                     <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
                         *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
@@ -129,6 +123,12 @@
                         *ngIf="validated.CARGAR_IMPACTO_OPERATIVO" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_ImpactoOperativo.png' | assetUrl" width="20" alt="" />
                         Impacto operativo
+                    </a>
+                    &nbsp;
+                    <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.AGRUPAR_CONSIGNACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
+                        <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
+                        Agrupar consignaciones
                     </a>
                     &nbsp; 
                     <a (click)="exportQueryToExcel()" class="sio-a-primary item-toolbar f-12 pointer"
@@ -336,8 +336,8 @@
                         <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
-                                <div [ngClass]="(validated?.EDITAR_MODAL_SUSPENSION || validated?.VER_MODAL_SUSPENSION_AGENTE_XM || (validated?.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
-                                    <span *ngIf="(validated?.EDITAR_MODAL_SUSPENSION || validated?.VER_MODAL_SUSPENSION_AGENTE_XM || (validated?.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)); else notShowModal">
+                                <div [ngClass]="(validated.EDITAR_MODAL_SUSPENSION || validated.VER_MODAL_SUSPENSION_AGENTE_XM || (validated.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
+                                    <span *ngIf="(validated.EDITAR_MODAL_SUSPENSION || validated.VER_MODAL_SUSPENSION_AGENTE_XM || (validated.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)); else notShowModal">
                                         <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
                                         (click)="updateSuspension(data, date)"
                                         class="ponter sio-icon ico-suspendida sio-icon-auth"></em>

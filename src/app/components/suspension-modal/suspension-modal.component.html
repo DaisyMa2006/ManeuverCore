@@ -12,35 +12,45 @@
                 <e-column field='id' headerText='Id' [visible]="false"></e-column>
                 <e-column field='startDate' headerText='Fecha inicio' [filter]='filter' width='140'>
                     <ng-template #template let-data>
-                        <div *ngIf="!data.modeEdition; else startDateEdit">
+                        <div *ngIf="!data.modeEdition && !data.isEditingStartDate; else startDateEdit">
                             {{data.startDate | ddMMyyyy}}
                         </div>
                         <ng-template #startDateEdit>
-                            <div>
-                                <datetime [date]="data.startDate" (valueChange)="changeStartDate($event)"></datetime>
+                            <div class="row pt-2 ml-1" *ngIf="(data.isEditingStartDate || data.modeEdition) && validated.CRUD_MODAL_SUSPENSIONES">
+                                <div>
+                                    <datetime #startDate [date]="data.startDate" (valueChange)="changeStartDate($event)"></datetime>
+                                </div>
+                                <div id="startDateEdit" class="pt-2 ml-1">
+                                    <em  class="sio-icon ico-enviado pointer" style="font-size: 14px;" (click)="startDateEditChecked(data, true)"></em>
+                                </div>
                             </div>
                         </ng-template>
                     </ng-template>
                 </e-column>
                 <e-column field='endDate' headerText='Fecha fin' width='140'>
                     <ng-template id="endDateTemplate" #template let-data>
-                        <div *ngIf="!data.modeEdition; else endDateEdit">
+                        <div *ngIf="!data.modeEdition && !data.isEditingEndDate; else endDateEdit">
                             {{data.endDate | ddMMyyyy}}
                         </div>
                         <ng-template #endDateEdit>
-                            <div>
-                                <datetime [date]="data.endDate" (valueChange)="changeEndDate($event)"></datetime>
+                            <div class="row pt-2 ml-1" *ngIf="(data.isEditingEndDate || data.modeEdition) && !data.isEditingStartDate && validated.CRUD_MODAL_SUSPENSIONES">
+                                <div>
+                                    <datetime #endDate [date]="data.endDate" (valueChange)="changeEndDate($event, data)"></datetime>
+                                </div>
+                                <div id="endDateEdit" class="pt-2 ml-1">
+                                    <em  class="sio-icon ico-enviado pointer pt-2 ml-1" style="font-size: 14px;" (click)="endDateEditChecked(data, true)"></em>
+                                </div>
                             </div>
                         </ng-template>
                     </ng-template>
                 </e-column>
                 <e-column field='causeSuspension' headerText='Causa' width='150'>
                     <ng-template id="causeSupension" #template let-data>
-                        <div id="causeSupensionDiv" *ngIf="!data.modeEdition; else causeSuspensionEdit">
+                        <div id="causeSupensionDiv" *ngIf="!data.modeEdition && !data.isEditingStartDate; else causeSuspensionEdit">
                             {{data.causeValue}}
                         </div>
                         <ng-template id="causeSupensionEdit" #causeSuspensionEdit>
-                            <div id="causeSupensionDiv2">
+                            <div id="causeSupensionDiv2" *ngIf="!data.isEditingStartDate">
                                 <dropdownlist [data]="causeList" [text]="'Seleccione causa'"
                                 (valueChange)="changeCause($event, data)" [value]="'id'" [description]="'value'"
                                 [defaultValue]="data.causeId" [enableClear]="false"></dropdownlist>
@@ -50,11 +60,11 @@
                 </e-column>
                 <e-column field='observationSuspension' headerText='Observaciones' width='140'>
                     <ng-template #template let-data>
-                        <div id="observation" *ngIf="!data.modeEdition; else observationEdit">
+                        <div id="observation" *ngIf="!data.modeEdition && !data.isEditingStartDate; else observationEdit">
                             {{data.observation}}
                         </div>
                         <ng-template #observationEdit>
-                            <div id="observationEdit">
+                            <div id="observationEdit" *ngIf="!data.isEditingStartDate">
                                 <input class="e-input" type="text" value="{{data.observation}}" (input)="changeObservation($event.target)" maxlength="50"/>
                             </div>
                         </ng-template>
@@ -63,28 +73,30 @@
                 <e-column  headerText='Acciones' width='90'>
                     <ng-template id="actionsTemplate" #template let-data>
                         <div id="optionsSuspension" [ngClass]="{'disabled': !validated.EDITAR_MODAL_SUSPENSION}">
-                            <span (click)="clickedEdit(data)"  class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition">                
+                            <span (click)="clickedEdit(data)"  class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!data.modeEdition && !data.isEditingStartDate">                
                             </span>
-                            <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition">                
+                            <span (click)="clickedSave(data)" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="data.modeEdition && !data.isEditingStartDate">                
                             </span>
-                            <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!data.modeEdition">                
+                            <span (click)="clickedDelete(data)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!data.modeEdition && !data.isEditingStartDate">                
                             </span>
-                            <span (click)="clickedCancel(data)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="data.modeEdition">                
+                            <span (click)="clickedCancel(data)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="data.modeEdition && !data.isEditingStartDate">                
                             </span>
                         </div>
                     </ng-template>
                 </e-column>
                 <e-column headerText='' width='50'>
                     <ng-template id="loadTemplete" #template let-data>
-                        <div id="buttonLoad" *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6' || !data.modeEdition); else loadDocument">
-                            <em class="sio-icon ico-documentacion mx-1 disabled" [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" title="Cargar documento"></em>
-                        </div>
-                        <ng-template #loadDocument>
-                            <div id="buttonLoadEnable">
-                                <em (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1"style="cursor: pointer !important;" title="Cargar documento"  
-                                [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" ></em>
+                        <div *ngIf="!data.isEditingStartDate">
+                            <div id="buttonLoad" *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6' || !data.loadFile); else loadDocument">
+                                <em class="sio-icon ico-documentacion mx-1 disabled" [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" title="Cargar documento"></em>
                             </div>
-                        </ng-template>
+                            <ng-template #loadDocument>
+                                <div id="buttonLoadEnable">
+                                    <em (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1"style="cursor: pointer !important;" title="Cargar documento"  
+                                    [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" ></em>
+                                </div>
+                            </ng-template>
+                        </div>
                     </ng-template>
                 </e-column>
             </e-columns>

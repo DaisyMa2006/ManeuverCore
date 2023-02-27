@@ -9,8 +9,11 @@ export class SuspensionsModel extends Deserializable {
     causeId: string;
     causeValue: string;
     fileName: string;
+    loadFile: boolean;
     dataFile: Byte;
     observation: string;
     isNew: boolean;
     modeEdition: boolean;
+    isEditingStartDate: boolean;
+    isEditingEndDate: boolean;
 }
