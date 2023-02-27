@@ -108,6 +108,8 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   }
 
   ngOnInit() {
+    this.user = this.auth.user();
+    this.validated = this.auth.objectPermissions();   
     this.setGridConf();
     this.getAgents();
     this.getClassificationList();
@@ -122,9 +124,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     }
     this.searchEventsMasters();
     this.getMarketList();
-    this.getTypeEnsList();
-    this.validated = this.auth.objectPermissions();
-    this.user = this.auth.user();
+    this.getTypeEnsList();    
   }
 
   onchangeCheck(eventMaster){
@@ -160,15 +160,18 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
 
   setToolbarGrid(arg:Array<string>){
     let toolbar:(ToolbarItems | ItemModel)[];
-    toolbar = [{ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' },
-      { text: 'Vigencias', tooltipText: 'Vigencias', prefixIcon: 'sio-icon ico-pendientes-01', id: 'btnValidity', align: 'Right' },
-      { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' },
+    toolbar = [
       { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
       { text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left' },
       { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left' },
       { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEventsMasters', align: 'Left' },
       { text: 'Validar seleccionados', tooltipText: 'Validar seleccionados', prefixIcon: 'sio-icon ico-enviado', id: 'btnValidateSelected', align: 'Left' },
     ];
+    if(["SIO_OP_Administrador_XM","SIO_OP_Analista_XM"].some(a => a === this.user.rolSelected)){
+      toolbar.push({ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' },
+      { text: 'Vigencias', tooltipText: 'Vigencias', prefixIcon: 'sio-icon ico-pendientes-01', id: 'btnValidity', align: 'Right' },
+      { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' })
+    }
     return toolbar.filter(item => arg.some(a => a === item['id']))
   }
 
