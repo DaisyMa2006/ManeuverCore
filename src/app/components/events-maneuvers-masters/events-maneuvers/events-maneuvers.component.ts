@@ -857,7 +857,6 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   hideOptionsInGRid() {
-    debugger;
     if (!this.validateButtonsActions) {
       if (this.selectedEvents.length === 1) {
         this.toolbar = [...[],
