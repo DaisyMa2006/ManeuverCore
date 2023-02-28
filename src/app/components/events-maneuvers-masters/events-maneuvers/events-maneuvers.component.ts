@@ -237,7 +237,7 @@ export class EventsManeuversComponent implements OnInit {
     this.loadDetailedCauses();
     this.loadClassificationEvent();
     this.validated = this.auth.objectPermissions();
-    this.validateButtonsActions = this.validated.HABILTAR_BOTONES_TABLA_EVENTOS_MANIOBRAS;
+    this.validateButtonsActions = this.validated.HABILITAR_BOTONES_TABLA_EVENTOS_MANIOBRAS;
     this.enableButtonsTemporal = this.validated.HABILITAR_BOTONES_TEMPORALES_EVENTOS;
     this.editSettings = {
       allowEditing: true,
@@ -857,16 +857,31 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   hideOptionsInGRid() {
+    debugger;
     if (!this.validateButtonsActions) {
-      this.toolbar = [...[],
-        {
-          text: 'Exportar Excel',
-          tooltipText: 'Exportar Excel',
-          prefixIcon: 'sio-icon ico-exportar-excel',
-          id: 'btnExcelExportEvents',
-          align: 'Right'
-        },
-        'ColumnChooser'];
+      if (this.selectedEvents.length === 1) {
+        this.toolbar = [...[],
+          {text: 'Visualizar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
+          {
+            text: 'Exportar Excel',
+            tooltipText: 'Exportar Excel',
+            prefixIcon: 'sio-icon ico-exportar-excel',
+            id: 'btnExcelExportEvents',
+            align: 'Right'
+          },
+          'ColumnChooser'];
+      }else{
+        this.toolbar = [...[],
+          {
+            text: 'Exportar Excel',
+            tooltipText: 'Exportar Excel',
+            prefixIcon: 'sio-icon ico-exportar-excel',
+            id: 'btnExcelExportEvents',
+            align: 'Right'
+          },
+          'ColumnChooser'];
+      }
+
     }else{
       if (this.selectedEvents.length === 1) {
         this.toolbar = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
