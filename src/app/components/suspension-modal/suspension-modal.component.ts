@@ -391,36 +391,11 @@ export class SuspensionModalComponent implements OnInit {
       objectSaveSuspension = this.createObjectForsaveSuspensions(this.singleCreateSuspensions,this.singleUpdateSuspensions,[]);
     else
       objectSaveSuspension = this.createObjectForsaveSuspensions(this.createSuspensions,this.updateSuspensions,this.deleteSuspensions);
-
-    if(this.deleteFiles.length > 0){
-      this.deleteFiles.forEach(itemRomove =>{
-        this.sioUploadService.removeFiles([itemRomove]).then((resp) => {
-          if(!resp)
-            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser({status:400}));
-        },
-        errorRemove =>{
-          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorRemove));
-        });
-      })
-    }
+    this.removeFiles();
     if(objectSaveSuspension.createSuspensions.length > 0 || objectSaveSuspension.updateSuspensions.length > 0 || objectSaveSuspension.deleteSuspensions.length > 0){
       this.suspensionsService.managementSuspensions(objectSaveSuspension).subscribe(resp =>{
         if(resp){
-            this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
-              if(this.checkCloseModal){
-                objectSaveSuspension = null;
-                this.singleCreateSuspensions = [];
-                this.singleUpdateSuspensions = [];
-                this.checkCloseModal = false;
-              }else
-                this.closeModal();
-              this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
-              this.loadingScreenService.stopLoading();
-            },
-            () => {
-              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
-              this.loadingScreenService.stopLoading();
-            });
+          this.updateFlagSuspension(objectSaveSuspension);
         }else{
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser({status:400}));
           this.loadingScreenService.stopLoading();
@@ -434,6 +409,37 @@ export class SuspensionModalComponent implements OnInit {
     else
       this.loadingScreenService.stopLoading();
   }
+  
+  removeFiles(){
+    if(this.deleteFiles.length > 0){
+      this.deleteFiles.forEach(itemRomove =>{
+        this.sioUploadService.removeFiles([itemRomove]).then((resp) => {
+          if(!resp)
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser({status:400}));
+        },
+        errorRemove =>{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorRemove));
+        });
+      })
+    }
+  }
+  updateFlagSuspension(objectSaveSuspension){
+    this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
+      if(this.checkCloseModal){
+        objectSaveSuspension = null;
+        this.singleCreateSuspensions = [];
+        this.singleUpdateSuspensions = [];
+        this.checkCloseModal = false;
+      }else
+        this.closeModal();
+      this.sioAlert.userMessages('success', 'Las suspensiones fueron guardadas correctamente.');
+      this.loadingScreenService.stopLoading();
+    },
+    () => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser("Error al actualizar las suspensiones de la cosignación."));
+      this.loadingScreenService.stopLoading();
+    });
+  }
 
   createObjectForService(newData, oldData){
     oldData.forEach(nd => {
@@ -443,6 +449,15 @@ export class SuspensionModalComponent implements OnInit {
           newData.push(nd)
         }
     });
+    if(newData.length == 0){
+      newData.push({
+        "consignmentId":this.dataGridSelect.consecutive,
+        "date":moment(this.date).format('YYYY-MM-DD'),
+        "dna":this.dataGridSelect.consignmentImpact.dna,
+        "suspencion":false,
+        "npc": this.dataGridSelect.consignmentImpact.npc
+      })
+    }
     return newData;
   }
 
@@ -460,7 +475,8 @@ export class SuspensionModalComponent implements OnInit {
     var returnOldObject = [];
     if(!this.utilities.isNullOrUndefined(data)){
     data.forEach(old => {
-      returnOldObject.push(this.createObjectFlagSuspension(old));
+      if(this.utilities.isNullOrUndefined(old.isEditingStartDate) || !old.isEditingStartDate)
+        returnOldObject.push(this.createObjectFlagSuspension(old));
     });}
     return returnOldObject;
   }
