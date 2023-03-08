@@ -105,7 +105,11 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
     }
     this.validated = this.auth.objectPermissions();
-    let buttons = ['btnNewElement'];
+    let buttons = [];
+    if (this.validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN) {
+      buttons = ['btnNewElement'];
+    }
+
     this.toolbar = this.setToolbarGrid(buttons);
     this.loadInitServices();
   }
@@ -273,9 +277,11 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
   setToolbarGrid(arg: Array<string>) {
     let toolbar: (ToolbarItems | ItemModel)[];
-    toolbar = [
-    { text: 'Crear elemento SIO', tooltipText: 'Crear elemento SIO', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement' },
-    ]
+    if (this.validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN) {
+      toolbar = [
+        {text: 'Crear elemento SIO', tooltipText: 'Crear elemento SIO', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'},
+      ];
+    }
     return toolbar;
   }
 

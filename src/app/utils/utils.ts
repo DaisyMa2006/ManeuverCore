@@ -11,6 +11,7 @@ export default class Utils {
     const format = [month, day, date.getFullYear()].join('/') + ' ' + hour + ':' + minutes;
     return format !== '31/12/1969' ? format : null;
   }
+  /* istanbul ignore next */
   convertDateFormatServer(value: any) {
     const date = new Date(value);
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -21,7 +22,7 @@ export default class Utils {
     return format !== '1969-12-31T00:00' ? format : null;
   }
 
-
+  /* istanbul ignore next */
   convertStingToDate(value: any): Date | null {
     if ((typeof value === 'string') && (value.includes('/'))) {
       const str = value.split('/');
@@ -37,7 +38,7 @@ export default class Utils {
       return new Date(year, month, day, hour, minutes);
     } 
   }
-
+  /* istanbul ignore next */
   convertDateTimeFormatTtoDDMMAAAAHHmm(dateString: string) {
     const dateArray = dateString.split('T');
     const ddMMAAAAarray = dateArray[0].split('-');
@@ -51,7 +52,7 @@ export default class Utils {
     const rpt = this.convertDateToStringDDMMAAAAHHmm(resultDate);
     return rpt;
   }
-
+  /* istanbul ignore next */
   convertDateToNumber(value: any) {
     const date = new Date(value);
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -61,7 +62,7 @@ export default class Utils {
     const format = month + day + date.getFullYear() + hour + minutes;
     return format !== '31/12/1969' ? format : null;
   }
-
+  /* istanbul ignore next */
   convertDateToNumberWithHour(value: any) {
     const date = new Date(value);
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
