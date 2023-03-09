@@ -39,7 +39,7 @@
                                         </ng-template>
                                     </e-column>
                                     <e-column field='substations' headerText='Subestación' width='15'></e-column>
-                                    <e-column field="data.name.includes('- No Vigente')" headerText='Eliminar'
+                                    <e-column *ngIf="validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN" field="data.name.includes('- No Vigente')" headerText='Eliminar'
                                         width='7'>
                                         <ng-template #template let-data>
                                             <div class="row">
@@ -73,7 +73,7 @@
                         </ejs-tooltip>
                     </div>
                     <div id="gridTipicas2" class="col-4 sio-grid-12">
-                        <ejs-grid #gridTypicalFlowTypes 
+                        <ejs-grid #gridTypicalFlowTypes
                             [sortSettings]='sortOptionsTypicalFlowTypes' 
                             [allowSelection]="true" 
                             [filterSettings]='filterSettings' 
@@ -119,7 +119,7 @@
                                             </div>
                                             <div *ngIf="!data.associated" class="col-auto">
                                                 <ejs-tooltip content="Crear Secuencia de Maniobra">
-                                                    <div [ngClass]="{disabled: !validated.CREAR_MANIOBRA_TIPICA}">
+                                                    <div [ngClass]="{disabled: !validated.CREAR_MANIOBRA_TIPICA && !validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN}">
                                                         <a class="text-right" (click)="saveManeuver(data)">
                                                             <img [src]="'img/iconos/ic_plus.png' | assetUrl" width="12"
                                                                 alt="search">
