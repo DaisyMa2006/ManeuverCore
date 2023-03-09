@@ -110,11 +110,15 @@
                                         <div class="row">
                                             <div *ngIf="data.associated" class="col-auto">
                                                 <ejs-tooltip content="Editar Secuencia de Maniobra">
-                                                    <a class="text-right"
-                                                        routerLink="/maniobras/typicalsFlows/{{data.typicalFlowTypeId}}/{{data.typicalFlowId}}/{{data.elementId}}">
-                                                        <img [src]="'img/iconos/ic_search.png' | assetUrl" width="12"
-                                                            alt="search">
-                                                    </a>
+                                                    <div
+                                                      [ngClass]="{disabled:!validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN}">
+                                                        <a class="text-right"
+                                                           routerLink="/maniobras/typicalsFlows/{{data.typicalFlowTypeId}}/{{data.typicalFlowId}}/{{data.elementId}}">
+                                                            <img [src]="'img/iconos/ic_search.png' | assetUrl"
+                                                                 width="12"
+                                                                 alt="search">
+                                                        </a>
+                                                    </div>
                                                 </ejs-tooltip>
                                             </div>
                                             <div *ngIf="!data.associated" class="col-auto">
