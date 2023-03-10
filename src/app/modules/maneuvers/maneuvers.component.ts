@@ -2386,10 +2386,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   initImpact(type: boolean){
-    this.$initConsignmentImpact.showNotification(type,this.data,this.date)
-  }
-
-  emitSuccessAutomatic(event){
-    this.searchConsignments();
+    this.$initConsignmentImpact.showNotification(type,this.data,this.date);
   }
 }

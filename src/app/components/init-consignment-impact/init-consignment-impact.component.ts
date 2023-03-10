@@ -17,13 +17,13 @@ export class InitConsignmentImpactComponent implements OnInit {
   @Input() validated;
   @Output() emitSuccessAutomatic = new EventEmitter();
   utilities = new Utilities();
-  private date: string;
+  public date: string;
   public dataConsignments: any;
-  private dataConsignmentsFiltered: any;
-  private dataAffetationsFiltered: any = [];
-  private manageTask: boolean = false;
+  public dataConsignmentsFiltered: any;
+  public dataAffetationsFiltered: any = [];
+  public manageTask: boolean = false;
   public titleNotification = '';
-  private userConst: any;
+  public userConst: any;
   sioAlert: any;
   constructor(private readonly sioAlertService: SioAlertService,
               private loadingScreenService: LoadingScreenService,
@@ -39,7 +39,12 @@ export class InitConsignmentImpactComponent implements OnInit {
   ngOnDestroy(): void {
     this.sioAlertService.closeAlert();
   }
-
+  /**
+   * Visualiza notificación de confirmación para iniciar consignaciones
+   * @param task 
+   * @param data 
+   * @param date 
+   */
   showNotification(task,data,date){
     this.manageTask = task;
     this.date = moment(date).format("DD/MM/YYYY");
@@ -60,7 +65,9 @@ export class InitConsignmentImpactComponent implements OnInit {
       }
     );
   }
-
+  /**
+   * Valida si se debe tener en cuenta el impacto operativo
+   */
   validate(){
     this.loadingScreenService.startLoading();
     this.dataAffetationsFiltered = [];
@@ -81,8 +88,6 @@ export class InitConsignmentImpactComponent implements OnInit {
         }
       }
     }).filter(dm => !this.utilities.isNullOrUndefined(dm));
-    console.log('Consignaciones: ',this.dataConsignmentsFiltered);
-    console.log('Afectaciones: ',this.dataAffetationsFiltered);
     this.updateConsigmentsAndAffectations();
   }
   /**
@@ -147,7 +152,7 @@ export class InitConsignmentImpactComponent implements OnInit {
     let message = '';
     if(this.dataConsignmentsFiltered.length > 0){
       const dateForService = moment(this.date).format("MM-DD-YYYY");
-      this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},dateForService,this.userConst.userId, this.userConst.userName).subscribe(resp =>{
+      this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},dateForService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
         message = this.manageTask ? "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones con impacto." : "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones sin impacto."
         this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
         this.loadingScreenService.stopLoading();
