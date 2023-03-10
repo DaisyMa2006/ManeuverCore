@@ -130,12 +130,12 @@
                         Agrupar consignaciones
                     </a>
                     &nbsp;
-                    <a #upload (click)="initImpact(true)" class="sio-a-primary item-toolbar f-12 pointer">
+                    <a #upload (click)="initImpact(true)" class="sio-a-primary item-toolbar f-12 pointer" *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
                         <em class="sio-icon ico-generar-automatica"></em>
                         Iniciar consignaciones
                     </a>
                     &nbsp;
-                    <a #upload (click)="initImpact(false)" class="sio-a-primary item-toolbar f-12 pointer">
+                    <a #upload (click)="initImpact(false)" class="sio-a-primary item-toolbar f-12 pointer" *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
                         <em class="sio-icon ico-pendientes-01"></em>
                         Cerrar sin impacto
                     </a>
