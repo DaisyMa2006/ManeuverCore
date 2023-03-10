@@ -26,6 +26,8 @@ export const environment = {
     esp: 'Actuación ESP',
     cndInstructionString: 'Instrucción CND',
     maneuver: 'Mantenimiento',
+    statusConsignmentApproved: '06f1019e-ec5f-4a73-9c49-f25f9cc32cb6',
+    statusConsignmentInaction: '8975ff4a-09d9-437d-8d75-d1fc7274e12b',
     causePanel:'275e3546-cc5b-4117-a851-a1debb7f8898',
     actionCause:'33f2c9c7-67b2-4885-af1f-a380a42d511d',
     detailedCausesSystem:'ba18a4a3-8158-488c-8367-2e6cbc60d1ab',
