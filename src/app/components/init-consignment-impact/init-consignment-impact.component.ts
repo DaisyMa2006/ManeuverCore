@@ -77,7 +77,7 @@ export class InitConsignmentImpactComponent implements OnInit {
       const scheduledEndDate = moment(c.scheduledEndDate).format("DD/MM/YYYY");
       if(c.actualStatusId == environment.type_values.statusConsignmentApproved || c.actualStatusId == environment.type_values.statusConsignmentInaction){
         if(this.manageTask){
-          if(c.consignmentImpact.operativeImpact && this.utilities.isNullOrUndefined(c.realStartDate) && scheduledStartDate == this.date){
+          if(c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate)) && (scheduledStartDate == this.date || scheduledEndDate == this.date)){
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
         }else{
@@ -100,20 +100,26 @@ export class InitConsignmentImpactComponent implements OnInit {
   defineObjectConsignmetWithImpact(consginment,scheduledStartDate,scheduledEndDate){
     const realStartDate = moment(consginment.scheduledStartDate).format("MM/DD/YYYY HH:mm")
     const realEndDate = moment(consginment.scheduledEndDate).format("MM/DD/YYYY HH:mm");
-    if (consginment.actualStatusId !== environment.statusConsignmentWithRealStartDate && consginment.actualStatusId !== environment.statusConsignmentWithRealEndDate) {
+    if (consginment.actualStatusId !== environment.statusConsignmentWithRealEndDate) {
       let jsonObjectReturn = {
         "Id": consginment.id,
         "Consecutive": consginment.consecutive,
         "ActualStatusId": consginment.actualStatusId,
-        "NewStatusId": environment.statusConsignmentWithRealStartDate,
         "CauseStatusChangeId": environment.defaultCauseAffectation,
         "StatusChangeDate":moment().format("MM/DD/YYYY HH:mm"),
         "StatusChangeObservation": ""
       }
       if(this.utilities.isNullOrUndefined(consginment.realStartDate) && scheduledStartDate == this.date)
         jsonObjectReturn["RealStartDate"] = realStartDate;
+
       if(this.utilities.isNullOrUndefined(consginment.realEndDate) && this.manageTask && scheduledEndDate == this.date)
         jsonObjectReturn["RealEndDate"] = realEndDate;
+
+      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
+        jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealStartDate;
+
+      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
+        jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealEndDate;
 
       return jsonObjectReturn;
     }
@@ -151,16 +157,18 @@ export class InitConsignmentImpactComponent implements OnInit {
   updateConsigmentsAndAffectations(){
     let message = '';
     if(this.dataConsignmentsFiltered.length > 0){
+      this.loadingScreenService.stopLoading();
+
       const dateForService = moment(this.date).format("MM-DD-YYYY");
-      this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},dateForService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
-        message = this.manageTask ? "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones con impacto." : "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones sin impacto."
-        this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
-        this.loadingScreenService.stopLoading();
-      },
-      error =>{
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        this.loadingScreenService.stopLoading();
-      })
+      // this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},dateForService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
+      //   message = this.manageTask ? "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones con impacto." : "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones sin impacto."
+      //   this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
+      //   this.loadingScreenService.stopLoading();
+      // },
+      // error =>{
+      //   this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      //   this.loadingScreenService.stopLoading();
+      // })
     }else{
       message = this.manageTask ? "No hay consignaciones con impacto." : "No hay consignaciones sin impacto."
       this.sioAlertService.alert(new SioAlertModel({ type: "error", title: "", text: message }));
