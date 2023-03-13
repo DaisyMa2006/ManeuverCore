@@ -135,8 +135,29 @@
                                     </ng-template>
                                 </e-column>
                             </e-columns>
-                        </ejs-grid>
+                        </ejs-grid> 
+                        <div class="row margin-left-div" *ngIf="selectedElementIsABattery">
+                            <div class="row col-6">
+                                <span class="config-tittle">
+                                    Configuración general
+                                </span>                                
+                            </div>
+                            <div class="col-6">
+                                <div class="align-self-end">
+                                    <span *ngIf="elementSettingSaeb == null" class="pointer" (click)="showModalSettingSAEB()">
+                                        <em class="sio-icon color-purple ico-agregar"> &nbsp;</em>
+                                    </span>
+                                    <span *ngIf="elementSettingSaeb != null" class="pointer" (click)="showModalSettingSAEBInEditMode()">
+                                        <em class="sio-icon color-purple ico-editar"> &nbsp;</em>
+                                    </span>
+                                    <span *ngIf="elementSettingSaeb != null" class="pointer" (click)="showModalSettingSAEBInViewMode()">
+                                        <em class="sio-icon color-purple ico-buscar"> &nbsp;</em>
+                                    </span>
+                                </div>
+                            </div>                            
+                        </div>
                     </div>
+                  
                 </div>
             </div>
         </div>
@@ -144,3 +165,4 @@
 </div>
 <modal-bulk-upload-elements #modalBulkUploadElements (elementsFile)="elementsFileEvent($event)"></modal-bulk-upload-elements>
 <modal-validate-elements #modalValidateElement [elementsList]="elementsList" (message)="ShowAlert($event)"></modal-validate-elements>
+<modal-setting-saeb #modalSettingSaeb [elementSettingSaeb]="elementSettingSaeb" (settingSaebEdited)="settingSaebEdited($event)"></modal-setting-saeb>
