@@ -77,7 +77,7 @@ export class InitConsignmentImpactComponent implements OnInit {
       const scheduledEndDate = moment(c.scheduledEndDate).format("DD/MM/YYYY");
       if(c.actualStatusId == environment.type_values.statusConsignmentApproved || c.actualStatusId == environment.type_values.statusConsignmentInaction){
         if(this.manageTask){
-          if(c.consignmentImpact.operativeImpact && this.utilities.isNullOrUndefined(c.realStartDate) && scheduledStartDate == this.date){
+          if(c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate)) && (scheduledStartDate == this.date || scheduledEndDate == this.date)){
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
         }else{
@@ -100,20 +100,26 @@ export class InitConsignmentImpactComponent implements OnInit {
   defineObjectConsignmetWithImpact(consginment,scheduledStartDate,scheduledEndDate){
     const realStartDate = moment(consginment.scheduledStartDate).format("MM/DD/YYYY HH:mm")
     const realEndDate = moment(consginment.scheduledEndDate).format("MM/DD/YYYY HH:mm");
-    if (consginment.actualStatusId !== environment.statusConsignmentWithRealStartDate && consginment.actualStatusId !== environment.statusConsignmentWithRealEndDate) {
+    if (consginment.actualStatusId !== environment.statusConsignmentWithRealEndDate) {
       let jsonObjectReturn = {
         "Id": consginment.id,
         "Consecutive": consginment.consecutive,
         "ActualStatusId": consginment.actualStatusId,
-        "NewStatusId": environment.statusConsignmentWithRealStartDate,
         "CauseStatusChangeId": environment.defaultCauseAffectation,
         "StatusChangeDate":moment().format("MM/DD/YYYY HH:mm"),
         "StatusChangeObservation": ""
       }
       if(this.utilities.isNullOrUndefined(consginment.realStartDate) && scheduledStartDate == this.date)
         jsonObjectReturn["RealStartDate"] = realStartDate;
-      if(this.utilities.isNullOrUndefined(consginment.realEndDate) && !this.manageTask && scheduledEndDate == this.date)
+
+      if(this.utilities.isNullOrUndefined(consginment.realEndDate) && this.manageTask && scheduledEndDate == this.date)
         jsonObjectReturn["RealEndDate"] = realEndDate;
+
+      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
+        jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealStartDate;
+
+      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
+        jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealEndDate;
 
       return jsonObjectReturn;
     }
