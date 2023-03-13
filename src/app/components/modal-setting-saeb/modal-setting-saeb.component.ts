@@ -50,11 +50,12 @@ export class ModalSettingSAEBComponent{
         }
  
   showModal(){
+    this.cleanFormData();
     this.selectedElementName = this.selectedElement.name;
     if(this.mode != "Add"){
       this.setSettingSaebData();
     }
-    this.settingSaebModal.show();
+    this.settingSaebModal.show();    
   }
 
   closeModal(){
@@ -147,9 +148,9 @@ export class ModalSettingSAEBComponent{
   }
 
   onChangeCompensationDate(event){
+    this.someValueHasChanged = new Date(this.compensationDate).getTime() != new Date(event).getTime();
     this.compensationDate = event;
-    this.compensationDatHasValue = this.compensationDate != null;
-    this.someValueHasChanged = true;
+    this.compensationDatHasValue = this.compensationDate != null;    
   }
 
   onChangeEditingDate(event){
