@@ -160,15 +160,15 @@ export class InitConsignmentImpactComponent implements OnInit {
       this.loadingScreenService.stopLoading();
 
       const dateForService = moment(this.date).format("MM-DD-YYYY");
-      // this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},dateForService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
-      //   message = this.manageTask ? "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones con impacto." : "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones sin impacto."
-      //   this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
-      //   this.loadingScreenService.stopLoading();
-      // },
-      // error =>{
-      //   this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      //   this.loadingScreenService.stopLoading();
-      // })
+      this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},dateForService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
+        message = this.manageTask ? "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones con impacto." : "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones sin impacto."
+        this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
+        this.loadingScreenService.stopLoading();
+      },
+      error =>{
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        this.loadingScreenService.stopLoading();
+      })
     }else{
       message = this.manageTask ? "No hay consignaciones con impacto." : "No hay consignaciones sin impacto."
       this.sioAlertService.alert(new SioAlertModel({ type: "error", title: "", text: message }));
