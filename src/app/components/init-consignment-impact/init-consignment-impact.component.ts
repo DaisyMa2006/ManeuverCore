@@ -157,8 +157,6 @@ export class InitConsignmentImpactComponent implements OnInit {
   updateConsigmentsAndAffectations(){
     let message = '';
     if(this.dataConsignmentsFiltered.length > 0){
-      this.loadingScreenService.stopLoading();
-
       const dateForService = moment(this.date).format("MM-DD-YYYY");
       this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},dateForService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
         message = this.manageTask ? "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones con impacto." : "Se iniciaron " + this.dataConsignmentsFiltered.length + " consignaciones sin impacto."
