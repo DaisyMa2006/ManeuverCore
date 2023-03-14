@@ -153,7 +153,6 @@ export class WindowNewEvent implements OnInit {
         this.loadObjectActionsTemporary(data);
       }
     }).catch(errorEvent => {
-      debugger;
       if (errorEvent.status === '404') {
         const data = {
           id: this.eventUrlId,

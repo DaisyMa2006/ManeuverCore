@@ -45,6 +45,7 @@ import { flowsMock } from '@utils/mocks/eventsMock';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { InitConsignmentImpactComponent } from '@components/init-consignment-impact/init-consignment-impact.component';
 import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
+import { ModalFilesReceleComponent } from '@components/modal-files-recele/modal-files-recele.component';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -1816,6 +1817,12 @@ describe('ManeuversComponent', () => {
     component.date = moment().format("DD/MM/YYYY");
     component.updateSuspension({},component.date);
     expect(component.$suspensionModal.showModal).toHaveBeenCalled();
+  }); 
+
+  it('showModalRecele', () => {
+    component.$receleModal = jasmine.createSpyObj(ModalFilesReceleComponent, ['showModal']);
+    component.showModalRecele();
+    expect(component.$receleModal.showModal).toHaveBeenCalled();
   }); 
 });
 
