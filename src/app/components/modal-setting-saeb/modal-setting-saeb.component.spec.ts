@@ -53,7 +53,8 @@ describe('ModalSettingSAEBComponent', () => {
     const element = new ElementModel();
     element.name = "Nombre elemento";
     component.selectedElement = element;
-    component.setSettingSaebData = () => {}   
+    component.setSettingSaebData = () => {};
+    component.cleanFormData  = () => {};
     spyOn(component, 'setSettingSaebData');        
     component.settingSaebModal = jasmine.createSpyObj('settingSaebModal', ['show']);
     component.mode = "Edit";
