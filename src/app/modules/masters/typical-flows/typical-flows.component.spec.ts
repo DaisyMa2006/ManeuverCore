@@ -12,7 +12,7 @@ import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
 import { TypeValuesServiceMock } from '@mocks/servicesMock/typeValuesServiceMock';
 import { throwError, of } from 'rxjs';
-import { dataTypicalFlowMock, elementsTypicalFlowMock, getByTypeMock, saveTypicalFlowMock, typicalFlowTypesMock } from '@mocks/elementsTypicalFlowMock';
+import { dataTypicalFlowMock, elementsTypicalFlowBatteryMock, elementsTypicalFlowMock, getByTypeMock, saveTypicalFlowMock, typicalFlowTypesMock } from '@mocks/elementsTypicalFlowMock';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { RouterModule } from '@angular/router';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
@@ -39,6 +39,8 @@ import { subsystemsList } from '@mocks/elementsInFileMock';
 import { substationsList } from '@mocks/elementsInFileMock';
 import { subAreaList} from '@mocks/elementsInFileMock';
 import { elements } from '@mocks/elementsInFileMock';
+import { SettingSAEBService } from '@services/sio/setting-saeb.service';
+import { SettingSAEB } from '@models/setting-saeb.model';
 
 describe('TypicalFlowsComponent', () => {
   let component: TypicalFlowsComponent;
@@ -47,6 +49,7 @@ describe('TypicalFlowsComponent', () => {
   let typeValuesService: TypeValuesService;
   let sioAlertService: SioAlertService;
   let elementsService: ElementsService;
+  let settingSAEBService: SettingSAEBService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -70,7 +73,8 @@ describe('TypicalFlowsComponent', () => {
         SioAlertService,
         TypeValuesControllerService,
         ElementControllerService,
-        ManeuversService
+        ManeuversService,
+        SettingSAEBService
         // AuthenticationService
 
       ],
@@ -93,6 +97,7 @@ describe('TypicalFlowsComponent', () => {
     typicalFlowService = TestBed.get(TypicalFlowService);
     sioAlertService = TestBed.get(SioAlertService);
     elementsService = TestBed.get(ElementsService);
+    settingSAEBService = TestBed.get(SettingSAEBService);
     spyOn(typicalFlowService, 'getTypicalFlowByElementId').and.returnValue(Promise.resolve(dataTypicalFlowMock));
     typeValuesService = TestBed.get(TypeValuesService);
     spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve(getByTypeMock));
@@ -128,7 +133,8 @@ describe('TypicalFlowsComponent', () => {
   it('should test rowSelectedElements method', () => {
     component.gridElements = jasmine.createSpyObj('gridElements', ['getSelectedRecords']);
     component.gridElements.getSelectedRecords = () => { return []}
-    component.refreshGridTypicalTypes = () => {}
+    component.refreshGridTypicalTypes = () => {};
+    component.getSettingSAEBByElementId = () => {};
     component.rowSelectedElements();
     expect(component.selectedEventsElements.length).toEqual(0);
   });
@@ -373,4 +379,42 @@ describe('TypicalFlowsComponent', () => {
     component.createDataInFile(elementsToCreate);
     expect(component.createElementsInFile).toHaveBeenCalled();
   });
+
+  it('test getSettingSAEBByElementId method', () => {
+    component.selectedEventsElements = elementsTypicalFlowBatteryMock;
+    component.elementsToCreate = elementsToCreate;
+    spyOn(settingSAEBService,'getByElementId').and.returnValue(of( new SettingSAEB() ));
+    component.getSettingSAEBByElementId();
+    expect(component).toBeTruthy();
+  });
+
+  it('test getSettingSAEBByElementId on service error', () => {
+    component.selectedEventsElements = elementsTypicalFlowBatteryMock;
+    component.elementsToCreate = elementsToCreate;
+    spyOn(settingSAEBService,'getByElementId').and.returnValue(throwError({ error: 'error' }));
+    component.getSettingSAEBByElementId();
+    expect(component).toBeTruthy();
+  });
+
+  it('test showModalSettingSAEB method', () => {
+    component.modalSettingSaeb = jasmine.createSpyObj('modalSettingSaeb', ['showModal']); 
+    component.selectedEventsElements = elementsTypicalFlowBatteryMock;       
+    component.showModalSettingSAEB();
+    expect(component).toBeTruthy();
+  });
+
+  it('test showModalSettingSAEBInEditMode method', () => {
+    component.modalSettingSaeb = jasmine.createSpyObj('modalSettingSaeb', ['showModal']); 
+    component.selectedEventsElements = elementsTypicalFlowBatteryMock;       
+    component.showModalSettingSAEBInEditMode();
+    expect(component).toBeTruthy();
+  });
+
+  it('test showModalSettingSAEBInViewMode method', () => {
+    component.modalSettingSaeb = jasmine.createSpyObj('modalSettingSaeb', ['showModal']); 
+    component.selectedEventsElements = elementsTypicalFlowBatteryMock;       
+    component.showModalSettingSAEBInViewMode();
+    expect(component).toBeTruthy();
+  });
+
 });

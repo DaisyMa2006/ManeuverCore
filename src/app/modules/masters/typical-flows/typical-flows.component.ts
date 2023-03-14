@@ -25,11 +25,12 @@ import { environment } from 'src/environments/environment';
 import { ElementsService } from 'src/app/api/services/sio/elements.service';
 import { CompanyModel } from '@models/company.model';
 import { SubstationModel } from '@models/substationModel';
-import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
-import { ManeuversService } from 'src/app/api/services/sio/maneuvers.service';
 import { SubareaModel } from '@models/SubArea.model';
 import { SubsystemModel } from '@models/Subsystem.model';
 import { SubsystemElementModel } from '@models/SubsystemElement.model';
+import { ModalSettingSAEBComponent } from '@components/modal-setting-saeb/modal-setting-saeb.component';
+import { SettingSAEB } from '@models/setting-saeb.model';
+import { SettingSAEBService } from '@services/sio/setting-saeb.service';
 @Component({
   selector: 'app-typical-flow',
   templateUrl: './typical-flows.component.html',
@@ -52,6 +53,8 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
     "visibility": false
   };
 
+  public elementSettingSaeb: SettingSAEB;
+
   // Grid Elements
   @ViewChild('gridElements') public gridElements: GridComponent;
   public selectedEventsElements;
@@ -70,7 +73,8 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
 
   @ViewChild('modalBulkUploadElements') public modalBulkUploadElements: ModalBulkUploadElementsComponent;
   @ViewChild('modalValidateElement') public modalValidateElement: ModalValidateElementComponent;
-
+  @ViewChild('modalSettingSaeb') public modalSettingSaeb: ModalSettingSAEBComponent;
+  
   errorInFile: Array<ErrorElementFileModel> = [];
   elementsToCreate: Array<ElementModel> = [];
   companiesList: Array<CompanyModel> = [];
@@ -82,6 +86,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   subSystemsByElement: Array<SubsystemModel> = [];
   subsystemsElement: Array<SubsystemElementModel> = [];
   elementNames: Array<boolean> = [];
+  selectedElementIsABattery: boolean = false;
 
   constructor(
     public typicalFlowService: TypicalFlowService,
@@ -91,8 +96,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
     private typeValuesControllerService: TypeValuesControllerService,
     private loadingScreenService: LoadingScreenService,
     private elementsService: ElementsService,
-    private elementControllerService: ElementControllerService,
-    private maneuversService: ManeuversService
+    private settingSAEBService: SettingSAEBService
   ) { }
 
   ngOnInit() {
@@ -135,6 +139,7 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   rowSelectedElements() {
     this.selectedEventsElements = this.gridElements.getSelectedRecords();
     this.refreshGridTypicalTypes();
+    this.getSettingSAEBByElementId();    
   }
 
   // Methods
@@ -201,6 +206,22 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       });
   }
 
+  getSettingSAEBByElementId(){
+    this.selectedElementIsABattery = this.selectedEventsElements[0].typeId == 'Batería SAEB' || this.selectedEventsElements[0].typeId == 'Bateria';
+    if(this.selectedElementIsABattery){
+      this.loadingScreenService.startLoading();
+      this.settingSAEBService.getByElementId(this.selectedEventsElements[0].id).subscribe(
+        (settingSAEB: SettingSAEB) => {  
+          this.elementSettingSaeb = settingSAEB;
+          this.loadingScreenService.stopLoading();
+        },
+         (error) => {
+          this.MessageErrorOrSuccessAlert(error, "error", "Error", "text");
+          this.loadingScreenService.stopLoading();
+        });        
+    }    
+  }
+
   /**
    * muestra tooltip segun tipo de elemento in grid
    * @param args obtiene evento mouseover in grid
@@ -239,7 +260,6 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       args.filterChoiceCount = 20000;
     }
   }
-
 
   saveManeuver(data) {
     this.typicalFlowSave.flowTypeId = data.typicalFlowTypeId;
@@ -612,5 +632,27 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   ShowAlert(message: any)
   {
     this.MessageErrorOrSuccessAlert(message, "warning", "", "text");
+  }
+
+  showModalSettingSAEB(){
+    this.modalSettingSaeb.selectedElement = this.selectedEventsElements[0];    
+    this.modalSettingSaeb.mode = "Add";
+    this.modalSettingSaeb.showModal();
+  }
+
+  showModalSettingSAEBInEditMode(){
+    this.modalSettingSaeb.selectedElement = this.selectedEventsElements[0];    
+    this.modalSettingSaeb.mode = "Edit";
+    this.modalSettingSaeb.showModal();
+  }
+
+  showModalSettingSAEBInViewMode(){
+    this.modalSettingSaeb.selectedElement = this.selectedEventsElements[0];   
+    this.modalSettingSaeb.mode = "View";
+    this.modalSettingSaeb.showModal();
+  }
+
+  settingSaebEdited(eventData){
+    this.elementSettingSaeb = eventData;
   }
 }
