@@ -1,0 +1,31 @@
+<ejs-dialog #receleModal allowDragging='true' [width]='widthModalCopyConsigment'
+    [animationSettings]='animationSettingsCopyConsigments' [showCloseIcon]='showCloseIconCopyConsigment'
+    [position]='position' [visible]='false' [isModal]='true'>
+    <ng-template #header>
+        <div class="e-dlg-header">{{titleModal}}</div>
+    </ng-template>
+    <ng-template #content>
+        <div class="dialogContent modal-docs">
+            <div class="control-section">
+                <ejs-grid #gridFiles [dataSource]='dataFilesRecele' [allowSelection]='true' allowPaging='true' allowSorting='true' allowFiltering='true' [allowTextWrap]='true'
+                [sortSettings]='sortOptions' [pageSettings]='pageSettings'[filterSettings]='filterSettings' [selectionSettings]='selectionOptions' 
+                (rowSelecting)='rowSelecting($event)' (headerCellInfo)="headerCellInfo($event)">
+                    <e-columns>
+                        <e-column type='checkbox' width='25' ></e-column>
+                        <e-column field='id' [visible]="false" isPrimaryKey='true'></e-column>
+                        <e-column field='publicatonName' headerText='Nombre Archivo' width='100' headerTextAlign='Right'></e-column>
+                        <e-column field='dateSave' headerText=' Fecha edición' width='80' headerTextAlign='Right'>
+                            <ng-template #template let-data>
+                                {{data.dateSave | ddMMyyyy}}
+                            </ng-template>
+                        </e-column>
+                    </e-columns>
+                </ejs-grid>
+            </div>
+        </div>
+    </ng-template>
+    <ng-template #footerTemplate>
+        <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar </button>
+        <button type="submit" [disabled]="false" class="btn sio-btn-primary" (click)="saveSuspension()">Cargar </button>
+    </ng-template>
+</ejs-dialog>

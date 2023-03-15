@@ -112,11 +112,16 @@
                         Aperturas continuas
                     </a>
                     &nbsp;
-                    <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
+                    <a #upload (click)="showModalRecele()" class="sio-a-primary item-toolbar pointer"
                         *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
                         RECELE
                     </a>
+                    <!-- <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
+                        *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
+                        <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
+                        RECELE
+                    </a> -->
                     &nbsp;
                     <a #upload (click)="classifyOperationalImpact()" class="sio-a-primary item-toolbar f-12 pointer"
                         *ngIf="validated.CARGAR_IMPACTO_OPERATIVO" [ngClass]="showAffectationsView ? 'disabled' : ''">
@@ -1085,3 +1090,5 @@
 <suspension-modal #suspensionModal [validated]="validated"></suspension-modal>
 <!--Modal Inicio de consginaciones con y sin impacto-->
 <init-consignment-impact #initConsignmentImpact [validated]="validated"></init-consignment-impact>
+<!--Modal RECELE-->
+<modal-files-recele #receleModal></modal-files-recele>

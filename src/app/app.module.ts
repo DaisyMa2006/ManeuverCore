@@ -161,6 +161,7 @@ import { ModalValidateEnsesComponent } from '@components/modal-validate-enses/mo
 import { ModalResultTextComponent } from '@components/modal-result-text/modal-result-text.component';
 import { ModalSettingSAEBComponent } from './components/modal-setting-saeb/modal-setting-saeb.component';
 import { InitConsignmentImpactComponent } from './components/init-consignment-impact/init-consignment-impact.component';
+import { ModalFilesReceleComponent } from './components/modal-files-recele/modal-files-recele.component';
 
 @NgModule({
   declarations: [
@@ -249,6 +250,8 @@ import { InitConsignmentImpactComponent } from './components/init-consignment-im
     ModalBulkUploadEnsComponent,
     ModalValidateEnsesComponent,
     ModalResultTextComponent,
+    InitConsignmentImpactComponent,
+    ModalFilesReceleComponent,
     ModalSettingSAEBComponent,
     InitConsignmentImpactComponent
   ],
