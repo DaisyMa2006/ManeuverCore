@@ -2,6 +2,7 @@ export const environment = {
   production: true,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://appb-sio-maneuver-core-gc-01.azurewebsites.net/',
+  base_url_indicator_api: 'https://xmsioapi-maneuver-indicators-dckr-dev.azurewebsites.net/',
   base_host_RecelePI: 'https://appb-sio-maneuver-recele-gc-02.azurewebsites.net/', 
   base_hostweb: 'https://appf-sio-root-gc-01.azurewebsites.net/',
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
@@ -905,14 +906,15 @@ export const environment = {
   ],
   classificationsForSDLAndOthers: [
     "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
-    "e8ae4b30-bf67-424e-9e06-231e212ec40c", "d0141075-89da-4c4e-a8d1-3db948ad20df"
+    "e8ae4b30-bf67-424e-9e06-231e212ec40c", "d0141075-89da-4c4e-a8d1-3db948ad20df",
+    "1bbf0923-c7bf-4c92-a460-efac9db05d9f"
   ],
   classificationsForActiveCheckCNO: [
     "17513abb-c58e-4004-a8f3-eb46b966b6bd", "e60b93c1-dd16-41bc-884f-183561e0d7f7",
     "bfd8329a-115f-4a3f-9c31-9380f6cea1ad", "088d265a-b6db-4a0b-aec3-4c9305bfc3b4",
     "cba2db6b-e8e5-48b8-b8de-5017533609aa", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
     "d0141075-89da-4c4e-a8d1-3db948ad20df", "bc8cc560-8961-4554-9219-c0b881f98303",
-    "cafa3cc9-d128-467b-a95f-323c9966d452"
+    "cafa3cc9-d128-467b-a95f-323c9966d452", "1bbf0923-c7bf-4c92-a460-efac9db05d9f"
   ],
 
   flagsAuthorization: {
