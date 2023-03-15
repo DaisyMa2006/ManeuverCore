@@ -128,9 +128,9 @@ export class WindowNewEvent implements OnInit {
 
   ngOnInit(): void {
     this.listFilteredElements = this.elementsSelected = this.elementsForEvent = this.elementsFind = [];
-    // this.getAllElements();
-    // this.getStatusEvent();
-    // this.loadEnableDeafult();
+    this.getAllElements();
+    this.getStatusEvent();
+    this.loadEnableDeafult();
     this.loadEventForDB();
     this.user = this.auth.user();
     this.validated = this.auth.objectPermissions();
@@ -153,7 +153,7 @@ export class WindowNewEvent implements OnInit {
         this.loadObjectActionsTemporary(data);
       }
     }).catch(errorEvent => {
-      if (errorEvent.status === '404') {
+      if (errorEvent.status == '404') {
         const data = {
           id: this.eventUrlId,
           date: moment().format('MM/DD/YYYY HH:mm'),
@@ -221,8 +221,8 @@ export class WindowNewEvent implements OnInit {
     this.event.statusTypeId = data.statusTypeId;
     this.event.eventTypeId = data.eventTypeId;
     if(this.enableButtonsActions) {
-      this.radioButtonOne.checked = (data.eventTypeId === this.eventsTypes[0].id);
-      this.radioButtonTwo.checked = (data.eventTypeId === this.eventsTypes[1].id);
+      this.radioButtonOne.checked = (data.eventTypeId == this.eventsTypes[0].id);
+      this.radioButtonTwo.checked = (data.eventTypeId == this.eventsTypes[1].id);
     }
 
     this.event.hasDNA = data.hasDNA;
@@ -241,18 +241,18 @@ export class WindowNewEvent implements OnInit {
       const actionsDetailsByEvent = [...data.actionsTemporary];
       this.actionsTemporary = [];
       actionsDetailsByEvent.forEach(action => {
-        const dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId === action.actionObjectId);
+        const dataForPush = actionsDetailsByEvent.filter(a => a.actionObjectId == action.actionObjectId);
         if (!isNullOrUndefined(dataForPush)) {
           dataForPush[0].compact = dataForPush[1].compact = true;
-          if (this.actionClone === 'true' || this.utilities.isNullOrUndefined(dataForPush[0].userEditing) ||
-            dataForPush[0].userEditing === this.user.name) {
+          if (this.actionClone == 'true' || this.utilities.isNullOrUndefined(dataForPush[0].userEditing) ||
+            dataForPush[0].userEditing == this.user.name) {
             dataForPush[0].modeEdition = dataForPush[1].modeEdition = true;
           }
-          if (this.actionsTemporary.length === 0) {
+          if (this.actionsTemporary.length == 0) {
             this.actionsTemporary.push(dataForPush);
           } else {
-            const index = this.actionsTemporary.findIndex(ap => ap[0].actionObjectId === dataForPush[0].actionObjectId);
-            if (index === -1) {
+            const index = this.actionsTemporary.findIndex(ap => ap[0].actionObjectId == dataForPush[0].actionObjectId);
+            if (index == -1) {
               this.actionsTemporary.push(dataForPush);
             }
           }
@@ -318,12 +318,12 @@ export class WindowNewEvent implements OnInit {
    * @param actionsTemporary
    */
   updateActionsTemporaryModeListener(actionsTemporary) {
-    const indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId === actionsTemporary[0].actionObjectId);
-    if (indexActions !== -1 && actionsTemporary.length === 2) {
-      actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = ((actionsTemporary[0].userEditing === this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
+    const indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+    if (indexActions !== -1 && actionsTemporary.length == 2) {
+      actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
       actionsTemporary[0].compact = actionsTemporary[1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
       this.actionsTemporary[indexActions] = [...actionsTemporary];
-    } else if (indexActions != -1 && actionsTemporary.length === 1) {
+    } else if (indexActions != -1 && actionsTemporary.length == 1) {
       let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
       if (indexAction != -1) {
         this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
@@ -401,7 +401,7 @@ export class WindowNewEvent implements OnInit {
   onChangeEventType(event) {
     if (!isNullOrUndefined(event.value)) {
       this.event.eventTypeId = event.value;
-      this.optionOne = (event.value === this.eventsTypes[0].id);
+      this.optionOne = (event.value == this.eventsTypes[0].id);
       this.actionsTemporary.forEach(act => {
         act[0].actionTypeId = this.getActionTypeId(act);
       });
@@ -409,12 +409,12 @@ export class WindowNewEvent implements OnInit {
   }
 
   getActionTypeId(act) {
-    if (this.event.eventTypeId === this.eventsTypes[0].id &&
-      act[0].actionTypeId === environment.type_values.actionsTemporary[0].id) {
+    if (this.event.eventTypeId == this.eventsTypes[0].id &&
+      act[0].actionTypeId == environment.type_values.actionsTemporary[0].id) {
       return environment.type_values.actionShot.id;
     }
-    return (this.event.eventTypeId === this.eventsTypes[1].id &&
-      act[0].actionTypeId === environment.type_values.actionShot.id) ? environment.type_values.actionsTemporary[0].id : act[0].actionTypeId;
+    return (this.event.eventTypeId == this.eventsTypes[1].id &&
+      act[0].actionTypeId == environment.type_values.actionShot.id) ? environment.type_values.actionsTemporary[0].id : act[0].actionTypeId;
   }
 
   descriptionHandler(event) {
@@ -810,13 +810,13 @@ export class WindowNewEvent implements OnInit {
     let countActionsInstruction = 0;
     let countActionsOcurrence = 0;
     this.actionsTemporary.forEach(actions => {
-      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.confirmationTime)).length === 2) {
+      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.confirmationTime)).length == 2) {
         countActionsConfirmation++;
       }
-      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.instructionTime)).length != 0 && countActionsInstruction === 0) {
+      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.instructionTime)).length != 0 && countActionsInstruction == 0) {
         countActionsInstruction++;
       }
-      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.occurrenceTime)).length != 0 && countActionsOcurrence === 0) {
+      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.occurrenceTime)).length != 0 && countActionsOcurrence == 0) {
         countActionsOcurrence++;
       }
     });
