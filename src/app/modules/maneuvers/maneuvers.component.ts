@@ -42,6 +42,8 @@ import 'bootstrap';
 import { AffectationsViewComponent } from '@components/affectations-view/affectations-view.component';
 import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
+import { InitConsignmentImpactComponent } from '@components/init-consignment-impact/init-consignment-impact.component';
+import { ModalFilesReceleComponent } from '@components/modal-files-recele/modal-files-recele.component';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -61,6 +63,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('endRealDateModal') public endRealDateModal: DialogComponent;
   @ViewChild('actualStatusModal') public actualStatusModal: DialogComponent;
   @ViewChild('suspensionModal') public $suspensionModal: SuspensionModalComponent;
+  @ViewChild('initConsignmentImpact') public $initConsignmentImpact: InitConsignmentImpactComponent;
+  @ViewChild('receleModal') public $receleModal: ModalFilesReceleComponent;
   public heinghModalConsigment = '30%';
   public widthModalConsigment = '32%';
   public widthModalAffConsigment = '40%';
@@ -624,7 +628,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
   searchConsignment(searchString){
-    console.log(this.search.text);
     this.filterByConsigments.Consecutive = searchString;
     this.filterByConsigments.ActualStatusIds = [];
     this.filterByConsigments.ScheduledStartDate = this.date;
@@ -2381,5 +2384,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.consigmentsFilter.ActualStatusIds.push(statusFilter.value);
       }      
     });
+  }
+
+  initImpact(type: boolean){
+    this.$initConsignmentImpact.showNotification(type,this.data,this.date);
+  }
+
+  showModalRecele(){
+    this.$receleModal.showModal();
   }
 }

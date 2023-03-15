@@ -33,6 +33,10 @@ export class ManeuversService {
       .catch(this.handleError);
   }
 
+  updateConsignmentsAutomatic(data: any, date: any, userId: string, userName: string): Observable<any> {
+    return this.httpClient.post(`maneuverconsignment/updateConsignmentsAndAffectations/${date}/${userId}/${userName}`, data)
+  }
+
   updateAffectation(data): Promise<any> {
     return this.http
       .post(`maneuverconsignment/updateaffectation/${data.id}`, data)

@@ -43,6 +43,9 @@ import * as moment from 'moment';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { flowsMock } from '@utils/mocks/eventsMock';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { InitConsignmentImpactComponent } from '@components/init-consignment-impact/init-consignment-impact.component';
+import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
+import { ModalFilesReceleComponent } from '@components/modal-files-recele/modal-files-recele.component';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -1801,6 +1804,26 @@ describe('ManeuversComponent', () => {
     expect(component.data[1].flows[0].flowStatusName).toEqual("En Ejecución");
   });
 
+  it('initImpact', () => {
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.$initConsignmentImpact = jasmine.createSpyObj(InitConsignmentImpactComponent, ['showNotification']);
+    component.date = moment().format("DD/MM/YYYY");
+    component.initImpact(true);
+    expect(component.$initConsignmentImpact.showNotification).toHaveBeenCalled();
+  }); 
+
+  it('updateSuspension', () => {
+    component.$suspensionModal = jasmine.createSpyObj(SuspensionModalComponent, ['showModal']);
+    component.date = moment().format("DD/MM/YYYY");
+    component.updateSuspension({},component.date);
+    expect(component.$suspensionModal.showModal).toHaveBeenCalled();
+  }); 
+
+  it('showModalRecele', () => {
+    component.$receleModal = jasmine.createSpyObj(ModalFilesReceleComponent, ['showModal']);
+    component.showModalRecele();
+    expect(component.$receleModal.showModal).toHaveBeenCalled();
+  }); 
 });
 
 describe('LocalStorage ManeuversComponent', () => {
