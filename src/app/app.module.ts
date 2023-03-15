@@ -255,7 +255,7 @@ import { EventsMastersSAEBNoSurpassesGoalComponent } from './components/events-m
     ModalFilesReceleComponent,
     ModalSettingSAEBComponent,
     InitConsignmentImpactComponent,
-    EventsMastersSAEBNoSurpassesGoalComponent
+    EventsMastersSAEBNoSurpassesGoalComponent,
   ],
   entryComponents: [
     MessageComponent
