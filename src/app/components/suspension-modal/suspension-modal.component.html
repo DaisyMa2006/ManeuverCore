@@ -35,7 +35,7 @@
                         <ng-template #endDateEdit>
                             <div class="row pt-2 ml-1" *ngIf="(data.isEditingEndDate || data.modeEdition) && !data.isEditingStartDate && validated.CRUD_MODAL_SUSPENSIONES">
                                 <div>
-                                    <datetime #endDate [date]="data.endDate" (valueChange)="changeEndDate($event, data)"></datetime>
+                                    <datetime #endDate [date]="data.endDate" (valueChange)="changeEndDate($event, data)" (focus)="changeEndDate($event, data)"></datetime>
                                 </div>
                                 <div id="endDateEdit" class="pt-2 ml-1">
                                     <em  class="sio-icon ico-enviado pointer pt-2 ml-1" style="font-size: 14px;" (click)="endDateEditChecked(data, true)"></em>
