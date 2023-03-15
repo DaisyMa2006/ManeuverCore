@@ -99,4 +99,11 @@ export default class convertString {
           || typeElement == environment.disabledPriorAuthorizeElementsTypes.planta
           || typeElement == environment.disabledPriorAuthorizeElementsTypes.recurso)
     }
+    getArrayNumbers(value : number){
+        let arrayNumber : number[] = [];
+        for(let i=0; i<= (value - 1); i++){
+            arrayNumber.push(i);
+        }
+        return arrayNumber;
+    }
 }

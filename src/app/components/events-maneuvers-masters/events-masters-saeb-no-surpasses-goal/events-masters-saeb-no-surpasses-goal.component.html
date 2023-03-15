@@ -1,0 +1,93 @@
+<div class="control-section">
+    <ejs-dialog #modalMastersEventSAEB [width]='widthModalMastersEventSAEB'
+        [animationSettings]='animationSettingsMastersEventSAEB' [showCloseIcon]='showCloseIconMastersEventSAEB'
+        [position]='position' [visible]='false' [isModal]='true' allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModalMasterEVentSAEB}}</div>
+        </ng-template>
+        <ng-template #content>
+            
+            <div class="dialogContent modal-docs">
+                <div class="row m-0">
+                    <div class="col-md-12 col-sm-12">
+                        <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1">
+                            <ngb-panel id="custom-panel-1">
+                                <ng-template ngbPanelHeader let-opened="opened">
+                                    <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">
+                                        <h3 class="title my-1 text-left">
+                                            Filtros de consulta
+                                            <span class="float-right">
+                                                <em class="f-12"
+                                                    [ngClass]="(cardFiltersCollapsed) ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
+                                                    aria-hidden="false"></em>
+                                            </span>
+                                        </h3>
+                                    </button>
+                                </ng-template>
+                                <ng-template ngbPanelContent>
+                                    <div class="row m-0">
+                                        <div class="col-md-2">
+                                            <label class="title m-0">Fecha de corte</label>
+                                            <div class="div-date d-block mt-1">
+                                                <date #dateFilter id="dateFilter" [date]="dateStartFilter" [format]="'dd/MM/yyyy HH:mm'"
+                                                    (valueChange)="changeStartDateFilter($event)">
+                                                </date>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-10 col-md-10 col-sm-12">
+                                            <div class="row">
+                                                <div class="col-md-3 col-sm-12">
+                                                    <div class="row justify-content-end">
+                                                        <span class="align-self-end mx-1 f-16">|</span>
+                                                        <div class="align-self-end">
+                                                            <span class="pointer" (click)="clearSearchMasterEventSAEB()">
+                                                                <em class="sio-icon ico-limpiar text-decoration-none"></em>
+                                                            </span>
+                                                        </div>
+                                                        <div class="mx-2 mt-3">
+                                                            <button class="btn sio-btn-primary w-100" [disabled]="dateStartFilter == null"
+                                                                (click)="searchMasterEventSAEB()">Consultar</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </ngb-panel>
+                        </ngb-accordion>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-12 col-sm-12">
+                        <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true" [allowFiltering]="true"
+                            [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
+                            [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='elementsNoSurpassesGoal'
+                            [toolbar]="toolbarOptions" [height]='height.gridHeight'
+                            (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
+                            <e-columns>
+                                <e-column type='checkbox' width='40'></e-column>
+                                <e-column field='elementID' headerText='ElementId' [visible]="false" isPrimaryKey='true'></e-column>
+                                
+                                <e-column field='element' headerText='Elemento' width='330' [filter]='filter' textAlign="left">
+                                </e-column>
+                                <e-column field='curtoftheTime' headerText='Fecha evento' width='200' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                                </e-column>
+                                <e-column field='hc_np' headerText='HC_NP' [filter]='filter' width='80'>
+                                </e-column>
+                                <e-column field='dateGoalSAEB' headerText='Fecha supera meta' width='200' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                                </e-column>
+                            </e-columns>
+                        </ejs-grid>
+                        <span class="m-1 sio-message-error" *ngIf="errorTimes != ''">{{ errorTimes }}</span>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModalMasterEventSAEB()"
+                data-dismiss="modal">Cancelar</button>
+            <button type="button" (click)="createMasterEventSAEB()" class="btn sio-btn-primary m-1" [disabled]="isEnableCreate()">Crear evento maestro</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

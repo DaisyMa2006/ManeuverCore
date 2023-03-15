@@ -79,4 +79,8 @@ import { FiltersEventsMasters } from "src/app/model/filtersEventsMaster.model";
     private handleError(error: any): Promise<any> {
         return Promise.reject(error.message || error);
     }
+
+    searchGoalSAEB(filter : any): Observable<any>{
+        return this.httpClient.post('masterEvent/search-goal-saeb',filter);
+    }
   }
