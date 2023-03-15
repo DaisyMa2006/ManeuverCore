@@ -288,6 +288,10 @@ export class SuspensionModalComponent implements OnInit {
     if(!isNullOrUndefined(event.deleteFile))
       this.deleteFiles = [...this.deleteFiles,event.deleteFile];
 
+    if(!this.data[indexData].modeEdition){
+      this.clickedEdit(this.data[indexData]);
+      this.clickedSave(this.data[indexData]);
+    }
     this.data = [...this.data];
   }
 

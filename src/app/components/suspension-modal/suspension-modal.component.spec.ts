@@ -333,6 +333,8 @@ describe('SuspensionModalComponent', () => {
     component.modalBulkUploadActions = jasmine.createSpyObj('DialogComponent', ['show']);
     component.data = dataSuspension.slice();
     component.modalBulkUploadActions.showModal = () => {};
+    component.clickedEdit = () => {};
+    component.clickedSave = () => {};
     component.receivedFileLoad({dataId: dataSuspension[0].id, file: {name: ''}, deleteFile: 'Archivo.pdf'})
     expect(component.deleteFiles[0]).toEqual('Archivo.pdf');
   });
