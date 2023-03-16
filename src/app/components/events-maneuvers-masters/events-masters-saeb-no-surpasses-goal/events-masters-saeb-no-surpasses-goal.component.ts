@@ -69,11 +69,6 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   closeModalMasterEventSAEB() {
     this.modalMastersEventSAEB.hide();
   }
-  dataBound(args: any){
-
-  }
-  rowSelectOrDeselect(args: any) {
-  }
   clearSearchMasterEventSAEB(){
     this.dateStartFilter = moment(moment(new Date()).subtract(1, 'day')).format('MM/DD/YYYY 23:59');
   }

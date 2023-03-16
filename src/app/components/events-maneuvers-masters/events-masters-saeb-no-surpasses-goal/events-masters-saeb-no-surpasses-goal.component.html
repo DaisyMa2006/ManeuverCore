@@ -64,7 +64,7 @@
                             [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
                             [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='elementsNoSurpassesGoal'
                             [toolbar]="toolbarOptions" [height]='height.gridHeight'
-                            (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
+                        >
                             <e-columns>
                                 <e-column type='checkbox' width='40'></e-column>
                                 <e-column field='elementID' headerText='ElementId' [visible]="false" isPrimaryKey='true'></e-column>
