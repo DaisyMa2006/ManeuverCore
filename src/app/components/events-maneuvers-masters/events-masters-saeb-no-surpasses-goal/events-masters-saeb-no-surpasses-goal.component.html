@@ -64,18 +64,18 @@
                             [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
                             [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='elementsNoSurpassesGoal'
                             [toolbar]="toolbarOptions" [height]='height.gridHeight'
-                            (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
+                        >
                             <e-columns>
                                 <e-column type='checkbox' width='40'></e-column>
                                 <e-column field='elementID' headerText='ElementId' [visible]="false" isPrimaryKey='true'></e-column>
                                 
                                 <e-column field='element' headerText='Elemento' width='330' [filter]='filter' textAlign="left">
                                 </e-column>
-                                <e-column field='curtoftheTime' headerText='Fecha evento' width='200' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                                <e-column field='curtoftheTime' headerText='Fecha evento' width='150' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
                                 </e-column>
-                                <e-column field='hc_np' headerText='HC_NP' [filter]='filter' width='80'>
+                                <e-column field='hc_np' headerText='HC_NP' [filter]='filter' width='120'>
                                 </e-column>
-                                <e-column field='dateGoalSAEB' headerText='Fecha supera meta' width='200' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                                <e-column field='dateGoalSAEB' headerText='Fecha supera meta' width='150' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
                                 </e-column>
                             </e-columns>
                         </ejs-grid>
