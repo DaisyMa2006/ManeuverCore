@@ -103,7 +103,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
     const dataFilter = {
       StartDate : moment(this.dateStartFilter).format('YYYY-MM-DD 00:00'),
       EndDate : moment(this.dateStartFilter).format('YYYY-MM-DD 23:59'),
-      ElementsId : this.grid.getSelectedRecords().map(x=>x['elementID'])
+      ElementsSAEB : this.grid.getSelectedRecords()
     }
     this.eventsMastersService.generateAutomaticMasterEvent(dataFilter).subscribe((data) => {
       this.loadingScreenService.stopLoading();
@@ -131,7 +131,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   setGridConf() {
     this.filter = { type: 'Excel' };
     this.selectionSettings = { persistSelection: true, type: 'Multiple', checkboxOnly: true };
-    this.pageSettings = { pageSizes: true, pageSize: 20 };
+    this.pageSettings = { pageSizes: true, pageSize: 10 };
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filterSettings = { type: 'Menu' };
     this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
