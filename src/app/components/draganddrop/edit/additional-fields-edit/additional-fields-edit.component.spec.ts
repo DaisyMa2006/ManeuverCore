@@ -5,7 +5,7 @@ import  {removeAccentPipe} from '../../../../pipe/consignments.pipe'
 import  {ReplaceCharacteresPipe} from '../../../../pipe/consignments.pipe'
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
 import { AdditionalFieldsEditComponent } from './additional-fields-edit.component';
-import { RouterTestingModule, SpyNgModuleFactoryLoader } from '@angular/router/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 import { HttpModule } from '@angular/http';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { DbService } from 'src/app/db/indexeddb.service';
@@ -140,7 +140,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = actionSubirPotenciaActivaMock[0];
     component.typePanel = "maneuvers";
     let description = "Subir reactivos" 
-    let res =  component.getDefaultValue(description);
+    let res =  component.getDefaultValue(description,null);
     expect(res).toEqual("4a1d5808-dec2-42c1-bfd8-a2979156d9bf");
     fixture.destroy();
   });
@@ -149,8 +149,17 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = actionSubirPotenciaActivaMock[0];
     component.typePanel = "event";
     let description = "Subir reactivos" 
-    let res =  component.getDefaultValue(description);
+    let res =  component.getDefaultValue(description,null);
     expect(res).toEqual("50dc77df-6f0e-444f-a223-fef8f3de3614");
+    fixture.destroy();
+  });
+
+  it('should set cause detail', () => {
+    component.action = actionSubirPotenciaActivaMock[0];
+    component.action.actionTypeId = '2fa2bee7-1338-48c4-a170-3ce876abc9c7';
+    component.typePanel = "event";
+    let res =  component.getDefaultValue('Indisponible',"Causa detallada");
+    expect(res).toEqual("c24455a0-c863-4cd8-a495-b53d3708f909");
     fixture.destroy();
   });
 
@@ -159,7 +168,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = actionSubirPotenciaActivaMock[0];
     component.typePanel = "another panel";
     let description = "another action" 
-    let res =  component.getDefaultValue(description);
+    let res =  component.getDefaultValue(description,null);
     expect(res).toBeNull();
     fixture.destroy();
   });

@@ -20,7 +20,7 @@
                                 <div>
                                     <datetime #startDate [date]="data.startDate" (valueChange)="changeStartDate($event)"></datetime>
                                 </div>
-                                <div id="startDateEdit" class="pt-2 ml-1">
+                                <div id="startDateEdit" class="pt-2 ml-1" *ngIf="data.isEditingStartDate ||!data.modeEdition">
                                     <em  class="sio-icon ico-enviado pointer" style="font-size: 14px;" (click)="startDateEditChecked(data, true)"></em>
                                 </div>
                             </div>
@@ -37,7 +37,7 @@
                                 <div>
                                     <datetime #endDate [date]="data.endDate" (valueChange)="changeEndDate($event, data)" (focus)="changeEndDate($event, data)"></datetime>
                                 </div>
-                                <div id="endDateEdit" class="pt-2 ml-1">
+                                <div id="endDateEdit" class="pt-2 ml-1" *ngIf="!data.modeEdition">
                                     <em  class="sio-icon ico-enviado pointer pt-2 ml-1" style="font-size: 14px;" (click)="endDateEditChecked(data, true)"></em>
                                 </div>
                             </div>

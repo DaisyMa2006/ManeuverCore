@@ -284,7 +284,7 @@ export const environment = {
     },
     {
       description: 'Indisponible',
-      defaultValue: null,
+      defaultValue: 'c24455a0-c863-4cd8-a495-b53d3708f909',
       defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
       defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
       defaultValueTypical: null
@@ -305,7 +305,7 @@ export const environment = {
     },
     {
       description: 'Cambio de disponibilidad',
-      defaultValue: null,
+      defaultValue: 'c24455a0-c863-4cd8-a495-b53d3708f909',
       defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
       defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
       defaultValueTypical: null

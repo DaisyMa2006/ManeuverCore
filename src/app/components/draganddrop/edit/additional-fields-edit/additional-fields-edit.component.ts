@@ -274,7 +274,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     let defaultValueText = '';
     this.text.forEach(itemText => {
       if (itemText.description != environment.type_values.cneZone.description) {
-        defaultValueText = this.getDefaultValue(itemText.description);
+        defaultValueText = this.getDefaultValue(itemText.description,null);
         this.textFields.push([itemText, defaultValueText]);
         this.setValueText(defaultValueText, itemText.label);
       } else if (!isNullOrUndefined(this.action.elementId) && this.action.elementId !== '') {
@@ -533,7 +533,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.initilizingVariables();
     let Fields = []
     this.action = this.additionalFieldsUtils.removeEspInAction(this.action);
-    this.action['causeOrigin'] = null
+    this.action['causeOrigin'] = null;
     if (this.typePanel != "typicalsFlows") {
       this.loadConsignmentAsociated(this.consignmentListForCombo);
     }
@@ -623,10 +623,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
       this.listFilterByTypeValues(consignmentList, action);
 
-      this.list.filter(item => item.domainTypeId != null).forEach(itemList => {
-          defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description);
-          promises.push(
+      this.list.filter(item => item.domainTypeId != null).forEach(itemList => { 
+        promises.push(
             this.typeValuesService.getbytype(itemList.domainType.name).then((fields) => {
+                defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description,itemList.label);  
                 this.setListValuesRf(fields,itemList,action,defaultValueList)
               })
               .catch((error) => {
@@ -677,7 +677,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   loadAndSetNumberFields() {
     let defaultValueNewAvailability = 0;
     this.number.forEach(itemNumber => {
-      defaultValueNewAvailability = this.getDefaultValue(itemNumber.description);
+      defaultValueNewAvailability = this.getDefaultValue(itemNumber.description,null);
       if(itemNumber.label == "Disponibilidad [%]" || itemNumber.label == "Disponibilidad [MW]"){
         this.getAvailabilityByActionType();
         defaultValueNewAvailability = this.availabalityValue;
@@ -998,21 +998,31 @@ export class AdditionalFieldsEditComponent implements OnInit {
     }
   }
 
-  getDefaultValue(description) {
+  getDefaultValue(description,itemList) {
     let res = null;
     res = environment.type_values.aditional_Fields_DefaultValue.filter(item => item.description == description)[0];
-    if (isNullOrUndefined(res)) { return null; }
-    if (!isNullOrUndefined(res.defaultValue)) { return res.defaultValue; }
-    return this.getReturnDefaultValue();
+    if (this.utilities.isNullOrUndefined(res)) { return null; }
+    switch (itemList) {
+      case "Causa":
+        return this.getReturnDefaultValue();
+      case "Causa detallada":
+        if(this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id){
+          this.action['causeOrigin'] = "Causa forzado";
+          return res.defaultValue;
+        }
+        return null;
+      default:
+        if (!this.utilities.isNullOrUndefined(res.defaultValue)) { return res.defaultValue; }
+        return this.getReturnDefaultValue();
+    }
   }
 
   getReturnDefaultValue() {
     if (this.typePanel == "event") {
-      return environment.type_values.default_Value_Panel.defaultValueEvent;
+      return this.action.actionType.typeId == environment.ms ? environment.cndInstruction : environment.type_values.default_Value_Panel.defaultValueEvent;
     }
     return this.typePanel == "maneuvers" ? environment.type_values.default_Value_Panel.defaultValueManeuver : environment.type_values.default_Value_Panel.defaultValueTypical;
   }
-
 
   loadAdditionalFieldByCause(cause, clearAction) {
     if (clearAction) {
@@ -1418,7 +1428,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.disabledAvailabilityField = true;
         break;
       case environment.cambioDisponibilidad:
-        this.availabalityValue = 1;
+        this.availabalityValue = this.panel == 'maneuvers' ? 1 : 50;
         this.numberFieldProperties.max = 99;
         this.numberFieldProperties.min = 1;
         break;
