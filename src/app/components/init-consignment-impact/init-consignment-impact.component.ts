@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { environment } from '@environments/environment';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
@@ -159,8 +159,8 @@ export class InitConsignmentImpactComponent implements OnInit {
     if(this.dataConsignmentsFiltered.length > 0){
       this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},this.dateService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
         let consignmentMessage = this.dataConsignmentsFiltered.length > 1 ? ' consignaciones' : ' consignación';
-        let initMessage = this.dataConsignmentsFiltered.length > 1 ? ' iniciaron ' : ' inicio ';
-        let getstMessage = this.dataConsignmentsFiltered.length > 1 ? ' gestionaron ' : ' gestiono ';
+        let initMessage = this.dataConsignmentsFiltered.length > 1 ? ' iniciaron ' : ' inició ';
+        let getstMessage = this.dataConsignmentsFiltered.length > 1 ? ' gestionaron ' : ' gestionó ';
         message = this.manageTask ? "Se" + initMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " con impacto." : "Se" + getstMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " sin impacto."
         this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
         this.loadingScreenService.stopLoading();

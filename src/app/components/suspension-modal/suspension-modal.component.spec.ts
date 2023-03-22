@@ -154,6 +154,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('changeStartDate', () => {
+    component.$startDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
     component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
     component.changeStartDate(moment('2013-02-12 09:30').toDate());
@@ -161,6 +162,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('changeStartDate for dates Error', () => {
+    component.$startDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
     component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
     component.changeStartDate(moment('2013-08-12 09:30').toDate());

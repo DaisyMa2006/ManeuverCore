@@ -1,3 +1,4 @@
+import { EventsMastersSAEBNoSurpassesGoalComponent } from './../events-masters-saeb-no-surpasses-goal/events-masters-saeb-no-surpasses-goal.component';
 import { Component, Input, OnInit, ViewChild, ChangeDetectorRef, AfterContentChecked } from '@angular/core';
 import { MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { GridComponent, PageSettingsModel, SearchSettingsModel, ToolbarItems } from '@syncfusion/ej2-angular-grids';
@@ -92,6 +93,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   filtersEventsMasters: FiltersEventsMasters = new FiltersEventsMasters();
 
   @ViewChild(EventsMastersValidityComponent, { static: false }) public eventMastersValidity: EventsMastersValidityComponent;
+  @ViewChild(EventsMastersSAEBNoSurpassesGoalComponent, { static: false }) public eventMastersSAEBNoSurpasses: EventsMastersSAEBNoSurpassesGoalComponent;
   dateMasterEvent: any;
   consecutiveMasterEvent: any;
   constructor(private actionService: ActionService,
@@ -169,6 +171,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     ];
     if(["SIO_OP_Administrador_XM","SIO_OP_Analista_XM"].some(a => a === this.user.rolSelected)){
       toolbar.push({ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' },
+      { text: 'Evento SAEB', tooltipText: 'Evento SAEB', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnSAEBEvent', align: 'Right' },
       { text: 'Vigencias', tooltipText: 'Vigencias', prefixIcon: 'sio-icon ico-pendientes-01', id: 'btnValidity', align: 'Right' },
       { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' })
     }
@@ -181,7 +184,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     this.pageSettings = { pageSizes: true, pageSize: 20 };
     this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
     this.filterSettings = { type: 'Menu' };
-    let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnValidity', 'btnLoadEns', 'btnExcelExport'];
+    let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnSAEBEvent', 'btnValidity', 'btnLoadEns', 'btnExcelExport'];
     this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
     this.toolbarOptions = this.setToolbarGrid(buttons);
   }
@@ -374,6 +377,10 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         }
         this.openbulkUploadEnsModal();
         break;
+      case 'btnSAEBEvent':
+        this.eventMastersSAEBNoSurpasses.showModalMasterEventSAEB();
+        console.log("Funciona boton")
+        break;
     }
   }
 
@@ -394,11 +401,11 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
 
   validateButtonsGrid() {
     if(this.grid.getSelectedRecords().length > 0){
-      let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate','btnValidity', 'btnLoadEns', 'btnExcelExport']
+      let buttons = ['btnNewEventsMasters', 'btnEditEventsMasters', 'btnDeleteEventsMasters', 'btnValidateSelected', 'btnGenerate', 'btnSAEBEvent','btnValidity', 'btnLoadEns', 'btnExcelExport']
       this.toolbarOptions = this.setToolbarGrid(buttons);
       setTimeout(() => { this.enableOrDisableButtons(); }, 40);
     }else{
-      let buttons = ['btnNewEventsMasters', 'btnGenerate','btnValidity', 'btnLoadEns', 'btnExcelExport']
+      let buttons = ['btnNewEventsMasters', 'btnGenerate', 'btnSAEBEvent', 'btnValidity', 'btnLoadEns', 'btnExcelExport']
       this.toolbarOptions = this.setToolbarGrid(buttons);
       setTimeout(() => { this.enableOrDisableButtons(); }, 40);
     }
