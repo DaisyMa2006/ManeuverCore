@@ -18,6 +18,7 @@ import { SioUploadService } from '@components/sio-upload-files/sio-upload.servic
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 @Component({
   selector: 'suspension-modal',
@@ -296,8 +297,10 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   changeStartDate(event){
-    if(!isNullOrUndefined(event))
+    if(!this.utilities.isNullOrUndefined(event)){
       this.startDate = this.validateDates(this.endDate, event, 'start');
+      this.$startDate.date = this.startDate;
+    }
     else
       this.errorStartDate = true;
   }
@@ -310,8 +313,11 @@ export class SuspensionModalComponent implements OnInit {
 
   startDateEditChecked(data: SuspensionsModel ,check){
     this.checkCloseModal = check;
-    if(this.utilities.isNullOrUndefined(this.startDate))
-      this.$startDate.date = moment().toDate();
+    if(this.utilities.isNullOrUndefined(this.startDate)){
+      this.startDate = moment().toDate();
+      this.$startDate.date = this.startDate;
+    }
+    data.startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
     data.isEditingEndDate = true;
     data.isEditingStartDate = false;
     data.modeEdition = true;
@@ -410,8 +416,10 @@ export class SuspensionModalComponent implements OnInit {
         this.loadingScreenService.stopLoading();
       });
     }
-    else
+    else{
+      this.closeModal();
       this.loadingScreenService.stopLoading();
+    }
   }
   
   removeFiles(){
