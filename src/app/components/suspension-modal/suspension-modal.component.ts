@@ -18,7 +18,6 @@ import { SioUploadService } from '@components/sio-upload-files/sio-upload.servic
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 @Component({
   selector: 'suspension-modal',

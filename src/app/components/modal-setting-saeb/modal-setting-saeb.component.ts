@@ -34,8 +34,8 @@ export class ModalSettingSAEBComponent{
   public selectedElementName: string = "";
   public mode: string = "Add";
   public isEditingDate: boolean = false; 
-  public encapsulatedCheck?: boolean = false;;
-  public compensationCheck?: boolean = false;; 
+  public encapsulatedCheck?: boolean = false;
+  public compensationCheck?: boolean = false;
   public compensationDate: Date = null;
   public compensationDatHasValue: boolean = false;
   public someValueHasChanged: boolean = false;   
@@ -119,7 +119,7 @@ export class ModalSettingSAEBComponent{
   cleanFormData(){
     this.isEditingDate = false; 
     this.encapsulatedCheck = false;
-    this.compensationCheck = false;; 
+    this.compensationCheck = false; 
     this.compensationDate = null;
     this.compensationDateSelector.setValue(null);
     this.compensationDatHasValue = false;
