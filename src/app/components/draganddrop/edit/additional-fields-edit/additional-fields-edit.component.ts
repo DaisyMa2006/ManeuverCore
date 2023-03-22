@@ -1019,7 +1019,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   getReturnDefaultValue() {
     if (this.typePanel == "event") {
-      return this.action.actionType.typeId == environment.ms ? environment.cndInstruction : environment.type_values.default_Value_Panel.defaultValueEvent;
+      return (this.action.actionType.typeId == environment.ms || this.action.actionTypeId == environment.type_values.actionsTemporary[8].id) ? environment.cndInstruction : environment.type_values.default_Value_Panel.defaultValueEvent;
     }
     return this.typePanel == "maneuvers" ? environment.type_values.default_Value_Panel.defaultValueManeuver : environment.type_values.default_Value_Panel.defaultValueTypical;
   }

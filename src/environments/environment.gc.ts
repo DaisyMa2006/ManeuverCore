@@ -347,8 +347,32 @@ export const environment = {
       defaultValueTypical: null
     },
     {
+      description: 'Preparar Campo',
+      defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
+    {
+      description: 'Levantar Tierra',
+      defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
+    {
+      description: 'Levantar Medidas de Seguridad',
+      defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
+    {
       description: 'Tomar Medidas de Seguridad',
       defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
     },
     {
       description: 'Subir reactivos',
@@ -399,6 +423,9 @@ export const environment = {
     {
       description: 'Despejar Campo',
       defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
     },
     {
       description: 'Aterrizar Equipo',
