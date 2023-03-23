@@ -15,11 +15,13 @@
                         <div class="col-md-4">
                             <div class="py-4">        
                                 <label>Compensa &nbsp;</label>     
-                                <ejs-checkbox cssClass="float-right" #subsystemCheckbox (change)='onChangeCompensation($event)'[checked]="compensationCheck"></ejs-checkbox>                            
+                                <ejs-checkbox cssClass="float-right" #subsystemCheckbox (change)='onChangeCompensation($event)'[checked]="compensationCheck" [disabled] ="mode == 'View'">                                    
+                                </ejs-checkbox>                            
                             </div>
                             <div>     
                                 <label>Encapsulada &nbsp;</label>       
-                                <ejs-checkbox cssClass="float-right" #subsystemCheckbox (change)='onChangeEncapsulated($event)'[checked]="encapsulatedCheck"></ejs-checkbox>                           
+                                <ejs-checkbox cssClass="float-right" #subsystemCheckbox (change)='onChangeEncapsulated($event)'[checked]="encapsulatedCheck" [disabled] ="mode == 'View'">                                    
+                                </ejs-checkbox>                           
                             </div>
                         </div>
                         <div class="col-md-6">

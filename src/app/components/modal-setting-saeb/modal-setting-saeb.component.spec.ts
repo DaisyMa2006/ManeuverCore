@@ -126,12 +126,24 @@ describe('ModalSettingSAEBComponent', () => {
   });
 
   it('should test onChangeEncapsulated Event', () => {  
+    const setting = new SettingSAEB();
+    setting.id = "setting id";
+    setting.compensation = true;
+    setting.encapsulated = true;
+    setting.dateCompensation = new Date();
+    component.elementSettingSaeb = setting; 
     component.encapsulatedCheck = false;
     component.onChangeEncapsulated(true);
     expect(component.encapsulatedCheck).toBeTrue();
   });
 
   it('should test onChangeCompensation Event', () => {  
+    const setting = new SettingSAEB();
+    setting.id = "setting id";
+    setting.compensation = true;
+    setting.encapsulated = true;
+    setting.dateCompensation = new Date();
+    component.elementSettingSaeb = setting; 
     component.compensationCheck  = false;
     component.onChangeCompensation(true);
     expect(component.compensationCheck).toBeTrue();

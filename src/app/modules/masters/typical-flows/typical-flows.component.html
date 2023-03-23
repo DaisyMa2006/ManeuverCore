@@ -137,21 +137,21 @@
                             </e-columns>
                         </ejs-grid> 
                         <div class="row margin-left-div" *ngIf="selectedElementIsABattery && validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN">
-                            <div class="row col-6">
+                            <div class="row col-8">
                                 <span class="config-tittle">
                                     Configuración general
                                 </span>                                
                             </div>
-                            <div class="col-6">
+                            <div class="col-4">
                                 <div class="align-self-end">
                                     <span *ngIf="elementSettingSaeb == null" class="pointer" (click)="showModalSettingSAEB()">
-                                        <em class="sio-icon color-purple ico-agregar"> &nbsp;</em>
+                                        <em class="sio-icon color-purple ico-agregar ico-saeb"> &nbsp;</em>
                                     </span>
                                     <span *ngIf="elementSettingSaeb != null" class="pointer" (click)="showModalSettingSAEBInEditMode()">
-                                        <em class="sio-icon color-purple ico-editar"> &nbsp;</em>
+                                        <em class="sio-icon color-purple ico-editar ico-saeb"> &nbsp;</em>
                                     </span>
                                     <span *ngIf="elementSettingSaeb != null" class="pointer" (click)="showModalSettingSAEBInViewMode()">
-                                        <em class="sio-icon color-purple ico-buscar"> &nbsp;</em>
+                                        <em class="sio-icon color-purple ico-buscar ico-saeb"> &nbsp;</em>
                                     </span>
                                 </div>
                             </div>                            
