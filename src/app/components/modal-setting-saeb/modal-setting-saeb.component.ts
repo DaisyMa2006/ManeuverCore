@@ -113,6 +113,7 @@ export class ModalSettingSAEBComponent{
     objectToReturn.elementName = this.selectedElement.name;
     objectToReturn.encapsulated = this.encapsulatedCheck;
     objectToReturn.userName = this.userNAme;
+    objectToReturn.maneuverTime = 10;
     return objectToReturn;
   }
 
@@ -139,12 +140,12 @@ export class ModalSettingSAEBComponent{
 
   onChangeEncapsulated(event){
     this.encapsulatedCheck = !this.encapsulatedCheck;
-    this.someValueHasChanged = true;
+    this.someValueHasChanged = this.encapsulatedCheck != this.elementSettingSaeb.encapsulated;
   }
 
   onChangeCompensation(event){
     this.compensationCheck = !this.compensationCheck;
-    this.someValueHasChanged = true;
+    this.someValueHasChanged = this.compensationCheck != this.elementSettingSaeb.compensation;
   }
 
   onChangeCompensationDate(event){
