@@ -64,10 +64,10 @@ export class CreateEventModalComponent implements OnInit {
   elementsAsociated = []
   typesList: Array<any> = [];
   detailedCausesByCategory: Array<any> = []
-  dataAnalysis: string = ''
-  dataCANO: Array<any> = ['']
-  event: EventsModel = new EventsModel()
-  eventStatusDescription: TypeValueModel = new TypeValueModel()
+  dataAnalysis: string = '';
+  dataCANO: Array<any> = [''];
+  event: EventsModel = new EventsModel();
+  eventStatusDescription: TypeValueModel = new TypeValueModel();
   utils = new utils();
   utilities = new Utilities();
   date = this.utils.convertDate(new Date());
@@ -178,12 +178,12 @@ export class CreateEventModalComponent implements OnInit {
       let rol = this.rolesList.filter(o => o == "SIO_Administrador_XM" || o == "SIO_Analista_XM");
       if (rol.length > 0) {
         if(idStatus == environment.creado){
-          this.stateCombo.enabled = false;
-        }else{
           this.stateCombo.enabled = true;
+        }else{
+          this.stateCombo.enabled = this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION;
         }
       } else {
-        this.stateCombo.enabled = true;        
+        this.stateCombo.enabled = this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION;
       }
       // 
     }
@@ -257,7 +257,7 @@ export class CreateEventModalComponent implements OnInit {
       this.event.eventTypeId = event.itemData.id;
       const type = environment.typesEvent.find(item => item.id == event.itemData.id);
       if(this.event.eventType == undefined) this.event.eventType = new TypeValuesModel(); 
-      this.event.eventType.description = type.description; 
+      this.event.eventType.description = type.description;
       this.event.eventType.value = type.value;
       this.event.eventType.id = type.id;  
     }
@@ -265,16 +265,21 @@ export class CreateEventModalComponent implements OnInit {
   }
 
   onChangestatus(event) {
-    if (!event.isInteracted) { return }
-    if (event.itemData != null) { 
+    if (!event.isInteracted) {
+      return;
+    }
+    if (event.itemData != null) {
       this.event.statusTypeId = event.itemData.id;
       let state = environment.typesEventManeuvers.find(item => item.id == event.itemData.id);
-      if(this.event.statusType == undefined) this.event.statusType = new TypeValuesModel(); 
-      this.event.statusType.description = state.description; 
+      if (this.event.statusType == undefined) {
+        this.event.statusType = new TypeValuesModel();
+      }
+      this.event.statusType.description = state.description;
       this.event.statusType.value = state.value;
-      this.event.statusType.id = state.id;  
+      this.event.statusType.id = state.id;
+    } else {
+      this.event.statusTypeId = null
     }
-    else { this.event.statusTypeId = null }
   }
 
 
