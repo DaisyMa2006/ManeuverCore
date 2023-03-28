@@ -431,7 +431,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
   // Grid de afectaciones
   addChildGrid() {
-    console.info(this.detail);
     this.childGrid = {
       dataSource: this.detail,
       queryString: 'id',
@@ -1720,7 +1719,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         }
 
         event.childGrid.dataSource = [...this.detail];
-        console.info(event.childGrid.dataSource);
       } catch (error) {
         this.sioAlert.userMessages('error', `Error cargando la afectación para el elemento ${affectation.elementId}`);
       }
