@@ -71,6 +71,8 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   }
   clearSearchMasterEventSAEB(){
     this.dateStartFilter = moment(moment(new Date()).subtract(1, 'day')).format('MM/DD/YYYY 23:59');
+    this.dateFilter.setValue(new Date(this.dateStartFilter));
+    this.elementsNoSurpassesGoal = [];
   }
   searchMasterEventSAEB(){
     this.elementsNoSurpassesGoal = [];
