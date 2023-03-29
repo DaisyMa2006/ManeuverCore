@@ -1821,6 +1821,7 @@ describe('ManeuversComponent', () => {
 
   it('showModalRecele', () => {
     component.$receleModal = jasmine.createSpyObj(ModalFilesReceleComponent, ['showModal']);
+    component.date = moment().format("DD/MM/YYYY");
     component.showModalRecele();
     expect(component.$receleModal.showModal).toHaveBeenCalled();
   }); 

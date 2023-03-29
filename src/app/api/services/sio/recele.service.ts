@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
+import { Guid } from 'guid-typescript';
 import { Observable } from 'rxjs';
-import { ManiobrasModel } from 'src/app/model/maniobras.model';
 
 @Injectable({
   providedIn: 'root'
@@ -28,7 +28,7 @@ export class ReceleService {
   }
 
   uploadRecele(file: any, date): Observable<any> {
-    return this.http.post(`RECELE/SetImpact/${date}`, file);
+    return this.httpClient.post(`RECELE/SetImpact/${date}`, file);
   }
 
   createPiFormulas(): Promise<any> {
@@ -39,14 +39,16 @@ export class ReceleService {
       .catch(this.handleError);
   }
 
-  private extractData(res: Response) {
-    if (res.text() === 'true') {
-      return {};
-    }
+  getListReportsByDate(year: number, week: number): Observable<any> {
+    return this.httpClient.get(`RECELE/GetListReportsByDate/${year}/${week}`);
+  }
 
-    const body = res.json()
-      .map((model: ManiobrasModel) => new ManiobrasModel().deserialize(model));
-    return body || {};
+  getListReportsById(id: Guid): Observable<any> {
+    return this.httpClient.get(`RECELE/GetListReportsById/${id}`);
+  }
+
+  loadReportsById(id: Guid, dayOfWeek: string, date): Observable<any> {
+    return this.httpClient.get(`RECELE/LoadReportsById/${id}/${dayOfWeek}/${date}`);
   }
 
   private extractArrayData(res: Response) {

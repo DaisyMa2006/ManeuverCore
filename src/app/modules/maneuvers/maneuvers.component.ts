@@ -2391,6 +2391,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   showModalRecele(){
-    this.$receleModal.showModal();
+    this.$receleModal.showModal(this.date);
   }
 }
