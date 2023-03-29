@@ -170,12 +170,14 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       { text: 'Validar seleccionados', tooltipText: 'Validar seleccionados', prefixIcon: 'sio-icon ico-enviado', id: 'btnValidateSelected', align: 'Left' },
     ];
     if(["SIO_OP_Administrador_XM","SIO_OP_Analista_XM"].some(a => a === this.user.rolSelected)){
-      toolbar.push({ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' },
-      { text: 'Evento SAEB', tooltipText: 'Evento SAEB', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnSAEBEvent', align: 'Right' },
-      { text: 'Vigencias', tooltipText: 'Vigencias', prefixIcon: 'sio-icon ico-pendientes-01', id: 'btnValidity', align: 'Right' },
-      { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' })
+      toolbar.push({ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' });
+      if(["SIO_OP_Administrador_XM"].some(a => a === this.user.rolSelected)){
+        toolbar.push({ text: 'Evento SAEB', tooltipText: 'Evento SAEB', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnSAEBEvent', align: 'Right' });
+      }
+      toolbar.push({ text: 'Vigencias', tooltipText: 'Vigencias', prefixIcon: 'sio-icon ico-pendientes-01', id: 'btnValidity', align: 'Right' },
+      { text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' });
     }
-    return toolbar.filter(item => arg.some(a => a === item['id']))
+    return toolbar.filter(item => arg.some(a => a === item['id']));
   }
 
   setGridConf() {
