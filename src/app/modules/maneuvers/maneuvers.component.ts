@@ -87,6 +87,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   @ViewChild('childtemplateFlag', { static: true }) public childtemplateFlag: any;
   @ViewChild('childtemplateFlagEnd', { static: true }) public childtemplateFlagEnd: any;
   @ViewChild('childtemplateTypeElement', { static: true }) public childtemplateTypeElement: any;
+  @ViewChild('childtemplateElement', { static: true }) public childtemplateElement: any;
   @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild(ManeuversComponent, { static: true } as any) maneu: ElementRef;
   @ViewChild('multiselect') public multiselect: MultiSelectComponent;
@@ -284,11 +285,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.childtemplateFlag.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
     this.childtemplateFlagEnd.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
     this.childtemplateTypeElement.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
+    this.childtemplateElement.elementRef.nativeElement._viewContainerRef = this.viewContainerRef;
     this.childtemplateStartDate.elementRef.nativeElement.propName = 'template';
     this.childtemplateEndDate.elementRef.nativeElement.propName = 'template';
     this.childtemplateFlag.elementRef.nativeElement.propName = 'template';
     this.childtemplateFlagEnd.elementRef.nativeElement.propName = 'template';
     this.childtemplateTypeElement.elementRef.nativeElement.propName = 'template';
+    this.childtemplateElement.elementRef.nativeElement.propName = 'template';
 
     // Tiempo real para obtener la fecha real de la actualización
     this.signalRService.broadCastListener('PanelExecutionDate_' + this.dateRealTime, this.dateModeListener, this);
@@ -437,7 +440,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       columns: [
         { field: 'shorName', headerText: 'Agente', width: 80 },
         { field: 'urlTypeElement', headerText: 'Tipo elemento', width: 80, textAlign: 'Center', template: this.childtemplateTypeElement },
-        { field: 'name', headerText: 'Elemento', width: 140 },
+        { field: 'name', headerText: 'Elemento', width: 140 , textAlign: 'Center', template: this.childtemplateElement},
         { field: 'substation', headerText: 'Subárea', width: 100 },
         { field: 'flagStartColor', headerText: '', width: 40, textAlign: 'Right', template: this.childtemplateFlag },
         { field: 'scheduledStartDate', headerText: 'Fecha Inicio', textAlign: 'Left', width: 90, template: this.childtemplateStartDate },
@@ -1706,6 +1709,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         affe.causeRealEndDateChangeId = event.data.causeRealEndDateChangeId;
         affe.additionalInformation = affectation.affectationType.description;
         affe.additionalDetail = affectation.aditionalInfo;
+        affe.ifparent = affectation.element.name === event.data.element.name;
         affe.type = affectation.element.typeId;
         affe.consignmentImpact = lockValidateImpact;
         if (!this.utilities.isNullOrUndefined(affectation.element.subareaName)) {
@@ -1713,6 +1717,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         } else {
           affe.substation = 'SubArea No Definida';
         }
+
         event.childGrid.dataSource = [...this.detail];
       } catch (error) {
         this.sioAlert.userMessages('error', `Error cargando la afectación para el elemento ${affectation.elementId}`);
