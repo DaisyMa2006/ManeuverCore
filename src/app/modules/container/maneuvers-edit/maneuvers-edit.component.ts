@@ -82,7 +82,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   user = {
     name: '',
     company: '',
-    rol: ''
+    rol: '',
+    selectedCompany: ''
   };
   createUtils: any;
   createTypicalFlowsUtil: any;
@@ -382,6 +383,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     const user = this.auth.user() as any;
     this.user.name = user.name;
     this.user.company = user.companies.length > 0 ? user.companies[0].nombre : 'No registra';
+    this.user.selectedCompany = user.company.sigla;
   }
 
   ngAfterViewInit() {
@@ -1222,6 +1224,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     actions = actions.map(action => {
       if (action.isNew) {
         action.id = '00000000-0000-0000-0000-000000000000';
+        action.source = this.user.selectedCompany == 'XM' ? "CND" : "Agente"
       }
       action.system = this.utilities.isNullOrUndefined(action.system) ?
         this.allElements.find(itemElement => itemElement.id == action.elementId).system : action.system;
