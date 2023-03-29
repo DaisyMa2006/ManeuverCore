@@ -27,7 +27,7 @@
                             <div class="row m-0">
                                 <div class="col-md-3">
                                     <label class="title m-0">Fecha Inicial</label>
-                                    <datetime #dateRealStart [date]='startDateFilter' [min]="minStartDate" (valueChange)="valueChangeStartDate($event)"></datetime>
+                                    <datetime #dateRealStart [date]='startDateFilter' [min]="minStartDate" [max]="endDateFilter" (valueChange)="valueChangeStartDate($event)"></datetime>
                                     </div>
                                     <div class="col-md-3">
                                         <label class="title m-0">Fecha Final</label>
