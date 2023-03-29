@@ -74,6 +74,7 @@ describe('ModalFilesReceleComponent', () => {
   });
 
   it('loadReportsById with service', () => {
+    component.$receleModal = jasmine.createSpyObj('DialogComponent', ['show','hide']);
     spyOn(receleService,'loadReportsById').and.returnValue(of(true));
     component.$gridFiles = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
     component.$gridFiles.getSelectedRecords = () => [mockDataFilesRecele[0]];
@@ -89,6 +90,7 @@ describe('ModalFilesReceleComponent', () => {
   });
 
   it('loadReportsById with service error', () => {
+    component.$receleModal = jasmine.createSpyObj('DialogComponent', ['show','hide']);
     spyOn(receleService,'loadReportsById').and.returnValue(throwError({ status: 400 }));
     component.$gridFiles = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
     component.$gridFiles.getSelectedRecords = () => [mockDataFilesRecele[0]];

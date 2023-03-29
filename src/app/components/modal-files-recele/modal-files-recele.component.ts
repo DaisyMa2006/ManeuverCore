@@ -96,6 +96,7 @@ export class ModalFilesReceleComponent implements OnInit {
     this.loadingScreenService.startLoading();
     const idRecele:any = this.$gridFiles.getSelectedRecords();
     this.receleService.loadReportsById(Guid.parse(idRecele[0].id),this.objectDate.dayOfWeek,this.objectDate.formatServer).subscribe(() =>{
+      this.closeModal();
       this.loadingScreenService.stopLoading();
       let datemessage =moment(this.date).format('DD/MM/YYYY');
       const successalertModel = new SioAlertModel(
