@@ -101,6 +101,7 @@ export class ActionsModel extends Deserializable {
     notification?: NotificationModel;
     disableAvailabilityField?: boolean;
     dna?: number;
+    source?: string;
     //#endregion
 
     constructor() {

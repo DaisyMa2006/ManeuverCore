@@ -1,4 +1,5 @@
 import { environment } from '@environments/environment';
+import * as moment from 'moment';
 import { isNullOrUndefined } from 'util';
 import { SioNotification } from '../shared/interface/notification.interface';
 import Utils from './utils';
@@ -106,4 +107,11 @@ export default class convertString {
         }
         return arrayNumber;
     }
+
+    setDateWithFormat(date: string, formatValidate: string, formatConvert: string) {
+        let dateFormat = moment(date, formatValidate, true).isValid() ? 
+            moment(date, formatValidate).format(formatConvert) : date;
+        return dateFormat
+    }
+
 }

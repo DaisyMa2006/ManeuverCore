@@ -71,8 +71,11 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   }
   clearSearchMasterEventSAEB(){
     this.dateStartFilter = moment(moment(new Date()).subtract(1, 'day')).format('MM/DD/YYYY 23:59');
+    this.dateFilter.setValue(new Date(this.dateStartFilter));
+    this.elementsNoSurpassesGoal = [];
   }
   searchMasterEventSAEB(){
+    this.elementsNoSurpassesGoal = [];
     this.loadingScreenService.startLoading();
     const dataFilter = {
       cutOffDateTime : moment(this.dateStartFilter).format('YYYY-MM-DD 00:00'),
@@ -104,7 +107,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
       this.loadingScreenService.stopLoading();
       let dataAlert : any = {
         type : data['created'] ? 'success' : 'info',
-        message : data['created'] ? 'Eventos maestros creados con éxito.' : 'Todos los eventos Maestros se encuentran creados para la fecha.'
+        message : data['created'] ? 'Los eventos maestros de SAEB fueron creados exitosamente' : 'Todos los eventos Maestros de SAEB se encuentran creados para la fecha.'
       } 
       this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, false))
         .then(() => {

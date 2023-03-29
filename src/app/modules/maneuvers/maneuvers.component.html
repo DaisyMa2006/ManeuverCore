@@ -196,7 +196,13 @@
                                 </div>
                             </ng-template>
                         </e-column>
-                        <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'></e-column>
+                        <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'>
+                          <ng-template #template let-data>
+                            <div>
+                              <span class="font-bold">{{data.element.name}}</span>
+                            </div>
+                          </ng-template>
+                        </e-column>
                         <e-column field='element.companyShortName' headerText='Agente' width="80">
                             <ng-template #template let-data>
                                 <div>
@@ -585,7 +591,11 @@
         <span>ND</span>
     </div>
 </ng-template>
-
+<ng-template #childtemplateElement let-data>
+    <div [ngClass]="data.ifparent === true ? 'font-bold' : 'not-bold'">
+        <span >{{data.name}}</span>
+    </div>
+</ng-template>
 <!-- Modal de fecha inicial de consignaciones -->
 <ejs-dialog #startRealDateModal [width]='widthModalConsigment' [showCloseIcon]='true' [position]='position'
     [visible]='false' [isModal]='true'>
