@@ -12,7 +12,7 @@
         <div class="form-row">
           <div class="col-md-3">
             <label class="col-form-label col-form-label-sm ">Fecha / Hora *</label><br>
-            <datetime [enableEdit]="this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION"
+            <datetime [enabled]="this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION" [enableEdit]="this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION"
                       [date]='date' (valueChange)="onChangeDate($event)" #dateTime></datetime>
           </div>
           <div class="col-md-5">
