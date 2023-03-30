@@ -1,7 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { LoadingScreenService } from '@services/sio/loading-screen.service';
+import { ReceleService } from '@services/sio/recele.service';
+import { SioAlertModel } from '@shared/model/sio-alert.model';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { FilterSettingsModel, GridComponent, PageSettingsModel, SelectionService, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
-
+import sioAlertMessage from '@utils/template/sioAlertMessage';
+import { Guid } from 'guid-typescript';
+import * as moment from 'moment';
+import Utilities from 'src/app/utils/utilities';
 @Component({
   selector: 'modal-files-recele',
   templateUrl: './modal-files-recele.component.html',
@@ -25,13 +32,24 @@ export class ModalFilesReceleComponent implements OnInit {
   public filterSettings: FilterSettingsModel;
   public sortOptions: Object;
   public fileSelected: any;
-  constructor() { }
+  //Globals
+  sioAlert: any;
+  utilities = new Utilities();
+  objectDate: { year: number; week: number; dayOfWeek: string, formatServer: string };
+  date: any;
+  constructor(private receleService: ReceleService,
+              private readonly sioAlertService: SioAlertService,
+              private loadingScreenService: LoadingScreenService) {
+                this.sioAlert = new sioAlertMessage(sioAlertService); 
+              }
 
   ngOnInit(): void {
     this.configGridForDefault();
   }
 
-  showModal() {
+  showModal(date) {
+    this.getYearAndWeek(date);
+    this.loadFilesReceleData();
     this.$receleModal.show();
   }
 
@@ -39,20 +57,61 @@ export class ModalFilesReceleComponent implements OnInit {
     this.$receleModal.hide();
   }
 
+  getYearAndWeek(date){
+    this.date = date;
+    const DayWeek = new Array('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday','sunday');
+    const dateFilter = moment(date);
+    this.objectDate = {
+      year: dateFilter.year(),
+      week: dateFilter.week(),
+      dayOfWeek: DayWeek[dateFilter.weekday()],
+      formatServer: dateFilter.format('YYYY-MM-DD')
+    }
+  }
+
   configGridForDefault() {
-    this.sortOptions = { columns: [{ field: 'dateSave', direction: 'Descending' }] };
+    this.sortOptions = { columns: [{ field: 'publicationDate', direction: 'Descending' }] };
+    this.selectionOptions = {checkboxOnly: true, persistSelection: true};
     let pageItems = ['Todos', 5, 10, 12, 20, 50, 100]
     this.pageSettings = {pageSizes: pageItems, pageSize: 5 };
     this.filterSettings = { type: 'Excel' };
-    this.dataFilesRecele = [
-      {"id":1,"dateSave":"2022-08-15T08:00:00", "publicatonName": "RECELE 1"},
-      {"id":3,"dateSave":"2023-08-15T08:00:00", "publicatonName": "RECELE 3"},
-      {"id":7,"dateSave":"2021-08-15T08:00:00", "publicatonName": "RECELE 7"},
-      {"id":4,"dateSave":"2020-08-15T08:00:00", "publicatonName": "RECELE 4"},
-      {"id":2,"dateSave":"2019-08-15T08:00:00", "publicatonName": "RECELE 2"},
-      {"id":6,"dateSave":"2015-08-15T08:00:00", "publicatonName": "RECELE 6"},
-      {"id":5,"dateSave":"2013-08-15T08:00:00", "publicatonName": "RECELE 5"}
-    ]
+  }
+
+  loadFilesReceleData(){
+    this.loadingScreenService.startLoading();
+    this.receleService.getListReportsByDate(this.objectDate.year,this.objectDate.week).subscribe(resp =>{
+      this.dataFilesRecele = [...resp.map(file =>{
+        file.publicationDate = moment(file.publicationDate).format('DD/MM/YYYY HH:mm');
+        return file;
+      })];
+      this.loadingScreenService.stopLoading();
+    },
+    errorDataFiles =>{
+      this.loadingScreenService.stopLoading();
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorDataFiles));
+    })
+  }
+
+  loadReportsById(){
+    this.loadingScreenService.startLoading();
+    const idRecele:any = this.$gridFiles.getSelectedRecords();
+    this.receleService.loadReportsById(Guid.parse(idRecele[0].id),this.objectDate.dayOfWeek,this.objectDate.formatServer).subscribe(() =>{
+      this.closeModal();
+      this.loadingScreenService.stopLoading();
+      let datemessage =moment(this.date).format('DD/MM/YYYY');
+      const successalertModel = new SioAlertModel(
+        {
+          type: "success",
+          title: "",
+          text: 'El RECELE para el ' + datemessage + ' fue cargado de forma exitosa.'
+        }
+      );
+      this.sioAlertService.alert(successalertModel);
+    },
+    errorLoadFiles =>{
+      this.loadingScreenService.stopLoading();
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorLoadFiles));
+    })
   }
 
   rowSelecting() {
@@ -60,8 +119,13 @@ export class ModalFilesReceleComponent implements OnInit {
       this.$gridFiles.clearSelection();  
     }  
   }
+
   /* istanbul ignore next */
   headerCellInfo(args) { 
     args.node.getElementsByClassName("e-checkbox-wrapper")[0] && args.node.getElementsByClassName("e-checkbox-wrapper")[0].remove(); 
+  } 
+
+  dataBound () { 
+    this.$gridFiles.selectRow(0); 
   } 
 }
