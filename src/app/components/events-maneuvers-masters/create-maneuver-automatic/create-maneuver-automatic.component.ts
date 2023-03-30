@@ -370,6 +370,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       action.occurrenceTimeChecked = !this.utilities.isNullOrUndefined(action.occurrenceTime);
       action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(action.confirmationTime);
       action.statusTypeId = environment.type_values.statusApprovedAction;
+      action.source = this.user.company.sigla == 'XM' ? "CND" : "Agente"
       if(!this.utilities.isNullOrUndefined(action.confirmationTime)){
         action.statusTypeId = environment.type_values.statusEjecutadaAction;
       }else if(!this.utilities.isNullOrUndefined(action.instructionTime) || !this.utilities.isNullOrUndefined(action.occurrenceTime)){
