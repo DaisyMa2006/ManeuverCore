@@ -203,7 +203,8 @@ describe('CreateManeuverAutomaticComponent', () => {
     expect(component.actionsEvent.length).toEqual(1);
   });
 
-  it('should create flow automatic', () => {
+  it('should create flow automatic', () => {   
+    component.user = {company: { sigla: 'XM'}};
     component.actionsEvent = actionsMock.slice();
     component.actionsEvent[1].confirmationTime = null;
     component.flowSelected = null;
@@ -218,6 +219,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   });
 
   it('should edit flow automatic', () => {
+    component.user = {company: { sigla: 'XM'}};
     component.actionsEvent = actionsMock.slice();
     component.actionsEvent[1].confirmationTime = null;
     component.flowSelected = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
@@ -231,6 +233,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   });
 
   it('should not edit flow automatic', () => {
+    component.user = {company: { sigla: 'XM'}};
     component.actionsEvent = actionsMock.slice();
     component.actionsEvent[1].confirmationTime = null;
     component.flowSelected = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
