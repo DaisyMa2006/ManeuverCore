@@ -112,8 +112,8 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   filterConsigments(consignments){    
     let occurenceValue = moment(this.utilities.setDateWithFormat(this.action.occurrenceTime, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime();
     return consignments.filter(consigment =>
-      moment(this.utilities.setDateWithFormat(consigment.scheduledStartDate, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime() < occurenceValue
-      && occurenceValue < moment(this.utilities.setDateWithFormat(consigment.scheduledEndDate, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime()
+      moment(this.utilities.setDateWithFormat(consigment.scheduledStartDate, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime() <= occurenceValue
+      && occurenceValue <= moment(this.utilities.setDateWithFormat(consigment.scheduledEndDate, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime()
       );
   }
 
