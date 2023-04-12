@@ -1,0 +1,102 @@
+<div class="control-section">
+  <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1">
+    <ngb-panel id="custom-panel-1">
+      <ng-template ngbPanelHeader let-opened="opened">
+        <button ngbPanelToggle class="btn w-100 py-0">
+          <h3 class="title my-1 text-left">
+            Filtros de consulta
+            <span class="float-right">
+              <em class="f-12"
+                  aria-hidden="false"></em>
+            </span>
+          </h3>
+        </button>
+      </ng-template>
+      <ng-template ngbPanelContent>
+        <form novalidate (ngSubmit)="onSearchCno()">
+          <div class="row m-0">
+            <div class="col-md-2">
+              <label class="title m-0">Fecha inicial</label>
+              <div class="div-date d-block mt-1">
+                <datetime #initialDate id="initialDate" [date]="valueInitialDate"
+                          (valueChange)="changeData($event,'initialDate')"
+                          [format]="'dd/MM/yyyy HH:mm'"
+                >
+                </datetime>
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label class="title m-0">Fecha final</label>
+              <div class="div-date d-block mt-1">
+                <datetime #endDate id="endDate" [date]="valueEndDate"
+                          (valueChange)="changeData($event,'endDate')"
+                          [format]="'dd/MM/yyyy HH:mm'"
+                >
+                </datetime>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+              <div class="row">
+                <span class="align-self-end mx-1 f-16">|</span>
+                <div class="align-self-end">
+                  <span class="pointer" (click)="clearSearch()">
+                    <em class="sio-icon ico-limpiar text-decoration-none"></em>
+                  </span>
+                </div>
+                <div class="mx-2 mt-3">
+                  <button class="btn sio-btn-primary w-100">Consultar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+
+  <div class="sio-grid-12">
+    <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true"
+              [allowFiltering]="true" [allowTextWrap]='true' [sortSettings]='sortOptions'
+              [pageSettings]="pageSettings" [searchSettings]="searchSettings"
+              [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
+              [dataSource]='dataSourceSeguimiento' [toolbar]="toolbarOptions"
+              [height]='height.gridHeight' (toolbarClick)='toolbarClick($event)'
+    >
+      <e-columns>
+
+
+        <e-column field='consecutive' headerText='Consecutivo'
+                  [filter]='filter' width='50' isPrimaryKey='true'>
+
+        </e-column>
+        <e-column field='date' headerText='Fecha inicio / hora' width='70' [filter]='filter'
+                  textAlign="left" type='dateTime' [format]='formatoptions'>
+        </e-column>
+        <e-column field='date' headerText='Fecha Fin / hora' width='70' [filter]='filter'
+                  textAlign="left" type='dateTime' [format]='formatoptions'>
+        </e-column>
+        <e-column field='agente' headerText='Agente' width='60' [filter]='filter' textAlign="left">
+        </e-column>
+        <e-column field='statusType.value' headerText='Estado' [filter]='filter' width='40'>
+        </e-column>
+        <e-column field='description' headerText='Descripción' [filter]='filter' width='100'>
+        </e-column>
+        <e-column field='masterEventAditionalInfo.companyShortName' headerText='Nuevo activo identificado'
+                  [filter]='filter' width='130'>
+        </e-column>
+        <e-column field='description' headerText='Agente operador nuevos activos identificados'
+                  [filter]='filter' width='90' textAlign='left'>
+        </e-column>
+        <e-column field='ensValue' headerText='Observación CND' [filter]='filter' width='140'>
+        </e-column>
+        <e-column field='fechapublich' headerText='Fecha publicación informe' [filter]='filter' width='70'>
+        </e-column>
+        <e-column field='ensValue' headerText='Estado' [filter]='filter' width='70'>
+        </e-column>
+        <e-column field='ensValue' headerText='Reporte' [filter]='filter' width='70'>
+        </e-column>
+      </e-columns>
+    </ejs-grid>
+  </div>
+</div>
