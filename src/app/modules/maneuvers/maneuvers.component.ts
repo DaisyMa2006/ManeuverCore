@@ -440,7 +440,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       columns: [
         { field: 'shorName', headerText: 'Agente', width: 80 },
         { field: 'urlTypeElement', headerText: 'Tipo elemento', width: 80, textAlign: 'Center', template: this.childtemplateTypeElement },
-        { field: 'name', headerText: 'Elemento', width: 140 , textAlign: 'Center', template: this.childtemplateElement},
+        { field: 'name', headerText: 'Elemento', width: 140 , textAlign: 'Left', template: this.childtemplateElement},
         { field: 'substation', headerText: 'Subárea', width: 100 },
         { field: 'flagStartColor', headerText: '', width: 40, textAlign: 'Right', template: this.childtemplateFlag },
         { field: 'scheduledStartDate', headerText: 'Fecha Inicio', textAlign: 'Left', width: 90, template: this.childtemplateStartDate },
