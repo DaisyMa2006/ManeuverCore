@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { AuthenticationService } from '@auth/authentication.service';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { ElementModel } from '@models/element.model';
