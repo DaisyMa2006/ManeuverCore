@@ -5,6 +5,10 @@ import * as moment from 'moment';
 import {DateComponent} from '@components/date/date.component';
 import {PageSettingsModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
 import {ItemModel} from '@syncfusion/ej2-angular-navigations';
+import {ModalFilesReceleComponent} from '@components/modal-files-recele/modal-files-recele.component';
+import {ModalSeguimientoCnoComponent} from '@components/modal-seguimiento-cno/modal-seguimiento-cno.component';
+import {FollowUpService} from '@services/sio/follow-up.service';
+import {LoadingScreenService} from '@services/sio/loading-screen.service';
 
 @Component({
   selector: 'app-seguimiento-cno',
@@ -28,10 +32,13 @@ export class SeguimientoCnoComponent implements OnInit {
 
   @ViewChild('initialDate') public initialDate: DateComponent;
   valueInitialDate = moment(new Date()).date(1).format('MM/DD/YYYY HH:mm');
+
   @ViewChild('endDate') public endDate: DateComponent;
   valueEndDate = moment(new Date()).endOf('month').set({hour: 23, minute: 59}).format('MM/DD/YYYY  HH:mm');
+  @ViewChild('ModalSeguimientoCno') public $modalSeguimientoCno: ModalSeguimientoCnoComponent;
 
-  constructor() {
+  constructor(private followUpService: FollowUpService,
+              private loadingScreenService: LoadingScreenService) {
   }
 
   ngOnInit(): void {
@@ -60,14 +67,18 @@ export class SeguimientoCnoComponent implements OnInit {
         id: 'btnExcelExport',
         align: 'Right'
       },
-      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left'},
+      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'},
     ];
     return toolbar;
 
   }
 
   toolbarClick(args: any): void {
-    switch (args.item.id) {
+    const {item: {id}} = args;
+    switch (id) {
+      case 'btnNewEventsCno':
+        this.$modalSeguimientoCno.showModal();
+        break;
     }
   }
 
@@ -80,19 +91,20 @@ export class SeguimientoCnoComponent implements OnInit {
 
   changeData(event, field: string): void {
     if (field === 'initialDate') {
-      this.valueInitialDate = moment(event).format('MM/DD/YYYY HH:mm');
       this.initialDate.setValue(event);
     } else {
-      this.valueEndDate = moment(event).format('MM/DD/YYYY HH:mm');
       this.endDate.setValue(event);
     }
   }
 
   onSearchCno(): void {
     const paramsSend = {
-      initialDate: this.initialDate,
-      finishDate: this.endDate
+      StartDateEvent: this.initialDate.date,
+      EndDateEvent: this.endDate.date
     };
-    console.info(paramsSend)
+    this.followUpService.getFollowUpCno(paramsSend).subscribe(resp => {
+      this.dataSourceSeguimiento = resp;
+    });
+    console.info(paramsSend);
   }
 }

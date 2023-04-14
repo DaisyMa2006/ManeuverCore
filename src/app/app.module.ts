@@ -164,6 +164,7 @@ import { InitConsignmentImpactComponent } from './components/init-consignment-im
 import { ModalFilesReceleComponent } from './components/modal-files-recele/modal-files-recele.component';
 import { EventsMastersSAEBNoSurpassesGoalComponent } from './components/events-maneuvers-masters/events-masters-saeb-no-surpasses-goal/events-masters-saeb-no-surpasses-goal.component';
 import { SeguimientoCnoComponent } from './components/events-maneuvers-masters/seguimiento-cno-component/seguimiento-cno/seguimiento-cno.component';
+import { ModalSeguimientoCnoComponent } from './components/modal-seguimiento-cno/modal-seguimiento-cno.component';
 
 @NgModule({
   declarations: [
@@ -258,6 +259,7 @@ import { SeguimientoCnoComponent } from './components/events-maneuvers-masters/s
     InitConsignmentImpactComponent,
     EventsMastersSAEBNoSurpassesGoalComponent,
     SeguimientoCnoComponent,
+    ModalSeguimientoCnoComponent,
   ],
   entryComponents: [
     MessageComponent

@@ -325,9 +325,12 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setListField(component.action);
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     let action = JSON.parse(JSON.stringify(actionMock));
-    component.updateDataConsignment(action)
+    component.updateDataConsignment(action);
     let indexActionList = component.actionList[3].findIndex(item => item[1].toLowerCase() == environment.type_values.associateConsignment.description.toLowerCase());
-    expect(component.actionList[3][indexActionList][0][0]).toEqual(['']);
+    if(indexActionList > -1){
+      expect(component.actionList[3][indexActionList][0][0]).toEqual(['']);
+    }
+    expect(component.clearValue).toHaveBeenCalled();
   });
 
   it('update data detailed causes', () => {

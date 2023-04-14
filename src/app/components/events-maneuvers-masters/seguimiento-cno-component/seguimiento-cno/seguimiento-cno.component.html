@@ -66,37 +66,34 @@
       <e-columns>
 
 
-        <e-column field='consecutive' headerText='Consecutivo'
+        <e-column field='ConsecutiveEvent' headerText='Consecutivo'
                   [filter]='filter' width='50' isPrimaryKey='true'>
 
         </e-column>
-        <e-column field='date' headerText='Fecha inicio / hora' width='70' [filter]='filter'
+        <e-column field='StartDateEvent' headerText='Fecha inicio / hora' width='70' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='date' headerText='Fecha Fin / hora' width='70' [filter]='filter'
+        <e-column field='EndDateEvent' headerText='Fecha Fin / hora' width='70' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='agente' headerText='Agente' width='60' [filter]='filter' textAlign="left">
+        <e-column field='ElementName' headerText='Agente' width='60' [filter]='filter' textAlign="left">
         </e-column>
-        <e-column field='statusType.value' headerText='Estado' [filter]='filter' width='40'>
+        <e-column field='DescriptionEvent' headerText='Descripción' [filter]='filter' width='100'>
         </e-column>
-        <e-column field='description' headerText='Descripción' [filter]='filter' width='100'>
-        </e-column>
-        <e-column field='masterEventAditionalInfo.companyShortName' headerText='Nuevo activo identificado'
+        <e-column field='ElementCompanyName' headerText='Nuevo activo identificado'
                   [filter]='filter' width='130'>
         </e-column>
-        <e-column field='description' headerText='Agente operador nuevos activos identificados'
+        <e-column field='ElementCompanyShortName' headerText='Agente operador nuevos activos identificados'
                   [filter]='filter' width='90' textAlign='left'>
         </e-column>
-        <e-column field='ensValue' headerText='Observación CND' [filter]='filter' width='140'>
+        <e-column field='ObservationCno' headerText='Observación CND' [filter]='filter' width='140'>
         </e-column>
-        <e-column field='fechapublich' headerText='Fecha publicación informe' [filter]='filter' width='70'>
+        <e-column field='DatePublish' headerText='Fecha publicación informe' [filter]='filter' width='70'>
         </e-column>
-        <e-column field='ensValue' headerText='Estado' [filter]='filter' width='70'>
-        </e-column>
-        <e-column field='ensValue' headerText='Reporte' [filter]='filter' width='70'>
+        <e-column field='StateTypeId' headerText='Estado' [filter]='filter' width='70'>
         </e-column>
       </e-columns>
     </ejs-grid>
   </div>
 </div>
+<app-modal-seguimiento-cno #ModalSeguimientoCno></app-modal-seguimiento-cno>
