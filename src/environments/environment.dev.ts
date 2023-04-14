@@ -15,6 +15,7 @@ export const environment = {
     StatusCauses: 'Causas cambio estado',
     causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
+    detailedThermalState: 'Detalle para Cambio Estado',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
@@ -88,6 +89,7 @@ export const environment = {
       id: '1279392f-a504-4522-8301-b743035404dd'
     },
     groupActionTypical: {name: 'Acciones típicas', shortName: 'Acciones típicas', order: 0, id: undefined},
+    //No modificar orden de actionsTypical
     actionsTypical: [
       {
         id: "f1871341-78e5-40e0-b3ae-ac80c2c32916",
@@ -880,15 +882,15 @@ export const environment = {
     MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION: 'MODAL PANEL EVENTOS MANIOBRAS EDICION',
     CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN: 'CREAR ACCIONES MANIOBRAS TIPICAS PANEL ADMIN'
   },
-  colors:{
+  colors: {
     confirmationColor: '#440099',
     instructionColor: '#999999',
   },
   panelActions: {
-    "historical": 'Histórico',
-    "consignments": 'Consignaciones',
-    "events": 'Eventos',
-    "voltage": 'Control voltaje'
+    'historical': 'Histórico',
+    'consignments': 'Consignaciones',
+    'events': 'Eventos',
+    'voltage': 'Control voltaje'
   },
 
   receleCategoryCuts: 'CORTES  /   LIMITES DE INTERCAMBIO Y CORTES (MW)',
@@ -900,15 +902,16 @@ export const environment = {
   statusEventInCreated: '47c1e6db-6432-4f07-a415-933094b8fb25',
 
   consignmentState: {
-    executed: "Ejecutada", 
-    cancelled: "Cancelada", 
-    reprogrammed: "Reprogramada",
-    inExecution: "EnEjecucion",
-    inExecutionSuspended: "Ejecucion_Suspendida"
+    executed: 'Ejecutada',
+    cancelled: 'Cancelada',
+    reprogrammed: 'Reprogramada',
+    inExecution: 'EnEjecucion',
+    inExecutionSuspended: 'Ejecucion_Suspendida'
   },
   riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
   subSystemField: 'Subsistema',
+  thermalState: 'Estado térmico',
   recomendationMaintenceValue: "MANTENIMIENTOS",
 
   excludedClassificationForMaster: 'fbdf91e5-723a-497f-9d88-73c90401b83d',
@@ -957,7 +960,7 @@ export const environment = {
   statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
   statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
   statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501",
-  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7", 
+  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7",
 
   methodsForLoadElementFile: [
     "validateName", "validateSystem", "validateEncapsulated", "validateTypeId",
