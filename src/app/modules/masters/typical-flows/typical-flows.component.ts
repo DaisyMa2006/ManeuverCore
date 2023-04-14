@@ -391,8 +391,8 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       for(let i = 0; i < elements.length; i++) {
         var removeIncompleteElements=((elements[i].name != null && elements[i].name != '')
         && (elements[i].system != null && elements[i].system != '')
-        && (elements[i].encapsulated == true || elements[i].encapsulated == false)
-        && (elements[i].qualityScheme == true || elements[i].qualityScheme == false)
+        && (elements[i].encapsulated || elements[i].encapsulated == false)
+        && (elements[i].qualityScheme || elements[i].qualityScheme == false)
         && (elements[i].typeId != null && elements[i].typeId != '')
         && (elements[i].claseOrig != null && elements[i].claseOrig != '')
         && (elements[i].companyShortName != null && elements[i].companyShortName != '')
