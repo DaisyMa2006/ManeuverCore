@@ -588,7 +588,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             }
           });
 
-          const index = this.flow.actions.findIndex(item => item.withPriorAuthorization == true);
+          const index = this.flow.actions.findIndex(item => item.withPriorAuthorization);
           this.PriorAuthorizationIsOn = true;
           if (index == -1) {
             this.PriorAuthorizationIsOn = false;
