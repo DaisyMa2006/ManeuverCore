@@ -22,6 +22,15 @@
                             <events-masters [statusEvent]="statusEventMasters"></events-masters>
                         </ng-template>
                     </e-tabitem>
+                  <e-tabitem>
+                    <ng-template #headerText>
+                      <div>Siguimiento CNO</div>
+                    </ng-template>
+                    <ng-template #content>
+                      <br>
+                      <app-seguimiento-cno></app-seguimiento-cno>
+                    </ng-template>
+                  </e-tabitem>
                 </e-tabitems>
             </ejs-tab>
         </div>

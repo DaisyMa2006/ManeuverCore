@@ -32,4 +32,22 @@ describe('DateComponent', () => {
     component.ngOnInit();
     expect(component.dateValue).toEqual(new Date('2020-12-28T19:09'));
   });
+  it('should not emit value when event is undefined', () => {
+    spyOn(component.valueChange, 'emit');
+    component.change(undefined);
+    expect(component.valueChange.emit).not.toHaveBeenCalled();
+  });
+  it('should emit value when event is defined and not null', () => {
+    const value = 'test value';
+    const event = { value };
+    spyOn(component.valueChange, 'emit');
+    component.change(event);
+    expect(component.valueChange.emit).toHaveBeenCalledWith(value);
+  });
+  it('should not emit value when event is null', () => {
+    spyOn(component.valueChange, 'emit');
+    component.change(null);
+    expect(component.valueChange.emit).not.toHaveBeenCalled();
+  });
+
 });
