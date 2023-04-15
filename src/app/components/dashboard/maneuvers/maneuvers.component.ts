@@ -142,7 +142,7 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
     const timeDay = timeServer.substring(11, 19);
     const dateConsult = datePipe.transform((this.dateCurrent + ' ' + timeDay).toString(), 'yyyy-MM-dd HH:mm:ss');
 
-    const actionsWithPreAutorization = flow.actions.length > 0 ? flow.actions.find(item => item.withPriorAuthorization == true) : undefined;
+    const actionsWithPreAutorization = flow.actions.length > 0 ? flow.actions.find(item => item.withPriorAuthorization) : undefined;
     flow['preAutorization'] = actionsWithPreAutorization != undefined;
 
     flow['receleIsPresent'] = !this.utilities.isNullOrUndefined(flow.consignmentImpact) ? flow.consignmentImpact.recele : false;

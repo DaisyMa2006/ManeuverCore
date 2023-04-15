@@ -96,7 +96,8 @@ export class ActionsModel extends Deserializable {
     daysBetween: any;
     plantCEN: string;
     reverseNotificationGenerated: boolean;
-
+    configurationId: string;
+    thermalStateId: string;
     //#region Informacion Adicional
     notification?: NotificationModel;
     disableAvailabilityField?: boolean;

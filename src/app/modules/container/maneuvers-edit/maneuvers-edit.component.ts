@@ -207,7 +207,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     const idPanel = this.getPanelId(panel);
     this.typeValuesService.getDependenciesMatrix(environment.type_values.causePanel)
       .then(data => {
-        this.causesActivedByPanel = data.filter(item => item.typeTargetId === idPanel).map(itemCause => itemCause.typeOriginId);
+        this.causesActivedByPanel = data.filter(item => item.typeTargetId == idPanel).map(itemCause => itemCause.typeOriginId);
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -286,7 +286,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.panelDash = !this.utilities
       .isNullOrUndefined(this.route.snapshot.paramMap.get('dashboard')) ? this.route.snapshot.paramMap.get('dashboard') : null;
     // eliminar por que nunca llega al create desde el dash
-    if (this.typePanel === 'maneuvers') {
+    if (this.typePanel == 'maneuvers') {
       this.flow = new FlowModel();
       this.initialFlow = new FlowModel();
       this.consignmentId = this.route.snapshot.paramMap.get('id');
@@ -307,7 +307,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.actualStatusConsignment = 'Cancelada';
       }
       this.setTemplateValues();
-    } else if (this.typePanel === 'typicalsFlows') {
+    } else if (this.typePanel == 'typicalsFlows') {
       this.flow = new TypicalFlowsModel();
       this.initialFlow = new TypicalFlowsModel();
       this.typicalFlowId = this.route.snapshot.paramMap.get('id');
@@ -545,7 +545,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.flowServiceEvent.changeStatusTypeId(this.flow.statusTypeId);
 
           //carga de elementos para el flow
-          const count = this.partnersElements.filter(element => element.id === this.flow.elementId).length;
+          const count = this.partnersElements.filter(element => element.id == this.flow.elementId).length;
           if (count < 1) {
             this.partnersElements = [...this.partnersElements, {
               id: this.flow.elementId,
@@ -573,7 +573,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
               action.active = true;
             }
             //carga de elementos para las acciones
-            const countPartnersElements = this.partnersElements.filter(element => element.id === action.elementId).length;
+            const countPartnersElements = this.partnersElements.filter(element => element.id == action.elementId).length;
             if (countPartnersElements < 1) {
               this.partnersElements = [...this.partnersElements, {
                 id: action.elementId,
@@ -588,9 +588,9 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             }
           });
 
-          const index = this.flow.actions.findIndex(item => item.withPriorAuthorization === true);
+          const index = this.flow.actions.findIndex(item => item.withPriorAuthorization);
           this.PriorAuthorizationIsOn = true;
-          if (index === -1) {
+          if (index == -1) {
             this.PriorAuthorizationIsOn = false;
           }
           this.getTransitions();

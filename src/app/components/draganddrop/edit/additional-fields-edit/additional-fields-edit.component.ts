@@ -99,6 +99,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   elementIdSearchAction : string = '';
   isGeneratorElement = false;
   disabledAvailabilityField = false;
+  listThermanlState: any;
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -364,13 +365,16 @@ export class AdditionalFieldsEditComponent implements OnInit {
             this.typeValuesService.getbytype(item.domainType.name)
               .then((fields) => {
                 fields = fields.filter(itemFields => !itemFields.disabled);
+                this.listThermanlState = [...fields];
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
                 fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action);
                 if (item.description == environment.type_values.detailedCauses) {
                   ValueList = action['causeOrigin'];
                   fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
                   ValueList = this.setValueListWhenCausadetallada(ValueList, fields);
-                }                
+                }
+                if (item.description == environment.type_values.detailedThermalState) 
+                  fields = this.listThermanlState;                
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
                 valueInDB = fields.filter(field => field.id == ValueList)[0];
                 let description = '';
@@ -627,6 +631,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         promises.push(
             this.typeValuesService.getbytype(itemList.domainType.name).then((fields) => {
                 defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description,itemList.label);  
+                this.listThermanlState = [...fields];
                 this.setListValuesRf(fields,itemList,action,defaultValueList)
               })
               .catch((error) => {
@@ -646,9 +651,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
     fields = this.additionalFieldsUtils.setCausesByPanel(fields, itemList.domainType.name, this.causesActivedByPanel);
     fields = this.additionalFieldsUtils.setCausesByAction(fields, itemList.domainType.name, this.matrixActionCause, this.action)
 
-    if (itemList.description == environment.type_values.detailedCauses) {
-      fields = this.detailedCausesByElementType
-    }
+    if (itemList.description == environment.type_values.detailedCauses)
+      fields = this.detailedCausesByElementType;
+
+    if (itemList.description == environment.type_values.detailedThermalState) 
+      fields = this.listThermanlState;
+
     fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId)
     defaultValueField = defaultValueList != null ? fields.filter(field => field.id == defaultValueList)[0] : '';
     this.listFields.push([[fields, (defaultValueField != '' && !isNullOrUndefined(defaultValueField)) ? defaultValueField.description : defaultValueField], itemList.label])
@@ -865,12 +873,13 @@ export class AdditionalFieldsEditComponent implements OnInit {
     if (!isNullOrUndefined(cause) && this.typePanel != "typicalsFlows") { this.isForceCause(cause.id); }
     
     var filterData = this.list.filter(item => item.label == label);
-    if (filterData != undefined) {
+
+    if (filterData != undefined) 
       this.setListByAction(filterData, event, label, cause);
-    }
-    if (label == environment.subSystemField) {
-      this.action.subSystemUnavailableAction = event.itemData.value;
-    }
+    
+    if (label == environment.thermalState) 
+      this.action.thermalStateId = event.itemData.id;
+
     this.validateEmptyFields(null, event);
   }
 

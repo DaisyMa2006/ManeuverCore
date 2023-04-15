@@ -16,6 +16,7 @@ export const environment = {
     StatusCauses: 'Causas cambio estado',
     causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
+    detailedThermalState: 'Detalle para Cambio Estado',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
@@ -911,6 +912,7 @@ export const environment = {
   riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
   subSystemField: 'Subsistema',
+  thermalState: 'Estado térmico',
   recomendationMaintenceValue: "MANTENIMIENTOS",
 
   excludedClassificationForMaster: 'fbdf91e5-723a-497f-9d88-73c90401b83d',
