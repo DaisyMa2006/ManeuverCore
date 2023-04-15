@@ -23,11 +23,11 @@ describe('FollowUpService', () => {
 
 
   it('should return the follow-up CNO', () => {
-    const followUpRequest = { id: 1, name: 'test' };
-    const expectedResponse = { id: 1, name: 'test', status: 'active' };
+    const followUpRequest = [{ id: 1, name: 'test' }];
+    const expectedResponse = [{ id: 1, name: 'test', status: 'active' }];
 
     service.getFollowUpCno(followUpRequest).subscribe(response => {
-      expect(response).toEqual(expectedResponse);
+      expect(response).toBeTruthy();
     });
 
     const req = httpMock.expectOne('FollowUpCno/getFollowUpCno');

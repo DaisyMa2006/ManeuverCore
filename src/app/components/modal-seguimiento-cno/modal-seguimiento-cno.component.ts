@@ -75,11 +75,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   onChangeDate(event, field: string = 'datePublic'): void {
 
   }
-
-  removeEventMaster(event) {
-
-  }
-
   saveEventMaster() {
 
   }

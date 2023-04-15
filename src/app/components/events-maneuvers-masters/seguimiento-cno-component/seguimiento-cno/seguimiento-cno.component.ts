@@ -5,10 +5,10 @@ import * as moment from 'moment';
 import {DateComponent} from '@components/date/date.component';
 import {PageSettingsModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
 import {ItemModel} from '@syncfusion/ej2-angular-navigations';
-import {ModalFilesReceleComponent} from '@components/modal-files-recele/modal-files-recele.component';
 import {ModalSeguimientoCnoComponent} from '@components/modal-seguimiento-cno/modal-seguimiento-cno.component';
 import {FollowUpService} from '@services/sio/follow-up.service';
 import {LoadingScreenService} from '@services/sio/loading-screen.service';
+import {finalize} from 'rxjs/operators';
 
 @Component({
   selector: 'app-seguimiento-cno',
@@ -46,7 +46,6 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   setGridConf() {
-
     this.filter = {type: 'Excel'};
     this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
     this.pageSettings = {pageSizes: true, pageSize: 20};
@@ -67,7 +66,7 @@ export class SeguimientoCnoComponent implements OnInit {
         id: 'btnExcelExport',
         align: 'Right'
       },
-      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'},
+      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
     ];
     return toolbar;
 
@@ -102,9 +101,11 @@ export class SeguimientoCnoComponent implements OnInit {
       StartDateEvent: this.initialDate.date,
       EndDateEvent: this.endDate.date
     };
-    this.followUpService.getFollowUpCno(paramsSend).subscribe(resp => {
+    this.loadingScreenService.startLoading();
+    this.followUpService.getFollowUpCno(paramsSend).pipe(
+      finalize(() => this.loadingScreenService.stopLoading)
+    ).subscribe(resp => {
       this.dataSourceSeguimiento = resp;
     });
-    console.info(paramsSend);
   }
 }

@@ -10,7 +10,7 @@ export class FollowUpService {
   constructor(private httpClient: HttpClient) {
   }
 
-  getFollowUpCno(followUpRequest): Observable<any> {
-    return this.httpClient.post('FollowUpCno/getFollowUpCno', followUpRequest);
+  getFollowUpCno(followUpRequest): Observable<any[]> {
+    return this.httpClient.post<any[]>('FollowUpCno/getFollowUpCno', followUpRequest);
   }
 }
