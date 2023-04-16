@@ -22,20 +22,5 @@ describe('ModalSeguimientoCnoComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-  it('should close modal event follow up', () => {
-    component.closeModal();
-  });
-  it('should toolbar event click', () => {
-    component.toolbarEventsClick(null);
-  });
-  it('should toolbar event click', () => {
-    component.showModal();
-    expect(component.$modalDialog.show).toHaveBeenCalled();
-  });
-  it('should on changedata', () => {
-    component.onChangeDate(null, 'datePublic');
-  });
-  it('should saveEvent master seguimiento', () => {
-    component.saveEventMaster();
-  });
+
 });

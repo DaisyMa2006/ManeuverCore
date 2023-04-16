@@ -1,6 +1,4 @@
-import {Component, OnInit, Inject, ViewChild} from '@angular/core';
-import {FormGroup, FormControl, FormBuilder, Validators} from '@angular/forms';
-import {DatePicker} from '@syncfusion/ej2-angular-calendars';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import * as moment from 'moment';
 import {DateComponent} from '@components/date/date.component';
 import {PageSettingsModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
@@ -74,10 +72,8 @@ export class SeguimientoCnoComponent implements OnInit {
 
   toolbarClick(args: any): void {
     const {item: {id}} = args;
-    switch (id) {
-      case 'btnNewEventsCno':
-        this.$modalSeguimientoCno.showModal();
-        break;
+    if (id === 'btnNewEventsCno') {
+      this.$modalSeguimientoCno.showModal();
     }
   }
 
