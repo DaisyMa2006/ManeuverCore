@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {DialogComponent} from '@syncfusion/ej2-angular-popups';
-import {GridComponent, PageSettingsModel, GridModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
+import {PageSettingsModel, GridModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
 import {ItemModel} from '@syncfusion/ej2-angular-navigations';
 
 @Component({
@@ -37,9 +37,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     elementId: ''
   };
 
-  constructor() {
-  }
-
   ngOnInit(): void {
     this.setGridConf();
   }
@@ -58,24 +55,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       {text: 'Añadir Activos identificados', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewAffectation'}
     ];
   }
-
   showModal() {
     this.$modalDialog.show();
-  }
-
-  closeModal(): void {
-
-  }
-
-  toolbarEventsClick(args: any): void {
-    if (args.item.id.includes('btnNewElement')) {
-    }
-  }
-
-  onChangeDate(event, field: string = 'datePublic'): void {
-
-  }
-  saveEventMaster() {
-
   }
 }
