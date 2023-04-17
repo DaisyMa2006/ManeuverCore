@@ -364,16 +364,12 @@ export class WindowNewEvent implements OnInit {
    * @param actionsTemporary
    */
   updateUserAtionsTemporaryModeListener(actionsTemporary) {
-    debugger
     actionsTemporary.forEach(action => {
       action.modeEdition = (action.userEditing == this.user.name);
     });
     let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
     if (indexAction != -1) {
       if (!this.actionsTemporary[indexAction][0].isNew) {
-        console.log('this.actionsTemporary[indexAction][0].userEditing: ', this.actionsTemporary[indexAction][0].userEditing)
-        console.log('actionsTemporary[0].userEditing: ', actionsTemporary[0].userEditing)
-        console.log('this.user.name: ', this.user.name)
         if ((this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing) && (this.actionsTemporary[indexAction][0].userEditing == this.user.name) && (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))) {
           actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
           this.generateMessageSioNotification('error', '', 'El usuario ' + actionsTemporary[0].userEditing + ' te ha sacado del modo de edición.', true, true, false);
