@@ -28,3 +28,12 @@
   margin-top: 4px;
   margin-left: 4px;
 }
+
+.ico-saeb{
+  font-size: 13px !important;
+  vertical-align: bottom;
+}
+
+.align-self-end{
+  padding-left: 10px;
+}
