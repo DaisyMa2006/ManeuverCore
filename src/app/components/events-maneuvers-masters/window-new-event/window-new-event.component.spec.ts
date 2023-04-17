@@ -166,13 +166,16 @@ describe('WindowNewEvent', () => {
     expect(component.actionsTemporary[0][0].userEditing).toEqual(component.user.name);
   });
 
-  it('updateUserAtionsTemporaryModeListener for other user', () => {
+  it('updateUserAtionsTemporaryModeListener for others users', () => {
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.actionsTemporary[0][0].isNew = component.actionsTemporary[0][1].isNew = false;
-    component.actionsTemporary[0][0].userEditing = 'Sio_Pruebas02';
-    component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas02';
-    component.updateUserAtionsTemporaryModeListener([component.actionsTemporary[0][1],component.actionsTemporary[0][1]]);
+    component.actionsTemporary[0][0].userEditing = component.actionsTemporary[0][1].userEditing = 'Sio_Pruebas01';
+    component.actionsTemporary = [...component.actionsTemporary];
+    let dataActionUpdate = [...actionsTemporaryValidated.slice()];
+    dataActionUpdate[0].userEditing = dataActionUpdate[1].userEditing = 'Sio_Pruebas02';
+    dataActionUpdate = [...dataActionUpdate];
+    component.updateUserAtionsTemporaryModeListener([dataActionUpdate[0],dataActionUpdate[1]]);
     expect(component.actionsTemporary[0][0].userEditing).not.toEqual(component.user.name);
   });
 

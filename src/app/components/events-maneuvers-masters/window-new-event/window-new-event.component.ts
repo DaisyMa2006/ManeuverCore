@@ -178,7 +178,7 @@ export class WindowNewEvent implements OnInit {
   // Carga listado de acciones por defecto
   loadEnableDeafult() {
     this.actionsEvents = environment.type_values.actionsTemporary
-      .filter(action => action.id !== 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' &&
+      .filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' &&
         action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
     this.actionsEvents.unshift(environment.type_values.actionShot);
   }
@@ -187,7 +187,7 @@ export class WindowNewEvent implements OnInit {
   getStatusEvent() {
     this.typeValuesService.getbytype(environment.type_values.statusEvent).then((data) => {
       data.forEach(itemStatus => {
-        if (itemStatus.id == environment.statusForEventMaster.created && itemStatus.id !== environment.statusForEventMaster.validated) {
+        if (itemStatus.id == environment.statusForEventMaster.created && itemStatus.id != environment.statusForEventMaster.validated) {
           this.statusEvent.push(itemStatus);
         }
       });
@@ -237,7 +237,7 @@ export class WindowNewEvent implements OnInit {
 
   // Carga data de las acciones temporales
   loadObjectActionsTemporary(data) {
-    if (data.actionsTemporary.length !== 0) {
+    if (data.actionsTemporary.length != 0) {
       const actionsDetailsByEvent = [...data.actionsTemporary];
       this.actionsTemporary = [];
       actionsDetailsByEvent.forEach(action => {
@@ -319,7 +319,7 @@ export class WindowNewEvent implements OnInit {
    */
   updateActionsTemporaryModeListener(actionsTemporary) {
     const indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-    if (indexActions !== -1 && actionsTemporary.length == 2) {
+    if (indexActions != -1 && actionsTemporary.length == 2) {
       actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
       actionsTemporary[0].compact = actionsTemporary[1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
       this.actionsTemporary[indexActions] = [...actionsTemporary];
@@ -370,7 +370,7 @@ export class WindowNewEvent implements OnInit {
     let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
     if (indexAction != -1) {
       if (!this.actionsTemporary[indexAction][0].isNew) {
-        if (this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing && (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))) {
+        if ((this.actionsTemporary[indexAction][0].userEditing != actionsTemporary[0].userEditing) && (this.actionsTemporary[indexAction][0].userEditing == this.user.name) && (!isNullOrUndefined(this.actionsTemporary[indexAction][0].userEditing) && !isNullOrUndefined(actionsTemporary[0].userEditing))) {
           actionsTemporary[0].quitModeEdit = actionsTemporary[1].quitModeEdit = true;
           this.generateMessageSioNotification('error', '', 'El usuario ' + actionsTemporary[0].userEditing + ' te ha sacado del modo de edición.', true, true, false);
         }
