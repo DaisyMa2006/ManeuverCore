@@ -1,0 +1,74 @@
+<ejs-dialog #modalDialog allowDragging='true' [width]='widthModal'
+            [animationSettings]='animationModal' [showCloseIcon]='boolShowClose'
+            [position]='position' [visible]='false' [isModal]='true'>
+  <ng-template #header>
+    <div class="e-dlg-header">{{titleModal}}</div>
+  </ng-template>
+  <ng-template #content>
+    <div class="dialogContent modal-docs">
+      <div class="row m-0">
+        <div class="col-md-5">
+          <label class="title">Fecha publicación Informace<span class="sio-required">*</span></label>
+          <date [date]="datePublic" [format]="'dd/MM/yyyy'" (valueChange)="onChangeDate($event)"></date>
+
+        </div>
+        <div class="col-md-4">
+          <label class="title">Estado <span class="sio-required">*</span></label>
+          <dropdownlist #listElements [id]='detail.actionObjectId' [data]="stateList"
+                        [text]="'Seleccione Elemento'"
+                        (valueChange)="onChangeDate($event, 'initialState')"
+                        [value]="'id'" [description]="'name'" [enableClear]="false"
+                        [defaultValue]="detail.elementId">
+          </dropdownlist>
+        </div>
+        <div class="row m-0  my-3">
+          <div class="col-md-12 col-sm-12">
+            <div class="sio-grid-12">
+              <ejs-grid #grid id="elementsGrid" [dataSource]='DataEventMaster' [childGrid]='childGrid'
+                        [allowPaging]="true" [allowGrouping]="false" [allowTextWrap]='true'
+                        [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings"
+                        [allowFiltering]="false" [filterSettings]='filterSettings'
+                        [selectionSettings]='selectionSettings' [allowSorting]="true"
+                        [toolbar]="toolbarEventMaster" (toolbarClick)='toolbarEventsClick($event)'>
+                <e-columns>
+                  <e-column field='elementId' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
+                  <e-column field='elementName' headerText='Consecutivo' [filter]='filter' width='100'></e-column>
+                  <e-column field='subAreaName' headerText='Descripción' [filter]='filter' width='55'></e-column>
+                </e-columns>
+              </ejs-grid>
+            </div>
+          </div>
+        </div>
+
+        <div class="row m-0 my-3">
+          <div class="col-md-12 col-sm-12">
+            <div class="sio-grid-12">
+              <ejs-grid #grid id="affectationList" [dataSource]='DataIdentifiedAssets' [allowPaging]="true"
+                        [allowGrouping]="false" [allowTextWrap]='true' [sortSettings]='sortOptions'
+                        [pageSettings]="pageSettings" [searchSettings]="searchSettings" [allowFiltering]="false"
+                        [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [allowSorting]="false"
+                        [toolbar]="toolbarIdentifiedAssets" (toolbarClick)='toolbarEventsClick($event)'>
+                <e-columns>
+                  <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
+                  <e-column field='typeId' headerText='Elemento' [filter]='filter' width='65'>
+                  </e-column>
+                  <e-column field='totalTowers' headerText='Agente' headerTextAlign='Center' [filter]='filter'
+                            width='40' textAlign='left'>
+
+                  </e-column>
+                  <e-column field='id' headerText='Observación' headerTextAlign='Center' [filter]='filter' width='40'
+                            textAlign='left'>
+                  </e-column>
+                </e-columns>
+              </ejs-grid>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
+    <button id="botonCancelar" type="button" class="btn sio-btn-primary" (click)="saveEventMaster()">Guardar</button>
+  </ng-template>
+</ejs-dialog>

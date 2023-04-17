@@ -47,7 +47,7 @@ export class ComboboxComponent implements OnInit {
 
   fields: Object;
   constructor() {
-
+  // This is intentional
   }
 
   ngOnInit() {
