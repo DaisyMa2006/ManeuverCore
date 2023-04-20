@@ -29,16 +29,17 @@ export class ModalFlowsComponent implements OnInit {
   }
 
   openManeuvers(data) {
+    $("#modalFlows").modal('hide');
     switch (this.panel) {
       case 'maneuvers': {
-        $("#modalFlows").modal('hide');
         let date = this.utils.convertDateMMddAAAATwo(this.date);
-        this.router.navigate(['/maniobras/maneuvers/' + this.data.id + '/' + data.flowId + '/' + this.data.flowConsignmentGroup.groupNumber + '/' + this.data.actualStatus.id + '/' + date]);
+        let url = '/maniobras/maneuvers/' + this.data.id + '/' + data.flowId + '/' + this.data.flowConsignmentGroup.groupNumber + '/' + this.data.actualStatus.id + '/' + date;
+        window.open(url, '_blank');
         break;
       }
       case 'event': {
-        $("#modalFlows").modal('hide');
-        this.router.navigate(['/maniobras/event/' + data.flowId]);
+        let url ='/maniobras/event/' + data.flowId;
+        window.open(url, '_blank');
         break;
       }
 

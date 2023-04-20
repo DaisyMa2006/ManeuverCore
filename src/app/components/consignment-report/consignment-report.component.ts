@@ -18,7 +18,7 @@ import { ConsignacionesModel } from 'src/app/model/consignaciones.model';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
 import Utilities from 'src/app/utils/utilities';
 import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ModalCreateManeuversComponent } from './modal-create-maneuvers/modal-create-maneuvers.component';
 import { SignalRService } from 'src/app/events/signalr.service';
 import * as moment from 'moment';
@@ -105,50 +105,61 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     private signalRService: SignalRService,
     private receleService: ReceleService,
     private flowService: FlowService,
-    private readonly sioAlertService: SioAlertService) {
-    this.dataUrlConstructor = this.router.getCurrentNavigation();
+    private readonly sioAlertService: SioAlertService,
+    private route: ActivatedRoute) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.model = new ConsignacionesModel();
     this.consignmentImpact = new OperativeImpactLevelModel();
   }
 
-  ngOnInit() {
+  ngOnInit() {   
     this.validated = this.auth.objectPermissions();
     this.user = this.auth.user();//obtiene la información de loggin del usuario
-    if (!this.utilities.isNullOrUndefined(this.dataUrlConstructor)) {
-      if (!this.utilities.isNullOrUndefined(this.dataUrlConstructor.extras.state)) {
-        this.dataUrl = this.dataUrlConstructor.extras.state;
-        this.pageSettings = { pageSizes: true, pageSize: 10 };
-        this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
-        this.filterSettings = { type: 'Excel' };
-        this.filter = { type: 'Excel' };
-        this.selectionSettings = { mode: 'Both' };
-        this.typePanel = this.dataUrl.panel;
-        this.consignmentId = this.dataUrl.consignmentId;
-        this.dateConsult = this.dataUrl.dateConsult.ScheduledStartDate;
-        this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
-        this.data = JSON.parse(decodeURIComponent(this.dataUrl.data));
-        if (this.utilities.isNullOrUndefined(this.data.flag)) { this.utilsSecuences.asignationStructFlag(this.data) }
-        this.dataGridReportN = JSON.parse(decodeURIComponent(this.dataUrl.dataGridReport));
+    this.getFiltersQueryPanel();//Consulta las consignaciones
+  }
 
-        if (this.data != null) {
-          const dataConsignment: Array<any> = [this.data];
-          const dataConsignmentEdit: Array<any> = [this.data[0]];
-          if (!this.utilities.isNullOrUndefined(this.dataUrl.purl)) {
-            this.purl = decodeURIComponent(this.dataUrl.purl);
-            this.dataConsignment = dataConsignmentEdit;
-          }
-          else {
-            this.dataConsignment = dataConsignment;
-          }
-          const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
-          if (this.utilities.isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
-          this.dataAfectations = dataFilter[0].affectations;
-          this.dataGridReport = [...this.dataGridReportN];
-          this.consecutiveConsignment = this.consignmentId;
-          this.functionGrid(this.dataGridReport);
-        }
-      }
+  //Consulta las consignaciones para el reporte
+  getFiltersQueryPanel() {
+    let filtersQuery = JSON.parse(localStorage.getItem('TempFilter'));
+    let filterSend = JSON.parse(localStorage.getItem('dataFilters'));
+    this.maneuversService.get(filtersQuery).then((data) => {
+      data = this.utilsSecuences.listSecuences(data);
+      this.dataUrl = data;
+      this.utilsSecuences.maneuverSecuence(this.dataUrl);
+      this.utilsSecuences.asignationStructFlag(this.dataUrl);
+      this.utilsSecuences.calculateFlagPreAuthorization(this.dataUrl);
+      this.setFiltersReport(filterSend);
+    }).catch((error) => {
+      console.log('error', error);
+    });
+  }
+
+  /* istanbul ignore next */
+  setFiltersReport(filters) {
+    this.pageSettings = { pageSizes: true, pageSize: 10 };
+    this.searchSettings = { fields: ['consecutive'], operator: 'contains', ignoreCase: true };
+    this.filterSettings = { type: 'Excel' };
+    this.filter = { type: 'Excel' };
+    this.selectionSettings = { mode: 'Both' };
+
+    this.typePanel = filters.panel;
+    this.consignmentId = filters.consignmentId;
+    this.dateConsult = filters.dateConsult;
+    this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
+    this.dataGridReportN = this.dataUrl;
+
+    this.data = this.dataGridReportN.find(consigment => consigment.id == this.consignmentId);
+
+    if (this.data != null) {
+      const dataConsignment: Array<any> = [this.data];
+      this.dataConsignment = dataConsignment;
+
+      const dataFilter = this.dataGridReportN.filter(item => item.consecutive === this.consignmentId);
+      if (this.utilities.isNullOrUndefined(dataFilter[0].flag)) { this.utilsSecuences.asignationStructFlag(dataFilter) }
+      this.dataAfectations = dataFilter[0].affectations;
+      this.dataGridReport = [...this.dataGridReportN];
+      this.consecutiveConsignment = this.consignmentId;
+      this.functionGrid(this.dataGridReport);
     }
   }
 
@@ -172,9 +183,8 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     let updateFlows = this.dataGridReport[consignmentPosition].flows.map(flowItem => {
       let findFlow = flows.find(item => item.flowId == flowItem.flowId);
       if (!this.utilities.isNullOrUndefined(findFlow)) {
-        flowItem = findFlow;
+        return findFlow;
       }
-      return flowItem;
     });
     return updateFlows;
   }
@@ -281,7 +291,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.gridReportConsignment.selectionModule.selectRows(rowIndex);
   }
 
-  rowSelected(args: any) {
+  rowSelected(args: any) {    
     let dataSelect = this.utilities.isNullOrUndefined(args.data.flag) ? args.data[0] : args.data;
     const dataFilter = this.dataConsultConsignment.filter(item => item.consecutive == dataSelect['consecutive']);
     this.dataConsignment = [dataSelect];
@@ -306,12 +316,13 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     });
     return data;
   }
-  redirectLink() {
-    if (this.typePanel == 'maneuvers' && this.utilities.isNullOrUndefined(this.purl)) {
+  redirectLink() {    
+    if (this.typePanel == 'maneuvers') { //if (this.typePanel == 'maneuvers' && this.utilities.isNullOrUndefined(this.purl))
       this.router.navigate(['/maniobras/tablero-control-ejecuciones']);
     } else {
       this.router.navigate([this.purl]);
     }
+    localStorage.removeItem('dataFilters');
   }
 
   //Invocación a modal de flujos de maniobra

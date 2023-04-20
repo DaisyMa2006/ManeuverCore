@@ -9,7 +9,6 @@ import { SioNotification } from 'src/app/shared/interface/notification.interface
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { GridComponent, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { DatetimeComponent } from '@components/datetime/datetime.component';
-import { NgbAccordion } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'unavailability-associated',
@@ -18,6 +17,7 @@ import { NgbAccordion } from '@ng-bootstrap/ng-bootstrap';
 })
 export class UnavailabilityAssociatedComponent implements OnInit {
   @Input() allElements;
+  @Input() actionsEvent;
   @Input() allCneZones:  Array<any> = [];
   @Output() addActionUnavailable = new EventEmitter();
   
@@ -54,6 +54,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   public editSettings: Object; 
   availableActionsByElement: Array<any> = [];
   allCneElements: Array<any> = [];
+  causeEventMaster: string;
 
   constructor(
     private loadingScreenService: LoadingScreenService,
@@ -69,11 +70,12 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.editSettings = { allowDeleting: true };
   }
 
-  showModal(starZone: Date, endDate: Date) {
+  showModal(starZone: Date, endDate: Date, cause: string) {
     this.clearFields(); 
     this.setAllCneElements();     
     this.startSearchDate = starZone;
     this.endSearchDate = endDate;
+    this.causeEventMaster = cause;
     const dataSearch = this.calculateFilters("showModal");
     this.getActionsByDates(dataSearch); 
     this.modalAddUnavailability.width = '1140px';    
@@ -99,7 +101,9 @@ export class UnavailabilityAssociatedComponent implements OnInit {
         environment.indisponible,   
         environment.type_values.disponible    
       ],
-      'limitTo': 10000
+      'limitTo': 10000,
+      sourceCND : false,
+      sourceAgents: true
     };
   }
 
@@ -108,7 +112,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {  
       let mappedActions = this.mapElementsUnavailable(data);    
-      this.actionsUnavailable = this.utilities.filterActions(mappedActions,this.allCneElements); 
+      this.actionsUnavailable = this.utilities.filterActions(mappedActions,this.allCneElements, this.actionsEvent); 
       this.loadingScreenService.stopLoading();
     })
     .catch((error) => {
@@ -118,6 +122,10 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   mapElementsUnavailable(data) {
+    if(environment.causeTypeElementMaster.eventInStn == this.causeEventMaster || environment.causeTypeElementMaster.eventInStr == this.causeEventMaster){
+      let qualityScheme = environment.causeTypeElementMaster.eventInStn == this.causeEventMaster ? 'Stn' : 'Str';
+      data = data.filter(itemQualityScheme => itemQualityScheme.qualityScheme == qualityScheme);
+    }
     let unavailableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.indisponible);
     let availableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.disponible);
     let actionsGrid = unavailableActions.map(action => {
@@ -142,13 +150,22 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       elementName: action.elementName,
       elementId: action.elementId,
       elementTypeId: action.elementTypeId,
-      detail: this.utilities.isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin, 
+      detail: this.getDetail(action), 
       statusValue: action.statusType.value, 
       statusId: action.statusTypeId,
       actionTypeName: action.actionType.value,
       elementCompanyShortName : action.elementCompanyShortName,
       occurrenceTime : action.occurrenceTime
     };
+  }
+
+  getDetail(action): string{
+    if(this.utilities.isNullOrUndefined (action.causeOrigin)){
+      return this.utilities.isNullOrUndefined(action.causeOperational) ? '' : action.causeOperational.description ;
+    }
+    else{
+      return action.causeOrigin;
+    }     
   }
 
   valueChangeStartDate(event) {

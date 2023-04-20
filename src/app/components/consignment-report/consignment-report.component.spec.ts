@@ -85,26 +85,40 @@ describe('ConsignmentReportComponent', () => {
       callback({data:[{isOk:true}]});
     }
     component.utilsSecuences.asignationStructFlag = () => true;
+    let store = {};
+    const mockLocalStorage = {
+      getItem: (key: string): string => {
+        return key in store ? store[key] : null;
+      },
+      setItem: (key: string, value: string) => {
+        store[key] = `${value}`;
+      },
+      removeItem: (key: string) => {
+        delete store[key];
+      },
+      clear: () => {
+        store = {};
+      }
+    };
+
+    spyOn(localStorage, 'getItem').and.callFake(mockLocalStorage.getItem);
+    spyOn(localStorage, 'setItem').and.callFake(mockLocalStorage.setItem);
+    spyOn(localStorage, 'removeItem').and.callFake(mockLocalStorage.removeItem);
+
+    const objectData = {
+      panel: 'maneuvers',
+      consignmentId: 'C0097843',
+      dataGridReport: JSON.stringify(consignmentsMocks.loadConsignamentMock()),
+      dateConsult: '05-05-2021'
+    }
+
+    localStorage.setItem('dataObjectReport', JSON.stringify(objectData));
+
     fixture.detectChanges();
+
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('should test ngOninit', () => {
-    component.dataUrlConstructor = {
-      extras: {
-        state: {
-          panel: 'maneuvers',
-          consignmentId: 'C0097843',
-          data: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock()[0])),
-          dataGridReport: encodeURIComponent(JSON.stringify(consignmentsMocks.loadConsignamentMock())),
-          dateConsult: '05-05-2021'
-        }
-      }
-    }
-    component.ngOnInit();
     expect(component).toBeTruthy();
   });
 
@@ -219,9 +233,17 @@ describe('ConsignmentReportComponent', () => {
     expect(dataOrder[0].scheduledStartDate).toContain("2013-08-15T08:00:00");
   });
 
-  it('should redirect to link', () => {
+  it('should redirect to link else', () => {
     spyOn(router, 'navigate');
-    component.purl = null;
+    component.purl = '/maniobras/tablero-control-ejecuciones';
+    component.redirectLink();
+    expect(router.navigate).toHaveBeenCalledWith([component.purl]);
+  });
+
+  it('should redirect to link if', () => {
+    spyOn(router, 'navigate');
+    component.typePanel = 'maneuvers';
+    component.purl = '/maniobras/tablero-control-ejecuciones';
     component.redirectLink();
     expect(router.navigate).toHaveBeenCalledWith([component.purl]);
   });
@@ -323,4 +345,16 @@ describe('ConsignmentReportComponent', () => {
     component.preAuthorizationFlowsByConsigment(consignment, 'Ninguna');
     expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
   });
+
+  it('Should test searchConsignments', () => {
+    spyOn(maneuversService, 'get').and.returnValue(Promise.resolve([]));
+    component.utilsSecuences = new UtilsSecuences();
+    component.utilsSecuences.maneuverSecuence = () => { }
+    component.utilsSecuences.listSecuences = () => true
+    component.utilsSecuences.asignationStructFlag = () => { }
+    component.utilsSecuences.calculateFlagPreAuthorization = () => { }
+    component.getFiltersQueryPanel();
+    expect(maneuversService.get).toHaveBeenCalled();
+  });
+
 });

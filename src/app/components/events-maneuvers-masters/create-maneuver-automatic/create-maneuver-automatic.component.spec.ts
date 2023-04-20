@@ -14,7 +14,6 @@ import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { actionsMock, actionsMockIndex, ErrorInDbActionsMock } from '@utils/mocks/actionsMock';
 import { actionsDB, flowAutomaticMock, flowToValidate } from '@utils/mocks/flowAutomaticMock';
 import { FlowsMocks } from '@utils/mocks/flowMock';
-import { matrixMock } from '@utils/mocks/matricesMocks';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import * as moment from 'moment';
 import { of } from 'rxjs';
@@ -79,6 +78,30 @@ describe('CreateManeuverAutomaticComponent', () => {
     component.dateCreateManeuver = jasmine.createSpyObj('dateCreateManeuver', ['setValue']);
     component.showModal(JSON.parse(JSON.stringify(flowAutomaticMock)));
     expect(component.modalManeuverAutomatic.show).toHaveBeenCalled();
+  });
+
+  it('should show modal Nueva Secuencia -> setCauses -> Indisponible', () => {
+    let dataChange = JSON.parse(JSON.stringify(flowAutomaticMock));
+    dataChange.actionsTemporary[0][0].actionTypeId = environment.type_values.actionsTemporary[3].id;
+    dataChange.actionsTemporary[0][0].causeOperationalId = null;
+    component.setCauses(dataChange.actionsTemporary[0][0]);
+    expect(dataChange.actionsTemporary[0][0].causeOperationalId).toEqual(environment.eventCause);
+  });
+
+  it('should show modal Nueva Secuencia -> setCauses -> Disponible', () => {
+    let dataChange = JSON.parse(JSON.stringify(flowAutomaticMock));
+    dataChange.actionsTemporary[0][0].actionTypeId = environment.type_values.actionsTemporary[7].id;
+    dataChange.actionsTemporary[0][0].causeOperationalId = null;
+    component.setCauses(dataChange.actionsTemporary[0][0]);
+    expect(dataChange.actionsTemporary[0][0].causeOperationalId).toEqual(environment.eventCause);
+  });
+
+  it('should show modal Nueva Secuencia -> setCauses -> Cambio de disponibilidad', () => {
+    let dataChange = JSON.parse(JSON.stringify(flowAutomaticMock));
+    dataChange.actionsTemporary[0][0].actionTypeId = environment.type_values.actionsTemporary[4].id;
+    dataChange.actionsTemporary[0][0].causeOperationalId = null;
+    component.setCauses(dataChange.actionsTemporary[0][0]);
+    expect(dataChange.actionsTemporary[0][0].causeOperationalId).toEqual(environment.eventCause);
   });
 
   it('should test setDescription method when the action is indisponible', () => {
@@ -180,7 +203,8 @@ describe('CreateManeuverAutomaticComponent', () => {
     expect(component.actionsEvent.length).toEqual(1);
   });
 
-  it('should create flow automatic', () => {
+  it('should create flow automatic', () => {   
+    component.user = {company: { sigla: 'XM'}};
     component.actionsEvent = actionsMock.slice();
     component.actionsEvent[1].confirmationTime = null;
     component.flowSelected = null;
@@ -189,11 +213,13 @@ describe('CreateManeuverAutomaticComponent', () => {
     component.validated = {USUARIO_CND: true}
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve({flow: {id: '1'}}));
     spyOn(component, 'validateTransitions').and.returnValue(Promise.resolve());
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.createOrEditManeuver();
     expect(component.validateTransitions).toHaveBeenCalled();
   });
 
   it('should edit flow automatic', () => {
+    component.user = {company: { sigla: 'XM'}};
     component.actionsEvent = actionsMock.slice();
     component.actionsEvent[1].confirmationTime = null;
     component.flowSelected = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));
@@ -207,6 +233,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   });
 
   it('should not edit flow automatic', () => {
+    component.user = {company: { sigla: 'XM'}};
     component.actionsEvent = actionsMock.slice();
     component.actionsEvent[1].confirmationTime = null;
     component.flowSelected = JSON.parse(JSON.stringify(flowsMocks.loadFlowMock()));

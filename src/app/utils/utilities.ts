@@ -1,4 +1,5 @@
 import { environment } from '@environments/environment';
+import * as moment from 'moment';
 import { isNullOrUndefined } from 'util';
 import { SioNotification } from '../shared/interface/notification.interface';
 import Utils from './utils';
@@ -57,15 +58,22 @@ export default class convertString {
         return message;
     }
     
-    filterActions(actions: Array<any>, allCneElements: Array<any> = []) { 
-        let actionsFilter = [];               
+    filterActions(actions: Array<any>, allCneElements: Array<any> = [], actionsEvent: Array<any> | null = []) { 
+        let actionsFilter = [];          
         actions.forEach(action => {            
             if (!(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && (cneElement.statusTypeId == environment.statusInForce || cneElement.statusTypeId == environment.statusApprobed))
                 && action.occurrenceTime > cneElement.startDate))
                 && !(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && cneElement.statusTypeId == environment.statusFinished)
-                && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate )))){                    
-                actionsFilter.push(action);
-            }           
+                && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate ))) 
+                && ((action.actionTypeName == "Indisponible" || action.actionTypeName == "Disponible") && (action.elementTypeId != "BahiaAcople" && action.elementTypeId != "Batería SAEB" ))
+                ){
+                if(actionsEvent == null){
+                    actionsFilter.push(action);    
+                }else if(!(actionsEvent && actionsEvent.some(actionEvent => actionEvent.actionId == action.id))){
+                    actionsFilter.push(action);
+                }
+                
+            }                      
         });
         return this.sortingByLessDate(actionsFilter, 'scheduledStartDate');
     }
@@ -83,4 +91,27 @@ export default class convertString {
     isNullOrUndefined(value) {
         return value === null || value === undefined
     }
+
+    getIsGeneretorElement(typeElement) {
+        return (typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadTermica
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadEolica
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadHidraulica
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.unidadSolar
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.planta
+          || typeElement == environment.disabledPriorAuthorizeElementsTypes.recurso)
+    }
+    getArrayNumbers(value : number){
+        let arrayNumber : number[] = [];
+        for(let i=0; i<= (value - 1); i++){
+            arrayNumber.push(i);
+        }
+        return arrayNumber;
+    }
+
+    setDateWithFormat(date: string, formatValidate: string, formatConvert: string) {
+        let dateFormat = moment(date, formatValidate, true).isValid() ? 
+            moment(date, formatValidate).format(formatConvert) : date;
+        return dateFormat
+    }
+
 }

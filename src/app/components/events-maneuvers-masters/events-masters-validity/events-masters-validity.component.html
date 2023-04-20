@@ -1,0 +1,49 @@
+<div class="control-section">
+    <ejs-dialog #modalMastersEventValidity [width]='widthModalMastersEventValidity'
+        [animationSettings]='animationSettingsMastersEventValidity' [showCloseIcon]='showCloseIconMastersEventValidity'
+        [position]='position' [visible]='false' [isModal]='true' allowDragging='true'>
+        <ng-template #header>
+            <div title="" class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-0">
+                    <div class="col-md-12 col-sm-12">
+                        <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true" [allowFiltering]="true"
+                            [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
+                            [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='unavailabilities'
+                            [toolbar]="toolbarOptions" [height]='height.gridHeight'>
+                            <e-columns>
+                                <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
+                                <e-column field='consecutive' headerText='Consecutivo Evento' [filter]='filter' width='200'>
+                                    <ng-template #templateConsecutive let-unavailabilitie>
+                                        <span *ngIf="unavailabilitie.actionTypeName != 'Disponible'">{{unavailabilitie.consecutive}}</span>
+                                    </ng-template>
+                                </e-column>
+                                <e-column field='occurrenceTime' headerText='Fecha Ocurrencia' width='200' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                                    <ng-template #template let-unavailabilitie>
+                                        <span [ngClass]="{'red-text': unavailabilitie.actionTypeName == 'Disponible'}">{{unavailabilitie.occurrenceTime | date: 'dd/MM/yyyy HH:mm'}}</span>
+                                    </ng-template>
+                                </e-column>
+                                <e-column field='elementName' headerText='Activo' width='150' [filter]='filter' textAlign="left">
+                                </e-column>
+                                <e-column field='companyShortName' headerText='Agente' [filter]='filter' width='150'>
+                                </e-column>
+                                <e-column field='actionTypeName' headerText='Acción' [filter]='filter' width='150'>
+                                </e-column>
+                                <e-column field='causeOrigin' headerText='Detalle' [filter]='filter' width='150'>
+                                </e-column>
+                            </e-columns>
+                        </ejs-grid>
+                        <span class="m-1 sio-message-error" *ngIf="errorTimes != ''">{{ errorTimes }}</span>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
+                data-dismiss="modal">Cancelar</button>
+            <button type="button" (click)="finalizeEventsMaster()" class="btn sio-btn-primary m-1" [disabled]="!swEventsWithAvailability()">Aceptar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

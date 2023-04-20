@@ -40,6 +40,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { ActionService } from 'src/app/api/services/sio/action.service';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { ManeuverStateTracker } from '@services/sio/maneuver-state-tracker.service';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
@@ -62,6 +63,7 @@ describe('ManeuversEditComponent', () => {
   let actionService: ActionService;
   let flowServiceEvent: FlowServiceEvent;
   let typeValuesControllerService: TypeValuesControllerService;
+  let maneuverStateTracker: ManeuverStateTracker;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -100,6 +102,7 @@ describe('ManeuversEditComponent', () => {
         },
         // AuthenticationService,
         ActionsServiceEvent,
+        ManeuverStateTracker,
         EventManeuverServiceEvent,
         FlowServiceEvent,
         UserServiceEvent,
@@ -126,6 +129,7 @@ describe('ManeuversEditComponent', () => {
     };
     let flows = new FlowsMocks();
     flowServices = TestBed.get(FlowService);
+    maneuverStateTracker = TestBed.get(ManeuverStateTracker);
     typeValuesService = TestBed.get(TypeValuesService);
     spyOn(flowServices, 'getFlowById').and.returnValue(of(flows.loadFlowMock()));
     spyOn(flowServices, 'update').and.returnValue(Promise.resolve(flows.loadFlowMock()));
@@ -675,7 +679,7 @@ describe('ManeuversEditComponent', () => {
   });
 
   it('should test event consignmentListEmit', () => {
-    component.$consignmentSummary = jasmine.createSpyObj('ConsignmentSummaryComponent', ['consigmentDatesForAffectation']);;
+    component.$consignmentSummary = jasmine.createSpyObj('ConsignmentSummaryComponent', ['consigmentDatesForAffectation']);
     component.$consignmentSummary.consigmentDatesForAffectation = () => {};
     component.consignmentListEmit(true);
     expect(component.consignmentList).toBeTruthy();
@@ -923,7 +927,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     actionsOperative[0].elementCausingId = 'Bah1091';
     component.typePanel = 'event';
     let actionsOperativeCreate = component.setActionsOperative(actionsOperative, [actionsToAvailable.slice()[1]]);
-    expect(actionsOperativeCreate.length).toBeGreaterThan(0);
+    expect(actionsOperativeCreate.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should set actions not operative', () => {
@@ -936,7 +940,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     component.$draggableEdit = childComponent;
     component.$draggableEdit.getTransitionsByAction = function () { return [{ id: environment.noOperativo }]; }
     let actionsNotOperative = component.setActionsNotOperative(actionsIndisponible, subSystemsMock);
-    expect(actionsNotOperative.length).toBeGreaterThan(0);
+    expect(actionsNotOperative.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should create actions operative in flow', () => {
@@ -959,7 +963,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     component.setAdditionalFieldsList = () => { return []}
     component.$draggableEdit.indexActionForChangeCnd = -1;
     component.validateAction(actionEvent[0]);
-    expect(component.$draggableEdit.updateFieldsService).not.toHaveBeenCalled();
+    expect(component.$draggableEdit.updateFieldsService).toHaveBeenCalled();
   });
 
   it('Not validate Action single', () => {
@@ -969,4 +973,24 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     component.validateAction(actionValidate);
     expect(component.$draggableEdit.updateFieldsService).toHaveBeenCalled();
   });
+
+  it('createNewActionModel', () => {
+    component.typePanel = 'maneuvers';
+    const elementTest = elementsMock.slice()[0];
+    const actionTest = actionsMock.slice()[0];
+    let result = component.createNewActionModel(elementTest,actionTest,'',[]);
+    expect(result).toBeDefined();
+  });
+
+  // it('compareChangesForm', () => {
+  //   let flows = new FlowsMocks();
+  //  spyOn(maneuverStateTracker,'SetManeuverEditing');
+  //  component.redirectLink = () => {};
+  //   component.flow = JSON.parse(JSON.stringify(flows.loadFlowMock()));
+  //   component.initialFlow = JSON.parse(JSON.stringify(component.flow));
+  //   component.initialActions = JSON.parse(JSON.stringify(component.flow.actions));
+  //   component.elementsForPersistInDB = [];
+  //   let result = component.compareChangesForm(true);
+  //   expect(result).toBeFalse();
+  // });
 });

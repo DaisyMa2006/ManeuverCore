@@ -399,7 +399,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         this.dataSendDataElementsEmit.emit(this.partnersElements);
         this.loadingScreenService.stopLoading();
       })
-      .catch((error) => {
+      .catch(error => {
         this.loadingScreenService.stopLoading();
         this.sioAlert.userMessages(
           'error',

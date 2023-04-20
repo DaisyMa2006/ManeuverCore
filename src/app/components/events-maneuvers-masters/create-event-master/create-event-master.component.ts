@@ -24,6 +24,7 @@ import { CneZoneService } from '@services/sio/cne-zone.service';
 import { Guid } from 'guid-typescript';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import Utils from '@utils/utils';
 
 @Component({
   selector: 'create-event-master',
@@ -96,6 +97,8 @@ export class CreateEventMasterComponent implements OnInit {
   allCneZones:  Array<any> = [];
   actionsEvent: Array <MasterEventsAction> = [];
   allElements:  Array<any> = [];
+  masterEventBeforeEdit: EventsMastersModel;
+  utils = new Utils();
   
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
@@ -135,8 +138,8 @@ export class CreateEventMasterComponent implements OnInit {
     this.startDateCreateZone.setValue(moment(moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm')).toDate());
     this.startDateEvent = moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm');
     this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
-    this.endDateEvent = moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')
-    this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName).id;
+    this.endDateEvent = dataEditEvent.masterEventAditionalInfo.endDate != null ? moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm') : null;
+    this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName)?.id;
     this.defaultStatus = dataEditEvent.statusTypeId;
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
     this.clearEnsRecords(this.showEnsGrid);
@@ -146,10 +149,12 @@ export class CreateEventMasterComponent implements OnInit {
     this.checkDNA = dataEditEvent.masterEventAditionalInfo.hasDNA;
     this.checkENS = dataEditEvent.masterEventAditionalInfo.hasENS;
     this.checkCNO = dataEditEvent.masterEventAditionalInfo.hasCNO;
-    this.actionsEvent = [...dataEditEvent.masterEventsActions];
+    this.actionsEvent = JSON.parse(JSON.stringify(dataEditEvent.masterEventsActions));
     this.ensAllRecords = [...dataEditEvent.masterEventsEnergyNotSupplied];
     this.createOrEdit = false;
     this.calculateClassifications(this.defaultCause);
+    this.masterEventBeforeEdit = JSON.parse(JSON.stringify(this.editEventMasterModel()));
+    this.masterEventBeforeEdit.masterEventAditionalInfo.companyShortName = JSON.parse(JSON.stringify(dataEditEvent.masterEventAditionalInfo.companyShortName));
   }
 
   /* istanbul ignore next */
@@ -263,7 +268,7 @@ export class CreateEventMasterComponent implements OnInit {
 
   onChangeENS(event) {
     this.checkENS = event.checked;
-    this.checkCNO = this.checkENS ? !this.checkENS : this.checkCNO;
+    this.checkCNO = !this.checkENS;
     this.checksMessage = '';   
   }
 
@@ -288,7 +293,7 @@ export class CreateEventMasterComponent implements OnInit {
 
   validateForm() {
     this.startDateMessage = (this.utilities.isNullOrUndefined(this.startDateEvent)) ? 'La Fecha/Hora inicio es obligatoria.' : '';
-    this.endDateMessage = (this.utilities.isNullOrUndefined(this.endDateEvent)) ? 'La Fecha/Hora fin es obligatoria.' : this.endDateMessage != '' ? this.endDateMessage : '';
+    this.endDateMessage = this.endDateMessage != '' ? this.endDateMessage : '';
     this.agentMessage = (this.utilities.isNullOrUndefined(this.defaultAgent) || this.defaultAgent == '') ? 'El campo Agente es obligatorio.' : '';
     this.descriptionMessage = (this.utilities.isNullOrUndefined(this.valueDescription) || this.valueDescription == '') ? 'El campo Descripción es obligatorio.' : '';
     this.causeMessage = (this.utilities.isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
@@ -326,9 +331,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.dataEditEvent.description = this.valueDescription;
     this.dataEditEvent.causeTypeId = this.defaultCause;
     this.dataEditEvent.cndClassificationId = this.defaultClassification;
-
     this.dataEditEvent.masterEventAditionalInfo.endDate = this.endDateEvent;
-    this.dataEditEvent.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
     this.dataEditEvent.masterEventAditionalInfo.hasDNA = this.checkDNA;
     this.dataEditEvent.masterEventAditionalInfo.hasENS = this.checkENS;
     this.dataEditEvent.masterEventAditionalInfo.hasCNO = this.checkCNO;
@@ -362,16 +365,36 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   editEventMaster() {
-    let eventMaster = this.editEventMasterModel();
+    let eventMaster = JSON.parse(JSON.stringify(this.editEventMasterModel()));
+    if(this.masterEventBeforeEdit?.statusTypeId == environment.statusForEventMaster.validated){
+      if(!this.utils.compareObject(eventMaster, this.masterEventBeforeEdit, ["masterEventsEnergyNotSupplied"])){
+        eventMaster.statusTypeId = environment.statusForEventMaster.created;
+      }
+    }
+    if(eventMaster.masterEventsActions.length == 0 && eventMaster.masterEventAditionalInfo.hasENS && eventMaster.statusTypeId == environment.statusForEventMaster.validated){
+      this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser validado porque no tiene acciones asociadas.', false));
+      return false;
+    }
     this.loadingScreenService.startLoading();
     this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
-        this.createOrEditThen('edit');
-      },
-      (error) => {
-        this.loadingScreenService.stopLoading();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+      this.createOrEditThen('edit');
+    },
+    (error) => {
+      this.loadingScreenService.stopLoading();
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
   }
+
+  questionNotification(notification, textTittle, message, confirmation) {
+    return new SioAlertModel(
+      {
+        type: notification,
+        title: textTittle,
+        text: message,
+        showConfirmButton: confirmation
+      }
+    );
+  } 
 
   createOrEditThen(callMethod) {
     this.loadingScreenService.stopLoading();
@@ -481,7 +504,6 @@ export class CreateEventMasterComponent implements OnInit {
       this.allElements = elements[0]; 
     }).catch((error) => {
       console.log(error);
-      
     });
   }
 
@@ -527,7 +549,7 @@ export class CreateEventMasterComponent implements OnInit {
     const daySumThree = moment(moment(actualDay).subtract(3, 'day'));
     let endDate = daySumThree.toDate();    
 
-    this.unavailabilityAssociatedComponent.showModal(startDate, endDate);
+    this.unavailabilityAssociatedComponent.showModal(startDate, endDate, this.defaultCause);
   }
 
   addActionUnavailableEvent(event) {
@@ -583,6 +605,7 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.causeOrigin = this.utilities.isNullOrUndefined (action.causeOrigin) ? action.causeOperational.description: action.causeOrigin;
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId = action.elementId;
+      currentAction.elementName = action.elementName;
       currentAction.companyShortName = action.elementCompanyShortName;     
       return currentAction;
     });
@@ -597,6 +620,7 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.causeOrigin = action.detail;
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId =  action.elementId;
+      currentAction.elementName =  action.elementName;
       currentAction.companyShortName =  action.elementCompanyShortName;
       this.actionsEvent.push(currentAction); 
     }); 

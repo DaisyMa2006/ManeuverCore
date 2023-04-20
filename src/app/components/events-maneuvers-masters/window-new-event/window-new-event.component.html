@@ -1,352 +1,751 @@
 <div class="sio-container">
-    <div class="card sio-card round-border">
-        <div class="col-md-12 py-1">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-2">
-                            <h1 class="title">Evento no programado</h1>
-                        </div>
-                        <div class="col-md-1">
-                            <span class="label"><strong>Tipo *</strong></span>
-                        </div>
-                        <div class="col-md-3">
-                            <ejs-radiobutton #radioButtonOne label="{{eventsTypes[0].value}}" name="typeEvent"
-                            value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)" checked="typeEventCheckOne">
-                        </ejs-radiobutton>
-                        </div>
-                        <div class="col-md-3">
-                            <ejs-radiobutton #radioButtonTwo class="marginTop" label="{{eventsTypes[1].value}}"
-                            name="typeEvent" value="{{eventsTypes[1].id}}"
-                            (click)="onChangeEventType($event.target)" checked="!typeEventCheckOne"></ejs-radiobutton>
-                        </div>
-                    </div>
-                </div>
+  <div class="card sio-card round-border">
+    <div class="col-md-12 py-1">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-2">
+              <h1 class="title">Evento no programado</h1>
             </div>
+            <div class="col-md-1" *ngIf="enableButtonsActions">
+              <span class="label"><strong>Tipo *</strong></span>
+            </div>
+            <div class="col-md-3" *ngIf="enableButtonsActions">
+              <ejs-radiobutton #radioButtonOne label="{{eventsTypes[0].value}}" name="typeEvent"
+                               value="{{eventsTypes[0].id}}" (click)="onChangeEventType($event.target)"
+                               checked="typeEventCheckOne">
+              </ejs-radiobutton>
+            </div>
+            <div class="col-md-3" *ngIf="enableButtonsActions">
+              <ejs-radiobutton #radioButtonTwo class="marginTop" label="{{eventsTypes[1].value}}"
+                               name="typeEvent" value="{{eventsTypes[1].id}}"
+                               (click)="onChangeEventType($event.target)"
+                               checked="!typeEventCheckOne"></ejs-radiobutton>
+            </div>
+          </div>
         </div>
-        <div class="col-md-12 py-3">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-2">
-                            <span class="label"><strong>Fecha / Hora *</strong></span><br>
-                            <datetime (valueChange)="onChangeDate($event)" #dateTime></datetime>
-                            <span class="mt-1 sio-message-error">{{ messageError }}</span>
-                        </div>
-                        <div class="col-3">
-                            <span class="label"><strong>Descripción</strong></span><br>
-                            <ejs-textbox #descriptionTexBox [multiline]='false' placeholder='Descripción'
-                                maxlength='200' (input)='descriptionHandler($event)' [value]='event.description'>
-                            </ejs-textbox>
-                        </div>
-                        <div class="col-1">
-                            <span class="label"><strong>DNA</strong></span><br>
-                            <ejs-numerictextbox #numericDNA [showSpinButton]='false' format='##.##'
-                             min="0" max="99999" step="1.00" [value]="event.dna" (change)="onChangeValueDNA($event)">
-                          </ejs-numerictextbox>
-                        </div>
-                        <div class="col-md-2">
-                            <span class="label"><strong>Buscar Elementos</strong></span><br>
-                            <ejs-textbox #textbox class="mt-0 mr-0" placeholder="Buscar Elementos" [enabled]='true'
-                                (blur)="inputChangeEvent($event)">
-                            </ejs-textbox>
-                        </div>
-                        <div class="pt-4 m-1">
-                            <ejs-tooltip #tooltip content="Buscar Elementos">
+      </div>
+    </div>
+    <div class="col-md-12 py-3">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-2">
+              <span class="label"><strong>Fecha / Hora *</strong></span><br>
+              <datetime (valueChange)="onChangeDate($event)" #dateTime></datetime>
+              <span class="mt-1 sio-message-error">{{ messageError }}</span>
+            </div>
+            <div class="col-3">
+              <span class="label"><strong>Descripción</strong></span><br>
+              <ejs-textbox #descriptionTexBox [multiline]='false' placeholder='Descripción'
+                           maxlength='200' (input)='descriptionHandler($event)' [value]='event.description'>
+              </ejs-textbox>
+            </div>
+            <div class="col-1-special pointer">
+              <span class="label"><strong>DNA</strong></span><br>
+              <span (click)="onChangeValueDNA()"
+                    [ngClass]="event.hasDNA ? 'color-purple':'color-gray'"
+                    class="ponter sio-icon ico-ig-mayor-umbral sio-icon-auth">
+                            </span>
+            </div>
+            <div class="col-md-2-special">
+              <span class="label"><strong>Buscar Elementos</strong></span><br>
+              <ejs-textbox #textbox class="mt-0 mr-0" placeholder="Buscar Elementos" [enabled]='true'
+                           (blur)="inputChangeEvent($event)">
+              </ejs-textbox>
+            </div>
+            <div class="pt-4 m-1" [ngClass]="{'disable-div': (allElements.length == 0)}">
+              <ejs-tooltip #tooltip content="Buscar Elementos">
                                 <span class="pointer" (click)="searchContentElementEvent()">
                                     <em class="sio-icon ico-buscar sio-icon-searchs color-purple"
                                         style="font-size: 14px;"></em>
                                 </span>
-                            </ejs-tooltip>
-                        </div>
-                        <div class="col-md-2">
-                            <span class="label"><strong>Elemento </strong></span><br>
-                            <ejs-multiselect id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent'
-                                [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'
-                                [mode]='"CheckBox"' [showDropDownIcon]='true' showSelectAll='true'
-                                [filterBarPlaceholder]='"Busqueda de elementos"'
-                                (change)="onChangeSelectElementEvent($event)" [enableSelectionOrder]='false'>
-                            </ejs-multiselect>
-                        </div>
-                        <div class="col-md-1">
-                            <button type="button" (click)="insertActionsFromEvent()" class="btn sio-btn-primary" [disabled] = 'elementsSelected.length == 0'>Insertar</button>
-                        </div>
-                    </div>
-                </div>
+              </ejs-tooltip>
             </div>
+            <div class="col-md-4">
+              <span class="label"><strong>Elemento </strong></span><br>
+              <ejs-multiselect id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent'
+                               [allowFiltering]="true"
+                               [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'
+                               [popupWidth]='popupWidth'
+                               [mode]='"CheckBox"' [showDropDownIcon]='true' [enableSelectionOrder]="true"
+                               showSelectAll='true'
+                               [filterBarPlaceholder]='"Busqueda de elementos"'
+                               (change)="onChangeSelectElementEvent($event)">
+              </ejs-multiselect>
+            </div>
+            <div class="col-md-1">
+              <button type="button" *ngIf="enableButtonsActions" (click)="insertActionsFromEvent()"
+                      class="btn sio-btn-primary"
+                      [disabled]='elementsSelected.length == 0'>Insertar
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="row">
-        <div class="col-md-5">
-            <span (click)="clickedAdd(1)" class="sio-icon ico-agregar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="editActionsAll">                
-            </span>
-            <span (click)="clickedEditAndCancelAll(true)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!editActionsAll">                
-            </span>
-            <span (click)="clickedSaveAll()" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" [ngClass]="event.isNew ? 'disable-div':''" *ngIf="editActionsAll">                
-            </span>
-            <span (click)="clickedEditAndCancelAll(false)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="editActionsAll">                
-            </span>
-        </div>
-        <div class="col-md-1-header mr-0">
-            <span class="label"><strong>MA/MC</strong></span><br>
-        </div>
-        <div class="col-md-3 ml-3-header mr-4" [ngClass]="{'disable-div': !editActionsAll}">
-            <ejs-checkbox #checkbox [checked]="priorAuthorizationAll" (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
-        </div>
-        <div class="col-md-2 ml-4-header pl-4" [ngClass]="{'disable-div': !editActionsAll}">
-            <ejs-checkbox #checkbox [checked]="massProcessingAll" (change)="onChangeCheckHeader($event, 'massProcessing')"></ejs-checkbox>
-        </div>
+  </div>
+  <div class="row">
+    <div class="col-md-5 pl-5 pr-0 element-header">
+      <span class="label"><strong>Elemento *</strong></span><br>
     </div>
-    <div class="card sio-card round-border">
+    <div class="col-md-1 px-0" style="max-width: 4.333333% !important;">
+      <span class="label"><strong>Acción *</strong></span><br>
+    </div>
+    <div class="col-md-1 px-0" style="max-width: 4% !important;">
+      <span class="label"><strong>MA/MC</strong></span><br>
+    </div>
+    <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 4.1% !important;">
+      <ejs-checkbox #checkbox [checked]="priorAuthorizationAll"
+                    (change)="onChangeCheckHeader($event, 'priorAuthorization')"></ejs-checkbox>
+    </div>
+    <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
+      <span class="label"><strong>Instrucción</strong></span><br>
+    </div>
+    <div class="col-md-1 px-0" style="max-width: 8.333333% !important;">
+      <span class="label"><strong>Ocurrencia</strong></span><br>
+    </div>
+    <div class="col-md-1 px-0 confirmation-header">
+      <span class="label"><strong>Confirmación</strong></span><br>
+    </div>
+    <div class="col-md-1 px-0" style="max-width: 1% !important; padding-top: 2px;">
+      <span class="label"><strong>A</strong></span><br>
+    </div>
+    <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.6% !important;">
+      <ejs-checkbox #checkbox [checked]="massProcessingAllA"
+                    (change)="onChangeCheckHeader($event, 'massProcessingA')"></ejs-checkbox>
+    </div>
+    <div class="col-md-1 px-0" style="max-width: 1% !important; padding-top: 2px;">
+      <span class="label"><strong>C</strong></span><br>
+    </div>
+    <div class="col-md-1 px-0" [ngClass]="{'disable-div': !editActionsAll}" style="max-width: 1.2% !important;">
+      <ejs-checkbox #checkbox [checked]="massProcessingAllC"
+                    (change)="onChangeCheckHeader($event, 'massProcessingC')"></ejs-checkbox>
+    </div>
+    <div *ngIf="enableButtonsActions" class="col-md-1 padding-set-buttons">
+      <span (click)="clickedAdd(1)" class="sio-icon ico-agregar color-purple mx-1"
+            style="cursor: pointer !important; font-size: 14px;" title="Agregar" *ngIf="editActionsAll">
+            </span>
+      <span (click)="clickedEditAndCancelAll(true)" class="sio-icon ico-editar color-purple mx-1"
+            style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!editActionsAll">
+            </span>
+      <span (click)="clickedSaveAll()" class="sio-icon ico-guardar color-purple mx-1"
+            style="cursor: pointer !important; font-size: 14px;" title="Guardar"
+            [ngClass]="event.isNew ? 'disable-div':''" *ngIf="editActionsAll">
+            </span>
+      <span (click)="clickedEditAndCancelAll(false)" class="sio-icon ico-cancelado mx-1"
+            style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="editActionsAll">
+            </span>
+    </div>
+  </div>
+  <div class="card sio-card round-border">
+    <div class="col-md-12">
+      <div class="row">
         <div class="col-md-12">
-            <div class="row">
-                <div class="col-md-12"  [ngClass]="{'disable-div': !editActionsAll}">
-                    <div *ngFor="let actionDetail of actionsTemporary">
-                        <div *ngFor="let detail of actionDetail; let i=index">
-                            <div class="col-md-12 py-1">
-                                <div  id="actionGeneral" class="row" *ngIf="i == 0">
-                                    <div class="col-md-3 mr-4 my-3 ml-3">
-                                        <div class="row">
-                                            <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked) 
-                                            || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
-                                            || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
-                                             ? 'trafficLightGreen' : 'trafficLightRed'"></div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
-                                        <div class="row" *ngIf="detail.validatedTypeElement">
-                                            <div>
-                                                <span class="label"><strong>Operativo&nbsp;&nbsp;&nbsp;</strong></span><br>
-                                                <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOperative($event, actionDetail)"
-                                                    [date]="detail.operative" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                </datetimekendo>
-                                            </div>
-                                            <div class="ml-3 pt-2" [ngClass]="detail.operativeTimeChecked ? 'disable-div' : ''">
-                                                <span class="label"></span><br>
-                                                <em [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, true)"></em>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-10 d-flex justify-content-end">
-                                            <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="actionsOne" class="row" *ngIf="i == 0">
-                                <div class="col-md-12">
-                                  <div class="row">
-                                    <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
-                                        <div class="row col-md-12">
-                                          <div class="col-md-1-field pr-0" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
-                                              <span class="label" *ngIf="detail.modeEdition"><strong>Buscar</strong></span><br>
-                                              <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true' (blur)="inputChange($event)">
-                                              </ejs-textbox>
-                                          </div>
-                                          <div class="pt-4 m-1" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
-                                              <ejs-tooltip #tooltip content="Buscar Elementos">
-                                                  <span class="pointer" (click)="searchContentElement(actionDetail, detail.actionObjectId)">
-                                                      <em class="sio-icon ico-buscar sio-icon-searchs color-purple" style="font-size: 14px;"></em>
-                                                  </span>
-                                              </ejs-tooltip>
-                                          </div>
-                                            <div class="col-md-3 mr-1">
-                                              <span class="label"><strong>Elemento *</strong></span><br>
-                                              <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements" [text]="'Seleccione Elemento'" (valueChange)="onChangeSelectElement($event, actionDetail)" 
-                                              [value]="'id'" [description]="'name'" [enableClear]="false" [defaultValue]="detail.elementId">
-                                              </dropdownlist>
-                                              <span class="sio-message-error" *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
-                                            </div>
-                                            <div class="col-md-2-event-actions">
-                                                <div class="row" *ngIf="detail.validatedTypeElement">
-                                                    <div>
-                                                        <span class="label"><strong>Indisponible</strong></span><br>
-                                                        <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeUnavailable($event, actionDetail)"
-                                                            [date]="detail.unavailable" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                        </datetimekendo>
-                                                    </div>
-                                                    <div class="ml-2 pt-2" [ngClass]="detail.unavailableTimeChecked ? 'disable-div' : ''">
-                                                        <span class="label"></span><br>
-                                                        <em [ngClass]="detail.unavailableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="unavailableTimeChecked(actionDetail, true)"></em>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-2-event-actions ml-4">
-                                              <span class="label"><strong>Acción *</strong></span><br>
-                                              <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 1)" 
-                                              [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
-                                              </dropdownlist>
-                                              <span class="sio-message-error" *ngIf="detail.errorActionsOne">El campo Acción es obligatorio.</span>
-                                            </div>
-                                            <div class="col-md-1-event-actions ml-3">
-                                              <br>
-                                              <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)" *ngIf="detail.validatedTypeElement"></ejs-checkbox>
-                                          </div>
-                                          <div class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
-                                              <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined) && (detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') 
-                                                                            && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'))">
-                                                  <div>
-                                                      <span class="label"><strong>Instrucción</strong></span><br>
-                                                      <datetimekendo #instruction class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
-                                                          [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                      </datetimekendo>
-                                                  </div>
-                                                  <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
-                                                      <span class="label"></span><br>
-                                                      <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
-                                                  </div>
-                                              </div>
-                                          </div>
-                                          <div class="col-md-2-event-actions mr-4">
-                                              <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                  <div>
-                                                      <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                      <datetimekendo #occurence class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
-                                                          [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                      </datetimekendo>
-                                                  </div>
-                                                  <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
-                                                      <span class="label"></span><br>
-                                                      <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
-                                                  </div>
-                                              </div>
-                                          </div>
-                                          <div class="col-md-2-event-actions mr-4">
-                                              <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
-                                                  <div>
-                                                      <span class="label"><strong>Confirmación</strong></span><br>
-                                                      <datetimekendo #confirmation class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
-                                                          [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                      </datetimekendo>
-                                                  </div>
-                                                  <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
-                                                      <span class="label"></span><br>
-                                                      <em [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
-                                                  </div>
-                                              </div>
-                                          </div>
-                                          <div class="col-md-1-event-actions">
-                                            <br>
-                                            <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
-                                        </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-1">
-                                      <span (click)="clickedEdit(actionDetail)" class="sio-icon ico-editar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Editar" *ngIf="!detail.modeEdition">                
-                                      </span>
-                                      <span (click)="clickedDelete(actionDetail)" class="sio-icon ico-eliminar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">                
-                                      </span>
-                                      <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1" style="cursor: pointer !important; font-size: 14px;" title="Guardar" *ngIf="detail.modeEdition" [ngClass]="event.isNew ? 'disable-div':''">                
-                                      </span>
-                                      <span (click)="clickedCancel(actionDetail)" class="sio-icon ico-cancelado mx-1" style="cursor: pointer !important; font-size: 14px;" title="Cancelar" *ngIf="detail.modeEdition">                
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                              <div id="actionsSecond" class="row" *ngIf="i == 1">
-                                  <div class="col-md-12 py-1" [ngClass]="detail.modeEdition ?'':'disable-div'">
-                                      <div class="row">
-                                          <div class="col-md-11">
-                                              <div class="row col-md-12">
-                                                  <div class="col-md-2 px-0 mr-1">
-                                                      <span class="label"><strong>Agente</strong></span><br>
-                                                      <span>{{detail.elementCompanyShortName}}</span>
-                                                  </div>
-                                                  <div class="col-md-2 mr-4 pl-0">
-                                                      <span class="label"><strong>Observaciones</strong></span><br>
-                                                      <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true' [value]='detail.description' (input)='onChangeDescription($event, actionDetail)' maxlength='30'>
-                                                      </ejs-textbox>
-                                                  </div>
-                                                  <div class="col-md-2-event-actions">
-                                                    <div class="row" *ngIf="detail.validatedTypeElement">
-                                                        <div>
-                                                            <span class="label"><strong>Disponible&nbsp;&nbsp;</strong></span><br>
-                                                            <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeAvailable($event, actionDetail)"
-                                                                [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
-                                                            </datetimekendo>
-                                                        </div>
-                                                        <div class="ml-2 pt-2" [ngClass]="detail.availableTimeChecked ? 'disable-div' : ''">
-                                                            <span class="label"></span><br>
-                                                            <em [ngClass]="detail.availableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="availableTimeChecked(actionDetail, true)"></em>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                  <div id="idActionDiv" class="col-md-2-event-actions ml-4">
-                                                      <span class="label"><strong>Acción *</strong></span><br>
-                                                      <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'" (valueChange)="onChangeSelectAction($event, detail, 2)" 
-                                                      [value]="'id'" [description]="'description'" [enableClear]="true" [defaultValue]="detail.actionTypeId">
-                                                      </dropdownlist>
-                                                      <span class="sio-message-error" *ngIf="detail.errorActionsTwo">El campo Acción es obligatorio.</span>
-                                                  </div>
-                                                  <div class="col-md-1-event-actions ml-3">
-                                                      <br>
-                                                      <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization" (change)="onChangePriorAuthorization($event, detail)" *ngIf="detail.validatedTypeElement"></ejs-checkbox>
-                                                  </div>
-                                                  <div id="divInstructionId" class="col-md-2-event-actions mr-4" [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
-                                                      <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
-                                                          <div id="instructionId">
-                                                              <span class="label"><strong>Instrucción</strong></span><br>
-                                                              <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, detail)"
-                                                                  [date]="detail.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                              </datetimekendo>
-                                                          </div>
-                                                          <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
-                                                              <span class="label"></span><br>
-                                                              <em [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
-                                                          </div>
-                                                        </div>
-                                                  </div>
-                                                  <div id="divOccurrenceId" class="col-md-2-event-actions mr-4">
-                                                      <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                          <div id="occurrenceId">
-                                                              <span class="label"><strong>Ocurrencia</strong></span><br>
-                                                              <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeOcurrenceTime($event, detail)"
-                                                                  [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                              </datetimekendo>
-                                                          </div>
-                                                          <div class="ml-1 pt-2" [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
-                                                              <span class="label"></span><br>
-                                                              <em [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
-                                                          </div>
-                                                      </div>
-                                                  </div>
-                                                  <div id="divConfirmationId" class="col-md-2-event-actions mr-4">
-                                                      <div class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
-                                                          <div id="confirmationId">
-                                                              <span class="label"><strong>Confirmación</strong></span><br>
-                                                              <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeConfirmationTime($event, detail)"
-                                                                  [date]="detail.confirmationTime" [format]="'HH:mm'" [min]="" [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
-                                                              </datetimekendo>
-                                                          </div>
-                                                          <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
-                                                              <span class="label"></span><br>
-                                                              <em [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'" style="font-size: 14px;" (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
-                                                          </div>
-                                                      </div>
-                                                  </div>
-                                                  <div class="col-md-1-event-actions"> <br> 
-                                                    <ejs-checkbox #checkbox [checked]="detail.massProcessing" (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
-                                                 </div>
-                                              </div>
-                                              <div class="row d-flex justify-content-end mr-4">
-                                                <span class="sio-message-error" *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>
-                                              </div>
-                                          </div>
-                                      </div>
-                                  </div>
-                              </div>
-                        </div>
-                        <hr>
+          <div *ngFor="let actionDetail of actionsTemporary">
+            <div *ngFor="let detail of actionDetail; let i=index">
+              <div class="col-md-12 py-1">
+                <div id="actionGeneral" class="row" *ngIf="i == 0 && !detail.compact">
+                  <div class="col-md-1 m-3 max-width-agent-full">
+                    <div class="row">
+                      <ejs-tooltip>
+                        <ng-template #content>
+                          {{detail.operative | date:'dd/MM/yy HH:mm'}}
+                        </ng-template>
+                        <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked)
+                                                || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
+                                                || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
+                                                 ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'"
+                             (click)="onChangeTrafficLight(actionDetail)"></div>
+                      </ejs-tooltip>
                     </div>
+                  </div>
+                  <div class="max-width-search px-0 mr-1" style="font-size: 13px;">
+                    <span class="label"></span><br>
+                    <span><strong>{{detail.elementCompanyShortName}}</strong></span>
+                  </div>
+                  <div class="col-md-1-field pr-0" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
+                    <span class="label" *ngIf="detail.modeEdition"><strong>Buscar</strong></span><br>
+                    <ejs-textbox cssClass="e-input e-small" placeholder="Buscar Elementos" [enabled]='true'
+                                 (blur)="inputChange($event)">
+                    </ejs-textbox>
+                  </div>
+                  <div class="pt-4 m-1" [ngClass]="detail.modeEdition ? '' : 'hide-div'">
+                    <ejs-tooltip #tooltip content="Buscar Elementos">
+                                            <span class="pointer"
+                                                  (click)="searchContentElement(actionDetail, detail.actionObjectId)">
+                                                <em class="sio-icon ico-buscar sio-icon-searchs color-purple"
+                                                    style="font-size: 14px;"></em>
+                                            </span>
+                    </ejs-tooltip>
+                  </div>
+                  <div class="col-md-5 margin-full" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                    <div class="row" *ngIf="detail.validatedTypeElement">
+                      <div>
+                        <span class="label"><strong>Operativo&nbsp;&nbsp;&nbsp;</strong></span><br>
+                        <datetimekendo class="datetime time" [defaultTab]="'time'"
+                                       (valueChange)="onChangeOperative($event, actionDetail)"
+                                       [date]="detail.operative" [format]="'HH:mm'" [min]="" [enabled]="true">
+                        </datetimekendo>
+                      </div>
+                      <div class="ml-3 pt-2" [ngClass]="detail.operativeTimeChecked ? 'disable-div' : ''">
+                        <span class="label"></span><br>
+                        <em
+                          [ngClass]="detail.operativeTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                          style="font-size: 14px;" (click)="operativeTimeChecked(actionDetail, true)"></em>
+                      </div>
+                    </div>
+                    <div class="col-md-11 d-flex justify-content-end">
+                      <span class="sio-message-error" *ngIf="detail.quitModeEdit">*El usuario {{detail.userEditing}} te ha sacado del modo de edición en esta acción</span>
+                    </div>
+                  </div>
                 </div>
+              </div>
+              <div id="actionsOne" class="row" *ngIf="i == 0 && !detail.compact">
+                <div class="col-md-12">
+                  <div class="row">
+                    <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                      <div id="actionOne" class="row col-md-12">
+                        <div class="col-md-4 mr-1 max-width-element-full">
+                          <span class="label"></span><br>
+                          <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements"
+                                        [text]="'Seleccione Elemento'"
+                                        (valueChange)="onChangeSelectElement($event, actionDetail)"
+                                        [value]="'id'" [description]="'name'" [enableClear]="false"
+                                        [defaultValue]="detail.elementId" [valuePopupWidth]="'590px'">
+                          </dropdownlist>
+                          <span class="sio-message-error"
+                                *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
+                        </div>
+                        <div class="col-md-2-event-actions">
+                          <div class="row" *ngIf="detail.validatedTypeElement">
+                            <div>
+                              <span class="label"><strong>Indisponible</strong></span><br>
+                              <datetimekendo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeUnavailable($event, actionDetail)"
+                                             [date]="detail.unavailable" [format]="'HH:mm'" [min]="" [enabled]="true">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-2 pt-2" [ngClass]="detail.unavailableTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.unavailableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;" (click)="unavailableTimeChecked(actionDetail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="actionOne" class="col-md-2-event-actions ml-4">
+                          <span class="label"><strong></strong></span><br>
+                          <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'"
+                                        (valueChange)="onChangeSelectAction($event, detail, 1)"
+                                        [value]="'id'" [description]="'description'" [enableClear]="true"
+                                        [defaultValue]="detail.actionTypeId">
+                          </dropdownlist>
+                          <span class="sio-message-error"
+                                *ngIf="detail.errorActionsOne">El campo Acción es obligatorio.</span>
+                        </div>
+                        <div class="col-md-1-event-actions ml-3">
+                          <br>
+                          <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization"
+                                        (change)="onChangePriorAuthorization($event, detail)"
+                                        *ngIf="detail.validatedTypeElement"></ejs-checkbox>
+                        </div>
+                        <div id="actionInstructionOne" class="col-md-2-event-actions mr-4"
+                             [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                          <div id="actionInstructionOne2" class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined) && (detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a')
+                                                                            && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'))">
+                            <div id="actionInstructionOne3">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #instruction class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeInstructionTime($event, detail)"
+                                             [date]="detail.instructionTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div id="actionInstructionOn4" class="ml-1 pt-2"
+                                 [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="occurrenceTimeOne" class="col-md-2-event-actions mr-4">
+                          <div id="occurrenceTimeOne2" class="row"
+                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                            <div id="occurrenceTimeOne3">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #occurence class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                             [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div id="occurrenceTimeOne4" class="ml-1 pt-2"
+                                 [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="confirmationTimeOne" class="col-md-2-event-actions mr-4">
+                          <div id="confirmationTimeOne2" class="row"
+                               *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
+                            <div id="confirmationTimeOne3">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #confirmation class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeConfirmationTime($event, detail)"
+                                             [date]="detail.confirmationTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div id="confirmationTimeOne4" class="ml-1 pt-2"
+                                 [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="checkboxOne" class="col-md-1-event-actions-end">
+                          <br>
+                          <ejs-checkbox #checkbox [checked]="detail.massProcessing"
+                                        (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
+                        </div>
+                        <div id="replicateTimeOne" class="mt-4 mx-0">
+                          <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;"
+                              (click)="replicateTimesFromIcon(detail)"></em>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-1">
+                      <em class="d-flex justify-content-end pointer"
+                          [ngClass]="detail.compact ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
+                          (click)="loadView(actionDetail)"></em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="actionsSecond" class="row" *ngIf="i == 1 && !detail.compact">
+                <div class="col-md-12 py-1">
+                  <div class="row">
+                    <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                      <div class="row col-md-12">
+                        <div class="col-md-4 mr-1" style="padding-left: 4rem !important; max-width: 32.8% !important;">
+                          <span class="label"><strong>Observaciones</strong></span><br>
+                          <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true'
+                                       [value]='detail.description' (input)='onChangeDescription($event, actionDetail)'
+                                       maxlength='30'>
+                          </ejs-textbox>
+                        </div>
+                        <div class="col-md-2-event-actions">
+                          <div class="row" *ngIf="detail.validatedTypeElement">
+                            <div>
+                              <span class="label"><strong>Disponible&nbsp;&nbsp;</strong></span><br>
+                              <datetimekendo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeAvailable($event, actionDetail)"
+                                             [date]="detail.available" [format]="'HH:mm'" [min]="" [enabled]="true">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-2 pt-2" [ngClass]="detail.availableTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.availableTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;" (click)="availableTimeChecked(actionDetail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="idActionDiv" class="col-md-2-event-actions ml-4">
+                          <span class="label"><strong></strong></span><br>
+                          <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'"
+                                        (valueChange)="onChangeSelectAction($event, detail, 2)"
+                                        [value]="'id'" [description]="'description'" [enableClear]="true"
+                                        [defaultValue]="detail.actionTypeId">
+                          </dropdownlist>
+                          <span class="sio-message-error"
+                                *ngIf="detail.errorActionsTwo">El campo Acción es obligatorio.</span>
+                        </div>
+                        <div class="col-md-1-event-actions ml-3">
+                          <br>
+                          <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization"
+                                        (change)="onChangePriorAuthorization($event, detail)"
+                                        *ngIf="detail.validatedTypeElement"></ejs-checkbox>
+                        </div>
+                        <div id="divInstructionId" class="col-md-2-event-actions mr-4"
+                             [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                          <div class="row"
+                               *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined &&
+                               detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' &&
+                               detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
+                            <div id="instructionId">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeInstructionTime($event, detail)"
+                                             [date]="detail.instructionTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="divOccurrenceId" class="col-md-2-event-actions mr-4">
+                          <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                            <div id="occurrenceId">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                             [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-1 pt-2"
+                                 [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="divConfirmationId" class="col-md-2-event-actions mr-4">
+                          <div class="row"
+                               *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
+                            <div id="confirmationId">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeConfirmationTime($event, detail)"
+                                             [date]="detail.confirmationTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-1-event-actions-end"><br>
+                          <ejs-checkbox #checkbox [checked]="detail.massProcessing"
+                                        (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
+                        </div>
+                        <div class="mt-4 mx-0">
+                          <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;"
+                              (click)="replicateTimesFromIcon(detail)"></em>
+                        </div>
+                      </div>
+                      <div class="row d-flex justify-content-end mr-3">
+                        <span class="sio-message-error"
+                              *ngIf="detail.userEditing != '' && detail.userEditing != null && detail.userEditing != undefined && user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario {{detail.userEditing}}</span>
+                      </div>
+                    </div>
+                    <div class="col-md-1">
+                                            <span (click)="clickedEdit(actionDetail)"
+                                                  class="sio-icon ico-editar color-purple mx-1"
+                                                  style="cursor: pointer !important; font-size: 14px;" title="Editar"
+                                                  *ngIf="!detail.modeEdition">
+                                            </span>
+                      <span (click)="clickedDelete(actionDetail)" class="sio-icon ico-eliminar color-purple mx-1"
+                            style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew && enableButtonsActions">
+                                            </span>
+                      <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1"
+                            style="cursor: pointer !important; font-size: 14px;" title="Guardar"
+                            *ngIf="detail.modeEdition && enableButtonsActions" [ngClass]="event.isNew ? 'disable-div':''">
+                                            </span>
+                      <span (click)="clickedCancel(actionDetail)" class="sio-icon ico-cancelado mx-1"
+                            style="cursor: pointer !important; font-size: 14px;" title="Cancelar"
+                            *ngIf="detail.modeEdition && enableButtonsActions">
+                                            </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="actionsOneLite" class="row heigth-div-actions" *ngIf="i == 0 && detail.compact">
+                <div class="col-md-12">
+                  <div class="row">
+                    <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                      <div class="row col-md-12 pt-0 mt-0">
+                        <div class="col-md-1 pt-0" style="max-width: 4.3% !important;">
+                          <ejs-tooltip>
+                            <ng-template #content>
+                              {{detail.operative | date:'dd/MM/yy HH:mm'}}
+                            </ng-template>
+                            <div class="circle" [ngClass]="((detail.operative && detail.operativeTimeChecked) || (detail.available && detail.availableTimeChecked)
+                                                    || ((actionDetail[0].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[0].occurrenceTime != null && actionDetail[0].occurrenceTime != undefined && actionDetail[0].occurrenceTime != '' && actionDetail[0].occurrenceTimeChecked) 
+                                                    || actionDetail[1].actionTypeId == '6adc442e-27ac-4ea0-9d50-c254a01c507f' && actionDetail[1].occurrenceTime != null && actionDetail[1].occurrenceTime != undefined && actionDetail[1].occurrenceTime != '' && actionDetail[1].occurrenceTimeChecked)) 
+                                                     ? 'trafficLightGreen pointer' : 'trafficLightRed pointer'"
+                                 (click)="onChangeTrafficLight(actionDetail)"></div>
+                          </ejs-tooltip>
+                        </div>
+                        <div class="col-md-2 px-0 mr-1 max-width-agent" style="font-size: 13px;">
+                          <span class="label"></span><br>
+                          <span><strong>{{detail.elementCompanyShortName}}</strong></span>
+                        </div>
+                        <div class="col-md-3" style="max-width: 23.3% !important;"></div>
+                        <div class="col-md-2-event-lite ml-4">
+                          <span class="label"><strong></strong></span><br>
+                          <dropdownlist #listActionsOne [data]="actionsEvents" [text]="'Acción'"
+                                        (valueChange)="onChangeSelectAction($event, detail, 1)"
+                                        [value]="'id'" [description]="'description'" [enableClear]="true"
+                                        [defaultValue]="detail.actionTypeId">
+                          </dropdownlist>
+                          <span class="sio-message-error"
+                                *ngIf="detail.errorActionsOne">El campo Acción es obligatorio.</span>
+                        </div>
+                        <div class="col-md-1-event-actions ml-3">
+                          <br>
+                          <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization"
+                                        (change)="onChangePriorAuthorization($event, detail)"
+                                        *ngIf="detail.validatedTypeElement"></ejs-checkbox>
+                        </div>
+                        <div id="withPriorAuthorizationInstructionId" class="col-md-2-event-actions mr-4"
+                             [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                          <div id="instructionValidate" class="row" *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined) && (detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a')
+                                                                            && ((detail.validatedTypeElement && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe') || (detail.elementId == null && detail.elementId == undefined && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'))">
+                            <div id="withPriorAuthorizationInstruction">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #instruction class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeInstructionTime($event, detail)"
+                                             [date]="detail.instructionTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div id="checkInstructionId" class="ml-1 pt-2"
+                                 [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="withOcurrenceId" class="col-md-2-event-actions mr-3">
+                          <div id="actionOcurrenceId" class="row"
+                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                            <div id="OcurrenceId">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #occurence class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                             [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div id="checkOcurrenceId" class="ml-1 pt-2"
+                                 [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="withConfirmationId" class="col-md-2-event-actions mr-4"
+                             style="max-width: 9% !important;">
+                          <div id="actionConfirmationId" class="row"
+                               *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
+                            <div id="actionOcurrenceId">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #confirmation class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeConfirmationTime($event, detail)"
+                                             [date]="detail.confirmationTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div id="actionOcurrenceId" class="ml-1 pt-2"
+                                 [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-1-event-actions-end">
+                          <br>
+                          <ejs-checkbox #checkbox [checked]="detail.massProcessing"
+                                        (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
+                        </div>
+                        <div class="mt-2 mx-0">
+                          <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;"
+                              (click)="replicateTimesFromIcon(detail)"></em>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-1">
+                      <em class="d-flex justify-content-end pointer"
+                          [ngClass]="detail.compact ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
+                          (click)="loadView(actionDetail)"></em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="actionsSecondLite" class="row heigth-div-actions" *ngIf="i == 1 && detail.compact">
+                <div class="col-md-12">
+                  <div id="actionsSecondLite2" class="row">
+                    <div class="col-md-11" [ngClass]="detail.modeEdition ?'':'disable-div'">
+                      <div class="row col-md-12">
+                        <div class="col-md-5 mr-1 padding-element-card">
+                          <span class="label"></span><br>
+                          <dropdownlist #listElements [id]='detail.actionObjectId' [data]="allElements"
+                                        [text]="'Seleccione Elemento'"
+                                        (valueChange)="onChangeSelectElement($event, actionDetail)"
+                                        [value]="'id'" [description]="'name'" [enableClear]="false"
+                                        [defaultValue]="detail.elementId">
+                          </dropdownlist>
+                          <span class="sio-message-error"
+                                *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
+                        </div>
+                        <div id="idActionDiv2" class="col-md-2-event-lite ml-4 width-div-actions">
+                          <span class="label"><strong></strong></span><br>
+                          <dropdownlist #listActionsTow [data]="actionsEvents" [text]="'Acción'"
+                                        (valueChange)="onChangeSelectAction($event, detail, 2)"
+                                        [value]="'id'" [description]="'description'" [enableClear]="true"
+                                        [defaultValue]="detail.actionTypeId">
+                          </dropdownlist>
+                          <span class="sio-message-error"
+                                *ngIf="detail.errorActionsTwo">El campo Acción es obligatorio.</span>
+                        </div>
+                        <div class="col-md-1-event-actions ml-3">
+                          <br>
+                          <ejs-checkbox #checkbox [checked]="detail.withPriorAuthorization"
+                                        (change)="onChangePriorAuthorization($event, detail)"
+                                        *ngIf="detail.validatedTypeElement"></ejs-checkbox>
+                        </div>
+                        <div id="divInstructionId2" class="col-md-2-event-actions mr-4"
+                             [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
+                          <div class="row"
+                               *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
+                            <div id="instructionId2">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #instructionTwo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeInstructionTime($event, detail)"
+                                             [date]="detail.instructionTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-1 pt-2" [ngClass]="detail.instructionTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.instructionTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="instructionTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="divOccurrenceId2" class="col-md-2-event-actions mr-3">
+                          <div class="row" *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                            <div id="occurrenceId2">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #occurenceTwo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeOcurrenceTime($event, detail)"
+                                             [date]="detail.occurrenceTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-1 pt-2"
+                                 [ngClass]="detail.occurrenceTimeChecked || (detail.actionTypeId == null && detail.actionTypeId == undefined) ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.occurrenceTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="ocurrenceTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="divConfirmationId2" class="col-md-2-event-actions mr-4"
+                             style="max-width: 9% !important;">
+                          <div class="row"
+                               *ngIf="(detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') && detail.validatedTypeElement">
+                            <div id="confirmationId2">
+                              <span class="label"><strong></strong></span><br>
+                              <datetimekendo #confirmationTwo class="datetime time" [defaultTab]="'time'"
+                                             (valueChange)="onChangeConfirmationTime($event, detail)"
+                                             [date]="detail.confirmationTime" [format]="'HH:mm'" [min]=""
+                                             [enabled]="detail.actionTypeId != null && detail.actionTypeId != undefined">
+                              </datetimekendo>
+                            </div>
+                            <div class="ml-1 pt-2" [ngClass]="detail.confirmationTimeChecked ? 'disable-div' : ''">
+                              <span class="label"></span><br>
+                              <em
+                                [ngClass]="detail.confirmationTimeChecked ? 'sio-icon ico-recibido-leido' : 'sio-icon ico-enviado pointer'"
+                                style="font-size: 14px;"
+                                (click)="confirmationTimeChecked(actionDetail, detail, true)"></em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-1-event-actions-end"><br>
+                          <ejs-checkbox #checkbox [checked]="detail.massProcessing"
+                                        (change)="onChangeMassProcessing($event, detail)"></ejs-checkbox>
+                        </div>
+                        <div class="mt-2 mx-0">
+                          <em class="sio-icon ico-copiar-tiempo pointer" style="font-size: 20px;"
+                              (click)="replicateTimesFromIcon(detail)"></em>
+                        </div>
+                      </div>
+                      <div class="row d-flex justify-content-end mr-2">
+                        <span class="sio-message-error"
+                              *ngIf="detail.userEditing != '' && detail.userEditing != null &&
+                               detail.userEditing != undefined &&
+                                user.name != detail.userEditing">*Esta acción esta siendo editada por el usuario
+                          {{detail.userEditing}}
+                        </span>
+                      </div>
+                    </div>
+                    <div *ngIf="enableButtonsActions" class="col-md-1">
+                      <span (click)="clickedEdit(actionDetail)"
+                            class="sio-icon ico-editar color-purple mx-1"
+                            style="cursor: pointer !important; font-size: 14px;" title="Editar"
+                            *ngIf="!detail.modeEdition">
+                      </span>
+                      <span (click)="clickedDelete(actionDetail)" class="sio-icon ico-eliminar color-purple mx-1"
+                            style="cursor: pointer !important; font-size: 14px;" title="Eliminar" *ngIf="!detail.isNew">
+                      </span>
+                      <span (click)="clickedSave(actionDetail, false)" class="sio-icon ico-guardar color-purple mx-1"
+                            style="cursor: pointer !important; font-size: 14px;" title="Guardar"
+                            *ngIf="detail.modeEdition" [ngClass]="event.isNew ? 'disable-div':''">
+                      </span>
+                      <span (click)="clickedCancel(actionDetail)" class="sio-icon ico-cancelado mx-1"
+                            style="cursor: pointer !important; font-size: 14px;" title="Cancelar"
+                            *ngIf="detail.modeEdition">
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+            <hr>
+          </div>
         </div>
-        <div class="col-md-12 py-2 d-flex justify-content-center">
-            <div class="row">
-                <button type="button" class="btn sio-btn-secondary" (click)="closeWindow()"
-                    data-dismiss="modal">Cancelar</button>
-                <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Crear</button>
-            </div>
-        </div>
+      </div>
     </div>
+    <div class="col-md-12 py-2 d-flex justify-content-center">
+      <div *ngIf="enableButtonsActions" class="row">
+        <button type="button" class="btn sio-btn-secondary" (click)="closeWindow()"
+                data-dismiss="modal">Cancelar
+        </button>
+        <button type="button" (click)="validateForm()" class="btn sio-btn-primary" [disabled]="!event.isNew">Crear
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

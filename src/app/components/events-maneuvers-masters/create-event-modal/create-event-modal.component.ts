@@ -64,10 +64,10 @@ export class CreateEventModalComponent implements OnInit {
   elementsAsociated = []
   typesList: Array<any> = [];
   detailedCausesByCategory: Array<any> = []
-  dataAnalysis: string = ''
-  dataCANO: Array<any> = ['']
-  event: EventsModel = new EventsModel()
-  eventStatusDescription: TypeValueModel = new TypeValueModel()
+  dataAnalysis: string = '';
+  dataCANO: Array<any> = [''];
+  event: EventsModel = new EventsModel();
+  eventStatusDescription: TypeValueModel = new TypeValueModel();
   utils = new utils();
   utilities = new Utilities();
   date = this.utils.convertDate(new Date());
@@ -79,7 +79,7 @@ export class CreateEventModalComponent implements OnInit {
   rolesList: Array<any> = [];
   elementCanoText: any;
   expandlabel = 'col-md-2';
-
+  validated = null;
   constructor(private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
     private eventManerversControllerService: EventsService,
@@ -89,11 +89,14 @@ export class CreateEventModalComponent implements OnInit {
     this.event.date = this.date;
     this.typesList = environment.typesNewEvent;
     this.event.hasVoltageEvents = this.event.hasFrecuencyEvents = this.event.hasDNA = false;
+    this.validated = this.auth.objectPermissions();
+
   }
 
   ngOnInit() {
     $('#elementsModal').draggable({ handle: '.modal-header' });
     this.dataCANO = environment.yesNotList;
+
   }
 
   redirectLinkManeuvers(){
@@ -134,14 +137,14 @@ export class CreateEventModalComponent implements OnInit {
 
   showModal(modalId: string, createEvent: boolean, eventToEdit?: EventsModel) {
     if (modalId == 'modalNewEvents') {
-      this.createEventMode = createEvent;
       const idStatus = this.utilities.isNullOrUndefined(eventToEdit) ? null : eventToEdit.statusType.id;
-      this.dateTime.date = createEvent ? this.utils.convertDate(new Date()) : eventToEdit.date;
+      this.dateTime.date = eventToEdit.date;
       this.event.date = this.dateTime.date;
-      this.dateTime.ngOnInit()
+      this.dateTime.ngOnInit();
       if (!this.utilities.isNullOrUndefined(eventToEdit)) {
         this.event = JSON.parse(JSON.stringify(eventToEdit));
       }
+      this.event.causeTypeId = eventToEdit.causeTypeId;
       this.setStatus(idStatus);
       if (this.typeCombo.defaultValue == undefined) {
         this.typeCombo.defaultValue = 'Evento red de transporte'
@@ -175,33 +178,45 @@ export class CreateEventModalComponent implements OnInit {
       let rol = this.rolesList.filter(o => o == "SIO_Administrador_XM" || o == "SIO_Analista_XM");
       if (rol.length > 0) {
         if(idStatus == environment.creado){
-          this.stateCombo.enabled = false;
-        }else{
           this.stateCombo.enabled = true;
+        }else{
+          this.stateCombo.enabled = this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION;
         }
       } else {
-        this.stateCombo.enabled = true;        
+        this.stateCombo.enabled = this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION;
       }
       // 
     }
   }
 
   setAllCombobox(event: EventsModel) {
-    const classification = this.classificationList.find(item => item.id === event.cndClassificationId);
-
     this.typeCombo.defaultValue = event.eventType.value;
     this.elementsCombo.defaultValue = event.elementName;
     this.elementCanoText = event.cano ? 'Si' : 'No';
-    this.classificationCombo.defaultValue = this.utilities.isNullOrUndefined(classification) ? null : classification.value;
-    let description = this.utilities.isNullOrUndefined(classification) ? null : classification.description;
-    this.dataAnalysis = this.extractRequireAnalysis(description);
+    if(!this.utilities.isNullOrUndefined(event.element) && this.utilities.isNullOrUndefined(event.cndClassificationId)){
+      if(event.element.esquemaCalidad == 'Str')
+        event.cndClassificationId = 'fa22e224-6ea3-4669-b668-5e1204d04b2c';
+      if(event.element.esquemaCalidad == 'Stn')
+        event.cndClassificationId = 'a6c41ee4-666c-42a5-b687-66903ca26f13';
+
+      this.classificationCombo.defaultValue = event.cndClassificationId;
+    }else{
+      this.classificationCombo.defaultValue = event.cndClassificationId;
+    }
+    this.dataAnalysis = this.extractRequireAnalysis(event.cndClassificationId);
     this.detailedCauses.forEach(cause => {
       if (cause.data.some(data => data.id === event.causeTypeId)) {
         this.categoryCombo.defaultValue = cause.description;
         const detailedCause = cause.data.find(d => d.id === event.causeTypeId);
         this.detailedCauseCombo.defaultValue = this.utilities.isNullOrUndefined(detailedCause) ? null : detailedCause.description;
       }
-    })
+    });
+
+    if(this.utilities.isNullOrUndefined(this.detailedCauseCombo.defaultValue) || this.utilities.isNullOrUndefined(event.causeTypeId)){
+      this.categoryCombo.defaultValue = 'Otros';
+      event.causeTypeId = '6f2a0fbe-dd9d-4bb5-be40-ebcf6a015b09'
+      this.detailedCauseCombo.defaultValue = 'No establecida';
+    }
     this.setComboPrivateProperty();
   }
 
@@ -220,10 +235,9 @@ export class CreateEventModalComponent implements OnInit {
     return categorySelected.data.length == 0 ? [''] : categorySelected.data
   }
 
-  extractRequireAnalysis(description: string) {
-    if(description == null) return ''
-    const requireAnalysis = description.slice(-3);
-    return requireAnalysis == '[1]' ? 'Si' : 'No'
+  extractRequireAnalysis(id: string) {
+    if(id == null) return ''
+    return environment.eventClasificationCND.some(c => c.id == id) ? 'Si' : 'No'
   }
 
   onChangeClassification(event) {
@@ -234,7 +248,7 @@ export class CreateEventModalComponent implements OnInit {
       return;
     }
     this.event.cndClassificationId = event.itemData.id;
-    this.dataAnalysis = this.extractRequireAnalysis(event.itemData.description);
+    this.dataAnalysis = this.extractRequireAnalysis(event.itemData.id);
   }
 
   onChangeType(event) {
@@ -243,7 +257,7 @@ export class CreateEventModalComponent implements OnInit {
       this.event.eventTypeId = event.itemData.id;
       const type = environment.typesEvent.find(item => item.id == event.itemData.id);
       if(this.event.eventType == undefined) this.event.eventType = new TypeValuesModel(); 
-      this.event.eventType.description = type.description; 
+      this.event.eventType.description = type.description;
       this.event.eventType.value = type.value;
       this.event.eventType.id = type.id;  
     }
@@ -251,16 +265,21 @@ export class CreateEventModalComponent implements OnInit {
   }
 
   onChangestatus(event) {
-    if (!event.isInteracted) { return }
-    if (event.itemData != null) { 
+    if (!event.isInteracted) {
+      return;
+    }
+    if (event.itemData != null) {
       this.event.statusTypeId = event.itemData.id;
       let state = environment.typesEventManeuvers.find(item => item.id == event.itemData.id);
-      if(this.event.statusType == undefined) this.event.statusType = new TypeValuesModel(); 
-      this.event.statusType.description = state.description; 
+      if (this.event.statusType == undefined) {
+        this.event.statusType = new TypeValuesModel();
+      }
+      this.event.statusType.description = state.description;
       this.event.statusType.value = state.value;
-      this.event.statusType.id = state.id;  
+      this.event.statusType.id = state.id;
+    } else {
+      this.event.statusTypeId = null
     }
-    else { this.event.statusTypeId = null }
   }
 
 
@@ -348,9 +367,8 @@ export class CreateEventModalComponent implements OnInit {
     this.event['infoAditional']= { description:event.value }
   }
 
-  
   validateEvent() {
-    this.messageError = ''
+    this.messageError = '';
     if (this.event.date == null || this.event.date == "aN/aN/NaN aN:aN") {
       this.messageError = 'El campo Fecha / Hora es obligatorio';
     }

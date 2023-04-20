@@ -1,0 +1,46 @@
+<div class="control-section">
+    <ejs-dialog #settingSaebModal allowDragging='true' [width]='widthModalResult'
+        [animationSettings]='animationSettingsResult' [showCloseIcon]='showCloseIconResult'
+        [position]='positionResult' [visible]='false' [isModal]='true'>
+        <ng-template #header>
+            <div class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="m-1">
+                    <div class="row col-md-12 pb-3">
+                        {{selectedElementName}}
+                    </div>
+                    <div class="row"> 
+                        <div class="col-md-4">
+                            <div class="py-4">        
+                                <label>Compensa &nbsp;</label>     
+                                <ejs-checkbox cssClass="float-right" #subsystemCheckbox (change)='onChangeCompensation($event)'[checked]="compensationCheck" [disabled] ="mode == 'View'">                                    
+                                </ejs-checkbox>                            
+                            </div>
+                            <div>     
+                                <label>Encapsulada &nbsp;</label>       
+                                <ejs-checkbox cssClass="float-right" #subsystemCheckbox (change)='onChangeEncapsulated($event)'[checked]="encapsulatedCheck" [disabled] ="mode == 'View'">                                    
+                                </ejs-checkbox>                           
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="label">Fecha</span><br>
+                            <datetime #compensationDate id="compensationDate" [date]='compensationDate' [enabled]="compensationCheck && (!compensationDatHasValue || isEditingDate)" (valueChange)="onChangeCompensationDate($event)">
+                            </datetime>
+                        </div>  
+                        <div class="col-md-2 edit-saeb-button" *ngIf="compensationDatHasValue && mode != 'View'">
+                            <span class="pointer" [class.opacitybutton] = "!isEditingDate" (click)="onChangeEditingDate()">
+                                <em class="sio-icon color-purple ico-editar"> &nbsp;</em>
+                            </span>
+                        </div>                    
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-secondary" (click)="closeModal()" data-dismiss="modal">Cerrar</button>
+            <button *ngIf="mode != 'View'" [disabled]="!someValueHasChanged" type="button" (click)="saveSetting()" class="btn sio-btn-primary m-1">Guardar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

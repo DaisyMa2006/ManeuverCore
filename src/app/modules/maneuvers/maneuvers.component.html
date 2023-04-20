@@ -3,13 +3,14 @@
     <message [data]="dataMessage"></message>
 
     <ngb-accordion #acc="ngbAccordion" class="sio-accordion" activeIds="custom-panel-1">
-        <ngb-panel id="custom-panel-1" >
+        <ngb-panel id="custom-panel-1">
             <ng-template ngbPanelHeader let-opened="opened">
-                <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">                    
+                <button ngbPanelToggle class="btn w-100 py-0" (click)="collapseCardFilter()">
                     <h3 class="title my-1 text-left">
-                        Filtros de consulta                        
+                        Filtros de consulta
                         <span class="float-right">
-                            <em class="f-12" [ngClass]="(cardFiltersCollapsed) ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
+                            <em class="f-12"
+                                [ngClass]="(cardFiltersCollapsed) ? 'sio-icon ico-arrow-botton' : 'sio-icon ico-arrow-top'"
                                 aria-hidden="false"></em>
                         </span>
                     </h3>
@@ -23,11 +24,8 @@
                                 <div class="col-md-3">
                                     <label class="title m-0">Fecha</label>
                                     <div class="div-date d-block mt-1">
-                                        <date id="filterDate" 
-                                            [date]="date" 
-                                            [format]="'dd/MM/yyyy'"
-                                            [enabled]="validated.BUSCAR_POR_FECHA"
-                                            (valueChange)="searchByDate($event)">
+                                        <date id="filterDate" [date]="date" [format]="'dd/MM/yyyy'"
+                                            [enabled]="validated.BUSCAR_POR_FECHA" (valueChange)="searchByDate($event)">
                                         </date>
                                     </div>
                                 </div>
@@ -37,8 +35,8 @@
                                         <div class="d-flex bd-highlight">
                                             <div class="w-100">
                                                 <ejs-multiselect #multiselect [value]='defaultMultiselect'
-                                                    [dataSource]='states' [mode]='box'
-                                                    [fields]='fields' [enabled]='validated.MODIFICAR_ESTADOS_CONSULTA'
+                                                    [dataSource]='states' [mode]='box' [fields]='fields'
+                                                    [enabled]='validated.MODIFICAR_ESTADOS_CONSULTA'
                                                     [showDropDownIcon]='true'>
                                                 </ejs-multiselect>
                                             </div>
@@ -65,7 +63,8 @@
                                         <div class="d-flex bd-highlight">
                                             <div class="w-100">
                                                 <ejs-textbox cssClass="e-input e-small" placeholder="Buscar"
-                                                    (ngModelChange)="filterConsignments($event)" [(ngModel)]="search.text"
+                                                    (ngModelChange)="filterConsignments($event)"
+                                                    [(ngModel)]="search.text"
                                                     [enabled]='validated.MODIFICAR_CODIGO_CONSULTA'>
                                                 </ejs-textbox>
                                             </div>
@@ -102,23 +101,22 @@
         </div>
         <div *ngIf="validated.VER_GRID" class="mt-3">
             <div class="row my-3">
-                <div class="col-md-5">
+                <div class="col-md-3">
                     <h2 class="subtitle mb-0">Lista de ejecuciones / <strong>{{results}}</strong> registros para el
                         {{dateRealConsult | DDMMYYYY}}</h2>
                 </div>
-                <div class="col-md-7 text-right">
+                <div class="col-md-9 text-right">
                     <a (click)="continuousAfectation()" class="sio-a-primary item-toolbar f-12 pointer"
                         *ngIf="validated.OCULTAR_AFECTACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <em class="sio-icon ico-apertura-continua"></em>
                         Aperturas continuas
                     </a>
                     &nbsp;
-                    <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
-                        *ngIf="validated.AGRUPAR_CONSIGNACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
-                        <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
-                        Agrupar consignaciones
-                    </a>
-                    &nbsp;
+                    <!-- <a #upload (click)="showModalRecele()" class="sio-a-primary item-toolbar pointer"
+                        *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
+                        <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
+                        RECELE
+                    </a> -->
                     <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
                         *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
@@ -130,7 +128,25 @@
                         <img [src]="'img/iconos/ic_ImpactoOperativo.png' | assetUrl" width="20" alt="" />
                         Impacto operativo
                     </a>
-                    &nbsp; 
+                    &nbsp;
+                    <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.AGRUPAR_CONSIGNACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
+                        <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
+                        Agrupar consignaciones
+                    </a>
+                    &nbsp;
+                    <a #upload (click)="initImpact(true)" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
+                        <em class="sio-icon ico-generar-automatica"></em>
+                        Iniciar consignaciones
+                    </a>
+                    &nbsp;
+                    <a #upload (click)="initImpact(false)" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
+                        <em class="sio-icon ico-pendientes-01"></em>
+                        Cerrar sin impacto
+                    </a>
+                    &nbsp;
                     <a (click)="exportQueryToExcel()" class="sio-a-primary item-toolbar f-12 pointer"
                         *ngIf="validated.EXPORTAR_EXCEL" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_excel.png' | assetUrl" width="20" alt="" />
@@ -138,7 +154,9 @@
                     </a>
                     &nbsp;
                     <ejs-tooltip [content]='tooltipShowView'>
-                        <em class='color-purple item-toolbar f-12 ponter' style="font-size: 10px; padding-top: 4px;" [ngClass]="!(showAffectationsView) ? 'sio-icon ico-visual-grid' : 'sio-icon ico-visual-cuadricula'" (click)="definedShowComponent()"></em>
+                        <em class='color-purple item-toolbar f-12 ponter' style="font-size: 10px; padding-top: 4px;"
+                            [ngClass]="!(showAffectationsView) ? 'sio-icon ico-visual-grid' : 'sio-icon ico-visual-cuadricula'"
+                            (click)="definedShowComponent()"></em>
                     </ejs-tooltip>
                 </div>
             </div>
@@ -172,15 +190,21 @@
                         <e-column field='element.typeId' [visible]="false" headerText='Tipo' [filter]='filter'
                             width='53' textAlign='Center'>
                             <ng-template #template let-data>
-                                    <div *ngIf='data.element.typeId != "ND"' class="icono-in-grid">
-                                        <span [class]="'f-25 mr-2 sio-icon ico-'+data.element.typeId"> </span>
-                                    </div>
-                                    <div *ngIf='data.element.typeId == "ND"'>
-                                        <span>ND</span>
-                                    </div>
+                                <div *ngIf='data.element.typeId != "ND"' class="icono-in-grid">
+                                    <span [class]="'f-25 mr-2 sio-icon ico-'+data.element.typeId"> </span>
+                                </div>
+                                <div *ngIf='data.element.typeId == "ND"'>
+                                    <span>ND</span>
+                                </div>
                             </ng-template>
                         </e-column>
-                        <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'></e-column>
+                        <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'>
+                            <ng-template #template let-data>
+                                <div>
+                                    <span class="">{{data.element.name}}</span>
+                                </div>
+                            </ng-template>
+                        </e-column>
                         <e-column field='element.companyShortName' headerText='Agente' width="80">
                             <ng-template #template let-data>
                                 <div>
@@ -236,8 +260,8 @@
                                 </div>
                             </ng-template>
                         </e-column>
-                        <e-column field='flagAuthorization' headerText='Pre autorización' [filter]='filter'
-                            [visible]="false" width='98' textAlign="center">
+                        <e-column field='flagAuthorization' headerText='Pre autorización' [filter]='filter' width='98'
+                            textAlign="center">
                             <ng-template #template let-data>
                                 <div (mouseover)="enablePreAuthorization(data.flows)">
                                     <span
@@ -336,17 +360,19 @@
                         <e-column field='consignmentImpact.hasSuspencion' headerText='Suspensión' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
-                                <div [ngClass]="(validated?.EDITAR_MODAL_SUSPENSION || validated?.VER_MODAL_SUSPENSION_AGENTE_XM || (validated?.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
-                                    <span *ngIf="(validated?.EDITAR_MODAL_SUSPENSION || validated?.VER_MODAL_SUSPENSION_AGENTE_XM || (validated?.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)); else notShowModal">
+                                <div
+                                    [ngClass]="(validated.EDITAR_MODAL_SUSPENSION || validated.VER_MODAL_SUSPENSION_AGENTE_XM || (validated.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
+                                    <span
+                                        *ngIf="(validated.EDITAR_MODAL_SUSPENSION || validated.VER_MODAL_SUSPENSION_AGENTE_XM || (validated.VER_MODAL_SUSPENSION && user['companies'].companiaID == data.element.companyId)); else notShowModal">
                                         <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
-                                        (click)="updateSuspension(data, date)"
-                                        class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
+                                            (click)="updateSuspension(data, date)"
+                                            class="ponter sio-icon ico-suspendida sio-icon-auth"></em>
                                     </span>
                                 </div>
                                 <ng-template #notShowModal>
                                     <span>
-                                        <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'" 
-                                        class="sio-icon ico-suspendida sio-icon-auth"></em>
+                                        <em [ngClass]="data.consignmentImpact.suspencion ? 'color-purple' : 'color-gray'"
+                                            class="sio-icon ico-suspendida sio-icon-auth"></em>
                                     </span>
                                 </ng-template>
                             </ng-template>
@@ -354,16 +380,19 @@
                         <e-column field='consignmentImpact.dna' [visible]="false" headerText='DNA' [filter]='filter'
                             width='85' textAlign="center">
                             <ng-template #template let-data>
-                                <div [ngClass]="(validated?.EDITAR_BANDERA_DNA || (validated?.EDITAR_BANDERA_DNA_NO_CND && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
+                                <div
+                                    [ngClass]="(validated?.EDITAR_BANDERA_DNA || (validated?.EDITAR_BANDERA_DNA_NO_CND && user['companies'].companiaID == data.element.companyId)) ? '' : 'disabled'">
                                     <span *ngIf="data.consignmentImpact.dna == null else showNormalDNA"
                                         (click)="changeConsignmentFlags(data, 1)"
                                         class="ponter color-gray sio-icon ico-indice-generacion sio-icon-auth">
                                     </span>
                                     <ng-template #showNormalDNA>
-                                        <span *ngIf="data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
+                                        <span *ngIf="data.consignmentImpact.dna"
+                                            (click)="changeConsignmentFlags(data, 1)"
                                             class="ponter color-purple sio-icon ico-ig-mayor-umbral sio-icon-auth">
                                         </span>
-                                        <span *ngIf="!data.consignmentImpact.dna" (click)="changeConsignmentFlags(data, 1)"
+                                        <span *ngIf="!data.consignmentImpact.dna"
+                                            (click)="changeConsignmentFlags(data, 1)"
                                             class="ponter color-purple sio-icon-opacity sio-icon ico-ig-menor-umbral sio-icon-auth">
                                         </span>
                                     </ng-template>
@@ -396,23 +425,23 @@
                             </ng-template>
                         </e-column>
 
-                        <e-column field='nextManueverTime' headerText='Próx. Maniobra' [visible]="false" [filter]='filter' width='130'>
+                        <e-column field='nextManueverTime' headerText='Próx. Maniobra' [filter]='filter' width='130'>
                             <ng-template #template let-data>
                                 <span [ngClass]="data.redColorNextManueverTime ? 'sio-red-nextExcecution' : ''">
                                     {{data.nextManueverTime | ddMMyyyy}}
                                 </span>
-                            </ng-template>                            
+                            </ng-template>
                         </e-column>
 
-                        
+
                         <e-column field='flowStatusField' headerText='Secuencia' [filter]='filter' width='160'>
-                            <ng-template id="templateSecuenceManeuvers"  #template let-data>
+                            <ng-template id="templateSecuenceManeuvers" #template let-data>
                                 <div *ngIf="validated.EDITAR_MANIOBRA; else notEditManeuvers">
                                     <div class="row col-md-12 p-0 m-0">
                                         <div class="div-secuencias d-inline-flex sio-mt-10">
                                             <div class="my-auto" *ngFor="let flow of data.flows; let i = index">
-                                               <ejs-tooltip id="tooltipSecuence"  *ngIf="i < 4">
-                                                    <ng-template id="templateSecuence"  #content>
+                                                <ejs-tooltip id="tooltipSecuence" *ngIf="i < 4">
+                                                    <ng-template id="templateSecuence" #content>
                                                         <div id="contentTooltip" class="toolbarContainer">
                                                             <p class="colorLetter">
                                                                 {{data.flows[i].consecutive}}
@@ -426,7 +455,7 @@
                                                     <div class="pointer"
                                                         [ngClass]="[data.flows[i].classColor, i % 2 == 0? 'mx-1': '']"
                                                         (click)="redirectLinkManeuvers(data,flow)">
-                                                        <span>M{{i+1}}</span>
+                                                        <span>M{{i + 1}}</span>
                                                     </div>
                                                 </ejs-tooltip>
                                             </div>
@@ -440,11 +469,13 @@
                                                             </span>
                                                         </div>
                                                     </div>
-                                                 </ejs-tooltip>
+                                                </ejs-tooltip>
                                             </div>
                                             <div class="my-auto">
                                                 <ejs-tooltip content="Crear Maniobra">
-                                                    <div class="create-container-div" *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value)  && (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA))">
+                                                    <div class="create-container-div" *ngIf="(!['Ejecutada', 'Cancelada'].includes(data.actualStatus.value) &&
+                                (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA)) &&
+                                validated.PANEL_CONTROL_EJECUCIONES_CREAR_MANIOBRAS">
                                                         <div class=" ml-1 pointer" (click)="saveManeuver(data)">
                                                             <em
                                                                 class="sio-icon ico-agregar color-purple create-maneuvers-ico"></em>
@@ -471,9 +502,9 @@
                                                     </div>
                                                 </ng-template>
                                                 <a>
-                                                    <span class="{{data.flows[i].classColor}}">M{{i+1}} </span>
+                                                    <span class="{{data.flows[i].classColor}}">M{{i + 1}} </span>
                                                 </a>
-                                           </ejs-tooltip>
+                                            </ejs-tooltip>
                                         </div>
                                         <ejs-tooltip content="Detalle maniobras" *ngIf="data.flows.length > 4">
                                             <div class="create-container-div">
@@ -501,7 +532,7 @@
                     </e-columns>
                 </ejs-grid>
             </div>
-            <affectations-view #showAffectations [date]="date" [validated]="validated" [dataGridReport]="dataGridReport" 
+            <affectations-view #showAffectations [date]="date" [validated]="validated" [dataGridReport]="dataGridReport"
                 [consigmentsFilter]="consigmentsFilter" [tittleConsecutive]="tittleConsecutive"></affectations-view>
         </div>
     </div>
@@ -562,14 +593,14 @@
         <span>ND</span>
     </div>
 </ng-template>
-
+<ng-template #childtemplateElement let-data>
+    <div [ngClass]="data.ifparent === true ? 'font-bold' : 'not-bold'">
+        <span>{{data.name}}</span>
+    </div>
+</ng-template>
 <!-- Modal de fecha inicial de consignaciones -->
-<ejs-dialog #startRealDateModal 
-    [width]='widthModalConsigment'
-    [showCloseIcon]='true'
-    [position]='position' 
-    [visible]='false' 
-    [isModal]='true'>
+<ejs-dialog #startRealDateModal [width]='widthModalConsigment' [showCloseIcon]='true' [position]='position'
+    [visible]='false' [isModal]='true'>
     <ng-template #header>
         <div class="e-dlg-header">{{titleModal}}</div>
     </ng-template>
@@ -587,10 +618,10 @@
                                 Fecha de inicio
                                 <span class="sio-required">*</span>
                             </label>
-                            <datetime #calendar id="realStartDate" (valueChange)='changeStartRealDate($event)'
-                                [date]='realStartDateConsignmentValue'>
-                            </datetime>                          
-                        </div> 
+                            <datetime #calendarConsignament id="realStartDate"
+                                (valueChange)='changeStartRealDate($event)' [date]='realStartDateConsignmentValue'>
+                            </datetime>
+                        </div>
                         <div class="my-auto mx-2" *ngIf="cleanDate">
                             <em class="sio-icon ico-limpiar pointer" (click)="deleteRealStartDate()"></em>
                         </div>
@@ -640,17 +671,19 @@
                     </div>
                 </div>
             </div>
-            <div class="row mx-3 mb-3">                
+            <div class="row mx-3 mb-3">
                 <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
-                <span class="ml-1">Replicar</span>                
+                <span class="ml-1">Replicar</span>
             </div>
         </div>
     </ng-template>
     <ng-template #footerTemplate>
         <button type="button" class="btn sio-btn-secondary mr-3" (click)="closeModalsDates()"
-            data-dismiss="modal">Cerrar</button>
+            data-dismiss="modal">Cerrar
+        </button>
         <button type="button" (click)="updateRealStartDate()" class="btn sio-btn-primary"
-            [disabled]="disabledButtonSaveModalDates || model.CauseRealStartDateChangeId == ''">Guardar</button>
+            [disabled]="disabledButtonSaveModalDates || model.CauseRealStartDateChangeId == ''">Guardar
+        </button>
     </ng-template>
 </ejs-dialog>
 
@@ -716,17 +749,18 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox> <span
-                        class="ml-1">Replicar</span>
+                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                    <span class="ml-1">Replicar</span>
                 </div>
             </div>
         </div>
     </ng-template>
     <ng-template #footerTemplate>
-        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
-            data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()" data-dismiss="modal">Cerrar
+        </button>
         <button type="button" (click)="updateRealEndDate()" class="btn sio-btn-primary"
-            [disabled]="disabledButtonSaveModalDates || model.CauseRealEndDateChangeId == ''">Guardar</button>
+            [disabled]="disabledButtonSaveModalDates || model.CauseRealEndDateChangeId == ''">Guardar
+        </button>
     </ng-template>
 </ejs-dialog>
 
@@ -752,7 +786,7 @@
                                     [ngClass]="'color-'+flagColor"></em>
                             </div>
                             <div class="flex-shrink-1 w-100">
-                                <datetime #calendar id="realStartDate"
+                                <datetime #calendarAffectation id="realStartDate"
                                     (valueChange)='changeStartRealDateElement($event)'
                                     [date]='realStartDateElementValue'>
                                 </datetime>
@@ -823,17 +857,18 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox> <span
-                        class="ml-1">Replicar</span>
+                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                    <span class="ml-1">Replicar</span>
                 </div>
             </div>
         </div>
     </ng-template>
     <ng-template #footerTemplate>
-        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
-            data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()" data-dismiss="modal">Cerrar
+        </button>
         <button type="button" (click)="updateChangeAffectation()" class="btn sio-btn-primary"
-            [disabled]="disabledButtonSaveModalDates || affectations.CauseRealStartDateChangeId == ''">Guardar</button>
+            [disabled]="disabledButtonSaveModalDates || affectations.CauseRealStartDateChangeId == ''">Guardar
+        </button>
     </ng-template>
 </ejs-dialog>
 
@@ -919,17 +954,18 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox> <span
-                        class="ml-1">Replicar</span>
+                    <ejs-checkbox #checkbox [checked]="isReplicate" (change)="changeReplicate()"></ejs-checkbox>
+                    <span class="ml-1">Replicar</span>
                 </div>
             </div>
         </div>
     </ng-template>
     <ng-template #footerTemplate>
-        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
-            data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()" data-dismiss="modal">Cerrar
+        </button>
         <button type="button" (click)="updateEndChangeAffectation()" class="btn sio-btn-primary"
-            [disabled]="disabledButtonSaveModalDates || affectations.CauseRealEndDateChangeId == ''">Guardar</button>
+            [disabled]="disabledButtonSaveModalDates || affectations.CauseRealEndDateChangeId == ''">Guardar
+        </button>
     </ng-template>
 </ejs-dialog>
 
@@ -959,8 +995,8 @@
             </div>
             <div class="modal-footer">
                 <button type="button" (click)="updateLevelImpact()" class="btn sio-btn-primary">Guardar</button>
-                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()"
-                    data-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn sio-btn-secondary" (click)="clearForm()" data-dismiss="modal">Cancelar
+                </button>
             </div>
         </div>
     </div>
@@ -997,7 +1033,7 @@
                         </label>
                         <dropdownlist [data]="statusCauses" [text]="'Seleccione el estado actual'"
                             (valueChange)="changeCause($event)" [value]="'id'" [description]="'value'"
-                            [defaultValue]="statusCauseValue" [enableClear]="false"></dropdownlist>
+                            [defaultValue]="model.CauseStatusChangeId" [enableClear]="false"></dropdownlist>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="title">
@@ -1014,7 +1050,7 @@
                         <label class="title">Observación</label>
                         <textarea formControlName="observation" name="observation"
                             class="form-control form-control-sm sio-textarea" rows="4" maxlength="250">
-            </textarea>
+                        </textarea>
                     </div>
                 </div>
                 <div class="row col-sm-12">
@@ -1027,9 +1063,11 @@
         <ng-template #footerTemplate>
             <ng-template #tieneFecha></ng-template>
             <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModalsDates()"
-                data-dismiss="modal">Cancelar </button>
+                data-dismiss="modal">Cancelar
+            </button>
             <button type="submit" [disabled]="statusChange === true || messageError" class="btn sio-btn-primary"
-                (click)="updateActualStatus()">Guardar </button>
+                (click)="updateActualStatus()">Guardar
+            </button>
         </ng-template>
     </form>
 </ejs-dialog>
@@ -1058,7 +1096,11 @@
 <div class="control-section">
     <ejs-dialog #modalNotification [buttons]='aceptButtons' [header]='tittleNotification' [height]='heightModal'
         [width]='widthModal' [animationSettings]='animationSettings' [showCloseIcon]='showCloseIcon' [visible]='false'
-        [content]='messageNotification' [isModal]='isModal'> </ejs-dialog>
+        [content]='messageNotification' [isModal]='isModal'></ejs-dialog>
 </div>
 <!--Modal Suspension-->
 <suspension-modal #suspensionModal [validated]="validated"></suspension-modal>
+<!--Modal Inicio de consginaciones con y sin impacto-->
+<init-consignment-impact #initConsignmentImpact [validated]="validated"></init-consignment-impact>
+<!--Modal RECELE-->
+<modal-files-recele #receleModal></modal-files-recele>

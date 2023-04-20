@@ -1,0 +1,27 @@
+<div class="control-section">
+    <ejs-dialog #notificationResult allowDragging='true' [width]='widthModalResult'
+        [animationSettings]='animationSettingsResult' [showCloseIcon]='showCloseIconResult'
+        [position]='positionResult' [visible]='false' [isModal]='true'>
+        <ng-template #header>
+            <div class="e-dlg-header">{{titleModalResult}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-1">
+                    <div class="col-md-12 col-sm-12">
+                        <em [ngClass]="{'error' : typeIcon == 'error',
+                        'info' : typeIcon == 'info',
+                        'success' : typeIcon == 'success',
+                        'ico-notificacion-valida': typeIcon == 'success', 'ico-notificacion-error': typeIcon == 'error', 'ico-notificacion-informativo': typeIcon == 'info'}" class="d-flex justify-content-center sio-icon notification-result"></em>
+                    </div>
+                    <div class="col-md-12 col-sm-12 m-2" [innerHTML]="messageResult">
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-primary" (click)="closeModalResult()"
+                data-dismiss="modal">Cerrar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

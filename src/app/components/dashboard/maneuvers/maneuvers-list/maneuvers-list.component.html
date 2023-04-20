@@ -40,17 +40,17 @@
     <e-column field='startDate' headerText='Hora inicio' width="45" type='dateTime' [format]='formatoptions'></e-column>
     <e-column field='consignmentId' headerText='Código' width="40">
       <ng-template #template let-data>
-        <a *ngIf="(data.eventId == null || data.eventId == undefined) && 
+        <a target="_blank" *ngIf="(data.eventId == null || data.eventId == undefined) && 
               (data.consignmentGroup != null && data.consignmentGroup != undefined)" class="sio-a-primary"
           routerLink="/maniobras/maneuvers/dashboard/{{data.consignmentId}}/{{data.id}}/{{data.consignmentGroup.groupNumber}}/{{'A'}}/{{data.startDate | date: 'MM-dd-yyyy'}}">
           <span id="linkManeuvers" class="link-primary-action"><strong>{{data.consignmentId}}</strong></span>
         </a>
-        <a *ngIf="(data.eventId == null || data.eventId == undefined) && (data.consignmentGroup == null || data.consignmentGroup == undefined)"
+        <a target="_blank" *ngIf="(data.eventId == null || data.eventId == undefined) && (data.consignmentGroup == null || data.consignmentGroup == undefined)"
           class="sio-a-primary"
           routerLink="/maniobras/maneuvers/dashboard/{{data.consignmentId}}/{{data.id}}/{{'0'}}/{{'A'}}/{{data.startDate | date: 'MM-dd-yyyy'}}">
           <span id="linkManeuvers" class="link-primary-action"><strong>{{data.consignmentId}}</strong></span>
         </a>
-        <a *ngIf="data.eventId != null && data.eventId != undefined" class="sio-a-primary"
+        <a target="_blank" *ngIf="data.eventId != null && data.eventId != undefined" class="sio-a-primary"
           routerLink="/maniobras/event/dashboard/{{data.id}}">
           <span id="linkManeuvers" class="link-primary-action"><strong>{{data.consignmentId}}</strong></span>
         </a>

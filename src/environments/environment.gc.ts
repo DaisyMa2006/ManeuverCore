@@ -2,6 +2,7 @@ export const environment = {
   production: true,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://appb-sio-maneuver-core-gc-01.azurewebsites.net/',
+  base_url_indicator_api: 'https://xmsioapi-maneuver-indicators-dckr-dev.azurewebsites.net/',
   base_host_RecelePI: 'https://appb-sio-maneuver-recele-gc-02.azurewebsites.net/', 
   base_hostweb: 'https://appf-sio-root-gc-01.azurewebsites.net/',
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
@@ -14,6 +15,7 @@ export const environment = {
     StatusCauses: 'Causas cambio estado',
     causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
+    detailedThermalState: 'Detalle para Cambio Estado',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
     causeType: 'Causa Evento',
@@ -26,6 +28,8 @@ export const environment = {
     esp: 'Actuación ESP',
     cndInstructionString: 'Instrucción CND',
     maneuver: 'Mantenimiento',
+    statusConsignmentApproved: '06f1019e-ec5f-4a73-9c49-f25f9cc32cb6',
+    statusConsignmentInaction: '8975ff4a-09d9-437d-8d75-d1fc7274e12b',
     causePanel:'275e3546-cc5b-4117-a851-a1debb7f8898',
     actionCause:'33f2c9c7-67b2-4885-af1f-a380a42d511d',
     detailedCausesSystem:'ba18a4a3-8158-488c-8367-2e6cbc60d1ab',
@@ -85,6 +89,7 @@ export const environment = {
       id: '1279392f-a504-4522-8301-b743035404dd'
     },
     groupActionTypical: {name: 'Acciones típicas', shortName: 'Acciones típicas', order: 0, id: undefined},
+    //No modificar orden de actionsTypical
     actionsTypical: [
       {
         id: "f1871341-78e5-40e0-b3ae-ac80c2c32916",
@@ -159,6 +164,62 @@ export const environment = {
         description: "Verificación"
       }
     ],
+    actionsTemporary: [
+      {
+        id: "f1871341-78e5-40e0-b3ae-ac80c2c32916",
+        typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+        value: "Abrir",
+        description: "Abrir"
+      },
+      {
+        id: "2708dafa-440f-44be-9455-4af1ad397993",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Despejar Campo",
+        description: "Despejar Campo"
+      },
+      {
+        id: "8ca5131a-b1c1-4365-b0cf-0b511930e0d8",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Aterrizar",
+        description: "Aterrizar"
+      },
+      {
+        id: "c706edba-da80-4e40-ba77-977e47143e4a",
+        typeId: "9303ce99-f32b-47e7-99b8-d233e17e21fb",
+        value: "Indisponible",
+        description: "Indisponible"
+      },
+      {
+        id: "2fa2bee7-1338-48c4-a170-3ce876abc9c7",
+        typeId: "9303ce99-f32b-47e7-99b8-d233e17e21fb",
+        value: "Cambio disponibilidad",
+        description: "Cambio disponibilidad"
+      },
+      {
+        id: "e40cd6ed-50a4-4163-9a51-77f67d67ef47",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Levantar Tierra",
+        description: "Levantar Tierra"
+      },
+      {
+        id: "fe0e1fda-ec94-4690-be63-988f70cda139",
+        typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
+        value: "Preparar Campo",
+        description: "Preparar Campo"
+      },
+      {
+        id: "6adc442e-27ac-4ea0-9d50-c254a01c507f",
+        typeId: "9303ce99-f32b-47e7-99b8-d233e17e21fb",
+        value: "Disponible",
+        description: "Disponible"
+      },
+      {
+        id: "df866346-4a16-4aa9-86f9-2f83c8599ca7",
+        typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+        value: "Cerrar",
+        description: "Cerrar"
+      }
+    ],
     actionShot: {
       id: "87e90e50-a912-4e3d-967d-001b3cf5f9fe",
       typeId: "e8416b20-b71b-4025-b67a-375188f48353",
@@ -202,6 +263,11 @@ export const environment = {
       id: '7d22d046-2880-4475-b738-5b339b8c9550'
     }
     ],
+    default_Value_Panel:{
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
     aditional_Fields_DefaultValue: [{
       description: 'Inicia Consignación',
       defaultValue: '83a4d5b0-1797-46f1-ab84-d1bedb988a70'
@@ -220,7 +286,7 @@ export const environment = {
     },
     {
       description: 'Indisponible',
-      defaultValue: null,
+      defaultValue: 'c24455a0-c863-4cd8-a495-b53d3708f909',
       defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
       defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
       defaultValueTypical: null
@@ -241,7 +307,7 @@ export const environment = {
     },
     {
       description: 'Cambio de disponibilidad',
-      defaultValue: null,
+      defaultValue: 'c24455a0-c863-4cd8-a495-b53d3708f909',
       defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
       defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
       defaultValueTypical: null
@@ -283,8 +349,32 @@ export const environment = {
       defaultValueTypical: null
     },
     {
+      description: 'Preparar Campo',
+      defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
+    {
+      description: 'Levantar Tierra',
+      defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
+    {
+      description: 'Levantar Medidas de Seguridad',
+      defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
+    },
+    {
       description: 'Tomar Medidas de Seguridad',
       defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
     },
     {
       description: 'Subir reactivos',
@@ -335,6 +425,9 @@ export const environment = {
     {
       description: 'Despejar Campo',
       defaultValue: null,
+      defaultValueEvent: '50dc77df-6f0e-444f-a223-fef8f3de3614',
+      defaultValueManeuver: '4a1d5808-dec2-42c1-bfd8-a2979156d9bf',
+      defaultValueTypical: null
     },
     {
       description: 'Aterrizar Equipo',
@@ -410,6 +503,7 @@ export const environment = {
     ////////////////////////////////////////////////////////////////////////
     causaCambioOperativo: 'Causa Cambio Operativo Maniobra',
     consignacionAsociada: 'Consignación Asociada',
+    consignacion: 'Consignación',
     equipoCausante: {
       description: 'Equipo Causante',
       label: 'Elemento Indisponible',
@@ -439,7 +533,8 @@ export const environment = {
     { name: "ValorMW" },
     { name: "ValorMVAR" },
     { name: "ValorkV" },
-    { name: "ValorTAP" }
+    { name: "ValorTAP" },
+    { name: "DNA[MWh]" }
   ],
 
   eventCategories:[
@@ -453,6 +548,16 @@ export const environment = {
     {id:"96b577f1-25ea-40cd-8516-c6d3a34f7cb8", description:"Causa Evento-Otros"},
     {id:"bfcdf803-be2e-4761-b1bf-cbf4569af39d", description:"Causa Evento-Sistema electrico de potencia"},
     {id:"876e5122-46fd-4bb5-ac79-c8586150f28e", description:"Causa Evento-Sistemas secundarios, proteccion, teleproteccion y control"}
+  ],
+  
+  eventClasificationCND:[
+    {id:'e60b93c1-dd16-41bc-884f-183561e0d7f7'},
+    {id:'17513abb-c58e-4004-a8f3-eb46b966b6bd'},
+    {id:'bfd8329a-115f-4a3f-9c31-9380f6cea1ad'},
+    {id:'bc8cc560-8961-4554-9219-c0b881f98303'},
+    {id:'cba2db6b-e8e5-48b8-b8de-5017533609aa'},
+    {id:'d0141075-89da-4c4e-a8d1-3db948ad20df'},
+    {id:'e8ae4b30-bf67-424e-9e06-231e212ec40c'}
   ],
 
   actionsWithFieldsValue: { 
@@ -547,7 +652,7 @@ export const environment = {
 
   defaultCauseConsingment: 'F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3',
   defaultCauseAffectation: 'EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E',
-  defaultCauseAffectationId: 'Cau0163',
+  defaultCauseAffectationId: 'ea4f8b43-32fa-4268-8d95-c5b4ea5c3b6e',
   defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
@@ -763,19 +868,29 @@ export const environment = {
     "EDITAR_BANDERA_DNA_NO_CND" : "EDITAR BANDERA DNA NO CND",
     "AGREGAR_APERTURAS_CONTINUAS" : "AGREGAR APERTURAS CONTINUAS",
     "EDITAR_MODAL_SUSPENSION" : "EDITAR MODAL SUSPENSION",
+    "AGREGAR_ARCHIVO_SUSPENSION_AGENTE" : "AGREGAR ARCHIVO SUSPENSION AGENTE",
+    "AGREGAR_ARCHIVO_SUSPENSION" : "AGREGAR ARCHIVO SUSPENSION",
     "VER_MODAL_SUSPENSION" : "VER MODAL SUSPENSION",
     "VER_MODAL_SUSPENSION_AGENTE_XM" : "VER MODAL SUSPENSION AGENTE XM",
-    "EDITAR_BANDERA_NPC" : "EDITAR BANDERA NPC"
+    "EDITAR_BANDERA_NPC" : "EDITAR BANDERA NPC",
+    "INICIAR_CONSIGNACIONES_AUTOMATICA" : "INICIAR CONSIGNACIONES AUTOMATICA",
+    HABILITAR_BOTONES_TABLA_EVENTOS_MANIOBRAS: 'HABILITAR BOTONES TABLA EVENTOS MANIOBRAS',
+    PANEL_CONTROL_EJECUCIONES_CREAR_MANIOBRAS: 'PANEL CONTROL EJECUCIONES CREAR MANIOBRAS',
+    PESTANA_SECUENCIA_PANEL_EVENTOS: 'PESTANA SECUENCIA PANEL EVENTOS',
+    BOTONES_EVENTOS_NO_PROGRAMADO_TEMPORALES: 'BOTONES EVENTOS NO PROGRAMADO TEMPORALES',
+    HABILITAR_BOTONES_TEMPORALES_EVENTOS: 'HABILITAR BOTONES TEMPORALES EVENTOS',
+    MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION: 'MODAL PANEL EVENTOS MANIOBRAS EDICION',
+    CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN: 'CREAR ACCIONES MANIOBRAS TIPICAS PANEL ADMIN'
   },
-  colors:{
+  colors: {
     confirmationColor: '#440099',
     instructionColor: '#999999',
   },
   panelActions: {
-    "historical": 'Histórico',
-    "consignments": 'Consignaciones',
-    "events": 'Eventos',
-    "voltage": 'Control voltaje'
+    'historical': 'Histórico',
+    'consignments': 'Consignaciones',
+    'events': 'Eventos',
+    'voltage': 'Control voltaje'
   },
 
   receleCategoryCuts: 'CORTES  /   LIMITES DE INTERCAMBIO Y CORTES (MW)',
@@ -787,15 +902,16 @@ export const environment = {
   statusEventInCreated: '47c1e6db-6432-4f07-a415-933094b8fb25',
 
   consignmentState: {
-    executed: "Ejecutada", 
-    cancelled: "Cancelada", 
-    reprogrammed: "Reprogramada",
-    inExecution: "EnEjecucion",
-    inExecutionSuspended: "Ejecucion_Suspendida"
+    executed: 'Ejecutada',
+    cancelled: 'Cancelada',
+    reprogrammed: 'Reprogramada',
+    inExecution: 'EnEjecucion',
+    inExecutionSuspended: 'Ejecucion_Suspendida'
   },
   riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
   subSystemField: 'Subsistema',
+  thermalState: 'Estado térmico',
   recomendationMaintenceValue: "MANTENIMIENTOS",
 
   excludedClassificationForMaster: 'fbdf91e5-723a-497f-9d88-73c90401b83d',
@@ -820,14 +936,15 @@ export const environment = {
   ],
   classificationsForSDLAndOthers: [
     "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
-    "e8ae4b30-bf67-424e-9e06-231e212ec40c", "d0141075-89da-4c4e-a8d1-3db948ad20df"
+    "e8ae4b30-bf67-424e-9e06-231e212ec40c", "d0141075-89da-4c4e-a8d1-3db948ad20df",
+    "1bbf0923-c7bf-4c92-a460-efac9db05d9f"
   ],
   classificationsForActiveCheckCNO: [
     "17513abb-c58e-4004-a8f3-eb46b966b6bd", "e60b93c1-dd16-41bc-884f-183561e0d7f7",
     "bfd8329a-115f-4a3f-9c31-9380f6cea1ad", "088d265a-b6db-4a0b-aec3-4c9305bfc3b4",
     "cba2db6b-e8e5-48b8-b8de-5017533609aa", "e8ae4b30-bf67-424e-9e06-231e212ec40c",
     "d0141075-89da-4c4e-a8d1-3db948ad20df", "bc8cc560-8961-4554-9219-c0b881f98303",
-    "cafa3cc9-d128-467b-a95f-323c9966d452"
+    "cafa3cc9-d128-467b-a95f-323c9966d452", "1bbf0923-c7bf-4c92-a460-efac9db05d9f"
   ],
 
   flagsAuthorization: {
@@ -843,5 +960,101 @@ export const environment = {
   statusCreated: "51B40E3F-7411-44A2-9A78-FB8272818DF5",
   statusApprobed: "01c287fe-b162-4b56-927d-da8d2e90f48f",
   statusFinished: "e02e7166-4326-47ea-ba3a-94cfc5066501",
-  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7"
+  statusInForce: "05bf5348-904c-4945-a42d-20049fd557a7",
+
+  methodsForLoadElementFile: [
+    "validateName", "validateSystem", "validateEncapsulated", "validateTypeId",
+    "validateCompany", "validateSubArea", "validateTensionSE", 
+    "validateSubstation", "validateSubSystem", "validateSubSystem", "validateSubSystem"  
+  ],
+
+  errorsInElementFileByField: [
+    {
+      method: "validateName",
+      errors:["OK", "El nombre del elemento registrado ya existe", "El campo name es obligatorio", "El nombre del elemento debe ser menor a 100 caracteres"]
+    },
+    {
+      method: "validateSystem",
+      errors: ["OK", "El sistema registrado no existe", "El campo system es obligatorio"]
+    },
+    {
+      method: "validateEncapsulated",
+      errors: ["OK", "Solo es posible SI o NO", "El campo encapsulated es obligatorio"]
+    },
+    {
+      method: "validateTypeId",
+      errors: ["OK", "Solo es posible los tipos Derivación, BahiaOp, LineaOP y TransformadorOP", "El campo TypeId es obligatorio"]
+    },
+    {
+      method: "validateCompany",
+      errors: ["OK", "La compañía registrada no existe", "El campo companySName es obligatorio"]
+    },
+    {
+      method: "validateSubArea",
+      errors: ["OK", "La subarea registrada no existe", "El campo subarea es obligatorio"]      
+    },
+    {
+      method: "validateTensionSE",
+      errors: ["OK", "La tensión debe ser numérica", "El campo TensionSE es obligatorio"]      
+    },
+    {
+      method: "validateSubstation",
+      errors: ["OK", "La Subestación registrada no existe", "El campo substation es obligatorio"]      
+    },
+    {
+      method: "validateSubSystem",
+      errors: ["OK", "El subsistema registrado no existe"]      
+    }
+  ],
+
+  systemsList : ["Demanda", "Otros Equipos", "Sdl", "Stn", "Str", "Generación"],
+  qualitySchemeList : ["Stn","Str","Nulo"],
+  typeIdList : ["Derivación", "BahiaOp", "LineaOP", "TransformadorOP"],
+  typeAffectations: ["(AP)", "(RD)", "(CamBarra)", "(D)", "(DD)", "(DA)", "(DP)", "(OpeDeg)"],
+  
+  disabledPriorAuthorizeElementsTypes: {
+    recurso: "Recurso",
+    unidadEolica: "UnidadEolica",
+    unidadSolar: "UnidadSolar",
+    unidadTermica: "UnidadTermica",
+    unidadHidraulica:"UnidadHidraulica",
+    planta:"Planta"
+  },
+
+  methodsForLoadFile: [
+    "validateEvent", "validateMc", "validatePeriod", "validatePens", "validateEns", "validateDate"
+  ],
+
+  errorsInFileByField: [
+    {
+      method: "general",
+      errors:["El archivo no cumple con la estructura especificada en la fila ", ", columna "]
+    },
+    {
+      method: "validateEvent",
+      errors:["OK", "El evento no está registrado.", "El campo # Evento es obligatorio.", "El evento debe estar en estado validado para cargar el ENS."]
+    },
+    {
+      method: "validateMc",
+      errors:["OK", "El mercado no está registrado.", "El campo MC es obligatorio."]
+    },
+    {
+      method: "validatePeriod",
+      errors:["OK", "El periodo no es válido(Ej: P01). Verifique que el periodo esté entre 1 y 24.", "El campo period es obligatorio."]
+    },
+    {
+      method: "validatePens",
+      errors:["OK", "El PENS no es válido. Use la coma como separador decimal.", "El campo PENS es obligatorio."]
+    },
+    {
+      method: "validateEns",
+      errors: ["OK", "El ENS no es válido. Use la coma como separador decimal.", "El campo ENS es obligatorio."]
+    },
+    {
+      method: "validateDate",
+      errors: ["OK", "La fecha no es válida(Ej: 24/12/2022 14:07).","El campo fecha_registro es obligatorio."]
+    }
+  ],
+
+  StatusTypeIdValidated: "EDFB190F-C84E-4DD0-B42E-0D0D32CD6A8F"
 };

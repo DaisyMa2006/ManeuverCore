@@ -8,6 +8,7 @@ import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacor
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 import { SuspensionsService } from '@services/sio/suspensions.service';
 import { TypeValuesService } from '@services/sio/type-values.service';
+import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { ConsignamentsMocks } from '@utils/mocks/consignmentsMocks';
 import { elementsIndexDbMock } from '@utils/mocks/elementsMock';
@@ -71,7 +72,7 @@ describe('SuspensionModalComponent', () => {
 
   it('showModal', () => {
     component.allElements = elementsIndexDbMock;
-    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true };
+    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true, 'AGREGAR_ARCHIVO_SUSPENSION': true, 'AGREGAR_ARCHIVO_SUSPENSION_AGENTE': true };
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
     spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of(dataSuspension.slice()));
     let consigment = consignamentsMocks.loadConsignamentMock().slice();
@@ -81,7 +82,7 @@ describe('SuspensionModalComponent', () => {
 
   it('showModal', () => {
     component.allElements = elementsIndexDbMock;
-    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true };
+    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true, 'AGREGAR_ARCHIVO_SUSPENSION': true, 'AGREGAR_ARCHIVO_SUSPENSION_AGENTE': true };
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
     spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(of([]));
     let consigment = consignamentsMocks.loadConsignamentMock().slice();
@@ -90,6 +91,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('showModal with endDate null', () => {
+    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true, 'AGREGAR_ARCHIVO_SUSPENSION': true, 'AGREGAR_ARCHIVO_SUSPENSION_AGENTE': true };
     component.allElements = elementsIndexDbMock;
     let data = dataSuspension.slice();
     data[1].endDate = null;
@@ -101,6 +103,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('showModal with getSuspensionsByConsignment in error', () => {
+    component.validated = { 'CRUD_MODAL_SUSPENSIONES': true, 'AGREGAR_ARCHIVO_SUSPENSION': true, 'AGREGAR_ARCHIVO_SUSPENSION_AGENTE': true };
     component.allElements = elementsIndexDbMock;
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['show']);
     spyOn(suspensionsService, 'getSuspensionsByConsignment').and.returnValue(throwError({status: 400}));
@@ -151,6 +154,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('changeStartDate', () => {
+    component.$startDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
     component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
     component.changeStartDate(moment('2013-02-12 09:30').toDate());
@@ -158,6 +162,7 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('changeStartDate for dates Error', () => {
+    component.$startDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
     component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
     component.changeStartDate(moment('2013-08-12 09:30').toDate());
@@ -170,31 +175,59 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('changeEndDate', () => {
+    component.$endDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.data = dataSuspension.slice();
     component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
-    component.changeEndDate(moment('2013-02-25 09:30').toDate());
+    component.changeEndDate(moment('2013-02-25 09:30').toDate(),component.data[1]);
     expect(component.startDate).toBeDefined();
   });
 
   it('changeEndDate for dates Error', () => {
+    component.$endDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.data = dataSuspension.slice();
     component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
-    component.changeEndDate(moment('2012-02-25 09:30').toDate());
+    component.changeEndDate(moment('2012-02-25 09:30').toDate(),component.data[0]);
     expect(component.errorEndDate).toBeTrue();
   });
 
   it('changeEndDate for endaDate null', () => {
+    component.$endDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.data = dataSuspension.slice();
     component.startDate = moment('2013-02-08 09:30').format('YYYY-MM-DDTHH:mm');
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
-    component.changeEndDate(null);
+    component.changeEndDate(null,component.data[1]);
     expect(component.endDate).toBeDefined();
   });
 
   it('changeEndDate with startDate null', () => {
+    component.$endDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.data = dataSuspension.slice();
     component.startDate = null;
     component.endDate = moment('2013-02-24 09:30').format('YYYY-MM-DDTHH:mm');
-    component.changeEndDate(moment('2013-03-24 09:30').toDate());
+    component.changeEndDate(moment('2013-03-24 09:30').toDate(),component.data[0]);
     expect(component.endDate).toBeDefined();
+  });
+
+  it('startDateEditChecked', () => {
+    component.$startDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.data = dataSuspension.slice();
+    component.startDate = null;
+    component.saveSuspension = () => {}
+    component.clickedSave = () => {}
+    component.startDateEditChecked(component.data[0], true);
+    expect(component.checkCloseModal).toBeTrue();
+  });
+
+  it('endDateEditChecked', () => {
+    component.$endDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
+    component.data = dataSuspension.slice();
+    component.startDate = null;
+    component.saveSuspension = () => {}
+    component.clickedSave = () => {}
+    component.endDateEditChecked(component.data[0], true);
+    expect(component.checkCloseModal).toBeTrue();
   });
 
   it('changeCause', () => {
@@ -217,7 +250,49 @@ describe('SuspensionModalComponent', () => {
     component.deleteFiles = ['Archivos.pdf'];
     spyOn(sioUploadService, 'removeFiles').and.returnValue(Promise.resolve(true));
     component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
-    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
+    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = dataSuspension.slice();
+    spyOn(suspensionsService, 'managementSuspensions').and.returnValue(of(true));
+    spyOn(suspensionsService, 'updateFlagSuspension').and.returnValue(of(true));
+    component.saveSuspension();
+    expect(suspensionsService.managementSuspensions).toHaveBeenCalled();
+  });
+
+  it('saveSuspension with resp false', () => {
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
+    component.dataOld = [];
+    component.deleteFiles = ['Archivos.pdf'];
+    spyOn(sioUploadService, 'removeFiles').and.returnValue(Promise.resolve(true));
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = dataSuspension.slice();
+    spyOn(suspensionsService, 'managementSuspensions').and.returnValue(of(false));
+    component.saveSuspension();
+    expect(suspensionsService.managementSuspensions).toHaveBeenCalled();
+  });
+
+  it('saveSuspension with error in updateFlagSuspension', () => {
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
+    component.dataOld = [];
+    component.deleteFiles = ['Archivos.pdf'];
+    spyOn(sioUploadService, 'removeFiles').and.returnValue(Promise.resolve(true));
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = dataSuspension.slice();
+    spyOn(suspensionsService, 'managementSuspensions').and.returnValue(of(true));
+    spyOn(suspensionsService, 'updateFlagSuspension').and.returnValue(throwError({status: 400}));
+    component.saveSuspension();
+    expect(suspensionsService.updateFlagSuspension).toHaveBeenCalled();
+  });
+
+  it('saveSuspension checkCloseModal', () => {
+    component.dataGridSelect = consignamentsMocks.loadConsignamentMock().slice()[0];
+    component.data = [consignamentsMocks.loadConsignamentMock().slice()[0]];
+    component.dataOld = [];
+    component.checkCloseModal = true;
+    component.deleteFiles = ['Archivos.pdf'];
+    spyOn(sioUploadService, 'removeFiles').and.returnValue(Promise.resolve(true));
+    component.$suspensionModal = jasmine.createSpyObj('DialogComponent', ['hide']);
+    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = dataSuspension.slice();
     spyOn(suspensionsService, 'managementSuspensions').and.returnValue(of(true));
     spyOn(suspensionsService, 'updateFlagSuspension').and.returnValue(of(true));
     component.saveSuspension();
@@ -230,7 +305,7 @@ describe('SuspensionModalComponent', () => {
     component.dataOld = [];
     component.deleteFiles = ['Archivos.pdf'];
     spyOn(sioUploadService, 'removeFiles').and.returnValue(Promise.reject({status: 400}));
-    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = [];
+    component.createSuspensions = component.updateSuspensions = component.deleteSuspensions = dataSuspension.slice();
     component.createObjectForsaveSuspensions = () => { return {createSuspensions: component.createSuspensions,updateSuspensions: component.updateSuspensions,deleteSuspensions: component.deleteSuspensions}}
     spyOn(suspensionsService, 'managementSuspensions').and.returnValue(throwError({status: 400}));
     component.saveSuspension();
@@ -260,6 +335,8 @@ describe('SuspensionModalComponent', () => {
     component.modalBulkUploadActions = jasmine.createSpyObj('DialogComponent', ['show']);
     component.data = dataSuspension.slice();
     component.modalBulkUploadActions.showModal = () => {};
+    component.clickedEdit = () => {};
+    component.clickedSave = () => {};
     component.receivedFileLoad({dataId: dataSuspension[0].id, file: {name: ''}, deleteFile: 'Archivo.pdf'})
     expect(component.deleteFiles[0]).toEqual('Archivo.pdf');
   });

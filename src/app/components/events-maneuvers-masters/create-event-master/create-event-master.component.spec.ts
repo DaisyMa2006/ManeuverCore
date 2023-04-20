@@ -27,6 +27,7 @@ import { MasterEventsAction } from '@models/event-master-actions.model';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 describe('CreateEventMasterComponent', () => {
   let component: CreateEventMasterComponent;
@@ -50,7 +51,8 @@ describe('CreateEventMasterComponent', () => {
         HttpModule,
         HttpClientTestingModule,
         RouterTestingModule,
-        NgbModule
+        NgbModule,
+        BrowserAnimationsModule
       ],
       providers: [
         AuthenticationService,
@@ -278,8 +280,9 @@ describe('CreateEventMasterComponent', () => {
     expect(component.editEventMaster).toHaveBeenCalled();
   });
 
-  it('should test service when this retur for the catch', () => {
+  it('should test service when this retur for the catch', () => { //Falla
     spyOn(eventsMastersService, 'createEvent').and.returnValue(Promise.reject({status: 500}));
+    component.actionsEvent = [];
     component.createEventMasterModel = () => {return new EventsMastersModel()}
     component.createEventMaster();
     expect(eventsMastersService.createEvent).toHaveBeenCalled();
@@ -295,7 +298,12 @@ describe('CreateEventMasterComponent', () => {
     component.checkDNA = true;
     component.checkENS = false;
     component.checkCNO = true;
+    component.defaultStatus = environment.statusForEventMaster.created;
     component.dataEditEvent = eventMasters.slice()[0];
+    component.actionsEvent = component.dataEditEvent.masterEventsActions;
+    component.startDateCreateZone = jasmine.createSpyObj('startDateCreateZone', ['setValue']);
+    component.endDateCreateZone = jasmine.createSpyObj('endDateCreateZone', ['setValue']);
+    component.agentList = [];
     spyOn(eventsMastersService, 'updateEvent').and.returnValue(of(true));
     component.createOrEditThen = () => {}
     component.editEventMaster();
@@ -312,8 +320,13 @@ describe('CreateEventMasterComponent', () => {
     component.checkDNA = true;
     component.checkENS = false;
     component.checkCNO = true;
+    component.defaultStatus = environment.statusForEventMaster.created;
     component.dataEditEvent = eventMasters.slice()[0];
+    component.actionsEvent = component.dataEditEvent.masterEventsActions;
     spyOn(eventsMastersService, 'updateEvent').and.returnValue(throwError({ status: 400 }));
+    component.startDateCreateZone = jasmine.createSpyObj('startDateCreateZone', ['setValue']);
+    component.endDateCreateZone = jasmine.createSpyObj('endDateCreateZone', ['setValue']);
+    component.agentList = [];
     component.createOrEditThen = () => {}
     component.editEventMaster();
     expect(eventsMastersService.updateEvent).toHaveBeenCalled();

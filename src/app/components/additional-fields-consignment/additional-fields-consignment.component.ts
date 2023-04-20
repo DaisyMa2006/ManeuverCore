@@ -27,9 +27,9 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
   consignments: Array<any> = [];
   dataGridConsignment: any;
   utils: any;
-  startDateFilter: any;
-  endDateFilter: any;
-  minStartDate: any;
+  startDateFilter: Date;
+  endDateFilter: Date;
+  minStartDate: Date;
   action: ActionsModel;
   cardFiltersCollapsed: boolean = false;
   messageError = null;
@@ -71,7 +71,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
     let startDate = new Date(dateConsult);
     let endDate = new Date(dateConsult);
     this.startDateFilter = new Date(startDate.setDate(startDate.getDate() - 1));
-    this.minStartDate = moment(moment(this.startDateFilter).subtract('1', 'month')).format('MM/01/YYYY 00:00');
+    this.minStartDate = moment(moment(this.startDateFilter).subtract('1', 'month')).toDate();
     this.endDateFilter = new Date(endDate.setDate(endDate.getDate() + 1));
     this.disabledButtonSearch = this.utilities.isNullOrUndefined(this.startDateFilter) || this.utilities.isNullOrUndefined(this.endDateFilter) ? true : false;
     
@@ -92,6 +92,7 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
         item.scheduledEndDate = this.utils.convertDateddMMyyyy(item.scheduledEndDate);
         return item
       });
+      this.consignments = this.filterConsigments(this.consignments );
       this.loadingScreenService.stopLoading();
     })
     .catch((err) => {
@@ -106,6 +107,14 @@ export class AdditionalFieldsConsignmentComponent implements OnInit {
         );
         this.sioAlertService.alert(alertModel);
     });
+  }
+
+  filterConsigments(consignments){    
+    let occurenceValue = moment(this.utilities.setDateWithFormat(this.action.occurrenceTime, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime();
+    return consignments.filter(consigment =>
+      moment(this.utilities.setDateWithFormat(consigment.scheduledStartDate, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime() <= occurenceValue
+      && occurenceValue <= moment(this.utilities.setDateWithFormat(consigment.scheduledEndDate, 'DD/MM/YYYY HH:mm', 'MM/DD/YYYY HH:mm')).toDate().getTime()
+      );
   }
 
   sortingByHighestDate(consignments) {
