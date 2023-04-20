@@ -1929,7 +1929,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if (!this.utilities.isNullOrUndefined(fileSelect)) {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             subscribe((result) => {
-              if (!this.utilities.isNullOrUndefined(result) && result.ok) {
+              if (result) {
                 this.onFileRemove();
                 this.loadingScreenService.stopLoading();
                 let datemessage = moment(date).format('DD/MM/YYYY');
