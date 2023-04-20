@@ -37,28 +37,24 @@ describe('ModalFlowsComponent', () => {
 
   it('should open maneuvers when panel is maneuvers', () => {
     $.fn.hide = () => {}
-    $.fn.modal = () => {}
     component.data = {id: '123wfcfgfd', flowConsignmentGroup: {groupNumber: '1'}, actualStatus: {id: 'Ejecutada'}};
     let data = {flowId: '514254d25421'}
-    component.date = new Date();
-    let router: Router;
-    router = TestBed.get(Router);
-    spyOn(router, 'navigate');
     component.panel = 'maneuvers';
+    spyOn(window, 'open');
+    component.date = '2020-02-23';
     component.openManeuvers(data);
-    expect(router.navigate).toHaveBeenCalled();
+    expect(window.open).toHaveBeenCalled();
   });
 
   it('should open maneuvers when panel is event', () => {
     $.fn.hide = () => {}
     $.fn.modal = () => {}
     let data = {flowId: '514254d25421'};
-    let router: Router;
-    router = TestBed.get(Router);
-    spyOn(router, 'navigate');
     component.panel = 'event';
+    spyOn(window, 'open');
+    component.date = '2020-02-23';
     component.openManeuvers(data);
-    expect(router.navigate).toHaveBeenCalled();
+    expect(window.open).toHaveBeenCalled();
   });
 
   it('should open maneuvers', () => {
