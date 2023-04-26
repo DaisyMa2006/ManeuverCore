@@ -1,7 +1,7 @@
 const locale: any  = {
     "es": {
         "tab": {
-            "closeButtonTitle": "Cerca"
+            "closeButtonTitle": "Cerrar"
         },
         "colorpicker": {
             "Apply": "Aplicar",
@@ -277,7 +277,7 @@ const locale: any  = {
             "Click to follow link": "Haga clic para seguir el enlace",
             "Continue Numbering": "Continuar numerando",
             "Bookmark name": "Nombre del marcador",
-            "Close": "Cerca",
+            "Close": "Cerrar",
             "Restart At": "Reiniciar en",
             "Properties": "Propiedades",
             "Name": "Nombre",
@@ -436,7 +436,7 @@ const locale: any  = {
             "keepFormat": "Mantener"
         },
         "dialog": {
-            "close": "Cerca"
+            "close": "Cerrar"
         },
         "querybuilder": {
             "StartsWith": "Comienza con",
@@ -609,7 +609,7 @@ const locale: any  = {
             "rows": "Filas",
             "columns": "Columnas",
             "values": "Valores",
-            "close": "Cerca",
+            "close": "Cerrar",
             "cancel": "Cancelar",
             "delete": "Borrar",
             "calculatedField": "Campo calculado",
@@ -709,7 +709,7 @@ const locale: any  = {
             "dropTextMobile": "Agregue campos y edite la fórmula aquí.",
             "dropAction": "El campo calculado no se puede colocar en ninguna otra región, excepto el eje de valores.",
             "search": "Buscar",
-            "close": "Cerca",
+            "close": "Cerrar",
             "cancel": "Cancelar",
             "delete": "Borrar",
             "alert": "Alerta",
@@ -897,7 +897,7 @@ const locale: any  = {
             "start": "comienzo",
             "end": "Final",
             "more": "Más",
-            "close": "Cerca",
+            "close": "Cerrar",
             "cancel": "Cancelar",
             "noTitle": "(Sin título)",
             "delete": "Borrar",
