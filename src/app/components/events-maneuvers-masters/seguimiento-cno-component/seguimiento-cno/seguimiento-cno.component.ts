@@ -99,7 +99,7 @@ export class SeguimientoCnoComponent implements OnInit {
     };
     this.loadingScreenService.startLoading();
     this.followUpService.getFollowUpCno(paramsSend).pipe(
-      finalize(() => this.loadingScreenService.stopLoading)
+      finalize(() => this.loadingScreenService.stopLoading())
     ).subscribe(resp => {
       this.dataSourceSeguimiento = resp;
     });
