@@ -25,6 +25,8 @@ export const environment = {
     causesEventMasters: 'Tipo de causa',
     system: 'Sistemas',
     cause: 'Causa',
+    thermalState: 'Estado térmico',
+    configuration: 'Configuración',
     event: 'Evento',
     esp: 'Actuación ESP',
     cndInstructionString: 'Instrucción CND',
