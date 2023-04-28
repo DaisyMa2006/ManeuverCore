@@ -911,6 +911,7 @@ export const environment = {
   },
   riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
+  systemSTN: "Stn",
   subSystemField: 'Subsistema',
   thermalState: 'Estado térmico',
   recomendationMaintenceValue: "MANTENIMIENTOS",
@@ -932,6 +933,7 @@ export const environment = {
   ],
   classificationsForSTREvent: [
     "b233e378-9a53-49cd-beb4-bedec8b26548", "cafa3cc9-d128-467b-a95f-323c9966d452",
+    "1a23203f-8b7e-48da-b06a-b8d4ae9299de", "bc8cc560-8961-4554-9219-c0b881f98303",
     "1a23203f-8b7e-48da-b06a-b8d4ae9299de", "bc8cc560-8961-4554-9219-c0b881f98303",
     "ca25eaf8-bed6-455e-90a9-e4ff96bd379d", "fa22e224-6ea3-4669-b668-5e1204d04b2c"
   ],

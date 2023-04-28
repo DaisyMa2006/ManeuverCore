@@ -29,7 +29,8 @@ export class SeguimientoCnoComponent implements OnInit {
   public formatoptions: Object;
 
   @ViewChild('initialDate') public initialDate: DateComponent;
-  valueInitialDate = moment(new Date()).date(1).format('MM/DD/YYYY HH:mm');
+  valueInitialDate = moment(new Date()).date(1).subtract(1, 'months')
+    .set({hour: 0, minute: 0}).format('MM/DD/YYYY HH:mm');
 
   @ViewChild('endDate') public endDate: DateComponent;
   valueEndDate = moment(new Date()).endOf('month').set({hour: 23, minute: 59}).format('MM/DD/YYYY  HH:mm');

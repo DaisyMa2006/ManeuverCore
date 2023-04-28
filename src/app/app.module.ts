@@ -165,6 +165,9 @@ import { ModalFilesReceleComponent } from './components/modal-files-recele/modal
 import { EventsMastersSAEBNoSurpassesGoalComponent } from './components/events-maneuvers-masters/events-masters-saeb-no-surpasses-goal/events-masters-saeb-no-surpasses-goal.component';
 import { SeguimientoCnoComponent } from './components/events-maneuvers-masters/seguimiento-cno-component/seguimiento-cno/seguimiento-cno.component';
 import { ModalSeguimientoCnoComponent } from './components/modal-seguimiento-cno/modal-seguimiento-cno.component';
+import { ModalEventsMastersComponent } from './components/modal-events-masters/modal-events-masters.component';
+import { ModalElementsMasterComponent } from './components/modal-elements-master/modal-elements-master.component';
+import {ElementsServiceEvent} from './events/elements.service.event';
 
 @NgModule({
   declarations: [
@@ -260,6 +263,8 @@ import { ModalSeguimientoCnoComponent } from './components/modal-seguimiento-cno
     EventsMastersSAEBNoSurpassesGoalComponent,
     SeguimientoCnoComponent,
     ModalSeguimientoCnoComponent,
+    ModalEventsMastersComponent,
+    ModalElementsMasterComponent,
   ],
   entryComponents: [
     MessageComponent
@@ -322,6 +327,7 @@ import { ModalSeguimientoCnoComponent } from './components/modal-seguimiento-cno
     DateTimeServiceEvent,
     DragManeuverServiceEvent,
     EventManeuverServiceEvent,
+    ElementsServiceEvent,
     ClockServiceEvent,
     UserServiceEvent,
     ActionsServiceEvent,

@@ -13,4 +13,7 @@ export class FollowUpService {
   getFollowUpCno(followUpRequest): Observable<any[]> {
     return this.httpClient.post<any[]>('FollowUpCno/getFollowUpCno', followUpRequest);
   }
+  createFollowUpCno(followUpRequest): Observable<any[]> {
+    return this.httpClient.post<any[]>('FollowUpCno/createFollowUpCno', followUpRequest);
+  }
 }
