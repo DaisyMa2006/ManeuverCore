@@ -49,10 +49,10 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     this.searchSettings = {fields: ['consecutive'], operator: 'contains', ignoreCase: true};
     this.filterSettings = {type: 'Menu'};
     this.toolbarEventMaster = [
-      {text: 'Añadir Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'}
+      {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'}
     ];
     this.toolbarIdentifiedAssets = [
-      {text: 'Añadir Activos identificados', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewAffectation'}
+      {text: 'Nuevos Activos identificados', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewAffectation'}
     ];
   }
   showModal() {
