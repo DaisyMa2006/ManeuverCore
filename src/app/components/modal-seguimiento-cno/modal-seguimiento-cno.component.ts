@@ -18,7 +18,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public animationModal = {effect: 'None'};
   public boolShowClose = true;
   public position: object = {X: 'center', Y: 'top'};
-  public titleModal = 'Añadir activo causante';
+  public titleModal = 'Activo causante';
   public filterSettings: any;
   public selectionSettings: any;
   DataEventMaster = [];
