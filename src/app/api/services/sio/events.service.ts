@@ -94,6 +94,10 @@ export class EventsService {
     let body = res.json();
     return body || {};
   }
+
+  getEventByConsecutive(consecutive: string){
+  return this.httpClient.get(`event/getByConsecutive/${consecutive}`);
+  }
 }
 
 
