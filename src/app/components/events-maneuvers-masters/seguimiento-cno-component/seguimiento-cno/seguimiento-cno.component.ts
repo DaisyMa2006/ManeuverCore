@@ -84,11 +84,11 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   changeData(event, field: string): void {
-    /*if (field === 'initialDate') {
+    if (field === 'initialDate') {
       this.initialDate.setValue(event);
     } else {
       this.endDate.setValue(event);
-    }*/
+    }
   }
 
   onSearchCno(): void {
