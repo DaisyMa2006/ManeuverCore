@@ -22,9 +22,9 @@
                             <events-masters [statusEvent]="statusEventMasters"></events-masters>
                         </ng-template>
                     </e-tabitem>
-                  <e-tabitem>
+                  <e-tabitem *ngIf="validated.HABILITAR_PANEL_SECUENCIA_CNO">
                     <ng-template #headerText>
-                      <div>Siguimiento CNO</div>
+                      <div>Seguimiento CNO</div>
                     </ng-template>
                     <ng-template #content>
                       <br>

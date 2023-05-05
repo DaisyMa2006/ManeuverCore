@@ -93,20 +93,17 @@ export class ModalFilesReceleComponent implements OnInit {
   }
 
   loadReportsById(){
-    this.loadingScreenService.startLoading();
     const idRecele:any = this.$gridFiles.getSelectedRecords();
+    if(idRecele.length == 0){
+      this.sioAlertService.alert(new SioAlertModel({type: "info",title: "", text: 'Debe seleccionar un RECELE.'}));
+      return
+    }
+    this.loadingScreenService.startLoading();
     this.receleService.loadReportsById(Guid.parse(idRecele[0].id),this.objectDate.dayOfWeek,this.objectDate.formatServer).subscribe(() =>{
       this.closeModal();
       this.loadingScreenService.stopLoading();
       let datemessage =moment(this.date).format('DD/MM/YYYY');
-      const successalertModel = new SioAlertModel(
-        {
-          type: "success",
-          title: "",
-          text: 'El RECELE para el ' + datemessage + ' fue cargado de forma exitosa.'
-        }
-      );
-      this.sioAlertService.alert(successalertModel);
+      this.sioAlertService.alert(new SioAlertModel( { type: "success", title: "", text: 'El RECELE para el ' + datemessage + ' fue cargado de forma exitosa.'}));
     },
     errorLoadFiles =>{
       this.loadingScreenService.stopLoading();

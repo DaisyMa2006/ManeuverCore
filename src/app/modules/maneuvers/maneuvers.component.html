@@ -587,7 +587,7 @@
 </ng-template>
 <ng-template #childtemplateTypeElement let-data>
     <div *ngIf='data.urlTypeElement != "ND"' class="icono-in-grid">
-        <span [class]="'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"> </span>
+        <span [ngClass]="(data.urlTypeElement)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"></span>
     </div>
     <div *ngIf='data.urlTypeElement == "ND"'>
         <span>ND</span>
