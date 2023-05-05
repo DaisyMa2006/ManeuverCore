@@ -112,7 +112,12 @@
                         Aperturas continuas
                     </a>
                     &nbsp;
-                    <a #upload (click)="showModalRecele()" class="sio-a-primary item-toolbar pointer"
+                    <!-- <a #upload (click)="showModalRecele()" class="sio-a-primary item-toolbar pointer"
+                        *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
+                        <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
+                        RECELE
+                    </a> -->
+                    <a #upload (click)="file.click()" class="sio-a-primary item-toolbar pointer"
                         *ngIf="validated.CARGAR_ARCHIVO_RECELE" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Recele.png' | assetUrl" width="20" alt="" />
                         RECELE
@@ -130,12 +135,14 @@
                         Agrupar consignaciones
                     </a>
                     &nbsp;
-                    <a #upload (click)="initImpact(true)" class="sio-a-primary item-toolbar f-12 pointer" *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
+                    <a #upload (click)="initImpact(true)" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
                         <em class="sio-icon ico-generar-automatica"></em>
                         Iniciar consignaciones
                     </a>
                     &nbsp;
-                    <a #upload (click)="initImpact(false)" class="sio-a-primary item-toolbar f-12 pointer" *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
+                    <a #upload (click)="initImpact(false)" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
                         <em class="sio-icon ico-pendientes-01"></em>
                         Cerrar sin impacto
                     </a>
@@ -192,11 +199,11 @@
                             </ng-template>
                         </e-column>
                         <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'>
-                          <ng-template #template let-data>
-                            <div>
-                              <span class="">{{data.element.name}}</span>
-                            </div>
-                          </ng-template>
+                            <ng-template #template let-data>
+                                <div>
+                                    <span class="">{{data.element.name}}</span>
+                                </div>
+                            </ng-template>
                         </e-column>
                         <e-column field='element.companyShortName' headerText='Agente' width="80">
                             <ng-template #template let-data>
@@ -588,7 +595,7 @@
 </ng-template>
 <ng-template #childtemplateElement let-data>
     <div [ngClass]="data.ifparent === true ? 'font-bold' : 'not-bold'">
-        <span >{{data.name}}</span>
+        <span>{{data.name}}</span>
     </div>
 </ng-template>
 <!-- Modal de fecha inicial de consignaciones -->
@@ -1043,7 +1050,7 @@
                         <label class="title">Observación</label>
                         <textarea formControlName="observation" name="observation"
                             class="form-control form-control-sm sio-textarea" rows="4" maxlength="250">
-            </textarea>
+                        </textarea>
                     </div>
                 </div>
                 <div class="row col-sm-12">
