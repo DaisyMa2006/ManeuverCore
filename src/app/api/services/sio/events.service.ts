@@ -1,27 +1,28 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Http,Response} from '@angular/http';
-import { Observable } from 'rxjs';
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {Http, Response} from '@angular/http';
+import {Observable} from 'rxjs';
 
 //Models
-import { EventsModel } from '../../../model/events.model'
+import {EventsModel} from '../../../model/events.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EventsService {
 
-  constructor(private http: Http,private httpClient: HttpClient) { } 
-
-  getLastEvents(idEvent): Promise<any>{
-    return this.http
-    .get(`Event?eventId=${idEvent}`)
-    .toPromise()
-    .then(this.extractArrayData)
-    .catch(this.handleError);
+  constructor(private http: Http, private httpClient: HttpClient) {
   }
 
-  getEventsByDate(date: string): Promise<any>{
+  getLastEvents(idEvent): Promise<any> {
+    return this.http
+      .get(`Event?eventId=${idEvent}`)
+      .toPromise()
+      .then(this.extractArrayData)
+      .catch(this.handleError);
+  }
+
+  getEventsByDate(date: string): Promise<any> {
     return this.http
       .get(`Event/getbyday/${date}`)
       .toPromise()
@@ -29,7 +30,7 @@ export class EventsService {
       .catch(this.handleError);
   }
 
-  getEventsByDateRange(startdate: string, endDate:string ): Promise<any>{
+  getEventsByDateRange(startdate: string, endDate: string): Promise<any> {
     return this.http
       .get(`Event/getEventsByDateRange/${startdate}/${endDate}`)
       .toPromise()
@@ -37,7 +38,7 @@ export class EventsService {
       .catch(this.handleError);
   }
 
-  getEventById(id: string): Promise<any>{
+  getEventById(id: string): Promise<any> {
     return this.http
       .get(`Event/getById/${id}`)
       .toPromise()
@@ -45,30 +46,30 @@ export class EventsService {
       .catch(this.handleError);
   }
 
-  createEvent(Event: EventsModel): Promise<any>{
+  createEvent(Event: EventsModel): Promise<any> {
     return this.http
-    .post('event/create', Event)
-    .toPromise()
-    .then(this.extractDataResponse)
-    .catch(this.handleError);
+      .post('event/create', Event)
+      .toPromise()
+      .then(this.extractDataResponse)
+      .catch(this.handleError);
   }
 
-  deleteEvent(id: string){
+  deleteEvent(id: string) {
     return this.http
-    .post(`event/delete/${id}`, id)
-    .toPromise()
-    .then(this.extractDataResponse)
-    .catch(this.handleError);
+      .post(`event/delete/${id}`, id)
+      .toPromise()
+      .then(this.extractDataResponse)
+      .catch(this.handleError);
   }
 
   getEventsByFilters(filters): Observable<any> {
     return this.httpClient.post('event/getEventsByFilters', filters);
   }
 
-    /**
+  /**
    * Edición de eventos
-   * @param events 
-   * @param id 
+   * @param events
+   * @param id
    */
   updateEvent(events: EventsModel): Promise<any> {
     return this.http
@@ -80,11 +81,11 @@ export class EventsService {
 
   private extractArrayData(res: Response) {
     let body = res.json();
-    return body ||  [];
+    return body || [];
   }
 
   private handleError(error: any): Promise<any> {
-      return Promise.reject(error.message || error);
+    return Promise.reject(error.message || error);
   }
 
   private extractDataResponse(res: Response) {
@@ -95,8 +96,8 @@ export class EventsService {
     return body || {};
   }
 
-  getEventByConsecutive(consecutive: string){
-  return this.httpClient.get(`event/getByConsecutive/${consecutive}`);
+  getEventByConsecutive(consecutive: string) {
+    return this.httpClient.get(`event/getByConsecutive/${consecutive}`);
   }
 }
 

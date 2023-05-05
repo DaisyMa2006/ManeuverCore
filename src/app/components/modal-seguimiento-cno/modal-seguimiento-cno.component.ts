@@ -10,6 +10,11 @@ import convertString from '@utils/utilities';
 import {Subscription} from 'rxjs';
 import {ElementsServiceEvent} from '../../events/elements.service.event';
 import {FollowUpService} from '@services/sio/follow-up.service';
+import {finalize} from 'rxjs/operators';
+import {LoadingScreenService} from '@services/sio/loading-screen.service';
+import {SioAlertService} from '@shared/services/sio-alerts.service';
+import * as moment from 'moment/moment';
+import sioAlertMessage from '@utils/template/sioAlertMessage';
 
 @Component({
   selector: 'app-modal-seguimiento-cno',
@@ -37,7 +42,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public toolbarEventMaster: (ToolbarItems | ItemModel)[];
   public toolbarElementMaster: (ToolbarItems | ItemModel)[];
   public widthModal = '35%';
-
+  private sioAlert: any;
   allElements: Array<any> = [];
   utilities = new convertString();
 
@@ -52,10 +57,12 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   };
 
   constructor(
+    private loadingService: LoadingScreenService,
     private followUpService: FollowUpService,
+    private sioAlertService: SioAlertService,
     private elementControllerService: ElementControllerService,
     private elementsServiceEvent: ElementsServiceEvent) {
-
+    this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
   ngOnInit(): void {
@@ -63,18 +70,23 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     this.getElements();
   }
 
-  closeModal(): void{
+  closeModal(): void {
     this.$modalDialog.hide();
   }
+
   getElements() {
+    this.loadingService.startLoading();
     this.elementControllerService.index()
       .then((elements) => {
+
         this.allElements = [...elements[0]];
         if (!this.utilities.isNullOrUndefined(this.elementsServiceSuscribe)) {
           this.elementsServiceEvent.loadElements(true);
         }
+        this.loadingService.stopLoading();
       })
       .catch((error) => {
+        this.loadingService.stopLoading();
         // this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
@@ -86,18 +98,19 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     this.searchSettings = {fields: ['consecutive'], operator: 'contains', ignoreCase: true};
     this.filterSettings = {type: 'Menu'};
     this.toolbarEventMaster = [
-      {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'}
+      {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventMaster'}
     ];
     this.toolbarElementMaster = [
-      {text: 'Nuevos Activos identificados', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewAffectation'}
+      {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'}
     ];
   }
+
   showModal() {
     this.$modalDialog.show();
   }
 
   onChangeDate(event: any): void {
-    throw new Error('Not implemented');
+    this.datePublic = moment(event).toDate();
   }
 
   toolbarEventsClick(args: any): void {
@@ -117,8 +130,16 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       eventMaster: this.dataEventsMaster,
       elementsMaster: this.dataElementMaster
     };
-    this.followUpService.createFollowUpCno(params).subscribe(response => {
-      console.info(response);
+    this.loadingService.startLoading();
+    this.followUpService.createFollowUpCno(params).pipe(
+      finalize(() => {
+        this.loadingService.stopLoading();
+      })
+    ).subscribe(response => {
+      if (response.length > 0) {
+        this.sioAlert.userMessages('success', "Seguimiento CNO agregado correctamente");
+        this.closeModal();
+      }
     });
   }
 
@@ -133,9 +154,9 @@ export class ModalSeguimientoCnoComponent implements OnInit {
 
   deleteObject(selectItem, typeElement: string): void {
     if (typeElement === 'elements') {
-      const indexObj = this.dataElementMaster.findIndex(item => item.elementId === selectItem.elementId);
-      if (indexObj !== -1) {
-        this.dataElementMaster.splice(indexObj, 1);
+      const indexObjEle = this.dataElementMaster.findIndex(item => item.elementId === selectItem.elementId);
+      if (indexObjEle !== -1) {
+        this.dataElementMaster.splice(indexObjEle, 1);
         this.dataElementMaster = [...this.dataElementMaster];
       }
       return;

@@ -52,14 +52,17 @@
   </ngb-accordion>
 
   <div class="sio-grid-12">
-    <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true"
+    <ejs-grid #gridSecuencial id="gridSecuencial" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true"
               [allowFiltering]="true" [allowTextWrap]='true' [sortSettings]='sortOptions'
               [pageSettings]="pageSettings" [searchSettings]="searchSettings"
+              (rowSelected)='rowSelected($event)'
+              (rowDeselected)='rowSelected()'
               [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
               [dataSource]='dataSourceSeguimiento' [toolbar]="toolbarOptions"
               [height]='height.gridHeight' (toolbarClick)='toolbarClick($event)'
     >
       <e-columns>
+        <e-column type='checkbox' width='20'></e-column>
         <e-column field='consecutiveEvent' headerText='Consecutivo'
                   [filter]='filter' width='50' isPrimaryKey='true'>
         </e-column>
