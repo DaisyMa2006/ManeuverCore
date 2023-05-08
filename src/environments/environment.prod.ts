@@ -8,6 +8,9 @@ export const environment = {
   sass_azure_storage: '?sp=r&st=2022-09-05T19:25:38Z&se=2032-09-06T03:25:38Z&spr=https&sv=2021-06-08&sr=c&sig=AVpeM9mgwGOtLlQA%2BlyP5BwHTagCDq%2Bt1vTlxrtdoUM%3D',
   base_hostweb: 'https://sio.xm.com.co/',
   menu_url: '/proyectos/operaciones',
+  type_actions_id:[
+    {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
+  ],
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',

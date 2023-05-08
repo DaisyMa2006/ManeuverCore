@@ -8,6 +8,9 @@ export const environment = {
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/filesoperations/',
   sass_azure_storage: '',
   menu_url: '/proyectos/operaciones',
+  type_actions_id:[
+    {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
+  ],
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',

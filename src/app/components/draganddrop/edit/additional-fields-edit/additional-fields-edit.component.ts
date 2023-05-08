@@ -641,7 +641,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
               }));
         });
-      this.loadThemralAndConfiguration(false);
+      if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
+        promises.push(this.loadThemralAndConfiguration(false));
+      
       Promise.all(promises).then(() => {
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
         resolve(true);
@@ -650,15 +652,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   loadThemralAndConfiguration(optionThermal){
-    this.loadingScreenService.startLoading();
     return new Promise((resolve) => {
-      this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(resp => {
-        console.log(resp.data.thermalGeneratingUnits.thermalUnit.xmThermalGeneratingUnitFuels);
+      this.loadingScreenService.startLoading();
+      this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(data => {
+        console.log(data.thermalGeneratingUnits.thermalUnit.xmThermalGeneratingUnitFuels);
         let listConfig: any = [];
-        resp.data.thermalGeneratingUnits.configurationUnit.forEach(config => {
+        data.thermalGeneratingUnits.configurationUnit.forEach(config => {
           listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
         });
-        const setValueThermal = optionThermal ?  null : 'Tibio';
+        const setValueThermal = optionThermal ?  null : '3d1143d6-bf02-4b61-813e-2e0dfa9c4752';
         this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,setValueThermal,listConfig)
         console.log(this.listFields);
         this.loadingScreenService.stopLoading();
@@ -901,8 +903,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
     
     if (label == environment.thermalState) 
       this.action.thermalStateId = event.itemData.id;
-    if (label == environment.type_values.configuration) 
+    if (label == environment.type_values.configuration){
       this.action.configurationId = event.itemData.value;
+      this.action.configurationDesc = event.itemData.description;
+    } 
 
     this.validateEmptyFields(null, event);
   }

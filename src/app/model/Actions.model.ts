@@ -97,6 +97,7 @@ export class ActionsModel extends Deserializable {
     plantCEN: string;
     reverseNotificationGenerated: boolean;
     configurationId: string;
+    configurationDesc: string;
     thermalStateId: string;
     //#region Informacion Adicional
     notification?: NotificationModel;

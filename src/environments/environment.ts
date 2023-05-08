@@ -1,14 +1,17 @@
 export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
-  // base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
-   base_host: 'http://localhost:55504/',
+  base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
+  //  base_host: 'http://localhost:55504/',
   base_url_indicator_api: 'https://xmsioapi-maneuver-indicators-dckr-dev.azurewebsites.net/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dckr-dev.azurewebsites.net/',
   base_hostweb: 'https://xmsioweb-root-dev.azurewebsites.net/',
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/suspension-flag/',
   sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828496D919&sr=c&sig=RYW0Hl8n7mSZdK8bhmCbum5%2FwfGDsoIUeOc8vZZxlXc%3D',
   menu_url: '/proyectos/operaciones',
+  type_actions_id:[
+    {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
+  ],
   type_values: {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
