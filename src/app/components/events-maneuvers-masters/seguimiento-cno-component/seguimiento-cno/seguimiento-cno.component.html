@@ -28,8 +28,8 @@
             <div class="col-md-2">
               <label class="title m-0">Fecha final</label>
               <div class="div-date d-block mt-1">
-                <date #endDate id="endDate" [date]="valueEndDate" [format]="'dd/MM/yyyy  HH:mm'" (valueChange)="changeData($event,'endDate')">
-                </date>
+                <datetime #endDate id="endDate" [date]="valueEndDate" [format]="'dd/MM/yyyy HH:mm'" (valueChange)="changeData($event,'endDate')">
+                </datetime>
               </div>
             </div>
             <div class="col-md-3 col-sm-12">
@@ -52,17 +52,19 @@
   </ngb-accordion>
 
   <div class="sio-grid-12">
-    <ejs-grid #gridSecuencial id="gridSecuencial" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true"
-              [allowFiltering]="true" [allowTextWrap]='true' [sortSettings]='sortOptions'
-              [pageSettings]="pageSettings" [searchSettings]="searchSettings"
-              (rowSelected)='rowSelected($event)'
-              (rowDeselected)='rowSelected()'
-              [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
-              [dataSource]='dataSourceSeguimiento' [toolbar]="toolbarOptions"
-              [height]='height.gridHeight' (toolbarClick)='toolbarClick($event)'
+    <ejs-grid #gridSecuencial id='gridSecuencial' [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
+              [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings" [showColumnChooser]="true"
+              [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
+              [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='dataSourceSeguimiento'
+              [allowTextWrap]='true' [toolbar]='toolbarOptions'
+              (toolbarClick)='toolbarClick($event)'
+              (rowSelected)='rowSelected($event)' (rowDeselected)='rowSelectedOrDeselected($event)'
+              allowReordering='true'
+              [height]='height.gridHeight'
     >
       <e-columns>
         <e-column type='checkbox' width='20'></e-column>
+
         <e-column field='consecutiveEvent' headerText='Consecutivo'
                   [filter]='filter' width='50' isPrimaryKey='true'>
         </e-column>

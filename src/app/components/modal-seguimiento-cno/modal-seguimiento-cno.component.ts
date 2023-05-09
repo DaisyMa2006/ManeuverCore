@@ -25,7 +25,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
 
   public animationModal = {effect: 'None'};
   public boolShowClose = true;
-  DataEventMaster = [];
+  isCreated = true;
   public childGrid: GridModel;
   public dataElementMaster = [];
   public dataEventsMaster = [];
@@ -71,6 +71,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   }
 
   closeModal(): void {
+
     this.$modalDialog.hide();
   }
 
@@ -78,7 +79,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     this.loadingService.startLoading();
     this.elementControllerService.index()
       .then((elements) => {
-
         this.allElements = [...elements[0]];
         if (!this.utilities.isNullOrUndefined(this.elementsServiceSuscribe)) {
           this.elementsServiceEvent.loadElements(true);
@@ -101,11 +101,38 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventMaster'}
     ];
     this.toolbarElementMaster = [
-      {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'}
+      {text: 'Nuevos Activos Identificados', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'}
     ];
   }
 
-  showModal() {
+  showModal(eventSelected = null) {
+    this.isCreated = true;
+    if (eventSelected?.parentId) {
+      this.isCreated = false;
+      this.loadingService.startLoading();
+      this.followUpService.getEventByParentId(eventSelected.parentId).pipe(
+        finalize(() => {
+          this.loadingService.stopLoading();
+        })
+      ).subscribe(result => {
+        const [{id, consecutiveEvent, descriptionEvent, datePublish}] = result;
+        this.datePublic = moment(datePublish).toDate();
+        this.dataEventsMaster = [{
+          id,
+          consecutive: consecutiveEvent,
+          description: descriptionEvent
+        }];
+        result.map(a => {
+          const params = {
+            id: a.id,
+            companyShortName: a.elementName,
+            typeId: a.stateTypeId,
+          };
+          this.dataElementMaster = [...this.dataElementMaster, params];
+        });
+
+      });
+    }
     this.$modalDialog.show();
   }
 
@@ -118,13 +145,18 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     if (id === 'btnNewElement') {
       this.modalElementMaster.showModal(
         [],
-        this.allElements.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR || itemElement.esquemaCalidad === environment.systemSTN));
+        this.allElements.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR ||
+          itemElement.esquemaCalidad === environment.systemSTN));
     } else {
       this.modalEventsmaster.showModalEvent();
     }
   }
 
-  saveEventMaster() {
+  saveEventMaster(): void {
+    if (this.dataElementMaster.length === 0 || this.dataEventsMaster.length === 0) {
+      this.sioAlert.userMessages('error', 'Debes selecionar Maestro y Activos identificados.');
+      return;
+    }
     const params = {
       datePublish: this.datePublic,
       eventMaster: this.dataEventsMaster,
@@ -137,7 +169,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       })
     ).subscribe(response => {
       if (response.length > 0) {
-        this.sioAlert.userMessages('success', "Seguimiento CNO agregado correctamente");
+        this.sioAlert.userMessages('success', 'Seguimiento CNO agregado correctamente');
         this.closeModal();
       }
     });
@@ -166,5 +198,12 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       this.dataEventsMaster.splice(indexObj, 1);
       this.dataEventsMaster = [...this.dataEventsMaster];
     }
+  }
+
+  onDialogClose() {
+    this.datePublic = new Date();
+    this.dataEventsMaster = [];
+    this.dataElementMaster = [];
+    // Add your triggers here
   }
 }

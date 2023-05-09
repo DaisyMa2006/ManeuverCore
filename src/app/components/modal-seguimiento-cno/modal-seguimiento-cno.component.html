@@ -1,5 +1,6 @@
 <ejs-dialog #modalDialog allowDragging='true' [width]='widthModal'
             [animationSettings]='animationModal' [showCloseIcon]='boolShowClose'
+            (close)='onDialogClose()'
             [position]='position' [visible]='false' [isModal]='true'>
   <ng-template #header>
     <div class="e-dlg-header">{{titleModal}}</div>
@@ -23,11 +24,12 @@
                         [toolbar]="toolbarEventMaster" (toolbarClick)='toolbarEventsClick($event)'>
                 <e-columns>
                   <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
-                  <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='100'></e-column>
+                  <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='80'></e-column>
                   <e-column field='description' headerText='Descripción' [filter]='filter' width='55'></e-column>
                   <e-column field='id' headerText='Acciones' width='20'>
                     <ng-template #template let-element>
-                      <button id="deleteEvents" type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
+                      <button id="deleteEvents" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
+                              title="Eliminar"
                               (click)="deleteObject(element,'event')"
                       ></button>
                     </ng-template>
@@ -55,9 +57,10 @@
                   </e-column>
                   <e-column field='elementId' headerText='Acciones' width='20'>
                     <ng-template #template let-element>
-                      <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
+                      <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
+                              title="Eliminar"
                               (click)="deleteObject(element, 'elements')"
-                              ></button>
+                      ></button>
                     </ng-template>
                   </e-column>
                 </e-columns>
@@ -70,8 +73,11 @@
   </ng-template>
   <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
-    <button id="botonGuardar" type="button" class="btn sio-btn-primary" (click)="saveEventMaster()">Guardar</button>
+    <button id="botonGuardar" type="button" class="btn sio-btn-primary"
+            (click)="saveEventMaster()">{{ isCreated ? 'Guardar' : 'Actualizar' }}</button>
   </ng-template>
 </ejs-dialog>
-<app-modal-events-masters #modalEventsMaster (addingEvents)='setElementsInGrid($event, "events")'></app-modal-events-masters>
-<app-modal-elements-master #modalElementsMaster (addingElements)='setElementsInGrid($event, "elements")'></app-modal-elements-master>
+<app-modal-events-masters #modalEventsMaster
+                          (addingEvents)='setElementsInGrid($event, "events")'></app-modal-events-masters>
+<app-modal-elements-master #modalElementsMaster
+                           (addingElements)='setElementsInGrid($event, "elements")'></app-modal-elements-master>

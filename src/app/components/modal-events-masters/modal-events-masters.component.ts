@@ -35,15 +35,18 @@ export class ModalEventsMastersComponent implements OnInit {
   }
 
   addingEvent() {
+    console.info(this.eventsSelected)
     this.addingEvents.emit(this.eventsSelected);
     this.closeModal();
   }
+
   headerCellInfoDesact(args: any) {
     if (!this.callPage) {
       // tslint:disable-next-line:no-unused-expression
       args.node.getElementsByClassName('e-checkbox-wrapper')[0] && args.node.getElementsByClassName('e-checkbox-wrapper')[0].remove();
     }
   }
+
   onChangeDate(event: any): void {
   }
 
@@ -64,9 +67,8 @@ export class ModalEventsMastersComponent implements OnInit {
   closeModal(): void {
     this.modalEventMaster.hide();
   }
+
   rowSelectedOrDeselected() {
     this.eventsSelected = this.grid.getSelectedRecords();
-
   }
-
 }
