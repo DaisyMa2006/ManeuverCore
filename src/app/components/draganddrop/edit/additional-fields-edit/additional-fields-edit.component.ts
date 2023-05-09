@@ -319,13 +319,12 @@ export class AdditionalFieldsEditComponent implements OnInit {
       promises = promises.concat(this.iterationListForSetFieldBySubsystem(action));
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
         .forEach(itemList => {
-
           let valueList = this.action['espName'];
           this.listFields.push([[this.suplementarySchemes, valueList], itemList.label]);
         })
 
+      promises = promises.concat(this.loadThemralAndConfiguration(true));
       promises = promises.concat(this.iterationListForSetListField(action));
-      this.loadThemralAndConfiguration(true);
       Promise.all(promises).then(() => {
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
         resolve(true);
@@ -655,17 +654,63 @@ export class AdditionalFieldsEditComponent implements OnInit {
     return new Promise((resolve) => {
       this.loadingScreenService.startLoading();
       this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(data => {
-        console.log(data.thermalGeneratingUnits.thermalUnit.xmThermalGeneratingUnitFuels);
         let listConfig: any = [];
-        data.thermalGeneratingUnits.configurationUnit.forEach(config => {
+        data.configurationUnit.forEach(config => {
           listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
         });
-        const setValueThermal = optionThermal ?  null : '3d1143d6-bf02-4b61-813e-2e0dfa9c4752';
-        this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,setValueThermal,listConfig)
+        if(optionThermal)
+          this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig);
+        else{
+          this.defineThermalStateByOcurrencia(data.thermalUnit.xmThermalGeneratingUnitFuels).then(resp =>{
+            this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,resp,listConfig);
+          });
+        }
         console.log(this.listFields);
         this.loadingScreenService.stopLoading();
         resolve(true);
       })
+    });
+  }
+
+  defineThermalStateByOcurrencia(xmThermalGeneratingUnitFuels) {
+    return new Promise((resolve) => {
+      let occurrenceTime = moment();
+      let filtersActions = {
+        "dateTo": occurrenceTime.format('MM/DD/YYYY HH:mm:ss'),
+        "actionTypeIds": ["b4bbb793-8c24-4e2d-8159-e673580e1d0c"],
+        "statusIds": [environment.type_values.statusEjecutadaAction, environment.type_values.statusValidatedAction],
+        "sourceAgents": true,
+        "sourceCND": true,
+        "limitTo": 10000
+      }
+      this.actionService.filterActions(filtersActions).then(ActionsInService => {
+        const resp = [...this.utilities.sortingByLessDate(ActionsInService, 'occurrenceTime')];
+        if (ActionsInService.length > 0) {
+          let responseState: string = '';
+          const t: any = occurrenceTime.diff(moment(resp[ActionsInService.length - 1].ocurrrenceTime), 'hours');
+          xmThermalGeneratingUnitFuels.forEach(xtg => {
+            if(!this.utilities.isNullOrUndefined(xtg.coldStartTime)){
+              const cold = eval(xtg.coldStartTime.replace('t', t));
+              if (cold)
+                responseState = environment.type_values.listThermalState.cold;
+            }
+            if(!this.utilities.isNullOrUndefined(xtg.hotStartTime)){
+              const hot = eval(xtg.hotStartTime.replace('t', t));
+              if (hot)
+                responseState = environment.type_values.listThermalState.hot;
+            }
+            if(!this.utilities.isNullOrUndefined(xtg.warmStartTime)){
+              const warm = eval(xtg.warmStartTime.replace('t', t));
+              if (warm)
+                responseState = environment.type_values.listThermalState.warm;
+            }
+          });
+          resolve(responseState);
+        }
+      },
+        errorGetFilterActions => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorGetFilterActions));
+        });
     });
   }
 

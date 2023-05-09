@@ -13,6 +13,11 @@ export const environment = {
     {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
   ],
   type_values: {
+    listThermalState: {
+      "hot": '97a16f0f-b0f8-4ab2-91cc-d542492189f1',
+      "cold": '5928ad91-45a1-496d-8cf1-95b412e0abc4',
+      "warm": '3d1143d6-bf02-4b61-813e-2e0dfa9c4752'
+    },
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
