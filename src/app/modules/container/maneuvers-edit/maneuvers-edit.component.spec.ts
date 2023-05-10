@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import {ComponentFixture, fakeAsync, TestBed, tick, waitForAsync} from '@angular/core/testing';
 import { ManeuversEditComponent } from './maneuvers-edit.component';
 import { ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -27,7 +27,7 @@ import { TypicalFlowService } from 'src/app/api/services/sio/typical-flow.servic
 import { TypeValuesServiceMock } from '@mocks/servicesMock/typeValuesServiceMock';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of } from 'rxjs';
+import {of, Subject} from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { elementsIndexDbMock, elementsMock, elementsMockClass, elementsOfCneZone, subSystemsMock } from '@mocks/elementsMock';
 import { EventsService } from 'src/app/api/services/sio/events.service';
@@ -44,7 +44,7 @@ import { ManeuverStateTracker } from '@services/sio/maneuver-state-tracker.servi
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
-describe('ManeuversEditComponent', () => {
+fdescribe('ManeuversEditComponent', () => {
   let component: ManeuversEditComponent;
   let fixture: ComponentFixture<ManeuversEditComponent>;
   let flowServices: FlowService;
@@ -65,6 +65,9 @@ describe('ManeuversEditComponent', () => {
   let typeValuesControllerService: TypeValuesControllerService;
   let maneuverStateTracker: ManeuverStateTracker;
 
+  afterEach(() => {
+    component.updateFlowSuscription.unsubscribe();
+  });
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ManeuversEditComponent,
@@ -191,7 +194,7 @@ describe('ManeuversEditComponent', () => {
   it('fn clearForm in maneuvers edit option maneuvers', () => {
     component.ngOnInit();
     component.typePanel = 'maneuvers';
-    component.hasPermission = () => { return false }
+    component.hasPermission = () => { return false };
     spyOn(component, "setTemplateValues");
     component.clearForm();
     expect(component.setTemplateValues).toHaveBeenCalled();

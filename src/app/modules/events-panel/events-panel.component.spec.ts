@@ -11,8 +11,9 @@ import {TypeValuesService} from 'src/app/api/services/sio/type-values.service';
 import {AuthenticationService} from 'src/app/auth/authentication.service';
 
 import {EventsPanelComponent} from './events-panel.component';
+import {AuthenticationMock} from '@mocks/authenticationMock';
 
-fdescribe('EventsPanelComponent', () => {
+describe('EventsPanelComponent', () => {
   let component: EventsPanelComponent;
   let fixture: ComponentFixture<EventsPanelComponent>;
   let typeValuesService: TypeValuesService;
@@ -29,7 +30,7 @@ fdescribe('EventsPanelComponent', () => {
       ],
       providers: [
         TypeValuesService,
-        AuthenticationService,
+        {provide: AuthenticationService, useClass: AuthenticationMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         {
           provide: ActivatedRoute, useValue: {
