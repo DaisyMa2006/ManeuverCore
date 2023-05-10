@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
-  base_host: 'https://localhost:5001/',
+  base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
   //  base_host: 'http://localhost:55504/',
   base_url_indicator_api: 'https://xmsioapi-maneuver-indicators-dckr-dev.azurewebsites.net/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dckr-dev.azurewebsites.net/',

@@ -487,6 +487,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
     let arraysResultForValidate = this.getMasterEventsNoApplyValidate(eventsSelected);
     eventsSelected = arraysResultForValidate['masterEventsToValidate'];
+    console.info(eventsSelected);
     if(eventsSelected.length > 0) {
       this.loadingScreenService.startLoading();
       this.eventsMastersService.validateEvents(eventsSelected).subscribe(() => {
@@ -533,12 +534,13 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     return message;
   }
 
-  getMasterEventsNoApplyValidate(masterEvents:any[]){
-    const masterEventsRejected = masterEvents.filter(x=> x['masterEventsActions'].length == 0 && x['masterEventAditionalInfo']['hasENS']);
+  getMasterEventsNoApplyValidate(masterEvents: any[]) {
+    console.info(masterEvents);
+    const masterEventsRejected = masterEvents.filter(x => x['masterEventsActions'].length > 0 && (x['masterEventAditionalInfo']['hasENS'] !== undefined && x['masterEventAditionalInfo']['hasENS']));
     const masterEventsToValidate = masterEvents.filter(x => !masterEventsRejected.includes(x));
     return {
-      masterEventsToValidate : masterEventsToValidate,
-      masterEventsRejected : masterEventsRejected
+      masterEventsToValidate: masterEventsToValidate,
+      masterEventsRejected: masterEventsRejected
     };
   }
 
@@ -612,14 +614,14 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     return valueToValidate;
   }
 
-  getMarketList(){ 
+  getMarketList(){
     this.marketService.getAllMarketList()
-      .then((data) => {        
+      .then((data) => {
         this.marketList = data;
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });      
+      });
   } 
 
   getTypeEnsList(){

@@ -44,7 +44,7 @@ import { ManeuverStateTracker } from '@services/sio/maneuver-state-tracker.servi
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 
-fdescribe('ManeuversEditComponent', () => {
+describe('ManeuversEditComponent', () => {
   let component: ManeuversEditComponent;
   let fixture: ComponentFixture<ManeuversEditComponent>;
   let flowServices: FlowService;
@@ -65,9 +65,6 @@ fdescribe('ManeuversEditComponent', () => {
   let typeValuesControllerService: TypeValuesControllerService;
   let maneuverStateTracker: ManeuverStateTracker;
 
-  afterEach(() => {
-    component.updateFlowSuscription.unsubscribe();
-  });
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ManeuversEditComponent,
@@ -981,7 +978,7 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
     component.typePanel = 'maneuvers';
     const elementTest = elementsMock.slice()[0];
     const actionTest = actionsMock.slice()[0];
-    let result = component.createNewActionModel(elementTest,actionTest,'',[]);
+    let result = component.createNewActionModel(elementTest, actionTest, '', []);
     expect(result).toBeDefined();
   });
 

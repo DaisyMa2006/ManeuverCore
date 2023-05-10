@@ -14,6 +14,13 @@ import {finalize} from 'rxjs/operators';
 import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA} from '@angular/core';
 import {LoadingScreenServiceMock} from '@mocks/servicesMock/LoadingScreenService.Mock';
 import {DateComponent} from '@components/date/date.component';
+import {SioAlertService} from '@shared/services/sio-alerts.service';
+import {HttpModule} from '@angular/http';
+import {AuthenticationService} from '@auth/authentication.service';
+import {AuthenticationMock} from '@mocks/authenticationMock';
+import {ElementControllerService} from '../../../../db/controller/element.controller.service';
+import {ElementControllerServiceMock} from '@mocks/servicesMock/elementControllerServiceMock';
+import {ElementsServiceEvent} from '../../../../events/elements.service.event';
 
 describe('SeguimientoCnoComponent', () => {
   let component: SeguimientoCnoComponent;
@@ -25,6 +32,7 @@ describe('SeguimientoCnoComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
+        HttpModule,
         HttpClientTestingModule,
         GridModule,
         GridAllModule,
@@ -38,7 +46,11 @@ describe('SeguimientoCnoComponent', () => {
       ],
       providers: [
         FollowUpService,
-        LoadingScreenService
+        ElementsServiceEvent,
+        LoadingScreenService,
+        SioAlertService,
+        { provide: AuthenticationService, useClass: AuthenticationMock },
+        { provide: ElementControllerService, useClass: ElementControllerServiceMock },
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
