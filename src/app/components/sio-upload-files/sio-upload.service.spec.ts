@@ -13,7 +13,7 @@ describe('SioUploadService', () => {
     TestBed.configureTestingModule({
       declarations: [],
       imports: [
-        HttpClientModule      
+        HttpClientModule
       ],
       providers: [HttpClient,  HttpClientModule, HttpTestingController, HttpHandler]
     })

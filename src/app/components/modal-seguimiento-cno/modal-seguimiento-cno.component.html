@@ -1,5 +1,6 @@
 <ejs-dialog #modalDialog allowDragging='true' [width]='widthModal'
             [animationSettings]='animationModal' [showCloseIcon]='boolShowClose'
+            (close)='onDialogClose()'
             [position]='position' [visible]='false' [isModal]='true'>
   <ng-template #header>
     <div class="e-dlg-header">{{titleModal}}</div>
@@ -12,28 +13,27 @@
           <date [date]="datePublic" [format]="'dd/MM/yyyy'" (valueChange)="onChangeDate($event)"></date>
 
         </div>
-        <div class="col-md-4">
-          <label class="title">Estado <span class="sio-required">*</span></label>
-          <dropdownlist #listElements [id]='detail.actionObjectId' [data]="stateList"
-                        [text]="'Seleccione Elemento'"
-                        (valueChange)="onChangeDate($event, 'initialState')"
-                        [value]="'id'" [description]="'name'" [enableClear]="false"
-                        [defaultValue]="detail.elementId">
-          </dropdownlist>
-        </div>
         <div class="row m-0  my-3">
           <div class="col-md-12 col-sm-12">
             <div class="sio-grid-12">
-              <ejs-grid #grid id="elementsGrid" [dataSource]='DataEventMaster' [childGrid]='childGrid'
+              <ejs-grid #grid id="elementsGrid" [dataSource]='dataEventsMaster' [childGrid]='childGrid'
                         [allowPaging]="true" [allowGrouping]="false" [allowTextWrap]='true'
                         [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings"
                         [allowFiltering]="false" [filterSettings]='filterSettings'
                         [selectionSettings]='selectionSettings' [allowSorting]="true"
                         [toolbar]="toolbarEventMaster" (toolbarClick)='toolbarEventsClick($event)'>
                 <e-columns>
-                  <e-column field='elementId' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
-                  <e-column field='elementName' headerText='Consecutivo' [filter]='filter' width='100'></e-column>
-                  <e-column field='subAreaName' headerText='Descripción' [filter]='filter' width='55'></e-column>
+                  <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
+                  <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='80'></e-column>
+                  <e-column field='description' headerText='Descripción' [filter]='filter' width='55'></e-column>
+                  <e-column field='id' headerText='Acciones' width='20'>
+                    <ng-template #template let-element>
+                      <button id="deleteEvents" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
+                              title="Eliminar"
+                              (click)="deleteObject(element,'event')"
+                      ></button>
+                    </ng-template>
+                  </e-column>
                 </e-columns>
               </ejs-grid>
             </div>
@@ -43,21 +43,25 @@
         <div class="row m-0 my-3">
           <div class="col-md-12 col-sm-12">
             <div class="sio-grid-12">
-              <ejs-grid #grid id="affectationList" [dataSource]='DataIdentifiedAssets' [allowPaging]="true"
+              <ejs-grid #gridElementList id="elementsList" [dataSource]='dataElementMaster' [allowPaging]="true"
                         [allowGrouping]="false" [allowTextWrap]='true' [sortSettings]='sortOptions'
                         [pageSettings]="pageSettings" [searchSettings]="searchSettings" [allowFiltering]="false"
                         [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [allowSorting]="false"
-                        [toolbar]="toolbarIdentifiedAssets" (toolbarClick)='toolbarEventsClick($event)'>
+                        [toolbar]="toolbarElementMaster" (toolbarClick)='toolbarEventsClick($event)'>
                 <e-columns>
                   <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
                   <e-column field='typeId' headerText='Elemento' [filter]='filter' width='65'>
                   </e-column>
-                  <e-column field='totalTowers' headerText='Agente' headerTextAlign='Center' [filter]='filter'
+                  <e-column field='companyShortName' headerText='Agente' headerTextAlign='Center' [filter]='filter'
                             width='40' textAlign='left'>
-
                   </e-column>
-                  <e-column field='id' headerText='Observación' headerTextAlign='Center' [filter]='filter' width='40'
-                            textAlign='left'>
+                  <e-column field='elementId' headerText='Acciones' width='20'>
+                    <ng-template #template let-element>
+                      <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
+                              title="Eliminar"
+                              (click)="deleteObject(element, 'elements')"
+                      ></button>
+                    </ng-template>
                   </e-column>
                 </e-columns>
               </ejs-grid>
@@ -69,6 +73,11 @@
   </ng-template>
   <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
-    <button id="botonCancelar" type="button" class="btn sio-btn-primary" (click)="saveEventMaster()">Guardar</button>
+    <button id="botonGuardar" type="button" class="btn sio-btn-primary"
+            (click)="saveEventMaster()">{{ isCreated ? 'Guardar' : 'Actualizar' }}</button>
   </ng-template>
 </ejs-dialog>
+<app-modal-events-masters #modalEventsMaster
+                          (addingEvents)='setElementsInGrid($event, "events")'></app-modal-events-masters>
+<app-modal-elements-master #modalElementsMaster
+                           (addingElements)='setElementsInGrid($event, "elements")'></app-modal-elements-master>

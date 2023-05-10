@@ -13,4 +13,19 @@ export class FollowUpService {
   getFollowUpCno(followUpRequest): Observable<any[]> {
     return this.httpClient.post<any[]>('FollowUpCno/getFollowUpCno', followUpRequest);
   }
+
+  createFollowUpCno(followUpRequest): Observable<any[]> {
+    return this.httpClient.post<any[]>('FollowUpCno/createFollowUpCno', followUpRequest);
+  }
+
+  deleteFolloUpCno(ids: any[]): Observable<any[]> {
+    return this.httpClient.delete<any[]>('FollowUpCno/DeleteFollowUpCno', {
+      params: {
+        idsDelete: ids
+      }
+    });
+  }
+  getEventByParentId(idParent: string): Observable<any[]> {
+    return this.httpClient.get<any[]>(`FollowUpCno/GetFollowUpByParentId/${idParent}`);
+  }
 }
