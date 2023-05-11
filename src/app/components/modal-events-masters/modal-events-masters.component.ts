@@ -11,8 +11,7 @@ import {GridComponent, SelectionSettingsModel} from '@syncfusion/ej2-angular-gri
 export class ModalEventsMastersComponent implements OnInit {
   public animationSettingsEventsMaster = {effect: 'None'};
   public consecutive = '';
-  // tslint:disable-next-line:ban-types
-  dataEventList: Object = [];
+  dataEventList;
   public datePublic = new Date();
   eventsSelected = [];
   public isModalEventsMaster = true;
@@ -37,13 +36,6 @@ export class ModalEventsMastersComponent implements OnInit {
   addingEvent() {
     this.addingEvents.emit(this.eventsSelected);
     this.closeModal();
-  }
-
-  headerCellInfoDesact(args: any) {
-    if (!this.callPage) {
-      // tslint:disable-next-line:no-unused-expression
-      args.node.getElementsByClassName('e-checkbox-wrapper')[0] && args.node.getElementsByClassName('e-checkbox-wrapper')[0].remove();
-    }
   }
 
   showModalEvent(): void {
