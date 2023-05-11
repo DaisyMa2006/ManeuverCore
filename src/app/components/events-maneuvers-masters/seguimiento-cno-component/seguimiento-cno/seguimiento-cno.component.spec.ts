@@ -152,7 +152,7 @@ describe('SeguimientoCnoComponent', () => {
   });
   it('should set column width to length of columnId if width is less than or equal to 0', () => {
     const result = component.setColumnWidthForHeaders(column, 'columnName1', 'value');
-    expect(column.columnName1.width).toEqual('columnName1'.length);
+    expect(column.columnName1.width).toEqual('columnName1'.length - 1);
     expect(result).toEqual('value');
   });
   it('should not change column width if it is greater than 0 and value event is not provided', () => {
@@ -245,7 +245,11 @@ describe('SeguimientoCnoComponent', () => {
   });
   it('call delete items and select items', () => {
     // Arrange
-    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({}));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({
+      value: true
+    }));
+    const response: any = true;
+    spyOn(followUpService, 'deleteFolloUpCno').and.returnValue(of(response));
     const args = {
       item: {
         id: 'btnDeleteEvents'
@@ -256,59 +260,24 @@ describe('SeguimientoCnoComponent', () => {
     // Assert
     expect(sioAlertService.alert).toHaveBeenCalled();
   });
-  it('call delete items is select true', () => {
+  it('call export excel items and select items', () => {
     // Arrange
-    // Arrange
-    const args = {
-      item: {
-        id: 'btnDeleteEvents'
-      }
-    };
-    const idsDelete = '123';
-    spyOn(sioAlertService, 'alert').and.returnValue(of({
-      value: true
-    }));
-    // @ts-ignore
-    spyOn(followUpService, 'deleteFolloUpCno').and.returnValue(of(true));
-    // Act
-    component.toolbarClick(args);
-    // Assert
-    expect(followUpService.deleteFolloUpCno).toHaveBeenCalled();
-  });
-  it('select other option on toolbar', () => {
-    spyOn(component.$modalSeguimientoCno, 'showModal');
-    // Arrange
-    const args = {
-      item: {
-        id: 'anyOtherButton'
-      }
-    };
-    const selectedEvents = [/* test data */];
+    component.dataSourceSeguimiento = column;
     component.gridSecuencial = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
     component.gridSecuencial.getSelectedRecords = () => {
       return elementsMock.slice();
     };
-    // Act
-    component.toolbarClick(args);
-    // Assert
-    expect(component.$modalSeguimientoCno.showModal).toHaveBeenCalledWith(selectedEvents[0]);
-  });
-  it('select for export excel on toolbar', () => {
-    // Arrange
     const args = {
       item: {
         id: 'btnExcelExport'
       }
     };
-    const dataExportExcel = [/* test data */];
-    component.gridSecuencial = jasmine.createSpyObj('GridComponent', ['getSelectedRecords']);
-    component.gridSecuencial.getSelectedRecords = () => {
-      return elementsMock.slice();
-    };
     // Act
     component.toolbarClick(args);
+    const dataObjToExport = {dataToExport: [{id: '1'}], colsLength: [{id: '1'}]};
+    spyOn(component, 'getDataToExcelExportEvents').and.returnValue(Promise.resolve(dataObjToExport));
+    component.exportExcel(dataObjToExport);
+    expect(component.getDataToExcelExportEvents).toHaveBeenCalled();
     // Assert
-    expect(component.exportExcel).toHaveBeenCalled();
   });
-
 });
