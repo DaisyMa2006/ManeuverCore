@@ -130,7 +130,6 @@ export class SeguimientoCnoComponent implements OnInit {
       },
       {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
     ];
-    return;
   }
 
   setGridConf() {

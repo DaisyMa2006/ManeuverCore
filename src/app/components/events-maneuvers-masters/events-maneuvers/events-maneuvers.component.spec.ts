@@ -1056,8 +1056,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   });
 
   it('Should get data to export', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
-    component.getDataToExcelExportEvents(eventMock.slice())
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
+    component.getDataToExcelExportEvents(eventMock.slice());
     expect(component).toBeTruthy();
   })
 
