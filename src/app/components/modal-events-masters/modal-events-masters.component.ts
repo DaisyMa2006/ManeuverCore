@@ -45,8 +45,6 @@ export class ModalEventsMastersComponent implements OnInit {
       args.node.getElementsByClassName('e-checkbox-wrapper')[0] && args.node.getElementsByClassName('e-checkbox-wrapper')[0].remove();
     }
   }
-  // 214138
-  // 204249
 
   showModalEvent(): void {
     this.modalEventMaster.show();
