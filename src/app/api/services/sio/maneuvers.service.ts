@@ -25,12 +25,16 @@ export class ManeuversService {
       .catch(this.handleError);
   }
 
-  updateFields(data: any, date: any, userId: string): Promise<any> {
+  updateFields(data: any, date: any, userId: string, userName: string): Promise<any> {
     return this.http
-      .post(`maneuverconsignment/update/${data.Id}/${date}/${userId}`, data)
+      .post(`maneuverconsignment/update/${data.Id}/${date}/${userId}/${userName}`, data)
       .toPromise()
       .then(this.extractData)
       .catch(this.handleError);
+  }
+
+  updateConsignmentsAutomatic(data: any, date: any, userId: string, userName: string): Observable<any> {
+    return this.httpClient.post(`maneuverconsignment/updateConsignmentsAndAffectations/${date}/${userId}/${userName}`, data)
   }
 
   updateAffectation(data): Promise<any> {

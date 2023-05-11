@@ -1,0 +1,38 @@
+<div class="control-section">
+    <ejs-dialog #modalValidateElement allowDragging='true' 
+        [width]='widthModalValidateElements'
+        [animationSettings]='animationSettingsValidateElements' 
+        [showCloseIcon]='showCloseIconValidateElements'
+        [position]='position' 
+        [visible]='false' 
+        [isModal]='true'>
+        <ng-template #header>
+            <div class="e-dlg-header">{{titleModal}}</div>
+        </ng-template>
+        <ng-template #content>
+            <div class="dialogContent modal-docs">
+                <div class="row m-1">
+                    <div class="col-md-12 col-sm-12">
+                        <em class="d-flex justify-content-center sio-icon ico-notificacion-error notification-error"></em>
+                    </div>
+                    <div class="col-md-12 col-sm-12 m-2">
+                        <span class="d-flex justify-content-center">{{messageError}}</span>
+                    </div>
+                </div>
+                <div class="row m-1">
+                    <ejs-grid #gridActions [dataSource]='dataElementError' allowPaging='true' [allowTextWrap]='true' [pageSettings]='pageSettings'>
+                        <e-columns>
+                            <e-column field='id' [visible]="false" isPrimaryKey='true'></e-column>
+                            <e-column field='elementName' headerText='Elemento' width='150'></e-column>
+                            <e-column field='elementError' headerText='Criterio' width='150'></e-column>
+                        </e-columns>
+                    </ejs-grid>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #footerTemplate>
+            <button type="button" class="btn sio-btn-primary" (click)="closeModal()"
+                data-dismiss="modal">Cerrar</button>
+        </ng-template>
+    </ejs-dialog>
+</div>

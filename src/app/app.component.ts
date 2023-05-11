@@ -25,7 +25,11 @@ export class AppComponent implements OnInit {
   }
 
   startSignalR() {
-    this.signalRService.startConnection().then();
-    this.signalrRecelePIService.startConnection().then();
+    this.signalRService.startConnection().then(data => {
+      console.debug('SignalR connection maneuvers-core - ', data);
+    });
+    this.signalrRecelePIService.startConnection().then(data =>{
+      console.debug('SignalR connection maneuvers-core-recele - ', data);
+    });
   }
 }

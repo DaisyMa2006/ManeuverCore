@@ -4,9 +4,11 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-8 sio-grid-12">
+                    <div id="gridTipicas" class="col-8 sio-grid-12">
                         <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
-                            <ejs-grid #gridElements [sortSettings]='sortOptionsElements' [allowSelection]="true"
+                            <ejs-grid #gridElements 
+                                [toolbar]='toolbar'
+                                (toolbarClick)='clickHandler($event)' [sortSettings]='sortOptionsElements' [allowSelection]="true"
                                 [filterSettings]='filterSettings' allowFiltering='true' [allowPaging]="true"
                                 [allowGrouping]="true" [allowSorting]="true" (actionBegin)=begin($event)
                                 [allowFiltering]="true"  [dataSource]='elements' [allowTextWrap]='true'  (rowSelected)='rowSelectedElements()'
@@ -32,12 +34,12 @@
                                     <e-column field='typeId' headerText='Tipo Elemento' width='15' textAlign='Center'>
                                         <ng-template #template let-data>
                                             <div class="icono-in-grid">
-                                                <span [class]="'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
+                                                <span [ngClass]="(data.typeId)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
                                             </div>
                                         </ng-template>
                                     </e-column>
                                     <e-column field='substations' headerText='Subestación' width='15'></e-column>
-                                    <e-column field="data.name.includes('- No Vigente')" headerText='Eliminar'
+                                    <e-column *ngIf="validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN" field="data.name.includes('- No Vigente')" headerText='Eliminar'
                                         width='7'>
                                         <ng-template #template let-data>
                                             <div class="row">
@@ -53,12 +55,31 @@
                                             </div>
                                         </ng-template>
                                     </e-column>
+                                    <e-column headerText='' width='50'>
+                                        <ng-template #template let-data>
+                                            <div *ngIf="(data.causeId != 'b8c13d48-7057-4a2a-b211-b976f6e281a6' || !data.modeEdition); else loadDocument">
+                                                <em class="sio-icon ico-documentacion mx-1 disabled" [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" title="Cargar documento"></em>
+                                            </div>
+                                            <ng-template #loadDocument>
+                                                <div>
+                                                    <em (click)="clickAddDocument(data)" class="sio-icon ico-documentacion mx-1"style="cursor: pointer !important;" title="Cargar documento"  
+                                                    [ngClass]="{'color-purple ': (data.fileName != '' && data.fileName != null && data.fileName != undefined)}" ></em>
+                                                </div>
+                                            </ng-template>
+                                        </ng-template>
+                                    </e-column>
                                 </e-columns>
                             </ejs-grid>
                         </ejs-tooltip>
                     </div>
-                    <div class="col-4 sio-grid-12">
-                        <ejs-grid #gridTypicalFlowTypes [sortSettings]='sortOptionsTypicalFlowTypes' [allowSelection]="true" [filterSettings]='filterSettings' [dataSource]='typicalFlowsByElement' [allowTextWrap]='true'>
+                    <div id="gridTipicas2" class="col-4 sio-grid-12">
+                        <ejs-grid #gridTypicalFlowTypes
+                            [sortSettings]='sortOptionsTypicalFlowTypes' 
+                            [allowSelection]="true" 
+                            [filterSettings]='filterSettings' 
+                            [dataSource]='typicalFlowsByElement' 
+                            [allowTextWrap]='true'
+                        >
                             <e-columns>
                                 <e-column field='elementId' headerText='elementId' [visible]="false" width='50'>
                                 </e-column>
@@ -89,16 +110,20 @@
                                         <div class="row">
                                             <div *ngIf="data.associated" class="col-auto">
                                                 <ejs-tooltip content="Editar Secuencia de Maniobra">
-                                                    <a class="text-right"
-                                                        routerLink="/maniobras/typicalsFlows/{{data.typicalFlowTypeId}}/{{data.typicalFlowId}}/{{data.elementId}}">
-                                                        <img [src]="'img/iconos/ic_search.png' | assetUrl" width="12"
-                                                            alt="search">
-                                                    </a>
+                                                    <div
+                                                      [ngClass]="{disabled:!validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN}">
+                                                        <a class="text-right"
+                                                           routerLink="/maniobras/typicalsFlows/{{data.typicalFlowTypeId}}/{{data.typicalFlowId}}/{{data.elementId}}">
+                                                            <img [src]="'img/iconos/ic_search.png' | assetUrl"
+                                                                 width="12"
+                                                                 alt="search">
+                                                        </a>
+                                                    </div>
                                                 </ejs-tooltip>
                                             </div>
                                             <div *ngIf="!data.associated" class="col-auto">
                                                 <ejs-tooltip content="Crear Secuencia de Maniobra">
-                                                    <div [ngClass]="{disabled: !validated.CREAR_MANIOBRA_TIPICA}">
+                                                    <div [ngClass]="{disabled: !validated.CREAR_MANIOBRA_TIPICA && !validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN}">
                                                         <a class="text-right" (click)="saveManeuver(data)">
                                                             <img [src]="'img/iconos/ic_plus.png' | assetUrl" width="12"
                                                                 alt="search">
@@ -110,10 +135,34 @@
                                     </ng-template>
                                 </e-column>
                             </e-columns>
-                        </ejs-grid>
+                        </ejs-grid> 
+                        <div class="row margin-left-div" *ngIf="selectedElementIsABattery && validated.CREAR_ACCIONES_MANIOBRAS_TIPICAS_PANEL_ADMIN">
+                            <div class="row col-8">
+                                <span class="config-tittle">
+                                    Configuración general
+                                </span>                                
+                            </div>
+                            <div class="col-4">
+                                <div class="align-self-end">
+                                    <span *ngIf="elementSettingSaeb == null" class="pointer" (click)="showModalSettingSAEB()">
+                                        <em class="sio-icon color-purple ico-agregar ico-saeb"> &nbsp;</em>
+                                    </span>
+                                    <span *ngIf="elementSettingSaeb != null" class="pointer" (click)="showModalSettingSAEBInEditMode()">
+                                        <em class="sio-icon color-purple ico-editar ico-saeb"> &nbsp;</em>
+                                    </span>
+                                    <span *ngIf="elementSettingSaeb != null" class="pointer" (click)="showModalSettingSAEBInViewMode()">
+                                        <em class="sio-icon color-purple ico-buscar ico-saeb"> &nbsp;</em>
+                                    </span>
+                                </div>
+                            </div>                            
+                        </div>
                     </div>
+                  
                 </div>
             </div>
         </div>
     </div>
 </div>
+<modal-bulk-upload-elements #modalBulkUploadElements (elementsFile)="elementsFileEvent($event)"></modal-bulk-upload-elements>
+<modal-validate-elements #modalValidateElement [elementsList]="elementsList" (message)="ShowAlert($event)"></modal-validate-elements>
+<modal-setting-saeb #modalSettingSaeb [elementSettingSaeb]="elementSettingSaeb" (settingSaebEdited)="settingSaebEdited($event)"></modal-setting-saeb>

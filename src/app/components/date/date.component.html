@@ -1,12 +1,14 @@
-<ejs-datepicker ngControlDefault 
+<ejs-datepicker ngControlDefault
+  #calendar
   locale="es-CO" 
   [value]="dateValue" 
   [placeholder]="format" 
   [enabled]="enabled"
   [readonly]="readOnly" 
   [min]="min" 
-  [max]="max" 
+  [max]="max"
   [format]="format" 
+  [enableMask]="enableMask"
   [showClearButton]="showClearButton"
   (change)="change($event)">
 </ejs-datepicker>

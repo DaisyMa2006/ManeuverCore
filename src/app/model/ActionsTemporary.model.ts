@@ -72,6 +72,7 @@ export class ActionsTemporaryModel extends Deserializable {
     errorElement = false;
     errorActionsOne = false;
     errorActionsTwo = false;
+    qualityScheme: string;
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
     actionType: TypeValueModel;
     dateMin: string;
@@ -105,7 +106,7 @@ export class ActionsTemporaryModel extends Deserializable {
     disabledAction: boolean = false;
     daysBetween: any;
     plantCEN: string;
-
+    compact: boolean = true;
     constructor() {
         super();
         this.instructionTimeChecked = this.actionTypeId === environment.ce;

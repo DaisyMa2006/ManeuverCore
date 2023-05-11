@@ -24,8 +24,8 @@
                             <e-column field='name' headerText='Elementos' width='250'></e-column>
                             <e-column field='typeId' headerText='Tipo elemento' width='100' textAlign="center">
                                 <ng-template #template let-data>
-                                    <div class="icono-in-grid" title="{{data.typeId}}">
-                                        <span [class]="'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
+                                    <div class="icono-in-grid" title="{{(data.typeId)=='Batería SAEB' ? 'Bateria' : data.typeId}}">
+                                        <span [ngClass]="(data.typeId)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
                                     </div>
                                 </ng-template>
                             </e-column>

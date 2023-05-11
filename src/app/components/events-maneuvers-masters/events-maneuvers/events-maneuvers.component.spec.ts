@@ -172,10 +172,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       callback('foo');
     }
     component.eventsData = dataServiceEvents.loadMock();
-    component.addEventModeListener = function () {
-      component.eventsData = dataServiceEvents.loadMock();
-    }
-    component.editEventModeListener = function () {
+    component.addEditEventModeListener = function () {
       component.eventsData = dataServiceEvents.loadMock();
     }
     component.deleteEventModeListener = function () {
@@ -191,7 +188,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       callback('foo');
     }
     component.eventsData = dataServiceEvents.loadMock();
-    component.addEventModeListener(dataServiceEvents.addMock());
+    component.addEditEventModeListener(dataServiceEvents.addMock());
     expect(component.eventsData.length).toEqual(1);
   });
 
@@ -201,7 +198,7 @@ describe('Test in EventsManeuversComponent: ', () => {
       callback('foo');
     }
     component.eventsData = dataServiceEvents.loadMock();
-    component.editEventModeListener(dataServiceEvents.loadEditMock()[0]);
+    component.addEditEventModeListener(dataServiceEvents.loadEditMock()[0]);
     expect(component.eventsData.length).toEqual(dataServiceEvents.loadEditMock().length);
   });
 
@@ -304,7 +301,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.hasPermission = function (arg) {
       return false;
     }
-    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings', 'clearSelection']);
     component.grid = childComponent;
     component.disable();
     expect(component.grid.editSettings.allowAdding &&
@@ -324,14 +321,14 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate rows selected', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings', 'clearSelection']);
     component.grid = childComponent;
     component.validateRowSelection(rowSelectedMock);
     expect(component.grid.editSettings.allowAdding).toBeFalsy()
   })
 
   it('Should test hasPermissino with permission false', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings', 'clearSelection']);
     component.grid = childComponent;
     component.hasPermission = function (arg) { return false }
     const araryEmpty = [{ statusTypeId: '1' }]
@@ -340,7 +337,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate 1 row selected with permission', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings', 'clearSelection']);
     component.grid = childComponent;
     const rowSelected = [rowSelectedMock.pop()];
     component.hasPermission = function (arg) { return true }
@@ -350,7 +347,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate 1 row selected with permission', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings', 'clearSelection']);
     component.grid = childComponent;
     const rowSelected = [rowSelectedMock.pop()];
     component.hasPermission = function (arg) { return true }
@@ -360,7 +357,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate 1 row selected without permission', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings', 'clearSelection']);
     component.grid = childComponent;
     const rowSelected = [rowSelectedMock.pop()];
     component.hasPermission = function (arg) { return false }
@@ -370,7 +367,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should validate  0 row selected with permission', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['editSettings']);
+    const childComponent = jasmine.createSpyObj('grid', ['editSettings', 'clearSelection']);
     component.grid = childComponent;
     component.hasPermission = function (arg) { return true }
     component.validateDeleteSelection = function () { }
@@ -445,7 +442,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should call create event component to edit an event', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid = childComponent;
     const events = [eventsListGridMock[0]]
     component.grid.getSelectedRecords = () => events;
@@ -459,7 +456,7 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should test rowDeselected function', () => {
-    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid = childComponent;
     const events = [eventsListGridMock[0]]
     component.grid.getSelectedRecords = () => events;
@@ -483,13 +480,38 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.$createEventModal = childComponentCreate;
     component.$createEventModal.clearForm = () => { }
     component.$createEventModal.showModal = () => { }
-    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid = childComponent;
     component.grid.getSelectedRecords = () => [{ id: '1' }]
     component.selectedEvents = [{ id: '1' }]
     component.clickHandler(args);
     expect(component.$createEventModal.titleModal).toEqual('Editar reporte')
   })
+
+  it('clickHandler -> btnExcelExportEvents', () => {
+    let args;
+    args = {
+      item: {
+        id: 'btnExcelExportEvents'
+      }
+    }
+    component.exportQueryToExcelEvents = () => { }
+    component.clickHandler(args);
+    expect(component).toBeTruthy()
+  })
+
+  it('clickHandler -> btnCloneEvents', () => {
+    let args;
+    args = {
+      item: {
+        id: 'btnCloneEvents'
+      }
+    }
+    component.cloneEventWithActions = () => { }
+    component.clickHandler(args);
+    expect(component).toBeTruthy()
+  })
+
 
   it('Shouldnt set modal edit event', () => {
     let args;
@@ -502,7 +524,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.$createEventModal = childComponentCreate;
     component.$createEventModal.clearForm = () => { }
     component.$createEventModal.showModal = () => { }
-    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords']);
+    const childComponent = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid = childComponent;
     component.grid.getSelectedRecords = () => [{ id: '1' }, { id: '12' }]
     component.selectedEvents = [{ id: '1' }, { id: '12' }]
@@ -543,16 +565,20 @@ describe('Test in EventsManeuversComponent: ', () => {
   });
 
   it('Should setted dateEnd Value', () => {
-    const event = moment("2020-12-01T05:00:00.000Z").toDate();
-    spyOn(eventsService, 'getEventsByDate').and.returnValue(Promise.resolve([{ id: "1" }]))
+    const event = moment().toDate();
     component.changeEndDateManeuver(event);
-    expect(component.dateEnd).toEqual(new Date("2020-12-01T05:00:00.000Z"));
+    expect(component.dateEnd).toEqual(event);
+  });
+
+  it('Should setted dateEnd Value 23:59', () => {
+    const event = moment(moment().format('MM/DD/YYYY 00:00')).toDate();
+    component.changeEndDateManeuver(event);
+    expect(component.dateEnd).toEqual(moment(moment(event).format('MM/DD/YYYY 23:59')).toDate());
   });
 
   it('Should filter elements bi DateRange', () => {
     component.dateStart = new Date("2020-12-01T05:00:00.000Z");
     component.dateEnd = new Date("2020-12-02T05:00:00.000Z");
-
     component.utilsSecuences = utilsSecuences;
     component.utilsSecuences.listSecuences = () => []
     spyOn(eventsService, 'getEventsByDateRange').and.returnValue(Promise.resolve([{ id: "1" }]))
@@ -644,6 +670,19 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.addNewActionsInEventSelected).toHaveBeenCalled();
   })
 
+  it('clickedSave success saveActionsService', () => {
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true))
+    component.countActons = 1;
+    component.openWindowActionsInEdit = () => {};
+    component.event = eventMock.slice();
+    let data = actionsTemporaryValidated.slice();
+    data[0].isNew = true;
+    data[1].isNew = true;
+    component.actionsInEventClone = data;
+    component.saveActionsService(data, true);
+    expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
+  })
+
   it('clickedSave success', () => {
     spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true))
     let data = actionsTemporaryValidated.slice();
@@ -719,6 +758,17 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.onChangeSelectAction({ value: 'idAction', isInteracted: true }, actionsTemporaryValidated.slice()[0], 1);
     expect(actionsTemporaryValidated.slice()[0].actionTypeId).toEqual('idAction');
   })
+
+  it('redirectLinkManeuvers', () => {
+    component.redirectLinkManeuvers({flowId: '1' });
+    expect(component).toBeTruthy();
+  })
+
+  it('openWindowActionsInEdit', () => {
+    component.openWindowActionsInEdit({id: '1' },'new');
+    expect(component).toBeTruthy();
+  })
+
 
   it('onChangeValueDNA', () => {
     component.onChangeValueDNA({ value: 256.36 }, actionsTemporaryValidated.slice());
@@ -875,6 +925,14 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.searchContentElement(data, id);
     expect(component.searchElements).toBeNull();
   });
+
+  it('should test filterEventsForElementField method', () => {
+    let data = dataServiceEvents.loadMock().slice();
+    data[0].elementName = 'Alferez 1'
+    component.searchEventByElements = 'Alferez%1';
+    const response = component.filterEventsForElementField(data);
+    expect(response.length).toBeGreaterThan(0);
+  });
   
   it('newActionsTemporaryModeListener', () => {
     let data = actionsTemporaryValidated.slice();
@@ -915,4 +973,104 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.entryMode({mode: false});
     expect(component).toBeTruthy();
   });
+
+  it('cloneEventWithActions', () => {
+    component.selectedEvents = [...eventMock.slice()];
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve());
+    spyOn(component, 'clickedSave');
+    component.cloneEventWithActions();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('cloneEventWithActions Error', () => {
+    component.selectedEvents = [...eventMock.slice()];
+    spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({ status: 400 }));
+    spyOn(component, 'clickedSave');
+    component.cloneEventWithActions();
+    expect(eventsService.createEvent).toHaveBeenCalled();
+  });
+
+  it('setActionsForDefault', () => {
+    component.selectedEvents = [...eventMock.slice()];
+    component.event = component.selectedEvents[0];
+    component.user = {name: 'SIO_PRUEBAS'};
+    let dataReturn = component.setActionsForDefault(component.selectedEvents[0].actionsTemporary);
+    expect(dataReturn.length).toBeGreaterThan(0);
+  });
+
+  it('inputChangeElementEvent', () => {
+    component.inputChangeElementEvent({value: 'Alferez'});
+    expect(component.searchEventByElements).toBeDefined();
+  });
+
+  it('inputChangeElementEvent null', () => {
+    component.inputChangeElementEvent({value: ''});
+    expect(component.searchEventByElements).not.toBeDefined();
+  });
+
+  it('searchEventsByElement', () => {
+    spyOn(eventsService, 'getEventsByFilters').and.returnValue(of(eventActionTemporaryMock.slice()));
+    component.searchEventsByElement('Alferez');
+    expect(eventsService.getEventsByFilters).toHaveBeenCalled();
+  });
+
+  it('validateMethodGet dateStart and dateEnd', () => {
+    component.dateStart = component.dateEnd = moment().toDate();
+    component.searchEventByElements = null;
+    spyOn(component, 'getEventsFilterForDateRange');
+    component.validateMethodGet();
+    expect(component.getEventsFilterForDateRange).toHaveBeenCalled();
+  });
+
+  it('validateMethodGet searchEventByElements,dateStart and dateEnd', () => {
+    component.dateStart = component.dateEnd = moment().toDate();
+    component.searchEventByElements = 'Alferez';
+    spyOn(component, 'getEventsFilterForDateRange');
+    component.validateMethodGet();
+    expect(component.getEventsFilterForDateRange).toHaveBeenCalled();
+  });
+
+  it('validateMethodGet searchEventByElements', () => {
+    component.dateStart = component.dateEnd = null;
+    component.searchEventByElements = 'Alferez';
+    spyOn(component, 'searchEventsByElement');
+    component.validateMethodGet();
+    expect(component.searchEventsByElement).toHaveBeenCalled();
+  });
+
+  it('hideOptionsInGRid Delete', () => {
+    component.selectedEvents = [...eventActionTemporaryMock.slice()];
+    component.hideOptionsInGRid();
+    expect(component.toolbar.length).toEqual(4);
+  });
+
+  it('hideOptionsInGRid Add', () => {
+    component.selectedEvents = [];
+    component.hideOptionsInGRid();
+    expect(component.toolbar.length).toEqual(3);
+  });
+
+  it('clearFilters', () => {
+    component.clearFilters();
+    expect(component.dateStart).toEqual(null);
+  });
+
+  it('Should get data to export', () => {
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
+    component.getDataToExcelExportEvents(eventMock.slice())
+    expect(component).toBeTruthy();
+  })
+
+  it('onChangeTrafficLight true', () => {
+    let dataActionsTemporary = actionsTemporaryValidated.slice();
+    component.onChangeTrafficLight(dataActionsTemporary)
+    expect(dataActionsTemporary[0].operativeTimeChecked ).toBeTrue();
+  })
+
+  it('onChangeTrafficLight false', () => {
+    let dataActionsTemporary = actionsTemporaryValidated.slice();
+    dataActionsTemporary[0].operative = moment().format('MM/DD/YYYY HH:mm');
+    component.onChangeTrafficLight(dataActionsTemporary)
+    expect(dataActionsTemporary[0].operativeTimeChecked).toBeFalse();
+  })
 })

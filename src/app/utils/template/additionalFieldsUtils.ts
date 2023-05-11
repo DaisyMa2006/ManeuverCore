@@ -98,12 +98,11 @@ export default class additionalFieldsUtils {
     return actions;
   }
 
-  setNumericProperties(min:number, max:number, stricMode:boolean, decimals:number, numberFieldProperties:object){
+  setNumericProperties(min:number, max:number, strictMode:boolean, decimals:number, numberFieldProperties:object){
     numberFieldProperties['min'] = min;
     numberFieldProperties['max'] = max;
-    numberFieldProperties['stricMode'] = stricMode;
+    numberFieldProperties['strictMode'] = strictMode;
     numberFieldProperties['decimals'] = decimals;
-
     return numberFieldProperties;
   }
 
@@ -111,23 +110,31 @@ export default class additionalFieldsUtils {
     description = description.replace(' ', '').normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace('[%]', '')
     switch (description) {
       case environment.fieldsTypeNumber[0].name:
-        numberFieldProperties = this.setNumericProperties(0, 100, true, 1, numberFieldProperties)
-        return numberFieldProperties
-
+        numberFieldProperties = this.setNumericProperties(numberFieldProperties.min, numberFieldProperties.max, true, 1, numberFieldProperties)
+        break;
       case environment.fieldsTypeNumber[1].name:
+
       case environment.fieldsTypeNumber[2].name:
         numberFieldProperties =  this.setNumericProperties(-999999999999,999999999999,true,1,numberFieldProperties)
-        return numberFieldProperties
+        break;
 
       case environment.fieldsTypeNumber[3].name:
+
       case environment.fieldsTypeNumber[4].name:
-        numberFieldProperties =  this.setNumericProperties(0,999999999999,true,0,numberFieldProperties)
-        return numberFieldProperties
+        numberFieldProperties =  this.setNumericProperties(numberFieldProperties.min,999999999999,true,0,numberFieldProperties)
+        break;
+
+      case environment.fieldsTypeNumber[5].name:
+        const format = "#.#"
+        numberFieldProperties =  this.setNumericProperties(0,999999999999,true,20,numberFieldProperties)
+        numberFieldProperties['format'] = format;
+        break;
 
       default:
         numberFieldProperties =  this.setNumericProperties(0,0,false,1,numberFieldProperties)
-        return numberFieldProperties
+        break;
     }
+    return numberFieldProperties
   }
 
   allowNullValue(description) {

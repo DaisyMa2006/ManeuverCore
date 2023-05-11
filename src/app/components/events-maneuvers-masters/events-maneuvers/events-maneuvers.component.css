@@ -37,23 +37,10 @@
     visibility: hidden;
 }
 
-.circle {
-    position: relative;
-    height: 23px;
-    width: 23px;
-    text-align: center;
-    border-radius: 100%;
-    border:2px solid #440099;
-    background: #fff !important;
-    color: #440099;
-  }
-
 .e-tooltip-wrap .e-tip-content { 
     line-height: 20px; 
     white-space: nowrap;
 }
-
-  
 
 .toolbarContainer {
     height: 80px;
@@ -77,17 +64,44 @@
     flex: 0 0 16.666667%;
     max-width: 10.666667%;
 }
+.col-md-2-event-actions-two{
+    flex: 0 0 16.666667%;
+    max-width: 9.8%;
+}
 
 .col-md-1-event-actions{
     flex: 0 0 8.333333%;
     max-width: 5.333333%;
+}
+.col-md-1-event-actions-two{
+    flex: 0 0 8.333333%;
+    max-width: 4.8%;
 }
 
 .col-event-actions{
     flex: 0 0 16.666667%;
     max-width: 12.666667%;
 }
+.col-event-actions-two{
+    flex: 0 0 16.666667%;
+    max-width: 11.6%;
+}
+.col-event-space{
+    flex: 0 0 16.666667%;
+    max-width: 10.666667%;
+}
 
+.col-event-options{
+    padding-top: 15px;
+    flex: 0 0 16.666667%;
+    max-width: 6.666667%;
+}
+.col-event-description{
+    flex: 0 0 22.666667%;
+    max-width: 21.666667%;
+    padding-left: 14px;
+    padding-right: 4px;
+}
 /*desabilita secciones div*/
 .disable-div{
     pointer-events: none;
@@ -97,3 +111,51 @@
 .hide-div{
     visibility: hidden; 
 }
+
+.pointer{
+    cursor: pointer;
+}
+
+.col-ligth {
+    flex: 0 0 9.666667%;
+    max-width: 9.666667%;
+    padding-left: 25px;
+    padding-top: 10px;
+}
+
+.circle-ligth {
+    position: relative;
+    height: 30px;
+    width: 30px;
+    text-align: center;
+    border-radius: 100%;
+    border:1px solid black;
+    color: black;
+  }
+
+.trafficLightRed{
+    background: red !important;
+}
+.trafficLightGreen{
+    background: #3eff3f !important;
+}
+
+.margin-search{
+    margin-top: 21px;
+    margin-left: 10px;
+}
+.margin-search-edit{
+    margin-top: 21px;
+    margin-left: 10px;
+}
+
+@media screen and (min-width: 1680px) { 
+    .margin-search{
+        margin-top: 21px;
+        margin-left: 13px;
+    }
+    .margin-search-edit{
+        margin-top: 21px;
+        margin-left: 17px;
+    }
+  }

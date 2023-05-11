@@ -20,6 +20,14 @@ export class ElementsService {
     .catch(this.handleError);
   }
 
+  SaveSioElements(elements:Array<any>): Promise<any>{
+    return this.http
+    .post('elements/SaveSioElements',elements)
+    .toPromise()
+    .then(this.extractDataResponse)
+    .catch(this.handleError);
+  }
+
   getElementById(elementId:any): Promise<any> {
     return this.http
     .get(`elements/${elementId}`)
@@ -44,6 +52,14 @@ export class ElementsService {
     elementId = (elementId === null || elementId === undefined) ? '' : '/'+elementId;
     return this.http
     .get(`elements/getsubsystems${elementId}`)
+    .toPromise()
+    .then(this.extractDataResponse)
+    .catch(this.handleError);
+  }
+
+  getAllSubsystems(): Promise<any> {
+    return this.http
+    .get(`elements/getallsubsystems`)
     .toPromise()
     .then(this.extractDataResponse)
     .catch(this.handleError);

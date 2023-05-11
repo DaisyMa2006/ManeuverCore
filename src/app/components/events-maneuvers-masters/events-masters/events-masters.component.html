@@ -18,7 +18,7 @@
                     <div class="col-md-2">
                         <label class="title m-0">Fecha inicial</label>
                         <div class="div-date d-block mt-1">
-                            <date id="startDateFilter" [date]="dateStartFilter" [format]="'dd/MM/yyyy'"
+                            <date #startDateFilter id="startDateFilter" [date]="dateStartFilter" [format]="'dd/MM/yyyy'"
                                 (valueChange)="changeStartDateFilter($event)">
                             </date>
                         </div>
@@ -26,8 +26,7 @@
                     <div class="col-md-2">
                         <label class="title m-0">Fecha final</label>
                         <div class="div-date d-block mt-1">
-                            <date id="EndDateFilter" [date]="dateEndFilter" [min]="dateStartFilter" [format]="'dd/MM/yyyy'"
-                                (valueChange)="changeEndDateFilter($event)">
+                            <date #finishDate id="finishDate" [date]="dateEndFilter" [format]="'dd/MM/yyyy'" (valueChange)="changeEndDateFilter($event)">
                             </date>
                         </div>
                     </div>
@@ -82,7 +81,21 @@
             [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)' 
             (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
             <e-columns>
-                <e-column type='checkbox' width='40'></e-column>
+                <ng-container *ngIf="dateMasterEvent && consecutiveMasterEvent">
+                    <e-column field=''  headerText='' width='40' textAlign='Center' [allowFiltering]='false'>
+                        <ng-template #template let-data>
+                            <div>
+                                <ejs-checkbox id="check" name="check" [checked]="data.selected" (change)="onchangeCheck(data)">
+                                </ejs-checkbox>
+                            </div>
+                        </ng-template>
+                    </e-column>
+                </ng-container>
+
+                <ng-container *ngIf="!(dateMasterEvent && consecutiveMasterEvent)">
+                    <e-column type='checkbox' width='40'></e-column>
+                </ng-container>
+                
                 <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
                 <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='50'></e-column>
                 <e-column field='date' headerText='Fecha inicio / hora' width='70' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
@@ -104,5 +117,10 @@
     </div>
 </div>
 
+<app-events-masters-validity></app-events-masters-validity>
 <create-event-master [agentList]="agents" [classifications]="classifications" [statusEvent]="statusEvent" [causeList]="causes"
     [validated] ="validated" [loginAgent]="loginAgent" (createOrEditEvent)="createOrEditEvent()"></create-event-master>
+<modal-bulk-upload-ens #modalBulkUploadEns (ensFile)="ensFileEvent($event)"></modal-bulk-upload-ens>
+<modal-validate-enses #modalValidateEns (showModalUpload)="showModalAfterValidate()"></modal-validate-enses>
+<app-modal-result-text></app-modal-result-text>
+<app-events-masters-saeb-no-surpasses-goal></app-events-masters-saeb-no-surpasses-goal>

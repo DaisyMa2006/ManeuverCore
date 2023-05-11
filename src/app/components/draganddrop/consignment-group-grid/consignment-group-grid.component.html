@@ -38,7 +38,9 @@
                 </em>
                 </div>
                 <div class="col-md-9">
-                  {{date.scheduledEndDate | ddMMyyyy}}
+                  <span
+                  [ngClass]="validateDatesInAffectation(date.scheduledEndDate) ? 'colorOrangeForDates' : ''">{{date.scheduledEndDate
+                  | ddMMyyyy}}</span>
                 </div>
               </div>
             </ng-template>
@@ -46,24 +48,19 @@
           <e-column field='element.name' headerText='Elemento' width='120' [filter]='filter'></e-column>
           <e-column field='element.typeId' headerText='Tipo' width='80' textAlign='Center' [filter]='filter'>
             <ng-template #template let-GroupConsignmentList>
-              <ejs-tooltip id='tooltip' position='TopCenter' [content]='GroupConsignmentList.element.typeId'
-                target=".icono-in-grid">
                 <div class="icono-in-grid" *ngIf='GroupConsignmentList.element.typeId != "ND"'>
                   <span [class]="'f-25 mr-2 sio-icon ico-'+ GroupConsignmentList.element.typeId"></span>
                 </div>
                 <div *ngIf='GroupConsignmentList.element.typeId == "ND"'>
                   <span>ND</span>
                 </div>
-              </ejs-tooltip>
             </ng-template>
           </e-column>
           <e-column field='element.companyShortName' headerText='Agente' width='100' [filter]='filter'>
             <ng-template #template let-data>
-              <ejs-tooltip id='tooltip' position='TopCenter' [content]='data.element.companyName'>
                 <div>
                   <span class="f-12">{{data.element.companyShortName}}</span>
                 </div>
-              </ejs-tooltip>
             </ng-template>
           </e-column>
           <e-column field='aditionalInfo' headerText='Detalle' width='80' [filter]='filter'></e-column>

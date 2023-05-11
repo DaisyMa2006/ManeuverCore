@@ -1,3 +1,4 @@
+import { EventsMastersValidityComponent } from './components/events-maneuvers-masters/events-masters-validity/events-masters-validity.component';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -153,6 +154,17 @@ import { ModalNotificationValidatedComponent } from './components/events-maneuve
 import { ModalBulkUploadActionsComponent } from '@components/modal-bulk-upload-actions/modal-bulk-upload-actions.component';
 import { SioUploadFilesComponent } from '@components/sio-upload-files/sio-upload-files.component';
 import { TypeValuesControllerService } from './db/controller/typevalues.controller.service';
+import { ModalBulkUploadElementsComponent } from '@components/modal-bulk-upload-elements/modal-bulk-upload-elements.component';
+import { ModalValidateElementComponent } from './components/modal-validate-elements/modal-validate-elements.component';
+import { ModalBulkUploadEnsComponent } from '@components/modal-bulk-upload-ens/modal-bulk-upload-ens.component';
+import { ModalValidateEnsesComponent } from '@components/modal-validate-enses/modal-validate-enses.component';
+import { ModalResultTextComponent } from '@components/modal-result-text/modal-result-text.component';
+import { ModalSettingSAEBComponent } from './components/modal-setting-saeb/modal-setting-saeb.component';
+import { InitConsignmentImpactComponent } from './components/init-consignment-impact/init-consignment-impact.component';
+import { ModalFilesReceleComponent } from './components/modal-files-recele/modal-files-recele.component';
+import { EventsMastersSAEBNoSurpassesGoalComponent } from './components/events-maneuvers-masters/events-masters-saeb-no-surpasses-goal/events-masters-saeb-no-surpasses-goal.component';
+import { SeguimientoCnoComponent } from './components/events-maneuvers-masters/seguimiento-cno-component/seguimiento-cno/seguimiento-cno.component';
+import { ModalSeguimientoCnoComponent } from './components/modal-seguimiento-cno/modal-seguimiento-cno.component';
 
 @NgModule({
   declarations: [
@@ -235,6 +247,19 @@ import { TypeValuesControllerService } from './db/controller/typevalues.controll
     ManeuverInputModeComponent,
     CreateManeuverAutomaticComponent,
     ModalNotificationValidatedComponent,
+    ModalBulkUploadElementsComponent,
+    ModalValidateElementComponent,
+    EventsMastersValidityComponent,
+    ModalBulkUploadEnsComponent,
+    ModalValidateEnsesComponent,
+    ModalResultTextComponent,
+    InitConsignmentImpactComponent,
+    ModalFilesReceleComponent,
+    ModalSettingSAEBComponent,
+    InitConsignmentImpactComponent,
+    EventsMastersSAEBNoSurpassesGoalComponent,
+    SeguimientoCnoComponent,
+    ModalSeguimientoCnoComponent,
   ],
   entryComponents: [
     MessageComponent

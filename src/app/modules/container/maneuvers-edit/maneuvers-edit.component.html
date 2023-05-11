@@ -9,99 +9,133 @@
     </div>
     <div class="d-inline-flex">
       <button id="btnRegresoTablero" class="sio-a-primary mr-2 p-1 pr-3 tablero-regreso"
-        [ngClass]="validated.MANEUVER_VOLVER || typePanel == 'typicalsFlows' ? '' : 'disabled-class'"
-        (click)="buttonReturnBoardControl(true, null)">
+              [ngClass]="validated.MANEUVER_VOLVER || typePanel == 'typicalsFlows' ? '' : 'disabled-class'"
+              (click)="buttonReturnBoardControl(true, null)">
         <em class="fa fa-chevron-left"></em>
         Volver al tablero de control
       </button>
-      <button class="btn sio-icon ico-guardar p-0 ico-tablero"
-        [ngClass]="(validated.MANEUVER_GUARDAR || (isCreatedStatus && validated.MANEUVER_GUARDAR_AGENTE) || (typePanel == 'typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) && !disableSaveTemplate ? '' : 'disabled-class' "
-        (click)="updateFlowByPanel()" title="Guardar"></button>
-      <button class="btn sio-icon ico-cancelado p-0 ico-tablero" *ngIf="!hiddenButtonEditCancel || isCreatedStatus"
-        (click)="clearForm()"
-        [ngClass]=" (validated.MANEUVER_CANCELAR || (isCreatedStatus && validated.MANEUVER_CANCELAR_AGENTE) || typePanel == 'typicalsFlows') && !disableButtonCancel ? '' : 'disabled-class'"
-        title="Cancelar">
+      <button *ngIf="enableButtonsUser" class="btn sio-icon ico-guardar p-0 ico-tablero"
+              [ngClass]="(validated.MANEUVER_GUARDAR || (isCreatedStatus && validated.MANEUVER_GUARDAR_AGENTE) ||
+         (typePanel == 'typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) &&
+          !disableSaveTemplate ? '' : 'disabled-class' "
+              (click)="updateFlowByPanel()" title="Guardar"></button>
+      <button class="btn sio-icon ico-cancelado p-0 ico-tablero" *ngIf="(!hiddenButtonEditCancel ||
+       isCreatedStatus) && enableButtonsUser"
+              (click)="clearForm()"
+              [ngClass]=" (validated.MANEUVER_CANCELAR || (isCreatedStatus && validated.MANEUVER_CANCELAR_AGENTE) ||
+         typePanel == 'typicalsFlows') && !disableButtonCancel ? '' : 'disabled-class'"
+              title="Cancelar">
       </button>
       <button class="btn sio-icon ico-editar p-0 color-purple ico-tablero" (click)="changeEditMode()"
-        *ngIf="isCreatedStatus == false && hiddenButtonEditCancel"
-        [ngClass]="validated.MANEUVER_EDITAR || typePanel == 'typicalsFlows' ? '' : 'disabled-class'" title="Editar">
+              *ngIf="(!isCreatedStatus && hiddenButtonEditCancel) && enableButtonsUser"
+              [ngClass]="validated.MANEUVER_EDITAR || typePanel == 'typicalsFlows' ? '' : 'disabled-class'"
+              title="Editar">
       </button>
-      <button class="btn sio-icon ico-agregar p-0 ico-tablero" (click)="cloneManeuver()" *ngIf="typePanel != 'typicalsFlows'"
-        [ngClass]=" (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA) && !disableSaveTemplate ? '' : 'disabled-class'" 
-        title="Clonar">
+      <button class="btn sio-icon ico-agregar p-0 ico-tablero" (click)="cloneManeuver()"
+              *ngIf="typePanel != 'typicalsFlows' && enableButtonsUser"
+              [ngClass]=" (validated.CREAR_MANIOBRA || validated.CREAR_MANIOBRA_APROBADA) &&
+               !disableSaveTemplate ? '' : 'disabled-class'"
+              title="Clonar">
       </button>
-      <button class="btn sio-icon ico-eliminar p-1 ico-tablero" (click)="deleteFlow()"
-        [ngClass]="(validated.MANEUVER_ELIMINAR || (isCreatedStatus && validated.MANEUVER_ELIMINAR_AGENTE) || (typePanel == 'typicalsFlows' && validated.ELIMINAR_MANIOBRA_TIPICA)) && enabledDelete ? '' : 'disabled-class' "
-        title="Eliminar">
+      <button *ngIf="enableButtonsUser" class="btn sio-icon ico-eliminar p-1 ico-tablero" (click)="deleteFlow()"
+              [ngClass]="(validated.MANEUVER_ELIMINAR || (isCreatedStatus && validated.MANEUVER_ELIMINAR_AGENTE) ||
+         (typePanel == 'typicalsFlows' && validated.ELIMINAR_MANIOBRA_TIPICA)) &&
+          enabledDelete ? '' : 'disabled-class' "
+              title="Eliminar">
       </button>
     </div>
   </div>
 
   <section-times *ngIf="typePanel == 'maneuvers' || typePanel == 'event'" class="mt-2" #sectionTimes
-    (sendChangeDates)="receiveSendChangeDates($event)" [actions]="actions" [validated]="validated"
-    (valueChangeStartDate)="receiveValueChangeStartDate($event)" (actualstatusEmit)="receiveActualstatus($event)"
-    (valueChangeStartDateFlow)="receiveValueChangeStartDateFlow($event)"
-    (changeEndDateTemplateEmit)="receiveChangeEndDateTemplate()"
-    (realStartDateManeuverEmit)="receiveRealStartDateManeuver($event)"
-    (realEndDateManeuverEmit)="receiveRealEndDateManeuver($event)" (descriptionEmit)="receiveDescription($event)">
+                 (sendChangeDates)="receiveSendChangeDates($event)" [actions]="actions" [validated]="validated"
+                 (valueChangeStartDate)="receiveValueChangeStartDate($event)"
+                 (actualstatusEmit)="receiveActualstatus($event)"
+                 (valueChangeStartDateFlow)="receiveValueChangeStartDateFlow($event)"
+                 (changeEndDateTemplateEmit)="receiveChangeEndDateTemplate()"
+                 (realStartDateManeuverEmit)="receiveRealStartDateManeuver($event)"
+                 (realEndDateManeuverEmit)="receiveRealEndDateManeuver($event)"
+                 (descriptionEmit)="receiveDescription($event)">
   </section-times>
 
-  <consignment-summary *ngIf="typePanel == 'maneuvers'" [validated]="validated" [dateFilter]="dateFilter" [flow]="flow"></consignment-summary>
+  <consignment-summary *ngIf="typePanel == 'maneuvers'" [validated]="validated" [dateFilter]="dateFilter"
+                       [flow]="flow"></consignment-summary>
 
   <consignment-group-grid *ngIf="typePanel == 'maneuvers'" [consignmentGroupGrid]="consignmentGroupData"
-    [validated]="validated" (initialDates)="receiveInitialDatesEmit($event)"
-    (dataSendDataElementsEmit)="receiveDataElementsEmit($event)" (consignmentList)="consignmentListEmit($event)"
-    [flow]="flow" [dateFilter]="dateFilter">
+                          [validated]="validated" (initialDates)="receiveInitialDatesEmit($event)"
+                          (dataSendDataElementsEmit)="receiveDataElementsEmit($event)"
+                          (consignmentList)="consignmentListEmit($event)"
+                          [flow]="flow" [dateFilter]="dateFilter">
   </consignment-group-grid>
 
   <div class="row flex-grow-1">
     <div class="col-md-12">
-      <div class="row" *ngIf="(isCreatedStatus != null && isCreatedStatus != undefined && hiddenButtonEditCancel != null && hiddenButtonEditCancel != undefined) || (typePanel == 'typicalsFlows')">
-        <div class="col-md-7" [ngClass]="((((validated.MANEUVER_AGREGAR_ACCIONES || (typePanel != 'typicalsFlows' && validated.MANEUVER_AGREGAR_ACCIONES_AGENTE))) || (typePanel == 'typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA))) ? '' : 'disabled-class'">
-          <h2 *ngIf="isCreatedStatus == false && hiddenButtonEditCancel" class="subtitle">Secuencia de acciones</h2> 
+      <div class="row" *ngIf="(isCreatedStatus != null && isCreatedStatus != undefined &&
+      hiddenButtonEditCancel != null && hiddenButtonEditCancel != undefined) || (typePanel == 'typicalsFlows')">
+        <div class="col-md-7" [ngClass]="((((validated.MANEUVER_AGREGAR_ACCIONES || (typePanel != 'typicalsFlows' &&
+         validated.MANEUVER_AGREGAR_ACCIONES_AGENTE))) || (typePanel == 'typicalsFlows' &&
+          validated.EDITAR_MANIOBRA_TIPICA))) ? '' : 'disabled-class'">
+          <h2 *ngIf="isCreatedStatus == false && hiddenButtonEditCancel" class="subtitle">Secuencia de acciones</h2>
           <ul *ngIf="!hiddenButtonEditCancel || isCreatedStatus" class="list-group list-group-horizontal-lg">
-            <div class="chipModify" *ngFor="let actionGrop of actionsGroup; let posicion=index" [ngClass]="{'active' : posicion === numberActionSelected}">
-                <li  class="list-group-item" [ngClass]="{'active' : posicion === numberActionSelected}"
-                 (click)="onClickActionGroup(actionGrop.id, posicion)">
-                 {{actionGrop.shortName}}</li>
+            <div class="chipModify" *ngFor="let actionGrop of actionsGroup; let posicion=index"
+                 [ngClass]="{'active' : posicion === numberActionSelected}">
+              <li class="list-group-item" [ngClass]="{'active' : posicion === numberActionSelected}"
+                  (click)="onClickActionGroup(actionGrop.id, posicion)">
+                {{actionGrop.shortName}}</li>
             </div>
           </ul>
         </div>
         <div class="colSm2 page-option" *ngIf="typePanel != 'typicalsFlows'"
-          [ngClass]="[validated.MANEUVER_HABILITAR_TIEMPOS ? '' : ('disabled-class'), isCreatedStatus == false && hiddenButtonEditCancel ? 'traslateDivs' : '']">
-          <ejs-checkbox label="Habilitar tiempos" [checked]='checkValidationTime' (change)="changeValidationTime($event)"> </ejs-checkbox>
+             [ngClass]="[validated.MANEUVER_HABILITAR_TIEMPOS ? '' : ('disabled-class'), isCreatedStatus == false &&
+              hiddenButtonEditCancel ? 'traslateDivs' : '']">
+          <ejs-checkbox *ngIf="enableButtonsUser" [disabled]="!enableButtonsUser" label="Habilitar tiempos" [checked]='checkValidationTime'
+                        (change)="changeValidationTime($event)"></ejs-checkbox>
         </div>
         <div class="colSm2" *ngIf="typePanel != 'typicalsFlows'"
-          [ngClass]="[validated.MANEUVER_OCULTAR_MOSTRAR_ACCIONES ? '' : ('disabled-class'), isCreatedStatus == false && hiddenButtonEditCancel ? 'traslateDivs' : '']">
-          <ejs-checkbox label="Ocultar Acciones" (change)="hiddenFilter($event)"> </ejs-checkbox>
+             [ngClass]="[validated.MANEUVER_OCULTAR_MOSTRAR_ACCIONES ? '' : ('disabled-class'), isCreatedStatus == false
+             && hiddenButtonEditCancel ? 'traslateDivs' : '']">
+          <ejs-checkbox *ngIf="enableButtonsUser"  [disabled]="!enableButtonsUser" label="Ocultar Acciones" (change)="hiddenFilter($event)">
+
+          </ejs-checkbox>
         </div>
         <div *ngIf="!hiddenButtonEditCancel || isCreatedStatus" class="colSm2 page-option"
-          [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : (!isEditing ? 'disabled-class': '')">
-          <ejs-checkbox label="Pre-autorizar todos" [disabled]="!validated.MANEUVER_PREAUTORIZAR && typePanel != 'typicalsFlows'"
-            [checked]="PriorAuthorizationIsOn" (change)="isPriorAuthorization($event)"> </ejs-checkbox>
+             [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : (!isEditing ? 'disabled-class': '')">
+          <ejs-checkbox label="Pre-autorizar todos"
+                        [disabled]="!validated.MANEUVER_PREAUTORIZAR && typePanel != 'typicalsFlows'"
+                        [checked]="PriorAuthorizationIsOn" (change)="isPriorAuthorization($event)"></ejs-checkbox>
         </div>
         <div class="col-xl page-option" *ngIf="!hiddenButtonEditCancel || isCreatedStatus"
-          [ngClass]="isCreatedStatus ? '' : (!isEditing && !validated.MANEUVER_MANIPULAR_ELEMENTOS_ASOCIADOS || (typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA) ? 'disabled-class': '')">
+             [ngClass]="isCreatedStatus ? '' : (!isEditing && !validated.MANEUVER_MANIPULAR_ELEMENTOS_ASOCIADOS
+             || (typePanel =='typicalsFlows' && !validated.EDITAR_MANIOBRA_TIPICA) ? 'disabled-class': '')">
           <span (click)="hideShowElements()" class="text-right float-right f-12 d-flex">
             <span><em class="sio-icon ico-documento" style="font-size: 19px;"></em></span>
             <span class="sio-a-primary pointer">Ver elementos</span>
           </span>
         </div>
       </div>
-      <draggable-edit #draganddrop [PriorAuthorizationValue]="PriorAuthorizationIsOn" [flowStatus]="flow.statusTypeId" [matrixActionCause]="matrixActionCause"
-        [dateFilterConsignment]="dateFilter" [checkValidationTime]="checkValidationTime" [date]="flow.startDate" [matrixDetailedCausesSystems]="matrixDetailedCausesSystems"
-        [validated]="validated" [consignmentListData]="consignmentList" [endDate]="flow.endDate" [flowId]="flowId" [systemsInDb]="systems"
-        [actions]="flow.actions" [elementsPartners]="partnersElements" [switchWasClicked]="switchWasClicked"
-        [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus" [openActionsByGroup]="openActionsByGroup" 
-        [actionGroupSelected]="actionGroupSelected" [typePanel]="typePanel" (onValidateAction)="validateAction($event)"
-        [causesActivedByPanel]="causesActivedByPanel" [actionsByGroupAction]="actionsByGroupAction"
-        [allAdditionalFields]="allAdditionalFields"
-        (priorAuthorizationWasClickedIndex)="priorAuthorizationActionSelected($event)" 
-        (changeActions)="valueChangeActions($event)" (changeTimesActions)="valuechangeTimesActions($event)"
-        (sendActionsTimeToEdit)="receiveActionsTimeInEdit($event)" (disabledButtonSave)="disabledButtonSave($event)"
-        (sendDisabledButtonSaveAddCreate)="receiveDisabledButtonSaveAdd($event)" (onChangeEndDate)="changeEndDate($event)"
-        (elementsPersistInDb)="elementsPersistInDb($event)" (changeFieldsActions)="changeFieldsActions($event)"
-        (updateCneZone)="updateCneZoneEvent()" (allElementsInDb)="allElementsInDbEvent($event)">
+      <draggable-edit #draganddrop [PriorAuthorizationValue]="PriorAuthorizationIsOn" [flowStatus]="flow.statusTypeId"
+                      [matrixActionCause]="matrixActionCause"
+                      [dateFilterConsignment]="dateFilter" [checkValidationTime]="checkValidationTime"
+                      [date]="flow.startDate" [matrixDetailedCausesSystems]="matrixDetailedCausesSystems"
+                      [validated]="validated" [consignmentListData]="consignmentList" [endDate]="flow.endDate"
+                      [flowId]="flowId" [systemsInDb]="systems"
+                      [actions]="flow.actions" [elementsPartners]="partnersElements"
+                      [switchWasClicked]="switchWasClicked"
+                      [isEditing]="isEditing" [isCreatedStatus]="isCreatedStatus"
+                      [openActionsByGroup]="openActionsByGroup"
+                      [actionGroupSelected]="actionGroupSelected" [typePanel]="typePanel"
+                      (onValidateAction)="validateAction($event)"
+                      [causesActivedByPanel]="causesActivedByPanel" [actionsByGroupAction]="actionsByGroupAction"
+                      [allAdditionalFields]="allAdditionalFields"
+                      (priorAuthorizationWasClickedIndex)="priorAuthorizationActionSelected($event)"
+                      (changeActions)="valueChangeActions($event)"
+                      (changeTimesActions)="valuechangeTimesActions($event)"
+                      (sendActionsTimeToEdit)="receiveActionsTimeInEdit($event)"
+                      (disabledButtonSave)="disabledButtonSave($event)"
+                      (sendDisabledButtonSaveAddCreate)="receiveDisabledButtonSaveAdd($event)"
+                      (onChangeEndDate)="changeEndDate($event)"
+                      (elementsPersistInDb)="elementsPersistInDb($event)"
+                      (changeFieldsActions)="changeFieldsActions($event)"
+                      (updateCneZone)="updateCneZoneEvent()" (allElementsInDb)="allElementsInDbEvent($event)">
       </draggable-edit>
     </div>
   </div>
@@ -121,7 +155,8 @@
       </div>
       <div class="modal-footer">
         <button type="button" routerLink="#/maneuvers" routerLinkActive="active" class="e-btn" data-dismiss="modal"
-          aria-label="Close">Aceptar</button>
+                aria-label="Close">Aceptar
+        </button>
       </div>
     </div>
   </div>
@@ -145,6 +180,8 @@
   </div>
 </div>
 
-<clone-maneuver [consignmentId]="consignmentId" [dateFilter]="dateFilter" [eventId]="flow.eventId" [validated]="validated"></clone-maneuver>
-<modal-actions-operatives (newActionsOperatives) ="createActionsOperatives($event)"></modal-actions-operatives>
+<clone-maneuver [consignmentId]="consignmentId" [dateFilter]="dateFilter" [eventId]="flow.eventId"
+                [validated]="validated"></clone-maneuver>
+<modal-actions-operatives (newActionsOperatives)="createActionsOperatives($event)"></modal-actions-operatives>
 <modal-validate-action [links]="links"></modal-validate-action>
+<app-modal-result-text></app-modal-result-text>

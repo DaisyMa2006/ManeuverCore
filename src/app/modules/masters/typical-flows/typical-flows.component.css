@@ -11,3 +11,29 @@
   pointer-events: none;
   opacity: 0.4;
 }
+
+.margin-left-div{
+  background-color: #f1f3f5;
+  margin-left: 0px;
+  margin-right: 0px;
+  font-size: 12px;
+  margin-top: 10px;
+  border-color: rgb(128 128 128 / 24%);
+  border-width: 1px;
+  border-style: solid;
+  font-weight: 700;
+}
+
+.config-tittle{
+  margin-top: 4px;
+  margin-left: 4px;
+}
+
+.ico-saeb{
+  font-size: 13px !important;
+  vertical-align: bottom;
+}
+
+.align-self-end{
+  padding-left: 10px;
+}

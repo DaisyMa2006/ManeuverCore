@@ -84,10 +84,12 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('test change value in instruction time', () => {
-    component.instructionTime = "13/09/2021 12:35";
-    component.ocurrenceTime = "13/09/2021 16:35";
-    component.valueChangeInstructionTime("13/09/2021 15:35");
-    expect(component.instructionTime).toBeLessThan(component.ocurrenceTime);
+    const dateTest = moment();
+    component.instructionTime = dateTest.toDate();
+    component.ocurrenceTime = dateTest.add(4, 'h');
+    component.valueChangeInstructionTime(dateTest.add(1, 'h'));
+    const instructionTimeTest = moment(component.instructionTime,'DD/MM/YYYY HH:mm').toDate();
+    expect(instructionTimeTest).toBeLessThan(component.ocurrenceTime.toDate());
   });
 
   it('should delete times when the instruction time is null', () => {
@@ -99,13 +101,14 @@ describe('ModalEditTimesComponent', () => {
 
   it('test change value in ocurrence time', () => {
     component.action = actionsMock[0];
-    component.instructionTime = "13/09/2021 15:35";
-    component.confirmationTime = "13/09/2021 17:35";
-    component.ocurrenceTime = "13/09/2021 16:35";
+    const dateTest = moment().toDate();
+    component.instructionTime = dateTest;
+    component.confirmationTime = dateTest;
+    component.ocurrenceTime = dateTest;
     component.instructionTimeIsDisable = () => { return true }
     component.confirmationTimeIsDisable = () => { return true }
-    component.valueChangeOcurrenceTime("13/09/2021 16:35");
-    expect(component.ocurrenceTime).toEqual("13/09/2021 16:35");
+    component.valueChangeOcurrenceTime(component.ocurrenceTime);
+    expect(component.ocurrenceTime).toEqual(moment(dateTest).format('DD/MM/YYYY HH:mm'));
   });
 
   it('should change value in occurrence time when the others times are null', () => {
@@ -126,12 +129,13 @@ describe('ModalEditTimesComponent', () => {
   });
 
   it('test change value in confirmation time', () => {
-    component.instructionTime = "13/09/2021 15:35";
-    component.confirmationTime = "13/09/2021 16:35";
-    component.ocurrenceTime = "13/09/2021 16:35";
+    const dateTest = moment().toDate();
+    component.instructionTime = dateTest;
+    component.confirmationTime = dateTest;
+    component.ocurrenceTime = dateTest;
 
-    component.valueChangeConfirmationTime(new Date("13/09/2021 16:35"));
-    expect(component.confirmationTime).toEqual("13/09/2021 16:35");
+    component.valueChangeConfirmationTime(dateTest);
+    expect(component.confirmationTime).toEqual(moment(dateTest).format('DD/MM/YYYY HH:mm'));
   });
 
   it('should delete times when the occurence time is null', () => {
@@ -151,6 +155,23 @@ describe('ModalEditTimesComponent', () => {
     component.ocurrenceTimeDateTime = childComponentConfirmation;
     component.confirmationTimeDateTime = childComponentOcurrence;
     spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve(true));
+    component.compareActionTimeChanges = () => { return true }
+    $.fn.modal = () => { }
+    component.selectedActions = [actionsMock.slice()[1]];
+    component.saveTimeAction();
+    expect(actionService.updateFields).toHaveBeenCalled();
+  });
+
+  it('test save time action with message action in master event', () => {
+    component.action = actionsMock[0];
+    component.clonedAction = actionsMock[1];
+    const childComponentInstruction = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    const childComponentConfirmation = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    const childComponentOcurrence = jasmine.createSpyObj('DatetimeComponent', ['ngOnInit']);
+    component.instructionTimeDateTime = childComponentInstruction;
+    component.ocurrenceTimeDateTime = childComponentConfirmation;
+    component.confirmationTimeDateTime = childComponentOcurrence;
+    spyOn(actionService, 'updateFields').and.returnValue(Promise.resolve({messageActionInMasterEvent : "prueba"}));
     component.compareActionTimeChanges = () => { return true }
     $.fn.modal = () => { }
     component.selectedActions = [actionsMock.slice()[1]];

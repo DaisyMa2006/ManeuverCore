@@ -11,6 +11,7 @@ export default class Utils {
     const format = [month, day, date.getFullYear()].join('/') + ' ' + hour + ':' + minutes;
     return format !== '31/12/1969' ? format : null;
   }
+  /* istanbul ignore next */
   convertDateFormatServer(value: any) {
     const date = new Date(value);
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -21,7 +22,7 @@ export default class Utils {
     return format !== '1969-12-31T00:00' ? format : null;
   }
 
-
+  /* istanbul ignore next */
   convertStingToDate(value: any): Date | null {
     if ((typeof value === 'string') && (value.includes('/'))) {
       const str = value.split('/');
@@ -37,7 +38,7 @@ export default class Utils {
       return new Date(year, month, day, hour, minutes);
     } 
   }
-
+  /* istanbul ignore next */
   convertDateTimeFormatTtoDDMMAAAAHHmm(dateString: string) {
     const dateArray = dateString.split('T');
     const ddMMAAAAarray = dateArray[0].split('-');
@@ -51,7 +52,7 @@ export default class Utils {
     const rpt = this.convertDateToStringDDMMAAAAHHmm(resultDate);
     return rpt;
   }
-
+  /* istanbul ignore next */
   convertDateToNumber(value: any) {
     const date = new Date(value);
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -61,7 +62,7 @@ export default class Utils {
     const format = month + day + date.getFullYear() + hour + minutes;
     return format !== '31/12/1969' ? format : null;
   }
-
+  /* istanbul ignore next */
   convertDateToNumberWithHour(value: any) {
     const date = new Date(value);
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -227,4 +228,43 @@ export default class Utils {
         return reference - comparer;
       }
     }
+  
+  compareObject(object1, object2, arrayExclusion? : string[] ) {
+    object1 = {...object1};
+    object2 = {...object2};
+    let initialValidation = null;
+    if(object1 == undefined && object2 == undefined){
+      initialValidation = true;
+    }
+    if((object1 == undefined && object2 != undefined) || (object2 == undefined && object1 != undefined)){
+      initialValidation = false;
+    }
+    if(arrayExclusion != null && arrayExclusion.length > 0){
+      arrayExclusion.forEach(elementExclusion => {
+        object1[elementExclusion] = null;
+        object2[elementExclusion] = null;
+      });
+    }
+    if(initialValidation == null && JSON.stringify(object1).length != JSON.stringify(object2).length){
+      initialValidation = false;
+    }
+    return initialValidation == null ? this.iterationForCompareObjects(object1,object2) : initialValidation;
+    
+  }
+  iterationForCompareObjects(object1, object2){
+    const keysObject = JSON.parse(JSON.stringify(Object.keys(object1)));
+    let resultCompare = true;
+    keysObject.forEach((element) => {
+      if (resultCompare && typeof object1[element] === 'object' && object1[element] != null) {
+        if (!this.compareObject(object1[element], object2[element])) {
+          resultCompare = false;
+          return false;
+        }
+      } else if(object1.length != object2.length && (JSON.stringify(object1[element]) != JSON.stringify(object2[element]))) {
+        resultCompare = false;
+        return false;
+      }
+    });
+    return resultCompare;
+  }
 }

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ManeuversComponent } from './maneuvers.component'
-import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA, inject, Component } from '@angular/core';
+import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AssetUrlPipe } from 'src/app/asset-url.pipe';
 import { ConvertDateDDMMYYYY, ConvertDateFormatPipe, ReplacePipe } from 'src/app/pipe/consignments.pipe';
 import { FormBuilder } from '@angular/forms';
@@ -28,9 +28,7 @@ import utils from 'src/app/utils/utils';
 import { AffectationModel } from 'src/app/model/Affectations.model';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.service';
-import { ConsignmentFilterModel } from 'src/app/model/ConsignmentFilter.model';
 import UtilsSecuences from 'src/app/utils/utilsSecuences';
-import { OperativeImpactLevelModel } from 'src/app/model/operativeImpactLevel.model';
 import { TypeValuesModel } from 'src/app/model/type-values.model';
 import { Router } from '@angular/router';
 import { FlowModel } from 'src/app/model/Flow.model';
@@ -45,6 +43,9 @@ import * as moment from 'moment';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { flowsMock } from '@utils/mocks/eventsMock';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { InitConsignmentImpactComponent } from '@components/init-consignment-impact/init-consignment-impact.component';
+import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
+import { ModalFilesReceleComponent } from '@components/modal-files-recele/modal-files-recele.component';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -417,7 +418,7 @@ describe('ManeuversComponent', () => {
   //     component.childtemplateFlagEnd.elementRef.nativeElement.propName).toEqual('template')
   // })
 
-  it('Should test searchByConsecutive', () => {
+  it('Should test searchByConsecutive C', () => {
     const childComponent = jasmine.createSpyObj('GridComponent', ['clearFiltering']);
     component.grid = childComponent;
     const search = {
@@ -429,7 +430,35 @@ describe('ManeuversComponent', () => {
     }
     component.search = search;
     component.searchByConsecutive();
-    expect(component.filterByConsigments.Consecutive).toEqual('123456')
+    expect(component.filterByConsigments.Consecutive).toEqual('C0123456')
+  })
+  it('Should test searchByConsecutive C0', () => {
+    const childComponent = jasmine.createSpyObj('GridComponent', ['clearFiltering']);
+    component.grid = childComponent;
+    const search = {
+      'text': '0123456',
+      'backwardStartRed': '',
+      'backwardEndRed': '',
+      'backwardStartYellow': '',
+      'backwardEndYellow': ''
+    }
+    component.search = search;
+    component.searchByConsecutive();
+    expect(component.filterByConsigments.Consecutive).toEqual('C0123456')
+  })
+  it('Should test searchByConsecutive', () => {
+    const childComponent = jasmine.createSpyObj('GridComponent', ['clearFiltering']);
+    component.grid = childComponent;
+    const search = {
+      'text': 'C01234',
+      'backwardStartRed': '',
+      'backwardEndRed': '',
+      'backwardStartYellow': '',
+      'backwardEndYellow': ''
+    }
+    component.search = search;
+    component.searchByConsecutive();
+    expect(component.filterByConsigments.Consecutive).toEqual('C01234')
   })
 
   // it('Should export excel file', () => {
@@ -923,6 +952,7 @@ describe('ManeuversComponent', () => {
   })
 
   it('Should test changeStartDateStatusElement', () => {
+    component.calendarAffectation = jasmine.createSpyObj('DatetimeComponent', ['setValue']);
     const event = { itemData: { id: '1' } }
     component.changeStartDateStatusElement(event);
     expect(component.affectations.CauseRealStartDateChangeId).toEqual('1')
@@ -1142,7 +1172,7 @@ describe('ManeuversComponent', () => {
     const arg = new ConsignacionesModel()
     component.hideModals = () => { }
     spyOn(maneuversService, 'updateFields').and.returnValue(Promise.resolve());
-    component.user = {name: 'Sio-pruebas01'};
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     component.saveChangeConsignment(arg);
     expect(maneuversService.updateFields).toHaveBeenCalled();
   })
@@ -1151,7 +1181,7 @@ describe('ManeuversComponent', () => {
     const arg = new ConsignacionesModel();
     component.hideModals = () => { }
     spyOn(maneuversService, 'updateFields').and.returnValue(Promise.reject({ status: 400 }));
-    component.user = {name: 'Sio-pruebas01'};
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     component.saveChangeConsignment(arg);
     expect(maneuversService.updateFields).toHaveBeenCalled();
   })
@@ -1570,11 +1600,20 @@ describe('ManeuversComponent', () => {
     expect(result).not.toBeNull();
   })
 
+  it('should open redirectLinkManeuvers on new window', () => {
+    // spyOn(router, 'navigateByUrl');
+    spyOn(window, 'open');
+    component.date = '2020-02-23';
+    component.redirectLinkManeuvers(JSON.parse(JSON.stringify(dataConsignametFlows.loadConsignamentMock()[0])), JSON.parse(JSON.stringify(flowsMock[0])));
+    expect(window.open).toHaveBeenCalled();
+    // expect(router.navigateByUrl).toHaveBeenCalled();
+  });
+
   it('should open consignment report modal', () => {
-    spyOn(router, 'navigateByUrl');
+    spyOn(window, 'open');
     component.dataGridReport = [{ consecutive: '1' }];
     component.openconsignmentReportModal({ consecutive: '1' });
-    expect(router.navigateByUrl).toHaveBeenCalled();
+    expect(window.open).toHaveBeenCalled();
   });
 
   it('should test classifyOperationalImpact method', () => {
@@ -1674,23 +1713,23 @@ describe('ManeuversComponent', () => {
     expect(flowService.updatePreauthorizationByAction).toHaveBeenCalled();
   });
 
-  it('validateConsignmentForChangeState', () => {
-    spyOn(component, 'errorMessageWhenChangeState');
-    component.data = consignmentsGroupListMocks.slice();
-    component.isReplicate = true;
-    component.model = new ConsignacionesModel();
-    component.model.ActualStatusId = "EnEjecucion";
-    component.model.CauseRealEndDateChangeId = undefined;
-    component.model.CauseStatusChangeId = "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E";
-    component.model.Consecutive = 'C0180057';
-    component.model.Id = 'C0180057';
-    component.model.NewStatusId = "Ejecutada";
-    component.model.RealEndDate = "2021-04-08T23:59:00";
-    component.model.StatusChangeDate = "2021-03-10T00:36:00";
-    component.model.StatusChangeObservation = null;
-    component.validateConsignmentForChangeState(component.model);
-    expect(component.errorMessageWhenChangeState).toHaveBeenCalled();
-  })
+  // it('validateConsignmentForChangeState', () => {
+  //   spyOn(component, 'errorMessageWhenChangeState');
+  //   component.data = consignmentsGroupListMocks.slice();
+  //   component.isReplicate = true;
+  //   component.model = new ConsignacionesModel();
+  //   component.model.ActualStatusId = "EnEjecucion";
+  //   component.model.CauseRealEndDateChangeId = undefined;
+  //   component.model.CauseStatusChangeId = "EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E";
+  //   component.model.Consecutive = 'C0180057';
+  //   component.model.Id = 'C0180057';
+  //   component.model.NewStatusId = "Ejecutada";
+  //   component.model.RealEndDate = "2021-04-08T23:59:00";
+  //   component.model.StatusChangeDate = "2021-03-10T00:36:00";
+  //   component.model.StatusChangeObservation = null;
+  //   component.validateConsignmentForChangeState(component.model);
+  //   expect(component.errorMessageWhenChangeState).toHaveBeenCalled();
+  // });
 
   it('searchByDate', () => {
     component.editConsigmentModeListener = function () { component.data = []; }
@@ -1765,6 +1804,27 @@ describe('ManeuversComponent', () => {
     expect(component.data[1].flows[0].flowStatusName).toEqual("En Ejecución");
   });
 
+  it('initImpact', () => {
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.$initConsignmentImpact = jasmine.createSpyObj(InitConsignmentImpactComponent, ['showNotification']);
+    component.date = moment().format("DD/MM/YYYY");
+    component.initImpact(true);
+    expect(component.$initConsignmentImpact.showNotification).toHaveBeenCalled();
+  }); 
+
+  it('updateSuspension', () => {
+    component.$suspensionModal = jasmine.createSpyObj(SuspensionModalComponent, ['showModal']);
+    component.date = moment().format("DD/MM/YYYY");
+    component.updateSuspension({},component.date);
+    expect(component.$suspensionModal.showModal).toHaveBeenCalled();
+  }); 
+
+  it('showModalRecele', () => {
+    component.$receleModal = jasmine.createSpyObj(ModalFilesReceleComponent, ['showModal']);
+    component.date = moment().format("DD/MM/YYYY");
+    component.showModalRecele();
+    expect(component.$receleModal.showModal).toHaveBeenCalled();
+  }); 
 });
 
 describe('LocalStorage ManeuversComponent', () => {

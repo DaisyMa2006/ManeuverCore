@@ -127,15 +127,14 @@ export class FlowService {
 
   private getDataUserNotCND(userCND: boolean) {
     let notification = null;
-    if (!userCND) {
       const user: any = getUser();
       notification = {
         userName: user.name,
         companyId: user.company.companiaID,
         companyName: user.company.nombre,
-        companyShortName: user.company.sigla
+        companyShortName: user.company.sigla,
+        isUserCND: userCND
       };
-    }
 
     return notification;
   }

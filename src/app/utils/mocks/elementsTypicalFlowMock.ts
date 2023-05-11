@@ -26,6 +26,23 @@ export const elementsTypicalFlowMock: Array<any> = JSON.parse(`[
         "companyShortName": "XM"
       }
 ]`);
+
+export const elementsTypicalFlowBatteryMock: Array<any> = JSON.parse(`[
+  {
+      "id": "Beq0801",
+      "code": null,
+      "name": "AAZUL_11",
+      "system": "dem",
+      "typeId": "Bateria",
+      "subareaId": "",
+      "subareaName": "NA",
+      "substations": "ND",
+      "companyId": "Ung0133",
+      "companyName": "EMPRESA DE ENERGIA DE CASANARE S.A. E.S.P. - DISTRIBUIDOR",
+      "companyShortName": "ENERCA - D"
+    }  
+]`);
+
 export const saveTypicalFlowMock = {
   "index": "4",
   "elementId": "Aso2046",

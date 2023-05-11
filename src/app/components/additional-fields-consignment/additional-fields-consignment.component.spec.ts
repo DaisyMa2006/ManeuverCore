@@ -97,16 +97,16 @@ describe('AdditionalFieldsConsignmentComponent', () => {
 
   it('should set filters selected for consult when startDate less than endDate', () => {
     component.action = actionsMock[0];
-    component.startDateFilter = '2020-10-21T17:38:51';
-    component.endDateFilter = '2020-10-22T17:38:51';
+    component.startDateFilter = new Date(2020,12,21);
+    component.endDateFilter = new Date(2020,12,22);
     component.searchConsignmentsByDates();
     expect(component.messageError).toBeNull();
   });
 
   it('should not set filters selected for consult when startDate greater than endDate', () => {
     component.action = actionsMock[0];
-    component.startDateFilter = '2020-10-22T17:38:51';
-    component.endDateFilter = '2020-10-21T17:38:51';
+    component.startDateFilter = new Date(2020,12,22);
+    component.endDateFilter = new Date(2020,12,21);
     component.searchConsignmentsByDates();
     expect(component.messageError).toContain('La fecha final debe ser mayor a la inicial.');
   });
@@ -131,42 +131,42 @@ describe('AdditionalFieldsConsignmentComponent', () => {
 
   it('should change button search when starDate is undefined', () => {
     component.startDateFilter = undefined;
-    component.endDateFilter = "16/12/2020";
+    component.endDateFilter = new Date(2020,12,16);
     component.valueChangeStartDate(null);
     expect(component.disabledButtonSearch).toBeTruthy();
   });
 
   it('should change button search when starDate is defined', () => {
-    component.startDateFilter = "16/12/2020";
+    component.startDateFilter = new Date(2020,12,16);
     component.endDateFilter = undefined;
     component.valueChangeStartDate(component.startDateFilter);
     expect(component.disabledButtonSearch).toBeTruthy();
   });
 
   it('should change button search when starDate and endDate is defined', () => {
-    component.startDateFilter = "16/12/2020";
-    component.endDateFilter = "16/12/2020";
+    component.startDateFilter = new Date(2020,12,16);
+    component.endDateFilter = new Date(2020,12,16);
     component.valueChangeStartDate(component.startDateFilter);
     expect(component.disabledButtonSearch).toBeFalsy();
   });
 
   it('should change button search when endDate is defined', () => {
     component.startDateFilter = undefined;
-    component.endDateFilter = "16/12/2020";
+    component.endDateFilter = new Date(2020,12,16);
     component.valueChangeEndDate(undefined);
     expect(component.disabledButtonSearch).toBeTruthy();
   });
 
   it('should change button search when endDate is undefined', () => {
-    component.startDateFilter = "16/12/2020";
+    component.startDateFilter = new Date(2020,12,16);
     component.endDateFilter = undefined;
     component.valueChangeEndDate(component.endDateFilter);
     expect(component.disabledButtonSearch).toBeTruthy();
   });
 
   it('should change button search when starDate and endDate is defined', () => {
-    component.startDateFilter = "16/12/2020";
-    component.endDateFilter = "16/12/2020";
+    component.startDateFilter = new Date(2020,12,16);
+    component.endDateFilter = new Date(2020,12,16);
     component.valueChangeEndDate(component.endDateFilter);
     expect(component.disabledButtonSearch).toBeFalsy();
   });
