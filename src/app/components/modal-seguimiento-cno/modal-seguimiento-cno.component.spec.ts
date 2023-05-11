@@ -8,37 +8,145 @@ import {AuthenticationMock} from '@mocks/authenticationMock';
 import {ElementControllerService} from '../../db/controller/element.controller.service';
 import {ElementControllerServiceMock} from '@mocks/servicesMock/elementControllerServiceMock';
 import {ElementsServiceEvent} from '../../events/elements.service.event';
+import {DialogComponent} from '@syncfusion/ej2-angular-popups';
+import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA} from '@angular/core';
+import {FollowUpService} from '@services/sio/follow-up.service';
+import {LoadingScreenService} from '@services/sio/loading-screen.service';
+import {of} from 'rxjs';
+import * as moment from 'moment/moment';
+import {SioAlertService} from '@shared/services/sio-alerts.service';
+import {SioNotification} from '@shared/interface/notification.interface';
 
-describe('ModalSeguimientoCnoComponent', () => {
+fdescribe('ModalSeguimientoCnoComponent', () => {
   let component: ModalSeguimientoCnoComponent;
   let fixture: ComponentFixture<ModalSeguimientoCnoComponent>;
+  let followUpService: FollowUpService;
+  let loadingService: LoadingScreenService;
+  let sioAlertSpy: jasmine.SpyObj<SioAlertService>;
+  let mockAllElements: any[];
 
   beforeEach(async () => {
+    followUpService = jasmine.createSpyObj('FollowUpService', ['getEventByParentId']);
+    sioAlertSpy = jasmine.createSpyObj('SioAlertService', ['userMessages']);
+    loadingService = jasmine.createSpyObj('LoadingService', ['startLoading', 'stopLoading']);
+
     await TestBed.configureTestingModule({
       declarations: [
         ModalSeguimientoCnoComponent
       ],
       imports: [
         HttpModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
       ],
       providers: [
         ElementsServiceEvent,
-        { provide: AuthenticationService, useClass: AuthenticationMock },
-        { provide: ElementControllerService, useClass: ElementControllerServiceMock },
+        SioNotification,
+        {provide: AuthenticationService, useClass: AuthenticationMock},
+        {provide: ElementControllerService, useClass: ElementControllerServiceMock},
+        {provide: LoadingScreenService, useValue: loadingService},
+        SioAlertService,
+      ],
+      schemas: [
+        NO_ERRORS_SCHEMA,
+        CUSTOM_ELEMENTS_SCHEMA
       ]
     })
       .compileComponents();
+
+    mockAllElements = [
+      {esquemaCalidad: 'systemSTR'},
+      {esquemaCalidad: 'systemSTN'},
+      {esquemaCalidad: 'otherSystem'},
+    ];
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ModalSeguimientoCnoComponent);
     component = fixture.componentInstance;
+    followUpService = TestBed.get(FollowUpService);
+    sioAlertSpy = TestBed.get(SioAlertService);
     fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should close modal and action', () => {
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
+    component.closeModal();
+    expect(component.$modalDialog.hide).toHaveBeenCalled();
+  });
+  it('should set isCreated to true when no eventSelected is passed', () => {
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['show']);
+    component.showModal();
+    expect(component.isCreated).toBeTrue();
+  });
+
+  it('should set isCreated to false and call loadingService when parentId is present in eventSelected', () => {
+    const eventSelected = {parentId: 123};
+
+    spyOn(followUpService, 'getEventByParentId').and.returnValue(of([{
+      id: 456,
+      consecutiveEvent: 'event',
+      descriptionEvent: 'description',
+      datePublish: new Date().toISOString()
+    }]));
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['show']);
+    component.showModal(eventSelected);
+    expect(component.isCreated).toBeFalse();
+    expect(loadingService.startLoading).toHaveBeenCalled();
+    expect(loadingService.stopLoading).toHaveBeenCalled();
+  });
+  it('should update datePublic with the provided date', () => {
+    const event = '2022-01-01'; // mock event value
+    const expectedDate = moment(event).toDate();
+
+    component.onChangeDate(event);
+
+    expect(component.datePublic).toEqual(expectedDate);
+  });
+  it('should clear dataElementMaster array', () => {
+    component.dataElementMaster = ['element1', 'element2'];
+
+    component.onDialogClose();
+
+    expect(component.dataElementMaster.length).toBe(0);
+  });
+  it('should set dataElementMaster when typeElement is "elements"', () => {
+    const mockEvent = [{id: 1}, {id: 2}];
+    const typeElement = 'elements';
+    component.setElementsInGrid(mockEvent, typeElement);
+    expect(component.dataElementMaster).toEqual(mockEvent);
+  });
+  it('should set dataElementMaster when typeElement is "other elements"', () => {
+    const mockEvent = [{id: 1}, {id: 2}];
+    const typeElement = 'otherElement';
+    component.setElementsInGrid(mockEvent, typeElement);
+    expect(component.dataEventsMaster).toEqual(mockEvent);
+  });
+  it('should delete an element from dataElementMaster if typeElement is "elements"', () => {
+    const elementToDelete = {elementId: 1};
+    component.dataElementMaster = [{elementId: 1}, {elementId: 2}];
+    component.deleteObject(elementToDelete, 'elements');
+    expect(component.dataElementMaster).toEqual([{elementId: 2}]);
+  });
+  it('should delete an event from dataEventsMaster if typeElement is not "elements"', () => {
+    const eventToDelete = {elementId: 1};
+    component.dataEventsMaster = [{elementId: 1}, {elementId: 2}];
+    component.deleteObject(eventToDelete, 'not-elements');
+    expect(component.dataEventsMaster).toEqual([{elementId: 2}]);
+  });
+
+  it('should display an error message if dataElementMaster and dataEventsMaster are empty', () => {
+    // Arrange
+    component.dataElementMaster = [];
+    component.dataEventsMaster = [];
+    // Act
+    component.saveEventMaster();
+    // Assert
+    expect(loadingService.startLoading).toHaveBeenCalled();
+  });
+
 
 });

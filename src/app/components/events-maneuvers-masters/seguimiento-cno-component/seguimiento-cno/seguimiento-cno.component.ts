@@ -85,17 +85,13 @@ export class SeguimientoCnoComponent implements OnInit {
   rowSelected(event: RowSelectEventArgs): void {
 
     this.selectedEvents = JSON.parse(JSON.stringify(this.gridSecuencial.getSelectedRecords()));
-    if (this.selectedEvents.length === 1) {
-      // this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
-    }
+
     this.hideOptionsInGRid();
-    // this.validateRowSelection(this.selectedEvents);
   }
 
   rowSelectedOrDeselected(): void {
     this.selectedEvents = this.gridSecuencial.getSelectedRecords();
-    if (this.selectedEvents.length === 1) {
-    }
+
     this.hideOptionsInGRid();
   }
 

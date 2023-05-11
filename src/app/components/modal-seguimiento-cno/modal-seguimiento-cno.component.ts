@@ -71,7 +71,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   }
 
   closeModal(): void {
-
     this.$modalDialog.hide();
   }
 
@@ -87,7 +86,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       })
       .catch((error) => {
         this.loadingService.stopLoading();
-        // this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
   }
 
@@ -122,7 +120,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
           consecutive: consecutiveEvent,
           description: descriptionEvent
         }];
-        result.map(a => {
+        result.forEach(a => {
           const params = {
             id: a.id,
             companyShortName: a.elementName,
@@ -181,7 +179,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       return;
     }
     this.dataEventsMaster = event.length > 0 ? event : null;
-    return;
   }
 
   deleteObject(selectItem, typeElement: string): void {
@@ -199,7 +196,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       this.dataEventsMaster = [...this.dataEventsMaster];
     }
   }
-
   onDialogClose() {
     this.datePublic = new Date();
     this.dataEventsMaster = [];
