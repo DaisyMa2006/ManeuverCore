@@ -35,7 +35,6 @@ export class ModalEventsMastersComponent implements OnInit {
   }
 
   addingEvent() {
-    console.info(this.eventsSelected)
     this.addingEvents.emit(this.eventsSelected);
     this.closeModal();
   }
@@ -46,16 +45,15 @@ export class ModalEventsMastersComponent implements OnInit {
       args.node.getElementsByClassName('e-checkbox-wrapper')[0] && args.node.getElementsByClassName('e-checkbox-wrapper')[0].remove();
     }
   }
-
-  onChangeDate(event: any): void {
-  }
+  // 214138
+  // 204249
 
   showModalEvent(): void {
     this.modalEventMaster.show();
   }
 
   clearSearch(): void {
-
+    this.consecutive = '';
   }
 
   searchConsecutive(): void {
