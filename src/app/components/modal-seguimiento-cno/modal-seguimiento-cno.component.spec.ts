@@ -17,13 +17,14 @@ import * as moment from 'moment/moment';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
 import {SioNotification} from '@shared/interface/notification.interface';
 
-fdescribe('ModalSeguimientoCnoComponent', () => {
+describe('ModalSeguimientoCnoComponent', () => {
   let component: ModalSeguimientoCnoComponent;
   let fixture: ComponentFixture<ModalSeguimientoCnoComponent>;
   let followUpService: FollowUpService;
   let loadingService: LoadingScreenService;
   let sioAlertSpy: jasmine.SpyObj<SioAlertService>;
   let mockAllElements: any[];
+  let allElements: any[];
 
   beforeEach(async () => {
     followUpService = jasmine.createSpyObj('FollowUpService', ['getEventByParentId']);
@@ -57,6 +58,11 @@ fdescribe('ModalSeguimientoCnoComponent', () => {
       {esquemaCalidad: 'systemSTR'},
       {esquemaCalidad: 'systemSTN'},
       {esquemaCalidad: 'otherSystem'},
+    ];
+
+    allElements = [
+      {esquemaCalidad: 'foo'},
+      {esquemaCalidad: 'bar'},
     ];
   });
 
