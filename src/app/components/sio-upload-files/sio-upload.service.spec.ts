@@ -1,30 +1,41 @@
-import { HttpClient, HttpClientModule, HttpHandler } from '@angular/common/http';
-import { HttpTestingController } from '@angular/common/http/testing';
-import { getTestBed, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { SioUploadService } from './sio-upload.service';
 
 describe('SioUploadService', () => {
   let service: SioUploadService;
-  let injector: TestBed;
-  let httpMock: HttpTestingController  
+  let httpTestingController: HttpTestingController;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        HttpClientModule
-      ],
-      providers: [HttpClient,  HttpClientModule, HttpTestingController, HttpHandler]
-    })
-    service = TestBed.get(SioUploadService);
-    injector = getTestBed();
-    httpMock = injector.get(HttpTestingController)
+      imports: [HttpClientTestingModule],
+      providers: [SioUploadService]
+    });
+    service = TestBed.inject(SioUploadService);
+    httpTestingController = TestBed.inject(HttpTestingController);
   });
 
-  it('should be removeFiles', () => {
-    const service: SioUploadService = TestBed.get(SioUploadService);
-    service.removeFiles([]);
+  afterEach(() => {
+    httpTestingController.verify();
+  });
+
+  it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  describe('removeFiles', () => {
+    it('should send a POST request to the server with the given files', () => {
+      const files = [{name: 'file1'}, {name: 'file2'}];
+      const response = 'success';
+      service.removeFiles(files).then(result => expect(result).toBe(response));
+
+      const req = httpTestingController.expectOne('files/RemoveFilesByName');
+      expect(req.request.method).toEqual('POST');
+      expect(req.request.body).toEqual(files);
+
+      req.flush(response);
+    });
+
+
   });
 });
