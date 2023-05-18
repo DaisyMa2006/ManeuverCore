@@ -623,7 +623,7 @@ export class WindowNewEvent implements OnInit {
     action.isNew = true;
     action.modeEdition = true;
     action.userEditing = this.event.isNew ? null : this.user.name;
-    action.compact = false;
+    action.compact = true;
     return action;
   }
 
@@ -639,9 +639,6 @@ export class WindowNewEvent implements OnInit {
   //Busqueda de elementos de eventos
   searchContentElementEvent() {
     this.loadingScreenService.startLoading();
-    if (!this.utilities.isNullOrUndefined(this.elementsCheck.value)) {
-      this.elementsCheck.clear();
-    }
 
     if (this.utilities.isNullOrUndefined(this.searchElementsEvent) || this.searchElementsEvent == '') {
       this.listFilteredElementsEvent = [...this.allElements];
@@ -655,6 +652,13 @@ export class WindowNewEvent implements OnInit {
     arraySearchStrings.forEach(stringSearch => {
       elementsFilter = elementsFilter.filter(ef => (!this.utilities.isNullOrUndefined(ef.name) && ef.name.includes(stringSearch)));
     });
+    if (this.elementsSelected.length > 0){
+      for (const elementSelect of this.elementsSelected) {
+        if (elementsFilter.filter(x => x.id === elementSelect).length === 0){
+          elementsFilter.push(this.allElements.find(x => x.id === elementSelect));
+        }
+      }
+    }
     this.listFilteredElementsEvent = [...this.functionOrderList(elementsFilter)];
     this.replicateList();
     setTimeout(() => {
@@ -688,7 +692,7 @@ export class WindowNewEvent implements OnInit {
     action.isNew = true;
     action.modeEdition = true;
     action.userEditing = this.event.isNew ? null : this.user.name;
-    action.compact = false;
+    action.compact = true;
     return action;
   }
 
