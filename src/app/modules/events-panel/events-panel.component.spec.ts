@@ -6,6 +6,7 @@ import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { statusEventMock } from '@mocks/statusMock';
+import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
@@ -29,7 +30,7 @@ describe('EventsPanelComponent', () => {
       ],
       providers: [
         TypeValuesService,
-        AuthenticationService,
+        { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         {provide: ActivatedRoute, useValue: { 
           snapshot: {
