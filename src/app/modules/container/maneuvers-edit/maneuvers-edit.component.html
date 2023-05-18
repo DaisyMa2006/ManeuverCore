@@ -54,7 +54,8 @@
                  (changeEndDateTemplateEmit)="receiveChangeEndDateTemplate()"
                  (realStartDateManeuverEmit)="receiveRealStartDateManeuver($event)"
                  (realEndDateManeuverEmit)="receiveRealEndDateManeuver($event)"
-                 (descriptionEmit)="receiveDescription($event)">
+                 (descriptionEmit)="receiveDescription($event)"
+                 [consignmentList]="consignmentList">
   </section-times>
 
   <consignment-summary *ngIf="typePanel == 'maneuvers'" [validated]="validated" [dateFilter]="dateFilter"
@@ -97,7 +98,7 @@
 
           </ejs-checkbox>
         </div>
-        <div *ngIf="!hiddenButtonEditCancel || isCreatedStatus" class="colSm2 page-option"
+        <div *ngIf="(!hiddenButtonEditCancel || isCreatedStatus) && validated.MANEUVER_PREAUTORIZAR" class="colSm2 page-option"
              [ngClass]="isCreatedStatus || typePanel == 'typicalsFlows' ? '' : (!isEditing ? 'disabled-class': '')">
           <ejs-checkbox label="Pre-autorizar todos"
                         [disabled]="!validated.MANEUVER_PREAUTORIZAR && typePanel != 'typicalsFlows'"

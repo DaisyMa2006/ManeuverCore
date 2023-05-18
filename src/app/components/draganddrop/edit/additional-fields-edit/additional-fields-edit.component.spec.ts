@@ -25,6 +25,8 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import additionalFieldsUtils from '@utils/template/additionalFieldsUtils';
+import { LocalStorageService } from '@services/local-storage.service';
+import { LocalStorageServiceMock } from '@utils/mocks/servicesMock/localStorageServiceMock';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
@@ -32,6 +34,7 @@ describe('AdditionalFieldsEditComponent', () => {
   let typeValuesService: TypeValuesService;
   let elementsService: ElementsService;
   let actionsService: ActionService;
+  let localStorageService: LocalStorageService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -55,6 +58,8 @@ describe('AdditionalFieldsEditComponent', () => {
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: DbService, useClass:DbServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        { provide: LocalStorageService, useClass: LocalStorageServiceMock },
+        LocalStorageService
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -69,6 +74,7 @@ describe('AdditionalFieldsEditComponent', () => {
     typeValuesService = TestBed.get(TypeValuesService);
     elementsService = TestBed.get(ElementsService);
     actionsService = TestBed.get(ActionService);
+    localStorageService = TestBed.get(LocalStorageService);
     component = fixture.componentInstance;
   });
   

@@ -10,6 +10,7 @@ import { FlowModel } from 'src/app/model/Flow.model';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import * as moment from 'moment';
 import Utilities from 'src/app/utils/utilities';
+import { ConsignacionesModel } from '@models/consignaciones.model';
 
 declare var require: any
 var $ = require('jquery');
@@ -59,6 +60,7 @@ export class SectionTimesComponent implements OnInit{
   @Output() actualstatusEmit = new EventEmitter();
   @ViewChild('dateRealStart') public dateRealStart: DatetimeComponent;
   @ViewChild('dateRealEnd') public dateRealEnd: DatetimeComponent;
+  @Input() consignmentList: Array<ConsignacionesModel>;
 
   @ViewChild('startDateDateTimePicker') public startDateDateTimePicker: DatetimeComponent;
   @ViewChild('endDateDateTimePicker') public endDateDateTimePicker: DatetimeComponent;
