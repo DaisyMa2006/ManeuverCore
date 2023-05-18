@@ -48,7 +48,7 @@
           <e-column field='element.name' headerText='Elemento' width='120' [filter]='filter'>
             <ng-template #template let-data>
               <div>
-                <span class="f-12"><strong>{{data.element.name}}</strong></span>
+                <span class="f-12" [ngClass]="data.elementId === data.element.id ? 'font-bold' : 'not-bold'">{{data.element.name}}</span>
               </div>
           </ng-template>
           </e-column>
