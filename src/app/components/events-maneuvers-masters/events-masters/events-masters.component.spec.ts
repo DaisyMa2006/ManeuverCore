@@ -239,9 +239,9 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should test collapseCardFilter method', () => {
-    component.cardFiltersCollapsed = false;
+    component.cardFiltersCollapsed = true;
     component.collapseCardFilter();
-    expect(component.cardFiltersCollapsed).toBeTruthy();
+    expect(component.cardFiltersCollapsed).toBeFalsy();
   });
 
   it('should call searchEventsMasters method', () => {
@@ -408,6 +408,8 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should load the events masters file after validate them', () => {
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection', 'selectRows']);
+    component.grid.clearSelection = ()=>{};
     component.modalBulkUploadEns = jasmine.createSpyObj('modalBulkUploadEns', ['showModal']);
     component.showModalAfterValidate();
     expect(component.modalBulkUploadEns.showModal).toHaveBeenCalled();
