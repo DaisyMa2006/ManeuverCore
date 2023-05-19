@@ -73,6 +73,10 @@ describe('EventsMastersComponent', () => {
   }));
 
   beforeEach(() => {
+    const service: AuthenticationService = TestBed.get(AuthenticationService);
+    service.user = () => {
+      return { id: 1, name: "Pepito", roles: [] };
+    };
     fixture = TestBed.createComponent(EventsMastersComponent);
     actionService = TestBed.get(ActionService);
     typeValuesService = TestBed.get(TypeValuesService);
@@ -124,7 +128,9 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should search events masters', () => {
-    component.grid = jasmine.createSpyObj('grid', ['clearSelection', 'getSelectedRecords']);
+    component.grid = jasmine.createSpyObj('grid', ['clearSelection', 'getSelectedRecords', 'toolbarModule']);
+    component.grid.getSelectedRecords = () => { return []}
+    component.grid.toolbarModule.enableItems = () => { };
     spyOn(eventsMastersService, 'getEventsMastersByFilters').and.returnValue(Promise.resolve(eventMasters.slice()));
     component.searchEventsMasters();
     expect(eventsMastersService.getEventsMastersByFilters).toHaveBeenCalled();
