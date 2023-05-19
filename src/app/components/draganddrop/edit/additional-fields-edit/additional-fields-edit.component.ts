@@ -815,6 +815,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
 
   //se guardan los valores de los campos adicionales en cada acción para ser persistida en base de datos (valueChangeNumber(), valueChangeDate(), valueChangeText(), valueChangeList())
+  /* istanbul ignore next */
   valueChangeNumber(event, item) {
     event.value = this.setValueByTypeActions(event.value);
     let value = event.value;

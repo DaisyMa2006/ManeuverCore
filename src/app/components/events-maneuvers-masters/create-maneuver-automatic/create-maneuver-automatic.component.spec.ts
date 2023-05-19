@@ -212,6 +212,7 @@ describe('CreateManeuverAutomaticComponent', () => {
     component.dateManeuver = moment(new Date()).format("MM/DD/YYYY HH:mm");
     component.validated = {USUARIO_CND: true}
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve({flow: {id: '1'}}));
+    component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     spyOn(component, 'validateTransitions').and.returnValue(Promise.resolve());
     component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
@@ -228,6 +229,7 @@ describe('CreateManeuverAutomaticComponent', () => {
     component.dateManeuver = moment(new Date()).format("MM/DD/YYYY HH:mm");
     component.validated = {USUARIO_CND: true}
     spyOn(flowService, 'update').and.returnValue(Promise.resolve({flow: {id: '1'}}));
+    component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     spyOn(component, 'validateTransitions').and.returnValue(Promise.resolve());
     component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     component.createOrEditManeuver();
@@ -242,8 +244,8 @@ describe('CreateManeuverAutomaticComponent', () => {
     component.dataEvent = {consecutive: 'E0002130'};
     component.dateManeuver = moment(new Date()).format("MM/DD/YYYY HH:mm");
     component.validated = {USUARIO_CND: true}
-    spyOn(component, 'validateTransitions').and.returnValue(Promise.reject());
     component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
+    spyOn(component, 'validateTransitions').and.returnValue(Promise.reject());
     component.createOrEditManeuver();
     expect(component.validateTransitions).toHaveBeenCalled();
   });
