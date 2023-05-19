@@ -13,7 +13,6 @@ import { AuthenticationService } from 'src/app/auth/authentication.service';
 
 import { EventsPanelComponent } from './events-panel.component';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
-import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 
 describe('EventsPanelComponent', () => {
   let component: EventsPanelComponent;
