@@ -24,7 +24,6 @@ import { Observable, of, throwError } from 'rxjs';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { eventsList, marketList, masterEventsInFile, masterEventsInFileIncomplete, typeList } from '@utils/mocks/eventsMastersInFileMock';
-import {LoadingScreenService} from '@services/sio/loading-screen.service';
 
 describe('EventsMastersComponent', () => {
   let component: EventsMastersComponent;
@@ -38,7 +37,7 @@ describe('EventsMastersComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ 
-        EventsMastersComponent
+        EventsMastersComponent 
       ],
       imports: [
         HttpModule,
@@ -51,7 +50,6 @@ describe('EventsMastersComponent', () => {
         // AuthenticationService,
         TypeValuesControllerService,
         DbService,
-        LoadingScreenService,
         { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         {provide: ActivatedRoute, useValue: { 
@@ -75,6 +73,10 @@ describe('EventsMastersComponent', () => {
   }));
 
   beforeEach(() => {
+    const service: AuthenticationService = TestBed.get(AuthenticationService);
+    service.user = () => {
+      return { id: 1, name: "Pepito", roles: [] };
+    };
     fixture = TestBed.createComponent(EventsMastersComponent);
     actionService = TestBed.get(ActionService);
     typeValuesService = TestBed.get(TypeValuesService);
@@ -126,10 +128,12 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should search events masters', () => {
+    component.grid = jasmine.createSpyObj('grid', ['clearSelection', 'getSelectedRecords', 'toolbarModule']);
+    component.grid.getSelectedRecords = () => { return []}
+    component.grid.toolbarModule.enableItems = () => { };
     spyOn(eventsMastersService, 'getEventsMastersByFilters').and.returnValue(Promise.resolve(eventMasters.slice()));
     component.searchEventsMasters();
     expect(eventsMastersService.getEventsMastersByFilters).toHaveBeenCalled();
-
   });
 
   it('should show modal create event master', () => {
@@ -294,10 +298,10 @@ describe('EventsMastersComponent', () => {
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({value: true}));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     const masterEvents = JSON.parse('[{"id":"adc852f2-560c-45ca-efe4-08dae2b81f85","eventTypeId":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","consecutive":"2022-0057","date":"2022-12-17T13:28:00","statusTypeId":"47c1e6db-6432-4f07-a415-933094b8fb25","causeTypeId":"8c0c3a72-bdbd-486e-9df8-8d357876221a","description":"Evento de prueba","ensValue":1,"eventType":{"id":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","type":{"id":"string","actionType":{},"type":"","typeId":"","value":"","description":"","order":0,"disabled":false,"asociation":false},"typeId":"37914056-0109-40ea-961e-98bfdb2bc4bc","value":"Evento Maestro","description":"Evento Maestro","order":6,"disabled":false,"asociation":false,"actionType":null},"statusType":{"id":"47c1e6db-6432-4f07-a415-933094b8fb25","type":null,"typeId":"02d4ba49-8c1d-43ed-ac47-69cfbaf42bc1","value":"Creado","description":"Evento Creado","order":1,"disabled":false},"causeType":{"id":"8c0c3a72-bdbd-486e-9df8-8d357876221a","type":null,"typeId":"d547ecb0-13e1-4a78-a8b3-8e24dc322c5d","value":"Evento en el STR","description":"Evento en el STR","order":2,"disabled":false},"cndClassificationId":"fa22e224-6ea3-4669-b668-5e1204d04b2c","cndClassification":{"id":"fa22e224-6ea3-4669-b668-5e1204d04b2c","type":null,"typeId":"0ac5afc6-5496-4e71-b669-851d5b65e72c","value":"STR N-1 - Eventos de red contingencia sencilla","description":"STR N-1 - Eventos de red contingencia sencilla[1]","order":14,"disabled":false},"masterEventAditionalInfo":{"id":"9aebe0a0-4799-4d9f-23ab-08dae2b81f8b","eventId":"adc852f2-560c-45ca-efe4-08dae2b81f85","companyShortName":"XM","endDate":"2022-12-17T13:28:00","hasDNA":false,"hasCNO":false,"hasENS":true},"masterEventsEnergyNotSupplied":[],"masterEventsActions":[{"id":"3e43b980-e8f1-58dd-ab3c-0489842f3635","eventId":"adc852f2-560c-45ca-efe4-08dae2b81f85","actionId":"db0149fa-4274-4d27-ac3e-08dae2a56fb6","elementId":"Lin0001","elementName":"AGUABLANCA - JUANCHITO 1 115 kV","companyShortName":"EEPPM","actionTypeName":"Indisponible","causeOrigin":"Causa forzado","occurrenceTime":"2022-11-05T11:16:00"}]}]');
-    component.grid.getSelectedRecords = () => { return masterEvents};
+    component.grid.getSelectedRecords = () => { return masterEvents}
     component.searchEventsMasters = () => {};
     component.validateEvents();
-    expect(eventsMastersService.validateEvents).not.toHaveBeenCalled();
+    expect(eventsMastersService.validateEvents).toHaveBeenCalled();
   });
 
   it('should validate events masters all ok', () => {
@@ -305,24 +309,21 @@ describe('EventsMastersComponent', () => {
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({value: true}));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     const masterEvents = JSON.parse('[{"id":"adc852f2-560c-45ca-efe4-08dae2b81f85","eventTypeId":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","consecutive":"2022-0057","date":"2022-12-17T13:28:00","statusTypeId":"47c1e6db-6432-4f07-a415-933094b8fb25","causeTypeId":"8c0c3a72-bdbd-486e-9df8-8d357876221a","description":"Evento de prueba","ensValue":1,"eventType":{"id":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","type":{"id":"string","actionType":{},"type":"","typeId":"","value":"","description":"","order":0,"disabled":false,"asociation":false},"typeId":"37914056-0109-40ea-961e-98bfdb2bc4bc","value":"Evento Maestro","description":"Evento Maestro","order":6,"disabled":false,"asociation":false,"actionType":null},"statusType":{"id":"47c1e6db-6432-4f07-a415-933094b8fb25","type":null,"typeId":"02d4ba49-8c1d-43ed-ac47-69cfbaf42bc1","value":"Creado","description":"Evento Creado","order":1,"disabled":false},"causeType":{"id":"8c0c3a72-bdbd-486e-9df8-8d357876221a","type":null,"typeId":"d547ecb0-13e1-4a78-a8b3-8e24dc322c5d","value":"Evento en el STR","description":"Evento en el STR","order":2,"disabled":false},"cndClassificationId":"fa22e224-6ea3-4669-b668-5e1204d04b2c","cndClassification":{"id":"fa22e224-6ea3-4669-b668-5e1204d04b2c","type":null,"typeId":"0ac5afc6-5496-4e71-b669-851d5b65e72c","value":"STR N-1 - Eventos de red contingencia sencilla","description":"STR N-1 - Eventos de red contingencia sencilla[1]","order":14,"disabled":false},"masterEventAditionalInfo":{"id":"9aebe0a0-4799-4d9f-23ab-08dae2b81f8b","eventId":"adc852f2-560c-45ca-efe4-08dae2b81f85","companyShortName":"XM","endDate":"2022-12-17T13:28:00","hasDNA":false,"hasCNO":false,"hasENS":true},"masterEventsEnergyNotSupplied":[],"masterEventsActions":[{"id":"3e43b980-e8f1-58dd-ab3c-0489842f3635","eventId":"adc852f2-560c-45ca-efe4-08dae2b81f85","actionId":"db0149fa-4274-4d27-ac3e-08dae2a56fb6","elementId":"Lin0001","elementName":"AGUABLANCA - JUANCHITO 1 115 kV","companyShortName":"EEPPM","actionTypeName":"Indisponible","causeOrigin":"Causa forzado","occurrenceTime":"2022-11-05T11:16:00"}]}, {"id":"adc852f2-560c-45ca-efe4-08dae2b81f85","eventTypeId":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","consecutive":"2022-0059","date":"2022-12-17T13:28:00","statusTypeId":"47c1e6db-6432-4f07-a415-933094b8fb25","causeTypeId":"8c0c3a72-bdbd-486e-9df8-8d357876221a","description":"Evento de prueba","ensValue":1,"eventType":{"id":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","type":{"id":"string","actionType":{},"type":"","typeId":"","value":"","description":"","order":0,"disabled":false,"asociation":false},"typeId":"37914056-0109-40ea-961e-98bfdb2bc4bc","value":"Evento Maestro","description":"Evento Maestro","order":6,"disabled":false,"asociation":false,"actionType":null},"statusType":{"id":"47c1e6db-6432-4f07-a415-933094b8fb25","type":null,"typeId":"02d4ba49-8c1d-43ed-ac47-69cfbaf42bc1","value":"Creado","description":"Evento Creado","order":1,"disabled":false},"causeType":{"id":"8c0c3a72-bdbd-486e-9df8-8d357876221a","type":null,"typeId":"d547ecb0-13e1-4a78-a8b3-8e24dc322c5d","value":"Evento en el STR","description":"Evento en el STR","order":2,"disabled":false},"cndClassificationId":"fa22e224-6ea3-4669-b668-5e1204d04b2c","cndClassification":{"id":"fa22e224-6ea3-4669-b668-5e1204d04b2c","type":null,"typeId":"0ac5afc6-5496-4e71-b669-851d5b65e72c","value":"STR N-1 - Eventos de red contingencia sencilla","description":"STR N-1 - Eventos de red contingencia sencilla[1]","order":14,"disabled":false},"masterEventAditionalInfo":{"id":"9aebe0a0-4799-4d9f-23ab-08dae2b81f8b","eventId":"adc852f2-560c-45ca-efe4-08dae2b81f85","companyShortName":"XM","endDate":"2022-12-17T13:28:00","hasDNA":false,"hasCNO":false,"hasENS":true},"masterEventsEnergyNotSupplied":[],"masterEventsActions":[]}]');
-    component.grid.getSelectedRecords = () => { return masterEvents};
+    component.grid.getSelectedRecords = () => { return masterEvents}
     component.searchEventsMasters = () => {};
     component.validateEvents();
     expect(eventsMastersService.validateEvents).toHaveBeenCalled();
   });
 
   it('should validate events masters with errors', () => {
-    spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError(() => new Error('a error message')));
+    spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError(() => new Error("a error message")));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({value: true}));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     const masterEvents = JSON.parse('[{"id":"adc852f2-560c-45ca-efe4-08dae2b81f85","eventTypeId":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","consecutive":"2022-0057","date":"2022-12-17T13:28:00","statusTypeId":"47c1e6db-6432-4f07-a415-933094b8fb25","causeTypeId":"8c0c3a72-bdbd-486e-9df8-8d357876221a","description":"Evento de prueba","ensValue":1,"eventType":{"id":"d6952db9-028e-4b66-ac5c-0d0c3fe5e9f3","type":{"id":"string","actionType":{},"type":"","typeId":"","value":"","description":"","order":0,"disabled":false,"asociation":false},"typeId":"37914056-0109-40ea-961e-98bfdb2bc4bc","value":"Evento Maestro","description":"Evento Maestro","order":6,"disabled":false,"asociation":false,"actionType":null},"statusType":{"id":"47c1e6db-6432-4f07-a415-933094b8fb25","type":null,"typeId":"02d4ba49-8c1d-43ed-ac47-69cfbaf42bc1","value":"Creado","description":"Evento Creado","order":1,"disabled":false},"causeType":{"id":"8c0c3a72-bdbd-486e-9df8-8d357876221a","type":null,"typeId":"d547ecb0-13e1-4a78-a8b3-8e24dc322c5d","value":"Evento en el STR","description":"Evento en el STR","order":2,"disabled":false},"cndClassificationId":"fa22e224-6ea3-4669-b668-5e1204d04b2c","cndClassification":{"id":"fa22e224-6ea3-4669-b668-5e1204d04b2c","type":null,"typeId":"0ac5afc6-5496-4e71-b669-851d5b65e72c","value":"STR N-1 - Eventos de red contingencia sencilla","description":"STR N-1 - Eventos de red contingencia sencilla[1]","order":14,"disabled":false},"masterEventAditionalInfo":{"id":"9aebe0a0-4799-4d9f-23ab-08dae2b81f8b","eventId":"adc852f2-560c-45ca-efe4-08dae2b81f85","companyShortName":"XM","endDate":"2022-12-17T13:28:00","hasDNA":false,"hasCNO":false,"hasENS":true},"masterEventsEnergyNotSupplied":[],"masterEventsActions":[{"id":"3e43b980-e8f1-58dd-ab3c-0489842f3635","eventId":"adc852f2-560c-45ca-efe4-08dae2b81f85","actionId":"db0149fa-4274-4d27-ac3e-08dae2a56fb6","elementId":"Lin0001","elementName":"AGUABLANCA - JUANCHITO 1 115 kV","companyShortName":"EEPPM","actionTypeName":"Indisponible","causeOrigin":"Causa forzado","occurrenceTime":"2022-11-05T11:16:00"}]}]');
-    component.grid.getSelectedRecords = () => {
-      return masterEvents;
-    };
-    component.searchEventsMasters = () => {
-    };
+    component.grid.getSelectedRecords = () => { return masterEvents}
+    component.searchEventsMasters = () => {};
     component.validateEvents();
-    expect(eventsMastersService.validateEvents).not.toHaveBeenCalled();
+    expect(eventsMastersService.validateEvents).toHaveBeenCalled();
   });
 
   it('should validate events masters with masterEventsAction length 0', () => {
@@ -350,15 +351,9 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should not validate events masters', () => { //Falla
-    spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({status: 400}));
+    spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({ status: 400 }));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
-    component.grid.getSelectedRecords = () => {
-      return [{id: 1, statusTypeId: environment.statusForEventMaster.created, masterEventsActions: []}, {
-        id: 2,
-        statusTypeId: environment.statusForEventMaster.created,
-        masterEventsActions: []
-      }];
-    };
+    component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : [], masterEventAditionalInfo:[{hasENS: true}]}, {id:2, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : [], masterEventAditionalInfo:[{hasENS: true}]}]}
     component.validateEvents();
     expect(eventsMastersService.validateEvents).toHaveBeenCalled();
   });
@@ -656,5 +651,4 @@ describe('EventsMastersComponent', () => {
     component.generateAutomaticMasterEvent();
     expect(eventsMastersService.generateAutomaticMasterEvent).toHaveBeenCalled();
   });
-
 });

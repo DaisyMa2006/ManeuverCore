@@ -52,6 +52,7 @@ import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 import { FlowsMocks } from '@mocks/flowMock';
 import { objectPermissionsMock } from '@utils/mocks/authMock';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { ConsignamentsMocks } from '@utils/mocks/consignmentsMocks';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -74,6 +75,7 @@ describe('DraggableEditComponent', () => {
   let flowsMocks = new FlowsMocks();
   let objectPermissions = new objectPermissionsMock();
   let typeValuesControllerService: TypeValuesControllerService;
+  const consignamentsMocks = new ConsignamentsMocks();
   
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -1711,7 +1713,5 @@ describe('DraggableEditComponent', () => {
     component.showModalActionInMasterEvent("");
     expect(spyModal).not.toHaveBeenCalled();
   });
-  
-  
 });
 

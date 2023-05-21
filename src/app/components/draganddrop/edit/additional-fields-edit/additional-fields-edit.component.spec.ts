@@ -25,6 +25,8 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import additionalFieldsUtils from '@utils/template/additionalFieldsUtils';
+import { LocalStorageService } from '@services/local-storage.service';
+import { LocalStorageServiceMock } from '@utils/mocks/servicesMock/localStorageServiceMock';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
@@ -55,6 +57,7 @@ describe('AdditionalFieldsEditComponent', () => {
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: DbService, useClass:DbServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        { provide: LocalStorageService, useClass: LocalStorageServiceMock },
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -291,8 +294,9 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
 
-/*  it('should update data of consignment', () => { //Falla
+  it('should update data of consignment', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
+    component.action.consignmentId = 'C0097843';
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.additionalFieldsUtils = new additionalFieldsUtils();
     component.GroupConsignmentList = [{ id: "C0097843", description: "C0097843", value: "C0097843", element: "Lin0742", maintenanceOrigin: "Normal" }]
@@ -306,32 +310,11 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setListField(component.action);
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     let action = JSON.parse(JSON.stringify(actionMock));
+    component.clearValue = async () => {};
     component.updateDataConsignment(action)
     let indexActionList = component.actionList[3].findIndex(item => item[1].toLowerCase() == environment.type_values.associateConsignment.description.toLowerCase());
     expect(component.actionList[3][indexActionList][0][0]).toEqual(component.GroupConsignmentList);
-  });*/
-
- /* it('should update data of consignment when the element of consignment is different to the action', () => { //Falla
-    component.action = JSON.parse(JSON.stringify(actionMock));
-    let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
-    component.GroupConsignmentList = [{id: "C0097843", description: "C0097843", value: "C0097843", element: "Beq0742", maintenanceOrigin: "Normal"}]
-    component.dateFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.dateFiledType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.number = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.numberFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.textFields = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.list = additionalFields;//.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    component.numberFields = [];
-    component.setNumberField(component.action);
-    component.setTextField(component.action);
-    component.setListField(component.action);
-    component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
-    let action = JSON.parse(JSON.stringify(actionMock));
-    component.updateDataConsignment(action);
-    let indexActionList = component.actionList[3].findIndex(item => item[1].toLowerCase() == environment.type_values.associateConsignment.description.toLowerCase());
-    if(indexActionList > -1){
-      expect(component.actionList[3][indexActionList][0][0]).toEqual(['']);
-    }
-    expect(component.clearValue).toHaveBeenCalled();
-  });*/
+  });
 
   it('update data detailed causes', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
@@ -629,18 +612,20 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.getSubsystemsByElementOfSTR).toHaveBeenCalled();
   });
 
-/*  it('should change value number in propertie action', () => {
-    let event = {value: 1};
-    let item = {label: "label", fieldName: 'newAvailability', description: 'Nueva Disponibilidad'};
-    component.action = JSON.parse(JSON.stringify(actionMock));
-    component.action.isNew = false;
-    component.$numericTextBox = new NumericTextBox();
-    component.list = [];
-    component.textFieldsList = [];
-    component.numberFields = [];
-    component.valueChangeNumber(event, item);
-    expect(component.action[item.fieldName]).toEqual(1);
-  });*/
+  // it('should change value number in propertie action', () => {
+  //   let event = {value: 1};
+  //   let item = {label: "label", fieldName: 'newAvailability', description: 'Nueva Disponibilidad'};
+  //   component.action = JSON.parse(JSON.stringify(actionMock));
+  //   component.action.isNew = false;
+  //   let element = {value: ''}
+  //   component.$numericTextBox = new NumericTextBox();
+  //   component.list = [];
+  //   component.textFieldsList = [];
+  //   component.numberFields = [];
+  //   component.valueChangeNumber(event, item);
+  //   expect(component.action[item.fieldName]).toEqual(1);
+  // });
+
   it('should change value of date in field of action', () => {
     let event = {srcElement: {value: 1}};
     let label = "Nueva Disponibilidad";
@@ -882,7 +867,6 @@ describe('AdditionalFieldsEditComponent', () => {
     expect(component.openModalAdditionalFieldsConsignment.emit).toHaveBeenCalled();
   });
 
-/*
   it('should set new consignment', () => { //Falla
     let consignment = {id: 'C0097844', elementId: 'Beq0376', maintenanceOrigin: 'Normal'};
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
@@ -901,7 +885,6 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setNewConsignment(consignment);
     expect(component.actionList[3][index][0][0]).toEqual(component.GroupConsignmentList);
   });
-*/
 
   it('should set settled number', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
