@@ -1,7 +1,7 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
 import {DialogComponent} from '@syncfusion/ej2-angular-popups';
 import {environment} from '../../../environments/environment';
-import {PageSettingsModel, GridModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
+import {GridModel, PageSettingsModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
 import {ItemModel} from '@syncfusion/ej2-angular-navigations';
 import {ModalEventsMastersComponent} from '@components/modal-events-masters/modal-events-masters.component';
 import {ModalElementsMasterComponent} from '@components/modal-elements-master/modal-elements-master.component';
@@ -15,6 +15,7 @@ import {LoadingScreenService} from '@services/sio/loading-screen.service';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
 import * as moment from 'moment/moment';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
+import {SioAlertModel} from '@shared/model/sio-alert.model';
 
 @Component({
   selector: 'app-modal-seguimiento-cno',
@@ -26,9 +27,12 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public animationModal = {effect: 'None'};
   public boolShowClose = true;
   isCreated = true;
+  idParentSelected = '';
   public childGrid: GridModel;
   public dataElementMaster = [];
   public dataEventsMaster = [];
+  public updateElementData = [];
+  public updateEventData = [];
   datePublic = new Date();
   elementsServiceSuscribe: Subscription;
   public filterSettings: any;
@@ -42,7 +46,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public toolbarEventMaster: (ToolbarItems | ItemModel)[];
   public toolbarElementMaster: (ToolbarItems | ItemModel)[];
   public widthModal = '35%';
-  private sioAlert: any;
+  public sioAlert: any;
   allElements: Array<any> = [];
   utilities = new convertString();
 
@@ -50,7 +54,8 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   @ViewChild('modalEventsMaster') public modalEventsmaster: ModalEventsMastersComponent;
   @ViewChild('modalElementsMaster') public modalElementMaster: ModalElementsMasterComponent;
 
-  stateList = [];
+  @Output() deleteItem = new EventEmitter<any>();
+
   detail = {
     actionObjectId: '',
     elementId: ''
@@ -103,36 +108,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     ];
   }
 
-  showModal(eventSelected = null) {
-    this.isCreated = true;
-    if (eventSelected?.parentId) {
-      this.isCreated = false;
-      this.loadingService.startLoading();
-      this.followUpService.getEventByParentId(eventSelected.parentId).pipe(
-        finalize(() => {
-          this.loadingService.stopLoading();
-        })
-      ).subscribe(result => {
-        const [{id, consecutiveEvent, descriptionEvent, datePublish}] = result;
-        this.datePublic = moment(datePublish).toDate();
-        this.dataEventsMaster = [{
-          id,
-          consecutive: consecutiveEvent,
-          description: descriptionEvent
-        }];
-        result.forEach(a => {
-          const params = {
-            id: a.id,
-            companyShortName: a.elementName,
-            typeId: a.stateTypeId,
-          };
-          this.dataElementMaster = [...this.dataElementMaster, params];
-        });
-
-      });
-    }
-    this.$modalDialog.show();
-  }
 
   onChangeDate(event: any): void {
     this.datePublic = moment(event).toDate();
@@ -155,34 +130,129 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       this.sioAlert.userMessages('error', 'Debes selecionar Maestro y Activos identificados.');
       return;
     }
+    const dataEvent = !this.isCreated ? this.updateEventData.length > 0 ? this.updateEventData : this.dataEventsMaster : this.dataEventsMaster;
     const params = {
       datePublish: this.datePublic,
-      eventMaster: this.dataEventsMaster,
-      elementsMaster: this.dataElementMaster
+      eventMaster: dataEvent,
+      elementsMaster: this.isCreated ? this.dataElementMaster : this.updateElementData
     };
     this.loadingService.startLoading();
-    this.followUpService.createFollowUpCno(params).pipe(
+    if (this.isCreated) {
+      this.followUpService.createFollowUpCno(params).pipe(
+        finalize(() => {
+          this.loadingService.stopLoading();
+        })
+      ).subscribe(response => {
+        if (response.length > 0) {
+          this.showModalSucces();
+        }
+      });
+    } else {
+      this.followUpService.putFollowyCno(this.idParentSelected, params).pipe(
+        finalize(() => {
+          this.loadingService.stopLoading();
+        })
+      ).subscribe(response => {
+        if (response.length > 0) {
+          this.showModalSucces();
+        }
+      });
+    }
+  }
+
+  loadItems() {
+    this.loadingService.startLoading();
+    this.dataElementMaster = [];
+    this.followUpService.getEventByParentId(this.idParentSelected).pipe(
       finalize(() => {
         this.loadingService.stopLoading();
       })
-    ).subscribe(response => {
-      if (response.length > 0) {
-        this.sioAlert.userMessages('success', 'Seguimiento CNO agregado correctamente');
-        this.closeModal();
-      }
+    ).subscribe(result => {
+      const [{id, consecutiveEvent, descriptionEvent, datePublish}] = result;
+      this.datePublic = moment(datePublish).toDate();
+      this.modalEventsmaster.getEventByConsecutive(consecutiveEvent);
+      result.forEach(a => {
+        const params = {
+          id: a.id,
+          companyShortName: a.elementName,
+          typeId: a.stateTypeId,
+        };
+        this.dataElementMaster = [...this.dataElementMaster, params];
+      });
+
     });
   }
 
+  showModal(eventSelected = null) {
+    this.isCreated = true;
+    if (eventSelected?.parentId) {
+      this.idParentSelected = eventSelected?.parentId;
+      this.isCreated = false;
+      this.loadItems();
+    }
+    this.$modalDialog.show();
+  }
+
+  showModalSucces() {
+    this.$modalDialog.hide();
+    const successMessage = new SioAlertModel(
+      {
+        type: 'success',
+        title: '',
+        text: `El evento se ha ${this.isCreated ? 'creado' : 'editado'} de forma exitosa.`,
+        showConfirmButton: false
+      }
+    );
+    this.sioAlertService.alert(successMessage);
+  }
+
   setElementsInGrid(event: any, typeElement: string): void {
+    let itemAdd = [];
+    event.map(e => {
+      let indexFind = this.dataEventsMaster.findIndex(el => el.id === e.id);
+      if (typeElement === 'elements') {
+        indexFind = this.dataElementMaster.findIndex(el => el.id === e.id);
+      }
+      if (indexFind < 0) {
+        itemAdd = [e, ...itemAdd];
+      }
+    });
+
+    if (!this.isCreated) {
+      if (typeElement === 'elements') {
+
+        this.updateElementData = itemAdd.length > 0 ? itemAdd : [];
+      } else {
+        this.updateEventData = itemAdd.length > 0 ? itemAdd : [];
+      }
+    }
     if (typeElement === 'elements') {
-      this.dataElementMaster = event.length > 0 ? event : null;
+      this.dataElementMaster = [...this.dataElementMaster, ...itemAdd];
       return;
     }
     this.dataEventsMaster = event.length > 0 ? event : null;
   }
 
   deleteObject(selectItem, typeElement: string): void {
+    if (!this.isCreated && typeElement === 'elements') {
+      const arrSelect = [selectItem];
+      this.deleteItem.emit(arrSelect);
+    } else {
+      this.deleteitemElement(typeElement, selectItem);
+    }
+
+  }
+
+  onDialogClose() {
+    this.datePublic = new Date();
+    this.dataEventsMaster = [];
+    this.dataElementMaster = [];
+    // Add your triggers here
+  }
+
+  deleteitemElement(typeElement, selectItem) {
     if (typeElement === 'elements') {
+
       const indexObjEle = this.dataElementMaster.findIndex(item => item.elementId === selectItem.elementId);
       if (indexObjEle !== -1) {
         this.dataElementMaster.splice(indexObjEle, 1);
@@ -195,11 +265,5 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       this.dataEventsMaster.splice(indexObj, 1);
       this.dataEventsMaster = [...this.dataEventsMaster];
     }
-  }
-  onDialogClose() {
-    this.datePublic = new Date();
-    this.dataEventsMaster = [];
-    this.dataElementMaster = [];
-    // Add your triggers here
   }
 }

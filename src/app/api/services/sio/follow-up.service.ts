@@ -17,7 +17,9 @@ export class FollowUpService {
   createFollowUpCno(followUpRequest): Observable<any[]> {
     return this.httpClient.post<any[]>('FollowUpCno/createFollowUpCno', followUpRequest);
   }
-
+  putFollowyCno(idParent: string, followUpRequest): Observable<any>{
+    return this.httpClient.put<any[]>(`FollowUpCno/UpdateFollowUp/${idParent}`, followUpRequest);
+  }
   deleteFolloUpCno(ids: any[]): Observable<any[]> {
     return this.httpClient.delete<any[]>('FollowUpCno/DeleteFollowUpCno', {
       params: {

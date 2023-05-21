@@ -20,7 +20,7 @@
               <div class="div-date d-block mt-1">
                 <datetime #initialDate id="initialDate" [date]="valueInitialDate"
                           (valueChange)="changeData($event,'initialDate')"
-                          [format]="'dd/MM/yyyy HH:mm'"
+                          [format]="'MM/dd/yyyy HH:mm'"
                 >
                 </datetime>
               </div>
@@ -94,4 +94,4 @@
     </ejs-grid>
   </div>
 </div>
-<app-modal-seguimiento-cno #ModalSeguimientoCno></app-modal-seguimiento-cno>
+<app-modal-seguimiento-cno #ModalSeguimientoCno (deleteItem)="handleDeleteElement($event)"></app-modal-seguimiento-cno>
