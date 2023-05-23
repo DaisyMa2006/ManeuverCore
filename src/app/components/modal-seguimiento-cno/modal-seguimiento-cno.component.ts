@@ -39,7 +39,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public filter: any;
   public pageSettings: PageSettingsModel;
   public position: object = {X: 'center', Y: 'top'};
-  public titleModal = 'Activo causante';
+  public titleModal = 'Modificación activo causante';
   public selectionSettings: any;
   public sortOptions = {columns: [{field: 'startDate', direction: 'Ascending'}]};
   public searchSettings: SearchSettingsModel;

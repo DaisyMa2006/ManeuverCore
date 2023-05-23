@@ -52,6 +52,7 @@ export class SeguimientoCnoComponent implements OnInit {
 
   ngOnInit(): void {
     this.setGridConf();
+    this.endDate.setValue(new Date(this.valueEndDate));
   }
 
   clearSearch(): void {
