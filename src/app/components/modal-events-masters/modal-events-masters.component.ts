@@ -38,6 +38,13 @@ export class ModalEventsMastersComponent implements OnInit {
     this.closeModal();
   }
 
+  getEventByConsecutive(consecutive: string) {
+    this.eventService.getEventByConsecutive(consecutive).subscribe(response => {
+      this.addingEvents.emit(response);
+      this.dataEventList = response;
+    });
+  }
+
   showModalEvent(): void {
     this.modalEventMaster.show();
   }
@@ -54,6 +61,7 @@ export class ModalEventsMastersComponent implements OnInit {
 
   closeModal(): void {
     this.modalEventMaster.hide();
+    this.dataEventList = [];
   }
 
   rowSelectedOrDeselected() {

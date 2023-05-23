@@ -80,4 +80,11 @@ describe('ModalEventsMastersComponent', () => {
     component.searchConsecutive();
     expect(eventsService.getEventByConsecutive).toHaveBeenCalledWith(component.consecutive);
   });
+  it('should api get consecutive and call api', () => {
+    const eventMock = new mocksEventsService();
+    spyOn(eventsService, 'getEventByConsecutive').and.returnValue(of(eventMock.loadMock().slice()));
+    component.consecutive = '2020-1883';
+    component.getEventByConsecutive(component.consecutive);
+    expect(eventsService.getEventByConsecutive).toHaveBeenCalledWith(component.consecutive);
+  })
 });

@@ -39,9 +39,9 @@ export class SeguimientoCnoComponent implements OnInit {
   utilities = new convertString();
 
   @ViewChild('initialDate') public initialDate: DateComponent;
-  valueInitialDate = moment(Date.now()).date(1).subtract(1, 'month').set({hour: 0, minute: 0}).format('DD/MM/YYYY HH:mm');
+  valueInitialDate = moment(Date.now()).date(1).subtract(1, 'month').set({hour: 0, minute: 0}).format('MM/DD/YYYY HH:mm');
   @ViewChild('endDate') public endDate: DateComponent;
-  valueEndDate = moment(Date.now()).set({hour: 23, minute: 59}).format('DD/MM/YYYY HH:mm');
+  valueEndDate = moment(Date()).set({hour: 23, minute: 59}).format('MM/DD/YYYY HH:mm');
   @ViewChild('ModalSeguimientoCno') public $modalSeguimientoCno: ModalSeguimientoCnoComponent;
 
   constructor(private followUpService: FollowUpService,
@@ -52,6 +52,7 @@ export class SeguimientoCnoComponent implements OnInit {
 
   ngOnInit(): void {
     this.setGridConf();
+    //this.endDate.setValue(new Date(this.valueEndDate));
   }
 
   clearSearch(): void {
@@ -69,10 +70,95 @@ export class SeguimientoCnoComponent implements OnInit {
     }
   }
 
+  hideOptionsInGRid(): void {
+    if (this.selectedEvents.length === 1) {
+      this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
+        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
+        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}],
+        {
+          text: 'Exportar Excel',
+          tooltipText: 'Exportar Excel',
+          prefixIcon: 'sio-icon ico-exportar-excel',
+          id: 'btnExcelExport',
+          align: 'Right'
+        }];
+      return;
+    } else if (this.selectedEvents.length > 1) {
+      this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
+        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
+        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}],
+        {
+          text: 'Exportar Excel',
+          tooltipText: 'Exportar Excel',
+          prefixIcon: 'sio-icon ico-exportar-excel',
+          id: 'btnExcelExport',
+          align: 'Right'
+        }];
+
+      const differentParent = this.selectedEvents.some((obj, index, self) =>
+        self.findIndex(innerObj => innerObj.parentId !== obj.parentId) !== -1);
+
+      if (differentParent) {
+        const findIdIndex = this.toolbarOptions.findIndex((t: any) => t.id === 'btnEditEvents');
+        if (findIdIndex > 0) {
+          this.toolbarOptions.splice(findIdIndex, 1);
+        }
+      }
+      return;
+    }
+    this.toolbarOptions = [
+      {
+        text: 'Exportar Excel',
+        tooltipText: 'Exportar Excel',
+        prefixIcon: 'sio-icon ico-exportar-excel',
+        id: 'btnExcelExport',
+        align: 'Right'
+      },
+      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
+    ];
+  }
+
+  handleDeleteElement(event, typeElement = 'elements') {
+    const messageElement = typeElement === 'events' +
+      '' ?? 'Si eliminas este registro eliminaras todos los elementos asociados';
+    const idsDelete = event.map(({id}) => id);
+    const alertModel = new SioAlertModel(
+      {
+        type: 'question',
+        text: `¿Seguro que quieres eliminar ${idsDelete.length > 1 ? 'los' : 'el'} registro${idsDelete.length > 1 ? `s ${messageElement}` : ''}?`,
+        showConfirmButton: true
+      });
+    this.sioAlertService.alert(alertModel).then(result => {
+      const {value} = result;
+      if (value) {
+        this.followUpService.deleteFolloUpCno(idsDelete).pipe(
+          finalize(() => {
+            this.onSearchCno();
+          })
+        ).subscribe(response => {
+          if (response) {
+            const alertModelDelete = new SioAlertModel(
+              {
+                type: 'success',
+                text: `Recurso${idsDelete.length > 1 ? 's' : ''} ha sido eliminado${idsDelete.length > 1 ? 's' : ''}`,
+                showConfirmButton: false
+              });
+            this.sioAlertService.alert(alertModelDelete).then(result => {
+              this.$modalSeguimientoCno.loadItems();
+
+            });
+
+          }
+        });
+      }
+    });
+  }
+
   onSearchCno(): void {
+
     const paramsSend = {
-      StartDateEvent: this.initialDate.date,
-      EndDateEvent: this.endDate.date
+      StartDateEvent: moment(this.initialDate.date).format('YYYY-MM-DD HH:mm'),
+      EndDateEvent: moment(this.endDate.date).format('YYYY-MM-DD HH:mm')
     };
     this.loadingScreenService.startLoading();
     this.followUpService.getFollowUpCno(paramsSend).pipe(
@@ -91,45 +177,7 @@ export class SeguimientoCnoComponent implements OnInit {
 
   rowSelectedOrDeselected(): void {
     this.selectedEvents = this.gridSecuencial.getSelectedRecords();
-
     this.hideOptionsInGRid();
-  }
-
-  hideOptionsInGRid(): void {
-    if (this.selectedEvents.length === 1) {
-      this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
-        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
-        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}],
-        {
-          text: 'Exportar Excel',
-          tooltipText: 'Exportar Excel',
-          prefixIcon: 'sio-icon ico-exportar-excel',
-          id: 'btnExcelExport',
-          align: 'Right'
-        }];
-      return;
-    } else if (this.selectedEvents.length > 1) {
-      this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
-        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}],
-        {
-          text: 'Exportar Excel',
-          tooltipText: 'Exportar Excel',
-          prefixIcon: 'sio-icon ico-exportar-excel',
-          id: 'btnExcelExport',
-          align: 'Right'
-        }];
-      return;
-    }
-    this.toolbarOptions = [
-      {
-        text: 'Exportar Excel',
-        tooltipText: 'Exportar Excel',
-        prefixIcon: 'sio-icon ico-exportar-excel',
-        id: 'btnExcelExport',
-        align: 'Right'
-      },
-      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
-    ];
   }
 
   setGridConf() {
@@ -156,7 +204,6 @@ export class SeguimientoCnoComponent implements OnInit {
       {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
     ];
     return toolbar;
-
   }
 
   toolbarClick(args: any): void {
@@ -166,28 +213,7 @@ export class SeguimientoCnoComponent implements OnInit {
         this.$modalSeguimientoCno.showModal();
         break;
       case 'btnDeleteEvents':
-        // tslint:disable-next-line:no-shadowed-variable
-        const idsDelete = this.selectedEvents.map(({id}) => id);
-        const alertModel = new SioAlertModel(
-          {
-            type: 'question',
-            text: `¿Seguro que quieres eliminar ${idsDelete.length > 1 ? 'los' : 'el'} registro${idsDelete.length > 1 ? 's' : ''}?`,
-            showConfirmButton: true
-          });
-        this.sioAlertService.alert(alertModel).then(result => {
-          const {value} = result;
-          if (value) {
-            this.followUpService.deleteFolloUpCno(idsDelete).pipe(
-              finalize(() => {
-                this.onSearchCno();
-              })
-            ).subscribe(response => {
-              if (response) {
-                this.sioAlert.userMessages('success', `Recurso${idsDelete.length > 1 ? 's' : ''} eliminado${idsDelete.length > 1 ? 's' : ''}?`);
-              }
-            });
-          }
-        });
+        this.handleDeleteElement(this.selectedEvents);
         break;
       case 'btnExcelExport':
         let dataExportExcel = this.dataSourceSeguimiento;
@@ -208,7 +234,6 @@ export class SeguimientoCnoComponent implements OnInit {
       .then((dataExportEventObject: any) => {
         const wb = XLSX.utils.book_new();
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportEventObject.dataToExport);
-
         ws['!cols'] = dataExportEventObject.colsLength;
         XLSX.utils.book_append_sheet(wb, ws, 'Eventos');
         XLSX.writeFile(wb, 'Eventos.xlsx');

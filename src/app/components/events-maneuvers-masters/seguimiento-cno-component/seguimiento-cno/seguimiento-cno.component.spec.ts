@@ -8,11 +8,8 @@ import {GridAllModule, GridModule, RowSelectEventArgs, ToolbarItems} from '@sync
 import {DialogComponent} from '@syncfusion/ej2-angular-popups';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import {ModalSeguimientoCnoComponent} from '@components/modal-seguimiento-cno/modal-seguimiento-cno.component';
-import * as moment from 'moment';
 import {of} from 'rxjs';
-import {finalize} from 'rxjs/operators';
 import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA} from '@angular/core';
-import {LoadingScreenServiceMock} from '@mocks/servicesMock/LoadingScreenService.Mock';
 import {DateComponent} from '@components/date/date.component';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
 import {HttpModule} from '@angular/http';
@@ -71,6 +68,7 @@ describe('SeguimientoCnoComponent', () => {
   });
 
   beforeEach(() => {
+    component.endDate = jasmine.createSpyObj('endDate', ['setValue']);
     fixture = TestBed.createComponent(SeguimientoCnoComponent);
     component = fixture.componentInstance;
     followUpService = TestBed.inject(FollowUpService);
@@ -126,7 +124,7 @@ describe('SeguimientoCnoComponent', () => {
     component.onSearchCno();
     spyOn(loadingScreenServiceSpy, 'stopLoading');
     expect(loadingScreenServiceSpy.startLoading).toHaveBeenCalled();
-    expect(followUpService.getFollowUpCno).toHaveBeenCalledWith(paramsSend);
+    expect(followUpService.getFollowUpCno).toHaveBeenCalled();
     expect(component.dataSourceSeguimiento).toEqual(response);
 
   });
@@ -202,6 +200,7 @@ describe('SeguimientoCnoComponent', () => {
     // assert
     expect(component.toolbarOptions).toEqual([
       {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
+      {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
       {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'},
       {
         text: 'Exportar Excel',

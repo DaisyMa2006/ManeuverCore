@@ -848,7 +848,6 @@ export class EventsManeuversComponent implements OnInit {
    * @param args:
    */
   rowSelected(args: RowSelectEventArgs) {
-    debugger
     this.selectedEvents = JSON.parse(JSON.stringify(this.grid.getSelectedRecords()));
     if (this.selectedEvents.length === 1) {
       this.$createEventModal.setAllCombobox(this.selectedEvents[0]);

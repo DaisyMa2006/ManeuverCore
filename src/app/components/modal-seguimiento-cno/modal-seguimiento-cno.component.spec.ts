@@ -8,7 +8,6 @@ import {AuthenticationMock} from '@mocks/authenticationMock';
 import {ElementControllerService} from '../../db/controller/element.controller.service';
 import {ElementControllerServiceMock} from '@mocks/servicesMock/elementControllerServiceMock';
 import {ElementsServiceEvent} from '../../events/elements.service.event';
-import {DialogComponent} from '@syncfusion/ej2-angular-popups';
 import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA} from '@angular/core';
 import {FollowUpService} from '@services/sio/follow-up.service';
 import {LoadingScreenService} from '@services/sio/loading-screen.service';
@@ -16,6 +15,8 @@ import {of} from 'rxjs';
 import * as moment from 'moment/moment';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
 import {SioNotification} from '@shared/interface/notification.interface';
+import {EventsService} from '@services/sio/events.service';
+import {EventsServiceMock} from '@mocks/servicesMock/eventsServiceMock';
 
 describe('ModalSeguimientoCnoComponent', () => {
   let component: ModalSeguimientoCnoComponent;
@@ -27,10 +28,9 @@ describe('ModalSeguimientoCnoComponent', () => {
   let allElements: any[];
 
   beforeEach(async () => {
-    followUpService = jasmine.createSpyObj('FollowUpService', ['getEventByParentId']);
-    sioAlertSpy = jasmine.createSpyObj('SioAlertService', ['userMessages']);
+    followUpService = jasmine.createSpyObj('FollowUpService', ['getEventByParentId', 'createFollowUpCno']);
+    sioAlertSpy = jasmine.createSpyObj('SioAlertService', ['alert']);
     loadingService = jasmine.createSpyObj('LoadingService', ['startLoading', 'stopLoading']);
-
     await TestBed.configureTestingModule({
       declarations: [
         ModalSeguimientoCnoComponent
@@ -45,6 +45,7 @@ describe('ModalSeguimientoCnoComponent', () => {
         {provide: AuthenticationService, useClass: AuthenticationMock},
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: LoadingScreenService, useValue: loadingService},
+        {provide: EventsService, useClass: EventsServiceMock},
         SioAlertService,
       ],
       schemas: [
@@ -99,6 +100,7 @@ describe('ModalSeguimientoCnoComponent', () => {
       datePublish: new Date().toISOString()
     }]));
     component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['show']);
+    component.modalEventsmaster = jasmine.createSpyObj('modalEventsmaster', ['getEventByConsecutive']);
     component.showModal(eventSelected);
     expect(component.isCreated).toBeFalse();
     expect(loadingService.startLoading).toHaveBeenCalled();
@@ -119,17 +121,25 @@ describe('ModalSeguimientoCnoComponent', () => {
 
     expect(component.dataElementMaster.length).toBe(0);
   });
-  it('should set dataElementMaster when typeElement is "elements"', () => {
+  it('should set dataElementMaster when typeElement is "elements and is edit"', () => {
     const mockEvent = [{id: 1}, {id: 2}];
     const typeElement = 'elements';
+    component.isCreated = false;
     component.setElementsInGrid(mockEvent, typeElement);
-    expect(component.dataElementMaster).toEqual(mockEvent);
+    expect(component.updateElementData.length).toBeGreaterThan(1);
   });
   it('should set dataElementMaster when typeElement is "other elements"', () => {
     const mockEvent = [{id: 1}, {id: 2}];
-    const typeElement = 'otherElement';
+    const typeElement = 'events';
     component.setElementsInGrid(mockEvent, typeElement);
     expect(component.dataEventsMaster).toEqual(mockEvent);
+  });
+  it('should set dataElementMaster when typeElement is "elements and is edit"', () => {
+    const mockEvent = [{id: 1}, {id: 2}];
+    const typeElement = 'events';
+    component.isCreated = true;
+    component.setElementsInGrid(mockEvent, typeElement);
+    expect(component.updateEventData.length).toEqual(0);
   });
   it('should delete an element from dataElementMaster if typeElement is "elements"', () => {
     const elementToDelete = {elementId: 1};
@@ -143,16 +153,72 @@ describe('ModalSeguimientoCnoComponent', () => {
     component.deleteObject(eventToDelete, 'not-elements');
     expect(component.dataEventsMaster).toEqual([{elementId: 2}]);
   });
+  it('should delete an elements from dataElementMaster if typeElement is "elements"', () => {
+    const elementToDelete = {elementId: 1};
+    component.dataEventsMaster = [{elementId: 1}, {elementId: 2}];
+    component.isCreated = false;
+    component.deleteObject(elementToDelete, 'elements');
+  });
 
+  it('should display an error message if dataElementMaster and dataEventsMaster are not empty', () => {
+    // Arrange
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
+    component.dataElementMaster = [{id: 1}, {id: 2}];
+    component.dataEventsMaster = [{id: 1}, {id: 2}];
+    spyOn(followUpService, 'createFollowUpCno').and.returnValue(of([{id: 121}]));
+
+    // Act
+    component.saveEventMaster();
+    component.isCreated = true;
+    // Assert
+    expect(loadingService.startLoading).toHaveBeenCalled();
+    expect(followUpService.createFollowUpCno).toHaveBeenCalled();
+  });
   it('should display an error message if dataElementMaster and dataEventsMaster are empty', () => {
     // Arrange
     component.dataElementMaster = [];
     component.dataEventsMaster = [];
+    spyOn(component.sioAlert, 'userMessages').and.returnValue(of([]));
     // Act
     component.saveEventMaster();
     // Assert
-    expect(loadingService.startLoading).toHaveBeenCalled();
+    expect(component.sioAlert.userMessages).toHaveBeenCalled();
   });
 
+  it('should update event', () => {
+    // Arrange
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
+    component.dataElementMaster = [{id: 1}, {id: 2}];
+    component.dataEventsMaster = [{id: 1}, {id: 2}];
+    component.isCreated = false;
+    spyOn(component.sioAlert, 'userMessages').and.returnValue(of([]));
+    spyOn(followUpService, 'putFollowyCno').and.returnValue(of([{id: 1}]));
+    // Act
+    component.saveEventMaster();
+    // Assert
+    expect(followUpService.putFollowyCno).toHaveBeenCalled();
+  });
 
+  it('shoudl clean data when close modal', () => {
+    component.onDialogClose();
+    expect(component.datePublic).not.toBeNull();
+    expect(component.dataElementMaster).toEqual([]);
+    expect(component.dataEventsMaster).toEqual([]);
+  });
+  it('should modal succes if save or edit', () => {
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
+    component.showModalSucces();
+  });
+  it('shoudl toolbar add new elements', () => {
+    component.modalElementMaster = jasmine.createSpyObj('modalElementMaster', ['showModal']);
+    const itemMock = {item: {id: 'btnNewElement'}};
+    component.toolbarEventsClick(itemMock);
+    expect(component.modalElementMaster.showModal).toHaveBeenCalled();
+  });
+  it('shoudl toolbar add new events', () => {
+    component.modalEventsmaster = jasmine.createSpyObj('modalEventsmaster', ['showModalEvent']);
+    const itemMock = {item: {id: 'btnNewEvents'}};
+    component.toolbarEventsClick(itemMock);
+    expect(component.modalEventsmaster.showModalEvent).toHaveBeenCalled();
+  });
 });
