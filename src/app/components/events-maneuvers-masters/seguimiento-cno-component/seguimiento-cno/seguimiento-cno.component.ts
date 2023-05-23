@@ -52,7 +52,6 @@ export class SeguimientoCnoComponent implements OnInit {
 
   ngOnInit(): void {
     this.setGridConf();
-    //this.endDate.setValue(new Date(this.valueEndDate));
   }
 
   clearSearch(): void {
@@ -119,13 +118,12 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   handleDeleteElement(event, typeElement = 'elements') {
-    const messageElement = typeElement === 'events' +
-      '' ?? 'Si eliminas este registro eliminaras todos los elementos asociados';
+    const messageElement = typeElement === 'events' ?? 'Si eliminas este registro eliminaras todos los elementos asociados';
     const idsDelete = event.map(({id}) => id);
     const alertModel = new SioAlertModel(
       {
         type: 'question',
-        text: `¿Seguro que quieres eliminar ${idsDelete.length > 1 ? 'los' : 'el'} registro${idsDelete.length > 1 ? `s ${messageElement}` : ''}?`,
+        text: `¿Seguro que quieres eliminar el recurso? ${messageElement}`,
         showConfirmButton: true
       });
     this.sioAlertService.alert(alertModel).then(result => {
@@ -140,12 +138,11 @@ export class SeguimientoCnoComponent implements OnInit {
             const alertModelDelete = new SioAlertModel(
               {
                 type: 'success',
-                text: `Recurso${idsDelete.length > 1 ? 's' : ''} ha sido eliminado${idsDelete.length > 1 ? 's' : ''}`,
+                text: `Recurso ha sido eliminados`,
                 showConfirmButton: false
               });
-            this.sioAlertService.alert(alertModelDelete).then(result => {
+            this.sioAlertService.alert(alertModelDelete).then(() => {
               this.$modalSeguimientoCno.loadItems();
-
             });
 
           }
