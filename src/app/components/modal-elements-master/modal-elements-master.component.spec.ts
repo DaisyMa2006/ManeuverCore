@@ -101,5 +101,5 @@ describe('ModalElementsMasterComponent', () => {
     spyOn(component.addingElements, 'emit');
     component.addElement();
     expect(component.addingElements.emit).toHaveBeenCalled();
-  })
+  });
 });

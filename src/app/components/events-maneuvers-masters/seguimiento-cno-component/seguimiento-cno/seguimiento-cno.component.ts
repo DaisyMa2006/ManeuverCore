@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import * as moment from 'moment';
 import {DateComponent} from '@components/date/date.component';
 import {GridComponent, PageSettingsModel, RowSelectEventArgs, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
@@ -247,12 +247,13 @@ export class SeguimientoCnoComponent implements OnInit {
       const colLength: Array<any> = [];
       const colWidth = {
         Consecutivo: {width: 0},
-        'Fecha Inicio/Hora': {width: 0},
-        'Fecha Fin/Hora': {width: 0},
+        'Fecha inicio/hora': {width: 0},
+        'Fecha fin/hora': {width: 0},
         Agente: {width: 0},
         Descripción: {width: 0},
-        'Nuevo Activo Identificado': {width: 0},
+        'Nuevo activo identificado': {width: 0},
         'Agente operador nuevos activos identificados': {width: 0},
+        'Representante comercial ante el LAC nuevos activos identificados': {width: 0},
         'Observación CND': {width: 0},
         'Fecha publicación informe': {width: 0},
         Estado: {width: 0},
@@ -261,16 +262,19 @@ export class SeguimientoCnoComponent implements OnInit {
       dataEventExportSort.map((event: any) => {
         dataEventToExport.push({
           Consecutivo: this.setColumnWidthForHeaders(colWidth, 'Consecutivo', event.consecutiveEvent),
-          'Fecha Inicio/Hora': this.setColumnWidthForHeaders(colWidth, 'Fecha Inicio/Hora',
+          'Fecha inicio/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha inicio/hora',
             moment(event.startDateEvent).format('DD/MM/YYYY HH:mm')),
-          'Fecha Fin/Hora': this.setColumnWidthForHeaders(colWidth, 'Fecha Fin/Hora',
+          'Fecha fin/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha fin/hora',
             moment(event.endDateEvent).format('DD/MM/YYYY HH:mm')),
           Agente: this.setColumnWidthForHeaders(colWidth, 'Agente', event.elementName),
           Descripción: this.setColumnWidthForHeaders(colWidth, 'Descripción', event.descriptionEvent),
-          'Nuevo Activo Identificado': this.setColumnWidthForHeaders(colWidth, 'Nuevo Activo Identificado', event.elementCompanyName),
-          'Agente Nuevos Activos': this.setColumnWidthForHeaders(colWidth, 'Agente Nuevos Activos', event.elementCompanyShortName),
+          'Nuevo activo identificado': this.setColumnWidthForHeaders(colWidth, 'Nuevo activo identificado', event.elementCompanyName),
+          'Agente operador nuevos activos identificados': this.setColumnWidthForHeaders(colWidth,
+            'Agente operador nuevos activos identificados', event.elementCompanyShortName),
+          'Representante comercial ante el LAC nuevos activos identificados': this.setColumnWidthForHeaders(colWidth,
+            'Representante comercial ante el LAC nuevos activos identificados', ''),
           'Observación CND': this.setColumnWidthForHeaders(colWidth, 'Observación CND', event.observationCno),
-          'Publicación informe': this.setColumnWidthForHeaders(colWidth, 'Publicación informe',
+          'Fecha publicación informe': this.setColumnWidthForHeaders(colWidth, 'Fecha publicación informe',
             moment(event.datePublish).format('DD/MM/YYYY HH:mm')),
           Estado: this.setColumnWidthForHeaders(colWidth, 'Estado', event.stateTypeId)
         });

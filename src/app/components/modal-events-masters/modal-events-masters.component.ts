@@ -30,6 +30,7 @@ export class ModalEventsMastersComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.eventsSelected = [];
     this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
   }
 
@@ -54,6 +55,7 @@ export class ModalEventsMastersComponent implements OnInit {
   }
   onDialogClose() {
     this.consecutive = '';
+    this.eventsSelected = [];
     // Add your triggers here
   }
   searchConsecutive(): void {
