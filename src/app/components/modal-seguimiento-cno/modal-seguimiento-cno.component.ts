@@ -128,15 +128,13 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   }
 
   saveEventMaster(): void {
-    this.showMessageErrorElement = false;
-    this.showMessageErrorElement = false;
-    if (this.dataElementMaster.length === 0 || this.dataEventsMaster.length === 0) {
-      if (this.dataEventsMaster.length === 0) {
-        this.showMessageErrorEvent = true;
-      }
-      if (this.dataEventsMaster.length === 0) {
-        this.showMessageErrorElement = true;
-      }
+
+    if (this.dataEventsMaster.length === 0) {
+      this.showMessageErrorEvent = true;
+      return;
+    }
+    if (this.dataEventsMaster.length === 0) {
+      this.showMessageErrorElement = true;
       return;
     }
     const dataEvent = this.dataEventsMaster;
@@ -146,40 +144,33 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       elementsMaster: this.isCreated ? this.dataElementMaster : this.updateElementData
     };
     this.loadingService.startLoading();
-    if (this.isCreated) {
-      this.followUpService.createFollowUpCno(params).pipe(
-        finalize(() => {
-          this.loadingService.stopLoading();
-        })
-      ).subscribe(response => {
-        if (response.length > 0) {
-          this.showModalSucces();
-        }
-      });
-    } else {
-      this.followUpService.putFollowyCno(this.idParentSelected, params).pipe(
-        finalize(() => {
-          this.loadingService.stopLoading();
-        })
-      ).subscribe(response => {
-        if (this.deleteItemsData.length > 0) {
-          let idsDelete = [];
-          this.deleteItemsData.map(d => {
-            const {id} = d;
-            idsDelete = [...idsDelete, id];
-          });
-          this.followUpService.deleteFolloUpCno(idsDelete).subscribe(res => {
-            this.showModalSucces();
-            this.deleteItemsData = [];
-            this.updateElementData = [];
-
-          });
-        } else {
-          this.updateElementData = [];
-          this.showModalSucces();
-        }
-      });
+    let callApiService = this.followUpService.createFollowUpCno(params);
+    if (!this.isCreated) {
+      callApiService = this.followUpService.putFollowyCno(this.idParentSelected, params);
     }
+
+    callApiService.pipe(finalize(() => {
+      this.loadingService.stopLoading();
+    })).subscribe(response => {
+      if (this.deleteItemsData.length > 0) {
+        this.deleteItemsService();
+      }
+      this.showModalSucces();
+
+    });
+  }
+
+  deleteItemsService() {
+    let idsDelete = [];
+    this.deleteItemsData.forEach(d => {
+      const {id} = d;
+      idsDelete = [...idsDelete, id];
+    });
+    this.followUpService.deleteFolloUpCno(idsDelete).subscribe(res => {
+      this.showModalSucces();
+      this.deleteItemsData = [];
+      this.updateElementData = [];
+    });
   }
 
   loadItems() {
@@ -262,8 +253,12 @@ export class ModalSeguimientoCnoComponent implements OnInit {
 
   onDialogClose() {
     this.datePublic = new Date();
+    this.deleteItemsData = [];
+    this.updateElementData = [];
     this.dataEventsMaster = [];
     this.dataElementMaster = [];
+    this.showMessageErrorElement = false;
+    this.showMessageErrorElement = false;
   }
 
   deleteitemElement(typeElement, selectItem) {
