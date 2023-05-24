@@ -18,7 +18,7 @@ import {SioNotification} from '@shared/interface/notification.interface';
 import {EventsService} from '@services/sio/events.service';
 import {EventsServiceMock} from '@mocks/servicesMock/eventsServiceMock';
 
-fdescribe('ModalSeguimientoCnoComponent', () => {
+describe('ModalSeguimientoCnoComponent', () => {
   let component: ModalSeguimientoCnoComponent;
   let fixture: ComponentFixture<ModalSeguimientoCnoComponent>;
   let followUpService: FollowUpService;
