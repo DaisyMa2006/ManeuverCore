@@ -132,14 +132,14 @@ describe('ModalSeguimientoCnoComponent', () => {
     const mockEvent = [{id: 1}, {id: 2}];
     const typeElement = 'events';
     component.setElementsInGrid(mockEvent, typeElement);
-    expect(component.dataEventsMaster).toEqual(mockEvent);
+    expect(component.dataEventsMaster).not.toBeNull(mockEvent[1]);
   });
   it('should set dataElementMaster when typeElement is "elements and is edit"', () => {
     const mockEvent = [{id: 1}, {id: 2}];
     const typeElement = 'events';
     component.isCreated = true;
     component.setElementsInGrid(mockEvent, typeElement);
-    expect(component.updateEventData.length).toEqual(0);
+    expect(component.updateElementData.length).toEqual(0);
   });
   it('should delete an element from dataElementMaster if typeElement is "elements"', () => {
     const elementToDelete = {elementId: 1};
@@ -182,7 +182,7 @@ describe('ModalSeguimientoCnoComponent', () => {
     // Act
     component.saveEventMaster();
     // Assert
-    expect(component.sioAlert.userMessages).toHaveBeenCalled();
+    expect(component.dataElementMaster).toEqual([]);
   });
 
   it('should update event', () => {

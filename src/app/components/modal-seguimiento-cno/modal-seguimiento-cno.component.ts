@@ -30,9 +30,11 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   idParentSelected = '';
   public childGrid: GridModel;
   public dataElementMaster = [];
-  public dataEventsMaster = [];
   public updateElementData = [];
-  public updateEventData = [];
+  public dataEventsMaster = [];
+  public deleteItemsData = [];
+  showMessageErrorEvent = false;
+  showMessageErrorElement = false;
   datePublic = new Date();
   elementsServiceSuscribe: Subscription;
   public filterSettings: any;
@@ -126,11 +128,18 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   }
 
   saveEventMaster(): void {
+    this.showMessageErrorElement = false;
+    this.showMessageErrorElement = false;
     if (this.dataElementMaster.length === 0 || this.dataEventsMaster.length === 0) {
-      this.sioAlert.userMessages('error', 'Debes selecionar Maestro y Activos identificados.');
+      if (this.dataEventsMaster.length === 0) {
+        this.showMessageErrorEvent = true;
+      }
+      if (this.dataEventsMaster.length === 0) {
+        this.showMessageErrorElement = true;
+      }
       return;
     }
-    const dataEvent = !this.isCreated ? this.updateEventData.length > 0 ? this.updateEventData : this.dataEventsMaster : this.dataEventsMaster;
+    const dataEvent = this.dataEventsMaster;
     const params = {
       datePublish: this.datePublic,
       eventMaster: dataEvent,
@@ -153,7 +162,20 @@ export class ModalSeguimientoCnoComponent implements OnInit {
           this.loadingService.stopLoading();
         })
       ).subscribe(response => {
-        if (response.length > 0) {
+        if (this.deleteItemsData.length > 0) {
+          let idsDelete = [];
+          this.deleteItemsData.map(d => {
+            const {id} = d;
+            idsDelete = [...idsDelete, id];
+          });
+          this.followUpService.deleteFolloUpCno(idsDelete).subscribe(res => {
+            this.showModalSucces();
+            this.deleteItemsData = [];
+            this.updateElementData = [];
+
+          });
+        } else {
+          this.updateElementData = [];
           this.showModalSucces();
         }
       });
@@ -172,12 +194,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       this.datePublic = moment(datePublish).toDate();
       this.modalEventsmaster.getEventByConsecutive(consecutiveEvent);
       result.forEach(a => {
-        const params = {
-          id: a.id,
-          companyShortName: a.elementName,
-          typeId: a.stateTypeId,
-        };
-        this.dataElementMaster = [...this.dataElementMaster, params];
+        this.setElementsInGrid(result, 'elements', true);
       });
 
     });
@@ -206,27 +223,30 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     this.sioAlertService.alert(successMessage);
   }
 
-  setElementsInGrid(event: any, typeElement: string): void {
-
+  setElementsInGrid(event: any, typeElement: string, loadItem = false): void {
     const itemAdd = this.updateEventGrid(event, typeElement);
-    if (!this.isCreated) {
-      if (typeElement === 'elements') {
-        this.updateElementData = itemAdd.length > 0 ? itemAdd : [];
-      } else {
-        this.updateEventData = itemAdd.length > 0 ? itemAdd : [];
+    if (typeElement === 'elements' && itemAdd.length > 0) {
+      if (!this.isCreated && !loadItem) {
+        this.updateElementData = event;
       }
-    }
-    if (typeElement === 'elements') {
       this.dataElementMaster = [...this.dataElementMaster, ...itemAdd];
       return;
     }
-    this.dataEventsMaster = event.length > 0 ? event : null;
+    this.dataEventsMaster = event.length > 0 ? [event[event.length - 1]] : null;
   }
+
   updateEventGrid(event, typeElement) {
     let itemAdd = [];
     event.map(e => {
+      let params = {};
       let indexFind = this.dataEventsMaster.findIndex(el => el.id === e.id);
       if (typeElement === 'elements') {
+        params = {
+          id: e.id,
+          companyShortName: e.elementCompanyShortName ?? e.companyShortName,
+          name: e.elementName ?? e.name,
+        };
+        e = {...e, ...params};
         indexFind = this.dataElementMaster.findIndex(el => el.id === e.id);
       }
       if (indexFind < 0) {
@@ -235,28 +255,22 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     });
     return itemAdd;
   }
-  deleteObject(selectItem, typeElement: string): void {
-    if (!this.isCreated && typeElement === 'elements') {
-      const arrSelect = [selectItem];
-      this.deleteItem.emit(arrSelect);
-    } else {
-      this.deleteitemElement(typeElement, selectItem);
-    }
 
+  deleteObject(selectItem, typeElement: string): void {
+    this.deleteitemElement(typeElement, selectItem);
   }
 
   onDialogClose() {
     this.datePublic = new Date();
     this.dataEventsMaster = [];
     this.dataElementMaster = [];
-    // Add your triggers here
   }
 
   deleteitemElement(typeElement, selectItem) {
     if (typeElement === 'elements') {
-
       const indexObjEle = this.dataElementMaster.findIndex(item => item.elementId === selectItem.elementId);
       if (indexObjEle !== -1) {
+        this.deleteItemsData = [...this.deleteItemsData, this.dataElementMaster[indexObjEle]];
         this.dataElementMaster.splice(indexObjEle, 1);
         this.dataElementMaster = [...this.dataElementMaster];
       }
@@ -264,6 +278,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     }
     const indexObj = this.dataEventsMaster.findIndex(item => item.elementId === selectItem.elementId);
     if (indexObj !== -1) {
+      this.deleteItemsData = [...this.deleteItemsData, this.dataElementMaster[indexObj]];
       this.dataEventsMaster.splice(indexObj, 1);
       this.dataEventsMaster = [...this.dataEventsMaster];
     }
