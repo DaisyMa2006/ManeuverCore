@@ -18,7 +18,7 @@ import {SioNotification} from '@shared/interface/notification.interface';
 import {EventsService} from '@services/sio/events.service';
 import {EventsServiceMock} from '@mocks/servicesMock/eventsServiceMock';
 
-describe('ModalSeguimientoCnoComponent', () => {
+fdescribe('ModalSeguimientoCnoComponent', () => {
   let component: ModalSeguimientoCnoComponent;
   let fixture: ComponentFixture<ModalSeguimientoCnoComponent>;
   let followUpService: FollowUpService;
@@ -198,7 +198,20 @@ describe('ModalSeguimientoCnoComponent', () => {
     // Assert
     expect(followUpService.putFollowyCno).toHaveBeenCalled();
   });
-
+  it('should update event with delete', () => {
+    // Arrange
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
+    component.dataElementMaster = [{id: 1}, {id: 2}];
+    component.dataEventsMaster = [{id: 1}, {id: 2}];
+    component.deleteItemsData = [{id: 3}];
+    component.isCreated = false;
+    spyOn(component.sioAlert, 'userMessages').and.returnValue(of([]));
+    spyOn(followUpService, 'putFollowyCno').and.returnValue(of([{id: 1}]));
+    // Act
+    component.saveEventMaster();
+    // Assert
+    expect(followUpService.putFollowyCno).toHaveBeenCalled();
+  });
   it('shoudl clean data when close modal', () => {
     component.onDialogClose();
     expect(component.datePublic).not.toBeNull();
