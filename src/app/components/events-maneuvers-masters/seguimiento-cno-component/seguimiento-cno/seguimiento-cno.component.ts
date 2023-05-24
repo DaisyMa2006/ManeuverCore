@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import { Component, OnInit, ViewChild} from '@angular/core';
 import * as moment from 'moment';
 import {DateComponent} from '@components/date/date.component';
 import {GridComponent, PageSettingsModel, RowSelectEventArgs, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
@@ -52,7 +52,7 @@ export class SeguimientoCnoComponent implements OnInit {
 
   ngOnInit(): void {
     this.setGridConf();
-    this.endDate.setValue(new Date(this.valueEndDate));
+    this.endDate?.setValue(new Date(this.valueEndDate));
   }
 
   clearSearch(): void {
@@ -70,7 +70,7 @@ export class SeguimientoCnoComponent implements OnInit {
     }
   }
 
-  hideOptionsInGRid(): void {
+  hideOptionsInGrid(): void {
     if (this.selectedEvents.length === 1) {
       this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
         {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
@@ -119,12 +119,11 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   handleDeleteElement(event, typeElement = 'elements') {
-    const messageElement = typeElement === 'events' ?? 'Si eliminas este registro eliminaras todos los elementos asociados';
     const idsDelete = event.map(({id}) => id);
     const alertModel = new SioAlertModel(
       {
         type: 'question',
-        text: `¿Seguro que quieres eliminar el recurso? ${messageElement}`,
+        text: `¿Seguro que quieres eliminar el evento?`,
         showConfirmButton: true
       });
     this.sioAlertService.alert(alertModel).then(result => {
@@ -139,11 +138,13 @@ export class SeguimientoCnoComponent implements OnInit {
             const alertModelDelete = new SioAlertModel(
               {
                 type: 'success',
-                text: `Recurso ha sido eliminados`,
+                text: `El evento ha sido eliminado.`,
                 showConfirmButton: false
               });
             this.sioAlertService.alert(alertModelDelete).then(() => {
               this.$modalSeguimientoCno.loadItems();
+              this.selectedEvents = [];
+              this.hideOptionsInGrid();
             });
 
           }
@@ -153,7 +154,6 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   onSearchCno(): void {
-
     const paramsSend = {
       StartDateEvent: moment(this.initialDate.date).format('YYYY-MM-DD HH:mm'),
       EndDateEvent: moment(this.endDate.date).format('YYYY-MM-DD HH:mm')
@@ -167,15 +167,13 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   rowSelected(event: RowSelectEventArgs): void {
-
     this.selectedEvents = JSON.parse(JSON.stringify(this.gridSecuencial.getSelectedRecords()));
-
-    this.hideOptionsInGRid();
+    this.hideOptionsInGrid();
   }
 
   rowSelectedOrDeselected(): void {
     this.selectedEvents = this.gridSecuencial.getSelectedRecords();
-    this.hideOptionsInGRid();
+    this.hideOptionsInGrid();
   }
 
   setGridConf() {
@@ -230,11 +228,13 @@ export class SeguimientoCnoComponent implements OnInit {
   exportExcel(eventsData) {
     this.getDataToExcelExportEvents(eventsData)
       .then((dataExportEventObject: any) => {
+        const yearName = moment(this.initialDate.date).format('YYYY').toString();
+        const monthName = moment(this.initialDate.date).format('MM').toString();
         const wb = XLSX.utils.book_new();
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportEventObject.dataToExport);
         ws['!cols'] = dataExportEventObject.colsLength;
-        XLSX.utils.book_append_sheet(wb, ws, 'Eventos');
-        XLSX.writeFile(wb, 'Eventos.xlsx');
+        XLSX.utils.book_append_sheet(wb, ws, 'Eventos_AplicaciónProcedimiento');
+        XLSX.writeFile(wb, `Identificación_Modificación_Activo_Causante_${yearName}-${monthName}.xlsx`);
       })
       .catch((error) => {
         console.error('error in method getDataToExcelExportEvents', error);
@@ -252,9 +252,9 @@ export class SeguimientoCnoComponent implements OnInit {
         Agente: {width: 0},
         Descripción: {width: 0},
         'Nuevo Activo Identificado': {width: 0},
-        'Agente Nuevos Activos': {width: 0},
+        'Agente operador nuevos activos identificados': {width: 0},
         'Observación CND': {width: 0},
-        'Publicación informe': {width: 0},
+        'Fecha publicación informe': {width: 0},
         Estado: {width: 0},
       };
 

@@ -50,11 +50,13 @@
                         [toolbar]="toolbarElementMaster" (toolbarClick)='toolbarEventsClick($event)'>
                 <e-columns>
                   <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
-                  <e-column field='typeId' headerText='Elemento' [filter]='filter' width='65'>
+                  <e-column field='name' headerText='Elemento' [filter]='filter' width='65'>
                   </e-column>
                   <e-column field='companyShortName' headerText='Agente' headerTextAlign='Center' [filter]='filter'
                             width='40' textAlign='left'>
+
                   </e-column>
+
                   <e-column field='elementId' headerText='Acciones' width='20'>
                     <ng-template #template let-element>
                       <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"

@@ -50,7 +50,6 @@
       </ng-template>
     </ngb-panel>
   </ngb-accordion>
-
   <div class="sio-grid-12">
     <ejs-grid #gridSecuencial id='gridSecuencial' [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
               [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings" [showColumnChooser]="true"
@@ -64,7 +63,6 @@
     >
       <e-columns>
         <e-column type='checkbox' width='20'></e-column>
-
         <e-column field='consecutiveEvent' headerText='Consecutivo'
                   [filter]='filter' width='50' isPrimaryKey='true'>
         </e-column>
@@ -74,11 +72,11 @@
         <e-column field='endDateEvent' headerText='Fecha Fin / hora' width='60' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='elementName' headerText='Agente' width='60' [filter]='filter' textAlign="left">
+        <e-column field='elementCompanyShortName' headerText='Agente' width='60' [filter]='filter' textAlign="left">
         </e-column>
         <e-column field='descriptionEvent' headerText='Descripción' [filter]='filter' width='160'>
         </e-column>
-        <e-column field='elementCompanyName' headerText='Nuevo activo identificado'
+        <e-column field='elementName' headerText='Nuevo activo identificado'
                   [filter]='filter' width='90'>
         </e-column>
         <e-column field='elementCompanyShortName' headerText='Agente nuevos activos'
@@ -86,7 +84,8 @@
         </e-column>
         <e-column field='observationCno' headerText='Observación CND' [filter]='filter' width='90'>
         </e-column>
-        <e-column field='datePublish' headerText='Publicación informe' [filter]='filter' width='70'>
+        <e-column field='datePublish' headerText='Publicación informe' [filter]='filter'
+                  textAlign="left" type='dateTime' [format]='formatoptions' width='70'>
         </e-column>
         <e-column field='stateTypeId' headerText='Estado' [filter]='filter' width='70'>
         </e-column>

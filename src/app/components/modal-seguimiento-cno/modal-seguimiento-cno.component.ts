@@ -153,9 +153,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
           this.loadingService.stopLoading();
         })
       ).subscribe(response => {
-        if (response.length > 0) {
-          this.showModalSucces();
-        }
+        this.showModalSucces();
       });
     }
   }
@@ -172,12 +170,8 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       this.datePublic = moment(datePublish).toDate();
       this.modalEventsmaster.getEventByConsecutive(consecutiveEvent);
       result.forEach(a => {
-        const params = {
-          id: a.id,
-          companyShortName: a.elementName,
-          typeId: a.stateTypeId,
-        };
-        this.dataElementMaster = [...this.dataElementMaster, params];
+
+        this.setElementsInGrid(result, 'elements');
       });
 
     });
@@ -207,7 +201,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   }
 
   setElementsInGrid(event: any, typeElement: string): void {
-
     const itemAdd = this.updateEventGrid(event, typeElement);
     if (!this.isCreated) {
       if (typeElement === 'elements') {
@@ -216,17 +209,25 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         this.updateEventData = itemAdd.length > 0 ? itemAdd : [];
       }
     }
-    if (typeElement === 'elements') {
+    if (typeElement === 'elements' && itemAdd.length > 0) {
       this.dataElementMaster = [...this.dataElementMaster, ...itemAdd];
       return;
     }
     this.dataEventsMaster = event.length > 0 ? event : null;
   }
+
   updateEventGrid(event, typeElement) {
     let itemAdd = [];
     event.map(e => {
+      let params = {};
       let indexFind = this.dataEventsMaster.findIndex(el => el.id === e.id);
       if (typeElement === 'elements') {
+        params = {
+          id: e.id,
+          companyShortName: e.elementCompanyShortName ?? e.companyShortName,
+          name: e.elementName ?? e.name,
+        };
+        e = {...e, ...params};
         indexFind = this.dataElementMaster.findIndex(el => el.id === e.id);
       }
       if (indexFind < 0) {
@@ -235,6 +236,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     });
     return itemAdd;
   }
+
   deleteObject(selectItem, typeElement: string): void {
     if (!this.isCreated && typeElement === 'elements') {
       const arrSelect = [selectItem];
@@ -254,7 +256,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
 
   deleteitemElement(typeElement, selectItem) {
     if (typeElement === 'elements') {
-
       const indexObjEle = this.dataElementMaster.findIndex(item => item.elementId === selectItem.elementId);
       if (indexObjEle !== -1) {
         this.dataElementMaster.splice(indexObjEle, 1);
