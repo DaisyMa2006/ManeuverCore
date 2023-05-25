@@ -22,6 +22,7 @@ export class SeguimientoCnoComponent implements OnInit {
 
   dataSourceSeguimiento = [];
   public formatoptions;
+  public formatDatePublish;
   filter: any;
   filterSettings: any;
   @ViewChild('gridSecuencial') public gridSecuencial: GridComponent;
@@ -52,7 +53,7 @@ export class SeguimientoCnoComponent implements OnInit {
 
   ngOnInit(): void {
     this.setGridConf();
-    this.endDate.setValue(new Date(this.valueEndDate));
+    this.endDate?.setValue(new Date(this.valueEndDate));
   }
 
   clearSearch(): void {
@@ -70,7 +71,7 @@ export class SeguimientoCnoComponent implements OnInit {
     }
   }
 
-  hideOptionsInGRid(): void {
+  hideOptionsInGrid(): void {
     if (this.selectedEvents.length === 1) {
       this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
         {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
@@ -119,12 +120,11 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   handleDeleteElement(event, typeElement = 'elements') {
-    const messageElement = typeElement === 'events' ?? 'Si eliminas este registro eliminaras todos los elementos asociados';
     const idsDelete = event.map(({id}) => id);
     const alertModel = new SioAlertModel(
       {
         type: 'question',
-        text: `¿Seguro que quieres eliminar el recurso? ${messageElement}`,
+        text: `¿Seguro que quieres eliminar el evento?`,
         showConfirmButton: true
       });
     this.sioAlertService.alert(alertModel).then(result => {
@@ -139,11 +139,13 @@ export class SeguimientoCnoComponent implements OnInit {
             const alertModelDelete = new SioAlertModel(
               {
                 type: 'success',
-                text: `Recurso ha sido eliminados`,
+                text: `El evento ha sido eliminado.`,
                 showConfirmButton: false
               });
             this.sioAlertService.alert(alertModelDelete).then(() => {
               this.$modalSeguimientoCno.loadItems();
+              this.selectedEvents = [];
+              this.hideOptionsInGrid();
             });
 
           }
@@ -153,7 +155,6 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   onSearchCno(): void {
-
     const paramsSend = {
       StartDateEvent: moment(this.initialDate.date).format('YYYY-MM-DD HH:mm'),
       EndDateEvent: moment(this.endDate.date).format('YYYY-MM-DD HH:mm')
@@ -167,15 +168,13 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   rowSelected(event: RowSelectEventArgs): void {
-
     this.selectedEvents = JSON.parse(JSON.stringify(this.gridSecuencial.getSelectedRecords()));
-
-    this.hideOptionsInGRid();
+    this.hideOptionsInGrid();
   }
 
   rowSelectedOrDeselected(): void {
     this.selectedEvents = this.gridSecuencial.getSelectedRecords();
-    this.hideOptionsInGRid();
+    this.hideOptionsInGrid();
   }
 
   setGridConf() {
@@ -185,6 +184,7 @@ export class SeguimientoCnoComponent implements OnInit {
     this.searchSettings = {fields: ['consecutive'], operator: 'contains', ignoreCase: true};
     this.filterSettings = {type: 'Menu'};
     this.formatoptions = {type: 'dateTime', format: 'dd/MM/y HH:mm'};
+    this.formatDatePublish = {type: 'dateTime', format: 'dd/MM/y'};
     const buttons = ['btnEvent', 'btnExcelExport'];
     this.toolbarOptions = this.setToolbarGrid(buttons);
   }
@@ -230,11 +230,13 @@ export class SeguimientoCnoComponent implements OnInit {
   exportExcel(eventsData) {
     this.getDataToExcelExportEvents(eventsData)
       .then((dataExportEventObject: any) => {
+        const yearName = moment(this.initialDate.date).format('YYYY').toString();
+        const monthName = moment(this.initialDate.date).format('MM').toString();
         const wb = XLSX.utils.book_new();
         const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataExportEventObject.dataToExport);
         ws['!cols'] = dataExportEventObject.colsLength;
-        XLSX.utils.book_append_sheet(wb, ws, 'Eventos');
-        XLSX.writeFile(wb, 'Eventos.xlsx');
+        XLSX.utils.book_append_sheet(wb, ws, 'Eventos_AplicaciónProcedimiento');
+        XLSX.writeFile(wb, `Identificación_Modificación_Activo_Causante_${yearName}-${monthName}.xlsx`);
       })
       .catch((error) => {
         console.error('error in method getDataToExcelExportEvents', error);
@@ -247,30 +249,34 @@ export class SeguimientoCnoComponent implements OnInit {
       const colLength: Array<any> = [];
       const colWidth = {
         Consecutivo: {width: 0},
-        'Fecha Inicio/Hora': {width: 0},
-        'Fecha Fin/Hora': {width: 0},
+        'Fecha inicio/hora': {width: 0},
+        'Fecha fin/hora': {width: 0},
         Agente: {width: 0},
         Descripción: {width: 0},
-        'Nuevo Activo Identificado': {width: 0},
-        'Agente Nuevos Activos': {width: 0},
+        'Nuevo activo identificado': {width: 0},
+        'Agente operador nuevos activos identificados': {width: 0},
+        'Representante comercial ante el LAC nuevos activos identificados': {width: 0},
         'Observación CND': {width: 0},
-        'Publicación informe': {width: 0},
+        'Fecha publicación informe': {width: 0},
         Estado: {width: 0},
       };
 
       dataEventExportSort.map((event: any) => {
         dataEventToExport.push({
           Consecutivo: this.setColumnWidthForHeaders(colWidth, 'Consecutivo', event.consecutiveEvent),
-          'Fecha Inicio/Hora': this.setColumnWidthForHeaders(colWidth, 'Fecha Inicio/Hora',
+          'Fecha inicio/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha inicio/hora',
             moment(event.startDateEvent).format('DD/MM/YYYY HH:mm')),
-          'Fecha Fin/Hora': this.setColumnWidthForHeaders(colWidth, 'Fecha Fin/Hora',
+          'Fecha fin/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha fin/hora',
             moment(event.endDateEvent).format('DD/MM/YYYY HH:mm')),
           Agente: this.setColumnWidthForHeaders(colWidth, 'Agente', event.elementName),
           Descripción: this.setColumnWidthForHeaders(colWidth, 'Descripción', event.descriptionEvent),
-          'Nuevo Activo Identificado': this.setColumnWidthForHeaders(colWidth, 'Nuevo Activo Identificado', event.elementCompanyName),
-          'Agente Nuevos Activos': this.setColumnWidthForHeaders(colWidth, 'Agente Nuevos Activos', event.elementCompanyShortName),
+          'Nuevo activo identificado': this.setColumnWidthForHeaders(colWidth, 'Nuevo activo identificado', event.elementCompanyName),
+          'Agente operador nuevos activos identificados': this.setColumnWidthForHeaders(colWidth,
+            'Agente operador nuevos activos identificados', event.elementCompanyShortName),
+          'Representante comercial ante el LAC nuevos activos identificados': this.setColumnWidthForHeaders(colWidth,
+            'Representante comercial ante el LAC nuevos activos identificados', ''),
           'Observación CND': this.setColumnWidthForHeaders(colWidth, 'Observación CND', event.observationCno),
-          'Publicación informe': this.setColumnWidthForHeaders(colWidth, 'Publicación informe',
+          'Fecha publicación informe': this.setColumnWidthForHeaders(colWidth, 'Fecha publicación informe',
             moment(event.datePublish).format('DD/MM/YYYY HH:mm')),
           Estado: this.setColumnWidthForHeaders(colWidth, 'Estado', event.stateTypeId)
         });

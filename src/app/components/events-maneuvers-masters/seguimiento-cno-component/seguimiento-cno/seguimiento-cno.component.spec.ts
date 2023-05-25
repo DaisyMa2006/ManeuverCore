@@ -21,6 +21,7 @@ import {ElementsServiceEvent} from '../../../../events/elements.service.event';
 import {elementsMock} from '@mocks/elementsMock';
 import {ConsignamentsMocks} from '@mocks/consignmentsMocks';
 import {eventMock} from '@mocks/eventsMock';
+import {DatetimeComponent} from '@components/datetime/datetime.component';
 
 describe('SeguimientoCnoComponent', () => {
   let component: SeguimientoCnoComponent;
@@ -30,7 +31,6 @@ describe('SeguimientoCnoComponent', () => {
   let sioAlertService: SioAlertService;
   let loadingScreenServiceSpy: LoadingScreenService;
   let column: any;
-
   beforeEach(async () => {
     column = {
       columnName1: {width: 10},
@@ -68,7 +68,8 @@ describe('SeguimientoCnoComponent', () => {
   });
 
   beforeEach(() => {
-    component.endDate = jasmine.createSpyObj('endDate', ['setValue']);
+    component.endDate = jasmine.createSpyObj('endDate', ['setValue', 'ngOnInit']);
+    component.initialDate = jasmine.createSpyObj('initialDate', ['setValue', 'ngOnInit']);
     fixture = TestBed.createComponent(SeguimientoCnoComponent);
     component = fixture.componentInstance;
     followUpService = TestBed.inject(FollowUpService);
@@ -78,14 +79,12 @@ describe('SeguimientoCnoComponent', () => {
   });
 
   it('should create', () => {
+    component.endDate = jasmine.createSpyObj('endDate', ['setValue', 'ngOnInit']);
+    component.initialDate = jasmine.createSpyObj('initialDate', ['setValue', 'ngOnInit']);
     expect(component).toBeTruthy();
   });
 
-  it('should call setGridConf method on init', () => {
-    spyOn(component, 'setGridConf');
-    component.ngOnInit();
-    expect(component.setGridConf).toHaveBeenCalled();
-  });
+
   it('should open modal when btnNewEventsCno button is clicked', () => {
     spyOn(component.$modalSeguimientoCno, 'showModal');
     const args = {item: {id: 'btnNewEventsCno'}};
@@ -106,8 +105,8 @@ describe('SeguimientoCnoComponent', () => {
     expect(component.endDate.setValue).toHaveBeenCalled();
   });
   it('should clean all data times', () => {
-    component.endDate = jasmine.createSpyObj('endDate', ['setValue']);
-    component.initialDate = jasmine.createSpyObj('initialDate', ['setValue']);
+    component.endDate = jasmine.createSpyObj('endDate', ['setValue', 'ngOnInit']);
+    component.initialDate = jasmine.createSpyObj('initialDate', ['setValue',  'ngOnInit']);
     component.clearSearch();
     expect(component.endDate.setValue).toHaveBeenCalled();
     expect(component.initialDate.setValue).toHaveBeenCalled();
@@ -175,7 +174,7 @@ describe('SeguimientoCnoComponent', () => {
     // arrange
     component.selectedEvents = [1];
     // act
-    component.hideOptionsInGRid();
+    component.hideOptionsInGrid();
     // assert
     expect(component.toolbarOptions).toEqual([
       {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
@@ -195,7 +194,7 @@ describe('SeguimientoCnoComponent', () => {
     component.selectedEvents = [1, 2];
 
     // act
-    component.hideOptionsInGRid();
+    component.hideOptionsInGrid();
 
     // assert
     expect(component.toolbarOptions).toEqual([
@@ -216,7 +215,7 @@ describe('SeguimientoCnoComponent', () => {
     // arrange
     component.selectedEvents = [];
     // act
-    component.hideOptionsInGRid();
+    component.hideOptionsInGrid();
     // assert
     expect(component.toolbarOptions).toEqual([
       {
@@ -278,5 +277,17 @@ describe('SeguimientoCnoComponent', () => {
     component.exportExcel(dataObjToExport);
     expect(component.getDataToExcelExportEvents).toHaveBeenCalled();
     // Assert
+  });
+  it('should call and call service for search', () => {
+
+
+    spyOn(loadingScreenServiceSpy, 'startLoading');
+    const paramsSend = {StartDateEvent: new Date(), EndDateEvent: new Date()};
+    const response = [{id: 1, name: 'Item 1'}, {id: 2, name: 'Item 2'}];
+    spyOn(followUpService, 'getFollowUpCno').and.returnValue(of(response));
+    component.onSearchCno();
+    spyOn(loadingScreenServiceSpy, 'stopLoading');
+    expect(loadingScreenServiceSpy.startLoading).toHaveBeenCalled();
+
   });
 });

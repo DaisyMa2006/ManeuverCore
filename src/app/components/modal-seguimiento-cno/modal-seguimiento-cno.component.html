@@ -24,8 +24,8 @@
                         [toolbar]="toolbarEventMaster" (toolbarClick)='toolbarEventsClick($event)'>
                 <e-columns>
                   <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
-                  <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='80'></e-column>
-                  <e-column field='description' headerText='Descripción' [filter]='filter' width='55'></e-column>
+                  <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='40'></e-column>
+                  <e-column field='description' headerText='Descripción' [filter]='filter' width='120'></e-column>
                   <e-column field='id' headerText='Acciones' width='20'>
                     <ng-template #template let-element>
                       <button id="deleteEvents" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
@@ -36,6 +36,7 @@
                   </e-column>
                 </e-columns>
               </ejs-grid>
+              <label *ngIf="showMessageErrorEvent" class="label-error">Debes seleccionar un evento maestro</label>
             </div>
           </div>
         </div>
@@ -50,9 +51,11 @@
                         [toolbar]="toolbarElementMaster" (toolbarClick)='toolbarEventsClick($event)'>
                 <e-columns>
                   <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
-                  <e-column field='typeId' headerText='Elemento' [filter]='filter' width='65'>
+                  <e-column field='name' headerText='Elemento' [filter]='filter' width='50'>
                   </e-column>
-                  <e-column field='companyShortName' headerText='Agente' headerTextAlign='Center' [filter]='filter'
+                  <e-column field='companyShortName'
+                            headerText='Agente'
+                            headerTextAlign='Center' [filter]='filter'
                             width='40' textAlign='left'>
                   </e-column>
                   <e-column field='elementId' headerText='Acciones' width='20'>
@@ -65,6 +68,7 @@
                   </e-column>
                 </e-columns>
               </ejs-grid>
+              <label *ngIf="showMessageErrorElement" class="label-error">Debes seleccionar un activo identificado</label>
             </div>
           </div>
         </div>
