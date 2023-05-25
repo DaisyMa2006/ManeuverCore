@@ -1414,9 +1414,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         for (const affectation of consignmentAux.Affectations) {
           const affectationAux = this.mapObject(affectation, true);
           if(action.elementId === affectationAux.ElementId
-            && affectationAux.CauseRealEndDateChangeId === environment.defaultCauseAffectationId.toLowerCase()
             && moment(affectation.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
               affectationAux.RealEndDate = action.occurrenceTime;
+              affectationAux.CauseRealEndDateChangeId = environment.defaultCauseAffectationId.toLowerCase();
               arrayAffectations.push(affectationAux);
           }
         }
