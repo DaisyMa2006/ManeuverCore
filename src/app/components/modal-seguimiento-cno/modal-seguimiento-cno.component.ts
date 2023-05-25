@@ -217,12 +217,14 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     const itemAdd = this.updateEventGrid(event, typeElement);
     if (typeElement === 'elements' && itemAdd.length > 0) {
       if (!this.isCreated && !loadItem) {
+        this.deleteItemsData = this.dataElementMaster;
         this.updateElementData = event;
       }
-      this.dataElementMaster = [...this.dataElementMaster, ...itemAdd];
+      this.dataElementMaster = itemAdd;
       return;
     }
     this.dataEventsMaster = event.length > 0 ? [event[event.length - 1]] : null;
+
   }
 
   updateEventGrid(event, typeElement) {

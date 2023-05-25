@@ -1,5 +1,5 @@
-import {Component, EventEmitter, Input, ViewChild, OnInit, Output} from '@angular/core';
-import {GridComponent, FilterEventArgs, SelectionSettingsModel} from '@syncfusion/ej2-angular-grids';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {FilterEventArgs, GridComponent, SelectionSettingsModel} from '@syncfusion/ej2-angular-grids';
 
 import {DialogComponent, TooltipComponent} from '@syncfusion/ej2-angular-popups';
 import convertString from '@utils/utilities';
@@ -36,11 +36,15 @@ export class ModalElementsMasterComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.pageSettings = {pageCount: 10};
+    //this.clearGrid();
     this.filterSettings = {mode: 'Immediate', immediateModeDelay: 500};
     this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
   }
-
+  clearGrid() {
+    this.grid.pageSettings.currentPage = 1;
+    this.grid.clearSelection();
+    this.grid.clearFiltering();
+  }
   showModal(elementsSelected, elements) {
     this.allElementsInDB = elements;
     this.elementAsociated = elementsSelected;
@@ -49,6 +53,7 @@ export class ModalElementsMasterComponent implements OnInit {
   }
 
   closeModal() {
+    this.clearGrid();
     this.modalElements.hide();
   }
 
@@ -100,6 +105,7 @@ export class ModalElementsMasterComponent implements OnInit {
   rowSelectedOrDeselected() {
     this.elementsSelected = this.grid.getSelectedRecords();
   }
+
 
 
 }

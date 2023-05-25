@@ -487,7 +487,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     let eventsSelected = this.grid.getSelectedRecords().filter(itemEvent => itemEvent['statusTypeId'] == environment.statusForEventMaster.created);
     let arraysResultForValidate = this.getMasterEventsNoApplyValidate(eventsSelected);
     eventsSelected = arraysResultForValidate['masterEventsToValidate'];
-    console.info(eventsSelected);
     if(eventsSelected.length > 0) {
       this.loadingScreenService.startLoading();
       this.eventsMastersService.validateEvents(eventsSelected).subscribe(() => {

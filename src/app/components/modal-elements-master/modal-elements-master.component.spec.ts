@@ -20,6 +20,7 @@ describe('ModalElementsMasterComponent', () => {
   });
 
   beforeEach(() => {
+
     fixture = TestBed.createComponent(ModalElementsMasterComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -37,6 +38,8 @@ describe('ModalElementsMasterComponent', () => {
   });
 
   it('show close modal', () => {
+    const childComponent = jasmine.createSpyObj('GridComponent', ['pageSettings', 'currentViewData', 'clearSelection', 'clearFiltering']);
+    component.grid = childComponent;
     spyOn(component.modalElements, 'hide');
     component.closeModal();
     expect(component.modalElements.hide).toHaveBeenCalled();
@@ -45,6 +48,7 @@ describe('ModalElementsMasterComponent', () => {
   it('should complete action actionComplete', () => {
     const childComponent = jasmine.createSpyObj('GridComponent', ['currentViewData']);
     component.grid = childComponent;
+    component.grid.pageSettings = {currentPage: 1};
     const args = {
       requestType: 'filtering'
     } as FilterEventArgs;
@@ -54,6 +58,7 @@ describe('ModalElementsMasterComponent', () => {
   it('should complete action actionComplete', () => {
     const childComponent = jasmine.createSpyObj('GridComponent', ['currentViewData']);
     component.grid = childComponent;
+    component.grid.pageSettings = {currentPage: 1};
     const args = {
       requestType: 'paging'
     } as FilterEventArgs;
@@ -78,6 +83,7 @@ describe('ModalElementsMasterComponent', () => {
     component.grid.getSelectedRecords = () => {
       return elementsMock.slice();
     };
+    component.grid.pageSettings = {currentPage: 1};
     component.rowSelectedOrDeselected();
     expect(component.elementsSelected.length).toBeGreaterThan(0);
   });
@@ -96,6 +102,8 @@ describe('ModalElementsMasterComponent', () => {
     expect(args.columns[0].operator).toEqual('startswith');
   });
   it('Should test addElement when the elementsAsociated has elements into array', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['pageSettings', 'getSelectedRecords', 'clearSelection','clearFiltering']);
+    component.pageSettings = {};
     component.elementAsociated = elementsMock.slice(0, 1);
     component.elementsSelected = elementsMock.slice(1);
     spyOn(component.addingElements, 'emit');
