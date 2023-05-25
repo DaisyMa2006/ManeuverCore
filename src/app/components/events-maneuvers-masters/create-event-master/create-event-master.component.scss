@@ -1,3 +1,7 @@
 .ens-label{
     font-weight: bold;
 }
+.disable-buttons{
+    pointer-events: none;
+    opacity: 0.4;
+}

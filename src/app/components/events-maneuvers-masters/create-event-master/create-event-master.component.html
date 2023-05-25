@@ -122,7 +122,7 @@
                                 <e-column field='causeOrigin' headerText='Detalle' width='40'></e-column>
                                 <e-column field='id' headerText='Acciones' width='30'>
                                     <ng-template #template let-actionOfZone>
-                                        <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
+                                        <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" [ngClass]="!validated.EVM_CREAR_EVENTO_MAESTRO ? 'disable-buttons' : ''" title="Eliminar"
                                             (click)="deleteActionOfZone(actionOfZone)"></button>
                                     </ng-template>
                                 </e-column>
