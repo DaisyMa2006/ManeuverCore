@@ -34,7 +34,6 @@ export class ModalElementsMasterComponent implements OnInit {
   allElementsInDB: Array<any>;
   elementsSelected: Array<any> = [];
 
-
   ngOnInit(): void {
     this.filterSettings = {mode: 'Immediate', immediateModeDelay: 500};
     this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
