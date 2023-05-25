@@ -161,18 +161,21 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   }
 
   setToolbarGrid(arg:Array<string>){
-    let toolbar:(ToolbarItems | ItemModel)[];
+    let toolbar: (ToolbarItems | ItemModel)[];
     toolbar = [
       { text: 'Exportar Excel', tooltipText: 'Exportar Excel', prefixIcon: 'sio-icon ico-exportar-excel', id: 'btnExcelExport', align: 'Right' },
     ];
-    if(["SIO_OP_Administrador_XM","SIO_OP_Analista_XM"].some(a => a === this.user.rolSelected)){
-      toolbar.push({ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left' }),
-      toolbar.push({ text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left' }),
-      toolbar.push({ text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEventsMasters', align: 'Left' }),
-      toolbar.push({ text: 'Validar seleccionados', tooltipText: 'Validar seleccionados', prefixIcon: 'sio-icon ico-enviado', id: 'btnValidateSelected', align: 'Left' }),
-      toolbar.push({ text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' });
-      if(["SIO_OP_Administrador_XM"].some(a => a === this.user.rolSelected)){
-        toolbar.push({ text: 'Eventos SAEB', tooltipText: 'Evento SAEB', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnSAEBEvent', align: 'Right' });
+    if(['SIO_OP_Administrador_XM', 'SIO_OP_Analista_XM'].some(a => a === this.user.rolSelected)){
+      toolbar.push({ text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left' },
+        { text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left' },
+        { text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEventsMasters', align: 'Left' },
+        { text: 'Validar seleccionados', tooltipText: 'Validar seleccionados', prefixIcon: 'sio-icon ico-enviado', 
+          id: 'btnValidateSelected', align: 'Left' },
+        { text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right' }
+      );
+      if (['SIO_OP_Administrador_XM'].some(a => a === this.user.rolSelected)){
+        toolbar.push({ text: 'Eventos SAEB', tooltipText: 'Evento SAEB', prefixIcon: 'sio-icon ico-generar-automatica'
+        , id: 'btnSAEBEvent', align: 'Right' });
       }
       toolbar.push({ text: 'Vigencias', tooltipText: 'Vigencias', prefixIcon: 'sio-icon ico-pendientes-01', id: 'btnValidity', align: 'Right' });
       toolbar.push({ text: 'Cargar ENS', tooltipText: 'Cargar ENS', prefixIcon: 'sio-icon ico-carga-energia-no-suministrada', id: 'btnLoadEns', align: 'Right' });
