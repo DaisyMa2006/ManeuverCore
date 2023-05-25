@@ -22,6 +22,7 @@ export class SeguimientoCnoComponent implements OnInit {
 
   dataSourceSeguimiento = [];
   public formatoptions;
+  public formatDatePublish;
   filter: any;
   filterSettings: any;
   @ViewChild('gridSecuencial') public gridSecuencial: GridComponent;
@@ -183,6 +184,7 @@ export class SeguimientoCnoComponent implements OnInit {
     this.searchSettings = {fields: ['consecutive'], operator: 'contains', ignoreCase: true};
     this.filterSettings = {type: 'Menu'};
     this.formatoptions = {type: 'dateTime', format: 'dd/MM/y HH:mm'};
+    this.formatDatePublish = {type: 'dateTime', format: 'dd/MM/y'};
     const buttons = ['btnEvent', 'btnExcelExport'];
     this.toolbarOptions = this.setToolbarGrid(buttons);
   }

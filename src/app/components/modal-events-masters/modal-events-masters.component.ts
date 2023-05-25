@@ -56,6 +56,7 @@ export class ModalEventsMastersComponent implements OnInit {
   onDialogClose() {
     this.consecutive = '';
     this.eventsSelected = [];
+    this.dataEventList = [];
     // Add your triggers here
   }
   searchConsecutive(): void {

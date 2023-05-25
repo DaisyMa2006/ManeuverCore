@@ -128,12 +128,11 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   }
 
   saveEventMaster(): void {
-
     if (this.dataEventsMaster.length === 0) {
       this.showMessageErrorEvent = true;
       return;
     }
-    if (this.dataEventsMaster.length === 0) {
+    if (this.dataElementMaster.length === 0) {
       this.showMessageErrorElement = true;
       return;
     }
