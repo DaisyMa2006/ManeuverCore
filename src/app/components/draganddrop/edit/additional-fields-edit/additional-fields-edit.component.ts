@@ -21,6 +21,8 @@ import { Subscription } from 'rxjs';
 import { ActionService } from '@services/sio/action.service';
 import * as moment from 'moment';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
+import { LocalStorageService } from '@services/local-storage.service';
+import { GeneralComponentsService } from '@services/general-components.service';
 
 declare var require: any
 var $ = require('jquery');
@@ -100,19 +102,24 @@ export class AdditionalFieldsEditComponent implements OnInit {
   isGeneratorElement = false;
   disabledAvailabilityField = false;
   listThermanlState: any;
+  loadingScreenService : LoadingScreenService;
+  sioAlertService: SioAlertService;
 
   constructor(
     private typeValuesService: TypeValuesService,
     private elementsService: ElementsService,
-    private sioAlertService: SioAlertService,
     private actionService: ActionService,
-    private loadingScreenService: LoadingScreenService,
     private route: ActivatedRoute,
-    private actionsServiceEvent: ActionsServiceEvent) {
-    this.sioAlert = new sioAlertMessage(sioAlertService);
+    private actionsServiceEvent: ActionsServiceEvent,
+    private generalComponentsService : GeneralComponentsService,
+    private localStorageService : LocalStorageService
+    ) {
+    this.sioAlertService = this.generalComponentsService.getSioAlertService();
+    this.sioAlert = new sioAlertMessage(this.sioAlertService);
     this.utils = new Utils();
     this.additionalFieldsUtils = new additionalFieldsUtils();
-    this.convertString = new convertString()
+    this.convertString = new convertString();
+    this.loadingScreenService = this.generalComponentsService.getLoadingScreenService();
   }
 
   ngOnInit() {
@@ -340,6 +347,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         let elementEquipoCausante = this.action.equiposCausantes?.filter(item => item.id == ValueList)[0];
         let descriptionEquipoCausante = !isNullOrUndefined(elementEquipoCausante) ? elementEquipoCausante.description : '';
         this.equiposCausantes = this.setUnavailableElements(this.action.equiposCausantes);
+        this.equiposCausantes = this.localStorageService.getArrayUnavailableElements(this.equiposCausantes, 'unavailableElements', 'idAction');
         this.listFields.push([[this.equiposCausantes, descriptionEquipoCausante], itemList.label]);
         if (!isNullOrUndefined(elementEquipoCausante)) {
           promises.push(
@@ -1294,6 +1302,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
       let equiposCausante = this.actionList[3][index][0][0];
       if (isNullOrUndefined(equiposCausante.find(item => item.id == element.id))) { equiposCausante.push(element); }
       equiposCausante = this.setUnavailableElements(equiposCausante);
+      const temporyDate = moment(new Date(), 'YYYY/MM/DD HH:mm:ss').add(12, 'hours').format('YYYY/MM/DD HH:mm:ss');
+      this.localStorageService.create('unavailableElements', {unavailableElements : equiposCausante, tempory : temporyDate});
       this.equiposCausantesForModal = equiposCausante.filter(itemElementCausing => itemElementCausing.loadByModal);
       this.actionList[3][index][0][0] = JSON.parse(JSON.stringify(equiposCausante));
     }

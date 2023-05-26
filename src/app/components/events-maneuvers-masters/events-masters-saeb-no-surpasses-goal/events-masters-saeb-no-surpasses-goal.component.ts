@@ -1,6 +1,6 @@
 import Utilities from 'src/app/utils/utilities';
 import { GridComponent, SearchSettingsModel } from '@syncfusion/ej2-angular-grids';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ItemModel } from '@syncfusion/ej2-angular-navigations';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import { PageSettingsModel, ToolbarItems } from '@syncfusion/ej2-grids';
@@ -18,6 +18,7 @@ import * as moment from 'moment';
   styleUrls: ['./events-masters-saeb-no-surpasses-goal.component.scss']
 })
 export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
+  @Output() searchEventsMasters = new EventEmitter<any>();
   @ViewChild('dateFilter') public dateFilter: DateComponent;
   @ViewChild('modalMastersEventSAEB', { static: false }) public modalMastersEventSAEB: DialogComponent;
   public widthModalMastersEventSAEB= '50%';
@@ -41,7 +42,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   public height = {
     gridHeight: 300
   };
-  public dateStartFilter: string = moment(moment(new Date()).subtract(1, 'day')).format('MM/DD/YYYY 23:59');
+  public dateStartFilter: string = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY 23:59');
   public cardFiltersCollapsed = true;
   utilities = new Utilities();
   private sioAlert: any;
@@ -70,7 +71,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
     this.modalMastersEventSAEB.hide();
   }
   clearSearchMasterEventSAEB(){
-    this.dateStartFilter = moment(moment(new Date()).subtract(1, 'day')).format('MM/DD/YYYY 23:59');
+    this.dateStartFilter = moment(moment(new Date()).subtract(3, 'day')).format('MM/DD/YYYY 23:59');
     this.dateFilter.setValue(new Date(this.dateStartFilter));
     this.elementsNoSurpassesGoal = [];
   }
@@ -111,7 +112,8 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
       } 
       this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, false))
         .then(() => {
-          this.grid.clearSelection();
+          this.closeModalMasterEventSAEB();
+          this.searchEventsMasters.emit();
         });
     },
     (error) => {

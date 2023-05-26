@@ -852,11 +852,11 @@ export class EventsManeuversComponent implements OnInit {
     if (this.selectedEvents.length === 1) {
       this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
     }
-    this.hideOptionsInGRid();
+    this.hideOptionsInGrid();
     this.validateRowSelection(this.selectedEvents);
   }
 
-  hideOptionsInGRid() {
+  hideOptionsInGrid() {
     if (!this.validateButtonsActions) {
       if (this.selectedEvents.length === 1) {
         this.toolbar = [...[],
@@ -932,7 +932,7 @@ export class EventsManeuversComponent implements OnInit {
     if (this.selectedEvents.length === 1) {
       this.$createEventModal.setAllCombobox(this.selectedEvents[0]);
     }
-    this.hideOptionsInGRid();
+    this.hideOptionsInGrid();
     this.validateRowSelection(this.selectedEvents);
   }
 

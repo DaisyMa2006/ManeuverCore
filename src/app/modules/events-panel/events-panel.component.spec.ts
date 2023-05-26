@@ -12,6 +12,7 @@ import { TypeValuesService } from 'src/app/api/services/sio/type-values.service'
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 
 import { EventsPanelComponent } from './events-panel.component';
+import { SioAlertService } from '@shared/services/sio-alerts.service';
 
 describe('EventsPanelComponent', () => {
   let component: EventsPanelComponent;
@@ -32,7 +33,7 @@ describe('EventsPanelComponent', () => {
         TypeValuesService,
         { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
-        {provide: ActivatedRoute, useValue: { 
+        {provide: ActivatedRoute, useValue: {
           snapshot: {
             paramMap: convertToParamMap(
               {
@@ -42,7 +43,10 @@ describe('EventsPanelComponent', () => {
                 consignmentGroup: null, 
                 flow: '466882ce-0ac4-4fb9-15f3-08d7f6ac4aee', 
                 panel: 'maneuvers'})
-              }}},
+              }
+            }
+        },
+        SioAlertService
       ],
       schemas: [
         NO_ERRORS_SCHEMA,
@@ -64,7 +68,7 @@ describe('EventsPanelComponent', () => {
   });
 
   it('should test service when this return for the then', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve(statusEventMock.slice()));
+    spyOn(typeValuesService, 'getbytype').and.resolveTo({});
     component.getStatusEvent();
     expect(typeValuesService.getbytype).toHaveBeenCalled();
   });

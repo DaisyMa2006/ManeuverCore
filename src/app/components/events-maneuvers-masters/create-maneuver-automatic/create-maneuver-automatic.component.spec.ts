@@ -214,6 +214,7 @@ describe('CreateManeuverAutomaticComponent', () => {
     spyOn(flowService, 'saveFlow').and.returnValue(Promise.resolve({flow: {id: '1'}}));
     component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     spyOn(component, 'validateTransitions').and.returnValue(Promise.resolve());
+    component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.createOrEditManeuver();
     expect(component.validateTransitions).toHaveBeenCalled();
@@ -230,6 +231,7 @@ describe('CreateManeuverAutomaticComponent', () => {
     spyOn(flowService, 'update').and.returnValue(Promise.resolve({flow: {id: '1'}}));
     component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     spyOn(component, 'validateTransitions').and.returnValue(Promise.resolve());
+    component.modalValidated = jasmine.createSpyObj('modalValidated', ['showModal']);
     component.createOrEditManeuver();
     expect(component.validateTransitions).toHaveBeenCalled();
   });

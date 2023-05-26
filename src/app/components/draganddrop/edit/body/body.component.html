@@ -58,7 +58,7 @@
             </div>
         <!-- </ejs-tooltip> -->
     </div>
-    <div class="col-md-1-special paddingCheck" [ngClass]="action.deleted ? 'deleted' : ''">
+    <div *ngIf="!hasRole('SIO_OP_Consulta_XM') && !hasRole('SIO_OP_Agente_Consulta')" class="col-md-1-special paddingCheck" [ngClass]="action.deleted ? 'deleted' : ''">
         <span class="fontSizeButton" (click)="selectOrDeselectAction($event)"
             [ngClass]="action.selected ? 'sio-icon ico-checked color-purple' : 'sio-icon ico-check color-purple'"></span>
     </div>

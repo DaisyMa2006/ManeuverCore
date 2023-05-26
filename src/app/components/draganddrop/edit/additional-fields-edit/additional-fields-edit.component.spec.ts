@@ -25,6 +25,8 @@ import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import additionalFieldsUtils from '@utils/template/additionalFieldsUtils';
+import { LocalStorageService } from '@services/local-storage.service';
+import { LocalStorageServiceMock } from '@utils/mocks/servicesMock/localStorageServiceMock';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
@@ -55,6 +57,7 @@ describe('AdditionalFieldsEditComponent', () => {
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: DbService, useClass:DbServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        { provide: LocalStorageService, useClass: LocalStorageServiceMock },
       ],
       schemas: [
         NO_ERRORS_SCHEMA,

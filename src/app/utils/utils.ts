@@ -267,4 +267,11 @@ export default class Utils {
     });
     return resultCompare;
   }
+  getDifferenceArrays(array1, array2, attribute) {
+    return array1.filter(object1 => {
+      return !array2.some(object2 => {
+        return object1[attribute] === object2[attribute];
+      });
+    });
+  }
 }
