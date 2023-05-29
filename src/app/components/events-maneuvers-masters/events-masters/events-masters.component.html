@@ -76,9 +76,9 @@
 
     <div class="sio-grid-12">
         <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true" [allowFiltering]="true"
-            [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
+            [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings"
             [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsMaters'
-            [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)' 
+            [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)'
             (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
             <e-columns>
                 <ng-container *ngIf="dateMasterEvent && consecutiveMasterEvent">
@@ -95,7 +95,7 @@
                 <ng-container *ngIf="!(dateMasterEvent && consecutiveMasterEvent)">
                     <e-column type='checkbox' width='40'></e-column>
                 </ng-container>
-                
+
                 <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
                 <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='50'></e-column>
                 <e-column field='date' headerText='Fecha inicio / hora' width='70' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
@@ -112,6 +112,21 @@
                 </e-column>
                 <e-column field='ensValue' headerText='Valor ENS' [filter]='filter' width='70'>
                 </e-column>
+                <e-column headerText='Gestion de tiempos' [filter]='filter' width='70'>
+                    <ng-template #template let-data>
+                        <div class="row col-md-12">
+                            <div class="div-secuencias d-inline-flex sio-mt-10">
+                                <ejs-tooltip
+                                  content="Crear Gestion de tiempo">
+                                    <div class="text-right sio-mt-10"  (click)="showModalManagementTime(data)">
+                                        <em [ngClass]="'color-gray'"
+                                            class="sio-icon ico-tiempo-lighter create-maneuvers-ico"></em>
+                                    </div>
+                                </ejs-tooltip>
+                            </div>
+                        </div>
+                    </ng-template>
+                </e-column>
             </e-columns>
         </ejs-grid>
     </div>
@@ -124,3 +139,4 @@
 <modal-validate-enses #modalValidateEns (showModalUpload)="showModalAfterValidate()"></modal-validate-enses>
 <app-modal-result-text></app-modal-result-text>
 <app-events-masters-saeb-no-surpasses-goal></app-events-masters-saeb-no-surpasses-goal>
+<app-management-time-event></app-management-time-event>

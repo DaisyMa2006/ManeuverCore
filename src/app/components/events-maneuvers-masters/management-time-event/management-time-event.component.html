@@ -1,0 +1,57 @@
+<ejs-dialog #modalDialog allowDragging='true' [width]='widthModal'
+            [animationSettings]='animationModal' [showCloseIcon]='boolShowClose'
+            (close)='onDialogClose()'
+            [position]='position' [visible]='false' [isModal]='true'>
+  <ng-template #header>
+    <div class="e-dlg-header">{{titleModal}}</div>
+  </ng-template>
+  <ng-template #content>
+    <div class="grid">
+      <table>
+        <tr>
+          <th>Actividad</th>
+          <th>Fecha programada</th>
+          <th>Fecha real</th>
+          <th></th>
+        </tr>
+        <tr>
+          <td>
+            Consulta Agente
+          </td>
+          <th>14/04/2023 1403</th>
+          <th>14/04/2023 1403</th>
+          <th>Acciones</th>
+        </tr>
+        <tr>
+          <td>
+            Solicitud Agente
+          </td>
+          <th>14/04/2023 1403</th>
+          <th>14/04/2023 1403</th>
+          <th>Acciones</th>
+        </tr>
+        <tr>
+          <td>
+            Modificaciones
+          </td>
+          <th>14/04/2023 1403</th>
+          <th>14/04/2023 1403</th>
+          <th>Acciones</th>
+        </tr>
+        <tr>
+          <td>
+            Inconformidad Agente
+          </td>
+          <th>14/04/2023 1403</th>
+          <th>14/04/2023 1403</th>
+          <th>Acciones</th>
+        </tr>
+      </table>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
+    <button id="botonGuardar" type="button" class="btn sio-btn-primary"
+            (click)="saveEvent()">Guardar</button>
+  </ng-template>
+</ejs-dialog>

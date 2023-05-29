@@ -31,6 +31,8 @@ import { Guid } from 'guid-typescript';
 import { ModalValidateEnsesComponent } from '@components/modal-validate-enses/modal-validate-enses.component';
 import { DateComponent } from '@components/date/date.component';
 import { ActivatedRoute } from '@angular/router';
+import {ModalSeguimientoCnoComponent} from '@components/modal-seguimiento-cno/modal-seguimiento-cno.component';
+import {ManagementTimeEventComponent} from '@components/events-maneuvers-masters/management-time-event/management-time-event.component';
 
 @Component({
   selector: 'events-masters',
@@ -94,6 +96,8 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
 
   @ViewChild(EventsMastersValidityComponent, { static: false }) public eventMastersValidity: EventsMastersValidityComponent;
   @ViewChild(EventsMastersSAEBNoSurpassesGoalComponent, { static: false }) public eventMastersSAEBNoSurpasses: EventsMastersSAEBNoSurpassesGoalComponent;
+
+  @ViewChild(ManagementTimeEventComponent) public $managementTimeEvent: ManagementTimeEventComponent;
   dateMasterEvent: any;
   consecutiveMasterEvent: any;
   constructor(private actionService: ActionService,
@@ -904,5 +908,9 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   showModalAfterValidate()
   {
     this.modalBulkUploadEns.showModal();
+  }
+
+  showModalManagementTime(data) {
+    this.$managementTimeEvent.showModal(data)
   }
 }
