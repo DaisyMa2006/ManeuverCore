@@ -124,6 +124,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   ngOnInit() {
+    console.log("actionBody127", this.action);
+    console.log("actionBody128", this.action['configurationId']);
     this.confirmationColor = environment.colors.confirmationColor;
     this.instructionColor = environment.colors.instructionColor;
     if (this.utilities.isNullOrUndefined(this.action.verificationNote)) { this.action.verificationNote = ''; }
@@ -358,6 +360,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
   //Valida si el elemento pertenece al agente logueado
   validateCompanyInit() {
+    console.log("actionsBody362", this.actions[0]['configurationId']);
     this.user = this.utilities.isNullOrUndefined(this.user) ? this.auth.user() : this.user;
     if (this.elements.length > 0 && this.actions.length > 0) {
       this.actions.forEach(action => {
@@ -366,6 +369,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
         if (!this.utilities.isNullOrUndefined(element)) { action.validationCompany = (this.user['companies'].companiaID == element.companyId) }
       });
     }
+    console.log("actionsBody371", this.actions[0]['configurationId']);
   }
 
   showOrHideOptions(index, showOptions) {
@@ -403,14 +407,18 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   disableInstructionTimeByCause(event) {
+    console.log("actionsBody410", this.actions);
+    console.log("actionsBody411", this.action['configurationId']);
     this.action.disabledInstructionTime = event;
     this.actions.forEach(element => {
-
+      
       if ((element.typeTimeAssociatedId == environment.instructionTime && element.id == this.action.id) || (element.parentTypeTimeAssociatedId == environment.instructionTime && element.parentTimeActionId == this.action.id)) {
         element.order = element.parentTimeActionId = element.parentTypeTimeAssociatedId = element.typeTimeAssociatedId = undefined;
         this.colorButtonAssociatedTime();
       }
     });
+    console.log("actionsBody420", this.actions);
+    console.log("actionsBody421", this.action['configurationId']);
   }
 
   colorButtonAssociatedTime() {
@@ -424,6 +432,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
         $(`#asociatedTimeFull${item.index}`).css({ display: "none" });
       }
     });
+    console.log("actionsBody435", this.actions[0]['configurationId']);
   }
 
   valueChangeOcurrenceTime(event) {
@@ -478,6 +487,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   ocurrenceTimeChecked() {
+    console.log("occurrenceBody490", this.action['configurationId'])
+    console.log("occurrenceBody491", this.actions[0]['configurationId'])
     this.instructionTime = this.action.instructionTime != null ? this.action.instructionTime : '0';
     this.instructionTime = this.instructionTime != '0' ? this.utils.convertDateFormatServer(this.instructionTime) : this.instructionTime;
     this.occurrenceTime = this.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(this.occurrenceTime);
@@ -502,8 +513,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
           this.changeOccurrenceTime.emit({ action: this.action });
+          console.log("occurrenceBody513", this.action['configurationId'])
         } else {
           this.changeOccurrenceTime.emit({ action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false });
+          console.log("occurrenceBody516", this.action['configurationId'])
         }
       } else {
 
@@ -575,11 +588,13 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     let actionSelectect = !this.utilities.isNullOrUndefined(this.action.transitions) ? this.action.transitions.find(item => item.id == this.action.actionTypeId) : undefined;
     this.selectedAction = !this.utilities.isNullOrUndefined(actionSelectect) ? actionSelectect.value : 'Seleccione acción';
     this.defaultValueAction = this.selectedAction == 'Seleccione acción' ? '' : actionSelectect.id;
+    console.log("actionsBody591", this.actions[0]['configurationId']);
     if (changes['actions'] != undefined) {
       if (changes['actions'].currentValue && (this.activateComboAction || this.activateComboElement)) {
         this.searchActionTypeId();
       }
     }
+    console.log("actionsIndex597", this.actions[0]['configurationId']);
   }
 
   setAgent() {

@@ -354,12 +354,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   validationTransitionAllActions() {   
     if (this.actions.length > 0) {
+      console.log("actionsIndex357", this.actions[0]['configurationId']);
       this.cloneListTypeAgents = this.setAgentCss();
       this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
       this.actions.forEach((action, i) => {
         this.validateTransitions(action, action.index, i);
         action["agentClass"] = this.getCssAgent(action.elementId);    
       });
+      console.log("actionsIndex364", this.actions[0]['configurationId']);
     }
   }
   //Valida roles, permisos y obtiene los permisos logeados
@@ -408,10 +410,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
      
       this.actions = actions;
       this.actions = this.disabledDragActions ? this.actions.map(item => { item.disabledAction = true; return item }) : this.actions;
+      console.log("actionsIndex410", this.actions[0]['configurationId']);
     }
     setTimeout(() => {
       let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
+      console.log("actionsIndex415", this.actions[0]['configurationId']);
       this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
+      console.log("actionsIndex416", this.actions[0]['configurationId']);
       this.initialActions = JSON.parse(JSON.stringify(this.actions));
       this.originalActions.emit(this.initialActions);
     }, 100);
@@ -436,12 +441,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   searchLockedActions(data: any) {
     if (data.length == 0) { return; }
     let found;
+    console.log("actionsIndex444", this.actions[0]['configurationId']);
     this.actions.forEach(action => {
       found = data.findIndex(item => item == action.id)
       if (found != -1) {
         action = this.unlockedActions(action)
       }
     })
+    console.log("actionsIndex951", this.actions[0]['configurationId']);
   }
 
   unlockedActions(action) {
@@ -483,10 +490,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
     this.createUtils.changeScheduleStartDateOtherActions(this.actions, event)
       .then((otherActions: any) => {
+        console.log("actionsIndex491", this.actions[0]['configurationId']);
         this.actions = otherActions;
+        console.log("actionsIndex493", this.actions[0]['configurationId']);
         this.valueChangeScheduledStartDate(this.actions)
           .then((actions: Array<ActionsModel>) => {
+            console.log("actionsIndex496", this.actions[0]['configurationId']);
             this.actions = actions;
+            console.log("actionsIndex498", this.actions[0]['configurationId']);
             if (this.actions[event.index - 1] !== undefined) {
               const changedAction = this.actions.find(item => item.id == event.id);
               const changedUpperAction = [...this.actions].reverse().find(item => item.index < event.index && item.index !== -1);
@@ -498,6 +509,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             }
             this.actionsServiceEvent.aditionalFields(index);
             this.actions = [...this.actions];
+            console.log("actionsIndex510", this.actions[0]['configurationId']);
           })
       })
   }
@@ -523,7 +535,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   valueChangeScheduledStartDate(actions: Array<ActionsModel>) {
     return new Promise((resolve) => {
       this.removeErrors();
+      console.log("actionsIndex536", this.actions[0]['configurationId']);
       this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
+      console.log("actionsIndex538", this.actions[0]['configurationId']);
       this.actionsServiceEvent.onchangeValidateTransitions.subscribe({
         next: (data: any) => {
           let errorAction = this.actions.find(item => item.error);
@@ -564,6 +578,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (this.actions.length == 1) {
       return
     }
+    console.log("actionsIndex581", this.actions[0]['configurationId']);
     this.actions.forEach((action, i) => {
       if (i > 0) {
         let actionsReverse = this.actions.map(actionItem => actionItem).reverse();
@@ -573,10 +588,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         }
       }
     });
+    console.log("actionsIndex591", this.actions[0]['configurationId']);
   }
 
   editModeListenerAction(actions: any) {
     this.actionsServiceEvent.changeTime(true);
+    console.log("actionsIndex592", this.actions[0]['configurationId']);
     actions.forEach(action => {
       action["agentClass"] = this.getCssAgent(action.elementId);  
       let selectedAction = this.actions[action.order].selected;
@@ -607,6 +624,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     })
     const orderActionLocked = this.editUtils.findLockedActionOrder(this.actions);
     this.actions = this.editUtils.lockActionTimes(this.actions, orderActionLocked);
+    console.log("actionsIndex623", this.actions[0]['configurationId']);
     this.changeTimesActions.emit(this.actions);
   }
 
@@ -647,6 +665,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getIndexManyActions(indexInit) {
+    console.log("actionsIndex668", this.actions[0]['configurationId']);
     let actionsIndex = [];
     actionsIndex.push(indexInit);
     this.actions.forEach((action, i) => {
@@ -655,6 +674,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }
     });
     actionsIndex.sort(function (a, b) { return a - b; });
+    console.log("actionsIndex677", this.actions[0]['configurationId']);
     return actionsIndex
   }
 
@@ -801,9 +821,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   setPriorAuthorization(index: any) {
+    console.log("actionsIndex824", this.actions[0]['configurationId']);
     this.actions.forEach(item => {
       $(`#withPriorAuthorization${item.index}`).prop('checked', item.withPriorAuthorization);
     })
+    console.log("actionsIndex828", this.actions[0]['configurationId']);
   }
 
   disabledEnabledButtonSave() {
@@ -814,12 +836,14 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   valueChangeTransition(event: any, index: any) {
     this.removeErrors();
+    console.log("actionsIndex831", this.actions[0]['configurationId']);
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.actions[index] = event;
     this.actions.forEach((action, i) => { this.validateTransitions(action, action.index, i); });
     if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
+    console.log("actionsIndex838", this.actions[0]['configurationId']);
   }
 
   valueChangeElement(event: any, index: any) {
@@ -827,7 +851,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       .then((transitions) => {
         this.actions[index].transitions = transitions;
         this.removeErrors();
+        console.log("actionsIndex846", this.actions[0]['configurationId']);
         this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
+        console.log("actionsIndex848", this.actions[0]['configurationId']);
         this.actions[index].elementId = event.elementId;
         this.actions[index].plantCEN = this.getPlantCEN(event.elementId);
         this.actions.forEach((action, i) => {
@@ -875,6 +901,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     this.changePositionActionsSelected(event.start, event.end);
     this.removeErrors();
     this.changeTimeAssociatedPosition();
+    console.log("actionsIndex896", this.actions[0]['configurationId']);
     this.actions = this.typePanel == "typicalsFlows" ? this.createTypicalFlowsUtil.changeOrderIndexAction(this.actions) : this.createUtils.changeOrderIndexAction(this.actions);
     this.actions = this.createUtils.removeAllErrorsTransitions(this.actions);
     this.actions.forEach((action, i) => {
@@ -891,6 +918,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (this.utilities.isNullOrUndefined(this.updateAdditionalFields)) {
       this.setElementCausingByAction();
     }
+    console.log("actionsIndex913", this.actions[0]['configurationId']);
   }
 
   changePositionActionsSelected(startIndex, endIndex) {
@@ -908,6 +936,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   setElementCausingByAction() {
     this.updateAdditionalFields = this.actionsServiceEvent.onChangeAditionalFields.subscribe({
       next: (position: any) => {
+        console.log("actionsIndex931", this.actions[0]['configurationId']);
         if (this.utilities.isNullOrUndefined(position)) {
           this.actions = this.additionalFiledsUtils.equipoCausante(this.actions, this.elements);
         }
@@ -920,6 +949,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             content.$body.$additionalFieldsEdit.updateCneZoneField();
           }
         });
+        console.log("actionsIndex944", this.actions[0]['configurationId']);
       }
     });
   }
@@ -965,18 +995,24 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
     if (changes['actions'] != undefined) {
       if (changes['actions'].currentValue) {
+        console.log("actionsIndex998", this.actions);
+        console.log("actionsIndex999", this.actions[0]['configurationId']);
+        console.log("actionsIndex1000", changes);
         this.actions = this.actions.map(actionItem => { actionItem.disabledAction = this.disabledDragActions; return actionItem });
+        console.log("actionsIndex1002", this.actions);
       }
     }
   }
 
   setAllPriorAuthorizationActions(value: any) {
+    console.log("actionsIndex1007", this.actions[0]['configurationId']);
     this.actions.forEach(item => {
       if (!this.utilities.isNullOrUndefined(value)) {
         item.withPriorAuthorization = value.currentValue;
         $(`#withPriorAuthorization${item.order}`).prop('checked', item.withPriorAuthorization);
       }
     });
+    console.log("actionsIndex1014", this.actions[0]['configurationId']);
   }
 
   deleteAction(event) {
@@ -1028,9 +1064,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   clearEquipoCausante(actionsDelete) {
+    console.log("actionsIndex1055", this.actions[0]['configurationId']);
     actionsDelete.forEach(actionDelete => {
       this.actions = this.additionalFiledsUtils.clearEquipoCausante(actionDelete, this.actions, true);
     });
+    console.log("actionsIndex1059", this.actions[0]['configurationId']);
   }
 
   hiddenFilter() {
@@ -1296,9 +1334,11 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   colorButtonAssociatedTime() {
+    console.log("actionsIndex1336", this.actions[0]['configurationId']);
     this.actions.forEach(item => {
       this.colorButtonAssociatedTimeAction(item);
     });
+    console.log("actionsIndex1340", this.actions[0]['configurationId']);
   }
 
   actionLockedModal(event: any) {
@@ -1318,6 +1358,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeOccurrenceTime(event) {
+    console.log("occurrenceTime1361", event.action);
+    console.log("occurrenceTime1361", event.action.configurationId);
     if (this.checkValidationTime) {
       this.actionsCountRecursive = 0;
       this.actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
@@ -1421,6 +1463,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   unlockedAction(action) {
+    console.log("actionsIndex1450", this.actions[0]['configurationId']);
     let idFinishedAction = action.id;
     let found = this.actions.findIndex(item => item.lockedByActionId == idFinishedAction);
     if (found == -1) { return; }
@@ -1430,6 +1473,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (validationTypeActionCeC || validationTypeActionCoMs) {
       this.actions = this.setActionLockedParameter(this.actions, found)
     }
+    console.log("actionsIndex1460", this.actions[0]['configurationId']);
   }
 
   setActionLockedParameter(actions, position) {
@@ -1439,7 +1483,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   blockTimesOrder() {
+    console.log("actionsIndex1470", this.actions[0]['configurationId']);
     this.actions = this.typePanel == "typicalsFlows" ? this.editUtils.blockTimesOrderTypicalFlows(this.actions) : this.editUtils.blockTimesOrder(this.actions);
+    console.log("actionsIndex1472", this.actions[0]['configurationId']);
   }
 
   editAction(index: any) {
@@ -1532,6 +1578,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   disableSortable() {
+    console.log("actionsIndex1565", this.actions[0]['configurationId']);
     var actions = [...this.actions];
     if (this.templateStatusTypeId === environment.approved || this.templateStatusTypeId === environment.inaction || this.templateStatusTypeId === environment.requested) {
       this.blockComponent = true;
@@ -1546,6 +1593,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       this.blockComponent = false;
     }
     this.actions = [...actions];
+    console.log("actionsIndex1580", this.actions[0]['configurationId']);
   }
 
   hideElements() {
@@ -1867,6 +1915,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getLastActionsByElements(valueChangeOfParam) {
+    console.log("actionsIndex1915", this.actions[0]['configurationId']);
     if (this.typePanel != "typicalsFlows") {
       let elementsForDateConsult = [];
       if ((!this.utilities.isNullOrUndefined(this.actions) && this.actions.length > 0) && (!this.utilities.isNullOrUndefined(this.elements) && this.elements.length > 0)) {
@@ -1901,6 +1950,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.getLastActionsByElementsDb(elementsForDateConsult, valueChangeOfParam);
       }
     }
+    console.log("actionsIndex1950", this.actions[0]['configurationId']);
   }
 
   getLastActionsByElementsDb(dataConsult, valueChangeOfParam) {
@@ -2023,11 +2073,13 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     if (!this.utilities.isNullOrUndefined(this.actions)) {
       this.actions = [...actions.map(item => { item.disabledAction = this.disabledDragActions; return item })];
     }
+    console.log("actionsIndex2058", this.actions[0]['configurationId']);
     return this.actions;
   }
 
   /* istanbul ignore next */
   selectOrDeselectAllActions(event) {
+    console.log("actionsIndex2079", this.actions[0]['configurationId']);
     event.preventDefault();
     if (!this.utilities.isNullOrUndefined(this.actions)) {
       this.checkedAllActions = !this.checkedAllActions;
@@ -2035,6 +2087,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         this.getContentIndex(action.index, this.checkedAllActions)
       });
     }
+    console.log("actionsIndex2087", this.actions[0]['configurationId']);
   }
 
   selectedOnActionEvent(action) {

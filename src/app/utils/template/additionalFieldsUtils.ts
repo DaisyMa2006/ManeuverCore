@@ -233,21 +233,26 @@ export default class additionalFieldsUtils {
     return list;
   }
 
-  changeListThermalConfigValue(list: any, dataThermal: any, dataConfig: any) {
+  changeListThermalConfigValue(list: any, dataThermal: any, dataConfig: any, configurationId: any) {
     if (list.length > 0) {      
-      list = [...this.setListThermalConfigFields(list,environment.type_values.configuration.toLowerCase(), dataConfig)];
+      list = [...this.setListThermalConfigFields(list,environment.type_values.configuration.toLowerCase(), dataConfig, configurationId)];
       if(dataThermal != null && dataThermal != undefined)
-        list = [...this.setListThermalConfigFields(list,environment.type_values.thermalState.toLowerCase(), dataThermal)];
+        list = [...this.setListThermalConfigFields(list,environment.type_values.thermalState.toLowerCase(), dataThermal, configurationId)];
     }
     return list;
   }
 
-  setListThermalConfigFields(list: any, field: string, data: any): any {
+  setListThermalConfigFields(list: any, field: string, data: any, configurationId: any): any {
     let positionField = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == field);
     if (positionField == -1) {
       return list;
     }else{
-      field == environment.type_values.configuration.toLowerCase() ? list[positionField][0][0] = data : list[positionField][0][1] = data;
+      if(field == environment.type_values.configuration.toLowerCase()) {
+        list[positionField][0][0] = data;
+        list[positionField][0][1] = configurationId;
+      }else {
+        list[positionField][0][1] = data;
+      }
     }
     return list;
   }
