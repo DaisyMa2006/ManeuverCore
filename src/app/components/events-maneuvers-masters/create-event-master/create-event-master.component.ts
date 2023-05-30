@@ -53,6 +53,7 @@ export class CreateEventMasterComponent implements OnInit {
   @ViewChild('startDateCreateZone', { static: false }) public startDateCreateZone: DatetimeComponent;
   @ViewChild('endDateCreateZone', { static: false }) public endDateCreateZone: DatetimeComponent;
   @ViewChild('grid', { static: false }) public grid: GridComponent;
+  @ViewChild('gridEns', { static: false }) public gridEns: GridComponent;
   @ViewChild('modalENS', { static: false }) public modalCreateOrEditEnsRegistry: CreateEventMasterEnsRegistryModalComponent;
   @ViewChild('modalUnavailability', { static: false }) public unavailabilityAssociatedComponent: UnavailabilityAssociatedComponent;
   
@@ -160,15 +161,15 @@ export class CreateEventMasterComponent implements OnInit {
   /* istanbul ignore next */
   dataBound() {
     if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
-      this.grid.toolbarModule.enableItems(['btnNewActions'], false); 
+      this.grid.toolbarModule.enableItems(['btnNewActions'], false);
     }else {
       this.grid.toolbarModule.enableItems(['btnNewActions'], true);
     }
   }
 
   ensDataBound() {
-    const showBtnNewEns = !this.validated.EVM_CREAR_EVENTO_MAESTRO ? false : true;
-    setTimeout(() => { this.grid.toolbarModule.enableItems(['btnNewENS'], showBtnNewEns); }, 40);
+    const showBtnNewEns = this.validated.EVM_CREAR_EVENTO_MAESTRO ? true : false;
+    this.gridEns.toolbarModule.enableItems(['btnNewENS'], showBtnNewEns);
   }
 
   onChangeStartDate(event) {
