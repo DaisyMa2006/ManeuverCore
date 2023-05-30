@@ -322,10 +322,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
           let valueList = this.action['espName'];
           this.listFields.push([[this.suplementarySchemes, valueList], itemList.label]);
         })
-
-      console.log("actionsAdditional326", this.action);
-      console.log("actionsAdditional327", this.action['configurationId']);
-      promises = promises.concat(this.loadThemralAndConfiguration(true, this.action['configurationId']));
+      if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
+        promises = promises.concat(this.loadThemralAndConfiguration(true, this.action['configurationId']));
       promises = promises.concat(this.iterationListForSetListField(action));
       Promise.all(promises).then(() => {
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
@@ -656,14 +654,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
   loadThemralAndConfiguration(optionThermal, configurationId){
     return new Promise((resolve) => {
       this.loadingScreenService.startLoading();
-      console.log("actionsAdditional658", this.action);
-      console.log("actionsAdditional659", configurationId);
       this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(data => {
         let listConfig: any = [];
         data.configurationUnit.forEach(config => {
           listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
         });
-        console.log("actionsAdditional663", configurationId);
         if(optionThermal)
           this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig, configurationId);
         else{
@@ -671,7 +666,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
             this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,resp,listConfig, configurationId);
           });
         }
-        console.log(this.listFields);
         this.loadingScreenService.stopLoading();
         resolve(true);
       })
@@ -955,7 +949,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
     if (label == environment.thermalState) 
       this.action.thermalStateId = event.itemData.id;
     if (label == environment.type_values.configuration){
-      console.log("actionAdditional958", this.action.configurationId);
       this.action.configurationId = event.itemData.value;
       this.action.configurationDesc = event.itemData.description;
     } 

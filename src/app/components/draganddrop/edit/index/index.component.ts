@@ -1509,7 +1509,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       (actionTemp.actionTypeId!=this.verification_action);
 
       this.actions[index]["withOccurrencesTime"] =(!actionTemp.deleted);
-
+    this.actions[index] = this.setConfigurationId(this.actions[index]);
     this.$timeActionModal.showModal(this.actions[index], selectedActions);
   }
 
@@ -1523,8 +1523,16 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     }
   }
 
+  setConfigurationId(action){
+      if(this.utilities.isNullOrUndefined(action.configurationId) && (!this.utilities.isNullOrUndefined(action.configurationDesc) && action.configurationDesc != '')){
+        action.configurationId = this.$content.find(content => content.action.id == action.id).$body.actionConfigurationId;
+      }
+    return action;
+  }
+
   updateFieldsService(action, changeTimeModal) {
     this.loadingScreenService.startLoading();
+    action = this.setConfigurationId(action);
     this.actionService.updateFields(action, action.id, this.validated.USUARIO_CND)
       .then(() => {
         this.loadingScreenService.stopLoading();

@@ -953,6 +953,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.createUtils.checkCompletedField(this.actions)
             .then(() => {
               this.flow.actions = this.createNewActions(this.flow.actions);
+              this.flow.actions = this.setConfigurationId(this.flow.actions);
               if (!this.utilities.isNullOrUndefined(this.elementsForPersistInDB) && this.elementsForPersistInDB.length > 0) {
                 this.clearElementsForPersistInDB();
                 let elementsMap = this.elementsForPersistInDB.map((elementId) => {
@@ -989,6 +990,15 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       .catch((error) => {
         this.loadingScreenService.stopLoading();
       });
+  }
+
+  setConfigurationId(actions){
+    actions.forEach((action,index) =>{
+      if(this.utilities.isNullOrUndefined(action.configurationId) && (!this.utilities.isNullOrUndefined(action.configurationDesc) && action.configurationDesc != '')){
+        action.configurationId = this.$draggableEdit.$content.find(content => content.action.id == action.id).$body.actionConfigurationId;
+      }
+    })
+    return actions;
   }
 
   setStatusActionInflow() {

@@ -111,7 +111,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   stylefile = false;
   stylefileValidated = false;
   defaultValueAction: string = '';
-
+  actionConfigurationId: any;
   constructor(
     private flowService: FlowService,
     private auth: AuthenticationService,
@@ -125,7 +125,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
 
   ngOnInit() {
     console.log("actionBody127", this.action);
-    console.log("actionBody128", this.action['configurationId']);
+    this.actionConfigurationId = this.action['configurationId'];
     this.confirmationColor = environment.colors.confirmationColor;
     this.instructionColor = environment.colors.instructionColor;
     if (this.utilities.isNullOrUndefined(this.action.verificationNote)) { this.action.verificationNote = ''; }
