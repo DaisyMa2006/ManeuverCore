@@ -167,11 +167,8 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   ensDataBound() {
-    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
-      this.grid.toolbarModule.enableItems(['btnNewENS'], false); 
-    }else {
-      this.grid.toolbarModule.enableItems(['btnNewENS'], true);
-    }
+    const showBtnNewEns = !this.validated.EVM_CREAR_EVENTO_MAESTRO ? false : true;
+    setTimeout(() => { this.grid.toolbarModule.enableItems(['btnNewENS'], showBtnNewEns); }, 40);
   }
 
   onChangeStartDate(event) {
