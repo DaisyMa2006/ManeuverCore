@@ -16,6 +16,7 @@ import {SioAlertService} from '@shared/services/sio-alerts.service';
 import * as moment from 'moment/moment';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
+import {DateComponent} from '@components/date/date.component';
 
 @Component({
   selector: 'app-modal-seguimiento-cno',
@@ -35,7 +36,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public deleteItemsData = [];
   showMessageErrorEvent = false;
   showMessageErrorElement = false;
-  datePublic = new Date();
+  datePublic = null;
   elementsServiceSuscribe: Subscription;
   public filterSettings: any;
   public filter: any;
@@ -51,12 +52,12 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public sioAlert: any;
   allElements: Array<any> = [];
   utilities = new convertString();
-
+  @ViewChild('datePubliccmp') public initialDate: DateComponent;
   @ViewChild('modalDialog') public $modalDialog: DialogComponent;
   @ViewChild('modalEventsMaster') public modalEventsmaster: ModalEventsMastersComponent;
   @ViewChild('modalElementsMaster') public modalElementMaster: ModalElementsMasterComponent;
 
-  @Output() deleteItem = new EventEmitter<any>();
+  @Output() updateGridAction = new EventEmitter<any>();
 
   detail = {
     actionObjectId: '',
@@ -130,10 +131,11 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   saveEventMaster(): void {
     if (this.dataEventsMaster.length === 0) {
       this.showMessageErrorEvent = true;
-      return;
     }
     if (this.dataElementMaster.length === 0) {
       this.showMessageErrorElement = true;
+    }
+    if (this.showMessageErrorEvent || this.showMessageErrorElement) {
       return;
     }
     const dataEvent = this.dataEventsMaster;
@@ -151,10 +153,12 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     callApiService.pipe(finalize(() => {
       this.loadingService.stopLoading();
     })).subscribe(response => {
+      this.showModalSucces();
+
       if (this.deleteItemsData.length > 0) {
         this.deleteItemsService();
       }
-      this.showModalSucces();
+      this.updateGridAction.emit();
 
     });
   }
@@ -167,6 +171,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     });
     this.followUpService.deleteFolloUpCno(idsDelete).subscribe(res => {
       this.showModalSucces();
+      this.updateGridAction.emit();
       this.deleteItemsData = [];
       this.updateElementData = [];
     });
@@ -180,8 +185,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         this.loadingService.stopLoading();
       })
     ).subscribe(result => {
-      const [{consecutiveEvent, datePublish}] = result;
-      this.datePublic = moment(datePublish).toDate();
+      const [{consecutiveEvent}] = result;
       this.modalEventsmaster.getEventByConsecutive(consecutiveEvent);
       result.forEach(a => {
         this.setElementsInGrid(result, 'elements', true);
@@ -192,21 +196,27 @@ export class ModalSeguimientoCnoComponent implements OnInit {
 
   showModal(eventSelected = null) {
     this.isCreated = true;
+    this.datePublic = new Date();
     if (eventSelected?.parentId) {
       this.idParentSelected = eventSelected?.parentId;
       this.isCreated = false;
       this.loadItems();
+      this.datePublic = moment(eventSelected.datePublish).toDate();
     }
     this.$modalDialog.show();
   }
 
   showModalSucces() {
     this.$modalDialog.hide();
+    let messageText = 'El evento maestro ha sido creado exitosamente para seguimiento.';
+    if (!this.isCreated) {
+      messageText = 'El evento maestro en seguimiento se ha editado de forma exitosa.';
+    }
     const successMessage = new SioAlertModel(
       {
         type: 'success',
         title: '',
-        text: `El evento se ha ${this.isCreated ? 'creado' : 'editado'} de forma exitosa.`,
+        text: messageText,
         showConfirmButton: false
       }
     );
@@ -259,7 +269,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     this.dataEventsMaster = [];
     this.dataElementMaster = [];
     this.showMessageErrorElement = false;
-    this.showMessageErrorElement = false;
+    this.showMessageErrorEvent = false;
   }
 
   deleteitemElement(typeElement, selectItem) {

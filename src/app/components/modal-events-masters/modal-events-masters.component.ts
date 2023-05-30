@@ -12,9 +12,7 @@ export class ModalEventsMastersComponent implements OnInit {
   public animationSettingsEventsMaster = {effect: 'None'};
   public consecutive = '';
   dataEventList;
-  public datePublic = new Date();
   eventsSelected = [];
-  public isModalEventsMaster = true;
   public position: object = {X: 'center', Y: 'top'};
   public titleModal = 'Agregar evento maestro';
   public widthModalEventsMaster = '35%';
@@ -52,6 +50,7 @@ export class ModalEventsMastersComponent implements OnInit {
 
   clearSearch(): void {
     this.consecutive = '';
+    this.eventsSelected = [];
   }
   onDialogClose() {
     this.consecutive = '';

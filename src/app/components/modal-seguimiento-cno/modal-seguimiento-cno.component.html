@@ -10,7 +10,8 @@
       <div class="row m-0">
         <div class="col-md-5">
           <label class="title">Fecha publicación Informe<span class="sio-required">*</span></label>
-          <date [date]="datePublic" [format]="'dd/MM/yyyy'" (valueChange)="onChangeDate($event)"></date>
+
+          <datetime #datePubliccmp [date]="datePublic" [format]="'dd/MM/yyyy'"  (valueChange)="onChangeDate($event)"></datetime>
 
         </div>
         <div class="row m-0  my-3">
@@ -78,7 +79,7 @@
   <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
     <button id="botonGuardar" type="button" class="btn sio-btn-primary"
-            (click)="saveEventMaster()">{{ isCreated ? 'Guardar' : 'Actualizar' }}</button>
+            (click)="saveEventMaster()">Guardar</button>
   </ng-template>
 </ejs-dialog>
 <app-modal-events-masters #modalEventsMaster
