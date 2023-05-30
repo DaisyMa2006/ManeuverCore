@@ -6,12 +6,13 @@ import {ItemModel} from '@syncfusion/ej2-angular-navigations';
 import {ModalSeguimientoCnoComponent} from '@components/modal-seguimiento-cno/modal-seguimiento-cno.component';
 import {FollowUpService} from '@services/sio/follow-up.service';
 import {LoadingScreenService} from '@services/sio/loading-screen.service';
-import {finalize} from 'rxjs/operators';
+import {concatMap, delay, finalize} from 'rxjs/operators';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import * as XLSX from 'xlsx';
 import convertString from '@utils/utilities';
+import {of} from 'rxjs';
 
 @Component({
   selector: 'app-seguimiento-cno',
@@ -23,6 +24,7 @@ export class SeguimientoCnoComponent implements OnInit {
   dataSourceSeguimiento = [];
   public formatoptions;
   public formatDatePublish;
+  searchBool = false;
   filter: any;
   filterSettings: any;
   @ViewChild('gridSecuencial') public gridSecuencial: GridComponent;
@@ -117,6 +119,7 @@ export class SeguimientoCnoComponent implements OnInit {
       },
       {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
     ];
+
   }
 
   handleDeleteElement(event, typeElement = 'elements') {
@@ -139,7 +142,7 @@ export class SeguimientoCnoComponent implements OnInit {
             const alertModelDelete = new SioAlertModel(
               {
                 type: 'success',
-                text: `El evento ha sido eliminado.`,
+                text: `El nuevo activo en seguimiento se ha borrado de forma exitosa.`,
                 showConfirmButton: false
               });
             this.sioAlertService.alert(alertModelDelete).then(() => {
@@ -155,20 +158,24 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   onSearchCno(): void {
+    this.searchBool = true;
     const paramsSend = {
       StartDateEvent: moment(this.initialDate.date).format('YYYY-MM-DD HH:mm'),
       EndDateEvent: moment(this.endDate.date).format('YYYY-MM-DD HH:mm')
     };
     this.loadingScreenService.startLoading();
     this.followUpService.getFollowUpCno(paramsSend).pipe(
-      finalize(() => this.loadingScreenService.stopLoading())
+      finalize(() => {
+        this.gridSecuencial.clearSelection();
+        this.loadingScreenService.stopLoading();
+      })
     ).subscribe(resp => {
       this.dataSourceSeguimiento = resp;
     });
   }
 
   rowSelected(event: RowSelectEventArgs): void {
-    this.selectedEvents = JSON.parse(JSON.stringify(this.gridSecuencial.getSelectedRecords()));
+    this.selectedEvents = this.gridSecuencial.getSelectedRecords();
     this.hideOptionsInGrid();
   }
 
@@ -268,16 +275,16 @@ export class SeguimientoCnoComponent implements OnInit {
             moment(event.startDateEvent).format('DD/MM/YYYY HH:mm')),
           'Fecha fin/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha fin/hora',
             moment(event.endDateEvent).format('DD/MM/YYYY HH:mm')),
-          Agente: this.setColumnWidthForHeaders(colWidth, 'Agente', event.elementName),
+          Agente: this.setColumnWidthForHeaders(colWidth, 'Agente', event.companyEvent),
           Descripción: this.setColumnWidthForHeaders(colWidth, 'Descripción', event.descriptionEvent),
-          'Nuevo activo identificado': this.setColumnWidthForHeaders(colWidth, 'Nuevo activo identificado', event.elementCompanyName),
+          'Nuevo activo identificado': this.setColumnWidthForHeaders(colWidth, 'Nuevo activo identificado', event.elementName),
           'Agente operador nuevos activos identificados': this.setColumnWidthForHeaders(colWidth,
             'Agente operador nuevos activos identificados', event.elementCompanyShortName),
           'Representante comercial ante el LAC nuevos activos identificados': this.setColumnWidthForHeaders(colWidth,
             'Representante comercial ante el LAC nuevos activos identificados', ''),
           'Observación CND': this.setColumnWidthForHeaders(colWidth, 'Observación CND', event.observationCno),
           'Fecha publicación informe': this.setColumnWidthForHeaders(colWidth, 'Fecha publicación informe',
-            moment(event.datePublish).format('DD/MM/YYYY HH:mm')),
+            moment(event.datePublish).format('DD/MM/YYYY')),
           Estado: this.setColumnWidthForHeaders(colWidth, 'Estado', event.stateTypeId)
         });
       });

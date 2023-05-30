@@ -173,6 +173,8 @@ describe('SeguimientoCnoComponent', () => {
   it('should set toolbar options to add, edit, delete and export excel when 1 event is selected', () => {
     // arrange
     component.selectedEvents = [1];
+    const response : any = true;
+    spyOn(followUpService, 'deleteFolloUpCno').and.returnValue(of(response));
     // act
     component.hideOptionsInGrid();
     // assert

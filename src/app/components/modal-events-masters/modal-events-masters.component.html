@@ -56,7 +56,7 @@
     </ng-template>
     <ng-template #footerTemplate>
       <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
-      <button id="botonGuardar" type="button" class="btn sio-btn-primary" (click)="addingEvent()">Insertar</button>
+      <button id="botonGuardar" type="button" class="btn sio-btn-primary" [disabled]="eventsSelected.length === 0" (click)="addingEvent()">Insertar</button>
     </ng-template>
   </ejs-dialog>
 </div>
