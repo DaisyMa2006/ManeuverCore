@@ -6,13 +6,12 @@ import {ItemModel} from '@syncfusion/ej2-angular-navigations';
 import {ModalSeguimientoCnoComponent} from '@components/modal-seguimiento-cno/modal-seguimiento-cno.component';
 import {FollowUpService} from '@services/sio/follow-up.service';
 import {LoadingScreenService} from '@services/sio/loading-screen.service';
-import {concatMap, delay, finalize} from 'rxjs/operators';
+import {finalize} from 'rxjs/operators';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import * as XLSX from 'xlsx';
 import convertString from '@utils/utilities';
-import {of} from 'rxjs';
 
 @Component({
   selector: 'app-seguimiento-cno',
