@@ -72,7 +72,7 @@
         <e-column field='endDateEvent' headerText='Fecha Fin / hora' width='60' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='elementCompanyShortName' headerText='Agente' width='60' [filter]='filter' textAlign="left">
+        <e-column field='companyEvent' headerText='Agente' width='60' [filter]='filter' textAlign="left">
         </e-column>
         <e-column field='descriptionEvent' headerText='Descripción' [filter]='filter' width='160'>
         </e-column>
@@ -93,4 +93,4 @@
     </ejs-grid>
   </div>
 </div>
-<app-modal-seguimiento-cno #ModalSeguimientoCno (deleteItem)="handleDeleteElement($event)"></app-modal-seguimiento-cno>
+<app-modal-seguimiento-cno #ModalSeguimientoCno (updateGridAction)="onSearchCno()"></app-modal-seguimiento-cno>
