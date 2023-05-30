@@ -145,7 +145,6 @@ export class SeguimientoCnoComponent implements OnInit {
                 showConfirmButton: false
               });
             this.sioAlertService.alert(alertModelDelete).then(() => {
-              this.$modalSeguimientoCno.loadItems();
               this.selectedEvents = [];
               this.hideOptionsInGrid();
             });

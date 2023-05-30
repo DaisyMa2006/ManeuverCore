@@ -56,7 +56,6 @@ export class ModalEventsMastersComponent implements OnInit {
     this.consecutive = '';
     this.eventsSelected = [];
     this.dataEventList = [];
-    // Add your triggers here
   }
   searchConsecutive(): void {
     this.eventService.getEventByConsecutive(this.consecutive).subscribe(response => {
