@@ -454,7 +454,9 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   setAffectationToShowIntoGrid() {
     this.dataGrid = [];
     this.GroupConsignmentList.forEach((item) => {
+      let elementParent = item['elementId'];
       item['affectations'].forEach((affectation) => {
+        affectation.isParentElement = elementParent == affectation.elementId ? true : false;
         this.dataGrid.push(affectation);
       });
     });
