@@ -282,7 +282,7 @@ export class SeguimientoCnoComponent implements OnInit {
           'Observación CND': this.setColumnWidthForHeaders(colWidth, 'Observación CND', event.observationCno),
           'Fecha publicación informe': this.setColumnWidthForHeaders(colWidth, 'Fecha publicación informe',
             moment(event.datePublish).format('DD/MM/YYYY')),
-          Estado: this.setColumnWidthForHeaders(colWidth, 'Estado', event.stateTypeId)
+          Estado: this.setColumnWidthForHeaders(colWidth, 'Estado', '')
         });
       });
       Object.keys(colWidth).forEach(key => {

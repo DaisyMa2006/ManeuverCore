@@ -182,11 +182,27 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     if (eventSelected?.parentId) {
       this.idParentSelected = eventSelected?.parentId;
       this.isCreated = false;
+      this.loadItems();
       this.datePublic = moment(eventSelected.datePublish).toDate();
     }
     this.$modalDialog.show();
   }
+  loadItems() {
+    this.loadingService.startLoading();
+    this.dataElementMaster = [];
+    this.followUpService.getEventByParentId(this.idParentSelected).pipe(
+      finalize(() => {
+        this.loadingService.stopLoading();
+      })
+    ).subscribe(result => {
+      const [{consecutiveEvent}] = result;
+      this.modalEventsmaster.getEventByConsecutive(consecutiveEvent);
+      result.forEach(a => {
+        this.setElementsInGrid(result, 'elements', true);
+      });
 
+    });
+  }
   showModalSucces() {
     this.$modalDialog.hide();
     let messageText = 'El evento maestro ha sido creado exitosamente para seguimiento.';
@@ -207,12 +223,15 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   setElementsInGrid(event: any, typeElement: string, loadItem = false): void {
     const itemAdd = this.updateEventGrid(event, typeElement);
     if (typeElement === 'elements' && itemAdd.length > 0) {
+      this.showMessageErrorElement = false;
       if (!this.isCreated && !loadItem) {
         this.deleteItemsData = this.dataElementMaster;
         this.updateElementData = event;
       }
       this.dataElementMaster = itemAdd;
       return;
+    }else{
+      this.showMessageErrorEvent = false;
     }
     this.dataEventsMaster = event.length > 0 ? [event[event.length - 1]] : null;
 

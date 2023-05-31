@@ -40,7 +40,6 @@ export class ModalEventsMastersComponent implements OnInit {
   getEventByConsecutive(consecutive: string) {
     this.eventService.getEventByConsecutive(consecutive).subscribe(response => {
       this.addingEvents.emit(response);
-      this.dataEventList = response;
     });
   }
 
