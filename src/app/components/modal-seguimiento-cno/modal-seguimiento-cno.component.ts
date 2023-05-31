@@ -182,11 +182,27 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     if (eventSelected?.parentId) {
       this.idParentSelected = eventSelected?.parentId;
       this.isCreated = false;
+      this.loadItems();
       this.datePublic = moment(eventSelected.datePublish).toDate();
     }
     this.$modalDialog.show();
   }
+  loadItems() {
+    this.loadingService.startLoading();
+    this.dataElementMaster = [];
+    this.followUpService.getEventByParentId(this.idParentSelected).pipe(
+      finalize(() => {
+        this.loadingService.stopLoading();
+      })
+    ).subscribe(result => {
+      const [{consecutiveEvent}] = result;
+      this.modalEventsmaster.getEventByConsecutive(consecutiveEvent);
+      result.forEach(a => {
+        this.setElementsInGrid(result, 'elements', true);
+      });
 
+    });
+  }
   showModalSucces() {
     this.$modalDialog.hide();
     let messageText = 'El evento maestro ha sido creado exitosamente para seguimiento.';
