@@ -549,14 +549,14 @@
             *ngIf="(((realStartDateElementIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realStartDateElementIsOk && validated.REGISTRAR_FECHAS_REALES)); else ModalstartDateElement">
             <div class="ponter" (click)="openCalendarStartRealDateElement(data)" data-toggle="modal"
                 data-target="#startRealDateElementModal">
-                <span [ngClass]="(data.scheduledStartDate != data.realStartDate && data.ifparent === true) ? 'font-bold' : ''">
+                <span [ngClass]="(data.scheduledStartDate != data.realStartDateAffectation && data.ifparent === true) ? 'font-bold' : ''">
                     {{data.scheduledStartDate | ddMMyyyy}}
                 </span>
             </div>
         </div>
         <ng-template #ModalstartDateElement>
             <div class="context">
-                <span [ngClass]="(data.scheduledStartDate != data.realStartDate && data.ifparent === true) ? 'font-bold' : ''">
+                <span [ngClass]="(data.scheduledStartDate != data.realStartDateAffectation && data.ifparent === true) ? 'font-bold' : ''">
                     {{data.scheduledStartDate | ddMMyyyy}}
                 </span>
             </div>
@@ -582,14 +582,14 @@
             <div class="ponter" (click)="openCalendarEndRealDateElement(data)" data-toggle="modal"
                 data-target="#endRealDateElementModal">
                 <span
-                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.scheduledEndDate != data.realEndDate && data.ifparent === true}">{{data.scheduledEndDate
+                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.scheduledEndDate != data.realEndDateAffectation && data.ifparent === true}">{{data.scheduledEndDate
                     | ddMMyyyy}}</span>
             </div>
         </div>
         <ng-template #ModalendDateElement>
             <div class="context">
                 <span
-                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.scheduledEndDate != data.realEndDate && data.ifparent === true}">{{data.scheduledEndDate
+                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.scheduledEndDate != data.realEndDateAffectation && data.ifparent === true}">{{data.scheduledEndDate
                     | ddMMyyyy}}</span>
             </div>
         </ng-template>
