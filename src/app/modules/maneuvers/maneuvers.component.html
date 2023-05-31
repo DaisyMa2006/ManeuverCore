@@ -218,7 +218,7 @@
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+data.flag.flagStartColorId"></em>
                                                 <span
-                                                    [ngClass]="(data.scheduledStartDate == data.realStartDate) ? '' : 'font-bold'">
+                                                    [ngClass]="(data.flag.flagStartDateBold === 'true') ? 'font-bold' : ''">
                                                     {{data.scheduledStartDate | ddMMyyyy}}
                                                 </span>
                                             </span>
@@ -230,7 +230,7 @@
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+data.flag.flagStartColorId"></em>
                                                 <span
-                                                    [ngClass]="(data.scheduledStartDate == data.realStartDate) ? '' : 'font-bold'">
+                                                    [ngClass]="(data.flag.flagStartDateBold === 'true') ? 'font-bold' : ''">
                                                     {{data.scheduledStartDate | ddMMyyyy}}
                                                 </span>
                                             </span>
@@ -249,7 +249,7 @@
                                             <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                 [ngClass]="'color-'+data.flag.flagEndColorId"></em>
                                             <span
-                                                [ngClass]="(data.scheduledEndDate == data.realEndDate && data.ifparent === false) ? '' : 'font-bold'">{{data.scheduledEndDate
+                                                [ngClass]="(data.flag.flagEndDateBold === 'true') ? 'font-bold' : ''">{{data.scheduledEndDate
                                                 | ddMMyyyy}}</span>
 
                                         </div>
@@ -259,7 +259,7 @@
                                             <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                 [ngClass]="'color-'+data.flag.flagEndColorId"></em>
                                             <span
-                                                [ngClass]="(data.scheduledEndDate == data.realEndDate && data.ifparent === false) ? '' : 'font-bold'">{{data.scheduledEndDate
+                                                [ngClass]="(data.flag.flagEndDateBold === 'true') ? 'font-bold' : ''">{{data.scheduledEndDate
                                                 | ddMMyyyy}}</span>
                                         </div>
                                     </ng-template>
@@ -549,14 +549,14 @@
             *ngIf="(((realStartDateElementIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realStartDateElementIsOk && validated.REGISTRAR_FECHAS_REALES)); else ModalstartDateElement">
             <div class="ponter" (click)="openCalendarStartRealDateElement(data)" data-toggle="modal"
                 data-target="#startRealDateElementModal">
-                <span [ngClass]="(data.scheduledStartDate != data.realStartDateAffectation && data.ifparent === true) ? 'font-bold' : ''">
+                <span [ngClass]="(data.flag.flagStartDateAffectationBold === 'true' && data.ifparent === true) ? 'font-bold' : ''">
                     {{data.scheduledStartDate | ddMMyyyy}}
                 </span>
             </div>
         </div>
         <ng-template #ModalstartDateElement>
             <div class="context">
-                <span [ngClass]="(data.scheduledStartDate != data.realStartDateAffectation && data.ifparent === true) ? 'font-bold' : ''">
+                <span [ngClass]="(data.flag.flagStartDateAffectationBold === 'true' && data.ifparent === true) ? 'font-bold' : ''">
                     {{data.scheduledStartDate | ddMMyyyy}}
                 </span>
             </div>
@@ -582,14 +582,14 @@
             <div class="ponter" (click)="openCalendarEndRealDateElement(data)" data-toggle="modal"
                 data-target="#endRealDateElementModal">
                 <span
-                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.scheduledEndDate != data.realEndDateAffectation && data.ifparent === true}">{{data.scheduledEndDate
+                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.flag.flagEndDateAffectationBold === 'true' && data.ifparent === true}">{{data.scheduledEndDate
                     | ddMMyyyy}}</span>
             </div>
         </div>
         <ng-template #ModalendDateElement>
             <div class="context">
                 <span
-                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.scheduledEndDate != data.realEndDateAffectation && data.ifparent === true}">{{data.scheduledEndDate
+                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.flag.flagEndDateAffectationBold === 'true' && data.ifparent === true}">{{data.scheduledEndDate
                     | ddMMyyyy}}</span>
             </div>
         </ng-template>
