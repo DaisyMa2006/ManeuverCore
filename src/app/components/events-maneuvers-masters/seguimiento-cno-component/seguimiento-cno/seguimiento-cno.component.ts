@@ -87,8 +87,7 @@ export class SeguimientoCnoComponent implements OnInit {
       return;
     } else if (this.selectedEvents.length > 1) {
       this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
-        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
-        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}],
+        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'}],
         {
           text: 'Exportar Excel',
           tooltipText: 'Exportar Excel',

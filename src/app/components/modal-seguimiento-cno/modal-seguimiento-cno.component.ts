@@ -176,9 +176,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       this.updateElementData = [];
     });
   }
-
-
-
   showModal(eventSelected = null) {
     this.isCreated = true;
     this.datePublic = new Date();
