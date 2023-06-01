@@ -281,7 +281,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     }
     const indexObj = this.dataEventsMaster.findIndex(item => item.elementId === selectItem.elementId);
     if (indexObj !== -1) {
-      this.deleteItemsData = [...this.deleteItemsData, this.dataElementMaster[indexObj]];
       this.dataEventsMaster.splice(indexObj, 1);
       this.dataEventsMaster = [...this.dataEventsMaster];
     }
