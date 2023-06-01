@@ -87,6 +87,10 @@ export default class UtilsSecuences {
           'flagEndColorId': element.flagEndColor,
         }
       });
+
+      item.flag.flagStartDateBold = item.realStartDate != item.scheduledStartDate && item.realStartDate != null ? 'true' : 'false';
+      item.flag.flagEndDateBold = item.realEndDate != item.scheduledEndDate && item.realEndDate != null ? 'true' : 'false';
+
     });
   }
 
@@ -324,6 +328,8 @@ export default class UtilsSecuences {
       dataGrid[index].flag.flagStartColorId = data.flagStartColor;
       dataGrid[index].flag.flagEndColor = data.flagEndColor;
       dataGrid[index].flag.flagEndColorId = data.flagEndColor;
+      dataGrid[index].flag.flagEndDateBold = data.realEndDate != data.scheduledEndDate && data.realEndDate != null ? 'true' : 'false';
+      dataGrid[index].flag.flagStartDateBold = data.realStartDate != data.scheduledStartDate && data.realStartDate != null ? 'true' : 'false';
       dataGrid[index].actualStatusId = data.actualStatusId;
       dataGrid[index].actualStatus.id = data.actualStatus.id;
       dataGrid[index].actualStatus.value = data.actualStatus.value;
@@ -378,6 +384,8 @@ export default class UtilsSecuences {
             dataGrid[index].affectations[item].flag.flagStartColorId = affecttionsData[send].flagStartColor;
             dataGrid[index].affectations[item].flag.flagEndColor = affecttionsData[send].flagEndColor;
             dataGrid[index].affectations[item].flag.flagEndColorId = affecttionsData[send].flagEndColor;
+            dataGrid[index].affectations[item].flag.flagEndDateAffectationBold = affecttionsData[send].scheduledEndDate != affecttionsData[send].realEndDate &&  affecttionsData[send].realEndDate != null ? "true" : "false";
+            dataGrid[index].affectations[item].flag.flagStartDateAffectationBold = affecttionsData[send].scheduledStartDate != affecttionsData[send].realStartDate && affecttionsData[send].realStartDate != null ? "true" : "false";
           }
         }
       }
