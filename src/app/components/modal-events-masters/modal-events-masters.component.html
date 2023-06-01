@@ -1,0 +1,62 @@
+<div class="control-section">
+  <ejs-dialog #modalEventMaster
+              [width]='widthModalEventsMaster'
+              [animationSettings]='animationSettingsEventsMaster'
+              [showCloseIcon]='showCloseIconEventsMaster'
+              (close)='onDialogClose()'
+              [position]='position'
+              [visible]='false'
+              [isModal]='true'
+              allowDragging='true'>
+    <ng-template #header>
+      <div title="" class="e-dlg-header">{{titleModal}}</div>
+    </ng-template>
+    <ng-template #content>
+      <div class="dialogContent modal-docs">
+        <div class="control-section">
+          <div class="row m-2">
+            <div class="col-md-4">
+              <label class="title">Consecutivo</label>
+              <input  class="e-input" type="text" [(ngModel)]="consecutive" />
+            </div>
+
+
+            <div class="col-md-4 col-sm-12">
+              <div class="row">
+                <span class="align-self-end mx-1 f-16">|</span>
+                <div class="align-self-end">
+                  <span class="pointer" (click)="clearSearch()">
+                    <em class="sio-icon ico-li0mpiar text-decoration-none"></em>
+                  </span>
+                </div>
+                <div class="mx-2 mt-3">
+                  <button class="btn sio-btn-primary w-100" (click)="searchConsecutive()">Consultar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row m-2">
+            <div class="col-md-12">
+              <ejs-grid #gridEvents id="girdEventList" [dataSource]='dataEventList' [allowPaging]="true"
+                        [enableHover]="false"  [allowSelection]="true" [allowGrouping]="false"
+                        [allowTextWrap]='true' [selectionSettings]='selectionSettings'
+                         [allowFiltering]="false" [allowSorting]="false"
+                        (rowDeselected)="rowSelectedOrDeselected()" (rowSelected)='rowSelectedOrDeselected()'
+                       >
+                <e-columns>
+                  <e-column type='checkbox' width='40'></e-column>
+                  <e-column field='consecutive' width='90' headerText='Consecutivo' isPrimaryKey='true'></e-column>
+                  <e-column field='description' width='210' headerText='Descripción' isPrimaryKey='true'></e-column>
+                </e-columns>
+              </ejs-grid>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template #footerTemplate>
+      <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
+      <button id="botonGuardar" type="button" class="btn sio-btn-primary" [disabled]="eventsSelected.length === 0" (click)="addingEvent()">Insertar</button>
+    </ng-template>
+  </ejs-dialog>
+</div>

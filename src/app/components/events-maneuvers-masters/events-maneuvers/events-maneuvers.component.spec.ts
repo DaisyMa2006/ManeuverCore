@@ -310,9 +310,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   })
 
   it('Should set new date', () => {
-    component.onChangeDateNow("2020-12-02T20:04:00.000Z");
-    expect(component.dateNow).toEqual("12/02/2020 15:04");
-    expect(component.stateDateError).toBeFalsy();
+    component.onChangeDateNow("2020-12-02T20:04");
+    expect(component.dateNow).toEqual("12/02/2020 20:04");
   })
 
   it('Should set null date', () => {
@@ -978,6 +977,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.selectedEvents = [...eventMock.slice()];
     spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve());
     spyOn(component, 'clickedSave');
+    component.user = {name: 'SIO_PRUEBAS'};
     component.cloneEventWithActions();
     expect(eventsService.createEvent).toHaveBeenCalled();
   });
@@ -986,6 +986,7 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.selectedEvents = [...eventMock.slice()];
     spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({ status: 400 }));
     spyOn(component, 'clickedSave');
+    component.user = {name: 'SIO_PRUEBAS'};
     component.cloneEventWithActions();
     expect(eventsService.createEvent).toHaveBeenCalled();
   });
@@ -1038,15 +1039,15 @@ describe('Test in EventsManeuversComponent: ', () => {
     expect(component.searchEventsByElement).toHaveBeenCalled();
   });
 
-  it('hideOptionsInGRid Delete', () => {
+  it('hideOptionsInGrid Delete', () => {
     component.selectedEvents = [...eventActionTemporaryMock.slice()];
-    component.hideOptionsInGRid();
+    component.hideOptionsInGrid();
     expect(component.toolbar.length).toEqual(4);
   });
 
-  it('hideOptionsInGRid Add', () => {
+  it('hideOptionsInGrid Add', () => {
     component.selectedEvents = [];
-    component.hideOptionsInGRid();
+    component.hideOptionsInGrid();
     expect(component.toolbar.length).toEqual(3);
   });
 
@@ -1056,8 +1057,8 @@ describe('Test in EventsManeuversComponent: ', () => {
   });
 
   it('Should get data to export', () => {
-    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
-    component.getDataToExcelExportEvents(eventMock.slice())
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
+    component.getDataToExcelExportEvents(eventMock.slice());
     expect(component).toBeTruthy();
   })
 

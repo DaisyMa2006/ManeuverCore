@@ -1699,6 +1699,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         affe.scheduledEndDate = affectation.scheduledEndDate;
         affe.flagStartColor = affectation.flagStartColor;
         affe.flagEndColor = affectation.flagEndColor;
+        affe.flag.flagStartDateAffectationBold = affectation.scheduledStartDate != affectation.realStartDate && affectation.realStartDate != null ? "true" : "false";
+        affe.flag.flagEndDateAffectationBold = affectation.scheduledEndDate != affectation.realEndDate &&  affectation.realEndDate != null ? "true" : "false";
         affe.name = affectation.element.name;
         affe.company = affectation.element.companyName;
         affe.companyId = affectation.element.companyId;
@@ -1721,6 +1723,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         }
 
         event.childGrid.dataSource = [...this.detail];
+
       } catch (error) {
         this.sioAlert.userMessages('error', `Error cargando la afectación para el elemento ${affectation.elementId}`);
       }
@@ -1931,7 +1934,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if (!this.utilities.isNullOrUndefined(fileSelect)) {
           this.receleService.uploadRecele(JSON.parse(fileSelect), latestDate).
             subscribe((result) => {
-              if (!this.utilities.isNullOrUndefined(result) && result.ok) {
+              if (result) {
                 this.onFileRemove();
                 this.loadingScreenService.stopLoading();
                 let datemessage = moment(date).format('DD/MM/YYYY');

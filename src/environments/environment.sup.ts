@@ -921,6 +921,7 @@ export const environment = {
   },
   riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
+  systemSTN: "Stn",
   subSystemField: 'Subsistema',
   thermalState: 'Estado térmico',
   recomendationMaintenceValue: "MANTENIMIENTOS",

@@ -58,6 +58,7 @@ import { ModalValidateActionComponent } from '@components/modal-validate-action/
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { map } from 'lodash';
 import MatrixUtils from '@utils/template/matrix';
+import { AffectationModel } from '@models/Affectations.model';
 
 declare var require: any;
 var $ = require('jquery');
@@ -1435,6 +1436,52 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }
     }
   }
+  searchConsignmentsForSetEndDate(action : ActionsModel){
+    const varElementId = 'elementId';
+    const consignments = this.consignmentListData.filter(x=> x[varElementId] === action.elementId);
+    const arrayConsignments : ConsignacionesModel [] = [];
+    const arrayAffectations : AffectationModel [] = [];
+    if(action.actionTypeId.toLowerCase() === '844a26f7-c079-4430-881b-927724a4552a'){
+      const dataUser: any = JSON.parse(localStorage.getItem('userInfo'));
+      const userInfo : any = {userId: dataUser.unique_name, userName: dataUser.name};
+      const dateService = moment(this.date).format('YYYY-MM-DD');
+      for (const consignment of consignments) {
+        const consignmentAux = this.mapObject(consignment, true);
+        consignmentAux.RealEndDate = action.occurrenceTime;
+        consignmentAux.UpdateDate = dateService;
+        consignmentAux.NewStatusId = consignmentAux.ActualStatusId;
+        if(moment(consignment.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
+          arrayConsignments.push(consignmentAux);
+        }
+        for (const affectation of consignmentAux.Affectations) {
+          const affectationAux = this.mapObject(affectation, true);
+          if(action.elementId === affectationAux.ElementId
+            && moment(affectation.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
+              affectationAux.RealEndDate = action.occurrenceTime;
+              affectationAux.CauseRealEndDateChangeId = environment.defaultCauseAffectationId.toLowerCase();
+              arrayAffectations.push(affectationAux);
+          }
+        }
+      }
+      this.maneuverService.updateConsignmentsAutomatic({consignments: arrayConsignments,affectations: arrayAffectations}
+        ,dateService,userInfo.userId, userInfo.userName)
+            .subscribe(() =>{
+              this.loadingScreenService.stopLoading();
+            },
+            error =>{
+              this.loadingScreenService.stopLoading();
+            });
+    }
+  }
+  mapObject(objectFrom, upperCase : boolean){
+    const keys = Object.keys(objectFrom);
+    const newObject : any = {};
+    for (const key of keys) {
+      const capitalizedString = (upperCase ? key.charAt(0).toUpperCase() : key.charAt(0).toLowerCase()  )+ key.slice(1);
+      newObject[capitalizedString] = objectFrom[key];
+    }
+    return newObject;
+  }
 
   cleanErrorInActions(idAction) {
     const actionContent = this.$content.find(content => content.action.id == idAction);
@@ -1547,6 +1594,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           this.actionCND = action;
           this.actionCNDchange();
         }
+        this.searchConsignmentsForSetEndDate(action);
       })
       .catch((error) => {
         try {

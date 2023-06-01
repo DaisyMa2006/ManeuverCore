@@ -3,6 +3,7 @@ import { Response } from '@angular/http';
 
 //Models
 import { EventsModel } from '../../../model/events.model'
+import {of} from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
@@ -43,7 +44,9 @@ export class EventsServiceMock {
     updateEvent(events: EventsModel): Promise<any> {
         return Promise.resolve('ok');
     }
-
+    getEventByConsecutive(consecutive: string) {
+        return of([]);
+    }
     private extractArrayData(res: Response) {
         let body = res.json();
         return body || [];

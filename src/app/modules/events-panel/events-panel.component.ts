@@ -36,7 +36,6 @@ export class EventsPanelComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.getStatusEvent();
     this.validated = this.authservice.objectPermissions();
-    console.info(this.validated)
   }
 
   ngAfterViewInit() {

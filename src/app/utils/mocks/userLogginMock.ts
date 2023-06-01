@@ -22,6 +22,7 @@ export class UserMocks {
    "iss": "http://localhost:61806/",
    "nbf": 1596205742,
    "unique_name": "1087992404",
+   "company": {"sigla": "CND"},
    "permissions": [
      {
        "idNavegabilidad": 1,

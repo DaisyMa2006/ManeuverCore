@@ -45,7 +45,13 @@
               </div>
             </ng-template>
           </e-column>
-          <e-column field='element.name' headerText='Elemento' width='120' [filter]='filter'></e-column>
+          <e-column field='element.name' headerText='Elemento' width='120' [filter]='filter'>
+            <ng-template #template let-data>
+              <div>
+                <span class="f-12" [ngClass]="data.isParentElement === true ? 'font-bold' : 'not-bold'">{{data.element.name}}</span>
+              </div>
+          </ng-template>
+          </e-column>
           <e-column field='element.typeId' headerText='Tipo' width='80' textAlign='Center' [filter]='filter'>
             <ng-template #template let-GroupConsignmentList>
                 <div class="icono-in-grid" *ngIf='GroupConsignmentList.element.typeId != "ND"'>
@@ -65,6 +71,7 @@
           </e-column>
           <e-column field='aditionalInfo' headerText='Detalle' width='80' [filter]='filter'></e-column>
         </e-columns>
+      
       </ejs-grid>
     </div>
   </div>

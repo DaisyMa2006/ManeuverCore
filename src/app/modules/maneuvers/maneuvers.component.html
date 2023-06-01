@@ -96,9 +96,6 @@
     </ngb-accordion>
 
     <div class="control-section">
-        <div class="row col-md-12" hidden='true'>
-            <input #file type="file" accept=".xls,.xlsx,.xlsm" (change)="onSuccess($event.target.files)">
-        </div>
         <div *ngIf="validated.VER_GRID" class="mt-3">
             <div class="row my-3">
                 <div class="col-md-3">
@@ -130,12 +127,14 @@
                         Agrupar consignaciones
                     </a>
                     &nbsp;
-                    <a #upload (click)="initImpact(true)" class="sio-a-primary item-toolbar f-12 pointer" *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
+                    <a #upload (click)="initImpact(true)" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
                         <em class="sio-icon ico-generar-automatica"></em>
                         Iniciar consignaciones
                     </a>
                     &nbsp;
-                    <a #upload (click)="initImpact(false)" class="sio-a-primary item-toolbar f-12 pointer" *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
+                    <a #upload (click)="initImpact(false)" class="sio-a-primary item-toolbar f-12 pointer"
+                        *ngIf="validated.INICIAR_CONSIGNACIONES_AUTOMATICA">
                         <em class="sio-icon ico-pendientes-01"></em>
                         Gestionar sin impacto
                     </a>
@@ -192,11 +191,11 @@
                             </ng-template>
                         </e-column>
                         <e-column field='element.name' headerText='Elemento' [filter]='filter' width='160'>
-                          <ng-template #template let-data>
-                            <div>
-                              <span class="">{{data.element.name}}</span>
-                            </div>
-                          </ng-template>
+                            <ng-template #template let-data>
+                                <div>
+                                    <span class="">{{data.element.name}}</span>
+                                </div>
+                            </ng-template>
                         </e-column>
                         <e-column field='element.companyShortName' headerText='Agente' width="80">
                             <ng-template #template let-data>
@@ -215,7 +214,10 @@
                                             <span>
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+data.flag.flagStartColorId"></em>
-                                                {{data.scheduledStartDate | ddMMyyyy}}
+                                                <span
+                                                    [ngClass]="(data.flag.flagStartDateBold === 'true') ? 'font-bold' : ''">
+                                                    {{data.scheduledStartDate | ddMMyyyy}}
+                                                </span>
                                             </span>
                                         </div>
                                     </div>
@@ -224,7 +226,10 @@
                                             <span>
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                     [ngClass]="'color-'+data.flag.flagStartColorId"></em>
-                                                {{data.scheduledStartDate | ddMMyyyy}}
+                                                <span
+                                                    [ngClass]="(data.flag.flagStartDateBold === 'true') ? 'font-bold' : ''">
+                                                    {{data.scheduledStartDate | ddMMyyyy}}
+                                                </span>
                                             </span>
                                         </div>
                                     </ng-template>
@@ -240,14 +245,19 @@
                                             data-target="#endRealDateModal">
                                             <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                 [ngClass]="'color-'+data.flag.flagEndColorId"></em>
-                                            {{data.scheduledEndDate | ddMMyyyy}}
+                                            <span
+                                                [ngClass]="(data.flag.flagEndDateBold === 'true') ? 'font-bold' : ''">{{data.scheduledEndDate
+                                                | ddMMyyyy}}</span>
+
                                         </div>
                                     </div>
                                     <ng-template #showModalEndDate>
                                         <div class="context">
                                             <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
                                                 [ngClass]="'color-'+data.flag.flagEndColorId"></em>
-                                            {{data.scheduledEndDate | ddMMyyyy}}
+                                            <span
+                                                [ngClass]="(data.flag.flagEndDateBold === 'true') ? 'font-bold' : ''">{{data.scheduledEndDate
+                                                | ddMMyyyy}}</span>
                                         </div>
                                     </ng-template>
                                 </div>
@@ -402,7 +412,6 @@
                                 </div>
                             </ng-template>
                         </e-column>
-
                         <e-column field='actualStatus.description' headerText='Estado' [filter]='filter'
                             clipMode='EllipsisWithTooltip' width='90'>
                             <ng-template #template let-dataStatus>
@@ -536,12 +545,16 @@
             *ngIf="(((realStartDateElementIsOk && agentDate) && validated.REGISTRAR_FECHAS_REALES_AGENTE && lockValidate) || (realStartDateElementIsOk && validated.REGISTRAR_FECHAS_REALES)); else ModalstartDateElement">
             <div class="ponter" (click)="openCalendarStartRealDateElement(data)" data-toggle="modal"
                 data-target="#startRealDateElementModal">
-                {{data.scheduledStartDate | ddMMyyyy}}
+                <span [ngClass]="(data.flag.flagStartDateAffectationBold === 'true' && data.ifparent === true) ? 'font-bold' : ''">
+                    {{data.scheduledStartDate | ddMMyyyy}}
+                </span>
             </div>
         </div>
         <ng-template #ModalstartDateElement>
             <div class="context">
-                {{data.scheduledStartDate | ddMMyyyy}}
+                <span [ngClass]="(data.flag.flagStartDateAffectationBold === 'true' && data.ifparent === true) ? 'font-bold' : ''">
+                    {{data.scheduledStartDate | ddMMyyyy}}
+                </span>
             </div>
         </ng-template>
     </div>
@@ -565,14 +578,14 @@
             <div class="ponter" (click)="openCalendarEndRealDateElement(data)" data-toggle="modal"
                 data-target="#endRealDateElementModal">
                 <span
-                    [ngClass]="validateDatesInAffectation(data.scheduledEndDate) ? 'colorOrangeForDates' : ''">{{data.scheduledEndDate
+                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.flag.flagEndDateAffectationBold === 'true' && data.ifparent === true}">{{data.scheduledEndDate
                     | ddMMyyyy}}</span>
             </div>
         </div>
         <ng-template #ModalendDateElement>
             <div class="context">
                 <span
-                    [ngClass]="validateDatesInAffectation(data.scheduledEndDate) ? 'colorOrangeForDates' : ''">{{data.scheduledEndDate
+                    [ngClass]="{'colorOrangeForDates': validateDatesInAffectation(data.scheduledEndDate), 'font-bold': data.flag.flagEndDateAffectationBold === 'true' && data.ifparent === true}">{{data.scheduledEndDate
                     | ddMMyyyy}}</span>
             </div>
         </ng-template>
@@ -580,7 +593,8 @@
 </ng-template>
 <ng-template #childtemplateTypeElement let-data>
     <div *ngIf='data.urlTypeElement != "ND"' class="icono-in-grid">
-        <span [ngClass]="(data.urlTypeElement)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"></span>
+        <span
+            [ngClass]="(data.urlTypeElement)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.urlTypeElement"></span>
     </div>
     <div *ngIf='data.urlTypeElement == "ND"'>
         <span>ND</span>
@@ -588,7 +602,7 @@
 </ng-template>
 <ng-template #childtemplateElement let-data>
     <div [ngClass]="data.ifparent === true ? 'font-bold' : 'not-bold'">
-        <span >{{data.name}}</span>
+        <span>{{data.name}}</span>
     </div>
 </ng-template>
 <!-- Modal de fecha inicial de consignaciones -->
@@ -1043,7 +1057,7 @@
                         <label class="title">Observación</label>
                         <textarea formControlName="observation" name="observation"
                             class="form-control form-control-sm sio-textarea" rows="4" maxlength="250">
-            </textarea>
+                        </textarea>
                     </div>
                 </div>
                 <div class="row col-sm-12">

@@ -80,6 +80,7 @@ export class InitConsignmentImpactComponent implements OnInit {
       if(c.actualStatusId == environment.type_values.statusConsignmentApproved || c.actualStatusId == environment.type_values.statusConsignmentInaction){
         if(this.manageTask){
           if(c.consignmentImpact.operativeImpact && this.utilities.isNullOrUndefined(c.realStartDate) && scheduledStartDate == this.date){
+            this.defineObjectAffectation(c);
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
         }else{
@@ -143,7 +144,7 @@ export class InitConsignmentImpactComponent implements OnInit {
         }
         if(this.utilities.isNullOrUndefined(aff.realStartDate) && scheduledStartDateAff == this.date)
           jsonObjectAffReturn["RealStartDate"] = realStartDateAff;
-        if(this.utilities.isNullOrUndefined(aff.realEndDate) && scheduledEndDateAff == this.date)
+        if(this.utilities.isNullOrUndefined(aff.realEndDate)  && !this.manageTask && scheduledEndDateAff == this.date)
           jsonObjectAffReturn["RealEndDate"] = realEndDateAff;
         //Confirma si la afectación debe guardar cambios para el día
         if(this.utilities.isNullOrUndefined(aff.realStartDate) || this.utilities.isNullOrUndefined(aff.realEndDate))

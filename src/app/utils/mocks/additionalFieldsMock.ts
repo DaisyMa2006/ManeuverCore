@@ -493,7 +493,7 @@ export const additionalFieldsData: Array<any> = JSON.parse(`
          "fieldTypeId":"6059f523-79d6-408c-9801-59ede4c5c009",
          "domainTypeId":null,
          "label":"Consignación",
-         "description":"Consignación asociada",
+         "description":"Consignación",
          "actionType":{
             "id":"c706edba-da80-4e40-ba77-977e47143e4a",
             "type":null,
@@ -2023,7 +2023,7 @@ export const additionalFieldsData: Array<any> = JSON.parse(`
          "fieldTypeId":"6059f523-79d6-408c-9801-59ede4c5c009",
          "domainTypeId":null,
          "label":"Consignación",
-         "description":"Consignación asociada",
+         "description":"Consignación",
          "actionType":{
             "id":"2fa2bee7-1338-48c4-a170-3ce876abc9c7",
             "type":null,

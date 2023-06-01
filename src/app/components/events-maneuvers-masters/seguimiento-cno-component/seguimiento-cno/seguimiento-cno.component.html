@@ -20,7 +20,7 @@
               <div class="div-date d-block mt-1">
                 <datetime #initialDate id="initialDate" [date]="valueInitialDate"
                           (valueChange)="changeData($event,'initialDate')"
-                          [format]="'dd/MM/yyyy HH:mm'"
+                          [format]="'MM/dd/yyyy HH:mm'"
                 >
                 </datetime>
               </div>
@@ -50,43 +50,47 @@
       </ng-template>
     </ngb-panel>
   </ngb-accordion>
-
   <div class="sio-grid-12">
-    <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true"
-              [allowFiltering]="true" [allowTextWrap]='true' [sortSettings]='sortOptions'
-              [pageSettings]="pageSettings" [searchSettings]="searchSettings"
-              [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
-              [dataSource]='dataSourceSeguimiento' [toolbar]="toolbarOptions"
-              [height]='height.gridHeight' (toolbarClick)='toolbarClick($event)'
+    <ejs-grid #gridSecuencial id='gridSecuencial' [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
+              [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings" [showColumnChooser]="true"
+              [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
+              [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='dataSourceSeguimiento'
+              [allowTextWrap]='true' [toolbar]='toolbarOptions'
+              (toolbarClick)='toolbarClick($event)'
+              (rowSelected)='rowSelected($event)' (rowDeselected)='rowSelectedOrDeselected()'
+              allowReordering='true'
+              [height]='height.gridHeight'
     >
       <e-columns>
+        <e-column type='checkbox' width='20'></e-column>
         <e-column field='consecutiveEvent' headerText='Consecutivo'
                   [filter]='filter' width='50' isPrimaryKey='true'>
         </e-column>
-        <e-column field='startDateEvent' headerText='Fecha inicio / hora' width='70' [filter]='filter'
+        <e-column field='startDateEvent' headerText='Fecha inicio / hora' width='60' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='endDateEvent' headerText='Fecha Fin / hora' width='70' [filter]='filter'
+        <e-column field='endDateEvent' headerText='Fecha fin / hora' width='60' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='elementName' headerText='Agente' width='60' [filter]='filter' textAlign="left">
+        <e-column field='companyEvent' headerText='Agente' width='60' [filter]='filter' textAlign="left">
         </e-column>
-        <e-column field='descriptionEvent' headerText='Descripción' [filter]='filter' width='100'>
+        <e-column field='descriptionEvent' headerText='Descripción' [filter]='filter' width='160'>
         </e-column>
-        <e-column field='elementCompanyName' headerText='Nuevo activo identificado'
-                  [filter]='filter' width='130'>
+        <e-column field='elementName' headerText='Nuevo activo identificado'
+                  [filter]='filter' width='90'>
         </e-column>
-        <e-column field='elementCompanyShortName' headerText='Agente operador nuevos activos identificados'
+        <e-column field='elementCompanyShortName' headerText='Agente nuevos activos'
                   [filter]='filter' width='90' textAlign='left'>
         </e-column>
-        <e-column field='observationCno' headerText='Observación CND' [filter]='filter' width='140'>
+        <e-column field='observationCno' headerText='Observación CND' [filter]='filter' width='90'>
         </e-column>
-        <e-column field='datePublish' headerText='Fecha publicación informe' [filter]='filter' width='70'>
+        <e-column field='datePublish' headerText='Publicación informe' [filter]='filter'
+                  textAlign="left" type='dateTime' [format]='formatDatePublish' width='70'>
         </e-column>
-        <e-column field='stateTypeId' headerText='Estado' [filter]='filter' width='70'>
+        <e-column headerText='Estado' [filter]='filter' width='70'>
         </e-column>
       </e-columns>
     </ejs-grid>
   </div>
 </div>
-<app-modal-seguimiento-cno #ModalSeguimientoCno></app-modal-seguimiento-cno>
+<app-modal-seguimiento-cno #ModalSeguimientoCno (updateGridAction)="onSearchCno()"></app-modal-seguimiento-cno>
