@@ -153,12 +153,11 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     callApiService.pipe(finalize(() => {
       this.loadingService.stopLoading();
     })).subscribe(response => {
-      this.showModalSucces();
-
       if (this.deleteItemsData.length > 0) {
         this.deleteItemsService();
       }
       this.updateGridAction.emit();
+      this.showModalSucces();
 
     });
   }
@@ -222,19 +221,17 @@ export class ModalSeguimientoCnoComponent implements OnInit {
 
   setElementsInGrid(event: any, typeElement: string, loadItem = false): void {
     const itemAdd = this.updateEventGrid(event, typeElement);
-    if (typeElement === 'elements' && itemAdd.length > 0) {
+    if (typeElement === 'elements') {
       this.showMessageErrorElement = false;
       if (!this.isCreated && !loadItem) {
-        this.deleteItemsData = this.dataElementMaster;
         this.updateElementData = event;
       }
-      this.dataElementMaster = itemAdd;
+      this.dataElementMaster = [...itemAdd, ...this.dataElementMaster];
       return;
     }else{
       this.showMessageErrorEvent = false;
+      this.dataEventsMaster = event.length > 0 ? [event[event.length - 1]] : null;
     }
-    this.dataEventsMaster = event.length > 0 ? [event[event.length - 1]] : null;
-
   }
 
   updateEventGrid(event, typeElement) {
@@ -249,7 +246,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
           name: e.elementName ?? e.name,
         };
         e = {...e, ...params};
-        indexFind = this.dataElementMaster.findIndex(el => el.id === e.id);
+        indexFind = this.dataElementMaster.findIndex(el => el.id === e.id || el.elementId === e.id);
       }
       if (indexFind < 0) {
         itemAdd = [e, ...itemAdd];
