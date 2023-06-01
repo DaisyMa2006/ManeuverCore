@@ -69,10 +69,10 @@
         <e-column field='startDateEvent' headerText='Fecha inicio / hora' width='60' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='endDateEvent' headerText='Fecha Fin / hora' width='60' [filter]='filter'
+        <e-column field='endDateEvent' headerText='Fecha fin / hora' width='60' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='elementCompanyShortName' headerText='Agente' width='60' [filter]='filter' textAlign="left">
+        <e-column field='companyEvent' headerText='Agente' width='60' [filter]='filter' textAlign="left">
         </e-column>
         <e-column field='descriptionEvent' headerText='Descripción' [filter]='filter' width='160'>
         </e-column>
@@ -87,10 +87,10 @@
         <e-column field='datePublish' headerText='Publicación informe' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatDatePublish' width='70'>
         </e-column>
-        <e-column field='stateTypeId' headerText='Estado' [filter]='filter' width='70'>
+        <e-column headerText='Estado' [filter]='filter' width='70'>
         </e-column>
       </e-columns>
     </ejs-grid>
   </div>
 </div>
-<app-modal-seguimiento-cno #ModalSeguimientoCno (deleteItem)="handleDeleteElement($event)"></app-modal-seguimiento-cno>
+<app-modal-seguimiento-cno #ModalSeguimientoCno (updateGridAction)="onSearchCno()"></app-modal-seguimiento-cno>

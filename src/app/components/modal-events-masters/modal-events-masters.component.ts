@@ -12,9 +12,7 @@ export class ModalEventsMastersComponent implements OnInit {
   public animationSettingsEventsMaster = {effect: 'None'};
   public consecutive = '';
   dataEventList;
-  public datePublic = new Date();
   eventsSelected = [];
-  public isModalEventsMaster = true;
   public position: object = {X: 'center', Y: 'top'};
   public titleModal = 'Agregar evento maestro';
   public widthModalEventsMaster = '35%';
@@ -42,7 +40,6 @@ export class ModalEventsMastersComponent implements OnInit {
   getEventByConsecutive(consecutive: string) {
     this.eventService.getEventByConsecutive(consecutive).subscribe(response => {
       this.addingEvents.emit(response);
-      this.dataEventList = response;
     });
   }
 
@@ -52,12 +49,12 @@ export class ModalEventsMastersComponent implements OnInit {
 
   clearSearch(): void {
     this.consecutive = '';
+    this.eventsSelected = [];
   }
   onDialogClose() {
     this.consecutive = '';
     this.eventsSelected = [];
     this.dataEventList = [];
-    // Add your triggers here
   }
   searchConsecutive(): void {
     this.eventService.getEventByConsecutive(this.consecutive).subscribe(response => {
