@@ -227,7 +227,6 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         this.updateElementData = event;
       }
       this.dataElementMaster = [...itemAdd, ...this.dataElementMaster];
-      return;
     }else{
       this.showMessageErrorEvent = false;
       this.dataEventsMaster = event.length > 0 ? [event[event.length - 1]] : null;
