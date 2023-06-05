@@ -732,8 +732,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       return (validExpOne && validExpTwo);
     }
     if(numbers.length == 2 && op.length == 1){
-      const validExpOne = this.optionsOperators(numbers[0],op[0],numbers[1]);
-      return validExpOne;
+      return this.optionsOperators(numbers[0],op[0],numbers[1]);
     }
   }
 
