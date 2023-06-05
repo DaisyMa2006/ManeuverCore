@@ -707,22 +707,54 @@ export class AdditionalFieldsEditComponent implements OnInit {
     let responseState: string = '';
     xmThermalGeneratingUnitFuels.forEach(xtg => {
       if(!this.utilities.isNullOrUndefined(xtg.coldStartTime)){
-        const cold = Function("return " + xtg.coldStartTime.replace('t', t))();
-        if (cold)
+        if (this.getFormulaString(xtg.coldStartTime, t))
           responseState = environment.type_values.listThermalState[1].name;
       }
       if(!this.utilities.isNullOrUndefined(xtg.hotStartTime)){
-        const hot = Function("return " + xtg.hotStartTime.replace('t', t))();
-        if (hot)
+        if (this.getFormulaString(xtg.hotStartTime, t))
           responseState = environment.type_values.listThermalState[0].name;
       }
       if(!this.utilities.isNullOrUndefined(xtg.warmStartTime)){
-        const warm = Function("return " + xtg.warmStartTime.replace('t', t))();
-        if (warm)
+        if (this.getFormulaString(xtg.warmStartTime,t))
           responseState = environment.type_values.listThermalState[2].name;
       }
     });
     return responseState;
+  }
+
+  getFormulaString(formula, t){
+    const t_formula = formula.replace('t', t);
+    const numbers = t_formula.split(/\D/).filter(Boolean);//numbers
+    const op = t_formula.split(/\d/).filter(Boolean);//operadores
+    if(numbers.length == 3 && op.length == 2){
+      const validExpOne = this.optionsOperators(numbers[0],op[0],numbers[1]);
+      const validExpTwo = this.optionsOperators(numbers[1],op[1],numbers[2]);
+      return (validExpOne && validExpTwo);
+    }
+    if(numbers.length == 2 && op.length == 1){
+      const validExpOne = this.optionsOperators(numbers[0],op[0],numbers[1]);
+      return validExpOne;
+    }
+  }
+
+  optionsOperators(x,o,y){
+    let resultFormula: boolean = false;
+    const opc = o.replace(/ /g, "");
+    switch (opc) {
+      case '<':
+        resultFormula = parseInt(x) < parseInt(y);
+        break;
+      case '<=':
+        resultFormula = parseInt(x) <= parseInt(y);
+        break;
+      case '>':
+        resultFormula = parseInt(x) > parseInt(y);
+        break;
+      case '>=':
+        resultFormula = parseInt(x) >= parseInt(y);
+        break;
+    }
+    return resultFormula;
   }
 
   setListValuesRf(fields,itemList,action,defaultValueList){
