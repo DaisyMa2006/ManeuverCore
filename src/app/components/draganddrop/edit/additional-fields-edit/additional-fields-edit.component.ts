@@ -494,9 +494,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     let Fields = [];
     this.textFieldsList = []
     this.actionList = [];
-    console.log("actionsAdditional489", this.actions);
     this.actions = this.additionalFieldsUtils.equipoCausante(this.actions, this.allElements)
-    console.log("actionsAdditional491", this.actions);
     this.documentoRadicado = this.allAdditionalFields.filter(field => field.id == environment.type_values.numeroRadicado.id)[0];
     this.textFields = this.allAdditionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == action.actionTypeId);
     this.filterAdditionalFieldsByAction(this.allAdditionalFields, action);

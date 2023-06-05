@@ -419,14 +419,12 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       return;
     }
     let found;
-    console.log("actionsManeuver422", this.actions);
     this.actions.forEach(action => {
       found = data.findIndex(item => item == action.id);
       if (found != -1) {
         action = this.unlockedActions(action);
       }
     });
-    console.log("actionsManeuver429", this.actions);
   }
 
   connectedUsersListener(connectedUsers: any) {
@@ -434,18 +432,15 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   valueChangeActions(actions: any) {
-    console.log("actionsManeuver435", this.actions);
     this.actions = actions;
     this.actions.forEach(action => {
       action.daysBetween = !this.utilities.isNullOrUndefined(this.flow.startDate) ? this.utils.betweenTwoDates(this.flow.startDate, action.scheduledStartDate) : 0;
     });
     this.flow.actions = actions;
     this.actionsServiceEvent.change(this.actions);
-    console.log("actionsManeuver442", this.actions);
   }
 
   valuechangeTimesActions(actions: any) {
-    console.log("actionsManeuver446", this.actions);
     this.actions = actions;
     this.flow.actions = actions;
     actions.forEach(action => {
@@ -459,7 +454,6 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         this.initialActions[indexAction].confirmationTimeChecked = action.confirmationTimeChecked;
       }
     });
-    console.log("actionsManeuver460", this.actions);
   }
 
   disabledButtonSave(event: any) {
@@ -672,9 +666,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.getElementsAsociate();
           this.initialFlow = JSON.parse(JSON.stringify(this.flow)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
           this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
-          console.log("actionsManeuver673", this.actions);
           this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.flow.actions)));
-          console.log("actionsManeuver675", this.actions);
           this.flowDescription = this.flow.description;
         },
         error => {
@@ -1033,10 +1025,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     this.statusTemplate(this.statusTypeId);
     this.getTransitions();
     this.enableDisableDeleteButton(data.statusType.description);
-    console.log("actionsManeuver1025", this.actions);
     this.flow.actions = this.editUtils.setIndexActions(this.flow.actions);
     this.actions = this.flow.actions;
-    console.log("actionsManeuver1027", this.actions);
     this.loadingScreenService.stopLoading();
     this.saveNewActionsOperative = false;
     this.$draggableEdit.checkedAllActions = false;
