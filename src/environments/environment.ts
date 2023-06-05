@@ -2,14 +2,22 @@ export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
   base_host: 'https://xmsioapi-maneuver-core-dckr-dev.azurewebsites.net/',
-  //  base_host: 'http://localhost:55504/',
+  // base_host: 'http://localhost:55504/',
   base_url_indicator_api: 'https://xmsioapi-maneuver-indicators-dckr-dev.azurewebsites.net/',
   base_host_RecelePI: 'https://xmsioapi-maneuver-recele-dckr-dev.azurewebsites.net/',
   base_hostweb: 'https://xmsioweb-root-dev.azurewebsites.net/',
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/suspension-flag/',
   sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828496D919&sr=c&sig=RYW0Hl8n7mSZdK8bhmCbum5%2FwfGDsoIUeOc8vZZxlXc%3D',
   menu_url: '/proyectos/operaciones',
+  type_actions_id:[
+    {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
+  ],
   type_values: {
+    listThermalState: [
+      {id:'97a16f0f-b0f8-4ab2-91cc-d542492189f1', name: 'Caliente'},
+      {id:'5928ad91-45a1-496d-8cf1-95b412e0abc4', name: 'Frío'},
+      {id:'3d1143d6-bf02-4b61-813e-2e0dfa9c4752', name: 'Tibio'}
+  ],
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
@@ -25,6 +33,8 @@ export const environment = {
     causesEventMasters: 'Tipo de causa',
     system: 'Sistemas',
     cause: 'Causa',
+    thermalState: 'Estado térmico',
+    configuration: 'Configuración',
     event: 'Evento',
     esp: 'Actuación ESP',
     cndInstructionString: 'Instrucción CND',

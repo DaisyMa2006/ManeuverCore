@@ -449,6 +449,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         { field: 'additionalInformation', headerText: 'Afectación', textAlign: 'Left', width: 150 },
         { field: 'additionalDetail', headerText: 'Detalles', textAlign: 'Center', width: 200 }
       ],
+      allowSorting: true,
+      sortSettings: { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' },{ field: 'scheduledEndDate', direction: 'Ascending' },{ field: 'name', direction: 'Ascending' }] },
       queryCellInfo: this.headerCellInfo,
     };
   }

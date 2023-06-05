@@ -21,6 +21,7 @@ import { Subscription } from 'rxjs';
 import { ActionService } from '@services/sio/action.service';
 import * as moment from 'moment';
 import { isNullOrUndefined } from '@syncfusion/ej2-base';
+import { DailyGenerationService } from '@services/sio/daily-generation.service';
 import { LocalStorageService } from '@services/local-storage.service';
 import { GeneralComponentsService } from '@services/general-components.service';
 
@@ -111,6 +112,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     private actionService: ActionService,
     private route: ActivatedRoute,
     private actionsServiceEvent: ActionsServiceEvent,
+    private dailyGenerationService: DailyGenerationService,
     private generalComponentsService : GeneralComponentsService,
     private localStorageService : LocalStorageService
     ) {
@@ -324,11 +326,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
       promises = promises.concat(this.iterationListForSetFieldBySubsystem(action));
       this.list.filter(item => item.description.toLowerCase() == environment.type_values.esquemaSuplementario.label.toLowerCase())
         .forEach(itemList => {
-
           let valueList = this.action['espName'];
           this.listFields.push([[this.suplementarySchemes, valueList], itemList.label]);
         })
-
+      if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
+        promises = promises.concat(this.loadThemralAndConfiguration(true, this.action['configurationId'], false));
       promises = promises.concat(this.iterationListForSetListField(action));
       Promise.all(promises).then(() => {
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
@@ -493,7 +495,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
     this.textFieldsList = []
     this.actionList = [];
     this.actions = this.additionalFieldsUtils.equipoCausante(this.actions, this.allElements)
-
     this.documentoRadicado = this.allAdditionalFields.filter(field => field.id == environment.type_values.numeroRadicado.id)[0];
     this.textFields = this.allAdditionalFields.filter(fieldType => fieldType.fieldTypeId == environment.textFieldType && fieldType.actionTypeId == action.actionTypeId);
     this.filterAdditionalFieldsByAction(this.allAdditionalFields, action);
@@ -646,11 +647,82 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
               }));
         });
+      if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
+        promises.push(this.loadThemralAndConfiguration(false, null, true));
+      
       Promise.all(promises).then(() => {
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
         resolve(true);
       });
     })
+  }
+
+  loadThemralAndConfiguration(optionThermal, configurationId, callLoad){
+    return new Promise((resolve) => {
+      this.loadingScreenService.startLoading();
+      this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(data => {
+        let listConfig: any = [];
+        data.configurationUnit.forEach(config => {
+          listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
+        });
+        if(optionThermal)
+          this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig, configurationId, callLoad);
+        else{
+          this.defineThermalStateByOcurrencia(data.thermalUnit.xmThermalGeneratingUnitFuels).then(resp =>{
+            this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,resp,listConfig, configurationId, callLoad);
+            this.action.thermalStateId = environment.type_values.listThermalState.find(lt => lt.name === resp).id;
+          });
+        }
+        this.loadingScreenService.stopLoading();
+        resolve(true);
+      })
+    });
+  }
+
+ defineThermalStateByOcurrencia(xmThermalGeneratingUnitFuels) {
+    return new Promise((resolve) => {
+      let occurrenceTime = moment();
+      let filtersActions = {
+        "dateTo": occurrenceTime.format('MM/DD/YYYY HH:mm:ss'),
+        "actionTypeIds": ["b4bbb793-8c24-4e2d-8159-e673580e1d0c"],
+        "statusIds": [environment.type_values.statusEjecutadaAction, environment.type_values.statusValidatedAction],
+        "sourceAgents": true,
+        "sourceCND": true,
+        "limitTo": 10000
+      }
+      this.actionService.filterActions(filtersActions).then(ActionsInService => {
+        const resp = [...this.utilities.sortingByLessDate(ActionsInService, 'occurrenceTime')];
+        if (ActionsInService.length > 0) {
+          const t: any = occurrenceTime.diff(moment(resp[ActionsInService.length - 1].ocurrrenceTime), 'hours');
+          resolve(this.defineThermalState(t, xmThermalGeneratingUnitFuels));
+        }
+      },
+        errorGetFilterActions => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorGetFilterActions));
+        });
+    });
+  }
+
+  defineThermalState(t, xmThermalGeneratingUnitFuels){
+    let responseState: string = '';
+    xmThermalGeneratingUnitFuels.forEach(xtg => {
+      if(!this.utilities.isNullOrUndefined(xtg.coldStartTime)){
+        const cold = Function("return " + xtg.coldStartTime.replace('t', t))();
+        if (cold)
+          responseState = environment.type_values.listThermalState[1].name;
+      }
+      if(!this.utilities.isNullOrUndefined(xtg.hotStartTime)){
+        const hot = Function("return " + xtg.hotStartTime.replace('t', t))();
+        if (hot)
+          responseState = environment.type_values.listThermalState[0].name;
+      }
+      if(!this.utilities.isNullOrUndefined(xtg.warmStartTime)){
+        const warm = Function("return " + xtg.warmStartTime.replace('t', t))();
+        if (warm)
+          responseState = environment.type_values.listThermalState[2].name;
+      }
+    });
+    return responseState;
   }
 
   setListValuesRf(fields,itemList,action,defaultValueList){
@@ -888,6 +960,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
     
     if (label == environment.thermalState) 
       this.action.thermalStateId = event.itemData.id;
+    if (label == environment.type_values.configuration){
+      this.action.configurationId = event.itemData.value;
+      this.action.configurationDesc = event.itemData.description;
+    } 
 
     this.validateEmptyFields(null, event);
   }
