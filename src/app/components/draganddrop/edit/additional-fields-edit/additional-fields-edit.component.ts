@@ -330,7 +330,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           this.listFields.push([[this.suplementarySchemes, valueList], itemList.label]);
         })
       if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
-        promises = promises.concat(this.loadThemralAndConfiguration(true, this.action['configurationId']));
+        promises = promises.concat(this.loadThemralAndConfiguration(true, this.action['configurationId'], false));
       promises = promises.concat(this.iterationListForSetListField(action));
       Promise.all(promises).then(() => {
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
@@ -648,7 +648,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
               }));
         });
       if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
-        promises.push(this.loadThemralAndConfiguration(false, null));
+        promises.push(this.loadThemralAndConfiguration(false, null, true));
       
       Promise.all(promises).then(() => {
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
@@ -657,7 +657,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     })
   }
 
-  loadThemralAndConfiguration(optionThermal, configurationId){
+  loadThemralAndConfiguration(optionThermal, configurationId, callLoad){
     return new Promise((resolve) => {
       this.loadingScreenService.startLoading();
       this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(data => {
@@ -666,10 +666,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
           listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
         });
         if(optionThermal)
-          this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig, configurationId);
+          this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig, configurationId, callLoad);
         else{
           this.defineThermalStateByOcurrencia(data.thermalUnit.xmThermalGeneratingUnitFuels).then(resp =>{
-            this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,resp,listConfig, configurationId);
+            this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,resp,listConfig, configurationId, callLoad);
+            this.action.thermalStateId = environment.type_values.listThermalState.find(lt => lt.name === resp).id;
           });
         }
         this.loadingScreenService.stopLoading();
@@ -678,7 +679,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     });
   }
 
-  defineThermalStateByOcurrencia(xmThermalGeneratingUnitFuels) {
+ defineThermalStateByOcurrencia(xmThermalGeneratingUnitFuels) {
     return new Promise((resolve) => {
       let occurrenceTime = moment();
       let filtersActions = {
@@ -692,32 +693,36 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.actionService.filterActions(filtersActions).then(ActionsInService => {
         const resp = [...this.utilities.sortingByLessDate(ActionsInService, 'occurrenceTime')];
         if (ActionsInService.length > 0) {
-          let responseState: string = '';
           const t: any = occurrenceTime.diff(moment(resp[ActionsInService.length - 1].ocurrrenceTime), 'hours');
-          xmThermalGeneratingUnitFuels.forEach(xtg => {
-            if(!this.utilities.isNullOrUndefined(xtg.coldStartTime)){
-              const cold = eval(xtg.coldStartTime.replace('t', t));
-              if (cold)
-                responseState = environment.type_values.listThermalState.cold;
-            }
-            if(!this.utilities.isNullOrUndefined(xtg.hotStartTime)){
-              const hot = eval(xtg.hotStartTime.replace('t', t));
-              if (hot)
-                responseState = environment.type_values.listThermalState.hot;
-            }
-            if(!this.utilities.isNullOrUndefined(xtg.warmStartTime)){
-              const warm = eval(xtg.warmStartTime.replace('t', t));
-              if (warm)
-                responseState = environment.type_values.listThermalState.warm;
-            }
-          });
-          resolve(responseState);
+          resolve(this.defineThermalState(t, xmThermalGeneratingUnitFuels));
         }
       },
         errorGetFilterActions => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorGetFilterActions));
         });
     });
+  }
+
+  defineThermalState(t, xmThermalGeneratingUnitFuels){
+    let responseState: string = '';
+    xmThermalGeneratingUnitFuels.forEach(xtg => {
+      if(!this.utilities.isNullOrUndefined(xtg.coldStartTime)){
+        const cold = Function("return " + xtg.coldStartTime.replace('t', t))();
+        if (cold)
+          responseState = environment.type_values.listThermalState[1].name;
+      }
+      if(!this.utilities.isNullOrUndefined(xtg.hotStartTime)){
+        const hot = Function("return " + xtg.hotStartTime.replace('t', t))();
+        if (hot)
+          responseState = environment.type_values.listThermalState[0].name;
+      }
+      if(!this.utilities.isNullOrUndefined(xtg.warmStartTime)){
+        const warm = Function("return " + xtg.warmStartTime.replace('t', t))();
+        if (warm)
+          responseState = environment.type_values.listThermalState[2].name;
+      }
+    });
+    return responseState;
   }
 
   setListValuesRf(fields,itemList,action,defaultValueList){
