@@ -202,7 +202,6 @@ describe('SeguimientoCnoComponent', () => {
     expect(component.toolbarOptions).toEqual([
       {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
       {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
-      {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'},
       {
         text: 'Exportar Excel',
         tooltipText: 'Exportar Excel',
