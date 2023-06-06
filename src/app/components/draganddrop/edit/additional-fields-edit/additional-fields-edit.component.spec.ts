@@ -26,6 +26,7 @@ import { ActionsServiceEvent } from 'src/app/events/actions.service.Event';
 import additionalFieldsUtils from '@utils/template/additionalFieldsUtils';
 import { LocalStorageService } from '@services/local-storage.service';
 import { LocalStorageServiceMock } from '@utils/mocks/servicesMock/localStorageServiceMock';
+import { ActionsModel } from '@models/Actions.model';
 import { DailyGenerationService } from '@services/sio/daily-generation.service';
 import { of } from 'rxjs';
 
@@ -913,6 +914,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.actionList[3].push([[[{id: 'Lin0742'}]], environment.type_values.equipoCausante.label]);
     component.originalActionList = component.actionList;
+    component.copyActionList = component.actionList;
     component.setElementUnavailable(actionUnavailable);
     expect(component.actionList.length).toBeGreaterThanOrEqual(1);
   });
@@ -1085,7 +1087,26 @@ describe('AdditionalFieldsEditComponent', () => {
     component.setLabelAvailability();
     expect(component.actionList).not.toBeNull();
   });
-
+  it('test setListsCausesDetail', () => {
+    const item = {
+      description : environment.type_values.causeDetailCno,
+      domainType : {
+        name : environment.type_values.causeDetailCno,
+      },
+    };
+    const action = new ActionsModel();
+    action.actionTypeId = environment.type_values.indisponible.id;
+    action.elementId = 'Lin0468';
+    action.system = 'Generación';
+    action.qualityScheme = 'Otros';
+    action.causeOperationalId = environment.event;
+    action.causeDetailCno = 'Prueba';
+    component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.allAdditionalFields[0].description = 'Prueba';
+    component.setListsCausesDetail(item.domainType.name, component.allAdditionalFields);
+    expect(component.listCausesDetailCno.length).toBeGreaterThan(0);
+  });
   it('loadThemralAndConfiguration', () => {
     component.action = actionMock;
     spyOn(dailyGenerationService, 'getThermalGeneratingUnitsByElement').and.returnValue(of({...getThermalGeneratingUnitsMock}));

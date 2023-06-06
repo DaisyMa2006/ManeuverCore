@@ -103,6 +103,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
   isGeneratorElement = false;
   disabledAvailabilityField = false;
   listThermanlState: any;
+  listCausesDetailCno: any[];
+  listCausesDetailCnoAll: any[];
   loadingScreenService : LoadingScreenService;
   sioAlertService: SioAlertService;
 
@@ -329,6 +331,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
           let valueList = this.action['espName'];
           this.listFields.push([[this.suplementarySchemes, valueList], itemList.label]);
         })
+      this.showOrHideFieldCauseDetailCno(action, this.copyActionList, this.originalActionList);
+
       if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
         promises = promises.concat(this.loadThemralAndConfiguration(true, this.action['configurationId'], false));
       promises = promises.concat(this.iterationListForSetListField(action));
@@ -376,13 +380,18 @@ export class AdditionalFieldsEditComponent implements OnInit {
               .then((fields) => {
                 fields = fields.filter(itemFields => !itemFields.disabled);
                 this.listThermanlState = [...fields];
+                this.setListsCausesDetail(item.domainType.name, fields);   
+                           
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
                 fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action);
                 if (item.description == environment.type_values.detailedCauses) {
-                  ValueList = action['causeOrigin'];
+                  ValueList = action[''];
                   fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
                   ValueList = this.setValueListWhenCausadetallada(ValueList, fields);
                 }
+                if (item.description == environment.type_values.causeDetailCno){
+                  fields = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, environment.detailCausesCno.event, item.domainType.name);
+                } 
                 if (item.description == environment.type_values.detailedThermalState) 
                   fields = this.listThermanlState;                
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
@@ -641,6 +650,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             this.typeValuesService.getbytype(itemList.domainType.name).then((fields) => {
                 defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description,itemList.label);  
                 this.listThermanlState = [...fields];
+                this.setListsCausesDetail(itemList.domainType.name, fields);
                 this.setListValuesRf(fields,itemList,action,defaultValueList)
               })
               .catch((error) => {
@@ -768,6 +778,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
     if (itemList.description == environment.type_values.detailedThermalState) 
       fields = this.listThermanlState;
 
+    if (itemList.description == environment.type_values.causeDetailCno){
+      const dataFilter = action.causeOperationalId === environment.event ? environment.detailCausesCno.event : environment.detailCausesCno.maintenance;
+      fields = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, dataFilter, itemList.domainType.name);
+    } 
     fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId)
     defaultValueField = defaultValueList != null ? fields.filter(field => field.id == defaultValueList)[0] : '';
     this.listFields.push([[fields, (defaultValueField != '' && !isNullOrUndefined(defaultValueField)) ? defaultValueField.description : defaultValueField], itemList.label])
@@ -1051,10 +1065,17 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   valueChangeListWhenDefault(event, field, label,cause){
     this.action[this.convertString.lowerCaseFirstLetter(field.fieldName)] = isNullOrUndefined(event.itemData) ? null : event.itemData.id;
+    if(field.description === environment.type_values.causeDetailCno){
+      this.action.causeDetailCno = event.itemData.description;
+    }
     if (this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
       if (label.toLowerCase() == environment.type_values.cause.toLowerCase()) {
         this.copyActionList = JSON.parse(JSON.stringify(this.actionList));
-        this.compareValuesToReplace(this.originalActionList)
+      const dataFilter = this.action.causeOperationalId === environment.event ? environment.detailCausesCno.event : environment.detailCausesCno.maintenance;
+      this.listCausesDetailCno = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, dataFilter, environment.type_values.causeDetailCno);
+      const index = this.copyActionList[3].findIndex(list => list[1] === environment.type_values.detailedCauseCno.label);
+      this.copyActionList = this.additionalFieldsUtils.setListInActionList(index, this.listCausesDetailCno, this.copyActionList);  
+      this.compareValuesToReplace(this.originalActionList)
         this.loadAdditionalFieldByCause(cause.id, true);
       }
     }
@@ -1165,6 +1186,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.copyActionList = this.additionalFieldsUtils.hideDetailedCause(this.copyActionList);
       this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
       this.copyActionList = this.additionalFieldsUtils.hideEsp(this.copyActionList);
+      this.listCausesDetailCno = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, environment.detailCausesCno.maintenance, environment.type_values.causeDetailCno);
+      const index = this.copyActionList[3].findIndex(list => list[1] === environment.type_values.detailedCauseCno.label);
+      this.copyActionList = this.additionalFieldsUtils.setListInActionList(index, this.listCausesDetailCno, this.copyActionList); 
       if (this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
         disabledOriginInput = true;
       }
@@ -1173,7 +1197,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.copyActionList = this.additionalFieldsUtils.hideAssociateConsignment(this.copyActionList);
       this.copyActionList = this.additionalFieldsUtils.hideOriginField(this.copyActionList);
       this.copyActionList = this.additionalFieldsUtils.hideEsp(this.copyActionList);
-
+      this.listCausesDetailCno = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, environment.detailCausesCno.event, environment.type_values.causeDetailCno);
+      const index1 = this.copyActionList[3].findIndex(list => list[1] === environment.type_values.detailedCauseCno.label);
+      this.copyActionList = this.additionalFieldsUtils.setListInActionList(index1, this.listCausesDetailCno, this.copyActionList); 
       if (this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id) {
         disabledOriginInput = true;
         this.setCopyActionList();
@@ -1194,6 +1220,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.validateEmptyFields(this.actionList, null);
       this.disabledOriginField(disabledOriginInput)
     }, 1000);
+    this.showOrHideFieldCauseDetailCno(this.action, this.copyActionList, this.originalActionList);
     this.actionList = this.copyActionList;
   }
 
@@ -1414,6 +1441,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.equiposCausantesForModal = equiposCausante.filter(itemElementCausing => itemElementCausing.loadByModal);
       this.actionList[3][index][0][0] = JSON.parse(JSON.stringify(equiposCausante));
     }
+    const index1 = this.copyActionList[3].findIndex(list => list[1] === environment.type_values.detailedCauseCno.label);
+    this.copyActionList = this.additionalFieldsUtils.setListInActionList(index1, this.listCausesDetailCno, this.copyActionList);
   }
 
   getSubsystemsByElementId(elementId) {
@@ -1637,5 +1666,18 @@ export class AdditionalFieldsEditComponent implements OnInit {
   }
   setIsGenerator(){
     this.isGeneratorElement = this.utilities.getIsGeneretorElement(this.action.elementTypeId);
+  }
+  showOrHideFieldCauseDetailCno(action, actionList, fields){
+    if (this.additionalFieldsUtils.validateShowFieldCauseDetailCno(action)){
+      this.actionList = this.additionalFieldsUtils.showFieldAdditional(actionList, fields, 3, environment.type_values.causeDetailCno);
+    }else{
+      this.actionList = this.additionalFieldsUtils.hideFieldAdditional(actionList, 3, environment.type_values.causeDetailCno);
+    }
+  }
+  setListsCausesDetail(item, fields){
+    if(item === environment.type_values.causeDetailCno){
+      this.listCausesDetailCnoAll = [...fields];
+      this.listCausesDetailCno = [...fields];
+    }
   }
 }

@@ -57,6 +57,7 @@ export class ActionsModel extends Deserializable {
     system: string;
     originPanelId: string;
     causeOrigin: string;
+    causeDetailCno: string;
     additionalFieldsValue;
     unavailableActionId:string;
     subSystemUnavailableAction:string;
