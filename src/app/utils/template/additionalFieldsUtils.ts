@@ -216,15 +216,47 @@ export default class additionalFieldsUtils {
 
   changePositionCauseField(list) {
     if (list.length > 0) {      
-      let position = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == environment.type_values.cause.toLowerCase());
-      if (position == -1) {
-        return list;
-      }
-      let itemDeleted = list.splice(position, 1);
-      list.unshift(itemDeleted[0]);
+      list = [...this.orderFieldsActions(list,environment.type_values.cause.toLowerCase(),'first')];
+      list = [...this.orderFieldsActions(list,environment.type_values.configuration.toLowerCase(),'last')];
+      list = [...this.orderFieldsActions(list,environment.type_values.thermalState.toLowerCase(),'last')];
     }
     return list;
   }
+
+  orderFieldsActions(list: any, field: string, order:string): any {
+    let positionField = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == field);
+    if (positionField == -1) {
+      return list;
+    }else{
+      let itemDeleted =list.splice(positionField, 1);
+      order == 'last' ? list.push(itemDeleted[0]) : list.unshift(itemDeleted[0]);
+    }
+    return list;
+  }
+
+  changeListThermalConfigValue(list: any, dataThermal: any, dataConfig: any, configurationId: any, callLoad: boolean) {
+    if (list.length > 0) {      
+      list = [...this.setListThermalConfigFields(list,environment.type_values.configuration.toLowerCase(), dataConfig, configurationId, callLoad)];
+      list = [...this.setListThermalConfigFields(list,environment.type_values.thermalState.toLowerCase(), dataThermal, configurationId, callLoad)];
+    }
+    return list;
+  }
+
+  setListThermalConfigFields(list: any, field: string, data: any, configurationId: any, callLoad: boolean): any {
+    let positionField = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == field);
+    if (positionField == -1) {
+      return list;
+    }else{
+      if(field == environment.type_values.configuration.toLowerCase()) {
+        list[positionField][0][0] = data;
+        list[positionField][0][1] = configurationId;
+      }else if(callLoad){
+        list[positionField][0][1] = data;
+    }
+    }
+    return list;
+  }
+  
 
   equipoCausante(actions, elements, positionAction?) {
     if (!isNullOrUndefined(positionAction)) {

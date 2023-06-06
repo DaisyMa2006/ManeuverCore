@@ -14,12 +14,11 @@ import { TypeValuesService } from 'src/app/api/services/sio/type-values.service'
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControllerServiceMock';
 import { actionsMock, actionsOperativeAndNotOperative, actionSubirPotenciaActivaMock } from '@mocks/actionsMock';
-import { aditionalFieldsMock } from '@mocks/aditionalFieldsMock';
+import { aditionalFieldsMock, getThermalGeneratingUnitsMock } from '@mocks/aditionalFieldsMock';
 import {additionalFieldsData, Causelist, numberField, numberMVARField, textFieldsMock, actionMock, textFieldsListMock, consignmentListMock, groupConsignmentListMock, numberFieldMock, numberFieldConfigurationMock, numberFieldResultMock, actionCambioDisponibilidadMock, actionAdditionalFieldMock, suplementarySchemes } from '@mocks/additionalFieldsMock';
-import { elementsIndexDbMock, elementsMock } from '@mocks/elementsMock';
+import { elementsIndexDbMock } from '@mocks/elementsMock';
 import { environment } from 'src/environments/environment';
 import { ElementsService } from 'src/app/api/services/sio/elements.service';
-import { NumericTextBox } from '@syncfusion/ej2-inputs';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -28,6 +27,8 @@ import additionalFieldsUtils from '@utils/template/additionalFieldsUtils';
 import { LocalStorageService } from '@services/local-storage.service';
 import { LocalStorageServiceMock } from '@utils/mocks/servicesMock/localStorageServiceMock';
 import { ActionsModel } from '@models/Actions.model';
+import { DailyGenerationService } from '@services/sio/daily-generation.service';
+import { of } from 'rxjs';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
@@ -35,7 +36,7 @@ describe('AdditionalFieldsEditComponent', () => {
   let typeValuesService: TypeValuesService;
   let elementsService: ElementsService;
   let actionsService: ActionService;
-
+  let dailyGenerationService: DailyGenerationService;
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
@@ -55,6 +56,7 @@ describe('AdditionalFieldsEditComponent', () => {
         ElementsService,
         ActionsServiceEvent,
         ActionService,
+        DailyGenerationService,
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: DbService, useClass:DbServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
@@ -73,6 +75,7 @@ describe('AdditionalFieldsEditComponent', () => {
     typeValuesService = TestBed.get(TypeValuesService);
     elementsService = TestBed.get(ElementsService);
     actionsService = TestBed.get(ActionService);
+    dailyGenerationService = TestBed.get(DailyGenerationService);
     component = fixture.componentInstance;
   });
   
@@ -1102,5 +1105,27 @@ describe('AdditionalFieldsEditComponent', () => {
     component.allAdditionalFields[0].description = 'Prueba';
     component.setListsCausesDetail(item.domainType.name, component.allAdditionalFields);
     expect(component.listCausesDetailCno.length).toBeGreaterThan(0);
+  });
+  it('loadThemralAndConfiguration', () => {
+    component.action = actionMock;
+    spyOn(dailyGenerationService, 'getThermalGeneratingUnitsByElement').and.returnValue(of({...getThermalGeneratingUnitsMock}));
+    spyOn(component, 'defineThermalStateByOcurrencia').and.returnValue(Promise.resolve('Tibio'));
+    component.loadThemralAndConfiguration(true, '1256', false);
+    expect(component).toBeTruthy();
+  });
+
+  it('loadThemralAndConfiguration optionThermal false', () => {
+    component.action = actionMock;
+    spyOn(dailyGenerationService, 'getThermalGeneratingUnitsByElement').and.returnValue(of({...getThermalGeneratingUnitsMock}));
+    spyOn(component, 'defineThermalStateByOcurrencia').and.returnValue(Promise.resolve('Tibio'));
+    component.loadThemralAndConfiguration(false, '1256', true);
+    expect(component).toBeTruthy();
+  });
+
+  it('defineThermalStateByOcurrencia', () => {
+    component.action = actionMock;
+    spyOn(actionsService, 'filterActions').and.returnValue(Promise.resolve([actionMock]));
+    component.defineThermalStateByOcurrencia(getThermalGeneratingUnitsMock.thermalUnit.xmThermalGeneratingUnitFuels);
+    expect(component).toBeTruthy();
   });
 });

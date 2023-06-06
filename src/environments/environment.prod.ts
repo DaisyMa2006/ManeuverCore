@@ -8,7 +8,15 @@ export const environment = {
   sass_azure_storage: '?sp=r&st=2022-09-05T19:25:38Z&se=2032-09-06T03:25:38Z&spr=https&sv=2021-06-08&sr=c&sig=AVpeM9mgwGOtLlQA%2BlyP5BwHTagCDq%2Bt1vTlxrtdoUM%3D',
   base_hostweb: 'https://sio.xm.com.co/',
   menu_url: '/proyectos/operaciones',
+  type_actions_id:[
+    {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
+  ],
   type_values: {
+    listThermalState: [
+      {id:'97a16f0f-b0f8-4ab2-91cc-d542492189f1', name: 'Caliente'},
+      {id:'5928ad91-45a1-496d-8cf1-95b412e0abc4', name: 'Frío'},
+      {id:'3d1143d6-bf02-4b61-813e-2e0dfa9c4752', name: 'Tibio'}
+  ],
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
@@ -25,6 +33,8 @@ export const environment = {
     causesEventMasters: 'Tipo de causa',
     system: 'Sistemas',
     cause: 'Causa',
+    thermalState: 'Estado térmico',
+    configuration: 'Configuración',
     event: 'Evento',
     esp: 'Actuación ESP',
     cndInstructionString: 'Instrucción CND',
