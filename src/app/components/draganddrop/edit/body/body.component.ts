@@ -111,7 +111,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   stylefile = false;
   stylefileValidated = false;
   defaultValueAction: string = '';
-
+  actionConfigurationId: any;
   constructor(
     private flowService: FlowService,
     private auth: AuthenticationService,
@@ -124,6 +124,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   ngOnInit() {
+    this.actionConfigurationId = this.action['configurationId'];
     this.confirmationColor = environment.colors.confirmationColor;
     this.instructionColor = environment.colors.instructionColor;
     if (this.utilities.isNullOrUndefined(this.action.verificationNote)) { this.action.verificationNote = ''; }
@@ -405,7 +406,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   disableInstructionTimeByCause(event) {
     this.action.disabledInstructionTime = event;
     this.actions.forEach(element => {
-
+      
       if ((element.typeTimeAssociatedId == environment.instructionTime && element.id == this.action.id) || (element.parentTypeTimeAssociatedId == environment.instructionTime && element.parentTimeActionId == this.action.id)) {
         element.order = element.parentTimeActionId = element.parentTypeTimeAssociatedId = element.typeTimeAssociatedId = undefined;
         this.colorButtonAssociatedTime();
@@ -478,6 +479,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   ocurrenceTimeChecked() {
+    console.log("occurrenceBody490", this.action['configurationId'])
+    console.log("occurrenceBody491", this.actions[0]['configurationId'])
     this.instructionTime = this.action.instructionTime != null ? this.action.instructionTime : '0';
     this.instructionTime = this.instructionTime != '0' ? this.utils.convertDateFormatServer(this.instructionTime) : this.instructionTime;
     this.occurrenceTime = this.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(this.occurrenceTime);
@@ -502,8 +505,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
           this.changeOccurrenceTime.emit({ action: this.action });
+          console.log("occurrenceBody513", this.action['configurationId'])
         } else {
           this.changeOccurrenceTime.emit({ action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false });
+          console.log("occurrenceBody516", this.action['configurationId'])
         }
       } else {
 
