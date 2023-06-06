@@ -914,6 +914,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.actionList = [component.dateFields, component.numberFields, component.textFieldsList, component.listFields];
     component.actionList[3].push([[[{id: 'Lin0742'}]], environment.type_values.equipoCausante.label]);
     component.originalActionList = component.actionList;
+    component.copyActionList = component.actionList;
     component.setElementUnavailable(actionUnavailable);
     expect(component.actionList.length).toBeGreaterThanOrEqual(1);
   });
