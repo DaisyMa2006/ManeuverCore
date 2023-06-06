@@ -18,6 +18,7 @@ export default class additionalFieldsUtils {
     action.fileDocumentNumber = null;
     if(clearCauseOperational){action.causeOperationalId = null; action.newAvailability = null}
     action.causeOrigin = null;
+    action.causeDetailCno = null;
     action.additionalFieldsValue = null;
     return action;
   }
@@ -543,5 +544,43 @@ export default class additionalFieldsUtils {
       return item;
     })
     return resultObject;
+  }
+  setCausesDetailCno(allCausesCno, data, domain){
+    const dataFiltered:Array<TypeValueModel> = [];
+    if(domain === environment.type_values.causeDetailCno && !isNullOrUndefined(allCausesCno)){
+      return this.utils.filterArrayFromArrayAttributes(allCausesCno, data, 'id');
+    }
+    return dataFiltered;
+  }
+  showFieldAdditional(actionList, fields, positionActionList, valueToFind){
+    const exist = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+    if(exist !== -1){
+      return actionList;
+    }
+    const field = fields[positionActionList].find(item => item[1].toLowerCase() === valueToFind.toLowerCase())
+    if(!isNullOrUndefined(field)){
+      actionList[3].push(field);
+    }
+    return actionList;
+  }
+  hideFieldAdditional(actionList, positionActionList, valueToFind) {
+    const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+    if (positionField === -1) { return actionList; }
+    actionList[positionActionList].splice(positionField, 1);
+    return actionList;
+  }
+  setListInActionList(index, listCauseDetailCno, copyActionList, value){
+    if (index !== -1) {
+      copyActionList[3][index][0][0] = listCauseDetailCno;
+      if(value != null){
+        copyActionList[3][index][0][1] = value;
+      }
+    }
+    return copyActionList;
+  }
+  validateShowFieldCauseDetailCno(action){
+    return ((action.qualityScheme === 'Str' || action.qualityScheme === 'Stn') 
+    && (action.actionTypeId.toLowerCase() === environment.type_values.indisponible.id.toLowerCase() || action.actionTypeId === environment.cambioDisponibilidad.toLowerCase())
+    && (action.causeOperationalId.toLowerCase() === environment.event.toLowerCase() || action.causeOperationalId.toLowerCase() === environment.maneuver.toLowerCase()));
   }
 }

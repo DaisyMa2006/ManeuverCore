@@ -15,6 +15,7 @@ export const environment = {
     StatusCauses: 'Causas cambio estado',
     causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
+    causeDetailCno: 'Causa detallada CNO',
     detailedThermalState: 'Detalle para Cambio Estado',
     DateCausesAffectation: 'causas cambio fecha afectacion',
     statusEvent: 'Estado Evento',
@@ -66,6 +67,11 @@ export const environment = {
       description: 'Causa Cambio Disponibilidad',
       id: 'e555967f-140b-4ba2-a4b5-bd1486d6c12a',
       label: 'Causa detallada'
+    },
+    detailedCauseCno: {
+      description: 'Causa detallada CNO',
+      id: 'e555967f-140b-4ba2-a4b5-bd1486d6c12a',
+      label: 'Causa detallada CNO'
     },
     numeroRadicado: {
       description: 'Radicado de Documento',

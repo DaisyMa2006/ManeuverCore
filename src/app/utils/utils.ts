@@ -274,4 +274,12 @@ export default class Utils {
       });
     });
   }
+  filterArrayFromArrayAttributes(arrayData: any, arrayFilter, attribute: string){
+    const prueba = arrayData.filter((item) => {
+      return arrayFilter.indexOf(item[attribute].toUpperCase()) !== -1;
+    });
+    return arrayData.filter((item) => {
+      return arrayFilter.indexOf(item[attribute].toUpperCase()) !== -1;
+    });
+  }
 }
