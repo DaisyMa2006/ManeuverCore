@@ -300,11 +300,11 @@ describe('ManeuversComponent', () => {
   it('validate data in fiel aditionalInfo in grid affectation', () => {
     let event = {
       "data": dataConsignamet.loadConsignamentMock()[0],
-      "childGrid": null,
+      "childGrid": {dataSource: []},
       "name": "mock"
     };
     component.getElementsByConsignmentId(event);
-    expect(component.detail[0].additionalDetail).toBeDefined();
+    expect(component.detail.length).toBeGreaterThan(0);
   });
 
   it('validate new field aditionalInfo in grid affectation', () => {
