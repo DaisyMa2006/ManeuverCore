@@ -6,52 +6,84 @@
     <div class="e-dlg-header">{{titleModal}}</div>
   </ng-template>
   <ng-template #content>
-    <div class="grid">
-      <table>
-        <tr>
-          <th>Actividad</th>
-          <th>Fecha programada</th>
-          <th>Fecha real</th>
-          <th></th>
-        </tr>
-        <tr>
-          <td>
-            Consulta Agente
-          </td>
-          <th>14/04/2023 1403</th>
-          <th>14/04/2023 1403</th>
-          <th>Acciones</th>
-        </tr>
-        <tr>
-          <td>
-            Solicitud Agente
-          </td>
-          <th>14/04/2023 1403</th>
-          <th>14/04/2023 1403</th>
-          <th>Acciones</th>
-        </tr>
-        <tr>
-          <td>
-            Modificaciones
-          </td>
-          <th>14/04/2023 1403</th>
-          <th>14/04/2023 1403</th>
-          <th>Acciones</th>
-        </tr>
-        <tr>
-          <td>
-            Inconformidad Agente
-          </td>
-          <th>14/04/2023 1403</th>
-          <th>14/04/2023 1403</th>
-          <th>Acciones</th>
-        </tr>
-      </table>
+    <div class="row p-3">
+      <div class="col-md-3">
+        Actividad
+      </div>
+      <div class="col-md-3">
+        Fecha programada
+      </div>
+      <div class="col-md-3">
+        Fecha real
+      </div>
+      <div class="col-md-3">
+      </div>
+
+      <div class="col-md-12" *ngFor="let user of userRoleAvailable">
+        <div class="row">
+          <div class="col-md-3">
+            {{user.role}}
+          </div>
+          <div class="col-md-3">
+            {{user.timeDateAvailable}}
+          </div>
+          <div class="col-md-4">
+            <datetime #endDate (valueChange)="onchangeDataUser($event, user.role)"></datetime>
+          </div>
+          <div class="col-md-2">
+            <div id="endDateEdit" class="pt-2 ml-1">
+              <em class="sio-icon ico-enviado pointer pt-2 ml-1" style="font-size: 14px;"></em>
+              <em class="sio-icon ico-borrar pointer pt-2 ml-1" style="font-size: 14px;"></em>
+            </div>
+            <div id="endDateDelete" class="pt-2 ml-1">
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="col-md-12 pt-3">
+        Detalle
+      </div>
+      <div class="col-md-12">
+        <div class="row">
+          <div class="col-md-6">
+            Observación
+          </div>
+          <div class="col-md-6">
+            <combobox #description [text]="'Seleccione alguna opción'" [value]="'id'" [description]="'value'"
+                      [data]="descriptionData" [text]="'Seleccione acción'"
+                      (valueChange)="valueChangeDecription($event)" [enableClear]="false"
+                      #classificationCombo>
+            </combobox>
+            <div class="row">
+              <!--(change)="updateDescription($event)"-->
+              <div class="col-md-12" *ngIf="showTextArea">
+                 <textarea
+                   placeholder="Escriba la Observación"
+                   id="Description"
+                   class="form-control form-control-sm sio-textarea" rows="4" maxlength="50"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            Estado
+          </div>
+          <div class="col-md-6">
+            <!--(valueChange)="onChangeClassification($event)"-->
+            <combobox [text]="'Seleccione la causa'" [value]="'id'" [description]="'ame'"
+                      [data]="statusEvent"
+                      (valueChange)="valueChangeStatus($event)"
+                      #classificationCombo>
+            </combobox>
+          </div>
+        </div>
+      </div>
     </div>
   </ng-template>
   <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
     <button id="botonGuardar" type="button" class="btn sio-btn-primary"
-            (click)="saveEvent()">Guardar</button>
+            (click)="saveEvent()">Guardar
+    </button>
   </ng-template>
 </ejs-dialog>
