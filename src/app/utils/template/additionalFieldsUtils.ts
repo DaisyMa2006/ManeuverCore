@@ -219,6 +219,7 @@ export default class additionalFieldsUtils {
       list = [...this.orderFieldsActions(list,environment.type_values.cause.toLowerCase(),'first')];
       list = [...this.orderFieldsActions(list,environment.type_values.configuration.toLowerCase(),'last')];
       list = [...this.orderFieldsActions(list,environment.type_values.thermalState.toLowerCase(),'last')];
+      list = [...this.orderFieldsActions(list,environment.type_values.causeDetailCno.toLowerCase(),'last')];
     }
     return list;
   }
