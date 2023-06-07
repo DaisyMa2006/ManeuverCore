@@ -7,6 +7,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { statusEventMock } from '@mocks/statusMock';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
+import { UserMocks } from '@utils/mocks/userLogginMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
 import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
@@ -18,6 +19,8 @@ describe('EventsPanelComponent', () => {
   let component: EventsPanelComponent;
   let fixture: ComponentFixture<EventsPanelComponent>;
   let typeValuesService: TypeValuesService;
+  let service: AuthenticationService;
+  let userLogginMock = new UserMocks();
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -59,6 +62,10 @@ describe('EventsPanelComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(EventsPanelComponent);
     typeValuesService = TestBed.get(TypeValuesService);
+    service = TestBed.get(AuthenticationService);
+    service.user = () => {
+      return userLogginMock.loadUserLogginMock();
+    };
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

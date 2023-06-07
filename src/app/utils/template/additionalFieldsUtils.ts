@@ -18,6 +18,7 @@ export default class additionalFieldsUtils {
     action.fileDocumentNumber = null;
     if(clearCauseOperational){action.causeOperationalId = null; action.newAvailability = null}
     action.causeOrigin = null;
+    action.causeDetailCno = null;
     action.additionalFieldsValue = null;
     return action;
   }
@@ -215,15 +216,47 @@ export default class additionalFieldsUtils {
 
   changePositionCauseField(list) {
     if (list.length > 0) {      
-      let position = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == environment.type_values.cause.toLowerCase());
-      if (position == -1) {
-        return list;
-      }
-      let itemDeleted = list.splice(position, 1);
-      list.unshift(itemDeleted[0]);
+      list = [...this.orderFieldsActions(list,environment.type_values.cause.toLowerCase(),'first')];
+      list = [...this.orderFieldsActions(list,environment.type_values.configuration.toLowerCase(),'last')];
+      list = [...this.orderFieldsActions(list,environment.type_values.thermalState.toLowerCase(),'last')];
     }
     return list;
   }
+
+  orderFieldsActions(list: any, field: string, order:string): any {
+    let positionField = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == field);
+    if (positionField == -1) {
+      return list;
+    }else{
+      let itemDeleted =list.splice(positionField, 1);
+      order == 'last' ? list.push(itemDeleted[0]) : list.unshift(itemDeleted[0]);
+    }
+    return list;
+  }
+
+  changeListThermalConfigValue(list: any, dataThermal: any, dataConfig: any, configurationId: any, callLoad: boolean) {
+    if (list.length > 0) {      
+      list = [...this.setListThermalConfigFields(list,environment.type_values.configuration.toLowerCase(), dataConfig, configurationId, callLoad)];
+      list = [...this.setListThermalConfigFields(list,environment.type_values.thermalState.toLowerCase(), dataThermal, configurationId, callLoad)];
+    }
+    return list;
+  }
+
+  setListThermalConfigFields(list: any, field: string, data: any, configurationId: any, callLoad: boolean): any {
+    let positionField = list.findIndex(item => item[1] != undefined && item[1].toLowerCase() == field);
+    if (positionField == -1) {
+      return list;
+    }else{
+      if(field == environment.type_values.configuration.toLowerCase()) {
+        list[positionField][0][0] = data;
+        list[positionField][0][1] = configurationId;
+      }else if(callLoad){
+        list[positionField][0][1] = data;
+    }
+    }
+    return list;
+  }
+  
 
   equipoCausante(actions, elements, positionAction?) {
     if (!isNullOrUndefined(positionAction)) {
@@ -543,5 +576,43 @@ export default class additionalFieldsUtils {
       return item;
     })
     return resultObject;
+  }
+  setCausesDetailCno(allCausesCno, data, domain){
+    const dataFiltered:Array<TypeValueModel> = [];
+    if(domain === environment.type_values.causeDetailCno && !isNullOrUndefined(allCausesCno)){
+      return this.utils.filterArrayFromArrayAttributes(allCausesCno, data, 'id');
+    }
+    return dataFiltered;
+  }
+  showFieldAdditional(actionList, fields, positionActionList, valueToFind){
+    const exist = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+    if(exist !== -1){
+      return actionList;
+    }
+    const field = fields[positionActionList].find(item => item[1].toLowerCase() === valueToFind.toLowerCase())
+    if(!isNullOrUndefined(field)){
+      actionList[3].push(field);
+    }
+    return actionList;
+  }
+  hideFieldAdditional(actionList, positionActionList, valueToFind) {
+    const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+    if (positionField === -1) { return actionList; }
+    actionList[positionActionList].splice(positionField, 1);
+    return actionList;
+  }
+  setListInActionList(index, listCauseDetailCno, copyActionList, value){
+    if (index !== -1) {
+      copyActionList[3][index][0][0] = listCauseDetailCno;
+      if(value != null){
+        copyActionList[3][index][0][1] = value;
+      }
+    }
+    return copyActionList;
+  }
+  validateShowFieldCauseDetailCno(action){
+    return ((action.qualityScheme === 'Str' || action.qualityScheme === 'Stn') 
+    && (action.actionTypeId.toLowerCase() === environment.type_values.indisponible.id.toLowerCase() || action.actionTypeId === environment.cambioDisponibilidad.toLowerCase())
+    && (action.causeOperationalId.toLowerCase() === environment.event.toLowerCase() || action.causeOperationalId.toLowerCase() === environment.maneuver.toLowerCase()));
   }
 }

@@ -108,21 +108,33 @@ describe('CreateEventMasterComponent', () => {
   });
 
   it('should test ensDataBound with permission', () => {
-    component.grid = jasmine.createSpyObj('GridComponent', ['refresh', 'toolbarModule']);
+    component.grid = jasmine.createSpyObj('GridComponent', ['clearSelection', 'refresh', 'toolbarModule', 'Toolbar', 'renderModule']);
     component.grid.refresh = () => { };
+    component.grid.clearSelection = () => { };
     component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
     component.grid.toolbarModule.enableItems = () => { };
-    component.validated = {EVM_CREAR_EVENTO_MAESTRO: true}
+    component.gridEns = jasmine.createSpyObj('GridComponent', ['clearSelection', 'refresh', 'toolbarModule', 'Toolbar', 'renderModule']);
+    component.gridEns.refresh = () => { };
+    component.gridEns.clearSelection = () => { };
+    component.gridEns.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.gridEns.toolbarModule.enableItems = () => { };
+    component.validated = {EVM_CREAR_EVENTO_MAESTRO: true};
     component.ensDataBound();
     expect(component).toBeTruthy();
   });
 
   it('should test ensDataBound without permission', () => {
-    component.grid = jasmine.createSpyObj('GridComponent', ['refresh', 'toolbarModule']);
+    component.grid = jasmine.createSpyObj('GridComponent', ['clearSelection', 'refresh', 'toolbarModule', 'Toolbar', 'renderModule']);
     component.grid.refresh = () => { };
+    component.grid.clearSelection = () => { };
     component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
     component.grid.toolbarModule.enableItems = () => { };
-    component.validated = {EVM_CREAR_EVENTO_MAESTRO: false}
+    component.gridEns = jasmine.createSpyObj('GridComponent', ['clearSelection', 'refresh', 'toolbarModule', 'Toolbar', 'renderModule']);
+    component.gridEns.refresh = () => { };
+    component.gridEns.clearSelection = () => { };
+    component.gridEns.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.gridEns.toolbarModule.enableItems = () => { };
+    component.validated = {EVM_CREAR_EVENTO_MAESTRO: false};
     component.ensDataBound();
     expect(component).toBeTruthy();
   });

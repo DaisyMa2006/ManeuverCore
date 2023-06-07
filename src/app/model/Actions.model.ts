@@ -57,6 +57,7 @@ export class ActionsModel extends Deserializable {
     system: string;
     originPanelId: string;
     causeOrigin: string;
+    causeDetailCno: string;
     additionalFieldsValue;
     unavailableActionId:string;
     subSystemUnavailableAction:string;
@@ -96,7 +97,8 @@ export class ActionsModel extends Deserializable {
     daysBetween: any;
     plantCEN: string;
     reverseNotificationGenerated: boolean;
-    configurationId: string;
+    configurationId: number;
+    configurationDesc: string;
     thermalStateId: string;
     //#region Informacion Adicional
     notification?: NotificationModel;
