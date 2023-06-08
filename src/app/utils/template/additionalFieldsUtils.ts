@@ -597,9 +597,11 @@ export default class additionalFieldsUtils {
     return actionList;
   }
   hideFieldAdditional(actionList, positionActionList, valueToFind) {
-    const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
-    if (positionField === -1) { return actionList; }
-    actionList[positionActionList].splice(positionField, 1);
+    if(actionList[positionActionList] != undefined && actionList[positionActionList] != null && actionList[positionActionList] != undefined){
+      const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+      if (positionField === -1) { return actionList; }
+      actionList[positionActionList].splice(positionField, 1);
+    }
     return actionList;
   }
   setListInActionList(index, listCauseDetailCno, copyActionList, value){
