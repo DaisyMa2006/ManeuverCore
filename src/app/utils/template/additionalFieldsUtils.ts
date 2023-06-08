@@ -219,6 +219,7 @@ export default class additionalFieldsUtils {
       list = [...this.orderFieldsActions(list,environment.type_values.cause.toLowerCase(),'first')];
       list = [...this.orderFieldsActions(list,environment.type_values.configuration.toLowerCase(),'last')];
       list = [...this.orderFieldsActions(list,environment.type_values.thermalState.toLowerCase(),'last')];
+      list = [...this.orderFieldsActions(list,environment.type_values.causeDetailCno.toLowerCase(),'last')];
     }
     return list;
   }
@@ -596,9 +597,11 @@ export default class additionalFieldsUtils {
     return actionList;
   }
   hideFieldAdditional(actionList, positionActionList, valueToFind) {
-    const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
-    if (positionField === -1) { return actionList; }
-    actionList[positionActionList].splice(positionField, 1);
+    if(actionList[positionActionList] != undefined && actionList[positionActionList] != null && actionList[positionActionList] != undefined){
+      const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+      if (positionField === -1) { return actionList; }
+      actionList[positionActionList].splice(positionField, 1);
+    }
     return actionList;
   }
   setListInActionList(index, listCauseDetailCno, copyActionList, value){
