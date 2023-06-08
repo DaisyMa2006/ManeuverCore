@@ -28,7 +28,7 @@
             <div class="col-md-2">
               <label class="title m-0">Fecha final</label>
               <div class="div-date d-block mt-1">
-                <datetime #endDate id="endDate" [date]="valueEndDate" [format]="'dd/MM/yyyy HH:mm'" (valueChange)="changeData($event,'endDate')">
+                <datetime #endDate id="endDate" [date]="valueEndDate" [format]="'MM/dd/yyyy HH:mm'" (valueChange)="changeData($event,'endDate')">
                 </datetime>
               </div>
             </div>
