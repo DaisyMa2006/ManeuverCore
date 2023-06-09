@@ -385,12 +385,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
                 fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action);
                 if (item.description == environment.type_values.detailedCauses) {
-                  ValueList = action[''];
+                  ValueList = action['causeOrigin'];
                   fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
                   ValueList = this.setValueListWhenCausadetallada(ValueList, fields);
                 }
                 if (item.description == environment.type_values.causeDetailCno){
+                  ValueList = action['causeDetailCno'];
                   fields = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, environment.detailCausesCno.event, item.domainType.name);
+                  ValueList = this.additionalFieldsUtils.setValueInList(ValueList, fields);
                 } 
                 if (item.description == environment.type_values.detailedThermalState) 
                   fields = this.listThermanlState;                
