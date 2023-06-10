@@ -400,6 +400,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   action = '';
   actionBegin(args) {
+    debugger
+    if (args.requestType == "sorting") {
+      this.action = args.direction != undefined ? args.direction : this.action;
+    }
+  }
+
+  actionBeginChild(args) {
+    debugger
     if (args.requestType == "sorting") {
       this.action = args.direction != undefined ? args.direction : this.action;
     }
@@ -450,7 +458,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         { field: 'additionalDetail', headerText: 'Detalles', textAlign: 'Center', width: 200 }
       ],
       allowSorting: true,
-      sortSettings: { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' },{ field: 'scheduledEndDate', direction: 'Ascending' },{ field: 'name', direction: 'Ascending' }] },
+      // sortSettings: { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' },{ field: 'scheduledEndDate', direction: 'Ascending' },{ field: 'name', direction: 'Ascending' }] },
       queryCellInfo: this.headerCellInfo,
     };
   }
@@ -1721,13 +1729,35 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         } else {
           affe.substation = 'SubArea No Definida';
         }
-
-        event.childGrid.dataSource = [...this.detail];
-
       } catch (error) {
         this.sioAlert.userMessages('error', `Error cargando la afectación para el elemento ${affectation.elementId}`);
       }
     });
+    this.detail.sort((a, b) => {
+      if (moment(a.scheduledStartDate) < moment(b.scheduledStartDate)) {
+        return -1;
+      } else if (moment(a.scheduledStartDate) > moment(b.scheduledStartDate)) {
+        return 1;
+      } else {
+        if (moment(a.scheduledEndDate) < moment(b.scheduledEndDate)) {
+          return -1;
+        } else if (moment(a.scheduledEndDate) > moment(b.scheduledEndDate)) {
+          return 1;
+        } else {
+          if (a.name < b.name) {
+            return -1;
+          } else if (a.name > b.name) {
+            return 1;
+          } else {
+            return 0;
+          }
+        }
+      }
+    });
+    let affElementFirst = this.detail.filter(dt => dt.name == event.data.element.name);
+    this.detail.filter(dt => dt.name != event.data.element.name).forEach(ae => { affElementFirst.push(ae); });
+    this.detail = [...affElementFirst];
+    event.childGrid.dataSource = [...this.detail];
   }
 
   clearForm() {
