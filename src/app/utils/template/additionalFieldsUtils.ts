@@ -586,7 +586,7 @@ export default class additionalFieldsUtils {
     return dataFiltered;
   }
   showFieldAdditional(actionList, fields, positionActionList, valueToFind){
-    const exist = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+    const exist = actionList[positionActionList] != undefined ? actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase()) : 0;
     if(exist !== -1){
       return actionList;
     }
@@ -597,9 +597,11 @@ export default class additionalFieldsUtils {
     return actionList;
   }
   hideFieldAdditional(actionList, positionActionList, valueToFind) {
-    const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
-    if (positionField === -1) { return actionList; }
-    actionList[positionActionList].splice(positionField, 1);
+    if(actionList[positionActionList] != undefined && actionList[positionActionList] != null && actionList[positionActionList] != undefined){
+      const positionField = actionList[positionActionList].findIndex(item => item[1].toLowerCase() === valueToFind.toLowerCase());
+      if (positionField === -1) { return actionList; }
+      actionList[positionActionList].splice(positionField, 1);
+    }
     return actionList;
   }
   setListInActionList(index, listCauseDetailCno, copyActionList, value){
@@ -615,5 +617,17 @@ export default class additionalFieldsUtils {
     return ((action.qualityScheme === 'Str' || action.qualityScheme === 'Stn') 
     && (action.actionTypeId.toLowerCase() === environment.type_values.indisponible.id.toLowerCase() || action.actionTypeId === environment.cambioDisponibilidad.toLowerCase())
     && (action.causeOperationalId.toLowerCase() === environment.event.toLowerCase() || action.causeOperationalId.toLowerCase() === environment.maneuver.toLowerCase()));
+  }
+  setValueInList(ValueList, fields): string{
+    if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
+      if (fields.length > 0) {
+        const field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
+        if (!isNullOrUndefined(field)) {
+          return field.id;
+        }
+        else { return null; }
+      }
+      else { return null; }
+    }
   }
 }

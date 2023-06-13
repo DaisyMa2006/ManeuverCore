@@ -58,9 +58,9 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   clearSearch(): void {
-    this.valueInitialDate = moment(new Date()).date(1).format('MM/DD/YYYY HH:mm');
+    this.valueInitialDate =  moment(Date.now()).date(1).subtract(1, 'month').set({hour: 0, minute: 0}).format('MM/DD/YYYY HH:mm');
     this.initialDate.setValue(new Date(this.valueInitialDate));
-    this.valueEndDate = moment(new Date()).endOf('month').set({hour: 23, minute: 59}).format('MM/DD/YYYY  HH:mm');
+    this.valueEndDate = moment(Date()).set({hour: 23, minute: 59}).format('MM/DD/YYYY HH:mm');
     this.endDate.setValue(new Date(this.valueEndDate));
   }
 
