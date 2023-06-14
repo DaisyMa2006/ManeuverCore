@@ -922,34 +922,26 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   }
 
   showButtonIsSeguimiento(data) {
-    const today = moment();
     const tomorrow = moment().add(1, 'day');
     switch (true) {
       case moment(data.timeConsultAgent).isBefore(tomorrow, 'day'):
         return true;
-        break;
       case moment(data.timeModifications).isBefore(tomorrow, 'day'):
         return true;
-        break;
       case moment(data.timeReportModification).isBefore(tomorrow, 'day'):
         return true;
-        break;
       case moment(data.timeRequestAgent).isBefore(tomorrow, 'day'):
         return true;
-        break;
       case moment(data.timeUncomfortableAgent).isBefore(tomorrow, 'day'):
         return true;
-        break;
       default:
-        // Handle the default case here
-        break;
+        return true;
     }
     return false;
   }
 
   getDataIsSeguimiento(data) {
     let responseData = '';
-    const today = moment();
     const tomorrow = moment().add(1, 'day');
 
     switch (true) {
