@@ -112,15 +112,17 @@
                 </e-column>
                 <e-column field='ensValue' headerText='Valor ENS' [filter]='filter' width='70'>
                 </e-column>
-                <e-column headerText='Gestion de tiempos' [filter]='filter' width='70'>
+                <e-column headerText='Gestión de tiempos' [filter]='filter' width='70'>
                     <ng-template #template let-data>
                         <div class="row col-md-12">
                             <div class="div-secuencias d-inline-flex sio-mt-10">
                                 <ejs-tooltip
                                   content="Crear Gestion de tiempo">
                                     <div class="text-right sio-mt-10"  (click)="showModalManagementTime(data)">
-                                        <em [ngClass]="'color-gray'"
+                                        <em [ngClass]="data.statusTimeType.value === 'Finalizado' ? 'color-black' : showButtonIsSeguimiento(data) ? 'color-blue' :'color-gray'"
                                             class="sio-icon ico-tiempo-lighter create-maneuvers-ico"></em>
+                                        <label *ngIf="data.statusTimeType.value === 'Finalizado'">{{moment(data.timeReportModification).format('YYYY/MM/DD HH:MM')}}</label>
+                                        <label *ngIf="data.statusTimeType.value === 'Seguimiento'">{{moment(getDataIsSeguimiento(data)).format('YYYY/MM/DD HH:MM')}}</label>
                                     </div>
                                 </ejs-tooltip>
                             </div>

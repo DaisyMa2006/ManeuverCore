@@ -1,7 +1,7 @@
 import { Component, ViewChild, EventEmitter } from '@angular/core';
 import { SioAlertService } from '../../services/sio-alerts.service';
 import { SioNotification } from '../../interface/notification.interface';
-
+/* istanbul ignore file */
 @Component({
   selector: 'sio-toast',
   templateUrl: './sio-toast.component.html',

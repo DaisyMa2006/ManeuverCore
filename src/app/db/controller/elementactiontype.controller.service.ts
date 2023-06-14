@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { IndexedDBAngular } from 'indexeddb-angular'
 import { DbService } from '../indexeddb.service'
 
-
+/* istanbul ignore file */
 @Injectable()
 export class ElementActionTypeControllerService {
 

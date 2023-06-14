@@ -6,48 +6,58 @@
     <div class="e-dlg-header">{{titleModal}}</div>
   </ng-template>
   <ng-template #content>
-    <div class="row p-3">
-      <div class="col-md-3">
-        Actividad
+    <div class="row">
+      <div class="col-md-3 pb-2">
+        <label class="title">Actividad</label>
       </div>
       <div class="col-md-3">
-        Fecha programada
+        <label class="title">Fecha programada</label>
       </div>
       <div class="col-md-3">
-        Fecha real
+        <label class="title">Fecha Real</label>
       </div>
       <div class="col-md-3">
       </div>
-
-      <div class="col-md-12" *ngFor="let user of userRoleAvailable">
+      <div class="col-md-12" *ngFor="let user of userRoleAvailable; index as i">
         <div class="row">
-          <div class="col-md-3">
-            {{user.role}}
+          <div class="col-md-3 pb-2">
+            <label class="title">{{MANAGEMENTTIMEROLE[user.role]}}</label>
+
           </div>
-          <div class="col-md-3">
-            {{user.timeDateAvailable}}
+          <div class="col-md-3 pb-2">
+            <label class="title">{{moment(user.timeDateAvailable).format('YYYY/MM/DD HH:MM')}}</label>
           </div>
-          <div class="col-md-4">
-            <datetime #endDate (valueChange)="onchangeDataUser($event, user.role)"></datetime>
+          <div class="col-md-4 pb-2">
+            <datetime [enabled]="!updateColumn[user.role]" [enableEdit]="!updateColumn[user.role]" [date]='dateActivity[user.role]' [min]="user.timeDateAvailable" (valueChange)="onchangeDataUser($event, user.role)"></datetime>
+            <span class="m-1 sio-message-error" *ngIf="showErrorColumn[user.role]">Ingrese una fecha válida.</span>
           </div>
-          <div class="col-md-2">
-            <div id="endDateEdit" class="pt-2 ml-1">
-              <em class="sio-icon ico-enviado pointer pt-2 ml-1" style="font-size: 14px;"></em>
-              <em class="sio-icon ico-borrar pointer pt-2 ml-1" style="font-size: 14px;"></em>
+          <div class="col-md-2 pb-2">
+            <div id="endDateEdit" *ngIf="!updateColumn[user.role]" class="pt-2 ml-1">
+              <span (click)="uploadDatetime(user.role)">
+                <em class="sio-icon ico-enviado pointer pt-2 ml-1" style="font-size: 14px;"></em>
+              </span>
+
+            </div>
+            <div id="endEdit" *ngIf="updateColumn[user.role]" class="pt-2 ml-1">
+               <span (click)="resetUpdate(user.role)">
+                <em class="sio-icon ico-editar pointer pt-2 ml-1" style="font-size: 14px;"></em>
+              </span>
+              <span (click)="cleanDateTime(user.role)">
+                <em class="sio-icon ico-borrar pointer pt-2 ml-1" style="font-size: 14px;"></em>
+              </span>
             </div>
             <div id="endDateDelete" class="pt-2 ml-1">
             </div>
           </div>
-
         </div>
       </div>
-      <div class="col-md-12 pt-3">
-        Detalle
+      <div class="col-md-12 pt-3 pb-2">
+        <label class="title">Detalle</label>
       </div>
       <div class="col-md-12">
         <div class="row">
           <div class="col-md-6">
-            Observación
+            <label class="title">Observación</label>
           </div>
           <div class="col-md-6">
             <combobox #description [text]="'Seleccione alguna opción'" [value]="'id'" [description]="'value'"
@@ -55,26 +65,31 @@
                       (valueChange)="valueChangeDecription($event)" [enableClear]="false"
                       #classificationCombo>
             </combobox>
+            <span class="m-1 sio-message-error" *ngIf="this.showErrorDescription">Debes seleccionar alguna opcion.</span>
             <div class="row">
               <!--(change)="updateDescription($event)"-->
               <div class="col-md-12" *ngIf="showTextArea">
                  <textarea
+                   [(ngModel)]="descriptionText"
                    placeholder="Escriba la Observación"
                    id="Description"
                    class="form-control form-control-sm sio-textarea" rows="4" maxlength="50"></textarea>
               </div>
+              <span class="m-1 sio-message-error" *ngIf="this.showErrorTextDescription">Debes ingresar una descripcion menor a 200.</span>
+
             </div>
           </div>
           <div class="col-md-6">
-            Estado
+            <label class="title">Estado</label>
           </div>
           <div class="col-md-6">
             <!--(valueChange)="onChangeClassification($event)"-->
-            <combobox [text]="'Seleccione la causa'" [value]="'id'" [description]="'ame'"
+            <combobox [text]="'Seleccione el estado'" [value]="'id'" [description]="'value'"
                       [data]="statusEvent"
                       (valueChange)="valueChangeStatus($event)"
                       #classificationCombo>
             </combobox>
+            <span class="m-1 sio-message-error" *ngIf="this.showErrorEstatus">Debes ingresar alguna opcion.</span>
           </div>
         </div>
       </div>
