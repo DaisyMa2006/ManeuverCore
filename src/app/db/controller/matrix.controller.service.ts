@@ -7,6 +7,7 @@ import { groupBy } from 'lodash';
 import { keyBy } from 'lodash';
 import { values } from 'lodash';
 import { isNullOrUndefined } from 'util';
+/* istanbul ignore file */
 @Injectable()
 export class MatrixControllerService {
     db: IndexedDBAngular

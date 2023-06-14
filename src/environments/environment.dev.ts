@@ -33,6 +33,8 @@ export const environment = {
     causesEventMasters: 'Tipo de causa',
     system: 'Sistemas',
     cause: 'Causa',
+    detailManagementTime: 'Descripción gestión de tiempo',
+    statusManagementTime: 'Estado gestión de tiempo',
     thermalState: 'Estado térmico',
     configuration: 'Configuración',
     event: 'Evento',

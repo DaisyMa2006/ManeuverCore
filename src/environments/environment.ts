@@ -32,6 +32,8 @@ export const environment = {
     eventType: 'Tipo de Evento',
     classificationEvent: "Clasificación CND de Eventos",
     causesEventMasters: 'Tipo de causa',
+    detailManagementTime: 'Descripción gestión de tiempo',
+    statusManagementTime: 'Estado gestión de tiempo',
     system: 'Sistemas',
     cause: 'Causa',
     thermalState: 'Estado térmico',

@@ -168,6 +168,7 @@ import { ModalSeguimientoCnoComponent } from './components/modal-seguimiento-cno
 import { ModalEventsMastersComponent } from './components/modal-events-masters/modal-events-masters.component';
 import { ModalElementsMasterComponent } from './components/modal-elements-master/modal-elements-master.component';
 import {ElementsServiceEvent} from './events/elements.service.event';
+import { ManagementTimeEventComponent } from './components/events-maneuvers-masters/management-time-event/management-time-event.component';
 
 @NgModule({
   declarations: [
@@ -265,6 +266,7 @@ import {ElementsServiceEvent} from './events/elements.service.event';
     ModalSeguimientoCnoComponent,
     ModalEventsMastersComponent,
     ModalElementsMasterComponent,
+    ManagementTimeEventComponent,
   ],
   entryComponents: [
     MessageComponent
