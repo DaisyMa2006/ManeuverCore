@@ -935,9 +935,8 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       case moment(data.timeUncomfortableAgent).isBefore(tomorrow, 'day'):
         return true;
       default:
-        return true;
+        return false;
     }
-    return false;
   }
 
   getDataIsSeguimiento(data) {
