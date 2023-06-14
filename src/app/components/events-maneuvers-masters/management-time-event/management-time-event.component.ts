@@ -66,10 +66,6 @@ export class ManagementTimeEventComponent implements OnInit {
     }
   }
 
-  closeModal() {
-
-  }
-
   onDialogClose() {
     this.dateActivity = [];
     this.showErrorEstatus = false;

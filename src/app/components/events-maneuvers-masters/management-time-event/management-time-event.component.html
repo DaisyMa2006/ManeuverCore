@@ -67,7 +67,6 @@
             </combobox>
             <span class="m-1 sio-message-error" *ngIf="this.showErrorDescription">Debes seleccionar alguna opcion.</span>
             <div class="row">
-              <!--(change)="updateDescription($event)"-->
               <div class="col-md-12" *ngIf="showTextArea">
                  <textarea
                    [(ngModel)]="descriptionText"
@@ -83,7 +82,6 @@
             <label class="title">Estado</label>
           </div>
           <div class="col-md-6">
-            <!--(valueChange)="onChangeClassification($event)"-->
             <combobox [text]="'Seleccione el estado'" [value]="'id'" [description]="'value'"
                       [data]="statusEvent"
                       (valueChange)="valueChangeStatus($event)"
@@ -96,7 +94,7 @@
     </div>
   </ng-template>
   <ng-template #footerTemplate>
-    <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
+    <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="onDialogClose()">Cancelar</button>
     <button id="botonGuardar" type="button" class="btn sio-btn-primary"
             (click)="saveEvent()">Guardar
     </button>
