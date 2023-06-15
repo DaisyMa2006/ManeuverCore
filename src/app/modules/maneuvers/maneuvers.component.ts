@@ -1534,9 +1534,28 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realEndDateConsignmentIsOk = false;
     }
+    const flagValidateDisableDateRealEnd = this.validateDisableDateRealEnd(index);
+    this.realEndDateConsignmentIsOk = flagValidateDisableDateRealEnd;
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
     this.lockValidate = !data.consignmentImpact.operativeImpact;
+  }
+  validateDisableDateRealEnd(index){
+    const affectationsPrincipalElements = this.data[index].affectations.filter(x => x.elementId === this.data[index].elementId
+      && moment(this.date).format('YYYY-MM-DD') === moment(x.realEndDate).format('YYYY-MM-DD')
+      );
+    let flagDisableEndDate = false;
+    if(affectationsPrincipalElements.length > 0){
+      const affectationsWithEndDate = affectationsPrincipalElements.filter(x=> x.realEndDate != null && x.realStartDate != null);
+      if(affectationsWithEndDate.length === affectationsPrincipalElements.length){
+        flagDisableEndDate = true;
+      }
+    }else{
+      if(this.data[index].realStartDate){
+        flagDisableEndDate = true;
+      }
+    }
+    return flagDisableEndDate;
   }
 
   // Si no existe registro real de fecha/hora de inicio para la consignación, se deshabilitará el registro 

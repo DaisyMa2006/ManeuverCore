@@ -621,9 +621,9 @@ export default class additionalFieldsUtils {
   setValueInList(ValueList, fields): string{
     if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
       if (fields.length > 0) {
-        const field = fields.find(itemField => itemField.description.toLowerCase() == ValueList.toLowerCase());
-        if (!isNullOrUndefined(field)) {
-          return field.id;
+        const field = fields.filter(itemField => itemField.description.toLowerCase() === ValueList.toLowerCase());
+        if (!isNullOrUndefined(field) && field.length > 0) {
+          return field[0].id;
         }
         else { return null; }
       }

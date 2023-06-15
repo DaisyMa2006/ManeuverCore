@@ -1409,18 +1409,21 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         const consignmentAux = this.mapObject(consignment, true);
         consignmentAux.RealEndDate = action.occurrenceTime;
         consignmentAux.UpdateDate = dateService;
-        consignmentAux.NewStatusId = consignmentAux.ActualStatusId;
+        consignmentAux.NewStatusId = environment.type_values.statusConsignmentExecuted;
         if(moment(consignment.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
           arrayConsignments.push(consignmentAux);
         }
+        consignmentAux.Affectations.sort((a, b) => (new Date(moment(a.ScheduledEndDate).format('YYYY-MM-DD')) > new Date(moment(b.ScheduledEndDate).format('YYYY-MM-DD')) ? -1 : 1));
+        let cont = 0;
         for (const affectation of consignmentAux.Affectations) {
           const affectationAux = this.mapObject(affectation, true);
           if(action.elementId === affectationAux.ElementId
             && moment(affectation.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
-              affectationAux.RealEndDate = action.occurrenceTime;
+              affectationAux.RealEndDate = cont === 0 ? action.occurrenceTime : consignmentAux.ScheduledEndDate;
               affectationAux.CauseRealEndDateChangeId = environment.defaultCauseAffectationId.toLowerCase();
               arrayAffectations.push(affectationAux);
           }
+          cont = cont ++;
         }
       }
       this.maneuverService.updateConsignmentsAutomatic({consignments: arrayConsignments,affectations: arrayAffectations}
