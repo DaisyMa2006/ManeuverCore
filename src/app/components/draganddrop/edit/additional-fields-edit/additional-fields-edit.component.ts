@@ -391,7 +391,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 }
                 if (item.description == environment.type_values.causeDetailCno){
                   ValueList = action['causeDetailCno'];
-                  fields = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, environment.detailCausesCno.event, item.domainType.name);
+                  const fieldsCausesDetailCno = action.causeOperationalId === environment.event ? environment.detailCausesCno.event : environment.detailCausesCno.maintenance;
+                  fields = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, fieldsCausesDetailCno, item.domainType.name);
                   ValueList = this.additionalFieldsUtils.setValueInList(ValueList, fields);
                 } 
                 if (item.description == environment.type_values.detailedThermalState) 
