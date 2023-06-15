@@ -205,7 +205,23 @@ describe('EventsMastersComponent', () => {
     component.toolbarClick(args);
     expect(component.eventMastersValidity.showModal).toHaveBeenCalled();
   });
-  
+  it('should test toolbarClick when the button selected is btnLoadEns', () => {
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
+    let args = {item: {id: 'btnLoadEns'}};
+    spyOn(component, 'openbulkUploadEnsModal');
+    component.eventMastersValidity = jasmine.createSpyObj('eventMastersValidity', ['showModal']);
+    component.toolbarClick(args);
+    expect(component.openbulkUploadEnsModal).toHaveBeenCalled();
+  });
+
+  it('should test toolbarClick when the button selected is btnSAEBEvent', () => {
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
+    let args = {item: {id: 'btnSAEBEvent'}};
+    component.eventMastersSAEBNoSurpasses = jasmine.createSpyObj('eventMastersSAEBNoSurpasses', ['showModalMasterEventSAEB']);
+    component.toolbarClick(args);
+    expect(component.eventMastersSAEBNoSurpasses.showModalMasterEventSAEB).toHaveBeenCalled();
+  });
+
   it('should test when select a row in grid', () => {
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
     component.grid.getSelectedRecords = () => {return [{id:1}]};
@@ -649,5 +665,188 @@ describe('EventsMastersComponent', () => {
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({value: true}));
     component.generateAutomaticMasterEvent();
     expect(eventsMastersService.generateAutomaticMasterEvent).toHaveBeenCalled();
+  });
+  it('should show modal magagement time with user', () => {
+    component.$managementTimeEvent = jasmine.createSpyObj('$managementTimeEvent', ['showModal']);
+    const data = {
+      id: Date.now()
+    };
+    component.showModalManagementTime(data);
+    expect(component.$managementTimeEvent.showModal).toHaveBeenCalled();
+  });
+  it('should return true when any of the conditions is met timeConsultAgent', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().subtract(1, 'day').toDate(),
+      timeModifications: today.clone().subtract(2, 'day').toDate(),
+      timeReportModification: today.clone().subtract(3, 'day').toDate(),
+      timeRequestAgent: today.clone().subtract(4, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().subtract(5, 'day').toDate()
+    };
+
+    const result = component.showButtonIsSeguimiento(data);
+    expect(result).toBeTrue();
+  });
+  it('should return true when any of the conditions is met with timeModifications', () => {
+    const today = moment();
+    const tomorrow = moment().add(1, 'day');
+    const data = {
+      timeConsultAgent: today.clone().add(6, 'day').toDate(),
+      timeModifications: today.clone().subtract(1, 'day').toDate(),
+      timeReportModification: today.clone().add(3, 'day').toDate(),
+      timeRequestAgent: today.clone().add(4, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(5, 'day').toDate()
+    };
+
+    const result = component.showButtonIsSeguimiento(data);
+    expect(result).toBeTrue();
+  });
+  it('should return true when any of the conditions is met with timeReportModification', () => {
+    const today = moment();
+    const tomorrow = moment().add(1, 'day');
+    const data = {
+      timeConsultAgent: today.clone().add(6, 'day').toDate(),
+      timeModifications: today.clone().add(5, 'day').toDate(),
+      timeReportModification: today.clone().subtract(1, 'day').toDate(),
+      timeRequestAgent: today.clone().add(4, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(5, 'day').toDate()
+    };
+
+    const result = component.showButtonIsSeguimiento(data);
+    expect(result).toBeTrue();
+  });
+  it('should return true when any of the conditions is met with timeRequestAgent', () => {
+    const today = moment();
+    const tomorrow = moment().add(1, 'day');
+    const data = {
+      timeConsultAgent: today.clone().add(6, 'day').toDate(),
+      timeModifications: today.clone().add(5, 'day').toDate(),
+      timeReportModification: today.clone().add(1, 'day').toDate(),
+      timeRequestAgent: today.clone().subtract(1, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(5, 'day').toDate()
+    };
+
+    const result = component.showButtonIsSeguimiento(data);
+    expect(result).toBeTrue();
+  });
+  it('should return true when any of the conditions is met with timeRequestAgent', () => {
+    const today = moment();
+    const tomorrow = moment().add(1, 'day');
+    const data = {
+      timeConsultAgent: today.clone().add(6, 'day').toDate(),
+      timeModifications: today.clone().add(5, 'day').toDate(),
+      timeReportModification: today.clone().add(3, 'day').toDate(),
+      timeRequestAgent: today.clone().add(8, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().subtract(1, 'day').toDate()
+    };
+
+    const result = component.showButtonIsSeguimiento(data);
+    expect(result).toBeTrue();
+  });
+  it('should return false when none of the conditions is met', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().add(1, 'day').toDate(),
+      timeModifications: today.clone().add(2, 'day').toDate(),
+      timeReportModification: today.clone().add(3, 'day').toDate(),
+      timeRequestAgent: today.clone().add(4, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(5, 'day').toDate()
+    };
+
+    const result = component.showButtonIsSeguimiento(data);
+    expect(result).toBeFalse();
+  });
+  it('should show modal openbulkUploadEnsModal', () => {
+    component.modalBulkUploadEns = jasmine.createSpyObj('modalBulkUploadEns', ['showModal']);
+    component.openbulkUploadEnsModal();
+    expect(component.modalBulkUploadEns.showModal).toHaveBeenCalled();
+  });
+  it('should order the array alphabetically based on the specified parameter', () => {
+    const array = [
+      { name: 'John', age: 25 },
+      { name: 'Alice', age: 30 },
+      { name: 'Bob', age: 20 }
+    ];
+    const parameter = 'name';
+
+    const result = component.Orderalphabetically(array, parameter);
+    expect(result).toEqual([
+      { name: 'Alice', age: 30 },
+      { name: 'Bob', age: 20 },
+      { name: 'John', age: 25 }
+    ]);
+  });
+  it('should return the appropriate data based on the given input timeConsultAgent', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().subtract(1, 'day').toDate(),
+      timeModifications: today.clone().subtract(2, 'day').toDate(),
+      timeReportModification: today.clone().subtract(3, 'day').toDate(),
+      timeRequestAgent: today.clone().subtract(4, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().subtract(5, 'day').toDate()
+    };
+    const result = component.getDataIsSeguimiento(data);
+    expect(result).not.toBeNull();
+  });
+  it('should return the appropriate data based on the given input timeModifications', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().add(7, 'day').toDate(),
+      timeModifications: today.clone().subtract(1, 'day').toDate(),
+      timeReportModification: today.clone().add(3, 'day').toDate(),
+      timeRequestAgent: today.clone().add(4, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(5, 'day').toDate()
+    };
+    const result = component.getDataIsSeguimiento(data);
+    expect(result).not.toBeNull();
+  });
+  it('should return the appropriate data based on the given input timeReportModification', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().add(7, 'day').toDate(),
+      timeModifications: today.clone().add(4, 'day').toDate(),
+      timeReportModification: today.clone().subtract(1, 'day').toDate(),
+      timeRequestAgent: today.clone().add(4, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(5, 'day').toDate()
+    };
+    const result = component.getDataIsSeguimiento(data);
+    expect(result).not.toBeNull();
+  });
+  it('should return the appropriate data based on the given input timeRequestAgent', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().add(7, 'day').toDate(),
+      timeModifications: today.clone().add(4, 'day').toDate(),
+      timeReportModification: today.clone().add(6, 'day').toDate(),
+      timeRequestAgent: today.clone().subtract(1, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(5, 'day').toDate()
+    };
+    const result = component.getDataIsSeguimiento(data);
+    expect(result).not.toBeNull();
+  });
+  it('should return the appropriate data based on the given input timeUncomfortableAgent', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().add(7, 'day').toDate(),
+      timeModifications: today.clone().add(4, 'day').toDate(),
+      timeReportModification: today.clone().add(6, 'day').toDate(),
+      timeRequestAgent: today.clone().add(3, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().subtract(1, 'day').toDate()
+    };
+    const result = component.getDataIsSeguimiento(data);
+    expect(result).not.toBeNull();
+  });
+  it('should return an empty string if none of the conditions are met', () => {
+    const today = moment();
+    const data = {
+      timeConsultAgent: today.clone().add(4, 'day').toDate(),
+      timeModifications: today.clone().add(3, 'day').toDate(),
+      timeReportModification: today.clone().add(5, 'day').toDate(),
+      timeRequestAgent: today.clone().add(6, 'day').toDate(),
+      timeUncomfortableAgent: today.clone().add(7, 'day').toDate()
+    };
+
+    const result = component.getDataIsSeguimiento(data);
+    expect(result).toBe('');
   });
 });

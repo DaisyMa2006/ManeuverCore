@@ -1,0 +1,11 @@
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.item {
+  flex: 0 0 33.33%;
+  /* Change the percentage as needed to adjust column width */
+  border: 1px solid black;
+  box-sizing: border-box;
+}

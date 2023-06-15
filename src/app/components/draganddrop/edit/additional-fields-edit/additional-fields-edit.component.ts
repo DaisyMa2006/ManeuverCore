@@ -694,9 +694,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
  defineThermalStateByOcurrencia(xmThermalGeneratingUnitFuels) {
     return new Promise((resolve) => {
-      let occurrenceTime = moment();
+      const dateFrom = moment(this.action.occurrenceTime).subtract(1,'months').format('MM/DD/YYYY 00:00:00');
+      const dateTo = moment(this.action.occurrenceTime).format('MM/DD/YYYY HH:mm:ss');
       let filtersActions = {
-        "dateTo": occurrenceTime.format('MM/DD/YYYY HH:mm:ss'),
+        "dateFrom": dateFrom,
+        "dateTo": dateTo,
         "actionTypeIds": ["b4bbb793-8c24-4e2d-8159-e673580e1d0c"],
         "statusIds": [environment.type_values.statusEjecutadaAction, environment.type_values.statusValidatedAction],
         "sourceAgents": true,
@@ -706,8 +708,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.actionService.filterActions(filtersActions).then(ActionsInService => {
         const resp = [...this.utilities.sortingByLessDate(ActionsInService, 'occurrenceTime')];
         if (ActionsInService.length > 0) {
-          const t: any = occurrenceTime.diff(moment(resp[ActionsInService.length - 1].ocurrrenceTime), 'hours');
+          const t: any = moment(this.action.occurrenceTime).diff(moment(resp[ActionsInService.length - 1].ocurrrenceTime), 'hours');
           resolve(this.defineThermalState(t, xmThermalGeneratingUnitFuels));
+        }else{
+          resolve(environment.type_values.listThermalState[1].name);
         }
       },
         errorGetFilterActions => {

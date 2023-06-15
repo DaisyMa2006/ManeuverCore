@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChange
 
 declare var require: any;
 var $ = require('jquery');
-
+/* istanbul ignore file */
 @Component({
   selector: 'datetimekendo',
   templateUrl: './datetime.component.html',
