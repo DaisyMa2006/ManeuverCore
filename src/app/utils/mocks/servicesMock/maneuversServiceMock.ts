@@ -49,5 +49,8 @@ export class ManeuversServiceMock {
     let additionalFieldsMock = new AdditionalFieldsModalsMocks();
     return Promise.resolve(additionalFieldsMock.loadSettledMock());
   }
+  updateConsignmentsAutomatic(data: any): Promise<any> {
+    return Promise.resolve('ok');
+  }
 
 }

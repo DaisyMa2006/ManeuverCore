@@ -53,6 +53,7 @@ import { FlowsMocks } from '@mocks/flowMock';
 import { objectPermissionsMock } from '@utils/mocks/authMock';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { ConsignamentsMocks } from '@utils/mocks/consignmentsMocks';
+import { maneuversMocksService } from '@utils/mocks/maneuversMocks';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -76,6 +77,7 @@ describe('DraggableEditComponent', () => {
   let objectPermissions = new objectPermissionsMock();
   let typeValuesControllerService: TypeValuesControllerService;
   const consignamentsMocks = new ConsignamentsMocks();
+  const dataConsignamet = new maneuversMocksService();
   
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -1712,6 +1714,37 @@ describe('DraggableEditComponent', () => {
     const spyModal = spyOn(component, 'showModalWhenActionInEventMaster');
     component.showModalActionInMasterEvent("");
     expect(spyModal).not.toHaveBeenCalled();
+  });
+  it('should setDataAffectationsEndDateReal', () => {
+    const consignments = dataConsignamet.loadConsignamentMock().slice();
+    const consignment = consignments[0];
+    consignment.affectations[0].ScheduledEndDate = '2023-06-15';
+    consignment.affectations[0].ElementId = 'prueba';
+    consignment.Affectations = consignment.affectations;
+    const actions = actionsMock.slice();
+    const action = actions[0];
+    action.elementId = 'prueba';
+    action.occurrenceTime = '2023-06-15';
+    const resultAffectations = component.setDataAffectationsEndDateReal(consignment, action);
+    expect(resultAffectations.length).toBeGreaterThanOrEqual(0);
+  });
+  it('should searchConsignmentsForSetEndDate', () => {
+    const consignments = dataConsignamet.loadConsignamentMock().slice();
+    const consignment = consignments[0];
+    consignment.affectations[0].ScheduledEndDate = '2023-06-15';
+    consignment.affectations[0].elementId = 'prueba';
+    consignment.Affectations = consignment.affectations;
+    consignment.elementId = 'prueba';
+    const actions = actionsMock.slice();
+    const action = actions[0];
+    action.actionTypeId = '844a26f7-c079-4430-881b-927724a4552a';
+    action.elementId = 'prueba';
+    action.occurrenceTime = '2023-06-15';
+    component.consignmentListData = [consignment];
+    const spyService = spyOn(maneuverService, 'updateConsignmentsAutomatic').and.returnValue(of(true));
+    spyOn(localStorage, 'getItem').and.returnValues(JSON.stringify({unique_name : 'userPrueba', name : 'prueba1'}));
+    component.searchConsignmentsForSetEndDate(action);
+    expect(spyService).toHaveBeenCalled();
   });
 });
 

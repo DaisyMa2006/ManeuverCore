@@ -1129,4 +1129,25 @@ describe('AdditionalFieldsEditComponent', () => {
     component.defineThermalStateByOcurrencia(getThermalGeneratingUnitsMock.thermalUnit.xmThermalGeneratingUnitFuels);
     expect(component).toBeTruthy();
   });
+  it('should setValueCauseDetailCno', () => {
+    const item = {
+      description : environment.type_values.causeDetailCno,
+      domainType : {
+        name : environment.type_values.causeDetailCno,
+      },
+    };
+    const action = new ActionsModel();
+    action.actionTypeId = environment.type_values.indisponible.id;
+    action.elementId = 'Lin0468';
+    action.system = 'Generación';
+    action.qualityScheme = 'Otros';
+    action.causeOperationalId = environment.event;
+    action.causeDetailCno = 'Prueba';
+    component.allElements = JSON.parse(JSON.stringify(elementsIndexDbMock));
+    component.allAdditionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
+    component.allAdditionalFields[0].description = 'Prueba';
+    const ValueList = null;
+    const response = component.setValueCauseDetailCno(item, component.allAdditionalFields, action, ValueList);
+    expect(response).not.toBeNull();
+  });
 });

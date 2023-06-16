@@ -59,7 +59,7 @@ export const environment = {
     statusEjecutadaAction: '15c3b334-50d9-4add-bdea-ce5563814cf3',
     statusEditAction: '6027369a-b693-487b-9498-6bec4fb10862',
     statusValidatedAction: '749f0c3b-b419-4e0f-9838-e566c28c960c',
-    statusConsignmentExecuted : '74B185CB-B1C9-45B8-98AF-29176FDCDD84',
+    statusConsignmentExecuted : '0b54eae9-d24d-4a5b-9799-b0180cb7806a',
     disponible: '6adc442e-27ac-4ea0-9d50-c254a01c507f',
     catastrofeNatural:{
       id:'c159be35-3331-4a28-801d-361f4c698509',
