@@ -389,11 +389,9 @@ export class AdditionalFieldsEditComponent implements OnInit {
                   fields = this.detailedCausesByElementType.filter(itemDetailedCauses => !itemDetailedCauses.disabled);
                   ValueList = this.setValueListWhenCausadetallada(ValueList, fields);
                 }
-                if (item.description == environment.type_values.causeDetailCno){
-                  ValueList = action['causeDetailCno'];
-                  fields = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, environment.detailCausesCno.event, item.domainType.name);
-                  ValueList = this.additionalFieldsUtils.setValueInList(ValueList, fields);
-                } 
+                const resultValue = this.setValueCauseDetailCno(item, fields, action, ValueList);
+                fields = resultValue.field;
+                ValueList = resultValue.value;
                 if (item.description == environment.type_values.detailedThermalState) 
                   fields = this.listThermanlState;                
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
@@ -1685,5 +1683,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.listCausesDetailCnoAll = [...fields];
       this.listCausesDetailCno = [...fields];
     }
+  }
+  setValueCauseDetailCno(item, fields, action, ValueList){
+    if (item.description == environment.type_values.causeDetailCno){
+      ValueList = action['causeDetailCno'];
+      const fieldsCausesDetailCno = action.causeOperationalId === environment.event ? environment.detailCausesCno.event : environment.detailCausesCno.maintenance;
+      fields = this.additionalFieldsUtils.setCausesDetailCno(this.listCausesDetailCnoAll, fieldsCausesDetailCno, item.domainType.name);
+      ValueList = this.additionalFieldsUtils.setValueInList(ValueList, fields);
+    }
+    return {field: fields, value: ValueList};
   }
 }
