@@ -9,3 +9,8 @@
   border: 1px solid black;
   box-sizing: border-box;
 }
+.e-input-group.e-error,
+.e-input-group.e-control-wrapper.e-error
+{
+  border-bottom-color: black !important;
+}
