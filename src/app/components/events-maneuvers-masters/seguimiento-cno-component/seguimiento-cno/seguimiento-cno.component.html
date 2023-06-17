@@ -28,7 +28,8 @@
             <div class="col-md-2">
               <label class="title m-0">Fecha final</label>
               <div class="div-date d-block mt-1">
-                <datetime #endDate id="endDate" [date]="valueEndDate" [format]="'MM/dd/yyyy HH:mm'" (valueChange)="changeData($event,'endDate')">
+                <datetime #endDate id="endDate" [date]="valueEndDate" [format]="'MM/dd/yyyy HH:mm'"
+                          (valueChange)="changeData($event,'endDate')">
                 </datetime>
               </div>
             </div>
@@ -51,10 +52,12 @@
     </ngb-panel>
   </ngb-accordion>
   <div class="sio-grid-12">
-    <ejs-grid #gridSecuencial id='gridSecuencial' [sortSettings]='sortOptions' [allowSelection]="true" [allowPaging]="true"
+    <ejs-grid #gridSecuencial id='gridSecuencial' [sortSettings]='sortOptions' [allowSelection]="true"
+              [allowPaging]="true"
               [allowGrouping]="false" [allowSorting]="true" [pageSettings]="pageSettings" [showColumnChooser]="true"
               [searchSettings]="searchSettings" [allowFiltering]="true" [allowExcelExport]='true'
-              [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='dataSourceSeguimiento'
+              [filterSettings]='filterSettings' [selectionSettings]='selectionSettings'
+              [dataSource]='dataSourceSeguimiento'
               [allowTextWrap]='true' [toolbar]='toolbarOptions'
               (toolbarClick)='toolbarClick($event)'
               (rowSelected)='rowSelected($event)' (rowDeselected)='rowSelectedOrDeselected()'
@@ -66,31 +69,64 @@
         <e-column field='consecutiveEvent' headerText='Consecutivo'
                   [filter]='filter' width='50' isPrimaryKey='true'>
         </e-column>
-        <e-column field='startDateEvent' headerText='Fecha inicio / hora' width='60' [filter]='filter'
+        <e-column field='startDateEvent' headerText='Fecha inicio / hora' width='70' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
         <e-column field='endDateEvent' headerText='Fecha fin / hora' width='60' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatoptions'>
         </e-column>
-        <e-column field='companyEvent' headerText='Agente' width='60' [filter]='filter' textAlign="left">
+        <e-column field='companyEvent' headerText='Agente' width='50' [filter]='filter' textAlign="left">
         </e-column>
         <e-column field='descriptionEvent' headerText='Descripción' [filter]='filter' width='160'>
         </e-column>
-        <e-column field='elementName' headerText='Nuevo activo identificado'
+        <e-column field='elementName' headerText='N. activo identificado'
                   [filter]='filter' width='90'>
         </e-column>
         <e-column field='elementCompanyShortName' headerText='Agente nuevos activos'
                   [filter]='filter' width='90' textAlign='left'>
         </e-column>
-        <e-column field='observationCno' headerText='Observación CND' [filter]='filter' width='90'>
+        <e-column headerText='Observación CND' [filter]='filter' width='90'>
+          <ng-template #template let-data>
+            <div *ngIf="data.descriptionTypeId!==null" class="row col-md-12">
+              <label *ngIf="data.descriptionType.value==='Otro'">{{data.descriptiontime}}</label>
+              <label *ngIf="data.descriptionType.value!=='Otro'">{{data.descriptionType.value}}</label>
+            </div>
+          </ng-template>
         </e-column>
         <e-column field='datePublish' headerText='Publicación informe' [filter]='filter'
                   textAlign="left" type='dateTime' [format]='formatDatePublish' width='70'>
         </e-column>
-        <e-column headerText='Estado' [filter]='filter' width='70'>
+        <e-column field="statusTimeType.value" headerText='Estado' [filter]='filter' width='50'>
+        </e-column>
+        <e-column headerText='Gestión de tiempos' [filter]='filter' width='70'>
+          <ng-template #template let-data>
+            <div class="row col-md-12 pl-3 m-0">
+              <div class="div-secuencias d-inline-flex sio-mt-12">
+
+                <div class="row">
+                  <div class="col-md-2 p-0">
+                    <div class="text-right sio-mt-10" (click)="showModalManagementTime(data)">
+                      <ejs-tooltip
+                        content="Crear Gestion de tiempo">
+                        <em
+                          [ngClass]="data.statusTimeType !== null ? data.statusTimeType.value === 'Finalizado' ? 'color-black' : showButtonIsSeguimiento(data) !== null ? 'color-blue' :'color-gray' : ''"
+                          class="sio-icon ico-tiempo-lighter create-maneuvers-ico"></em>
+                      </ejs-tooltip>
+                    </div>
+                  </div>
+                  <div class="col-md-10 pl-1" *ngIf="data.statusTimeType!==null && showButtonIsSeguimiento(data) !== null">
+                    <label>
+                      {{moment(showButtonIsSeguimiento(data)).format('YYYY/MM/DD HH:MM')}}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
         </e-column>
       </e-columns>
     </ejs-grid>
   </div>
 </div>
 <app-modal-seguimiento-cno #ModalSeguimientoCno (updateGridAction)="onSearchCno()"></app-modal-seguimiento-cno>
+<app-management-time-event (updateGridAction)="onSearchCno()"></app-management-time-event>
+
