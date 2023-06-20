@@ -1411,7 +1411,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         consignmentAux.UpdateDate = dateService;
         consignmentAux.NewStatusId = environment.type_values.statusConsignmentExecuted;
         consignmentAux.CauseStatusChangeId = null;
-        if(moment(consignment.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
+        if(moment(consignmentAux.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
           arrayConsignments.push(consignmentAux);
         }
         consignmentAux.Affectations = this.orderDescAffectation(consignmentAux.Affectations);
@@ -1550,6 +1550,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     action = this.setConfigurationId(action);
     this.actionService.updateFields(action, action.id, this.validated.USUARIO_CND)
       .then(() => {
+        this.searchConsignmentsForSetEndDate(action);
         this.loadingScreenService.stopLoading();
         if(this.actionsToSetTime.length > 1){
           this.actionsCountRecursive++;
@@ -1562,7 +1563,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           this.actionCND = action;
           this.actionCNDchange();
         }
-        this.searchConsignmentsForSetEndDate(action);
+        
       })
       .catch((error) => {
         try {

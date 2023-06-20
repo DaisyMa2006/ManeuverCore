@@ -12,6 +12,7 @@ import {SioAlertService} from '@shared/services/sio-alerts.service';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import * as XLSX from 'xlsx';
 import convertString from '@utils/utilities';
+import {ManagementTimeEventComponent} from '@components/events-maneuvers-masters/management-time-event/management-time-event.component';
 
 @Component({
   selector: 'app-seguimiento-cno',
@@ -34,17 +35,19 @@ export class SeguimientoCnoComponent implements OnInit {
   sortOptions = {columns: [{field: 'date', direction: 'Ascending'}]};
   pageSettings: PageSettingsModel;
   searchSettings: SearchSettingsModel;
+  protected readonly moment = moment;
+
   public selectedEvents = [];
   public selectionSettings: any;
   sioAlert;
   public toolbarOptions: (ToolbarItems | ItemModel)[];
   utilities = new convertString();
-
   @ViewChild('initialDate') public initialDate: DateComponent;
   valueInitialDate = moment(Date.now()).date(1).subtract(1, 'month').set({hour: 0, minute: 0}).format('MM/DD/YYYY HH:mm');
   @ViewChild('endDate') public endDate: DateComponent;
   valueEndDate = moment(Date()).set({hour: 23, minute: 59}).format('MM/DD/YYYY HH:mm');
   @ViewChild('ModalSeguimientoCno') public $modalSeguimientoCno: ModalSeguimientoCnoComponent;
+  @ViewChild(ManagementTimeEventComponent) public $managementTimeEvent: ManagementTimeEventComponent;
 
   constructor(private followUpService: FollowUpService,
               private sioAlertService: SioAlertService,
@@ -58,7 +61,7 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   clearSearch(): void {
-    this.valueInitialDate =  moment(Date.now()).date(1).subtract(1, 'month').set({hour: 0, minute: 0}).format('MM/DD/YYYY HH:mm');
+    this.valueInitialDate = moment(Date.now()).date(1).subtract(1, 'month').set({hour: 0, minute: 0}).format('MM/DD/YYYY HH:mm');
     this.initialDate.setValue(new Date(this.valueInitialDate));
     this.valueEndDate = moment(Date()).set({hour: 23, minute: 59}).format('MM/DD/YYYY HH:mm');
     this.endDate.setValue(new Date(this.valueEndDate));
@@ -208,6 +211,11 @@ export class SeguimientoCnoComponent implements OnInit {
     return toolbar;
   }
 
+  showModalManagementTime(data) {
+
+    this.$managementTimeEvent.showModal(data);
+  }
+
   toolbarClick(args: any): void {
     const {item: {id}} = args;
     switch (id) {
@@ -292,6 +300,34 @@ export class SeguimientoCnoComponent implements OnInit {
     });
   }
 
+  showButtonIsSeguimiento(data) {
+    const tomorrow = moment().add(1, 'day');
+
+    const dates = [
+      moment(data.timeConsultAgent),
+      moment(data.timeModifications),
+      moment(data.timeReportModification),
+      moment(data.timeReportModification),
+      moment(data.timeReportModification)
+    ];
+    const now = moment();
+
+    let closestDate = dates[0];
+    let closestDiff = Math.abs(now.diff(dates[0]));
+
+    for (const date of dates) {
+      const diff = Math.abs(now.diff(date));
+      if (diff < closestDiff) {
+        closestDiff = diff;
+        closestDate = date;
+      }
+    }
+    if (moment(closestDate).isBefore(tomorrow, 'day')) {
+      return moment(closestDate).isAfter(moment(), 'day') ? closestDate : null;
+    }
+    return null;
+  }
+
   setColumnWidthForHeaders(column: any, columnsId: string, valueEventToValidate: any) {
     column = this.utilities.isNullOrUndefined(column) ? {} : column;
     if (column[columnsId].width <= 0) {
@@ -304,4 +340,5 @@ export class SeguimientoCnoComponent implements OnInit {
     }
     return valueEventToValidate;
   }
+
 }

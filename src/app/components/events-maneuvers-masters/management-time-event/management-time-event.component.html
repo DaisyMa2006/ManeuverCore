@@ -25,10 +25,12 @@
 
           </div>
           <div class="col-md-3 pb-2">
-            <label class="title">{{moment(user.timeDateAvailable).format('YYYY/MM/DD HH:MM')}}</label>
+            <label class="title">{{moment(user.timeDateAvailable).format('YYYY/MM/DD HH:mm')}}</label>
           </div>
           <div class="col-md-4 pb-2">
-            <datetime [enabled]="!updateColumn[user.role]" [enableEdit]="!updateColumn[user.role]" [date]='dateActivity[user.role]' [min]="user.timeDateAvailable" (valueChange)="onchangeDataUser($event, user.role)"></datetime>
+            <datetime [enabled]="!updateColumn[user.role]" [enableEdit]="!updateColumn[user.role]"
+                      [date]='dateActivity[user.role]' [min]="user.timeDateAvailable"
+                      (valueChange)="onchangeDataUser($event, user.role)"></datetime>
             <span class="m-1 sio-message-error" *ngIf="showErrorColumn[user.role]">Ingrese una fecha válida.</span>
           </div>
           <div class="col-md-2 pb-2">
@@ -61,7 +63,7 @@
           </div>
           <div class="col-md-6">
             <combobox #description [text]="'Seleccione alguna opción'" [value]="'id'" [description]="'value'"
-                      [data]="descriptionData" [text]="'Seleccione acción'"
+                      [data]="descriptionData" [defaultValue]="defaulDescriptionSelect" [text]="'Seleccione acción'"
                       (valueChange)="valueChangeDecription($event)" [enableClear]="false"
                       #classificationCombo>
             </combobox>
@@ -82,8 +84,9 @@
             <label class="title">Estado</label>
           </div>
           <div class="col-md-6">
-            <combobox [text]="'Seleccione el estado'" [value]="'id'" [description]="'value'"
+            <combobox #statusEventCmb [text]="'Seleccione el estado'" [value]="'id'" [description]="'value'"
                       [data]="statusEvent"
+                      [defaultValue]="defaultStateSelect"
                       (valueChange)="valueChangeStatus($event)"
                       #classificationCombo>
             </combobox>
