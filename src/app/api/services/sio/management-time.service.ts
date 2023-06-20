@@ -9,7 +9,9 @@ export class ManagementTimeService {
 
   constructor(private httpClient: HttpClient) {
   }
-
+  GetAvailableTime(datatime): Observable<any> {
+    return this.httpClient.get<any>(`ManagementTime/GetAvailableTime?timeDay=${datatime}`);
+  }
   DeleteTimeAvailableByRole(paramsTime): Observable<any[]> {
     return this.httpClient.post<any[]>(`ManagementTime/Delete`, paramsTime);
   }

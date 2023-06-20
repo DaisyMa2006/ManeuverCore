@@ -98,7 +98,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   @ViewChild(EventsMastersValidityComponent, {static: false}) public eventMastersValidity: EventsMastersValidityComponent;
   @ViewChild(EventsMastersSAEBNoSurpassesGoalComponent, {static: false}) public eventMastersSAEBNoSurpasses: EventsMastersSAEBNoSurpassesGoalComponent;
 
-  @ViewChild(ManagementTimeEventComponent) public $managementTimeEvent: ManagementTimeEventComponent;
   dateMasterEvent: any;
   consecutiveMasterEvent: any;
 
@@ -917,54 +916,4 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     this.modalBulkUploadEns.showModal();
   }
 
-  showModalManagementTime(data) {
-    this.$managementTimeEvent.showModal(data);
-  }
-
-  showButtonIsSeguimiento(data) {
-    const tomorrow = moment().add(1, 'day');
-    switch (true) {
-      case moment(data.timeConsultAgent).isBefore(tomorrow, 'day'):
-        return true;
-      case moment(data.timeModifications).isBefore(tomorrow, 'day'):
-        return true;
-      case moment(data.timeReportModification).isBefore(tomorrow, 'day'):
-        return true;
-      case moment(data.timeRequestAgent).isBefore(tomorrow, 'day'):
-        return true;
-      case moment(data.timeUncomfortableAgent).isBefore(tomorrow, 'day'):
-        return true;
-      default:
-        return false;
-    }
-  }
-
-  getDataIsSeguimiento(data) {
-    let responseData = '';
-    const tomorrow = moment().add(1, 'day');
-
-    switch (true) {
-      case moment(data.timeConsultAgent).isBefore(tomorrow, 'day'):
-        responseData = data.timeConsultAgent;
-        break;
-      case moment(data.timeModifications).isBefore(tomorrow, 'day'):
-        responseData = data.timeModifications;
-        break;
-      case moment(data.timeReportModification).isBefore(tomorrow, 'day'):
-        responseData = data.timeReportModification;
-        break;
-      case moment(data.timeRequestAgent).isBefore(tomorrow, 'day'):
-        responseData = data.timeRequestAgent;
-        break;
-      case moment(data.timeUncomfortableAgent).isBefore(tomorrow, 'day'):
-        responseData = data.timeUncomfortableAgent;
-        break;
-      default:
-        // Handle the default case here
-        break;
-    }
-    return responseData;
-  }
-
-  protected readonly moment = moment;
 }

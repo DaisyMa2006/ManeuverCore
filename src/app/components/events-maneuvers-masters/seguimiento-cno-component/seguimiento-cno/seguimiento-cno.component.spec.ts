@@ -1,10 +1,10 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {SeguimientoCnoComponent} from './seguimiento-cno.component';
-import {HttpClientTestingModule, HttpTestingController} from '@angular/common/http/testing';
+import {HttpClientTestingModule} from '@angular/common/http/testing';
 import {LoadingScreenService} from '@services/sio/loading-screen.service';
 import {FollowUpService} from '@services/sio/follow-up.service';
-import {GridAllModule, GridModule, RowSelectEventArgs, ToolbarItems} from '@syncfusion/ej2-angular-grids';
+import {GridAllModule, GridModule, RowSelectEventArgs} from '@syncfusion/ej2-angular-grids';
 import {DialogComponent} from '@syncfusion/ej2-angular-popups';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import {ModalSeguimientoCnoComponent} from '@components/modal-seguimiento-cno/modal-seguimiento-cno.component';
@@ -20,8 +20,11 @@ import {ElementControllerServiceMock} from '@mocks/servicesMock/elementControlle
 import {ElementsServiceEvent} from '../../../../events/elements.service.event';
 import {elementsMock} from '@mocks/elementsMock';
 import {ConsignamentsMocks} from '@mocks/consignmentsMocks';
-import {eventMock} from '@mocks/eventsMock';
-import {DatetimeComponent} from '@components/datetime/datetime.component';
+import * as moment from 'moment';
+import {ManagementTimeEventComponent} from '@components/events-maneuvers-masters/management-time-event/management-time-event.component';
+import {ManagementTimeService} from '@services/sio/management-time.service';
+import {TypeValuesControllerService} from '../../../../db/controller/typevalues.controller.service';
+import {DbService} from '../../../../db/indexeddb.service';
 
 describe('SeguimientoCnoComponent', () => {
   let component: SeguimientoCnoComponent;
@@ -47,14 +50,18 @@ describe('SeguimientoCnoComponent', () => {
       declarations: [
         SeguimientoCnoComponent,
         ModalSeguimientoCnoComponent,
+        ManagementTimeEventComponent,
         DialogComponent,
         DateComponent
       ],
       providers: [
         FollowUpService,
+        ManagementTimeService,
+        TypeValuesControllerService,
         ElementsServiceEvent,
         LoadingScreenService,
         SioAlertService,
+        DbService,
         {provide: AuthenticationService, useClass: AuthenticationMock},
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
       ],
@@ -106,7 +113,7 @@ describe('SeguimientoCnoComponent', () => {
   });
   it('should clean all data times', () => {
     component.endDate = jasmine.createSpyObj('endDate', ['setValue', 'ngOnInit']);
-    component.initialDate = jasmine.createSpyObj('initialDate', ['setValue',  'ngOnInit']);
+    component.initialDate = jasmine.createSpyObj('initialDate', ['setValue', 'ngOnInit']);
     component.clearSearch();
     expect(component.endDate.setValue).toHaveBeenCalled();
     expect(component.initialDate.setValue).toHaveBeenCalled();
@@ -173,7 +180,7 @@ describe('SeguimientoCnoComponent', () => {
   it('should set toolbar options to add, edit, delete and export excel when 1 event is selected', () => {
     // arrange
     component.selectedEvents = [1];
-    const response : any = true;
+    const response: any = true;
     spyOn(followUpService, 'deleteFolloUpCno').and.returnValue(of(response));
     // act
     component.hideOptionsInGrid();
@@ -259,6 +266,7 @@ describe('SeguimientoCnoComponent', () => {
     // Assert
     expect(sioAlertService.alert).toHaveBeenCalled();
   });
+
   it('call export excel items and select items', () => {
     // Arrange
     component.dataSourceSeguimiento = column;
@@ -279,9 +287,8 @@ describe('SeguimientoCnoComponent', () => {
     expect(component.getDataToExcelExportEvents).toHaveBeenCalled();
     // Assert
   });
+
   it('should call and call service for search', () => {
-
-
     spyOn(loadingScreenServiceSpy, 'startLoading');
     const paramsSend = {StartDateEvent: new Date(), EndDateEvent: new Date()};
     const response = [{id: 1, name: 'Item 1'}, {id: 2, name: 'Item 2'}];
@@ -289,6 +296,21 @@ describe('SeguimientoCnoComponent', () => {
     component.onSearchCno();
     spyOn(loadingScreenServiceSpy, 'stopLoading');
     expect(loadingScreenServiceSpy.startLoading).toHaveBeenCalled();
+  });
 
+  it('should return null if closestDate is not before tomorrow', () => {
+    const data = {
+      timeConsultAgent: '2023-06-17',
+      timeModifications: '2023-06-18',
+      timeReportModification: '2023-06-19'
+    };
+    const result = component.showButtonIsSeguimiento(data);
+    expect(result).toBeNull();
+  });
+  it('should call showModal on ManagementTimeEvent with data', () => {
+    const data = { id: 1, name: 'Test', datePublish: moment() };
+    spyOn(component.$managementTimeEvent, 'showModal');
+    component.showModalManagementTime(data);
+    expect(component.$managementTimeEvent.showModal).toHaveBeenCalledWith(data);
   });
 });

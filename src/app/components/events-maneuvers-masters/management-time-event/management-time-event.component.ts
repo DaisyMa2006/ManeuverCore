@@ -1,10 +1,13 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
 import {DialogComponent} from '@syncfusion/ej2-angular-popups';
 import {ManagementTimeService} from '@services/sio/management-time.service';
 import * as moment from 'moment';
 import {environment} from '@environments/environment';
 import {TypeValuesControllerService} from '../../../db/controller/typevalues.controller.service';
 import {MANAGEMENTTIMEROLE} from '../../../const/ConstRoleManagementTime';
+import {ComboboxComponent} from '@components/combobox/combobox.component';
+import {isNotNullOrUndefined} from 'codelyzer/util/isNotNullOrUndefined';
+import {LoadingScreenService} from '@services/sio/loading-screen.service';
 
 
 @Component({
@@ -26,6 +29,8 @@ export class ManagementTimeEventComponent implements OnInit {
 
   public eventMaster = null;
   public descriptionData = [];
+  public defaulDescriptionSelect = null;
+  public defaultStateSelect = null;
   public dateActivity = [];
   public statusEvent = [];
   public selectDescription: any;
@@ -39,10 +44,17 @@ export class ManagementTimeEventComponent implements OnInit {
   public showErrorTextDescription = false;
   public showErrorEstatus = false;
 
+  public editFields = false;
+
   @ViewChild('modalDialog') public $modalDialog: DialogComponent;
+  @ViewChild('description') $comboboxDescription: ComboboxComponent;
+  @ViewChild('statusEventCmb') $comboboxStatusEvent: ComboboxComponent;
+
+  @Output() updateGridAction = new EventEmitter<any>();
 
   constructor(
     private managementTimeAvialabe: ManagementTimeService,
+    private loadingScreenService: LoadingScreenService,
     private typeValuesControllerService: TypeValuesControllerService
   ) {
   }
@@ -57,7 +69,6 @@ export class ManagementTimeEventComponent implements OnInit {
       this.descriptionData = respDescrption.map(type => {
         return {id: type.id, value: type.value};
       });
-
       const statusValues = this.typeValuesControllerService.typeValuesFilter(environment.type_values.statusManagementTime);
       this.statusEvent = statusValues.map(type => {
         return {id: type.id, value: type.value};
@@ -71,26 +82,38 @@ export class ManagementTimeEventComponent implements OnInit {
     this.showErrorEstatus = false;
     this.showErrorDescription = false;
     this.showErrorTextDescription = false;
+    this.selectDescription = null;
+    this.selectStatus = null;
+    this.$comboboxDescription.clean();
+    this.$comboboxStatusEvent.clean();
+    this.$comboboxDescription.value = null;
+    this.$comboboxStatusEvent.value = null;
+    this.defaulDescriptionSelect = null;
+    this.defaultStateSelect = null;
+    this.editFields = false;
+    this.defaulDescriptionSelect = null;
+    this.descriptionText = '';
+    this.defaultStateSelect = null;
   }
 
   saveEvent() {
     this.showErrorEstatus = false;
     this.showErrorDescription = false;
     this.showErrorTextDescription = false;
-    if (this.selectStatus === undefined) {
+    if (this.selectStatus.id === '') {
       this.showErrorEstatus = true;
     }
-    if (this.selectDescription === undefined) {
+    if (this.selectDescription === null) {
       this.showErrorDescription = true;
     } else if (this.selectDescription.value === 'Otro') {
-      if (this.descriptionText.length === 0 || this.descriptionText.length > 200) {
+      if (this.descriptionText === null || this.descriptionText.length > 200) {
         this.showErrorTextDescription = true;
       }
     }
     if (!this.showErrorEstatus && !this.showErrorDescription && !this.showErrorTextDescription) {
       let timesSend = [];
       this.userRoleAvailable.forEach(r => {
-        if (this.dateActivity[r.role] === undefined || this.dateActivity[r.role] === null) {
+        if (this.dateActivity[r.role] === '') {
           timesSend = [...timesSend, {
             role: r.role,
             dateTime: r.timeDateAvailable
@@ -104,17 +127,20 @@ export class ManagementTimeEventComponent implements OnInit {
         descriptionTypeId: this.selectDescription.id,
         descriptionText: this.descriptionText
       };
-
+      this.loadingScreenService.startLoading();
       this.managementTimeAvialabe.RegisterManagementTime(params).subscribe(resp => {
         this.$modalDialog.hide();
+        this.updateGridAction.emit();
+        this.loadingScreenService.stopLoading();
       });
     }
-
   }
 
   uploadDatetime(positionUpdate) {
     this.showErrorColumn[positionUpdate] = false;
-    if (this.dateActivity[positionUpdate] === undefined) {
+    if (this.dateActivity[positionUpdate] === undefined ||
+      this.dateActivity[positionUpdate] === null ||
+      this.dateActivity[positionUpdate] === '') {
       this.showErrorColumn[positionUpdate] = true;
       return;
     }
@@ -131,11 +157,7 @@ export class ManagementTimeEventComponent implements OnInit {
 
   cleanDateTime(positionUpdate) {
     this.updateColumn[positionUpdate] = false;
-    const params = {
-      position: positionUpdate,
-      DateValue: this.dateActivity[positionUpdate],
-      IdMasterEvent: this.eventMaster.id
-    };
+
     this.dateActivity[positionUpdate] = null;
     if (positionUpdate !== 'positionUpdate') {
       const dateUser = moment(Date.now()).format('YYYY-MM-DD');
@@ -151,62 +173,107 @@ export class ManagementTimeEventComponent implements OnInit {
           }
         });
       });
-    } else {
-      this.managementTimeAvialabe.GetTimeAvailableByDate(this.eventMaster.date).subscribe(resp => {
-        this.userRoleAvailable = resp;
-      });
     }
-    this.managementTimeAvialabe.DeleteTimeAvailableByRole(params).subscribe(resp => {
-      this.$modalDialog.hide();
-    });
   }
 
   resetUpdate(role) {
+    this.dateActivity[role] = undefined;
     this.updateColumn[role] = false;
   }
 
   onchangeDataUser(event, userRole) {
-    const dateUser = moment(event).format('YYYY-MM-DD');
+    let dateUser = moment(event).format('YYYY-MM-DD');
     this.dateActivity[userRole] = event;
-    this.showErrorColumn[userRole] = false;
-    this.managementTimeAvialabe.GetTimeAvailableByRole(dateUser, userRole).subscribe(resp => {
-      resp.forEach(r => {
-        const exists = this.userRoleAvailable.some(item => item.role === r.role);
-        if (exists) {
-          this.userRoleAvailable = this.userRoleAvailable.map((item: any) =>
-            item.role === r.role ? r : item
-          );
-        } else {
-          this.userRoleAvailable = [...this.userRoleAvailable, r];
-        }
+    this.managementTimeAvialabe.GetAvailableTime(dateUser).subscribe(resp => {
+      dateUser = moment(resp).format('YYYY-MM-DD');
+      this.dateActivity[userRole] = resp;
+      this.showErrorColumn[userRole] = false;
+      this.managementTimeAvialabe.GetTimeAvailableByRole(dateUser, userRole).subscribe(resp => {
+        resp.forEach(r => {
+          const exists = this.userRoleAvailable.some(item => item.role === r.role);
+          if (exists) {
+            this.userRoleAvailable = this.userRoleAvailable.map((item: any) =>
+              item.role === r.role ? r : item
+            );
+          } else {
+            this.userRoleAvailable = [...this.userRoleAvailable, r];
+          }
+        });
       });
     });
   }
 
   valueChangeStatus(event) {
     this.showErrorEstatus = false;
-    this.selectStatus = event.itemData;
+    if (event.itemData !== null) {
+      if (event.itemData.id !== '') {
+        this.selectStatus = event.itemData;
+      } else {
+        this.selectStatus = event;
+      }
+    }
+
+    this.defaultStateSelect = this.selectStatus.value;
   }
 
   valueChangeDecription(event) {
     this.showTextArea = false;
     this.showErrorDescription = false;
-    if (event.itemData.value === 'Otro') {
-      this.showTextArea = true;
+    if (event.itemData !== null) {
+      if (event.itemData.id !== '') {
+        if (event.itemData.value === 'Otro') {
+          this.showTextArea = true;
+        }
+        this.selectDescription = event.itemData;
+      } else {
+        this.selectDescription = event;
+      }
     }
-    this.selectDescription = event.itemData;
+
+    this.defaulDescriptionSelect = this.selectDescription.value;
   }
 
   showModal(eventMaster) {
     this.eventMaster = eventMaster;
-    this.managementTimeAvialabe.GetTimeAvailableByDate(eventMaster.date).subscribe(resp => {
+    let showButtons = false;
+    if (eventMaster.descriptionType && eventMaster.statusTimeType) {
+      showButtons = true;
+    }
+    this.loadingScreenService.startLoading();
+    this.managementTimeAvialabe.GetTimeAvailableByDate(eventMaster.datePublish).subscribe(resp => {
       this.userRoleAvailable = resp;
       resp.forEach(u => {
-        this.updateColumn[u.role] = false;
+        this.updateColumn[u.role] = showButtons;
         this.showErrorColumn[u.role] = false;
       });
+      this.loadingScreenService.stopLoading();
     });
+
+    this.$comboboxDescription.value = this.returnValueField(eventMaster.descriptionType);
+    this.defaulDescriptionSelect = this.returnValueField(eventMaster.descriptionType);
+    this.descriptionText = eventMaster.descriptiontime;
+    this.$comboboxStatusEvent.value = this.returnValueField(eventMaster.statusTimeType);
+    this.defaultStateSelect = this.returnValueField(eventMaster.statusTimeType);
+    this.dateActivity['ConsultaAgente'] = this.returnDateField(this.eventMaster.timeConsultAgent);
+    this.dateActivity['SolicitudAgente'] = this.returnDateField(this.eventMaster.timeRequestAgent);
+    this.dateActivity['ModificacionEventos'] = this.returnDateField(this.eventMaster.timeModifications);
+    this.dateActivity['InconformidadAgente'] = this.returnDateField(this.eventMaster.timeUncomfortableAgent);
+    this.dateActivity['ReporteModificacion'] = this.returnDateField(this.eventMaster.timeReportModification);
+
     this.$modalDialog.show();
   }
 
+  returnValueField(field) {
+    if (isNotNullOrUndefined(field)) {
+      return field.id;
+    }
+    return '';
+  }
+
+  returnDateField(field) {
+    if (field) {
+      return moment(field).format('YYYY/MM/DD HH:MM');
+    }
+    return '';
+  }
 }

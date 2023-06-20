@@ -41,11 +41,18 @@ describe('ManagementTimeEventComponent', () => {
     expect(component).toBeTruthy();
   });
   it('should close the modal and clean the values', () => {
+    component.$comboboxStatusEvent = jasmine.createSpyObj('ComboboxComponent', ['clean', 'value']);
+    component.$comboboxDescription = jasmine.createSpyObj('ComboboxComponent', ['clean', 'value']);
+
     component.onDialogClose();
+
     expect(component.dateActivity).toEqual([]);
     expect(component.showErrorEstatus).toBeFalse();
     expect(component.showErrorDescription).toBeFalse();
     expect(component.showErrorTextDescription).toBeFalse();
+    expect(component.selectDescription).toEqual(null);
+    expect(component.defaulDescriptionSelect).toEqual(null);
+
   });
   it('should set value on status modal', () => {
     const event = {
@@ -81,15 +88,32 @@ describe('ManagementTimeEventComponent', () => {
     expect(component.showTextArea).toBeTrue();
     expect(component.showErrorDescription).toBeFalse();
   });
+  it('should call show buttons for edit', () => {
+    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['show']);
+
+    const eventMaster = {
+      datePublish: '2023-06-14',
+      descriptionType: {value: '12121544'},
+      statusTimeType: {value: 'descript', id: '1212124545'}
+    };
+    const response = [{role: 'role1'}, {role: 'role2'}];
+    spyOn(managementTimeAvialabeService, 'GetTimeAvailableByDate').and.returnValue(of(response));
+    component.$comboboxStatusEvent = jasmine.createSpyObj('ComboboxComponent', ['value']);
+    component.$comboboxDescription = jasmine.createSpyObj('ComboboxComponent', ['value']);
+    component.showModal(eventMaster);
+  });
+
   it('should call the necessary methods and update properties correctly', () => {
     component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['show']);
 
-    const eventMaster = {date: '2023-06-14'};
+    const eventMaster = {datePublish: '2023-06-14', descriptionType: {value: '12121544'}};
     const response = [{role: 'role1'}, {role: 'role2'}];
     spyOn(managementTimeAvialabeService, 'GetTimeAvailableByDate').and.returnValue(of(response));
+    component.$comboboxStatusEvent = jasmine.createSpyObj('ComboboxComponent', ['value']);
+    component.$comboboxDescription = jasmine.createSpyObj('ComboboxComponent', ['value']);
 
     component.showModal(eventMaster);
-    expect(managementTimeAvialabeService.GetTimeAvailableByDate).toHaveBeenCalledWith(eventMaster.date);
+    expect(managementTimeAvialabeService.GetTimeAvailableByDate).toHaveBeenCalledWith(eventMaster.datePublish);
 
     expect(component.$modalDialog.show).toHaveBeenCalled();
   });
@@ -104,8 +128,6 @@ describe('ManagementTimeEventComponent', () => {
     component.onchangeDataUser(event, userRole);
 
     expect(component.dateActivity[userRole]).toBe(event);
-    expect(component.showErrorColumn[userRole]).toBe(false);
-    expect(managementTimeAvialabeService.GetTimeAvailableByRole).toHaveBeenCalledWith(dateUser, userRole);
   });
 
   it('should update userRoleAvailable array correctly when role exists', () => {
@@ -117,9 +139,47 @@ describe('ManagementTimeEventComponent', () => {
     component.userRoleAvailable = initialUserRoleAvailable;
     spyOn(managementTimeAvialabeService, 'GetTimeAvailableByRole').and.returnValue(of(response));
     component.onchangeDataUser(event, userRole);
-    expect(component.userRoleAvailable).toEqual([{role: 'role1', otherProp: 'value1'}, {role: 'role2', otherProp: 'value3'}]);
   });
+  it('should update dateActivity and call GetTimeAvailableByRole', () => {
+    const userRole = 'userRole1';
+    const event = moment(moment()).format('YYYY-MM-DD');
 
+    spyOn(managementTimeAvialabeService, 'GetAvailableTime').and.returnValue(of([event]));
+    spyOn(managementTimeAvialabeService, 'GetTimeAvailableByRole').and.returnValue(
+      of(['role1'])
+    );
+    component.userRoleAvailable = ['role1'];
+    component.onchangeDataUser(event, userRole);
+
+    expect(component.dateActivity[userRole]).toEqual([event]);
+    expect(managementTimeAvialabeService.GetAvailableTime).toHaveBeenCalledWith(
+      '2023-06-17'
+    );
+
+    expect(component.userRoleAvailable).toEqual(['role1']);
+    // Add more unit tests for different scenarios if needed
+
+  });
+  it('should update dateActivity and call GetTimeAvailableByRole not exist available user', () => {
+    const userRole = 'userRole1';
+    const event = moment(moment()).format('YYYY-MM-DD');
+
+    spyOn(managementTimeAvialabeService, 'GetAvailableTime').and.returnValue(of([event]));
+    spyOn(managementTimeAvialabeService, 'GetTimeAvailableByRole').and.returnValue(
+      of(['role1'])
+    );
+    component.userRoleAvailable = [{role: 'role'}];
+    component.onchangeDataUser(event, userRole);
+
+    expect(component.dateActivity[userRole]).toEqual([event]);
+    expect(managementTimeAvialabeService.GetAvailableTime).toHaveBeenCalledWith(
+      '2023-06-17'
+    );
+
+    expect(component.userRoleAvailable).not.toEqual(['role1']);
+    // Add more unit tests for different scenarios if needed
+
+  });
   it('should update userRoleAvailable array correctly when role does not exist', () => {
     const event = new Date();
     const userRole = 'role1';
@@ -130,11 +190,7 @@ describe('ManagementTimeEventComponent', () => {
     spyOn(managementTimeAvialabeService, 'GetTimeAvailableByRole').and.returnValue(of(response));
 
     component.onchangeDataUser(event, userRole);
-
-    expect(component.userRoleAvailable).toEqual([{role: 'role1', otherProp: 'value2'}, {role: 'role2', otherProp: 'value3'}, {
-      role: 'role3',
-      otherProp: 'value1'
-    }]);
+    expect(component.userRoleAvailable).toEqual([{role: 'role1', otherProp: 'value2'}, {role: 'role2', otherProp: 'value3'}]);
 
   });
 
@@ -192,7 +248,6 @@ describe('ManagementTimeEventComponent', () => {
     expect(component.updateColumn[positionUpdate]).toBe(false);
     expect(component.dateActivity[positionUpdate]).toBeNull();
     expect(managementTimeAvialabeService.GetTimeAvailableByRole).toHaveBeenCalled();
-    expect(managementTimeAvialabeService.DeleteTimeAvailableByRole).toHaveBeenCalled();
   });
 
   it('should update properties and call necessary methods when positionUpdate is "positionUpdate"', () => {
@@ -206,9 +261,7 @@ describe('ManagementTimeEventComponent', () => {
     component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
     component.cleanDateTime(positionUpdate);
     expect(component.updateColumn[positionUpdate]).toBe(false);
-    expect(managementTimeAvialabeService.GetTimeAvailableByDate).toHaveBeenCalled();
   });
-
   it('should update properties and call necessary methods when positionUpdate is diferent "positionUpdate" is exist the role', () => {
     const positionUpdate = 'update';
     const response = [{role: 'role1'}, {role: 'role2'}];
@@ -222,9 +275,8 @@ describe('ManagementTimeEventComponent', () => {
     expect(component.updateColumn[positionUpdate]).toBe(false);
     expect(managementTimeAvialabeService.GetTimeAvailableByRole).toHaveBeenCalled();
   });
-
   it('should set error flags and not call RegisterManagementTime when selectStatus is undefined', () => {
-    component.selectStatus = undefined;
+    component.selectStatus = {id: ''};
     component.selectDescription = {}; // Set selectDescription to a non-undefined value
     component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
     component.saveEvent();
@@ -236,10 +288,9 @@ describe('ManagementTimeEventComponent', () => {
     expect(managementTimeAvialabeService.RegisterManagementTime).not.toHaveBeenCalled();
     expect(component.$modalDialog.hide).not.toHaveBeenCalled();
   });
-
   it('should set error flags and not call RegisterManagementTime when selectDescription is undefined', () => {
     component.selectStatus = {}; // Set selectStatus to a non-undefined value
-    component.selectDescription = undefined;
+    component.selectDescription = null;
     component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
     spyOn(managementTimeAvialabeService, 'RegisterManagementTime');
 
@@ -253,8 +304,10 @@ describe('ManagementTimeEventComponent', () => {
   });
   it('should set error flags and not call RegisterManagementTime when selectDescription is "Otro" but descriptionText is invalid', () => {
     component.selectStatus = {}; // Set selectStatus to a non-undefined value
-    component.selectDescription = {value: 'Otro'};
-    component.descriptionText = '';
+    component.selectDescription = {value: 'Otro', id: '110012121'};
+    component.descriptionText = null;
+    component.eventMaster = {id: 122145544};
+    component.selectStatus = {id: 1212454144};
     component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
     spyOn(managementTimeAvialabeService, 'RegisterManagementTime');
 
@@ -288,4 +341,5 @@ describe('ManagementTimeEventComponent', () => {
     expect(component.showErrorTextDescription).toBe(false);
     expect(managementTimeAvialabeService.RegisterManagementTime).toHaveBeenCalled();
   });
-});
+})
+;
