@@ -1411,7 +1411,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         consignmentAux.UpdateDate = dateService;
         consignmentAux.NewStatusId = environment.type_values.statusConsignmentExecuted;
         consignmentAux.CauseStatusChangeId = null;
-        if(moment(consignment.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
+        if(moment(consignmentAux.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
           arrayConsignments.push(consignmentAux);
         }
         consignmentAux.Affectations = this.orderDescAffectation(consignmentAux.Affectations);
