@@ -52,18 +52,25 @@ export class InitConsignmentImpactComponent implements OnInit {
     this.dateService = moment(date).format("MM-DD-YYYY");
     this.dataConsignments = [...data];
     this.titleNotification = task ? 'iniciar consignaciones con impacto' : 'gestionar consignaciones sin impacto';
+    const taskText = task ? 'iniciar' : 'gestionar';
+    this.validate();
+    const consignmentText = this.dataConsignmentsFiltered.length > 1 ? 'las consignaciones' : 'la consignación';
+    const textAlert = this.dataConsignmentsFiltered.length > 0 ? 
+        ` Hay ${this.dataConsignmentsFiltered.length} consignaciones por ${taskText} el ${this.date}. ¿Desea ${taskText} ${consignmentText}?`
+      : 'No hay consignaciones por ' + taskText;
+    
     const impactNotification = new SioAlertModel(
       {
-        type: 'question',
+        type: this.dataConsignmentsFiltered.length > 0 ? 'question' : 'error',
         title: '',
-        text: '¿Desea ' + this.titleNotification + ' para la fecha ' + this.date +'?',
-        showConfirmButton: true
+        text: textAlert,
+        showConfirmButton: this.dataConsignmentsFiltered.length > 0 ?  true : false
       }
     );
     this.sioAlertService.alert(impactNotification).then(result => {
         if (result.value) {
-          this.validate();
-        } 
+          this.executeUpdateConsignments();
+        }
       }
     );
   }
@@ -71,7 +78,6 @@ export class InitConsignmentImpactComponent implements OnInit {
    * Valida si se debe tener en cuenta el impacto operativo
    */
   validate(){
-    this.loadingScreenService.startLoading();
     this.dataAffetationsFiltered = [];
     this.dataConsignmentsFiltered = [];
     this.dataConsignmentsFiltered = this.dataConsignments.map(c => {
@@ -91,6 +97,10 @@ export class InitConsignmentImpactComponent implements OnInit {
         }
       }
     }).filter(dm => !this.utilities.isNullOrUndefined(dm));
+    
+  }
+  executeUpdateConsignments(){
+    this.loadingScreenService.startLoading();
     this.updateConsigmentsAndAffectations();
   }
   /**
