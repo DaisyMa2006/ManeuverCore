@@ -78,7 +78,6 @@ export class InitConsignmentImpactComponent implements OnInit {
    * Valida si se debe tener en cuenta el impacto operativo
    */
   validate(){
-    //this.loadingScreenService.startLoading();
     this.dataAffetationsFiltered = [];
     this.dataConsignmentsFiltered = [];
     this.dataConsignmentsFiltered = this.dataConsignments.map(c => {
