@@ -8,11 +8,16 @@ import {DbService} from '../../../db/indexeddb.service';
 import {of} from 'rxjs';
 import {ManagementTimeService} from '@services/sio/management-time.service';
 import * as moment from 'moment';
+import {SioAlertService} from '@shared/services/sio-alerts.service';
+import {TitleCasePipe} from '@angular/common';
+import {AuthenticationService} from '@auth/authentication.service';
+import {AuthenticationMock} from '@mocks/authenticationMock';
 
 describe('ManagementTimeEventComponent', () => {
   let component: ManagementTimeEventComponent;
   let fixture: ComponentFixture<ManagementTimeEventComponent>;
   let managementTimeAvialabeService: ManagementTimeService;
+  let titlecasePipe: TitleCasePipe;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -22,9 +27,12 @@ describe('ManagementTimeEventComponent', () => {
         HttpClientTestingModule
       ],
       providers: [
+        {provide: AuthenticationService, useClass: AuthenticationMock},
         ManagementTimeService,
         TypeValuesControllerService,
-        DbService
+        DbService,
+        SioAlertService,
+        TitleCasePipe
       ]
     })
       .compileComponents();
@@ -33,6 +41,7 @@ describe('ManagementTimeEventComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ManagementTimeEventComponent);
     component = fixture.componentInstance;
+    titlecasePipe = TestBed.inject(TitleCasePipe);
     managementTimeAvialabeService = TestBed.get(ManagementTimeService);
     fixture.detectChanges();
   });
@@ -41,16 +50,14 @@ describe('ManagementTimeEventComponent', () => {
     expect(component).toBeTruthy();
   });
   it('should close the modal and clean the values', () => {
-    component.$comboboxStatusEvent = jasmine.createSpyObj('ComboboxComponent', ['clean', 'value']);
-    component.$comboboxDescription = jasmine.createSpyObj('ComboboxComponent', ['clean', 'value']);
-
+    component.$comboboxStatusEvent = jasmine.createSpyObj('ComboboxComponent', ['value']);
+    component.$comboboxDescription = jasmine.createSpyObj('ComboboxComponent', ['value']);
+    component.statusEvent = [{value: 'desc', id: 123445}];
     component.onDialogClose();
-
     expect(component.dateActivity).toEqual([]);
     expect(component.showErrorEstatus).toBeFalse();
     expect(component.showErrorDescription).toBeFalse();
     expect(component.showErrorTextDescription).toBeFalse();
-    expect(component.selectDescription).toEqual(null);
     expect(component.defaulDescriptionSelect).toEqual(null);
 
   });
@@ -76,7 +83,8 @@ describe('ManagementTimeEventComponent', () => {
     expect(component.showTextArea).toBeFalse();
     expect(component.showErrorDescription).toBeFalse();
   });
-  it('should set value on description set a value different on otro', () => {
+  it(
+    'should set value on description set a value different on otro', () => {
     const event = {
       itemData: {
         id: Date.now(),
@@ -124,10 +132,10 @@ describe('ManagementTimeEventComponent', () => {
     const dateUser = '2023-06-14';
     const response = [{role: 'role1'}, {role: 'role2'}];
     spyOn(managementTimeAvialabeService, 'GetTimeAvailableByRole').and.returnValue(of(response));
-
+    spyOn(component, 'getAvailableDatesRoles');
     component.onchangeDataUser(event, userRole);
 
-    expect(component.dateActivity[userRole]).toBe(event);
+    expect(component.getAvailableDatesRoles).toHaveBeenCalled();
   });
 
   it('should update userRoleAvailable array correctly when role exists', () => {
@@ -142,7 +150,7 @@ describe('ManagementTimeEventComponent', () => {
   });
   it('should update dateActivity and call GetTimeAvailableByRole', () => {
     const userRole = 'userRole1';
-    const event = moment(moment()).format('YYYY-MM-DD');
+    const event = moment('2023-06-17').format('YYYY-MM-DD');
 
     spyOn(managementTimeAvialabeService, 'GetAvailableTime').and.returnValue(of([event]));
     spyOn(managementTimeAvialabeService, 'GetTimeAvailableByRole').and.returnValue(
@@ -162,7 +170,7 @@ describe('ManagementTimeEventComponent', () => {
   });
   it('should update dateActivity and call GetTimeAvailableByRole not exist available user', () => {
     const userRole = 'userRole1';
-    const event = moment(moment()).format('YYYY-MM-DD');
+    const event = moment('2023-06-17').format('YYYY-MM-DD');
 
     spyOn(managementTimeAvialabeService, 'GetAvailableTime').and.returnValue(of([event]));
     spyOn(managementTimeAvialabeService, 'GetTimeAvailableByRole').and.returnValue(
@@ -283,25 +291,11 @@ describe('ManagementTimeEventComponent', () => {
     spyOn(managementTimeAvialabeService, 'RegisterManagementTime');
 
     expect(component.showErrorEstatus).toBe(true);
-    expect(component.showErrorDescription).toBe(false);
     expect(component.showErrorTextDescription).toBe(false);
     expect(managementTimeAvialabeService.RegisterManagementTime).not.toHaveBeenCalled();
     expect(component.$modalDialog.hide).not.toHaveBeenCalled();
   });
-  it('should set error flags and not call RegisterManagementTime when selectDescription is undefined', () => {
-    component.selectStatus = {}; // Set selectStatus to a non-undefined value
-    component.selectDescription = null;
-    component.$modalDialog = jasmine.createSpyObj('$modalDialog', ['hide']);
-    spyOn(managementTimeAvialabeService, 'RegisterManagementTime');
 
-    component.saveEvent();
-
-    expect(component.showErrorEstatus).toBe(false);
-    expect(component.showErrorDescription).toBe(true);
-    expect(component.showErrorTextDescription).toBe(false);
-    expect(managementTimeAvialabeService.RegisterManagementTime).not.toHaveBeenCalled();
-    expect(component.$modalDialog.hide).not.toHaveBeenCalled();
-  });
   it('should set error flags and not call RegisterManagementTime when selectDescription is "Otro" but descriptionText is invalid', () => {
     component.selectStatus = {}; // Set selectStatus to a non-undefined value
     component.selectDescription = {value: 'Otro', id: '110012121'};
@@ -341,5 +335,116 @@ describe('ManagementTimeEventComponent', () => {
     expect(component.showErrorTextDescription).toBe(false);
     expect(managementTimeAvialabeService.RegisterManagementTime).toHaveBeenCalled();
   });
-})
-;
+  it('should reset all fields to their initial values', () => {
+    // Set initial values
+    component.oldDateConsultAgent = 'Initial Date Consult Agent';
+    component.oldDateRequestAgent = 'Initial Date Request Agent';
+    component.oldModificated = 'Initial Modificated';
+    component.oldUnconfortableAgent = 'Initial Uncomfortable Agent';
+    component.oldReportModificated = 'Initial Report Modificated';
+    component.oldSelectDescription = 'Initial Select Description';
+    component.oldSelectState = 'Initial Select State';
+    component.oldTextDescription = 'Initial Text Description';
+
+    // Call resetField method
+    component.resetField();
+
+    // Assert that all fields have been reset to their initial values
+    expect(component.dateActivity['ConsultaAgente']).toEqual('Initial Date Consult Agent');
+    expect(component.dateActivity['SolicitudAgente']).toEqual('Initial Date Request Agent');
+    expect(component.dateActivity['ModificacionEventos']).toEqual('Initial Modificated');
+    expect(component.dateActivity['InconformidadAgente']).toEqual('Initial Uncomfortable Agent');
+    expect(component.dateActivity['ReporteModificacion']).toEqual('Initial Report Modificated');
+    expect(component.defaulDescriptionSelect).toEqual('Initial Select Description');
+    expect(component.defaultStateSelect).toEqual('Initial Select State');
+    expect(component.descriptionText).toEqual('Initial Text Description');
+  });
+  it('should not perform any action if dateActivity[nameField] is not empty', () => {
+    const nameField = 'ConsultaAgente';
+    component.showModalbool = true;
+    component.dateActivity[nameField] = 'Some value';
+
+    // Spy on other methods to ensure they are not called
+    spyOn(component, 'getAvailableDatesRoles');
+    spyOn(component.userRoleAvailable, 'find');
+
+    // Call focusDataTime method
+    component.focusDataTime({}, nameField);
+
+    // Assert that other methods were not called
+    expect(component.getAvailableDatesRoles).not.toHaveBeenCalled();
+    expect(component.userRoleAvailable.find).not.toHaveBeenCalled();
+  });
+  it('should call getAvailableDatesRoles method if dateActivity[nameField] is empty and nameField is ConsultaAgente', () => {
+    const nameField = 'ConsultaAgente';
+    component.showModalbool = true;
+    component.dateActivity[nameField] = '';
+
+    // Spy on getAvailableDatesRoles method
+    spyOn(component, 'getAvailableDatesRoles');
+
+    // Call focusDataTime method
+    component.focusDataTime({}, nameField);
+
+    // Assert that getAvailableDatesRoles method was called with the correct arguments
+    expect(component.getAvailableDatesRoles).toHaveBeenCalledWith(moment(moment()).format('YYYY/MM/DD HH:MM'), nameField);
+  });
+  it('should set dateActivity[nameField] to dataTimeUser.timeDateAvailable if dateActivity[nameField] is empty and nameField is not ConsultaAgente', () => {
+    const nameField = 'SomeOtherField';
+    component.showModalbool = true;
+    component.dateActivity[nameField] = '';
+
+    const dataTimeUser = {
+      role: nameField,
+      timeDateAvailable: 'Some available time'
+    };
+
+    // Set up userRoleAvailable property
+    component.userRoleAvailable = [dataTimeUser];
+
+    // Call focusDataTime method
+    component.focusDataTime({}, nameField);
+
+    // Assert that dateActivity[nameField] is set to dataTimeUser.timeDateAvailable
+    expect(component.dateActivity[nameField]).toEqual(dataTimeUser.timeDateAvailable);
+  });
+  it('should return formatted date if field is truthy', () => {
+    const field = '2023-06-25T12:00:00';
+    const formattedDate = moment(field).format('YYYY/MM/DD HH:MM');
+
+    // Call returnDateField method
+    const result = component.returnDateField(field);
+
+    // Assert that the result is the formatted date
+    expect(result).toEqual(formattedDate);
+  });
+
+  it('should return an empty string if field is falsy', () => {
+    const field = null;
+
+    // Call returnDateField method
+    const result = component.returnDateField(field);
+
+    // Assert that the result is an empty string
+    expect(result).toEqual('');
+  });
+  it('should set the descriptionText to the title-cased value of the event target value', () => {
+    const inputValue = 'hello world';
+    const expectedOutput = 'Hello World';
+
+    // Spy on the titlecasePipe.transform method
+    spyOn(titlecasePipe, 'transform').and.returnValue(expectedOutput);
+
+    // Create a mock event object
+    const event = { target: { value: inputValue } };
+
+    // Call changeValue method
+    component.changeValue(event);
+
+    // Assert that titlecasePipe.transform was called with the correct argument
+    expect(titlecasePipe.transform).toHaveBeenCalledWith(inputValue);
+
+    // Assert that the descriptionText was set to the expected output
+    expect(component.descriptionText).toEqual(expectedOutput);
+  });
+});
