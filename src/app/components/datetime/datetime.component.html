@@ -1,6 +1,7 @@
 <ejs-datetimepicker 
         #calendar
-        locale="es-CO" 
+        locale="es-CO"
+        (focus)="focusEvent($event)"
         [format]="format"
         [value]="date"
         [placeholder]="format"

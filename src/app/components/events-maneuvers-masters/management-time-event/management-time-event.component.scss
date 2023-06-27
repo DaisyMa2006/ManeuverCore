@@ -2,7 +2,6 @@
   display: flex;
   flex-wrap: wrap;
 }
-
 .item {
   flex: 0 0 33.33%;
   /* Change the percentage as needed to adjust column width */
@@ -13,4 +12,19 @@
 .e-input-group.e-control-wrapper.e-error
 {
   border-bottom-color: black !important;
+}
+.color-black-header{
+  color: black;
+  font-weight: 600;
+}
+span{
+}
+.field-datarole>span.e-error{
+  border-bottom-color: #121111 !important;
+  background: black !important;
+}
+:host ::ng-deep span.e-error {
+  /* Override the styles applied by the library class */
+  /* Add your own styles here */
+  display: none;
 }

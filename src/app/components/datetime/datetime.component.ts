@@ -27,6 +27,7 @@ export class DatetimeComponent implements OnInit {
   @Input() showClearButton: boolean = false;
 
   @Output() valueChange = new EventEmitter();
+  @Output() focusChange = new EventEmitter();
 
   @ViewChild('calendar')
   public datetimepicker: DateTimePicker;
@@ -55,6 +56,9 @@ export class DatetimeComponent implements OnInit {
     this.datetimepicker.value = newValue;
   }
 
+  focusEvent(event) {
+    this.focusChange.emit(event);
+  }
   public loadComponent() {
     L10n.load({
       'es-CO': {
