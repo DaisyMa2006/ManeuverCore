@@ -320,10 +320,8 @@ export class SeguimientoCnoComponent implements OnInit {
         closestDate = date;
       }
     }
-    if (moment(closestDate).isBefore(tomorrow, 'day')) {
-      return moment(closestDate).isAfter(moment(), 'day') ? closestDate : null;
-    }
-    return null;
+
+    return moment(closestDate).isAfter(moment(), 'day') ? closestDate : null;
   }
 
   setColumnWidthForHeaders(column: any, columnsId: string, valueEventToValidate: any) {

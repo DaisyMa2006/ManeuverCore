@@ -100,24 +100,15 @@
         </e-column>
         <e-column headerText='Gestión de tiempos' [filter]='filter' width='70'>
           <ng-template #template let-data>
-            <div class="row col-md-12 pl-3 m-0">
-              <div class="div-secuencias d-inline-flex sio-mt-12">
-
-                <div class="row">
-                  <div class="col-md-2 p-0">
-                    <div class="text-right sio-mt-10" (click)="showModalManagementTime(data)">
-                      <ejs-tooltip
-                        content="Gestión de tiempo">
-                        <em
-                          [ngClass]="data.statusTimeType !== null ? data.statusTimeType.value === 'Seguimiento' ? showButtonIsSeguimiento(data) !== null ? 'color-blue' : 'color-black' : 'color-gray' : ''"
-                          class="sio-icon ico-tiempo-lighter create-maneuvers-ico"></em>
-                      </ejs-tooltip>
-                    </div>
-                  </div>
-                  <div class="col-md-10 pl-1" *ngIf="data.statusTimeType!==null && showButtonIsSeguimiento(data) !== null">
-                    <label>
-                      {{moment(showButtonIsSeguimiento(data)).format('YYYY/MM/DD')}}</label>
-                  </div>
+            <div class="row col-md-12 pl-3 m-0" (click)="showModalManagementTime(data)">
+              <div class="div-secuencias d-inline-flex sio-mt-12 text-ceter">
+                <div class="text-center sio-mt-10">
+                  <ejs-tooltip
+                    content="Gestión tiempo">
+                    <em
+                      [ngClass]="data.statusTimeType !== null ? data.statusTimeType.value === 'Seguimiento' ? showButtonIsSeguimiento(data) !== null ? 'color-blue' : 'color-black' : 'color-gray' : ''"
+                      class="sio-icon ico-tiempo-lighter create-maneuvers-ico"></em>
+                  </ejs-tooltip>
                 </div>
               </div>
             </div>
