@@ -25,6 +25,7 @@ import {ManagementTimeEventComponent} from '@components/events-maneuvers-masters
 import {ManagementTimeService} from '@services/sio/management-time.service';
 import {TypeValuesControllerService} from '../../../../db/controller/typevalues.controller.service';
 import {DbService} from '../../../../db/indexeddb.service';
+import {TitleCasePipe} from '@angular/common';
 
 describe('SeguimientoCnoComponent', () => {
   let component: SeguimientoCnoComponent;
@@ -61,6 +62,7 @@ describe('SeguimientoCnoComponent', () => {
         ElementsServiceEvent,
         LoadingScreenService,
         SioAlertService,
+        TitleCasePipe,
         DbService,
         {provide: AuthenticationService, useClass: AuthenticationMock},
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},

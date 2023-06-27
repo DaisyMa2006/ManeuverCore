@@ -8,7 +8,10 @@ import {MANAGEMENTTIMEROLE} from '../../../const/ConstRoleManagementTime';
 import {ComboboxComponent} from '@components/combobox/combobox.component';
 import {isNotNullOrUndefined} from 'codelyzer/util/isNotNullOrUndefined';
 import {LoadingScreenService} from '@services/sio/loading-screen.service';
-
+import {TitleCasePipe} from '@angular/common';
+import {SioAlertModel} from '@shared/model/sio-alert.model';
+import {SioAlertService} from '@shared/services/sio-alerts.service';
+import {isString} from 'lodash';
 
 @Component({
   selector: 'app-management-time-event',
@@ -23,9 +26,11 @@ export class ManagementTimeEventComponent implements OnInit {
   public animationModal = {effect: 'None'};
   public boolShowClose = true;
   public position: object = {X: 'center', Y: 'top'};
-  public titleModal = 'Gestion tiempos';
-  public widthModal = '35%';
+  public titleModal = 'Gestión tiempos';
+  public showModalbool = false;
+  public widthModal = '40%';
   descriptionText = '';
+  public updatefields = false;
 
   public eventMaster = null;
   public descriptionData = [];
@@ -46,6 +51,16 @@ export class ManagementTimeEventComponent implements OnInit {
 
   public editFields = false;
 
+  public oldDateConsultAgent = null;
+  public oldDateRequestAgent = null;
+  public oldModificated = null;
+  public oldUnconfortableAgent = null;
+  public oldReportModificated = null;
+
+  public oldSelectDescription = null;
+  public oldTextDescription = null;
+  public oldSelectState = null;
+
   @ViewChild('modalDialog') public $modalDialog: DialogComponent;
   @ViewChild('description') $comboboxDescription: ComboboxComponent;
   @ViewChild('statusEventCmb') $comboboxStatusEvent: ComboboxComponent;
@@ -55,7 +70,9 @@ export class ManagementTimeEventComponent implements OnInit {
   constructor(
     private managementTimeAvialabe: ManagementTimeService,
     private loadingScreenService: LoadingScreenService,
-    private typeValuesControllerService: TypeValuesControllerService
+    private sioAlertService: SioAlertService,
+    private typeValuesControllerService: TypeValuesControllerService,
+    private titlecasePipe: TitleCasePipe
   ) {
   }
 
@@ -77,33 +94,46 @@ export class ManagementTimeEventComponent implements OnInit {
     }
   }
 
+  resetField() {
+    this.dateActivity['ConsultaAgente'] = this.oldDateConsultAgent;
+    this.dateActivity['SolicitudAgente'] = this.oldDateRequestAgent;
+    this.dateActivity['ModificacionEventos'] = this.oldModificated;
+    this.dateActivity['InconformidadAgente'] = this.oldUnconfortableAgent;
+    this.dateActivity['ReporteModificacion'] = this.oldReportModificated;
+    this.defaulDescriptionSelect = this.oldSelectDescription;
+    this.defaultStateSelect = this.oldSelectState;
+    this.descriptionText = this.oldTextDescription;
+    this.$modalDialog.hide();
+  }
+
   onDialogClose() {
     this.dateActivity = [];
     this.showErrorEstatus = false;
     this.showErrorDescription = false;
     this.showErrorTextDescription = false;
     this.selectDescription = null;
-    this.selectStatus = null;
-    this.$comboboxDescription.clean();
-    this.$comboboxStatusEvent.clean();
     this.$comboboxDescription.value = null;
-    this.$comboboxStatusEvent.value = null;
     this.defaulDescriptionSelect = null;
-    this.defaultStateSelect = null;
+    this.selectStatus = this.statusEvent[0];
+    this.defaultStateSelect = this.statusEvent[0].value;
+    this.$comboboxStatusEvent.value = this.defaultStateSelect;
     this.editFields = false;
-    this.defaulDescriptionSelect = null;
     this.descriptionText = '';
-    this.defaultStateSelect = null;
+    this.showModalbool = false;
+    this.updatefields = false;
   }
 
   saveEvent() {
     this.showErrorEstatus = false;
     this.showErrorDescription = false;
     this.showErrorTextDescription = false;
-    if (this.selectStatus.id === '') {
+    if (this.selectStatus.id === '' || this.selectStatus === null) {
       this.showErrorEstatus = true;
     }
-    if (this.selectDescription === null) {
+    if (isString(this.selectDescription)) {
+      this.selectDescription = this.descriptionData.find(s => s.id === this.selectDescription);
+    }
+    if (this.selectDescription.id === undefined || this.selectDescription === null) {
       this.showErrorDescription = true;
     } else if (this.selectDescription.value === 'Otro') {
       if (this.descriptionText === null || this.descriptionText.length > 200) {
@@ -111,29 +141,28 @@ export class ManagementTimeEventComponent implements OnInit {
       }
     }
     if (!this.showErrorEstatus && !this.showErrorDescription && !this.showErrorTextDescription) {
-      let timesSend = [];
-      this.userRoleAvailable.forEach(r => {
-        if (this.dateActivity[r.role] === '') {
-          timesSend = [...timesSend, {
-            role: r.role,
-            dateTime: r.timeDateAvailable
-          }];
-        }
-      });
       const params = {
         eventId: this.eventMaster.id,
-        timeAvailables: timesSend,
+        timeAvailables: this.dateActivity,
         statusTypeId: this.selectStatus.id,
         descriptionTypeId: this.selectDescription.id,
         descriptionText: this.descriptionText
       };
       this.loadingScreenService.startLoading();
       this.managementTimeAvialabe.RegisterManagementTime(params).subscribe(resp => {
+        this.showModalSucces();
         this.$modalDialog.hide();
         this.updateGridAction.emit();
         this.loadingScreenService.stopLoading();
+      }, error => {
+        this.loadingScreenService.stopLoading();
       });
+
     }
+  }
+
+  changeValue(event) {
+    this.descriptionText = this.titlecasePipe.transform(event.target.value);
   }
 
   uploadDatetime(positionUpdate) {
@@ -150,14 +179,29 @@ export class ManagementTimeEventComponent implements OnInit {
       DateValue: this.dateActivity[positionUpdate],
       IdMasterEvent: this.eventMaster.id
     };
+    this.loadingScreenService.startLoading();
+
     this.managementTimeAvialabe.PostTimeAvailableByRole(params).subscribe(resp => {
       this.updateColumn[positionUpdate] = true;
+      this.updateGridAction.emit();
+      this.loadingScreenService.stopLoading();
+
     });
   }
 
   cleanDateTime(positionUpdate) {
     this.updateColumn[positionUpdate] = false;
+    const paramsClean = {
+      position: positionUpdate,
+      idMasterEvent: this.eventMaster.id,
+      dataValue: this.dateActivity[positionUpdate]
+    };
+    this.loadingScreenService.startLoading();
+    this.managementTimeAvialabe.DeleteTimeAvailableByRole(paramsClean).subscribe(resp => {
+      this.updateGridAction.emit();
+      this.loadingScreenService.stopLoading();
 
+    });
     this.dateActivity[positionUpdate] = null;
     if (positionUpdate !== 'positionUpdate') {
       const dateUser = moment(Date.now()).format('YYYY-MM-DD');
@@ -177,30 +221,14 @@ export class ManagementTimeEventComponent implements OnInit {
   }
 
   resetUpdate(role) {
-    this.dateActivity[role] = undefined;
     this.updateColumn[role] = false;
   }
 
   onchangeDataUser(event, userRole) {
-    let dateUser = moment(event).format('YYYY-MM-DD');
-    this.dateActivity[userRole] = event;
-    this.managementTimeAvialabe.GetAvailableTime(dateUser).subscribe(resp => {
-      dateUser = moment(resp).format('YYYY-MM-DD');
-      this.dateActivity[userRole] = resp;
-      this.showErrorColumn[userRole] = false;
-      this.managementTimeAvialabe.GetTimeAvailableByRole(dateUser, userRole).subscribe(resp => {
-        resp.forEach(r => {
-          const exists = this.userRoleAvailable.some(item => item.role === r.role);
-          if (exists) {
-            this.userRoleAvailable = this.userRoleAvailable.map((item: any) =>
-              item.role === r.role ? r : item
-            );
-          } else {
-            this.userRoleAvailable = [...this.userRoleAvailable, r];
-          }
-        });
-      });
-    });
+    if (event !== null) {
+      const dateUser = moment(event).format('YYYY-MM-DD');
+      this.getAvailableDatesRoles(dateUser, userRole);
+    }
   }
 
   valueChangeStatus(event) {
@@ -208,12 +236,11 @@ export class ManagementTimeEventComponent implements OnInit {
     if (event.itemData !== null) {
       if (event.itemData.id !== '') {
         this.selectStatus = event.itemData;
-      } else {
-        this.selectStatus = event;
       }
     }
-
-    this.defaultStateSelect = this.selectStatus.value;
+    if (this.selectStatus !== undefined && this.selectStatus !== null) {
+      this.defaultStateSelect = this.selectStatus.id;
+    }
   }
 
   valueChangeDecription(event) {
@@ -225,55 +252,110 @@ export class ManagementTimeEventComponent implements OnInit {
           this.showTextArea = true;
         }
         this.selectDescription = event.itemData;
-      } else {
-        this.selectDescription = event;
       }
     }
-
-    this.defaulDescriptionSelect = this.selectDescription.value;
+    if (this.selectDescription !== undefined && this.selectDescription !== null) {
+      this.defaulDescriptionSelect = this.selectDescription.id;
+    }
   }
 
   showModal(eventMaster) {
     this.eventMaster = eventMaster;
-    let showButtons = false;
     if (eventMaster.descriptionType && eventMaster.statusTimeType) {
-      showButtons = true;
+      this.updatefields = true;
     }
+    this.descriptionText = eventMaster.descriptiontime;
     this.loadingScreenService.startLoading();
     this.managementTimeAvialabe.GetTimeAvailableByDate(eventMaster.datePublish).subscribe(resp => {
       this.userRoleAvailable = resp;
       resp.forEach(u => {
-        this.updateColumn[u.role] = showButtons;
         this.showErrorColumn[u.role] = false;
       });
       this.loadingScreenService.stopLoading();
     });
+    this.defaulDescriptionSelect = this.returnValueField(eventMaster.descriptionType, 'description');
+    this.$comboboxDescription.value = this.defaulDescriptionSelect;
+    this.selectDescription = this.defaulDescriptionSelect;
 
-    this.$comboboxDescription.value = this.returnValueField(eventMaster.descriptionType);
-    this.defaulDescriptionSelect = this.returnValueField(eventMaster.descriptionType);
-    this.descriptionText = eventMaster.descriptiontime;
-    this.$comboboxStatusEvent.value = this.returnValueField(eventMaster.statusTimeType);
-    this.defaultStateSelect = this.returnValueField(eventMaster.statusTimeType);
-    this.dateActivity['ConsultaAgente'] = this.returnDateField(this.eventMaster.timeConsultAgent);
-    this.dateActivity['SolicitudAgente'] = this.returnDateField(this.eventMaster.timeRequestAgent);
-    this.dateActivity['ModificacionEventos'] = this.returnDateField(this.eventMaster.timeModifications);
-    this.dateActivity['InconformidadAgente'] = this.returnDateField(this.eventMaster.timeUncomfortableAgent);
-    this.dateActivity['ReporteModificacion'] = this.returnDateField(this.eventMaster.timeReportModification);
+    this.defaultStateSelect = this.returnValueField(eventMaster.statusTimeType, 'state');
+    this.selectStatus = this.statusEvent[0];
+    this.$comboboxStatusEvent.value = this.defaultStateSelect;
 
+    this.dateActivity['ConsultaAgente'] = this.returnDateField(this.eventMaster.timeConsultAgent, 'ConsultaAgente');
+    this.dateActivity['SolicitudAgente'] = this.returnDateField(this.eventMaster.timeRequestAgent, 'SolicitudAgente');
+    this.dateActivity['ModificacionEventos'] = this.returnDateField(this.eventMaster.timeModifications, 'ModificacionEventos');
+    this.dateActivity['InconformidadAgente'] = this.returnDateField(this.eventMaster.timeUncomfortableAgent, 'InconformidadAgente');
+    this.dateActivity['ReporteModificacion'] = this.returnDateField(this.eventMaster.timeReportModification, 'ReporteModificacion');
+
+    this.oldDateConsultAgent = this.dateActivity['ConsultaAgente'];
+    this.oldDateRequestAgent = this.dateActivity['SolicitudAgente'];
+    this.oldModificated = this.dateActivity['ModificacionEventos'];
+    this.oldUnconfortableAgent = this.dateActivity['InconformidadAgente'];
+    this.oldReportModificated = this.dateActivity['ReporteModificacion'];
+    this.oldSelectDescription = this.defaulDescriptionSelect;
+    this.oldTextDescription = this.descriptionText;
+    this.oldSelectState = this.defaultStateSelect;
     this.$modalDialog.show();
+    this.showModalbool = true;
   }
 
-  returnValueField(field) {
+  returnValueField(field, fieldState) {
     if (isNotNullOrUndefined(field)) {
       return field.id;
     }
     return '';
   }
 
-  returnDateField(field) {
-    if (field) {
+  returnDateField(field, fieldRole) {
+    this.updateColumn[fieldRole] = false;
+    if (field !== null) {
+      this.getAvailableDatesRoles(moment(field).format('YYYY/MM/DD HH:MM'), fieldRole);
+      this.updateColumn[fieldRole] = true;
       return moment(field).format('YYYY/MM/DD HH:MM');
     }
-    return '';
+    return null;
+  }
+
+  focusDataTime(event, nameField) {
+    if (this.dateActivity[nameField] === null && this.showModalbool) {
+      this.dateActivity[nameField] = moment().format('YYYY/MM/DD HH:MM');
+      this.getAvailableDatesRoles(moment(moment()).format('YYYY/MM/DD HH:MM'), nameField);
+    }
+  }
+
+  getAvailableDatesRoles(dateUser, userRole) {
+    this.loadingScreenService.startLoading();
+    this.managementTimeAvialabe.GetAvailableTime(dateUser).subscribe(resp => {
+      dateUser = moment(resp).format('YYYY-MM-DD');
+      this.dateActivity[userRole] = resp;
+      this.showErrorColumn[userRole] = false;
+      this.managementTimeAvialabe.GetTimeAvailableByRole(dateUser, userRole).subscribe(response => {
+        this.loadingScreenService.stopLoading();
+        response.forEach(r => {
+          const exists = this.userRoleAvailable.some(item => item.role === r.role);
+          if (exists) {
+            this.userRoleAvailable = this.userRoleAvailable.map((item: any) =>
+              item.role === r.role ? r : item
+            );
+          } else {
+            this.userRoleAvailable = [...this.userRoleAvailable, r];
+          }
+        });
+      }, error => this.loadingScreenService.stopLoading());
+    }, error => this.loadingScreenService.stopLoading());
+  }
+
+  showModalSucces() {
+    this.$modalDialog.hide();
+    const messageText = 'Se ha gestionado los tiempos correctamente.';
+    const successMessage = new SioAlertModel(
+      {
+        type: 'success',
+        title: '',
+        text: messageText,
+        showConfirmButton: false
+      }
+    );
+    this.sioAlertService.alert(successMessage);
   }
 }

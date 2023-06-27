@@ -2,7 +2,7 @@ import { EventsMastersValidityComponent } from './components/events-maneuvers-ma
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DatePipe, registerLocaleData } from '@angular/common';
+import {DatePipe, registerLocaleData, TitleCasePipe} from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { Http, HttpModule, JsonpModule } from '@angular/http';
@@ -199,7 +199,6 @@ import { ManagementTimeEventComponent } from './components/events-maneuvers-mast
     FilterVoltageElementPipe,
     OrderByVoltageDatePipe,
     ConvertDateToHoursPipe,
-
     // modules:business rules
     ManeuversComponent,
     EventsManeuversComponent,
@@ -342,6 +341,7 @@ import { ManagementTimeEventComponent } from './components/events-maneuvers-mast
     ExcelExportService,
     SearchService,
     DatePipe,
+    TitleCasePipe,
     SignalRService,
     SignalrRecelePI,
     FlowService,
