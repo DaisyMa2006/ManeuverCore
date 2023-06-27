@@ -1413,9 +1413,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         consignmentAux.CauseStatusChangeId = null;
         if(moment(consignmentAux.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
           arrayConsignments.push(consignmentAux);
+          consignmentAux.Affectations = this.orderDescAffectation(consignmentAux.Affectations);
+          arrayAffectations = this.setDataAffectationsEndDateReal(consignmentAux, action);
         }
-        consignmentAux.Affectations = this.orderDescAffectation(consignmentAux.Affectations);
-        arrayAffectations = this.setDataAffectationsEndDateReal(consignmentAux, action);
       }
       this.maneuverService.updateConsignmentsAutomatic({consignments: arrayConsignments,affectations: arrayAffectations}
         ,dateService,userInfo.userId, userInfo.userName)
@@ -1428,7 +1428,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     }
   }
   orderDescAffectation(affectations){
-    return affectations.sort((a, b) => (new Date(moment(a.ScheduledEndDate).format('YYYY-MM-DD')) > new Date(moment(b.ScheduledEndDate).format('YYYY-MM-DD')) ? -1 : 1));
+    return affectations.sort((a,b) =>{
+      return new Date(moment(b.scheduledEndDate).format('YYYY-MM-DD HH:mm:ss')).getTime() - new Date(moment(a.scheduledEndDate).format('YYYY-MM-DD HH:mm:ss')).getTime();
+    });
   }
   setDataAffectationsEndDateReal(consignmentAux, action){
     const arrayAffectations = [];
@@ -1436,7 +1438,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     for (const affectation of consignmentAux.Affectations) {
       const affectationAux = this.mapObject(affectation, true);
       if(action.elementId === affectationAux.ElementId
-        && moment(affectation.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
+        && moment(affectationAux.ScheduledEndDate).format('YYYY/MM/DD') === moment(action.occurrenceTime).format('YYYY/MM/DD')){
           affectationAux.RealEndDate = cont === 0 ? action.occurrenceTime : consignmentAux.ScheduledEndDate;
           affectationAux.CauseRealEndDateChangeId = environment.defaultCauseAffectationId.toLowerCase();
           arrayAffectations.push(affectationAux);
