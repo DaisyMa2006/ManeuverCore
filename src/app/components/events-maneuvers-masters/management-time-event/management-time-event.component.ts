@@ -11,6 +11,7 @@ import {LoadingScreenService} from '@services/sio/loading-screen.service';
 import {TitleCasePipe} from '@angular/common';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
+import {isString} from 'lodash';
 
 @Component({
   selector: 'app-management-time-event',
@@ -129,6 +130,9 @@ export class ManagementTimeEventComponent implements OnInit {
     if (this.selectStatus.id === '' || this.selectStatus === null) {
       this.showErrorEstatus = true;
     }
+    if (isString(this.selectDescription)) {
+      this.selectDescription = this.descriptionData.find(s => s.id === this.selectDescription);
+    }
     if (this.selectDescription.id === undefined || this.selectDescription === null) {
       this.showErrorDescription = true;
     } else if (this.selectDescription.value === 'Otro') {
@@ -193,7 +197,7 @@ export class ManagementTimeEventComponent implements OnInit {
       dataValue: this.dateActivity[positionUpdate]
     };
     this.loadingScreenService.startLoading();
-    this.managementTimeAvialabe.DeleteTimeAvailableByRole(paramsClean).subscribe( resp => {
+    this.managementTimeAvialabe.DeleteTimeAvailableByRole(paramsClean).subscribe(resp => {
       this.updateGridAction.emit();
       this.loadingScreenService.stopLoading();
 
@@ -337,13 +341,13 @@ export class ManagementTimeEventComponent implements OnInit {
             this.userRoleAvailable = [...this.userRoleAvailable, r];
           }
         });
-      }, error =>  this.loadingScreenService.stopLoading());
+      }, error => this.loadingScreenService.stopLoading());
     }, error => this.loadingScreenService.stopLoading());
   }
 
   showModalSucces() {
     this.$modalDialog.hide();
-    const messageText = 'Se ha gestado los tiempos correctamente.';
+    const messageText = 'Se ha gestionado los tiempos correctamente.';
     const successMessage = new SioAlertModel(
       {
         type: 'success',
