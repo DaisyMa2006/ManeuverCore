@@ -297,6 +297,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       });
     this.action.elementId = event.itemData != null ? event.itemData.id : null;
     this.action.elementType = event.itemData != null ? event.itemData.elementType : undefined;
+    this.action.qualityScheme =  event.itemData != null ? event.itemData.esquemaCalidad : null;
+    this.action.system =  event.itemData != null ? event.itemData.esquemaCalidad : null;
     this.setDetailedCausesFromMatrix(this.action.elementType, this.action.elementId);
     this.changeElement.emit(this.action);
     this.$additionalFieldsEdit.loadAditionalFields(this.action);

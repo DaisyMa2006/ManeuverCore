@@ -39,7 +39,8 @@ export class TypicalsActionsModel extends Deserializable {
     elementCompanyName: string;
     elementCompanyShortName: string;
     system: string;
-    causeOrigin: string
+    causeOrigin: string;
+    causeDetailCno: string;
     additionalFieldsValue;
     qualityScheme: string;
     //CAMPOS ADICIONALES AL MODELO DE BASE DE DATOS
