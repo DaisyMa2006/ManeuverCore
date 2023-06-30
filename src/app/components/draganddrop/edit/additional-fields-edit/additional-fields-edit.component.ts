@@ -337,6 +337,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
         promises = promises.concat(this.loadThemralAndConfiguration(true, this.action['configurationId'], false));
       promises = promises.concat(this.iterationListForSetListField(action));
       Promise.all(promises).then(() => {
+        if(this.action.actionTypeId == environment.type_actions_id[0].enServicio && this.action.elementTypeId != 'UnidadTermica')
+          this.listFields = [...this.listFields.filter((list) => (list[1] != 'Configuración' && list[1] != 'Estado térmico'))];
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
         resolve(true);
       });
@@ -651,16 +653,18 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description,itemList.label);  
                 this.listThermanlState = [...fields];
                 this.setListsCausesDetail(itemList.domainType.name, fields);
-                this.setListValuesRf(fields,itemList,action,defaultValueList)
+                this.setListValuesRf(fields,itemList,action,defaultValueList);
               })
               .catch((error) => {
                 this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
               }));
         });
-      if(this.action.actionTypeId == environment.type_actions_id[0].enServicio)
+      if(this.action.actionTypeId == environment.type_actions_id[0].enServicio && this.action.elementTypeId == 'UnidadTermica')
         promises.push(this.loadThemralAndConfiguration(false, null, true));
-      
+
       Promise.all(promises).then(() => {
+        if(this.action.actionTypeId == environment.type_actions_id[0].enServicio && this.action.elementTypeId != 'UnidadTermica')
+          this.listFields = [...this.listFields.filter((list) => (list[1] != 'Configuración' && list[1] != 'Estado térmico'))];
         this.listFields = this.additionalFieldsUtils.changePositionCauseField(this.listFields);
         resolve(true);
       });
@@ -671,17 +675,23 @@ export class AdditionalFieldsEditComponent implements OnInit {
     return new Promise((resolve) => {
       this.loadingScreenService.startLoading();
       this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(data => {
-        let listConfig: any = [];
-        data.configurationUnit.forEach(config => {
-          listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
-        });
-        if(optionThermal)
-          this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig, configurationId, callLoad);
-        else{
-          this.defineThermalStateByOcurrencia(data.thermalUnit.xmThermalGeneratingUnitFuels).then(resp =>{
-            this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,resp,listConfig, configurationId, callLoad);
-            this.action.thermalStateId = environment.type_values.listThermalState.find(lt => lt.name === resp).id;
+        if(!this.utilities.isNullOrUndefined(data.thermalUnit.xmPlant) && !data.thermalUnit.xmPlant.isMinor){
+          let listConfig: any = [];
+          data.configurationUnit.forEach(config => {
+            listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
           });
+          if(optionThermal)
+            this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig, configurationId, callLoad);
+          else{
+            this.defineThermalStateByOcurrencia(data.thermalUnit.xmThermalGeneratingUnitFuels).then(resp =>{
+              this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,resp,listConfig, configurationId, callLoad);
+              this.action.thermalStateId = environment.type_values.listThermalState.find(lt => lt.name === resp).id;
+            });
+          }
+          // this.loadingScreenService.stopLoading();
+          // resolve(true);
+        }else{
+          this.listFields = [...this.listFields.filter((list) => (list[1] != 'Configuración' && list[1] != 'Estado térmico'))];
         }
         this.loadingScreenService.stopLoading();
         resolve(true);

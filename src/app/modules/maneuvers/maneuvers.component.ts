@@ -458,7 +458,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         { field: 'additionalDetail', headerText: 'Detalles', textAlign: 'Center', width: 200 }
       ],
       allowSorting: true,
-      // sortSettings: { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' },{ field: 'scheduledEndDate', direction: 'Ascending' },{ field: 'name', direction: 'Ascending' }] },
+      sortSettings: { columns: [{ field: 'scheduledStartDate', direction: 'Ascending' },{ field: 'scheduledEndDate', direction: 'Ascending' }] },
       queryCellInfo: this.headerCellInfo,
     };
   }
@@ -1750,27 +1750,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         }
       } catch (error) {
         this.sioAlert.userMessages('error', `Error cargando la afectación para el elemento ${affectation.elementId}`);
-      }
-    });
-    this.detail.sort((a, b) => {
-      if (moment(a.scheduledStartDate) < moment(b.scheduledStartDate)) {
-        return -1;
-      } else if (moment(a.scheduledStartDate) > moment(b.scheduledStartDate)) {
-        return 1;
-      } else {
-        if (moment(a.scheduledEndDate) < moment(b.scheduledEndDate)) {
-          return -1;
-        } else if (moment(a.scheduledEndDate) > moment(b.scheduledEndDate)) {
-          return 1;
-        } else {
-          if (a.name < b.name) {
-            return -1;
-          } else if (a.name > b.name) {
-            return 1;
-          } else {
-            return 0;
-          }
-        }
       }
     });
     let affElementFirst = this.detail.filter(dt => dt.name == event.data.element.name);
