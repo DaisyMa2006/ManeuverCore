@@ -614,9 +614,10 @@ export default class additionalFieldsUtils {
     return copyActionList;
   }
   validateShowFieldCauseDetailCno(action){
-    return ((action.qualityScheme === 'Str' || action.qualityScheme === 'Stn') 
+    const scheme = action.qualityScheme ? action.qualityScheme : action.system;
+    return ((scheme === 'Str' || scheme === 'Stn')
     && (action.actionTypeId.toLowerCase() === environment.type_values.indisponible.id.toLowerCase() || action.actionTypeId === environment.cambioDisponibilidad.toLowerCase())
-    && (action.causeOperationalId.toLowerCase() === environment.event.toLowerCase() || action.causeOperationalId.toLowerCase() === environment.maneuver.toLowerCase()));
+    && action.causeOperationalId && (action.causeOperationalId.toLowerCase() === environment.event.toLowerCase() || action.causeOperationalId.toLowerCase() === environment.maneuver.toLowerCase()));
   }
   setValueInList(ValueList, fields): string{
     if (!isNullOrUndefined(fields) && !isNullOrUndefined(ValueList)) {
