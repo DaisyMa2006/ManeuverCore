@@ -28,6 +28,7 @@ export class DatetimeComponent implements OnInit {
 
   @Output() valueChange = new EventEmitter();
   @Output() focusChange = new EventEmitter();
+  @Output() focusOutChange = new EventEmitter();
 
   @ViewChild('calendar')
   public datetimepicker: DateTimePicker;
@@ -58,6 +59,9 @@ export class DatetimeComponent implements OnInit {
 
   focusEvent(event) {
     this.focusChange.emit(event);
+  }
+  focusOutEvent(event){
+    this.focusOutChange.emit(event);
   }
   public loadComponent() {
     L10n.load({
