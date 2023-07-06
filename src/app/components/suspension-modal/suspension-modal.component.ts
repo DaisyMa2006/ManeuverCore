@@ -198,7 +198,6 @@ export class SuspensionModalComponent implements OnInit {
       this.setDataBeforeUpdate(data);
     }
     this.clickedCancel(data);
-    this.dateEditLast = null;
   }
 
   setDataBeforeCreate(data){
