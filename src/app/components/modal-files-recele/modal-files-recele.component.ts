@@ -48,6 +48,7 @@ export class ModalFilesReceleComponent implements OnInit {
   }
 
   showModal(date) {
+    this.sortOptions = { columns: [{ field: 'publicationDate', direction: 'Descending' }] };
     this.getYearAndWeek(date);
     this.loadFilesReceleData();
     this.$receleModal.show();
@@ -70,7 +71,6 @@ export class ModalFilesReceleComponent implements OnInit {
   }
 
   configGridForDefault() {
-    this.sortOptions = { columns: [{ field: 'publicationDate', direction: 'Descending' }] };
     this.selectionOptions = {checkboxOnly: true, persistSelection: true};
     let pageItems = ['Todos', 5, 10, 12, 20, 50, 100]
     this.pageSettings = {pageSizes: pageItems, pageSize: 5 };
