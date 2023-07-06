@@ -70,6 +70,7 @@ export class SuspensionModalComponent implements OnInit {
   fileLoad: any;
   deleteFiles: string[] = [];
   checkCloseModal: any;
+  dateEditLast: any;
   constructor(private suspensionsService: SuspensionsService,
               private elementsService: ElementsService,
               private typeValuesService: TypeValuesService,
@@ -197,6 +198,7 @@ export class SuspensionModalComponent implements OnInit {
       this.setDataBeforeUpdate(data);
     }
     this.clickedCancel(data);
+    this.dateEditLast = null;
   }
 
   setDataBeforeCreate(data){
@@ -237,6 +239,7 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clickedEdit(data){
+    this.dateEditLast = {...data};
     this.clearForm();
     this.startDate = data.startDate;
     this.endDate = data.endDate;
@@ -268,9 +271,11 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clickedCancel(data){
+    data = {...this.dateEditLast};
     data.modeEdition = false;
     this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
     this.data = [...this.data];
+    this.dateEditLast = null;
   }
 
   clickAddDocument(data){
@@ -308,6 +313,8 @@ export class SuspensionModalComponent implements OnInit {
     this.endDate = this.validateDates(this.startDate, event, 'end');
     this.$endDate.date = this.endDate;
     data.endDate = this.endDate;
+    this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
+    this.data = [...this.data];
   }
 
   startDateEditChecked(data: SuspensionsModel ,check){
