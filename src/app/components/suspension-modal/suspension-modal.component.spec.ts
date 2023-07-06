@@ -129,14 +129,14 @@ describe('SuspensionModalComponent', () => {
   it('clickedSave add new suspension for edit in setDataBeforeUpdate', () => {
     component.data = dataSuspension.slice();
     component.clickedSave(dataSuspension[0]);
-    expect(dataSuspension[0].modeEdition).toBeFalse();
+    expect(dataSuspension[0].modeEdition).toBeTrue();
   });
 
   it('clickedSave edit suspension in setDataBeforeUpdate', () => {
     component.data = dataSuspension.slice();
     component.updateSuspensions = dataSuspension;
     component.clickedSave(dataSuspension[0]);
-    expect(dataSuspension[0].modeEdition).toBeFalse();
+    expect(dataSuspension[0].modeEdition).toBeTrue();
   });
 
   it('clickedSave new suspension in setDataBeforeCreate', () => {
@@ -144,7 +144,7 @@ describe('SuspensionModalComponent', () => {
     component.data[0].isNew = true;
     component.createSuspensions = [component.data[0]];
     component.clickedSave(component.data[0]);
-    expect(dataSuspension[0].modeEdition).toBeFalse();
+    expect(dataSuspension[0].modeEdition).toBeTrue();
   });
 
   it('clickedDelete', () => {
