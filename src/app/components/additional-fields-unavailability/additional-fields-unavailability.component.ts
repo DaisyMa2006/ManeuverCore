@@ -10,6 +10,8 @@ import Utils from 'src/app/utils/utils';
 import Utilities from 'src/app/utils/utilities';
 import { environment } from 'src/environments/environment';
 import { DatePipe } from '@angular/common';
+import {ElementsService} from '../../api/services/sio/elements.service';
+import {SioAlertModel} from 'src/app/shared/model/sio-alert.model';
 
 declare var require: any
 var $ = require('jquery');
@@ -36,6 +38,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   action: ActionsModel;
   sioAlert: any;
   maxDate;
+  subSystemId: Array<any> = [];
 
   @Output() addActionAdditionalFields = new EventEmitter();
   
@@ -44,6 +47,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     private actionService: ActionService,
     private loadingScreenService: LoadingScreenService,
     private sioAlertService: SioAlertService,
+    private elementsService: ElementsService,
     private datePipe: DatePipe
   ) { 
     this.utils = new Utils();
@@ -57,9 +61,38 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   }
 
   show(action) {
+    if (action.qualityScheme != "Stn" && action.qualityScheme != "Str"){
+      const alertModel = new SioAlertModel(
+        {
+          type: "error",
+          title: "",
+          text: 'El activo ' + action.elementName + ' no hace parte del esquema de calidad del STN o STR'
+        }
+      );
+      this.sioAlertService.alert(alertModel);
+      return;
+    }
     this.clearFields();
     this.action = action;
     const dataSearch = this.calculateFilters("showModal");
+    this.subSystemId = [];
+    if (this.action.qualityScheme == "Stn"){
+      this.start(dataSearch);
+    } else {
+      this.elementsService.getSubsystems(this.action.elementId)
+      .then((subSystems) => {
+        if (subSystems.length > 0 && subSystems[0].elements)
+          subSystems[0].elements.forEach(item => {this.subSystemId.push(item.id)});
+        this.start(dataSearch);
+      })
+      .catch((err) => {
+        this.loadingScreenService.stopLoading();
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(err));
+      });  
+    }
+  }
+
+  start(dataSearch) {
     this.getActionsByDates(dataSearch);
     $('#additionalFieldsUnavailability').modal('show');
     $('#additionalFieldsUnavailability').draggable({ handle: ".modal-header" });
@@ -95,7 +128,7 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
     this.loadingScreenService.startLoading();
     this.actionService.filterActions(filtersToSearch)
     .then((data) => {
-      let dataConvertDates = this.sortingByLessDate(data);
+      let dataConvertDates = this.sortingByLessDate(data.filter(action => action.qualityScheme == this.action.qualityScheme && !this.subSystemId.includes(action.elementId)));
       this.actionsUnavailable = this.mapElementsUnavailable(dataConvertDates)
       this.loadingScreenService.stopLoading();
     })
