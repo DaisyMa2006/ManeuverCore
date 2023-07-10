@@ -254,6 +254,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   tooltipShowView: string = "Vista: Afectaciones día";
   agentSuspension: boolean;
   userConst: any;
+  sendRequestForChangeStatus : boolean;
 
   constructor(
     private formBuider: FormBuilder,
@@ -1214,11 +1215,15 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     updatedData.CauseRealEndDateChangeId = this.model.CauseRealEndDateChangeId;
     
     if (this.showAlert === false && this.showAlert1 === false && this.validateConsignmentForChangeState(updatedData)) {
-      this.saveChangeConsignment(updatedData);
-      this.callServiceUpdateAdffectations(updatedData, 'updateDateEnd');
-      this.showAlertdelete = false;
-      this.showAlertdelete1 = false;
+      this.sendDataForChangeEndRealDate(updatedData);
     }
+  }
+
+  sendDataForChangeEndRealDate(updatedData){
+    this.saveChangeConsignment(updatedData);
+    this.callServiceUpdateAdffectations(updatedData, 'updateDateEnd');
+    this.showAlertdelete = false;
+    this.showAlertdelete1 = false;
   }
 
   updateLevelImpact() {
@@ -2199,10 +2204,24 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
     if (!this.utilities.isNullOrUndefined(errorInUpdateConsingment) && errorInUpdateConsingment != 0) {
       this.hideModals();
-      this.errorMessageWhenChangeState(errorInUpdateConsingment);
-      changeStatusConsignment = false;
+      this.sendRequestForChangeStatus = false;
+      this.errorMessageWhenChangeState(errorInUpdateConsingment, updatedConsignment);
+      changeStatusConsignment = this.sendRequestForChangeStatus;
     }
     return changeStatusConsignment;
+  }
+
+  questionNotification(notification, textTittle, message, confirmation) {
+    return new SioAlertModel(
+      {
+        type: notification,
+        title: textTittle,
+        text: message,
+        showConfirmButton: confirmation,
+        showCloseButton: true,
+        showCancelButton: true,
+      }
+    );
   }
 
   getErrorInUpdateConsingment(updatedConsignment,consignmentUpdate,maneuversConsignment) {
@@ -2222,7 +2241,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     return  maneuversConsignment ? 6 : 0;
   }
 
-  errorMessageWhenChangeState(numberMessage) {
+  errorMessageWhenChangeState(numberMessage, updatedConsignment?) {
     let message = '';
     switch (numberMessage) {
       case 1:
@@ -2235,7 +2254,18 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado aprobada o en ejecución.'
         break;
       case 4:
-        message = 'No es posible guardar la fecha fin real de la consignación porque existen flujos de maniobra en estado aprobada o en ejecución.'
+        const dataAlert: any = {
+          type: 'info',
+          message: 'Recuerde finalizar las maniobras en estado Aprobado o En ejecución.'
+        };
+        this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, true))
+          .then((data) => {
+            if(data && data.value){
+              this.sendDataForChangeEndRealDate(updatedConsignment);
+              this.sendRequestForChangeStatus = true;
+            }
+          });
+        message = null;
         break;
       case 5:
         message = 'No es posible actualizar el estado porque la consignación se encuentra en estado en ejecución, ejec.suspendida o ejecutada.'
@@ -2244,7 +2274,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado en ejecución, finalizada o validada.'
         break;
     }
-    this.sioAlert.userMessages('error', message);
+    if(message != null){
+      this.sioAlert.userMessages('error', message);
+    }
   }
 
   public sortComparer = (reference: number, comparer: number) => {

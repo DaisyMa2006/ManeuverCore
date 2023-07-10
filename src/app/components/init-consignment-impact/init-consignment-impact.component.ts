@@ -55,8 +55,9 @@ export class InitConsignmentImpactComponent implements OnInit {
     const taskText = task ? 'iniciar' : 'gestionar';
     this.validate();
     const consignmentText = this.dataConsignmentsFiltered.length > 1 ? 'las consignaciones' : 'la consignación';
+    const consignmentTitle = this.dataConsignmentsFiltered.length > 1 ? 'consignaciones' : 'consignación';
     const textAlert = this.dataConsignmentsFiltered.length > 0 ? 
-        ` Hay ${this.dataConsignmentsFiltered.length} consignaciones por ${taskText} el ${this.date}. ¿Desea ${taskText} ${consignmentText}?`
+        ` Hay ${this.dataConsignmentsFiltered.length} ${consignmentTitle} por ${taskText} el ${this.date}. ¿Desea ${taskText} ${consignmentText}?`
       : 'No hay consignaciones por ' + taskText;
     
     const impactNotification = new SioAlertModel(

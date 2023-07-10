@@ -176,46 +176,40 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         id: 'btnExcelExport',
         align: 'Right'
       },
-    ];
-    if (['SIO_OP_Administrador_XM', 'SIO_OP_Analista_XM'].some(a => a === this.user.rolSelected)) {
-      toolbar.push({text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left'},
-        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left'},
-        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEventsMasters', align: 'Left'},
-        {
+      this.validated.EVENT_CREAR_EVENTO_MAESTRO && {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsMasters', align: 'Left'},
+      (this.validated.EVENT_EDITAR_EVENTO_MAESTRO || this.validated.EVENT_CARGAR_ENS_EVENTO_MAESTRO) && {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEventsMasters', align: 'Left'},
+      this.validated.EVENT_BORRAR_EVENTO_MAESTRO && {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEventsMasters', align: 'Left'},
+      this.validated.EVENT_VALIDAR_EVENTO_MAESTRO &&  {
           text: 'Validar seleccionados', tooltipText: 'Validar seleccionados', prefixIcon: 'sio-icon ico-enviado',
           id: 'btnValidateSelected', align: 'Left'
         },
-        {text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right'}
-      );
-      if (['SIO_OP_Administrador_XM'].some(a => a === this.user.rolSelected)) {
-        toolbar.push({
-          text: 'Eventos SAEB', tooltipText: 'Evento SAEB', prefixIcon: 'sio-icon ico-generar-automatica'
-          , id: 'btnSAEBEvent', align: 'Right'
-        });
-      }
-      toolbar.push({
+      this.validated.EVENT_GENERAR_EVENTO_MAESTRO &&  {text: 'Generar', tooltipText: 'Generar', prefixIcon: 'sio-icon ico-generar-automatica', id: 'btnGenerate', align: 'Right'},
+      this.validated.EVENT_GENERAR_EVENTO_MAESTRO_SAEB && {
+        text: 'Eventos SAEB', tooltipText: 'Evento SAEB', prefixIcon: 'sio-icon ico-generar-automatica'
+        , id: 'btnSAEBEvent', align: 'Right'
+      },
+      this.validated.EVENT_VIGENCIA_EVENTO_MAESTRO && {
         text: 'Vigencias',
         tooltipText: 'Vigencias',
         prefixIcon: 'sio-icon ico-pendientes-01',
         id: 'btnValidity',
         align: 'Right'
-      });
-      toolbar.push({
+      },
+      this.validated.EVENT_CARGAR_ENS_EVENTO_MAESTRO && {
         text: 'Cargar ENS',
         tooltipText: 'Cargar ENS',
         prefixIcon: 'sio-icon ico-carga-energia-no-suministrada',
         id: 'btnLoadEns',
         align: 'Right'
-      });
-    } else {
-      toolbar.push({
+      },
+      !this.validated.EVENT_EDITAR_EVENTO_MAESTRO && !this.validated.EVENT_CARGAR_ENS_EVENTO_MAESTRO && {
         text: 'Visualizar',
         tooltipText: 'Visualizar',
         prefixIcon: 'sio-icon ico-editar',
         id: 'btnEditEventsMasters',
         align: 'Left'
-      });
-    }
+      }
+    ];
     return toolbar.filter(item => arg.some(a => a === item['id']));
   }
 

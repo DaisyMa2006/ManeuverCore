@@ -151,9 +151,9 @@
                                 <e-column field='id' headerText='Acciones' width='40'>
                                     <ng-template #template let-ensRegistry>
                                         <button type="reset" class="btn sio-icon ico-eliminar px-1 f-16" title="Eliminar"
-                                            (click)="deleteENSRegistry(ensRegistry)" [ngClass]="!validated.EVM_CREAR_EVENTO_MAESTRO ? 'disable-buttons' : ''"></button>
+                                            (click)="deleteENSRegistry(ensRegistry)" [ngClass]="(!validated.EVM_CREAR_EVENTO_MAESTRO && !validated.EVENT_CARGAR_ENS_EVENTO_MAESTRO) ? 'disable-buttons' : ''"></button>
                                         <button type="reset" class="btn sio-icon ico-editar px-1 f-16" title="Eliminar"
-                                            (click)="editENSRegistry(ensRegistry)" [ngClass]="!validated.EVM_CREAR_EVENTO_MAESTRO ? 'disable-buttons' : ''"></button>                                            
+                                            (click)="editENSRegistry(ensRegistry)" [ngClass]="(!validated.EVM_CREAR_EVENTO_MAESTRO && !validated.EVENT_CARGAR_ENS_EVENTO_MAESTRO) ? 'disable-buttons' : ''"></button>                                            
                                     </ng-template>
                                 </e-column>                                
                             </e-columns>
@@ -166,7 +166,7 @@
             <button type="button" class="btn sio-btn-secondary m-1" (click)="closeModal()"
             data-dismiss="modal">Cancelar</button>
             <button type="button" (click)="createOrEditEventMaster()" class="btn sio-btn-primary m-1"
-                [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO">Guardar</button>
+                [disabled]="(!validated.EVM_CREAR_EVENTO_MAESTRO && !validated.EVENT_CARGAR_ENS_EVENTO_MAESTRO)">Guardar</button>
         </ng-template>
     </ejs-dialog>
 </div>
