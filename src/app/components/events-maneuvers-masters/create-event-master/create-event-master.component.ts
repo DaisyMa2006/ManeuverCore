@@ -168,7 +168,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   ensDataBound() {
-    const showBtnNewEns = this.validated.EVM_CREAR_EVENTO_MAESTRO ? true : false;
+    const showBtnNewEns = (this.validated.EVM_CREAR_EVENTO_MAESTRO || this.validated.EVENT_CARGAR_ENS_EVENTO_MAESTRO) ? true : false;
     this.gridEns.toolbarModule.enableItems(['btnNewENS'], showBtnNewEns);
   }
 
