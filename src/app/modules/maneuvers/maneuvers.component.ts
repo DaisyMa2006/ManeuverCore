@@ -190,6 +190,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   statusEndDateElement: string;
   formModalCauseStatus: FormGroup;
   realEndDateConsignment = true;
+  messageChangeDateError: string = "";
 
   filteringType: Object[] = [
     { Id: 'Menu', type: 'Menu' },
@@ -848,9 +849,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeDate(event) {
-    if (!this.utilities.isNullOrUndefined(this.model.UpdateDate) && this.model.UpdateDate != '') {
-      this.timeValid(event, new Date(this.model.UpdateDate));
-    }
+    this.model.UpdateDate = this.utils.convertDateFormatServer(event);
+    this.messageError = false;
   }
 
   timeValid(dateField, updateDate) {
@@ -1262,8 +1262,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
-        this.hideModals();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        if(!this.utilities.isNullOrUndefined(error._body) && error._body.includes("La fecha de cambio ingresada debe ser mayor o igual a la ultima fecha cambio registrada. Ultima fecha registrada: ")){
+          this.messageChangeDateError = error._body;
+          this.messageError = true;
+        }else{          
+          this.hideModals();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        }
+        
       });
   }
 
