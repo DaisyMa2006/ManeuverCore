@@ -25,6 +25,7 @@ import {AuthenticationService} from '@auth/authentication.service';
 import {ActivatedRoute} from '@angular/router';
 import {SignalRService} from 'src/app/events/signalr.service';
 import {DatetimeComponent} from '@components/datetime/datetime.component';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 
 
 @Component({
@@ -110,6 +111,7 @@ export class WindowNewEvent implements OnInit {
   countActionsForState: number;
   countActionsForStateFinalized: number;
   countActionsForCreate: number;
+  actionsTemporaryOld: any[];
 
   constructor(
     private loadingScreenService: LoadingScreenService,
@@ -135,6 +137,21 @@ export class WindowNewEvent implements OnInit {
     this.user = this.auth.user();
     this.validated = this.auth.objectPermissions();
     this.enableButtonsActions = this.validated.BOTONES_EVENTOS_NO_PROGRAMADO_TEMPORALES;
+  }
+
+  drop(event: CdkDragDrop<string[]>) {
+    moveItemInArray(this.actionsTemporary, event.previousIndex, event.currentIndex);
+  }
+
+  orderTemporaryChange(){
+    return new Promise((resolve) => {
+      this.actionsTemporary.forEach((actions, index) =>{
+        let indexResult = (index + 1);
+        actions[0].orderTemporary =  actions[1].orderTemporary = indexResult;
+        if(this.actionsTemporary.length == indexResult)
+          resolve(true);
+      });
+    });
   }
 
   loadEventForDB() {
@@ -268,6 +285,7 @@ export class WindowNewEvent implements OnInit {
    * @param actionsTemporary
    */
   newActionsTemporaryModeListener(actionsTemporary) {
+    this.loadActionsFromDB();
     if (this.event.id == actionsTemporary[0].eventId) {
       let indexAction = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
       if (indexAction == -1) {
@@ -318,22 +336,34 @@ export class WindowNewEvent implements OnInit {
    * @param actionsTemporary
    */
   updateActionsTemporaryModeListener(actionsTemporary) {
-    const indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-    if (indexActions != -1 && actionsTemporary.length == 2) {
-      actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
-      actionsTemporary[0].compact = actionsTemporary[1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
-      this.actionsTemporary[indexActions] = [...actionsTemporary];
-    } else if (indexActions != -1 && actionsTemporary.length == 1) {
-      let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
-      if (indexAction != -1) {
-        this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
-        this.actionsTemporary[indexActions][0].userEditing = this.actionsTemporary[indexActions][1].userEditing = actionsTemporary[0].userEditing;
-        this.actionsTemporary[indexActions][0].modeEdition = this.actionsTemporary[indexActions][1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
-        this.actionsTemporary[indexActions][0].compact = this.actionsTemporary[indexActions][1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
-        this.actionsTemporary = [...this.actionsTemporary];
+    // const indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
+    // if (indexActions != -1 && actionsTemporary.length == 2) {
+    //   actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
+    //   actionsTemporary[0].compact = actionsTemporary[1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
+    //   this.actionsTemporary[indexActions] = [...actionsTemporary];
+    // } else if (indexActions != -1 && actionsTemporary.length == 1) {
+    //   let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
+    //   if (indexAction != -1) {
+    //     this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
+    //     this.actionsTemporary[indexActions][0].userEditing = this.actionsTemporary[indexActions][1].userEditing = actionsTemporary[0].userEditing;
+    //     this.actionsTemporary[indexActions][0].modeEdition = this.actionsTemporary[indexActions][1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
+    //     this.actionsTemporary[indexActions][0].compact = this.actionsTemporary[indexActions][1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
+    //     this.actionsTemporary = [...this.actionsTemporary];
+    //   }
+    // }
+    // this.actionsTemporaryOld = [...this.actionsTemporary];
+    this.loadActionsFromDB();
+  }
+
+  loadActionsFromDB() {
+    this.eventManerversControllerService.getEventById(this.eventUrlId).then((data) => {
+      if (!this.utilities.isNullOrUndefined(data)) {
+        this.loadObjectActionsTemporary(data);
+        this.validateCheckAllSelected();
       }
-    }
-    this.validateCheckAllSelected();
+    }).catch(errorEvent => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
+    });
   }
 
   /**
@@ -528,9 +558,7 @@ export class WindowNewEvent implements OnInit {
         });
     } else {
       //Edición de eventos
-      this.eventManerversControllerService.updateEvent(event).then(() => {
-        this.saveActionsTemporary();
-      })
+      this.eventManerversControllerService.updateEvent(event)
         .catch(errorEventEdit => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEventEdit));
           this.loadingScreenService.stopLoading();
@@ -545,9 +573,11 @@ export class WindowNewEvent implements OnInit {
     }
 
     this.countAcitons = 0;
-    this.actionsTemporary.forEach(actions => {
-      this.clickedSave(actions, true);
-    });
+    this.orderTemporaryChange().then(() => {
+      this.actionsTemporary.forEach(actions => {
+        this.clickedSave(actions, true);
+      });
+    })
   }
 
   //Actualiza los cambios de estado
@@ -782,8 +812,10 @@ export class WindowNewEvent implements OnInit {
   clickedSaveAll() {
     this.validateForm();
     this.countAcitons = 0;
-    this.actionsTemporary.forEach(actions => {
-      this.clickedSave(actions, true);
+    this.orderTemporaryChange().then(() => {
+      this.actionsTemporary.forEach(actions => {
+        this.clickedSave(actions, true);
+      });
     });
   }
 
@@ -793,11 +825,14 @@ export class WindowNewEvent implements OnInit {
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
     this.setStatusEvent();
-    if (actionsData[0].isNew) {
-      this.saveActionsService(actionsData, multiple);
-    } else {
-      this.editActionsService(actionsData, actionsData, multiple);
-    }
+    this.orderTemporaryChange().then(() => {
+      let actionFind = this.actionsTemporary.find(actions => (actions[0].id == actionsData[0].id || actions[1].id == actionsData[0].id));
+        if (actionFind[0].isNew) {
+          this.saveActionsService(actionFind, multiple);
+        } else {
+          this.editActionsService(actionFind, actionFind, multiple);
+        }
+    });
   }
 
   setStatusEvent() {

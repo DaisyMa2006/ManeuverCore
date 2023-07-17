@@ -137,6 +137,19 @@
     max-width: 8.5% !important;
 }
 
+.card-at {
+    background-color: #fff !important;
+    border-radius: 15px !important;
+    box-shadow: 0 0px 10px rgba(117, 120, 123, 0.2), 0 0 10px rgba(117, 120, 123, 0.2) !important;
+    margin-bottom: 3px;
+}
+
+.card-body-at {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 0.25rem;
+}
+
 @media screen and (max-width: 1600px) { 
     .margin-full{
         margin-left: 0.6rem !important;
