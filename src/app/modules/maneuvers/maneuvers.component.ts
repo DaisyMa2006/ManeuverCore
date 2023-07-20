@@ -1261,9 +1261,18 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.sioAlert.userMessages(typeMessage, message);
       })
       .catch((error) => {
-        this.loadingScreenService.stopLoading();
-        this.hideModals();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        if(error._body && (error._body.includes("tiene flujos de maniobra en estado aprobado o en ejecución.")
+          || error._body.includes("No es posible asignar Fecha Final Real a la Consignación, ya que exiten flujos de maniobra con acciones sin finalizar"))){
+          consigmentData.ValidationSecuenceManeuvers = true;
+          this.loadingScreenService.stopLoading();
+          this.setObjectAlert(consigmentData);
+        }else{
+          console.log("Este error", error);
+          this.loadingScreenService.stopLoading();
+          this.hideModals();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        }
+        
       });
   }
 
@@ -2254,17 +2263,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado aprobada o en ejecución.'
         break;
       case 4:
-        const dataAlert: any = {
-          type: 'info',
-          message: 'Recuerde finalizar las maniobras en estado Aprobado o En ejecución.'
-        };
-        this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, true))
-          .then((data) => {
-            if(data && data.value){
-              this.sendDataForChangeEndRealDate(updatedConsignment);
-              this.sendRequestForChangeStatus = true;
-            }
-          });
+        this.setObjectAlert(updatedConsignment);
         message = null;
         break;
       case 5:
@@ -2277,6 +2276,20 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     if(message != null){
       this.sioAlert.userMessages('error', message);
     }
+  }
+
+  setObjectAlert(updatedConsignment){
+    const dataAlert: any = {
+      type: 'info',
+      message: 'Recuerde finalizar las maniobras en estado Aprobado o En ejecución.'
+    };
+    this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, true))
+      .then((data) => {
+        if(data && data.value){
+          this.sendDataForChangeEndRealDate(updatedConsignment);
+          this.sendRequestForChangeStatus = true;
+        }
+      });
   }
 
   public sortComparer = (reference: number, comparer: number) => {
