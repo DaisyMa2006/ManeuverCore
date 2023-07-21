@@ -1261,8 +1261,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.sioAlert.userMessages(typeMessage, message);
       })
       .catch((error) => {
-        if(error._body && (error._body.includes("tiene flujos de maniobra en estado aprobado o en ejecución.")
-          || error._body.includes("No es posible asignar Fecha Final Real a la Consignación, ya que exiten flujos de maniobra con acciones sin finalizar"))){
+        if(error._body && (error._body.includes("tiene flujos de maniobra en estado aprobado o en ejecuciÃ³n.")
+          || error._body.includes("No es posible asignar Fecha Final Real a la ConsignaciÃ³n, ya que exiten flujos de maniobra con acciones sin finalizar"))){
           consigmentData['ValidationSecuenceManeuvers'] = true;
           this.loadingScreenService.stopLoading();
           this.setObjectAlert(consigmentData);
