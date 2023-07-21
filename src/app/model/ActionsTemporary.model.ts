@@ -107,6 +107,7 @@ export class ActionsTemporaryModel extends Deserializable {
     daysBetween: any;
     plantCEN: string;
     compact: boolean = true;
+    orderTemporary: number;
     constructor() {
         super();
         this.instructionTimeChecked = this.actionTypeId === environment.ce;

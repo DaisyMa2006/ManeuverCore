@@ -43,4 +43,5 @@ export class ConsignacionesModel extends Deserializable {
     ConsignmentImpact: OperativeImpactLevelModel;
     // groups
     flowConsignmentGroup: ConsigmentGroupsModel;
+    WithOutValidationSecuenceManeuvers: boolean;
   }
