@@ -143,6 +143,14 @@ export class WindowNewEvent implements OnInit {
     moveItemInArray(this.actionsTemporary, event.previousIndex, event.currentIndex);
   }
 
+  selectionAction(event){
+    this.actionsTemporary.forEach(actions => {
+      actions[0].selected = actions[1].selected = false;
+    });
+    event[0].selected = event[1].selected = true;
+    console.log('action: ',event);
+  }
+
   orderTemporaryChange(){
     return new Promise((resolve) => {
       this.actionsTemporary.forEach((actions, index) =>{

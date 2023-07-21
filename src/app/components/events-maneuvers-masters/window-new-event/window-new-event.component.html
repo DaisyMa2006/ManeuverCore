@@ -142,7 +142,7 @@
         <div class="col-md-12">
           <div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
             <div *ngFor="let actionDetail of actionsTemporary" cdkDrag>
-              <div class="card-at">
+              <div class="card-at" (mousedown)="selectionAction(actionDetail)" [ngClass]="{'selectionPositionAction': actionDetail[0].selected}">
                 <div class="card-body-at">
               <div *ngFor="let detail of actionDetail; let i=index">
                     <div class="col-md-12 py-1">

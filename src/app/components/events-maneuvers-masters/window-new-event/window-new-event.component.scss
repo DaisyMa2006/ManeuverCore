@@ -150,6 +150,13 @@
     padding: 0.25rem;
 }
 
+.selectionPositionAction{
+    border: 1px solid #0097fbd7;
+    border-radius: 15px !important;
+    box-shadow: 0 0px 10px rgba(117, 120, 123, 0.20), 0 0 10px rgba(117, 120, 123, 0.20) !important;
+    /* margin-bottom: 10px; */
+  }
+
 @media screen and (max-width: 1600px) { 
     .margin-full{
         margin-left: 0.6rem !important;
