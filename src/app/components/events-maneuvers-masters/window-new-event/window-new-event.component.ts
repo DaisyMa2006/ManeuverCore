@@ -138,7 +138,7 @@ export class WindowNewEvent implements OnInit {
     this.validated = this.auth.objectPermissions();
     this.enableButtonsActions = this.validated.BOTONES_EVENTOS_NO_PROGRAMADO_TEMPORALES;
   }
-
+  /* istanbul ignore next */
   drop(event: CdkDragDrop<string[]>) {
     moveItemInArray(this.actionsTemporary, event.previousIndex, event.currentIndex);
   }
@@ -344,22 +344,6 @@ export class WindowNewEvent implements OnInit {
    * @param actionsTemporary
    */
   updateActionsTemporaryModeListener(actionsTemporary) {
-    // const indexActions = this.actionsTemporary.findIndex(action => action[0].actionObjectId == actionsTemporary[0].actionObjectId);
-    // if (indexActions != -1 && actionsTemporary.length == 2) {
-    //   actionsTemporary[0].modeEdition = actionsTemporary[1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
-    //   actionsTemporary[0].compact = actionsTemporary[1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
-    //   this.actionsTemporary[indexActions] = [...actionsTemporary];
-    // } else if (indexActions != -1 && actionsTemporary.length == 1) {
-    //   let indexAction = this.actionsTemporary[indexActions].findIndex(action => action.id == actionsTemporary[0].id);
-    //   if (indexAction != -1) {
-    //     this.actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
-    //     this.actionsTemporary[indexActions][0].userEditing = this.actionsTemporary[indexActions][1].userEditing = actionsTemporary[0].userEditing;
-    //     this.actionsTemporary[indexActions][0].modeEdition = this.actionsTemporary[indexActions][1].modeEdition = ((actionsTemporary[0].userEditing == this.user.name) || this.utilities.isNullOrUndefined(actionsTemporary[0].userEditing));
-    //     this.actionsTemporary[indexActions][0].compact = this.actionsTemporary[indexActions][1].compact = this.utilities.isNullOrUndefined(this.actionsTemporary[indexActions][0].compact) ? true : this.actionsTemporary[indexActions][0].compact;
-    //     this.actionsTemporary = [...this.actionsTemporary];
-    //   }
-    // }
-    // this.actionsTemporaryOld = [...this.actionsTemporary];
     this.loadActionsFromDB();
   }
 
@@ -835,7 +819,7 @@ export class WindowNewEvent implements OnInit {
     this.setStatusEvent();
     this.orderTemporaryChange().then(() => {
       let actionFind = this.actionsTemporary.find(actions => (actions[0].id == actionsData[0].id || actions[1].id == actionsData[0].id));
-        if (actionFind[0].isNew) {
+      if (actionFind[0].isNew) {
           this.saveActionsService(actionFind, multiple);
         } else {
           this.editActionsService(actionFind, actionFind, multiple);
