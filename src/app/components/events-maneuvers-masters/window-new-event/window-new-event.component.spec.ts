@@ -515,40 +515,67 @@ describe('WindowNewEvent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should test validateTimeNotNulls when the condicion is the 3', () => {
-    let action = actionsMock.slice()[0];
-    action.occurrenceTime = undefined;
-    component.validateTimeNotNulls(action);
+  it('should test selectionAction', () => {
+    let data = actionsTemporaryValidated.slice();
+    component.actionsTemporary = [data];
+    component.selectionAction(data);
     expect(component).toBeTruthy();
   });
 
+  it('should test loadActionsFromDB', () => {
+    let dataEvent = eventMock.slice();
+    spyOn(eventsService,'getEventById').and.returnValue(Promise.resolve(dataEvent[0]));
+    component.loadObjectActionsTemporary = () => {};
+    component.validateCheckAllSelected = () => {};
+    component.loadActionsFromDB();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test validateCheckAllSelected', () => {
+    component.massProcessingAllA = true;
+    component.massProcessingAllC = true;
+    spyOn(component, 'onChangeCheckHeader');
+    component.validateCheckAllSelected();
+    expect(component.onChangeCheckHeader).toHaveBeenCalled();
+  });
+
   it('clickedSave success', () => {
-    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true))
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true));
+    spyOn(component, 'orderTemporaryChange').and.returnValue(Promise.resolve(true));
     let data = actionsTemporaryValidated.slice();
     data[0].isNew = true;
     data[1].isNew = true;
+    component.actionsTemporary = [data];
+    component.saveActionsService = () => {};
+    component.editActionsService = () => {};
     component.clickedSave(data, true);
+    expect(component).toBeTruthy();
+  })
+
+  it('saveActionsService success', () => {
+    spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true));
+    let data = actionsTemporaryValidated.slice();
+    component.actionsTemporary = [data];
+    component.saveActionsService(data, true);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
 
-  it('clickedSave error', () => {
+  it('saveActionsService error', () => {
     spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(throwError({ status: 400 }))
     let data = actionsTemporaryValidated.slice();
-    data[0].isNew = true;
-    data[1].isNew = true;
-    component.clickedSave(data, true);
+    component.actionsTemporary = [data];
+    component.saveActionsService(data, true);
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
 
-  it('clickedSave in case update actions', () => {
+  it('editActionsService in case update actions', () => {
     spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(of(true));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
     spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
     component.user = {name: 'SIO_PRUEBAS'};
     let data = actionsTemporaryValidated.slice();
-    data[0].isNew = false;
-    data[1].isNew = false;
-    component.clickedSave(data, true);
+    component.actionsTemporary = [data];
+    component.editActionsService(data,data, true);
     expect(actionsTemporaryService.editActionTemporary).toHaveBeenCalled();
   })
 
