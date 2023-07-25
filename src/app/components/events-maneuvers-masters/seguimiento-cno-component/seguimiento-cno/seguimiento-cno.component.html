@@ -60,12 +60,12 @@
               [dataSource]='dataSourceSeguimiento'
               [allowTextWrap]='true' [toolbar]='toolbarOptions'
               (toolbarClick)='toolbarClick($event)'
-              (rowSelected)='rowSelected($event)' (rowDeselected)='rowSelectedOrDeselected()'
+              (rowSelected)='rowSelected($event)' (rowDeselected)='rowSelectedOrDeselected($event)'
               allowReordering='true'
               [height]='height.gridHeight'
     >
       <e-columns>
-        <e-column type='checkbox' width='20'></e-column>
+        <e-column type='checkbox' width='40'></e-column>
         <e-column field='consecutiveEvent' headerText='Consecutivo'
                   [filter]='filter' width='50' isPrimaryKey='true'>
         </e-column>
