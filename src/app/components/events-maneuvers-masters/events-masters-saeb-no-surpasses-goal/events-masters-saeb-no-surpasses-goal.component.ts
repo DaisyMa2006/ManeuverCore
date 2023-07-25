@@ -110,9 +110,9 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
         type : data['created'] ? 'success' : 'info',
         message : data['created'] ? 'Los eventos maestros de SAEB fueron creados exitosamente' : 'Todos los eventos Maestros de SAEB se encuentran creados para la fecha.'
       } 
+      this.closeModalMasterEventSAEB();
       this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, false))
         .then(() => {
-          this.closeModalMasterEventSAEB();
           this.searchEventsMasters.emit();
         });
     },
