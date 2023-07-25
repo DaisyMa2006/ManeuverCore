@@ -11,7 +11,7 @@
         <div class="col-md-5">
           <label class="title">Fecha publicación Informe<span class="sio-required">*</span></label>
 
-          <datetime #datePubliccmp [date]="datePublic" [format]="'dd/MM/yyyy'"  (valueChange)="onChangeDate($event)"></datetime>
+          <datetime #datePubliccmp [date]="datePublic" [format]="'dd/MM/yyyy'"  (valueChange)="onChangeDate($event)" [enabled]="canSave()" ></datetime>
 
         </div>
         <div class="row m-0  my-3">
@@ -32,6 +32,7 @@
                       <button id="deleteEvents" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
                               title="Eliminar"
                               (click)="deleteObject(element,'event')"
+                              [disabled]="!canSave()"
                       ></button>
                     </ng-template>
                   </e-column>
@@ -64,6 +65,7 @@
                       <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
                               title="Eliminar"
                               (click)="deleteObject(element, 'elements')"
+                              [disabled]="!canSave()"
                       ></button>
                     </ng-template>
                   </e-column>
@@ -79,7 +81,7 @@
   <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
     <button id="botonGuardar" type="button" class="btn sio-btn-primary"
-            (click)="saveEventMaster()">Guardar</button>
+            (click)="saveEventMaster()" [disabled]="!canSave()">Guardar</button>
   </ng-template>
 </ejs-dialog>
 <app-modal-events-masters #modalEventsMaster
