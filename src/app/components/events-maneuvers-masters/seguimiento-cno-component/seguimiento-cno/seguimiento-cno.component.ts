@@ -13,6 +13,7 @@ import sioAlertMessage from '@utils/template/sioAlertMessage';
 import * as XLSX from 'xlsx';
 import convertString from '@utils/utilities';
 import {ManagementTimeEventComponent} from '@components/events-maneuvers-masters/management-time-event/management-time-event.component';
+import { AuthenticationService } from '@auth/authentication.service';
 
 @Component({
   selector: 'app-seguimiento-cno',
@@ -42,6 +43,7 @@ export class SeguimientoCnoComponent implements OnInit {
   sioAlert;
   public toolbarOptions: (ToolbarItems | ItemModel)[];
   utilities = new convertString();
+  validated: any;
   @ViewChild('initialDate') public initialDate: DateComponent;
   valueInitialDate = moment(Date.now()).date(1).subtract(1, 'month').set({hour: 0, minute: 0}).format('MM/DD/YYYY HH:mm');
   @ViewChild('endDate') public endDate: DateComponent;
@@ -51,11 +53,13 @@ export class SeguimientoCnoComponent implements OnInit {
 
   constructor(private followUpService: FollowUpService,
               private sioAlertService: SioAlertService,
-              private loadingScreenService: LoadingScreenService) {
+              private loadingScreenService: LoadingScreenService,
+              private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
   ngOnInit(): void {
+    this.validated = this.auth.objectPermissions();
     this.setGridConf();
     this.endDate?.setValue(new Date(this.valueEndDate));
   }
@@ -76,41 +80,9 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   hideOptionsInGrid(): void {
-    if (this.selectedEvents.length === 1) {
-      this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
-        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
-        {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}],
-        {
-          text: 'Exportar Excel',
-          tooltipText: 'Exportar Excel',
-          prefixIcon: 'sio-icon ico-exportar-excel',
-          id: 'btnExcelExport',
-          align: 'Right'
-        }];
-      return;
-    } else if (this.selectedEvents.length > 1) {
-      this.toolbarOptions = [...[{text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEvents'},
-        {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'}],
-        {
-          text: 'Exportar Excel',
-          tooltipText: 'Exportar Excel',
-          prefixIcon: 'sio-icon ico-exportar-excel',
-          id: 'btnExcelExport',
-          align: 'Right'
-        }];
-
-      const differentParent = this.selectedEvents.some((obj, index, self) =>
-        self.findIndex(innerObj => innerObj.parentId !== obj.parentId) !== -1);
-
-      if (differentParent) {
-        const findIdIndex = this.toolbarOptions.findIndex((t: any) => t.id === 'btnEditEvents');
-        if (findIdIndex > 0) {
-          this.toolbarOptions.splice(findIdIndex, 1);
-        }
-      }
-      return;
-    }
-    this.toolbarOptions = [
+    let buttons = ['btnExcelExport', 'btnNewEventsCno', 'btnEditEvents', 'btnDeleteEvents'];
+    let toolbar = [];
+    toolbar = [
       {
         text: 'Exportar Excel',
         tooltipText: 'Exportar Excel',
@@ -118,8 +90,28 @@ export class SeguimientoCnoComponent implements OnInit {
         id: 'btnExcelExport',
         align: 'Right'
       },
-      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
+      this.validated.AGREGAR_SEGUIMIENTO_CNO && {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'},
+      this.validated.EDITAR_SEGUIMIENTO_CNO && {text: 'Editar', tooltipText: 'Editar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
+      this.validated.VISUALIZAR_SEGUIMIENTO_CNO && {text: 'Visualizar', tooltipText: 'Visualizar', prefixIcon: 'sio-icon ico-editar', id: 'btnEditEvents'},
+      this.validated.ELIMINAR_SEGUIMIENTO_CNO && {text: 'Eliminar', tooltipText: 'Eliminar', prefixIcon: 'sio-icon ico-eliminar', id: 'btnDeleteEvents'}
     ];
+    if (this.selectedEvents.length === 1) {
+      buttons = ['btnExcelExport', 'btnNewEventsCno', 'btnEditEvents', 'btnDeleteEvents'];
+    }else if (this.selectedEvents.length > 1){
+      buttons = ['btnExcelExport', 'btnNewEventsCno', 'btnEditEvents'];
+      const differentParent = this.selectedEvents.some((obj, index, self) =>
+        self.findIndex(innerObj => innerObj.parentId !== obj.parentId) !== -1);
+
+      if (differentParent) {
+        const findIdIndex = buttons.findIndex((t: any) => t === 'btnEditEvents');
+        if (findIdIndex > 0) {
+          buttons.splice(findIdIndex, 1);
+        }
+      }
+    }else{
+      buttons = ['btnExcelExport', 'btnNewEventsCno'];
+    }
+    this.toolbarOptions = toolbar.filter(item => buttons.some(a => a === item['id']));
 
   }
 
@@ -175,18 +167,19 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   rowSelected(event: RowSelectEventArgs): void {
-    this.selectedEvents = this.gridSecuencial.getSelectedRecords();
+    this.selectedEvents.push(event.data);
     this.hideOptionsInGrid();
   }
 
-  rowSelectedOrDeselected(): void {
-    this.selectedEvents = this.gridSecuencial.getSelectedRecords();
+  rowSelectedOrDeselected(event: RowSelectEventArgs): void {
+    const findIndex = this.selectedEvents.findIndex(x => x.id === event.data['id']);
+    this.selectedEvents.splice(findIndex, 1);
     this.hideOptionsInGrid();
   }
 
   setGridConf() {
     this.filter = {type: 'Excel'};
-    this.selectionSettings = {mode: 'Both'};
+    this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
     this.pageSettings = {pageSizes: true, pageSize: 20};
     this.searchSettings = {fields: ['consecutive'], operator: 'contains', ignoreCase: true};
     this.filterSettings = {type: 'Menu'};
@@ -206,14 +199,15 @@ export class SeguimientoCnoComponent implements OnInit {
         id: 'btnExcelExport',
         align: 'Right'
       },
-      {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
+      this.validated.AGREGAR_SEGUIMIENTO_CNO && {text: 'Añadir', tooltipText: 'Añadir', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventsCno', align: 'Left'}
     ];
     return toolbar;
   }
 
   showModalManagementTime(data) {
-
-    this.$managementTimeEvent.showModal(data);
+    if (this.validated.AGREGAR_SEGUIMIENTO_CNO || this.validated.EDITAR_SEGUIMIENTO_CNO){
+      this.$managementTimeEvent.showModal(data);
+    }
   }
 
   toolbarClick(args: any): void {

@@ -17,6 +17,7 @@ import * as moment from 'moment/moment';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {DateComponent} from '@components/date/date.component';
+import { AuthenticationService } from '@auth/authentication.service';
 
 @Component({
   selector: 'app-modal-seguimiento-cno',
@@ -52,6 +53,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public sioAlert: any;
   allElements: Array<any> = [];
   utilities = new convertString();
+  validated: any;
   @ViewChild('datePubliccmp') public initialDate: DateComponent;
   @ViewChild('modalDialog') public $modalDialog: DialogComponent;
   @ViewChild('modalEventsMaster') public modalEventsmaster: ModalEventsMastersComponent;
@@ -69,11 +71,13 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     private followUpService: FollowUpService,
     private sioAlertService: SioAlertService,
     private elementControllerService: ElementControllerService,
-    private elementsServiceEvent: ElementsServiceEvent) {
+    private elementsServiceEvent: ElementsServiceEvent,
+    private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
   ngOnInit(): void {
+    this.validated = this.auth.objectPermissions();
     this.setGridConf();
     this.getElements();
   }
@@ -104,13 +108,16 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     this.searchSettings = {fields: ['consecutive'], operator: 'contains', ignoreCase: true};
     this.filterSettings = {type: 'Menu'};
     this.toolbarEventMaster = [
-      {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventMaster'}
+      {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventMaster', disabled: !this.canSave()}
     ];
     this.toolbarElementMaster = [
-      {text: 'Nuevos Activos Identificados', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement'}
+      {text: 'Nuevos Activos Identificados', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement', disabled: !this.canSave()}
     ];
   }
 
+  public canSave(){
+    return (this.validated.AGREGAR_SEGUIMIENTO_CNO || this.validated.EDITAR_SEGUIMIENTO_CNO);
+  }
 
   onChangeDate(event: any): void {
     this.datePublic = moment(event).toDate();
