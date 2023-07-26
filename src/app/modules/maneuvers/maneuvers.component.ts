@@ -448,7 +448,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         { field: 'flagEndColor', headerText: '', width: 40, textAlign: 'Right', template: this.childtemplateFlagEnd },
         { field: 'scheduledEndDate', headerText: 'Fecha Fin', textAlign: 'Left', width: 90, template: this.childtemplateEndDate },
         { field: 'additionalInformation', headerText: 'Afectación', textAlign: 'Left', width: 150 },
-        { field: 'additionalDetail', headerText: 'Detalles', textAlign: 'Center', width: 200 }
+        { field: 'additionalDetail', headerText: 'Detalles', textAlign: 'Left', width: 200 }
       ],
       queryCellInfo: this.headerCellInfo,
     };
