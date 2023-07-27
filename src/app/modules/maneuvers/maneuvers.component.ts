@@ -1556,7 +1556,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
   validateDisableDateRealEnd(index){
     const affectationsPrincipalElements = this.data[index].affectations.filter(x => x.elementId === this.data[index].elementId
-      && moment(this.date).format('YYYY-MM-DD') === moment(x.realEndDate).format('YYYY-MM-DD')
+      && new Date(moment(this.date).format('YYYY-MM-DD')) <= new Date(moment(x.scheduledEndDate).format('YYYY-MM-DD'))
       );
     let flagDisableEndDate = false;
     if(affectationsPrincipalElements.length > 0){
