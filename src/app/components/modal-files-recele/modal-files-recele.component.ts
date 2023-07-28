@@ -48,7 +48,7 @@ export class ModalFilesReceleComponent implements OnInit {
   }
 
   showModal(date) {
-    this.sortOptions = { columns: [{ field: 'publicationDate', direction: 'Descending' }] };
+    this.dataFilesRecele = [];
     this.getYearAndWeek(date);
     this.loadFilesReceleData();
     this.$receleModal.show();
@@ -80,6 +80,7 @@ export class ModalFilesReceleComponent implements OnInit {
   loadFilesReceleData(){
     this.loadingScreenService.startLoading();
     this.receleService.getListReportsByDate(this.objectDate.year,this.objectDate.week).subscribe(resp =>{
+      this.dataFilesRecele = [...this.utilities.sortingByMaxDate(resp,'publicationDate')];
       this.dataFilesRecele = [...resp.map(file =>{
         file.publicationDate = moment(file.publicationDate).format('DD/MM/YYYY HH:mm');
         return file;
@@ -120,9 +121,5 @@ export class ModalFilesReceleComponent implements OnInit {
   /* istanbul ignore next */
   headerCellInfo(args) { 
     args.node.getElementsByClassName("e-checkbox-wrapper")[0] && args.node.getElementsByClassName("e-checkbox-wrapper")[0].remove(); 
-  } 
-
-  dataBound () { 
-    this.$gridFiles.selectRow(0); 
   } 
 }
