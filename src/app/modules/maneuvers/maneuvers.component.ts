@@ -1254,18 +1254,19 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const dateService = moment(this.date).format('YYYY-MM-DD');
     this.maneuversService.updateFields(consigmentData, dateService, this.userConst.userId, this.userConst.userName)
       .then(() => {
-        this.hideModals();
-        this.loadingScreenService.stopLoading();
-        let message = 'Consignación: ' + consigmentData.Consecutive + ' actualizada.';
-        let typeMessage = 'success';
-        this.sioAlert.userMessages(typeMessage, message);
+        if(consigmentData['ValidationSecuenceManeuvers']){
+          this.loadingScreenService.stopLoading();
+          this.setObjectAlert(consigmentData);
+        }else{
+          this.alertUpdateSuccefullConsignment(consigmentData);
+        }
       })
       .catch((error) => {
         if(error._body && (error._body.includes("tiene flujos de maniobra en estado aprobado o en ejecución.")
           || error._body.includes("No es posible asignar Fecha Final Real a la Consignación, ya que exiten flujos de maniobra con acciones sin finalizar"))){
           consigmentData['ValidationSecuenceManeuvers'] = true;
           this.loadingScreenService.stopLoading();
-          this.setObjectAlert(consigmentData);
+          this.saveChangeConsignment(consigmentData);
         }else{
           console.log("Este error", error);
           this.loadingScreenService.stopLoading();
@@ -1274,6 +1275,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         }
         
       });
+  }
+
+  alertUpdateSuccefullConsignment(consigmentData){
+    this.hideModals();
+    this.loadingScreenService.stopLoading();
+    const message = 'Consignación: ' + consigmentData.Consecutive + ' actualizada.';
+    const typeMessage = 'success';
+    this.sioAlert.userMessages(typeMessage, message);
   }
 
   // con la opcion clic del boton guardar verifica si la fecha del modal cumple con la regla
@@ -1534,7 +1543,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // de la respectiva fecha/hora real final de la consignación.
   realEndDateConsignationValidation(data: any) {    
     const index = this.data.findIndex(item => item.consecutive == data.id);
-    const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation => environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) &&data.elementId == typeAffectation.elementId);
+    const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation =>
+      new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD'))
+      && environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) && data.elementId == typeAffectation.elementId);
 
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
     const elementsithRealStartDates = element.filter(startDate => startDate.realStartDate != null).length;
@@ -1548,28 +1559,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     } else {
       this.realEndDateConsignmentIsOk = false;
     }
-    const flagValidateDisableDateRealEnd = this.validateDisableDateRealEnd(index);
-    this.realEndDateConsignmentIsOk = flagValidateDisableDateRealEnd;
     //validación de registro de fecha real inicial solo si el agente del usuario logueado es igual al agente del elemento
     this.agentDate = (this.user['companies'].companiaID == data.element.companyId);
     this.lockValidate = !data.consignmentImpact.operativeImpact;
-  }
-  validateDisableDateRealEnd(index){
-    const affectationsPrincipalElements = this.data[index].affectations.filter(x => x.elementId === this.data[index].elementId
-      && new Date(moment(this.date).format('YYYY-MM-DD')) <= new Date(moment(x.scheduledEndDate).format('YYYY-MM-DD'))
-      );
-    let flagDisableEndDate = false;
-    if(affectationsPrincipalElements.length > 0){
-      const affectationsWithEndDate = affectationsPrincipalElements.filter(x=> x.realEndDate != null && x.realStartDate != null);
-      if(affectationsWithEndDate.length === affectationsPrincipalElements.length){
-        flagDisableEndDate = true;
-      }
-    }else{
-      if(this.data[index].realStartDate){
-        flagDisableEndDate = true;
-      }
-    }
-    return flagDisableEndDate;
   }
 
   // Si no existe registro real de fecha/hora de inicio para la consignación, se deshabilitará el registro 
@@ -2226,7 +2218,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         type: notification,
         title: textTittle,
         text: message,
-        showConfirmButton: confirmation,
+        //showConfirmButton: confirmation,
         showCloseButton: true,
         showCancelButton: true,
       }
@@ -2263,7 +2255,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado aprobada o en ejecución.'
         break;
       case 4:
-        this.setObjectAlert(updatedConsignment);
+        this.sendDataForChangeEndRealDate(updatedConsignment);
         message = null;
         break;
       case 5:
@@ -2283,12 +2275,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       type: 'info',
       message: 'Recuerde finalizar las maniobras en estado Aprobado o En ejecución.'
     };
+    this.hideModals();
     this.sioAlertService.alert(this.questionNotification(dataAlert.type, '', dataAlert.message, true))
-      .then((data) => {
-        if(data && data.value){
-          this.sendDataForChangeEndRealDate(updatedConsignment);
-          this.sendRequestForChangeStatus = true;
-        }
+      .then(() => {
+        this.sendRequestForChangeStatus = true;
+        this.alertUpdateSuccefullConsignment(updatedConsignment);
       });
   }
 
