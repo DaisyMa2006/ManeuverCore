@@ -1543,9 +1543,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   // de la respectiva fecha/hora real final de la consignación.
   realEndDateConsignationValidation(data: any) {    
     const index = this.data.findIndex(item => item.consecutive == data.id);
-    const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation => environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) 
-      &&data.elementId == typeAffectation.elementId
-      && new Date(moment(consignment.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD')));
+    const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation =>
+      new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD'))
+      && environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) && data.elementId == typeAffectation.elementId);
 
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
     const elementsithRealStartDates = element.filter(startDate => startDate.realStartDate != null).length;
