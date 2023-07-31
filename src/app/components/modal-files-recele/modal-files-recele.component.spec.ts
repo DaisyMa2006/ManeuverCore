@@ -11,7 +11,7 @@ import { of, throwError } from 'rxjs';
 
 import { ModalFilesReceleComponent } from './modal-files-recele.component';
 
-fdescribe('ModalFilesReceleComponent', () => {
+describe('ModalFilesReceleComponent', () => {
   let component: ModalFilesReceleComponent;
   let fixture: ComponentFixture<ModalFilesReceleComponent>;
   let receleService: ReceleService;
@@ -60,6 +60,7 @@ fdescribe('ModalFilesReceleComponent', () => {
   });
 
   it('showModal with service', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['goToPage']);
     spyOn(receleService,'getListReportsByDate').and.returnValue(of(mockDataFilesRecele));
     component.$receleModal = jasmine.createSpyObj('DialogComponent', ['show','hide']);
     component.showModal(moment().date);
@@ -67,6 +68,7 @@ fdescribe('ModalFilesReceleComponent', () => {
   });
 
   it('showModal with service error', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['goToPage']);
     spyOn(receleService,'getListReportsByDate').and.returnValue(throwError({ status: 400 }));
     component.$receleModal = jasmine.createSpyObj('DialogComponent', ['show','hide']);
     component.showModal(moment().date);

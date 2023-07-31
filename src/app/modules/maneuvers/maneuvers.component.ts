@@ -402,14 +402,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   action = '';
   actionBegin(args) {
-    debugger
     if (args.requestType == "sorting") {
       this.action = args.direction != undefined ? args.direction : this.action;
     }
   }
 
   actionBeginChild(args) {
-    debugger
     if (args.requestType == "sorting") {
       this.action = args.direction != undefined ? args.direction : this.action;
     }
@@ -596,7 +594,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const seconds = new Date(timeSecuence).getSeconds();
     const minutes = new Date(timeSecuence).getMinutes();
     if (seconds === 0) {
-      debugger
       this.utilsSecuences.maneuverSecuence(this.data);
     }
     if (minutes === 0 && seconds === 0) {
@@ -612,7 +609,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       let period = new Date().getHours() + 1;
       this.receleService.getRecommendationsByConsignmentByDate(consignamentConsecutive, today, period)
         .then((consignmentData) => {
-          debugger
           this.consignmentConsecutive = consignmentData;
         })
         .catch((error) => {
@@ -622,7 +618,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   recomendationsPiModeListener(recommendations) {
-    debugger
     this.utilsSecuences.recomendationsPiModeListener(this.data, recommendations);
   }
   /**

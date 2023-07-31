@@ -37,7 +37,6 @@ export class ModalFilesReceleComponent implements OnInit {
   utilities = new Utilities();
   objectDate: { year: number; week: number; dayOfWeek: string, formatServer: string };
   date: any;
-  firstModal: boolean = true;
   constructor(private receleService: ReceleService,
               private readonly sioAlertService: SioAlertService,
               private loadingScreenService: LoadingScreenService) {
