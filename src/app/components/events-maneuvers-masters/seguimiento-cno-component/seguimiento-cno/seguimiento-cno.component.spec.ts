@@ -141,7 +141,7 @@ describe('SeguimientoCnoComponent', () => {
     component.gridSecuencial.getSelectedRecords = () => {
       return elementsMock.slice();
     };
-    component.rowSelectedOrDeselected();
+    component.rowSelectedOrDeselected({});
     expect(component.selectedEvents.length).toBeGreaterThan(0);
   });
 
