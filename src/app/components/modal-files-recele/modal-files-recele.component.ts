@@ -37,6 +37,7 @@ export class ModalFilesReceleComponent implements OnInit {
   utilities = new Utilities();
   objectDate: { year: number; week: number; dayOfWeek: string, formatServer: string };
   date: any;
+  firstModal: boolean = true;
   constructor(private receleService: ReceleService,
               private readonly sioAlertService: SioAlertService,
               private loadingScreenService: LoadingScreenService) {
@@ -48,6 +49,7 @@ export class ModalFilesReceleComponent implements OnInit {
   }
 
   showModal(date) {
+    this.$gridFiles.goToPage(1);
     this.dataFilesRecele = [];
     this.getYearAndWeek(date);
     this.loadFilesReceleData();
@@ -116,6 +118,15 @@ export class ModalFilesReceleComponent implements OnInit {
     if(this.$gridFiles.getSelectedRecords().length){  
       this.$gridFiles.clearSelection();  
     }  
+  }
+
+  actionComplete(e){
+    if(e.requestType == "refresh" && !this.utilities.isNullOrUndefined(e.rows)){
+      this.$gridFiles.selectRow(0);
+    }
+    if(e.requestType == "paging" && !this.utilities.isNullOrUndefined(e.rows)){
+      e.currentPage == 1 ? this.$gridFiles.selectRow(0) : this.$gridFiles.clearSelection();
+    }
   }
 
   /* istanbul ignore next */

@@ -9,7 +9,7 @@
             <div class="control-section">
                 <ejs-grid #gridFiles [dataSource]='dataFilesRecele' [allowSelection]='true' allowPaging='true' allowSorting='true' allowFiltering='true' [allowTextWrap]='true'
                 [sortSettings]='sortOptions' [pageSettings]='pageSettings'[filterSettings]='filterSettings' [selectionSettings]='selectionOptions' 
-                (rowSelecting)='rowSelecting($event)' (headerCellInfo)="headerCellInfo($event)" [selectedRowIndex]=0>
+                (rowSelecting)='rowSelecting($event)' (headerCellInfo)="headerCellInfo($event)" (actionComplete)="actionComplete($event)">
                     <e-columns>
                         <e-column type='checkbox' width='25' ></e-column>
                         <e-column field='id' [visible]="false" isPrimaryKey='true'></e-column>

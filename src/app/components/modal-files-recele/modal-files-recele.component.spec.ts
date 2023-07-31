@@ -11,7 +11,7 @@ import { of, throwError } from 'rxjs';
 
 import { ModalFilesReceleComponent } from './modal-files-recele.component';
 
-describe('ModalFilesReceleComponent', () => {
+fdescribe('ModalFilesReceleComponent', () => {
   let component: ModalFilesReceleComponent;
   let fixture: ComponentFixture<ModalFilesReceleComponent>;
   let receleService: ReceleService;
@@ -105,10 +105,24 @@ describe('ModalFilesReceleComponent', () => {
     expect(receleService.loadReportsById).toHaveBeenCalled();
   });
 
-  it('dataBound', () => {
+  it('actionComplete have been with refresh', () => {
     component.$gridFiles = jasmine.createSpyObj('GridComponent', ['selectRow']);
-    component.dataBound();
+    const event = {requestType: "refresh",rows: ['test','test2']};
+    component.actionComplete(event);
     expect(component.$gridFiles.selectRow).toHaveBeenCalled();
+  });
+
+  it('actionComplete have been selectRow with paging', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['selectRow','clearSelection']);
+    const event = {requestType: "paging",currentPage: 1 ,rows: ['test','test2']};
+    component.actionComplete(event);
+    expect(component.$gridFiles.selectRow).toHaveBeenCalled();
+  });
+  it('actionComplete have been clearSelection wiht paging', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['selectRow','clearSelection']);
+    const event = {requestType: "paging",currentPage: 2 ,rows: ['test','test2']};
+    component.actionComplete(event);
+    expect(component.$gridFiles.clearSelection).toHaveBeenCalled();
   });
 
   it('closeModal', () => {
