@@ -737,6 +737,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.RealEndDate = this.data[index].affectations[indexAfect].realEndDate;
     this.affectations.RealStartDate = this.realStartDateElementValue;
     this.affectations.CauseRealStartDateChangeId = this.data[index].affectations[indexAfect].causeRealStartDateChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
+    this.affectations.CauseRealEndDateChangeId = this.data[index].affectations[indexAfect].causeRealEndDateChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealEndDateChangeId;
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
@@ -823,6 +824,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.affectations.RealStartDate = this.data[index].affectations[indexAfect].realStartDate;
     this.affectations.ScheduledEndDate = this.data[index].affectations[indexAfect].scheduledEndDate;
     this.affectations.CauseRealEndDateChangeId = this.data[index].affectations[indexAfect].causeRealEndDateChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealEndDateChangeId;
+    this.affectations.CauseRealStartDateChangeId = this.data[index].affectations[indexAfect].causeRealStartDateChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultCauseAffectationId : this.data[index].affectations[indexAfect].causeRealStartDateChangeId;
     setTimeout(() => {
       this.loadingScreenService.stopLoading();
     }, 1000);
@@ -1302,6 +1304,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.removeRealStartDate = this.affectations.removeRealStartDate;
         updatedData.CauseRealStartDateChangeId = null;
       }
+      updatedData.CauseRealEndDateChangeId = this.affectations.CauseRealEndDateChangeId;
+      updatedData.RealEndDate = this.affectations.RealEndDate;
       if (this.showAlert === false && this.showAlert1 === false && this.showAlert2 === false && this.showAlert3 === false
         && this.showAlertdelete1 === false && this.showAlert4 === false) {
         this.callServiceUpdateAdffectations(updatedData, 'updateDateInit');
@@ -1325,6 +1329,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.removeRealEndDate = this.affectations.removeRealEndDate;
         updatedData.CauseRealEndDateChangeId = null;
       }
+      updatedData.CauseRealStartDateChangeId = this.affectations.CauseRealStartDateChangeId;
+      updatedData.RealStartDate = this.affectations.RealStartDate;
       if (this.showAlert === false && this.showAlert1 === false && this.showAlertdelete1 === false) {
         this.callServiceUpdateAdffectations(updatedData, 'updateDateEnd');
         this.showAlertdelete = false;
