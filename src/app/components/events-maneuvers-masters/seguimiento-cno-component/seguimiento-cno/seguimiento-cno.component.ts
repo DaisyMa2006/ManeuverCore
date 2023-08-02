@@ -268,6 +268,9 @@ export class SeguimientoCnoComponent implements OnInit {
       };
 
       dataEventExportSort.map((event: any) => {
+        const observationCno = event.descriptionTypeId !== null ?
+          event.descriptionType.value === 'Otro' ? event.descriptiontime : event.descriptionType.value :'';
+
         dataEventToExport.push({
           Consecutivo: this.setColumnWidthForHeaders(colWidth, 'Consecutivo', event.consecutiveEvent),
           'Fecha inicio/hora': this.setColumnWidthForHeaders(colWidth, 'Fecha inicio/hora',
@@ -281,7 +284,7 @@ export class SeguimientoCnoComponent implements OnInit {
             'Agente operador nuevos activos identificados', event.elementCompanyShortName),
           'Representante comercial ante el LAC nuevos activos identificados': this.setColumnWidthForHeaders(colWidth,
             'Representante comercial ante el LAC nuevos activos identificados', ''),
-          'Observación CND': this.setColumnWidthForHeaders(colWidth, 'Observación CND', event.observationCno),
+          'Observación CND': this.setColumnWidthForHeaders(colWidth, 'Observación CND', observationCno),
           'Fecha publicación informe': this.setColumnWidthForHeaders(colWidth, 'Fecha publicación informe',
             moment(event.datePublish).format('DD/MM/YYYY')),
           Estado: this.setColumnWidthForHeaders(colWidth, 'Estado', '')
