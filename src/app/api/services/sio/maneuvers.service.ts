@@ -126,8 +126,11 @@ export class ManeuversService {
   }
 
   private extractData(res: Response) {
-    if (res.text() === 'true') {
+    if (res.text() === 'true'){
       return {};
+    }
+    if(res['_body'] && res['_body'].includes('Recuerde finalizar las maniobras en estado Aprobado o En ejecución')){
+      return 'Recuerde finalizar las maniobras en estado Aprobado o En ejecución.';
     }
 
     const body = res.json()
