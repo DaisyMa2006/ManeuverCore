@@ -1253,8 +1253,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.loadingScreenService.startLoading();
     const dateService = moment(this.date).format('YYYY-MM-DD');
     this.maneuversService.updateFields(consigmentData, dateService, this.userConst.userId, this.userConst.userName)
-      .then(() => {
-        if(consigmentData['ValidationSecuenceManeuvers']){
+      .then((data) => {
+        if(data && data == "Recuerde finalizar las maniobras en estado Aprobado o En ejecución."){
           this.loadingScreenService.stopLoading();
           this.setObjectAlert(consigmentData);
         }else{
@@ -1262,18 +1262,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         }
       })
       .catch((error) => {
-        if(error._body && (error._body.includes("tiene flujos de maniobra en estado aprobado o en ejecución.")
-          || error._body.includes("No es posible asignar Fecha Final Real a la Consignación, ya que exiten flujos de maniobra con acciones sin finalizar"))){
-          consigmentData['ValidationSecuenceManeuvers'] = true;
-          this.loadingScreenService.stopLoading();
-          this.saveChangeConsignment(consigmentData);
-        }else{
-          console.log("Este error", error);
           this.loadingScreenService.stopLoading();
           this.hideModals();
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        }
-        
       });
   }
 
