@@ -18,19 +18,19 @@
             <div class="col-md-2">
               <label class="title m-0">Fecha inicial</label>
               <div class="div-date d-block mt-1">
-                <datetime #initialDate id="initialDate" [date]="valueInitialDate"
+                <date #initialDate id="initialDate" [date]="valueInitialDate"
                           (valueChange)="changeData($event,'initialDate')"
-                          [format]="'MM/dd/yyyy HH:mm'"
+                          [format]="'dd/MM/yyyy HH:mm'"
                 >
-                </datetime>
+              </date>
               </div>
             </div>
             <div class="col-md-2">
               <label class="title m-0">Fecha final</label>
               <div class="div-date d-block mt-1">
-                <datetime #endDate id="endDate" [date]="valueEndDate" [format]="'MM/dd/yyyy HH:mm'"
+                <date #endDate id="endDate" [date]="valueEndDate" [format]="'dd/MM/yyyy HH:mm'"
                           (valueChange)="changeData($event,'endDate')">
-                </datetime>
+              </date>
               </div>
             </div>
             <div class="col-md-3 col-sm-12">
