@@ -122,7 +122,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
     });
   }
   isEnableCreate(){
-    return this.grid && this.grid.getSelectedRecords().length == 0;
+    return this.grid && this.grid.getSelectedRows().length == 0;
   }
   collapseCardFilter(): void {
     this.cardFiltersCollapsed = !this.cardFiltersCollapsed;
