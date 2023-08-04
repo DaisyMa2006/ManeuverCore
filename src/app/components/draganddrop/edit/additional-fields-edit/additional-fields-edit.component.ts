@@ -50,6 +50,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Output() openModalAdditionalFieldsConsignment = new EventEmitter();
   @Output() openModalAdditionalFieldsSettled = new EventEmitter();
   @Output() updateCneZone = new EventEmitter();
+  @Output() selectedCauseChanged = new EventEmitter();
   @ViewChildren('combobox') private $combobox: QueryList<ComboboxComponent>;
   @ViewChild("numericTextBox") $numericTextBox: NumericTextBox;
 
@@ -1023,6 +1024,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.action.configurationId = event.itemData.value;
       this.action.configurationDesc = event.itemData.description;
     } 
+
+    if(label == 'Causa'){
+      this.selectedCauseChanged.emit(event.itemData);
+    }
 
     this.validateEmptyFields(null, event);
   }

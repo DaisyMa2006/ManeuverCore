@@ -83,6 +83,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   c: string = environment.c;
   pvq: string = environment.pvq;
   cop: string = environment.cop;
+  indisponible: string = environment.indisponible;
+  disponible: string = environment.type_values.disponible;
   verification_action: string = environment.verification_action;
   agent: string;
   instructionTimeActionBefore: string;
@@ -112,6 +114,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   stylefileValidated = false;
   defaultValueAction: string = '';
   actionConfigurationId: any;
+  causeEventIsSelected = false;
+  selectedElementIsGenerator = false;
   constructor(
     private flowService: FlowService,
     private auth: AuthenticationService,
@@ -153,6 +157,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       this.stylefile = false;
       this.stylefileValidated = false;
     }
+    this.selectedElementIsGenerator = this.utilities.getIsGeneretorElement(this.action.elementType);
+    this.causeEventIsSelected = this.action.causeOperationalId == environment.eventCause;
   }
   //desusbcrición 
   ngOnDestroy(): void {
@@ -306,6 +312,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
       this.$additionalFieldsEdit.updateDataConsignment(this.action);
       this.$additionalFieldsEdit.updateDataDetailedCauses();
     }
+    this.selectedElementIsGenerator = this.utilities.getIsGeneretorElement(this.action.elementType);
   }
 
   setDetailedCausesFromMatrix(elementTypeId, elementId) {
@@ -495,7 +502,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           this.action.occurrenceTime = this.occurrenceTime;
           this.action.instructionTime = this.action.instructionTime == null ? this.occurrenceTime : this.action.instructionTime;
           this.action.instructionTimeChecked = this.action.instructionTime != null ? true : this.action.instructionTimeChecked;
-          this.action.confirmationTime = this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c || this.action.actionTypeId == this.verification_action ? this.occurrenceTime : null;
+          this.action.confirmationTime = this.mustBeSetConfirmationTime() ? this.occurrenceTime : null;
           this.action.confirmationTimeChecked = !this.utilities.isNullOrUndefined(this.action.confirmationTime);
           if (this.action.withPriorAuthorization && this.action.actionTypeId != this.verification_action && (this.action.actionType.typeId == environment.co || this.action.actionType.typeId == environment.pvq ||
             this.action.actionType.typeId == environment.cop || this.action.actionType.typeId == environment.ms)) {
@@ -519,6 +526,10 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
     } else {
       this.changeErrorTime.emit({ text: 'La hora de ocurrencia de esta acción debe ser mayor a la hora de instrucción.', type: 3 })
     }
+  }
+
+  mustBeSetConfirmationTime(): boolean{
+    return (this.action.actionType.typeId == environment.ce || this.action.actionType.typeId == environment.c || this.action.actionTypeId == this.verification_action) && !(this.causeEventIsSelected && !this.selectedElementIsGenerator && (this.action.actionTypeId == this.indisponible || this.action.actionTypeId == this.disponible)) ;
   }
 
   confirmationTimeChecked() {
@@ -646,5 +657,9 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   editAction() {
     if (this.validateCompany() || this.validated.MANEUVER_EDITAR_TIEMPOS)
       this.onEditAction.emit(this.index);
+  }
+
+  selectedCauseChanged(event){
+    this.causeEventIsSelected = event.id == environment.eventCause;
   }
 }

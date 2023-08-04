@@ -79,7 +79,8 @@
               </div>               
             </div>
           </div>
-          <div class="col-md-4" *ngIf="!((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))"
+          <div class="col-md-4" *ngIf="!((action.actionType != undefined && action.actionType.typeId == ce) || (action.actionType != undefined && action.actionType.typeId == c) || (action.actionType != undefined && action.actionType.typeId == ms && action.actionTypeId == verificationAction))
+                        || (causeEventIsSelected && !selectedElementIsGenerator && (action.actionTypeId == indisponible || action.actionTypeId == disponible))'' "
             [ngClass]="action.confirmationTime != null && action.confirmationTime != undefined ? '' : 'disable-time'">
             <div class="row no-gutters">
               <div class="col-10">

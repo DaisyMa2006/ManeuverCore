@@ -115,7 +115,8 @@
     <div class="col-md-1"
         [ngClass]="((blockComponent) || (checkValidationTime && (action.flowId != undefined && action.flowId != null && action.flowId != ''))) && !action.timesLocked && typePanel != 'typicalsFlows' && !action.isNew ? '' : 'disable-time'">
         <div class="row"
-            *ngIf="!action.deleted && (action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop) && action.actionTypeId!=verification_action">
+            *ngIf="!action.deleted && (action.actionType.typeId==co || action.actionType.typeId==ms || action.actionType.typeId==pvq || action.actionType.typeId==cop
+            || (causeEventIsSelected && !selectedElementIsGenerator && (action.actionTypeId == indisponible || action.actionTypeId == disponible)) ) && action.actionTypeId!=verification_action">
             <div
                 [ngClass]="(action.confirmationTime==null && action.instructionTimeChecked==true && action.blockTime==false) || (action.withPriorAuthorization==true && action.confirmationTime==null && action.blockTime==false) || (checkValidationTime && action.confirmationTimeChecked==false)?'':'disable-time'">
                 <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="valueChangeConfirmationTime($event)"
@@ -179,7 +180,8 @@
                 (disableInstructionTimeByCause)="disableInstructionTimeByCause($event)"
                 (changeAvailability)="onChangeAvailability()"
                 (openModalAdditionalFieldsConsignment)="openModalAdditionalFieldsConsignmentEvent($event)"
-                (updateCneZone)="updateCneZoneEvent($event)" [ngClass]="(validated.MANEUVER_EDITAR_DETALLE_ACCION || (validated.MANEUVER_EDITAR_DETALLE_ACCION_AGENTE && action.validationCompany && isCreatedStatus)) ? '' :  'disabled-class'">
+                (updateCneZone)="updateCneZoneEvent($event)" [ngClass]="(validated.MANEUVER_EDITAR_DETALLE_ACCION || (validated.MANEUVER_EDITAR_DETALLE_ACCION_AGENTE && action.validationCompany && isCreatedStatus)) ? '' :  'disabled-class'"
+                (selectedCauseChanged)="selectedCauseChanged($event)">
             </additional-fields-edit>
         </div>
     </div>
