@@ -1369,7 +1369,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           if (this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime)) {
             this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime = infoActionToSet.dateTimeSelected;
             this.actionsToSetTime[this.actionsCountRecursive].occurrenceTimeChecked = true;
-            this.actionsToSetTime[this.actionsCountRecursive].confirmationTime = this.actionsToSetTime[this.actionsCountRecursive].actionType.typeId == environment.ce || this.actionsToSetTime[this.actionsCountRecursive].actionType.typeId == environment.c || this.actionsToSetTime[this.actionsCountRecursive].actionTypeId == environment.verification_action ? this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime : null;
+            this.actionsToSetTime[this.actionsCountRecursive].confirmationTime = this.mustBeSetConfirmationTime() ? this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime : null;
             this.actionsToSetTime[this.actionsCountRecursive].confirmationTimeChecked = !this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].confirmationTime);
             this.actionsToSetTime[this.actionsCountRecursive].instructionTimeChecked = true;
             this.actionsToSetTime[this.actionsCountRecursive].instructionTime = this.utilities.isNullOrUndefined(this.actionsToSetTime[this.actionsCountRecursive].instructionTime) ? this.actionsToSetTime[this.actionsCountRecursive].occurrenceTime : this.actionsToSetTime[this.actionsCountRecursive].instructionTime;
@@ -1396,6 +1396,12 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       }
     }
   }
+
+  mustBeSetConfirmationTime(): boolean{
+    return (this.actionsToSetTime[this.actionsCountRecursive].actionType.typeId == environment.ce || this.actionsToSetTime[this.actionsCountRecursive].actionType.typeId == environment.c || this.actionsToSetTime[this.actionsCountRecursive].actionTypeId == environment.verification_action) 
+    && !((this.actionsToSetTime[this.actionsCountRecursive] == environment.indisponible || this.actionsToSetTime[this.actionsCountRecursive].actionTypeId == environment.type_values.disponible)) ;
+  }
+
   searchConsignmentsForSetEndDate(action : ActionsModel){
     const varElementId = 'elementId';
     const consignments = this.consignmentListData.filter(x=> x[varElementId] === action.elementId);
