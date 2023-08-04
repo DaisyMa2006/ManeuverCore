@@ -1542,7 +1542,10 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const index = this.data.findIndex(item => item.consecutive == data.id);
     const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation =>
       (new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD'))
-        || moment(this.date, "DD/MM/YYYY").isBetween(typeAffectation.scheduledStartDate, typeAffectation.scheduledEndDate))
+        || (new Date(moment(this.date).format('YYYY-MM-DD')) >= new Date(moment(typeAffectation.scheduledStartDate).format('YYYY-MM-DD'))
+              && new Date(moment(this.date).format('YYYY-MM-DD')) <= new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD'))
+              )
+      )
       && environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) && data.elementId == typeAffectation.elementId);
 
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
