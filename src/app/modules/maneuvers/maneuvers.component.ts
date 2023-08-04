@@ -401,13 +401,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   action = '';
-  actionBegin(args) {
+  actionBegin(args) {   
     if (args.requestType == "sorting") {
       this.action = args.direction != undefined ? args.direction : this.action;
     }
   }
 
-  actionBeginChild(args) {
+  actionBeginChild(args) {   
     if (args.requestType == "sorting") {
       this.action = args.direction != undefined ? args.direction : this.action;
     }

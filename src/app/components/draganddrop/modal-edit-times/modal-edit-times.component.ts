@@ -69,6 +69,11 @@ export class ModalEditTimesComponent implements OnInit {
   ms = environment.ms;
   verificationAction = environment.verification_action;
   selectedActions: any[];
+  indisponible: string = environment.indisponible;
+  disponible: string = environment.type_values.disponible;
+
+  causeEventIsSelected = false;
+  selectedElementIsGenerator = false;
 
   constructor(private actionService: ActionService,
     private loadingScreenService: LoadingScreenService,
@@ -281,7 +286,7 @@ export class ModalEditTimesComponent implements OnInit {
 
   confirmationTimeIsDisable() {
     return ((this.action.actionType.typeId == this.ce) || (this.action.actionType.typeId == this.c)
-      || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificationAction))
+      || (this.action.actionType.typeId == this.ms && this.action.actionTypeId == this.verificationAction)) && !(this.causeEventIsSelected && !this.selectedElementIsGenerator && (this.action.actionTypeId == this.indisponible || this.action.actionTypeId == this.disponible))
   }
 
   clearTimeInstruction() {
@@ -386,6 +391,8 @@ export class ModalEditTimesComponent implements OnInit {
     this.formatOptions = { type: 'date', format: 'HH:mm' };
     this.action = {...action};
     this.selectedActions = selectedActions;
+    this.selectedElementIsGenerator = this.utilities.getIsGeneretorElement(this.action.elementType);
+    this.causeEventIsSelected = this.action.causeOperationalId == environment.eventCause;
     this.restartOnInitDateTimeComponents(); 
     
     setTimeout(() => {
