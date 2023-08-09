@@ -32,7 +32,7 @@
                         [enableEdit]="!updateColumn[user.role]" [date]='dateActivity[user.role]'
                         (valueChange)="onchangeDataUser($event, user.role)"></datetime>
               <label class="title" *ngIf="updateColumn[user.role]">
-                {{moment(dateActivity[user.role]).format('YYYY/MM/DD')}}
+                {{moment(dateActivity[user.role]).format('YYYY/MM/DD HH:mm')}}
               </label>
             <span class="m-1 sio-message-error" *ngIf="showErrorColumn[user.role]">Ingrese una fecha válida.</span>
           </div>
