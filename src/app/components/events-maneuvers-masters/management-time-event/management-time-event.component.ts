@@ -177,7 +177,7 @@ export class ManagementTimeEventComponent implements OnInit {
     this.showErrorColumn[positionUpdate] = false;
     const params = {
       position: positionUpdate,
-      DateValue: this.dateActivity[positionUpdate],
+      DateValue: this.convertDate(this.dateActivity[positionUpdate]),
       IdMasterEvent: this.eventMaster.id
     };
     this.loadingScreenService.startLoading();
@@ -188,6 +188,26 @@ export class ManagementTimeEventComponent implements OnInit {
       this.loadingScreenService.stopLoading();
 
     });
+  }
+
+  convertDate(value : string){
+    try {
+      const arrDateAndTime = value.split(" ");
+      const arrDate = arrDateAndTime[0].split("/");
+      return arrDate[2] + "/" + arrDate[1] + "/" + arrDate[0] + " " + arrDateAndTime[1];      
+    } catch (error) {
+      return null;
+    }
+  }
+
+  convertMomentDate(value : string){
+    try {
+      const arrDateAndTime = value.split(" ");
+      const arrDate = arrDateAndTime[0].split("/");
+      return arrDate[2] + "-" + arrDate[1] + "-" + arrDate[0] + " " + arrDateAndTime[1];      
+    } catch (error) {
+      return null;
+    }
   }
 
   cleanDateTime(positionUpdate) {
@@ -205,7 +225,7 @@ export class ManagementTimeEventComponent implements OnInit {
     });
     this.dateActivity[positionUpdate] = null;
     if (positionUpdate !== 'positionUpdate') {
-      const dateUser = moment(Date.now()).format('YYYY/MM/DD HH:mm');
+      const dateUser = moment(Date.now()).format('DD/MM/YYYY HH:mm');
       this.managementTimeAvialabe.GetTimeAvailableByRole(dateUser, positionUpdate).subscribe(resp => {
         resp.forEach(r => {
           const exists = this.userRoleAvailable.some(item => item.role === r.role);
@@ -227,8 +247,9 @@ export class ManagementTimeEventComponent implements OnInit {
 
   onchangeDataUser(event, userRole) {
     if (event !== null) {
-      const dateUser = moment(event).format('YYYY/MM/DD HH:mm');
-      this.getAvailableDatesRoles(dateUser, userRole);
+      const dateUser = moment(event).format('DD/MM/YYYY HH:mm');
+      this.dateActivity[userRole] = dateUser;
+      //this.getAvailableDatesRoles(dateUser, userRole);
     }
   }
 
@@ -260,8 +281,9 @@ export class ManagementTimeEventComponent implements OnInit {
     }
   }
 
-  showModal(eventMaster) {
+  showModal(eventMaster) {    
     this.eventMaster = eventMaster;
+     
     if (eventMaster.descriptionType && eventMaster.statusTimeType) {
       this.updatefields = true;
     }
@@ -310,27 +332,27 @@ export class ManagementTimeEventComponent implements OnInit {
   returnDateField(field, fieldRole) {
     this.updateColumn[fieldRole] = false;
     if (field !== null) {
-      this.getAvailableDatesRoles(moment(field).format('YYYY/MM/DD HH:mm'), fieldRole);
+      //this.getAvailableDatesRoles(moment(field).format('DD/MM/YYYY HH:mm'), fieldRole);
       this.updateColumn[fieldRole] = true;
-      return moment(field).format('YYYY/MM/DD HH:mm');
+      return moment(field).format('DD/MM/YYYY HH:mm');
     }
     return null;
   }
 
   focusDataTime(event, nameField) {
-    if (this.dateActivity[nameField] === null && this.showModalbool) {
-      this.dateActivity[nameField] = moment().format('YYYY/MM/DD HH:mm');
-      this.getAvailableDatesRoles(moment(moment()).format('YYYY/MM/DD HH:mm'), nameField);
+    if (this.dateActivity[nameField] === null && this.showModalbool) {      
+      this.dateActivity[nameField] = moment().format('DD/MM/YYYY HH:mm');
+      //this.getAvailableDatesRoles(moment(moment()).format('DD/MM/YYYY HH:mm'), nameField);
     }
   }
 
   focusOutDateTime(event, nameField) {
     const indexFind = this.userRoleAvailable.findIndex(u => u.role === nameField);
     if (indexFind > -1) {
-      console.log(moment(event.target.value, 'YYYY/MM/DD HH:mm').isValid())
-      if (!moment(event.target.value, 'YYYY/MM/DD HH:mm').isValid()) {
+      console.log(moment(event.target.value, 'DD/MM/YYYY HH:mm').isValid())
+      if (!moment(event.target.value, 'DD/MM/YYYY HH:mm').isValid()) {
         this.dateActivity[nameField] = '';
-        // this.getAvailableDatesRoles(moment(this.userRoleAvailable[indexFind].timeDateAvailable).format('YYYY/MM/DD HH:mm'), nameField);
+        // this.getAvailableDatesRoles(moment(this.userRoleAvailable[indexFind].timeDateAvailable).format('DD/MM/YYYY HH:mm'), nameField);
       }
     }
   }
@@ -339,7 +361,7 @@ export class ManagementTimeEventComponent implements OnInit {
   getAvailableDatesRoles(dateUser, userRole) {
     this.loadingScreenService.startLoading();
     this.managementTimeAvialabe.GetAvailableTime(dateUser).subscribe(resp => {
-      dateUser = moment(resp).format('YYYY/MM/DD HH:mm');
+      dateUser = moment(resp).format('DD/MM/YYYY HH:mm');
       this.dateActivity[userRole] = dateUser;
       this.showErrorColumn[userRole] = false;
       this.managementTimeAvialabe.GetTimeAvailableByRole(dateUser, userRole).subscribe(response => {

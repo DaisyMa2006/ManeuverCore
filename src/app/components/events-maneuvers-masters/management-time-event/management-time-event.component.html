@@ -24,15 +24,15 @@
             <label class="title">{{MANAGEMENTTIMEROLE[user.role]}}</label>
           </div>
           <div class="col-md-3 pb-2">
-            <label class="title">{{moment(user.timeDateAvailable).set({ hours: 23, minutes: 59 }).format('YYYY/MM/DD HH:mm')}}</label>
+            <label class="title">{{moment(user.timeDateAvailable).set({ hours: 23, minutes: 59 }).format('DD/MM/YYYY HH:mm')}}</label>
           </div>
           <div class="col-md-3 pb-2 field-datarole">
               <datetime *ngIf="!updateColumn[user.role]" #dataTimeOur{{user.role}} [enabled]="!updateColumn[user.role]"
-                        (focusChange)="focusDataTime($event, user.role)" [format]="'YYYY/MM/DD HH:mm'"
+                        (focusChange)="focusDataTime($event, user.role)" [format]="'dd/MM/yyyy HH:mm'"
                         [enableEdit]="!updateColumn[user.role]" [date]='dateActivity[user.role]'
-                        (valueChange)="onchangeDataUser($event, user.role)"></datetime>
+                        (valueChange)="onchangeDataUser($event, user.role)" ></datetime>
               <label class="title" *ngIf="updateColumn[user.role]">
-                {{moment(dateActivity[user.role]).format('YYYY/MM/DD HH:mm')}}
+                {{dateActivity[user.role]}}
               </label>
             <span class="m-1 sio-message-error" *ngIf="showErrorColumn[user.role]">Ingrese una fecha válida.</span>
           </div>
