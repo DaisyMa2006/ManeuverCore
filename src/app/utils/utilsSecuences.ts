@@ -79,6 +79,9 @@ export default class UtilsSecuences {
         'flagEndColorId': item.flagEndColor,
       };
 
+      if(!item.consignmentImpact.recele)
+        item.consignmentImpact.receleConsecutiveByDate = 0;
+
       item.affectations.forEach(element => {
         element.flag = {
           'flagStartColor': element.flagStartColor,
