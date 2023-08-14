@@ -249,7 +249,7 @@ export class ManagementTimeEventComponent implements OnInit {
     if (event !== null) {
       const dateUser = moment(event).format('DD/MM/YYYY HH:mm');
       this.dateActivity[userRole] = dateUser;
-      //this.getAvailableDatesRoles(dateUser, userRole);
+      this.getAvailableDatesRoles(dateUser, userRole);
     }
   }
 
@@ -342,7 +342,7 @@ export class ManagementTimeEventComponent implements OnInit {
   focusDataTime(event, nameField) {
     if (this.dateActivity[nameField] === null && this.showModalbool) {      
       this.dateActivity[nameField] = moment().format('DD/MM/YYYY HH:mm');
-      //this.getAvailableDatesRoles(moment(moment()).format('DD/MM/YYYY HH:mm'), nameField);
+      this.getAvailableDatesRoles(moment(moment()).format('DD/MM/YYYY HH:mm'), nameField);
     }
   }
 
