@@ -27,7 +27,7 @@
             <label class="title">{{moment(user.timeDateAvailable).set({ hours: 23, minutes: 59 }).format('DD/MM/YYYY HH:mm')}}</label>
           </div>
           <div class="col-md-3 pb-2 field-datarole">
-              <datetime *ngIf="!updateColumn[user.role]" #dataTimeOur{{user.role}} [enabled]="!updateColumn[user.role]"
+              <datetime *ngIf="!updateColumn[user.role]" #dataTimeOur{{user.role}} [enabled]="!updateColumn[user.role] && validated.GESTIONAR_TIEMPO_SEGUIMIENTO_CNO"
                         (focusChange)="focusDataTime($event, user.role)" [format]="'dd/MM/yyyy HH:mm'"
                         [enableEdit]="!updateColumn[user.role]" [date]='dateActivity[user.role]'
                         (valueChange)="onchangeDataUser($event, user.role)" ></datetime>
@@ -37,13 +37,13 @@
             <span class="m-1 sio-message-error" *ngIf="showErrorColumn[user.role]">Ingrese una fecha válida.</span>
           </div>
           <div class="col-md-2 pb-2">
-            <div id="endDateEdit" *ngIf="!updateColumn[user.role]" class="pt-2 ml-1">
+            <div id="endDateEdit" *ngIf="!updateColumn[user.role] && validated.GESTIONAR_TIEMPO_SEGUIMIENTO_CNO" class="pt-2 ml-1">
               <span (click)="uploadDatetime(user.role)">
                 <em class="sio-icon ico-enviado color-purple pointer pt-2 ml-1" style="font-size: 14px;"></em>
               </span>
 
             </div>
-            <div id="endEdit" *ngIf="updateColumn[user.role]" class="pt-2 ml-1">
+            <div id="endEdit" *ngIf="updateColumn[user.role] && validated.GESTIONAR_TIEMPO_SEGUIMIENTO_CNO" class="pt-2 ml-1">
                <span (click)="resetUpdate(user.role)">
                 <em class="sio-icon ico-editar color-purple pointer pt-2 ml-1" style="font-size: 14px;"></em>
               </span>
@@ -67,7 +67,8 @@
           <div class="col-md-7">
             <dropdownlist #description [value]="'id'" [description]="'value'"
                       [data]="descriptionData" [defaultValue]="defaulDescriptionSelect" [text]="'Seleccione acción'"
-                      (valueChange)="valueChangeDecription($event)" [enableClear]="false">
+                      (valueChange)="valueChangeDecription($event)" [enableClear]="false"
+                      [enabled]="validated.GESTIONAR_TIEMPO_SEGUIMIENTO_CNO">
             </dropdownlist>
             <span class="m-1 sio-message-error" *ngIf="this.showErrorDescription">Debes seleccionar alguna opcion.</span>
             <div class="row">
@@ -91,6 +92,7 @@
                       [data]="statusEvent"
                       [defaultValue]="defaultStateSelect"
                       (valueChange)="valueChangeStatus($event)" [enableClear]="false"
+                      [enabled]="validated.GESTIONAR_TIEMPO_SEGUIMIENTO_CNO"
                       >
             </combobox>
             <span class="m-1 sio-message-error" *ngIf="this.showErrorEstatus">Debes ingresar alguna opcion.</span>
@@ -102,6 +104,7 @@
   <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="resetField()">Cancelar</button>
     <button id="botonGuardar" type="button" class="btn sio-btn-primary"
+      [disabled]="!validated.GESTIONAR_TIEMPO_SEGUIMIENTO_CNO"
             (click)="saveEvent()">Guardar
     </button>
   </ng-template>
