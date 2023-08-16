@@ -205,7 +205,7 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   showModalManagementTime(data) {
-    if (this.validated.AGREGAR_SEGUIMIENTO_CNO || this.validated.EDITAR_SEGUIMIENTO_CNO){
+    if (this.validated.GESTIONAR_TIEMPO_SEGUIMIENTO_CNO || this.validated.VISUALIZAR_GESTIONAR_TIEMPO_SEGUIMIENTO_CNO){
       this.$managementTimeEvent.showModal(data);
     }
   }
