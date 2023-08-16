@@ -12,6 +12,7 @@ import {TitleCasePipe} from '@angular/common';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
 import {isString} from 'lodash';
+import { AuthenticationService } from '@auth/authentication.service';
 
 @Component({
   selector: 'app-management-time-event',
@@ -60,6 +61,7 @@ export class ManagementTimeEventComponent implements OnInit {
   public oldSelectDescription = null;
   public oldTextDescription = null;
   public oldSelectState = null;
+  validated: any;
 
   @ViewChild('modalDialog') public $modalDialog: DialogComponent;
   @ViewChild('description') $comboboxDescription: ComboboxComponent;
@@ -72,11 +74,13 @@ export class ManagementTimeEventComponent implements OnInit {
     private loadingScreenService: LoadingScreenService,
     private sioAlertService: SioAlertService,
     private typeValuesControllerService: TypeValuesControllerService,
-    private titlecasePipe: TitleCasePipe
+    private titlecasePipe: TitleCasePipe,
+    private auth: AuthenticationService
   ) {
   }
 
   ngOnInit(): void {
+    this.validated = this.auth.objectPermissions();
     this.getDescriptionTypeValues();
   }
 
