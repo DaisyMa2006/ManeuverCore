@@ -1129,7 +1129,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         else
           updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
 
-        updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
+        updatedDataTemp.CauseRealStartDateChangeId = updatedData.CauseRealStartDateChangeId;
         if (!updatedData.removeRealStartDate || (updatedData.removeRealStartDate && this.utilities.isNullOrUndefined(aff.realEndDate))) {
           updatedDataAffectations.push(updatedDataTemp);
         }
