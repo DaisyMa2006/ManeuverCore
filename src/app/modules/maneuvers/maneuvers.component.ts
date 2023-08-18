@@ -2043,6 +2043,23 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     return angularNumberWeek;
   }
 
+  asociationGroupAutomaticRequestConfirmation(){
+    const alertModel = new SioAlertModel(
+      {
+        type: 'question',
+        title: '',
+        text: '¿Desea agrupar consignaciones para el ' + this.datePipe.transform(new Date(this.date), 'dd/MM/yyyy') + '?',
+        showConfirmButton: true
+      }
+    );
+
+    this.sioAlertService.alert(alertModel).then(result => {
+      if (result.value) {       
+        this.asociationGroupAutomatic();
+      }
+    });
+  }
+
   asociationGroupAutomatic() {
     this.loadingScreenService.startLoading();
     const date = this.utils.setYearMonthDayInDate(this.date);
@@ -2057,6 +2074,23 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   /*** Clasifica las consignaciones en con Impacto y Sin Impacto*/
+  classifyOperationalImpactRequestConfirmation() {
+    const alertModel = new SioAlertModel(
+      {
+        type: 'question',
+        title: '',
+        text: '¿Desea ejecutar impacto operativo para el ' + this.datePipe.transform(new Date(this.date), 'dd/MM/yyyy') + '?',
+        showConfirmButton: true
+      }
+    );
+
+    this.sioAlertService.alert(alertModel).then(result => {
+      if (result.value) {       
+        this.classifyOperationalImpact();
+      }
+    });
+  }
+
   classifyOperationalImpact() {
     try {
       const date = new Date(this.date);

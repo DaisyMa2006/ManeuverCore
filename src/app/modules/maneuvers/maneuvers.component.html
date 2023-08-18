@@ -115,13 +115,13 @@
                         RECELE
                     </a>
                     &nbsp;
-                    <a #upload (click)="classifyOperationalImpact()" class="sio-a-primary item-toolbar f-12 pointer"
+                    <a #upload (click)="classifyOperationalImpactRequestConfirmation()" class="sio-a-primary item-toolbar f-12 pointer"
                         *ngIf="validated.CARGAR_IMPACTO_OPERATIVO" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_ImpactoOperativo.png' | assetUrl" width="20" alt="" />
                         Impacto operativo
                     </a>
                     &nbsp;
-                    <a #upload (click)="asociationGroupAutomatic()" class="sio-a-primary item-toolbar f-12 pointer"
+                    <a #upload (click)="asociationGroupAutomaticRequestConfirmation()" class="sio-a-primary item-toolbar f-12 pointer"
                         *ngIf="validated.AGRUPAR_CONSIGNACIONES" [ngClass]="showAffectationsView ? 'disabled' : ''">
                         <img [src]="'img/iconos/ic_Agrupar.png' | assetUrl" width="20" alt="" />
                         Agrupar consignaciones
@@ -176,6 +176,8 @@
                                 </ng-template>
                             </ng-template>
                         </e-column>
+                        <e-column field='maintenanceOrigin' [visible]="false" headerText='Origen' [filter]='filter' width='100'>
+                        </e-column>                        
                         <e-column field='element.subareaName' [visible]="false" headerText='Sub área' [filter]='filter'
                             width='78'>
                         </e-column>

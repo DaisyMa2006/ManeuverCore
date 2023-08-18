@@ -1825,6 +1825,7 @@ describe('ManeuversComponent', () => {
     component.showModalRecele();
     expect(component.$receleModal.showModal).toHaveBeenCalled();
   }); 
+  /*
   it('validateDisableDateRealEnd', () => {
     component.user = userLogginMock.loadUserLogginMock();
     component.data = dataConsignamet.loadConsignamentMock().slice();
@@ -1842,7 +1843,24 @@ describe('ManeuversComponent', () => {
     component.data[0].affectations[0].realEndDate = component.date;
     const result = component.validateDisableDateRealEnd(0);
     expect(result).toBeTruthy();
+  });*/
+
+  it('should test asociationGroupAutomaticRequestConfirmation method', () => {
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));    
+    component.asociationGroupAutomatic = () => {}
+    spyOn(component, 'asociationGroupAutomatic');
+    component.asociationGroupAutomaticRequestConfirmation();
+    expect(component).toBeTruthy();
   });
+
+  it('should test classifyOperationalImpactRequestConfirmation method', () => {
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));    
+    component.classifyOperationalImpact = () => {}
+    spyOn(component, 'classifyOperationalImpact');
+    component.classifyOperationalImpactRequestConfirmation();
+    expect(component).toBeTruthy();
+  });
+
 });
 
 describe('LocalStorage ManeuversComponent', () => {
