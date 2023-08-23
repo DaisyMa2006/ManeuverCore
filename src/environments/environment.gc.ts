@@ -20,7 +20,7 @@ export const environment = {
     stateNow: 'Estado Actual',
     originType: 'Origen de acción',
     levelImpact: 'Nivel Impacto',
-    StatusCauses: 'Causas cambio estado',
+    StatusCauses: 'Causas cambio fechav',
     causeChangeSuspension: 'Causa cambio suspension',
     detailedCauses: 'Causa Cambio Disponibilidad',
     causeDetailCno: 'Causa detallada CNO',
