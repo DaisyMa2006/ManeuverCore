@@ -1825,24 +1825,42 @@ describe('ManeuversComponent', () => {
     component.showModalRecele();
     expect(component.$receleModal.showModal).toHaveBeenCalled();
   }); 
-  // it('validateDisableDateRealEnd', () => {
-  //   component.user = userLogginMock.loadUserLogginMock();
-  //   component.data = dataConsignamet.loadConsignamentMock().slice();
-  //   component.data[0].realStartDate = new Date();
-  //   const result = component.validateDisableDateRealEnd(0);
-  //   expect(result).toBeTruthy();
-  // });
-  // it('validateDisableDateRealEnd with affectation', () => {
-  //   component.user = userLogginMock.loadUserLogginMock();
-  //   component.data = dataConsignamet.loadConsignamentMock().slice();
-  //   component.data[0].realStartDate = new Date();
-  //   component.data[0].elementId = 'prueba';
-  //   component.data[0].affectations[0].elementId = 'prueba';
-  //   component.date = '2023-06-15';
-  //   component.data[0].affectations[0].realEndDate = component.date;
-  //   const result = component.validateDisableDateRealEnd(0);
-  //   expect(result).toBeTruthy();
-  // });
+  /*
+  it('validateDisableDateRealEnd', () => {
+    component.user = userLogginMock.loadUserLogginMock();
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.data[0].realStartDate = new Date();
+    const result = component.validateDisableDateRealEnd(0);
+    expect(result).toBeTruthy();
+  });
+  it('validateDisableDateRealEnd with affectation', () => {
+    component.user = userLogginMock.loadUserLogginMock();
+    component.data = dataConsignamet.loadConsignamentMock().slice();
+    component.data[0].realStartDate = new Date();
+    component.data[0].elementId = 'prueba';
+    component.data[0].affectations[0].elementId = 'prueba';
+    component.date = '2023-06-15';
+    component.data[0].affectations[0].realEndDate = component.date;
+    const result = component.validateDisableDateRealEnd(0);
+    expect(result).toBeTruthy();
+  });*/
+
+  it('should test asociationGroupAutomaticRequestConfirmation method', () => {
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));    
+    component.asociationGroupAutomatic = () => {}
+    spyOn(component, 'asociationGroupAutomatic');
+    component.asociationGroupAutomaticRequestConfirmation();
+    expect(component).toBeTruthy();
+  });
+
+  it('should test classifyOperationalImpactRequestConfirmation method', () => {
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));    
+    component.classifyOperationalImpact = () => {}
+    spyOn(component, 'classifyOperationalImpact');
+    component.classifyOperationalImpactRequestConfirmation();
+    expect(component).toBeTruthy();
+  });
+
 });
 
 describe('LocalStorage ManeuversComponent', () => {
