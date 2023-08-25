@@ -141,15 +141,14 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
 
   mapElementsUnavailable(data) {
     let i = 0;
-    let dataIden = data.map(d => {
-      i++;
-      d.indentity = i;
+    const dataIden = data.map(d => {
+      d.indentity = ++i;
       return d;
     });
-    let actions = dataIden.filter(d => d.actionTypeId == environment.indisponible || d.actionTypeId == environment.cambioDisponibilidad);
+    const actions = dataIden.filter(d => d.actionTypeId === environment.indisponible || d.actionTypeId === environment.cambioDisponibilidad);
     return actions.map(action => {
       let endDate = null;
-      let nextAction = dataIden.find(d => d.elementId == action.elementId && d.indentity > action.indentity);
+      const nextAction = dataIden.find(d => d.elementId === action.elementId && d.indentity > action.indentity);
       if (nextAction) {
         endDate = !this.utilities.isNullOrUndefined(nextAction.occurrenceTime) ? this.utils.convertDateddMMyyyy(nextAction.occurrenceTime) : this.utils.convertDateddMMyyyy(nextAction.scheduledStartDate);
       }
@@ -168,11 +167,11 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   }
 
   sortingByLessDate(actions) {
-    let utils = this.utils;
-    let utilities = this.utilities;
+    const utils = this.utils;
+    const utilities = this.utilities;
     actions.sort(function (a, b) {
-        let startDateA = utils.convertDate(!utilities.isNullOrUndefined(a.occurrenceTime) ? a.occurrenceTime : a.scheduledStartDate);
-        let startDateB = !utilities.isNullOrUndefined(b.occurrenceTime) ? b.occurrenceTime : b.scheduledStartDate;
+        const startDateA = utils.convertDate(!utilities.isNullOrUndefined(a.occurrenceTime) ? a.occurrenceTime : a.scheduledStartDate);
+        const startDateB = !utilities.isNullOrUndefined(b.occurrenceTime) ? b.occurrenceTime : b.scheduledStartDate;
         a = utils.convertDateToNumberWithHour(startDateA);
         b = utils.convertDateToNumberWithHour(startDateB);
         return a - b;

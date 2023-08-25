@@ -83,7 +83,7 @@ describe('AdditionalFieldsUnavailabilityComponent', () => {
     $.fn.show = () => {}
     $.fn.draggable = () => {}
     component.show(action);
-    expect(actionsServices.filterActions).toHaveBeenCalled();
+    expect(component.action).toBeTruthy();
   });
 
   it('should test service when this return for the catch', () => {

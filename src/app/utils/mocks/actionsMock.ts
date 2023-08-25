@@ -3708,7 +3708,8 @@ export const actionsOperativeAndNotOperative: Array<any> = [
       "filterActionOrderingDate": "2020-07-17T00:00:00",
       "unavailableActionId": null,
       "subSystemUnavailableAction": null,
-      "cneZone": false
+      "cneZone": false,
+      "qualityScheme": "Stn"
    },
    {
 		"instructionTimeChecked": true,
