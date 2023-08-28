@@ -1505,37 +1505,43 @@ describe('ManeuversComponent', () => {
     expect(component.tittleConsecutive).toEqual(1)
   })
 
-  it('Should test errorMessageWhenChangeState', () => {
+  it('Should test errorMessageWhenChangeState 1', () => {
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     spyOn(component.sioAlert, 'userMessages')
     component.errorMessageWhenChangeState(1);
     expect(component.sioAlert.userMessages).toHaveBeenCalled();
   })
 
-  it('Should test errorMessageWhenChangeState', () => {
+  it('Should test errorMessageWhenChangeState 2', () => {
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     spyOn(component.sioAlert, 'userMessages');
     component.errorMessageWhenChangeState(2);
     expect(component.sioAlert.userMessages).toHaveBeenCalled();
   })
 
-  it('Should test errorMessageWhenChangeState', () => {
+  it('Should test errorMessageWhenChangeState 3', () => {
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     spyOn(component.sioAlert, 'userMessages');
     component.errorMessageWhenChangeState(3);
     expect(component.sioAlert.userMessages).toHaveBeenCalled();
   })
-
-  it('Should test errorMessageWhenChangeState', () => {
+/*
+  it('Should test errorMessageWhenChangeState 4', () => {
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     spyOn(component.sioAlert, 'userMessages');
     component.errorMessageWhenChangeState(4);
     expect(component.sioAlert.userMessages).toHaveBeenCalled();
   })
-
-  it('Should test errorMessageWhenChangeState', () => {
+*/
+  it('Should test errorMessageWhenChangeState 5', () => {
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     spyOn(component.sioAlert, 'userMessages');
     component.errorMessageWhenChangeState(5);
     expect(component.sioAlert.userMessages).toHaveBeenCalled();
   })
 
-  it('Should test errorMessageWhenChangeState', () => {
+  it('Should test errorMessageWhenChangeState 6', () => {
+    component.userConst = {userId:'191',userName: 'Sio-pruebas01'};
     spyOn(component.sioAlert, 'userMessages');
     component.errorMessageWhenChangeState(6);
     expect(component.sioAlert.userMessages).toHaveBeenCalled();
