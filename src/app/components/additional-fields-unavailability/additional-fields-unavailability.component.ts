@@ -117,10 +117,11 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
       ],
       'actionTypeIds': [
         environment.indisponible,
-        environment.type_values.disponible
+        environment.type_values.disponible,
+        environment.cambioDisponibilidad
       ],
       'limitTo': 10000,
-      sourceCND : true
+      'sourceCND' : true
     };
   }
 
@@ -139,18 +140,22 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   }
 
   mapElementsUnavailable(data) {
-    let unavailableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.indisponible);
-    let availableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.disponible);
-    return unavailableActions.map(action => {
-      let actionEndDateItem = null;
-      if(availableActions.length > 0) {
-        let dateFilter = !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
-        actionEndDateItem = availableActions.find(item => ((!this.utilities.isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!this.utilities.isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == action.elementId);
+    let i = 0;
+    const dataIden = data.map(d => {
+      d.indentity = ++i;
+      return d;
+    });
+    const actions = dataIden.filter(d => d.actionTypeId === environment.indisponible || d.actionTypeId === environment.cambioDisponibilidad);
+    return actions.map(action => {
+      let endDate = null;
+      const nextAction = dataIden.find(d => d.elementId === action.elementId && d.indentity > action.indentity);
+      if (nextAction) {
+        endDate = !this.utilities.isNullOrUndefined(nextAction.occurrenceTime) ? this.utils.convertDateddMMyyyy(nextAction.occurrenceTime) : this.utils.convertDateddMMyyyy(nextAction.scheduledStartDate);
       }
       return {
         id: action.id,
         startDate: !this.utilities.isNullOrUndefined(action.occurrenceTime) ? this.utils.convertDateddMMyyyy(action.occurrenceTime) : this.utils.convertDateddMMyyyy(action.scheduledStartDate), 
-        endDate: !this.utilities.isNullOrUndefined(actionEndDateItem) ? !this.utilities.isNullOrUndefined(actionEndDateItem.occurrenceTime) ? this.utils.convertDateddMMyyyy(actionEndDateItem.occurrenceTime) :  this.utils.convertDateddMMyyyy(action.scheduledStartDate): null, 
+        endDate: endDate, 
         elementName: action.elementName,
         elementId: action.elementId,
         elementTypeId: action.elementTypeId,
@@ -162,10 +167,13 @@ export class AdditionalFieldsUnavailabilityComponent implements OnInit {
   }
 
   sortingByLessDate(actions) {
-    let utils = this.utils;
+    const utils = this.utils;
+    const utilities = this.utilities;
     actions.sort(function (a, b) {
-        a = utils.convertDateToNumberWithHour(utils.convertDate(a.scheduledStartDate));
-        b = utils.convertDateToNumberWithHour(b.scheduledStartDate);
+        const startDateA = utils.convertDate(!utilities.isNullOrUndefined(a.occurrenceTime) ? a.occurrenceTime : a.scheduledStartDate);
+        const startDateB = !utilities.isNullOrUndefined(b.occurrenceTime) ? b.occurrenceTime : b.scheduledStartDate;
+        a = utils.convertDateToNumberWithHour(startDateA);
+        b = utils.convertDateToNumberWithHour(startDateB);
         return a - b;
       });
     return actions;

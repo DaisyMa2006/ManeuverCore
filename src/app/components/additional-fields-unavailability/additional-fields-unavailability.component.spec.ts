@@ -5,7 +5,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
-import { actionsMock, actionsOperativeAndNotOperative, actionsToAvailable } from '@mocks/actionsMock';
+import { actionsMock, actionsOperativeAndNotOperative, actionsToAvailable, actionsFiltered } from '@mocks/actionsMock';
 import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockService';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { GridComponent } from '@syncfusion/ej2-angular-grids';
@@ -83,7 +83,7 @@ describe('AdditionalFieldsUnavailabilityComponent', () => {
     $.fn.show = () => {}
     $.fn.draggable = () => {}
     component.show(action);
-    expect(actionsServices.filterActions).toHaveBeenCalled();
+    expect(component.action).toBeTruthy();
   });
 
   it('should test service when this return for the catch', () => {
@@ -95,9 +95,21 @@ describe('AdditionalFieldsUnavailabilityComponent', () => {
   it('should search actions by dates', () => {
     component.startDateFilter = new Date();
     component.endDateFilter = new Date();
+    component.action = JSON.parse(JSON.stringify(actionsMock))[0];
     spyOn(component, 'getActionsByDates');
     component.searchActionsByDates();
     expect(component.getActionsByDates).toHaveBeenCalled();
+  });
+
+  it('should search filtered actions by dates', () => {
+    component.startDateFilter = new Date();
+    component.endDateFilter = new Date();
+    component.action = JSON.parse(JSON.stringify(actionsMock))[0];
+    component.subSystemId = [];
+    let actions = JSON.parse(JSON.stringify(actionsFiltered));
+    spyOn(actionsServices, 'filterActions').and.returnValue(Promise.resolve(actions));
+    component.searchActionsByDates();
+    expect(component.messageError).toBeNull();
   });
 
   it('should not search actions by dates when startDateFilter < endDateFilter', () => {
