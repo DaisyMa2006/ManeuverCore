@@ -1721,9 +1721,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         affe.causeRealEndDateChangeId = event.data.causeRealEndDateChangeId;
         affe.additionalInformation = affectation.affectationType.description;
         ;
-        if(affectation.aditionalInfo.slice(-1) == "," || affectation.aditionalInfo.charAt(0) == ","){
+        if(affectation.aditionalInfo.slice(-1) === "," || affectation.aditionalInfo.charAt(0) === ","){
           affe.additionalDetail = affectation.aditionalInfo.replace(",", "");
-        }else if(affectation.aditionalInfo.charAt(0) == "-"){
+        }else if(affectation.aditionalInfo.charAt(0) === "-"){
           affe.additionalDetail = affectation.aditionalInfo.replace("-,", "");
         }else{
           affe.additionalDetail = affectation.aditionalInfo;
