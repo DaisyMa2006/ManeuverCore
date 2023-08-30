@@ -71,11 +71,11 @@
                                 
                                 <e-column field='element' headerText='Elemento' width='330' [filter]='filter' textAlign="left">
                                 </e-column>
+                                <e-column field='detailedCause' headerText='Causa detallada' width='330' [filter]='filter' textAlign="left">
+                                </e-column>
                                 <e-column field='curtoftheTime' headerText='Fecha evento' width='150' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
                                 </e-column>
-                                <e-column field='hc_np' headerText='HC_NP' [filter]='filter' width='120'>
-                                </e-column>
-                                <e-column field='dateGoalSAEB' headerText='Fecha supera meta' width='150' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
+                                <e-column field='dateGoalSAEB' headerText='Fecha supera meta' width='200' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
                                 </e-column>
                             </e-columns>
                         </ejs-grid>
