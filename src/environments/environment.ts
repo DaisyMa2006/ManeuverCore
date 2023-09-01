@@ -673,7 +673,7 @@ export const environment = {
   defaultCauseConsingment: 'F7CCB7BF-A9BB-400E-A5D0-3E9661CAA8F3',
   defaultCauseAffectation: 'EA4F8B43-32FA-4268-8D95-C5B4EA5C3B6E',
   defaultCauseAffectationId: 'ea4f8b43-32fa-4268-8d95-c5b4ea5c3b6e',
-  defaultstatusCauseConsignment: '7e3c24fc-2356-4325-8a78-88c043723ad9',
+  defaultstatusCauseConsignment: 'f7ccb7bf-a9bb-400e-a5d0-3e9661caa8f3',
   statusConsignmentWithRealStartDate: 'EnEjecucion',
   statusConsignmentWithRealEndDate: 'Ejecutada',
   db: 'maneuverDb',
