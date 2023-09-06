@@ -783,21 +783,23 @@ export class WindowNewEvent implements OnInit {
       if (result.value) {
         this.loadingScreenService.startLoading();
         this.actionsTemporaryService.deleteActionTemporary([dataActions[0].id, dataActions[1].id]).subscribe(deleteResp => {
-          if (deleteResp) {
-            this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.');
-          } else {
-            this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');
-          }
-          setTimeout(() => {
-            this.loadingScreenService.stopLoading();
-          }, 600);
+          deleteResp ? this.sioAlert.userMessages('success', 'Las acciones fueron eliminadas con exito.') : this.sioAlert.userMessages('error', 'Las acciones no se eliminaron.');
+          this.setStatusEvent(this.event.id);
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 600);
         }, deteleteError => {
           this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(deteleteError));
-          setTimeout(() => {
-            this.loadingScreenService.stopLoading();
-          }, 600);
+          setTimeout(() => { this.loadingScreenService.stopLoading(); }, 600);
         });
       }
+    });
+  }
+
+  setStatusEvent(eventId){
+    this.eventManerversControllerService.setStatusEvent(Guid.parse(eventId)).subscribe(() =>{
+      // This is intentional
+    },
+    errorSetStatusEvent => {
+      this.sioAlert.userMessages('error', errorSetStatusEvent);
     });
   }
 
@@ -816,7 +818,6 @@ export class WindowNewEvent implements OnInit {
     this.loadingScreenService.startLoading();
     this.saveActionsDefault = true;
     this.changeErrorTime = false;
-    this.setStatusEvent();
     this.orderTemporaryChange().then(() => {
       let actionFind = this.actionsTemporary.find(actions => (actions[0].id == actionsData[0].id || actions[1].id == actionsData[0].id));
       if (actionFind[0].isNew) {
@@ -825,39 +826,6 @@ export class WindowNewEvent implements OnInit {
           this.editActionsService(actionFind, actionFind, multiple);
         }
     });
-  }
-
-  setStatusEvent() {
-    let stateEvent = this.asignationOfStateForEvent();
-    if (this.event.statusTypeId != stateEvent) {
-      this.event.statusTypeId = stateEvent;
-      this.updateEvent(this.event);
-    }
-  }
-
-  asignationOfStateForEvent(): string {
-    let resultValidation = environment.typesEventManeuvers[0].id;
-    let countActionsConfirmation = 0;
-    let countActionsInstruction = 0;
-    let countActionsOcurrence = 0;
-    this.actionsTemporary.forEach(actions => {
-      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.confirmationTime)).length == 2) {
-        countActionsConfirmation++;
-      }
-      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.instructionTime)).length != 0 && countActionsInstruction == 0) {
-        countActionsInstruction++;
-      }
-      if (actions.filter(action => !this.utilities.isNullOrUndefined(action.occurrenceTime)).length != 0 && countActionsOcurrence == 0) {
-        countActionsOcurrence++;
-      }
-    });
-    if (this.actionsTemporary.length == countActionsConfirmation) {
-      resultValidation = environment.typesEventManeuvers[2].id;
-    } else if (countActionsInstruction != 0 || countActionsOcurrence != 0) {
-      resultValidation = environment.typesEventManeuvers[1].id;
-    }
-
-    return resultValidation;
   }
 
   editionOfUser(arrayActions, user, edition: boolean) {
@@ -890,6 +858,7 @@ export class WindowNewEvent implements OnInit {
               this.loadingScreenService.stopLoading();
               this.sioAlert.userMessages('success', 'La acción fue guardada con exito.');
             }
+            this.setStatusEvent(this.event.id);
           }
         },
         error => {
@@ -931,6 +900,7 @@ export class WindowNewEvent implements OnInit {
                       this.saveActionsDefault = false;
                     }
                   }
+                  this.setStatusEvent(this.event.id);
                 }
               },
               error => {
@@ -1234,7 +1204,6 @@ export class WindowNewEvent implements OnInit {
           this.generateMessageSioNotification('error', '', 'La hora de instrucción de esta acción debe ser menor o igual a la hora del sistema.', true, true, false);
         } else {
           if (clickedInstruction && !data.isNew) {
-            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         }
@@ -1253,7 +1222,6 @@ export class WindowNewEvent implements OnInit {
       if (Date.parse(data.occurrenceTime) >= Date.parse(data.instructionTime)) {
         if (Date.parse(data.occurrenceTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           if (clickedOcurrence && !data.isNew) {
-            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         } else {
@@ -1277,7 +1245,6 @@ export class WindowNewEvent implements OnInit {
       if (Date.parse(data.confirmationTime) >= Date.parse(data.occurrenceTime) && Date.parse(data.confirmationTime) >= Date.parse(data.instructionTime)) {
         if (Date.parse(data.confirmationTime) <= Date.parse(this.utils.convertDate(new Date()))) {
           if (clickedConfirmation && !data.isNew) {
-            this.setStatusEvent();
             this.editActionsService([data], actionsArray, false);
           }
         } else {

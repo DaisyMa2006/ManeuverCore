@@ -1,6 +1,7 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {Http, Response} from '@angular/http';
+import { Guid } from 'guid-typescript';
 import {Observable} from 'rxjs';
 
 //Models
@@ -64,6 +65,10 @@ export class EventsService {
 
   getEventsByFilters(filters): Observable<any> {
     return this.httpClient.post('event/getEventsByFilters', filters);
+  }
+  
+  setStatusEvent(eventId: Guid): Observable<any> {
+    return this.httpClient.get(`flow/setStatusEvent/${eventId}`);
   }
 
   /**

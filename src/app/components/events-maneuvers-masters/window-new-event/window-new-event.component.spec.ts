@@ -19,7 +19,7 @@ import { TextBoxComponent } from '@syncfusion/ej2-angular-inputs';
 import { actionsMock } from '@utils/mocks/actionsMock';
 import { objectPermissionsMock } from '@utils/mocks/authMock';
 import { elementsIndexDbMock } from '@utils/mocks/elementsMock';
-import { actionsTemporaryValidated, actionsTemporaryValidatedForDefault, eventActionTemporaryMock, eventMock } from '@utils/mocks/eventsMock';
+import { actionsTemporaryValidated, actionsTemporaryValidatedForDefault, eventActionTemporaryMock, eventMock, eventsMock } from '@utils/mocks/eventsMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import { DbServiceMock } from '@utils/mocks/servicesMock/DbServiceMock';
 import { statusEventMock } from '@utils/mocks/statusMock';
@@ -114,6 +114,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('newActionsTemporaryModeListener', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [];
     let actionsMock = actionsTemporaryValidated.slice();
@@ -124,6 +126,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('newActionsTemporaryModeListener with data actionsTemporary []', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.user = {name: 'Sio_Pruebas01'};
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     let actionsMock = actionsTemporaryValidated.slice();
@@ -133,6 +137,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('updateActionsTemporaryModeListener', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.user = {name: 'Sio_Pruebas01'};
     component.massProcessingAllA = true;
     component.massProcessingAllC = true;
@@ -142,6 +148,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('updateActionsTemporaryModeListener for one action', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.user = {name: 'Sio_Pruebas01'};
     component.massProcessingAllA = false;
     component.massProcessingAllC = false;
@@ -151,6 +159,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('deleteActionsTemporaryModeListener', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.deleteActionsTemporaryModeListener([actionsTemporaryValidated.slice()[0].id]);
     expect(component.actionsTemporary.length).toEqual(0);
@@ -238,6 +248,7 @@ describe('WindowNewEvent', () => {
 
   it('clickedDelete', () => {
     spyOn(actionsTemporaryService, 'deleteActionTemporary').and.returnValue(of(true));
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
     component.clickedDelete(actionsTemporaryValidated.slice());
     expect(sioAlertService.alert).toHaveBeenCalled();
@@ -251,6 +262,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('validateForm', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.elementsForEvent = [];
     component.elementsFind = elementsIndexDbMock.slice(0,2);
     component.event.date = moment().format('DD/MM/YYYY HH:mm');
@@ -277,6 +290,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('validateForm with save of actionsTemporary', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.$newEventModal = jasmine.createSpyObj('$newEventModal', ['hide']);
     component.radioButtonOne = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
     component.radioButtonTwo = jasmine.createSpyObj(RadioButtonComponent, ['ngOnInit']);
@@ -383,6 +398,8 @@ describe('WindowNewEvent', () => {
     expect(component.listFilteredElements).toBeDefined();
   });
   it('instructionTimeChecked', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].instructionTime = moment().toDate();
     component.instructionTimeChecked(data, data[0], true);
@@ -390,6 +407,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('ocurrenceTimeChecked', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].occurrenceTime = moment().toDate();
     component.ocurrenceTimeChecked(data, data[0], true);
@@ -397,24 +416,32 @@ describe('WindowNewEvent', () => {
   })
 
   it('confirmationTimeChecked', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].confirmationTime = moment().toDate();
     component.confirmationTimeChecked(data, data[0], true);
     expect(data[0].confirmationTimeChecked).toBeTrue();
   })
   it('unavailableTimeChecked', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].unavailable = moment().toDate();
     component.unavailableTimeChecked(data, true);
     expect(data[0].confirmationTimeChecked).toBeTrue();
   })
   it('availableTimeChecked', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].available = moment().toDate();
     component.availableTimeChecked(data, true);
     expect(data[0].available).toBeDefined();
   })
   it('operativeTimeChecked', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     data[0].operative = moment().toDate();
     component.operativeTimeChecked(data, true);
@@ -540,6 +567,8 @@ describe('WindowNewEvent', () => {
   });
 
   it('clickedSave success', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true));
     spyOn(component, 'orderTemporaryChange').and.returnValue(Promise.resolve(true));
     let data = actionsTemporaryValidated.slice();
@@ -553,6 +582,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('saveActionsService success', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     spyOn(actionsTemporaryService, 'createActionTemporary').and.returnValue(of(true));
     let data = actionsTemporaryValidated.slice();
     component.actionsTemporary = [data];
@@ -568,7 +599,16 @@ describe('WindowNewEvent', () => {
     expect(actionsTemporaryService.createActionTemporary).toHaveBeenCalled();
   })
 
+  
+  it('setStatusEvent error', () => {
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(throwError({ status: 400 }));
+    component.setStatusEvent('f08b47e4-8d5a-4f9d-83e0-08d8962c15bb');
+    expect(eventsService.setStatusEvent).toHaveBeenCalled();
+  })
+
   it('editActionsService in case update actions', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     spyOn(actionsTemporaryService, 'editActionTemporary').and.returnValue(of(true));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
     spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
@@ -598,6 +638,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('insertActionsFromEvent with serivces deleteActionTemporary', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.actionsTemporary = [actionsTemporaryValidatedForDefault.slice()];
     component.actionsTemporary[0][0].isNew = false;
     component.actionsTemporary[0][1].isNew = false;
@@ -624,6 +666,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('replicateTimes instructionTime', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.actionsTemporary[0][0].instructionTime = null;
     component.actionsTemporary[0][1].instructionTime = null;
@@ -635,6 +679,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('replicateTimes occurrenceTime', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.actionsTemporary[0][0].instructionTime = null;
     component.actionsTemporary[0][1].instructionTime = null;
@@ -648,6 +694,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('replicateTimes confirmationTime', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.actionsTemporary[0][0].instructionTime = null;
     component.actionsTemporary[0][1].instructionTime = null;
@@ -663,6 +711,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('clickedEdit', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
     spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
     component.user = {name: 'SIO_PRUEBAS'};
@@ -853,6 +903,8 @@ describe('WindowNewEvent', () => {
   })
 
   it('saveEvent => updateEvent', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
     component.getElementsByActionsForEvent = () => {};
     component.viewElementForEvent = () => {};
     component.event = eventActionTemporaryMock.slice()[0];

@@ -1074,4 +1074,10 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.onChangeTrafficLight(dataActionsTemporary)
     expect(dataActionsTemporary[0].operativeTimeChecked).toBeFalse();
   })
+    
+  it('setStatusEvent error', () => {
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(throwError({ status: 400 }));
+    component.setStatusEvent('f08b47e4-8d5a-4f9d-83e0-08d8962c15bb');
+    expect(eventsService.setStatusEvent).toHaveBeenCalled();
+  })
 })
