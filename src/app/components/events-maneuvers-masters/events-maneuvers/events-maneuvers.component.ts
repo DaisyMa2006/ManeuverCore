@@ -1091,6 +1091,7 @@ export class EventsManeuversComponent implements OnInit {
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
         this.maneuverModeInput.closeModal();
+        this.setStatusEvent(flow.flow.eventId);
         this.ngZone.run(() => {
           window.open('/maniobras/event/' + flow.id);
         });
@@ -1098,6 +1099,15 @@ export class EventsManeuversComponent implements OnInit {
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+  }
+
+  setStatusEvent(eventId){
+    this.eventManerversControllerService.setStatusEvent(Guid.parse(eventId)).subscribe(() =>{
+      // This is intentional
+    },
+    errorSetStatusEvent => {
+      this.sioAlert.userMessages('error', errorSetStatusEvent);
+    });
   }
 
   //Guarda los filtros seleccionados por el usuario    

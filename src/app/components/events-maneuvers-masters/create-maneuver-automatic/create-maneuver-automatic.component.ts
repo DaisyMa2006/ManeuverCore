@@ -21,6 +21,7 @@ import Utilities from 'src/app/utils/utilities';
 import CreateUtils from '../../../utils/template/create';
 import { ModalNotificationValidatedComponent } from '../modal-notification-validated/modal-notification-validated.component';
 import MatrixUtils from '@utils/template/matrix';
+import { EventsService } from '@services/sio/events.service';
 
 @Component({
   selector: 'create-maneuver-automatic',
@@ -76,6 +77,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     private flowService: FlowService,
     private ngZone: NgZone,
     private sioAlertService: SioAlertService,
+    private eventManerversControllerService: EventsService,
     private loadingScreenService: LoadingScreenService,
     private elementControllerService: ElementControllerService,
     private actionService: ActionService,
@@ -553,7 +555,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.flowService.saveFlow(flow, this.validated.USUARIO_CND)
       .then((flowSave) => {
         this.loadingScreenService.stopLoading();
-        this.userMessages("La maniobra fue creada exitosamente.", "success", "", "text", '/maniobras/event/' + flowSave.id)
+        this.userMessages("La maniobra fue creada exitosamente.", "success", "", "text", '/maniobras/event/' + flowSave.id);
+        this.setStatusEvent(flow.flow.eventId);
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
@@ -565,11 +568,21 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     this.flowService.update(flow, this.validated.USUARIO_CND, undefined)
     .then((response) => {
       this.loadingScreenService.stopLoading();
-        this.userMessages("La maniobra fue editada exitosamente.", "success", "", "text", '/maniobras/event/' + response.flow.id)
+        this.userMessages("La maniobra fue editada exitosamente.", "success", "", "text", '/maniobras/event/' + response.flow.id);
+        this.setStatusEvent(flow.flow.eventId);
     })
     .catch((error) => {
       this.loadingScreenService.stopLoading();
       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
+  }
+
+  setStatusEvent(eventId){
+    this.eventManerversControllerService.setStatusEvent(Guid.parse(eventId)).subscribe(() =>{
+      // This is intentional
+    },
+    errorSetStatusEvent => {
+      this.sioAlert.userMessages('error', errorSetStatusEvent);
     });
   }
 
