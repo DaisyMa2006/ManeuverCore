@@ -7,6 +7,7 @@ import { AuthenticationService } from '@auth/authentication.service';
 import { environment } from '@environments/environment';
 import { LocalStorageService } from '@services/local-storage.service';
 import { ActionService } from '@services/sio/action.service';
+import { EventsService } from '@services/sio/events.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { FlowService } from '@services/sio/flow.service';
 import { TypeValuesService } from '@services/sio/type-values.service';
@@ -16,7 +17,7 @@ import { actionsDB, flowAutomaticMock, flowToValidate } from '@utils/mocks/flowA
 import { FlowsMocks } from '@utils/mocks/flowMock';
 import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacoraMockService';
 import * as moment from 'moment';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
@@ -31,7 +32,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   let sioAlertService: SioAlertService;
   let actionService: ActionService;
   let typeValuesService: TypeValuesService;
-
+  let eventsService: EventsService;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ CreateManeuverAutomaticComponent ],
@@ -42,6 +43,7 @@ describe('CreateManeuverAutomaticComponent', () => {
       ],
       providers: [
         FlowService,
+        EventsService,
         AuthenticationService,
         ElementControllerService,
         DbService,
@@ -61,6 +63,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(CreateManeuverAutomaticComponent);
     flowService = TestBed.get(FlowService);
+    eventsService = TestBed.get(EventsService);
     sioAlertService = TestBed.get(SioAlertService);
     actionService = TestBed.get(ActionService);
     typeValuesService = TestBed.get(TypeValuesService);
@@ -356,5 +359,11 @@ describe('CreateManeuverAutomaticComponent', () => {
     component.modalManeuverAutomatic = jasmine.createSpyObj('modalManeuverAutomatic', ['hide']);
     component.closeModal();
     expect(component.modalManeuverAutomatic.hide).toHaveBeenCalled();
+  });
+
+  it('setStatusEvent error', () => {
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(throwError({ status: 400 }));
+    component.setStatusEvent('f08b47e4-8d5a-4f9d-83e0-08d8962c15bb');
+    expect(eventsService.setStatusEvent).toHaveBeenCalled();
   });
 });
