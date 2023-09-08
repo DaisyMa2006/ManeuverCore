@@ -852,7 +852,7 @@ describe('ManeuversComponent', () => {
       }];
     component.actualStatusModal = jasmine.createSpyObj('actualStatusModal', ['show']);
     component.openActualStatus(data);
-    expect(component.statusCauseValue).toEqual('7e3c24fc-2356-4325-8a78-88c043723ad9')
+    expect(component.statusCauseValue).toEqual('f7ccb7bf-a9bb-400e-a5d0-3e9661caa8f3')
   })
 
   it('Should test openActualStatus', () => {
