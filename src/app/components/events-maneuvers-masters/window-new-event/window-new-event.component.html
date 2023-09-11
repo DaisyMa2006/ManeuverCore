@@ -141,8 +141,8 @@
       <div class="row">
         <div class="col-md-12">
           <div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
-            <div *ngFor="let actionDetail of actionsTemporary" cdkDrag>
-              <div class="card-at" (mousedown)="selectionAction(actionDetail)" [ngClass]="{'selectionPositionAction': actionDetail[0].selected}">
+            <div *ngFor="let actionDetail of actionsTemporary" cdkDrag [cdkDragDisabled]="!editActionsAll">
+              <div class="card-at" (mousedown)="selectionAction(actionDetail)" [ngClass]="{'selectionPositionAction': (actionDetail[0].selected && editActionsAll)}">
                 <div class="card-body-at">
               <div *ngFor="let detail of actionDetail; let i=index">
                     <div class="col-md-12 py-1">

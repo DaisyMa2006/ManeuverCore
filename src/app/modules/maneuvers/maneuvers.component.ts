@@ -190,6 +190,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   statusEndDateElement: string;
   formModalCauseStatus: FormGroup;
   realEndDateConsignment = true;
+  messageChangeDateError: string = "";
 
   filteringType: Object[] = [
     { Id: 'Menu', type: 'Menu' },
@@ -848,9 +849,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeDate(event) {
-    if (!this.utilities.isNullOrUndefined(this.model.UpdateDate) && this.model.UpdateDate != '') {
-      this.timeValid(event, new Date(this.model.UpdateDate));
-    }
+    this.model.UpdateDate = this.utils.convertDateFormatServer(event);
+    this.messageError = false;
   }
 
   timeValid(dateField, updateDate) {
@@ -1129,7 +1129,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         else
           updatedDataTemp.RealStartDate = mapObjectUpdateDefault.RealDate;
 
-        updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
+        updatedDataTemp.CauseRealStartDateChangeId = updatedData.CauseRealStartDateChangeId;
         if (!updatedData.removeRealStartDate || (updatedData.removeRealStartDate && this.utilities.isNullOrUndefined(aff.realEndDate))) {
           updatedDataAffectations.push(updatedDataTemp);
         }
@@ -1815,7 +1815,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       let colsLength: Array<any> = [];
       let colsWidth = {
         'Código': { width: 0 },
-        'Sub Área': { width: 0 },
+        'Sub Ýrea': { width: 0 },
         'Tipo': { width: 0 },
         'Elemento': { width: 0 },
         'Agente': { width: 0 },
@@ -1834,7 +1834,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       dataExportSort.forEach((maneuver: any, index: number) => {
         dataToExport.push({
           'Código': this.setColumnWidth(colsWidth, 'Código', maneuver.consecutive),
-          'Sub Área': this.setColumnWidth(colsWidth, 'Sub Área', maneuver.element.subareaName),
+          'Sub Ýrea': this.setColumnWidth(colsWidth, 'Sub Ýrea', maneuver.element.subareaName),
           'Tipo': this.setColumnWidth(colsWidth, 'Tipo', maneuver.element.typeId),
           'Elemento': this.setColumnWidth(colsWidth, 'Elemento', maneuver.element.name),
           'Agente': this.setColumnWidth(colsWidth, 'Agente', maneuver.element.companyShortName),

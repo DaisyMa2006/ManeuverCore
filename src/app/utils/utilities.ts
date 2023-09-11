@@ -88,6 +88,16 @@ export default class convertString {
         return actions;
     }
 
+    sortingByMaxDate(array, propertie) {
+        let utils = new Utils();
+        array.sort(function (a, b) {
+            a = utils.convertDateToNumberWithHour(utils.convertDate(a[propertie]));
+            b = utils.convertDateToNumberWithHour(utils.convertDate(b[propertie]));
+            return b - a;
+        });
+        return array;
+    }
+
     isNullOrUndefined(value) {
         return value === null || value === undefined
     }

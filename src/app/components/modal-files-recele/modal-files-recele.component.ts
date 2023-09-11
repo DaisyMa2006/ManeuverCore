@@ -48,6 +48,8 @@ export class ModalFilesReceleComponent implements OnInit {
   }
 
   showModal(date) {
+    this.$gridFiles.goToPage(1);
+    this.dataFilesRecele = [];
     this.getYearAndWeek(date);
     this.loadFilesReceleData();
     this.$receleModal.show();
@@ -70,7 +72,6 @@ export class ModalFilesReceleComponent implements OnInit {
   }
 
   configGridForDefault() {
-    this.sortOptions = { columns: [{ field: 'publicationDate', direction: 'Descending' }] };
     this.selectionOptions = {checkboxOnly: true, persistSelection: true};
     let pageItems = ['Todos', 5, 10, 12, 20, 50, 100]
     this.pageSettings = {pageSizes: pageItems, pageSize: 5 };
@@ -80,6 +81,7 @@ export class ModalFilesReceleComponent implements OnInit {
   loadFilesReceleData(){
     this.loadingScreenService.startLoading();
     this.receleService.getListReportsByDate(this.objectDate.year,this.objectDate.week).subscribe(resp =>{
+      this.dataFilesRecele = [...this.utilities.sortingByMaxDate(resp,'publicationDate')];
       this.dataFilesRecele = [...resp.map(file =>{
         file.publicationDate = moment(file.publicationDate).format('DD/MM/YYYY HH:mm');
         return file;
@@ -117,12 +119,17 @@ export class ModalFilesReceleComponent implements OnInit {
     }  
   }
 
+  actionComplete(e){
+    if(e.requestType == "refresh" && !this.utilities.isNullOrUndefined(e.rows)){
+      this.$gridFiles.selectRow(0);
+    }
+    if(e.requestType == "paging" && !this.utilities.isNullOrUndefined(e.rows)){
+      e.currentPage == 1 ? this.$gridFiles.selectRow(0) : this.$gridFiles.clearSelection();
+    }
+  }
+
   /* istanbul ignore next */
   headerCellInfo(args) { 
     args.node.getElementsByClassName("e-checkbox-wrapper")[0] && args.node.getElementsByClassName("e-checkbox-wrapper")[0].remove(); 
-  } 
-
-  dataBound () { 
-    this.$gridFiles.selectRow(0); 
   } 
 }

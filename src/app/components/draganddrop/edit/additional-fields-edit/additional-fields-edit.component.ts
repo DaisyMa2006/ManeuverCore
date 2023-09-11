@@ -679,7 +679,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
         if(!this.utilities.isNullOrUndefined(data.thermalUnit.xmPlant) && !data.thermalUnit.xmPlant.isMinor){
           let listConfig: any = [];
           data.configurationUnit.forEach(config => {
-            listConfig.push({description: config.configurationDetail, value: config.thermalConfigurationMRID});
+            listConfig.push({description: config.configurationNumber, value: config.configurationNumber});
           });
           if(optionThermal)
             this.listFields = this.additionalFieldsUtils.changeListThermalConfigValue(this.listFields,null,listConfig, configurationId, callLoad);

@@ -60,6 +60,7 @@ describe('ModalFilesReceleComponent', () => {
   });
 
   it('showModal with service', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['goToPage']);
     spyOn(receleService,'getListReportsByDate').and.returnValue(of(mockDataFilesRecele));
     component.$receleModal = jasmine.createSpyObj('DialogComponent', ['show','hide']);
     component.showModal(moment().date);
@@ -67,6 +68,7 @@ describe('ModalFilesReceleComponent', () => {
   });
 
   it('showModal with service error', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['goToPage']);
     spyOn(receleService,'getListReportsByDate').and.returnValue(throwError({ status: 400 }));
     component.$receleModal = jasmine.createSpyObj('DialogComponent', ['show','hide']);
     component.showModal(moment().date);
@@ -105,10 +107,24 @@ describe('ModalFilesReceleComponent', () => {
     expect(receleService.loadReportsById).toHaveBeenCalled();
   });
 
-  it('dataBound', () => {
+  it('actionComplete have been with refresh', () => {
     component.$gridFiles = jasmine.createSpyObj('GridComponent', ['selectRow']);
-    component.dataBound();
+    const event = {requestType: "refresh",rows: ['test','test2']};
+    component.actionComplete(event);
     expect(component.$gridFiles.selectRow).toHaveBeenCalled();
+  });
+
+  it('actionComplete have been selectRow with paging', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['selectRow','clearSelection']);
+    const event = {requestType: "paging",currentPage: 1 ,rows: ['test','test2']};
+    component.actionComplete(event);
+    expect(component.$gridFiles.selectRow).toHaveBeenCalled();
+  });
+  it('actionComplete have been clearSelection wiht paging', () => {
+    component.$gridFiles = jasmine.createSpyObj('GridComponent', ['selectRow','clearSelection']);
+    const event = {requestType: "paging",currentPage: 2 ,rows: ['test','test2']};
+    component.actionComplete(event);
+    expect(component.$gridFiles.clearSelection).toHaveBeenCalled();
   });
 
   it('closeModal', () => {

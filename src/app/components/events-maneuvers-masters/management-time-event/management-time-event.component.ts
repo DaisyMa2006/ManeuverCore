@@ -353,7 +353,6 @@ export class ManagementTimeEventComponent implements OnInit {
   focusOutDateTime(event, nameField) {
     const indexFind = this.userRoleAvailable.findIndex(u => u.role === nameField);
     if (indexFind > -1) {
-      console.log(moment(event.target.value, 'DD/MM/YYYY HH:mm').isValid())
       if (!moment(event.target.value, 'DD/MM/YYYY HH:mm').isValid()) {
         this.dateActivity[nameField] = '';
         // this.getAvailableDatesRoles(moment(this.userRoleAvailable[indexFind].timeDateAvailable).format('DD/MM/YYYY HH:mm'), nameField);
@@ -364,11 +363,15 @@ export class ManagementTimeEventComponent implements OnInit {
 
   getAvailableDatesRoles(dateUser, userRole) {
     this.loadingScreenService.startLoading();
-    this.managementTimeAvialabe.GetAvailableTime(dateUser).subscribe(resp => {
+
+    this.managementTimeAvialabe.GetAvailableTime(
+      moment(dateUser, 'DD/MM/YYYY HH:mm').format('YYYY/MM/DD HH:mm')).subscribe(resp => {
       dateUser = moment(resp).format('DD/MM/YYYY HH:mm');
       this.dateActivity[userRole] = dateUser;
       this.showErrorColumn[userRole] = false;
-      this.managementTimeAvialabe.GetTimeAvailableByRole(dateUser, userRole).subscribe(response => {
+      this.managementTimeAvialabe.GetTimeAvailableByRole(
+        moment(dateUser, 'DD/MM/YYYY HH:mm').format('YYYY/MM/DD HH:mm'), userRole
+      ).subscribe(response => {
         this.loadingScreenService.stopLoading();
         response.forEach(r => {
           const exists = this.userRoleAvailable.some(item => item.role === r.role);
