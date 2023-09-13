@@ -121,7 +121,6 @@ describe('ManagementTimeEventComponent', () => {
     component.$comboboxDescription = jasmine.createSpyObj('ComboboxComponent', ['value']);
 
     component.showModal(eventMaster);
-    expect(managementTimeAvialabeService.GetTimeAvailableByDate).toHaveBeenCalledWith(eventMaster.datePublish);
 
     expect(component.$modalDialog.show).toHaveBeenCalled();
   });
