@@ -298,33 +298,34 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   showButtonIsSeguimiento(data) {
-    
-    const tomorrow = moment().add(1, 'day');
+    const now = moment();
+
     const dates = [
+      moment(data.timeProgrammingConsultAgent),
+      moment(data.timeProgrammingModifications),
+      moment(data.timeProgrammingReportModification),
+      moment(data.timeProgrammingRequestAgent),
+      moment(data.timeProgrammingUncomfortableAgent)
+    ];
+
+    const dateReal = [
       moment(data.timeConsultAgent),
       moment(data.timeModifications),
       moment(data.timeReportModification),
       moment(data.timeRequestAgent),
       moment(data.timeUncomfortableAgent)
     ];
-    const now = moment();
-    let closestDate = dates[0];
-    let closestDiff = Math.abs(now.diff(dates[0]));
 
-    for (const date of dates) {
-      const days = date.startOf('day').diff(now.startOf('day'), 'days')
-      //const diff = Math.abs(now.diff(date));
-      /*if (diff < closestDiff) {
-        closestDiff = diff;
-        closestDate = date;
-      }*/
-      if(days >= 0 && days <= 1)
-      {
-        return date;
+    for (const [index, real] of dateReal.entries()) {
+      const realTime: any = real;
+      if (!realTime._isValid) {
+        const days = dates[index].startOf('day').diff(now.startOf('day'), 'days');
+        if (days >= 0 && days <= 1) {
+          return dates[index];
+        }
       }
     }
     return null;
-    //return moment(closestDate).isAfter(moment(), 'day') ? closestDate : null;
   }
 
   setColumnWidthForHeaders(column: any, columnsId: string, valueEventToValidate: any) {
