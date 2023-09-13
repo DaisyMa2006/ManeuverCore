@@ -182,7 +182,8 @@ export class ManagementTimeEventComponent implements OnInit {
     const params = {
       position: positionUpdate,
       DateValue: this.convertDate(this.dateActivity[positionUpdate]),
-      IdMasterEvent: this.eventMaster.id
+      IdMasterEvent: this.eventMaster.id,
+      dateProgramming: this.userRoleAvailable,
     };
     this.loadingScreenService.startLoading();
 
@@ -285,21 +286,52 @@ export class ManagementTimeEventComponent implements OnInit {
     }
   }
 
-  showModal(eventMaster) {    
+  showModal(eventMaster) {
     this.eventMaster = eventMaster;
-     
+
     if (eventMaster.descriptionType && eventMaster.statusTimeType) {
       this.updatefields = true;
     }
     this.descriptionText = eventMaster.descriptiontime;
-    this.loadingScreenService.startLoading();
-    this.managementTimeAvialabe.GetTimeAvailableByDate(eventMaster.datePublish).subscribe(resp => {
-      this.userRoleAvailable = resp;
-      resp.forEach(u => {
+    if (eventMaster.timeProgrammingConsultAgent === null) {
+      this.loadingScreenService.startLoading();
+
+      this.managementTimeAvialabe.GetTimeAvailableByDate(eventMaster.datePublish).subscribe(resp => {
+        this.userRoleAvailable = resp;
+        resp.forEach(u => {
+          this.showErrorColumn[u.role] = false;
+        });
+        this.loadingScreenService.stopLoading();
+      });
+    }else{
+      const userRoles: any = [
+        {
+          role: 'ConsultaAgente',
+          timeDateAvailable: eventMaster.timeProgrammingConsultAgent
+        },
+        {
+          role: 'SolicitudAgente',
+          timeDateAvailable: eventMaster.timeProgrammingRequestAgent
+        },
+        {
+          role: 'ModificacionEventos',
+          timeDateAvailable: eventMaster.timeProgrammingModifications
+        },
+        {
+          role: 'InconformidadAgente',
+          timeDateAvailable: eventMaster.timeProgrammingUncomfortableAgent
+        },
+        {
+          role: 'ReporteModificacion',
+          timeDateAvailable: eventMaster.timeProgrammingReportModification
+        },
+      ];
+      userRoles.forEach(u => {
         this.showErrorColumn[u.role] = false;
       });
-      this.loadingScreenService.stopLoading();
-    });
+      this.userRoleAvailable = userRoles;
+    }
+
     this.defaulDescriptionSelect = this.returnValueField(eventMaster.descriptionType, 'description');
     this.$comboboxDescription.value = this.defaulDescriptionSelect;
     this.selectDescription = this.defaulDescriptionSelect;
