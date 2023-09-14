@@ -12,7 +12,7 @@
                 <e-column field='id' headerText='Id' [visible]="false"></e-column>
                 <e-column field='startDate' headerText='Fecha inicio' [filter]='filter' width='140'>
                     <ng-template #template let-data>
-                        <div *ngIf="!data.modeEdition && !data.isEditingStartDate; else startDateEdit">
+                        <div *ngIf="!data.modeEdition && (!data.isEditingStartDate || editSome) ; else startDateEdit">
                             {{data.startDate | ddMMyyyy}}
                         </div>
                         <ng-template #startDateEdit>
@@ -29,7 +29,7 @@
                 </e-column>
                 <e-column field='endDate' headerText='Fecha fin' width='140'>
                     <ng-template id="endDateTemplate" #template let-data>
-                        <div *ngIf="!data.modeEdition && !data.isEditingEndDate; else endDateEdit">
+                        <div *ngIf="!data.modeEdition && (!data.isEditingEndDate || editSome); else endDateEdit">
                             {{data.endDate | ddMMyyyy}}
                         </div>
                         <ng-template #endDateEdit>

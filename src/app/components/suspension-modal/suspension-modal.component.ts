@@ -71,6 +71,7 @@ export class SuspensionModalComponent implements OnInit {
   deleteFiles: string[] = [];
   checkCloseModal: any;
   dateEditLast: any;
+  editSome: boolean = false;
   constructor(private suspensionsService: SuspensionsService,
               private elementsService: ElementsService,
               private typeValuesService: TypeValuesService,
@@ -190,14 +191,22 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   clickedSave(data){
+    let dataResult = data;
     if(!this.utilities.isNullOrUndefined(data.isNew)){
       data.isNew ? this.setDataBeforeCreate(data) : this.setDataBeforeUpdate(data);
       if(this.checkCloseModal)
         data.isNew = false;
     }else{
-      this.setDataBeforeUpdate(data);
+      dataResult = this.setDataBeforeUpdate(data);
     }
-    this.clickedCancel(data);
+    this.clickedClose(dataResult);
+  }
+
+  clickedClose(data){
+    data.modeEdition = false;
+    this.refreshDataGrid(data);
+    this.dateEditLast = null;
+    this.someEdit();
   }
 
   setDataBeforeCreate(data){
@@ -227,6 +236,7 @@ export class SuspensionModalComponent implements OnInit {
     }
     if(this.checkCloseModal)
       this.singleUpdateSuspensions = [...this.singleUpdateSuspensions,data];
+    return data;
   }
 
   createObjectForsaveSuspensions(createSuspensions,updateSuspensions,deleteSuspensions){
@@ -247,7 +257,12 @@ export class SuspensionModalComponent implements OnInit {
     this.observation = data.observation;
     const indexData = this.data.findIndex(s => s.id == data.id);
     this.data.forEach(item => { item.modeEdition = item.id == this.data[indexData].id });
+    this.someEdit();
     this.data = [...this.data];
+  }
+
+  someEdit(){
+    this.editSome = this.data.some(item => item.modeEdition);
   }
 
   clickedDelete(data){
@@ -267,14 +282,12 @@ export class SuspensionModalComponent implements OnInit {
       this.data.splice(indexData,1);
 
     this.clickedCancel(data);
+    this.someEdit();
   }
 
   clickedCancel(data){
     data = {...this.dateEditLast};
-    data.modeEdition = false;
-    this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
-    this.data = [...this.data];
-    this.dateEditLast = null;
+    this.clickedClose(data);
   }
 
   clickAddDocument(data){
@@ -312,8 +325,7 @@ export class SuspensionModalComponent implements OnInit {
     this.endDate = this.validateDates(this.startDate, event, 'end');
     this.$endDate.date = this.endDate;
     data.endDate = this.endDate;
-    this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
-    this.data = [...this.data];
+    this.refreshDataGrid(data);
   }
 
   startDateEditChecked(data: SuspensionsModel ,check){
@@ -325,9 +337,10 @@ export class SuspensionModalComponent implements OnInit {
     data.startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
     data.isEditingEndDate = true;
     data.isEditingStartDate = false;
-    data.modeEdition = true;
+    data.modeEdition = false;
     this.clickedSave(data);
     this.saveSuspension();
+    this.refreshDataGrid(data);
   }
   endDateEditChecked(data, check){
     this.checkCloseModal = check;
@@ -345,6 +358,13 @@ export class SuspensionModalComponent implements OnInit {
     this.observation = data.observation;
     this.clickedSave(data);
     this.saveSuspension();
+    this.refreshDataGrid(data);
+  }
+
+  refreshDataGrid(data){
+    const indexData = this.data.findIndex(s => s.id == data.id);
+    this.data[indexData] = {...data};
+    this.data = [...this.data];
   }
 
   validateDates(dateOld, dateNew, type){
@@ -376,8 +396,7 @@ export class SuspensionModalComponent implements OnInit {
     this.causeIdSelect = event.itemData.id;
     this.causeValueSelect = event.itemData.value;
     data.causeId = this.causeIdSelect;
-    this.data[this.data.findIndex(s => s.id == data.id)] = {...data};
-    this.data = [...this.data];
+    this.refreshDataGrid(data);
   }
 
   changeObservation(event){
@@ -443,6 +462,7 @@ export class SuspensionModalComponent implements OnInit {
   updateFlagSuspension(objectSaveSuspension){
     this.suspensionsService.updateFlagSuspension(this.createObjectForService(this.createObjectDataOldSuspension(this.data),this.createObjectDataOldSuspension(this.dataOld))).subscribe(() => {
       if(this.checkCloseModal){
+        this.data = [...this.data];
         objectSaveSuspension = null;
         this.singleCreateSuspensions = [];
         this.singleUpdateSuspensions = [];
