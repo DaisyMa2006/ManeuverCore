@@ -283,9 +283,9 @@ describe('SeguimientoCnoComponent', () => {
 
   it('should return null if closestDate is not before tomorrow', () => {
     const data = {
-      timeConsultAgent: '2023-06-17',
-      timeModifications: '2023-06-18',
-      timeReportModification: '2023-06-19'
+      timeProgrammingConsultAgent: '2023-06-17',
+      timeProgrammingModifications: '2023-06-18',
+      timeProgrammingReportModification: '2023-06-19'
     };
     const result = component.showButtonIsSeguimiento(data);
     expect(result).toBeTruthy();
