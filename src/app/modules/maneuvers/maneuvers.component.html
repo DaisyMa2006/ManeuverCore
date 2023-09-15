@@ -274,7 +274,7 @@
 
                                         <em *ngIf="data.flagAuthorization == 'Algunas' || data.flagAuthorization == 'Algunas Informadas'"
                                             class="sio-icon ico-preautorizacion sio-icon-auth color-purple sio-icon-opacity"
-                                            [ngClass]="data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion'"></em>
+                                            [ngClass]="data.consignmentImpact.preAuthorization ? '' : ' sio-icon ico-preautorizacion'"></em>
                                     </span>
                                     <ng-template #notLockedAuthorization>
                                         <span>
@@ -284,7 +284,7 @@
 
                                             <em *ngIf="data.flagAuthorization == 'Algunas' || data.flagAuthorization == 'Algunas Informadas'"
                                                 class="sio-icon ico-preautorizacion sio-icon-auth color-purple sio-icon-opacity"
-                                                [ngClass]="data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion'"></em>
+                                                [ngClass]="data.consignmentImpact.preAuthorization ? '' : ' sio-icon ico-preautorizacion'"></em>
                                         </span>
                                     </ng-template>
                                 </div>
