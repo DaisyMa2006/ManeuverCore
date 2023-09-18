@@ -239,6 +239,7 @@ export default class UtilsSecuences {
     dataGrid[index].consignmentImpact.operativeImpact = data.consignmentImpact.operativeImpact;
     dataGrid[index].consignmentImpact.hasOperativeImpact = data.consignmentImpact.hasOperativeImpact;
     dataGrid[index].consignmentImpact.recele = data.consignmentImpact.recele;
+    dataGrid[index].consignmentImpact.receleConsecutiveByDate = data.consignmentImpact.receleConsecutiveByDate;
     dataGrid[index].consignmentImpact.hasRECELE = data.consignmentImpact.hasRECELE;
     dataGrid[index].flowConsignmentGroup.id = data.flowConsignmentGroup.id;
     dataGrid[index].flowConsignmentGroup.consignmentId = data.flowConsignmentGroup.consignmentId;
