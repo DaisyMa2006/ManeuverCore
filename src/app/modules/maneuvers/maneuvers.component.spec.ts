@@ -1738,6 +1738,7 @@ describe('ManeuversComponent', () => {
   // });
 
   it('searchByDate', () => {
+    component.editReceleListener = function () { component.data = []; }
     component.editConsigmentModeListener = function () { component.data = []; }
     component.dateModeListener = function () { component.realTimeResult = "01/01/2020"; }
     component.multiselect = jasmine.createSpyObj('multiselect', ['addTwoWay']);
