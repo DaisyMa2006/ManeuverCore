@@ -104,7 +104,7 @@ export class ManagementTimeEventComponent implements OnInit {
     this.dateActivity['SolicitudAgente'] = this.oldDateRequestAgent;
     this.dateActivity['ModificacionEventos'] = this.oldModificated;
     this.dateActivity['InconformidadAgente'] = this.oldUnconfortableAgent;
-    this.dateActivity['ReporteModification'] = this.oldReportModificated;
+    this.dateActivity['ReporteModificacion'] = this.oldReportModificated;
     this.defaulDescriptionSelect = this.oldSelectDescription;
     this.defaultStateSelect = this.oldSelectState;
     this.descriptionText = this.oldTextDescription;
@@ -322,7 +322,7 @@ export class ManagementTimeEventComponent implements OnInit {
           timeDateAvailable: eventMaster.timeProgrammingUncomfortableAgent
         },
         {
-          role: 'ReporteModification',
+          role: 'ReporteModificacion',
           timeDateAvailable: eventMaster.timeProgrammingReportModification
         },
       ];
@@ -344,13 +344,13 @@ export class ManagementTimeEventComponent implements OnInit {
     this.dateActivity['SolicitudAgente'] = this.returnDateField(this.eventMaster.timeRequestAgent, 'SolicitudAgente');
     this.dateActivity['ModificacionEventos'] = this.returnDateField(this.eventMaster.timeModifications, 'ModificacionEventos');
     this.dateActivity['InconformidadAgente'] = this.returnDateField(this.eventMaster.timeUncomfortableAgent, 'InconformidadAgente');
-    this.dateActivity['ReporteModification'] = this.returnDateField(this.eventMaster.timeReportModification, 'ReporteModification');
+    this.dateActivity['ReporteModificacion'] = this.returnDateField(this.eventMaster.timeReportModification, 'ReporteModificacion');
 
     this.oldDateConsultAgent = this.dateActivity['ConsultaAgente'];
     this.oldDateRequestAgent = this.dateActivity['SolicitudAgente'];
     this.oldModificated = this.dateActivity['ModificacionEventos'];
     this.oldUnconfortableAgent = this.dateActivity['InconformidadAgente'];
-    this.oldReportModificated = this.dateActivity['ReporteModification'];
+    this.oldReportModificated = this.dateActivity['ReporteModificacion'];
     this.oldSelectDescription = this.defaulDescriptionSelect;
     this.oldTextDescription = this.descriptionText;
     this.oldSelectState = this.defaultStateSelect;
