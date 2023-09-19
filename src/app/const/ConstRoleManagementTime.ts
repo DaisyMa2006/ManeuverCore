@@ -3,5 +3,5 @@ export enum MANAGEMENTTIMEROLE {
   SolicitudAgente = 'Solicitud Agente',
   ModificacionEventos = 'Modificaciones',
   InconformidadAgente = 'Inconformidad Agente',
-  ReportModification = 'Reporte modificaciones'
+  ReporteModificacion = 'Reporte modificaciones'
 }
