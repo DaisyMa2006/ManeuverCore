@@ -354,7 +354,7 @@ describe('ManagementTimeEventComponent', () => {
     expect(component.dateActivity['SolicitudAgente']).toEqual('Initial Date Request Agent');
     expect(component.dateActivity['ModificacionEventos']).toEqual('Initial Modificated');
     expect(component.dateActivity['InconformidadAgente']).toEqual('Initial Uncomfortable Agent');
-    expect(component.dateActivity['ReporteModificacion']).toEqual('Initial Report Modificated');
+    expect(component.dateActivity['ReporteModification']).toEqual('Initial Report Modificated');
     expect(component.defaulDescriptionSelect).toEqual('Initial Select Description');
     expect(component.defaultStateSelect).toEqual('Initial Select State');
     expect(component.descriptionText).toEqual('Initial Text Description');
