@@ -93,11 +93,11 @@
                 </ng-container>
 
                 <ng-container *ngIf="!(dateMasterEvent && consecutiveMasterEvent)">
-                    <e-column type='checkbox' width='40'></e-column>
+                    <e-column type='checkbox' width='20'></e-column>
                 </ng-container>
                 
                 <e-column field='id' headerText='Id' [visible]="false" isPrimaryKey='true'></e-column>
-                <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='50'></e-column>
+                <e-column field='consecutive' headerText='Consecutivo' [filter]='filter' width='45'></e-column>
                 <e-column field='date' headerText='Fecha inicio / hora' width='70' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
                 </e-column>
                 <e-column field='masterEventAditionalInfo.endDate' headerText='Fecha fin / hora' width='60' [filter]='filter' textAlign="left" type='dateTime' [format]='formatoptions'>
@@ -106,11 +106,11 @@
                 </e-column>
                 <e-column field='cndClassification.value' headerText='Clasificación' [filter]='filter' width='100'>
                 </e-column>
-                <e-column field='masterEventAditionalInfo.companyShortName' headerText='Agente' [filter]='filter' width='40'>
+                <e-column field='masterEventAditionalInfo.companyShortName' headerText='Agente' [filter]='filter' width='45'>
                 </e-column>
-                <e-column field='description' headerText='Descripción' [filter]='filter' width='130' textAlign='left'>
+                <e-column field='description' headerText='Descripción' [filter]='filter' width='150' textAlign='left'>
                 </e-column>
-                <e-column field='ensValue' headerText='Valor ENS' [filter]='filter' width='70'>
+                <e-column field='ensValue' headerText='Valor ENS' [filter]='filter' width='45'>
                 </e-column>
             </e-columns>
         </ejs-grid>
