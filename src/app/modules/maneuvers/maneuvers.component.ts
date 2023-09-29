@@ -331,40 +331,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
+    this.loadTypes();
     this.customAttri = { 'class': 'customcss' };
     this.dateRealTime = this.datepipe.transform(this.date, 'yyyyMMdd');
     this.toolbar = ['ColumnChooser'];
     this.formModalCauseStatus = this.formBuider.group({
       observation: [''],
     });
-    this.maneuversService.gettypes(environment.type_values.stateNow)
-      .then((data) => {
-        this.stateNow = this.states = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    this.maneuversService.gettypes(environment.type_values.StatusCauses).
-      then((data) => {
-        this.statusCauses = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    this.maneuversService.gettypes(environment.type_values.DateCausesAffectation).
-      then((data) => {
-        this.dateCause = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-    this.maneuversService.gettypes(environment.type_values.levelImpact)
-      .then((data) => {
-        this.levelImpact = data;
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
 
     this.addButton.appendTo('#addButton');
     this.filterCheckbox = { type: 'CheckBox' };
@@ -398,6 +371,37 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.searchByConsecutive();
       }
     }
+  }
+
+  loadTypes() {
+    this.maneuversService.gettypes(environment.type_values.stateNow)
+      .then((stateNowData) => {
+        this.stateNow = this.states = stateNowData;
+        this.maneuversService.gettypes(environment.type_values.StatusCauses)
+        .then((statusCausesData) => {
+          this.statusCauses = statusCausesData;
+          this.maneuversService.gettypes(environment.type_values.DateCausesAffectation)
+          .then((dateCausesAffectation) => {
+            this.dateCause = dateCausesAffectation;
+            this.maneuversService.gettypes(environment.type_values.levelImpact)
+            .then((levelImpactData) => {
+              this.levelImpact = levelImpactData;
+            })
+            .catch((error) => {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+            });
+          })
+          .catch((error) => {
+            this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          });
+        })
+        .catch((error) => {
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+        });
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
   }
 
   action = '';
