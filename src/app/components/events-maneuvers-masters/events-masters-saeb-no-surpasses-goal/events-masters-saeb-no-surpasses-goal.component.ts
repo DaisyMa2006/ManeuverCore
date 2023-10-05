@@ -26,7 +26,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   public showCloseIconMastersEventSAEB = true;
   public positionMasterEVentSAEB: object = { X: 'center', Y: 'top' };
   public isModalMastersEventSAEB: boolean = true;
-  public titleModalMasterEVentSAEB = 'Validación meta no programa SAEB';
+  public titleModalMasterEVentSAEB = 'Validación meta no programada SAEB';
 
   @ViewChild('grid', {static: false}) public grid: GridComponent;
   
