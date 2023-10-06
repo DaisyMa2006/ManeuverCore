@@ -133,7 +133,7 @@ export class InitConsignmentImpactComponent implements OnInit {
     consginment.affectations.forEach(aff =>{
       const scheduledStartDateAff = moment(aff.scheduledStartDate).format("DD/MM/YYYY");
       const scheduledEndDateAff = moment(aff.scheduledEndDate).format("DD/MM/YYYY");
-      if((scheduledStartDateAff == this.date ||scheduledEndDateAff == this.date) && consignmentElement == aff.elementId){
+      if(scheduledStartDateAff == this.date || scheduledEndDateAff == this.date){
         const realStartDateAff = moment(aff.scheduledStartDate).format("MM/DD/YYYY HH:mm")
         const realEndDateAff = moment(aff.scheduledEndDate).format("MM/DD/YYYY HH:mm");
         let jsonObjectAffReturn = {
