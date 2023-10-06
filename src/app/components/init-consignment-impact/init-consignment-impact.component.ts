@@ -18,7 +18,6 @@ export class InitConsignmentImpactComponent implements OnInit {
   @Output() emitSuccessAutomatic = new EventEmitter();
   utilities = new Utilities();
   public date: string;
-  public dateFormat: Date;
   public dataConsignments: any;
   public dataConsignmentsFiltered: any;
   public dataAffetationsFiltered: any = [];
@@ -50,7 +49,6 @@ export class InitConsignmentImpactComponent implements OnInit {
   showNotification(task,data,date){
     this.manageTask = task;
     this.date = moment(date).format("DD/MM/YYYY");
-    this.dateFormat = moment(this.date, 'DD/MM/YYYY').toDate();
     this.dateService = moment(date).format("MM-DD-YYYY");
     this.dataConsignments = [...data];
     this.titleNotification = task ? 'iniciar consignaciones con impacto' : 'gestionar consignaciones sin impacto';
@@ -84,12 +82,10 @@ export class InitConsignmentImpactComponent implements OnInit {
           if(c.consignmentImpact.operativeImpact && this.utilities.isNullOrUndefined(c.realStartDate) && scheduledStartDate == this.date){
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
-        }else{          
-          const startDate = moment(scheduledStartDate, 'DD/MM/YYYY').toDate();
-          const endDate = moment(scheduledEndDate, 'DD/MM/YYYY').toDate();
-          if(!c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate)) && (startDate <= this.dateFormat && endDate >= this.dateFormat)){
+        }else{
+          if(!c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate)) && (scheduledStartDate == this.date || scheduledEndDate == this.date)){
             this.defineObjectAffectation(c);
-            return this.defineObjectConsignmetWithImpact(c,startDate,endDate);
+            return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
         }
       }
@@ -104,7 +100,7 @@ export class InitConsignmentImpactComponent implements OnInit {
    * @returns 
    */
   defineObjectConsignmetWithImpact(consginment,scheduledStartDate,scheduledEndDate){
-    const realStartDate = moment(consginment.scheduledStartDate).format("MM/DD/YYYY HH:mm");
+    const realStartDate = moment(consginment.scheduledStartDate).format("MM/DD/YYYY HH:mm")
     const realEndDate = moment(consginment.scheduledEndDate).format("MM/DD/YYYY HH:mm");
     if (consginment.actualStatusId !== environment.statusConsignmentWithRealEndDate) {
       let jsonObjectReturn = {
@@ -115,9 +111,9 @@ export class InitConsignmentImpactComponent implements OnInit {
         "StatusChangeDate":moment().format("MM/DD/YYYY HH:mm"),
         "StatusChangeObservation": ""
       }
-      if(this.utilities.isNullOrUndefined(consginment.realStartDate) && (scheduledStartDate <= this.dateFormat && scheduledEndDate >= this.dateFormat))
+      if(this.utilities.isNullOrUndefined(consginment.realStartDate) && scheduledStartDate == this.date)
         jsonObjectReturn["RealStartDate"] = realStartDate;
-      if(this.utilities.isNullOrUndefined(consginment.realEndDate) && !this.manageTask && (scheduledStartDate <= this.dateFormat && scheduledEndDate >= this.dateFormat))
+      if(this.utilities.isNullOrUndefined(consginment.realEndDate) && !this.manageTask && scheduledEndDate == this.date)
         jsonObjectReturn["RealEndDate"] = realEndDate;
       if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
         jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealStartDate;
