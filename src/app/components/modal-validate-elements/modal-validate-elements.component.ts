@@ -43,7 +43,7 @@ export class ModalValidateElementComponent implements OnInit {
 
   showModal(elementsError,elementsAdded){
       this.setDataInGrid(elementsError);
-      this.messageError = 'Fueron creados exitosamente '+ elementsAdded.toString() +' de '+elementsError.length.toString()+' elementos.Los siguientes elementos presentan error en la información cargada.';
+      this.messageError = 'Fueron creados exitosamente '+ elementsAdded.toString() +' de '+elementsError.length.toString()+' elementos. Los siguientes elementos presentan error en la información cargada.';
       this.dataElementError = [...this.dataElementError];
       if(this.dataElementError.length == 0)
       {
@@ -60,57 +60,65 @@ export class ModalValidateElementComponent implements OnInit {
   setDataInGrid(elementsError) {
     this.dataElementError = [];
     elementsError.forEach(objectError => {
-      var dataError = new ErrorFileElementsModel();
       if(objectError.name != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.name;
         this.dataElementError.push(dataError);
       }
       if(objectError.system != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.system;
         this.dataElementError.push(dataError);
       }
       if(objectError.encapsulated != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.encapsulated;
         this.dataElementError.push(dataError);
       }
       if(objectError.typeId != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.typeId;
         this.dataElementError.push(dataError);
       }
       if(objectError.companySName != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.companySName;
         this.dataElementError.push(dataError);
       }
       if(objectError.subarea != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.subarea;
         this.dataElementError.push(dataError);
       }
       if(objectError.TensionSE != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.TensionSE;
         this.dataElementError.push(dataError);
       }
       if(objectError.substation != 'OK')
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.substation;
         this.dataElementError.push(dataError);
       }
       if(isNullOrUndefined(objectError.sioSubsystemElements))
       {
+        var dataError = new ErrorFileElementsModel();
         dataError.elementName = objectError.elementName;
         dataError.elementError = objectError.SubSystem;
         this.dataElementError.push(dataError);        
