@@ -250,6 +250,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
             this.agents.push({id: companyItem.companyId, value: companyItem.companyShortName});
           }
         });
+        this.operadorList.sort();
         let loginAgent = data.companies.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
         this.loginAgent = !this.utilities.isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
       })

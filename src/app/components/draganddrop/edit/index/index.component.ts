@@ -1404,7 +1404,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
 
   searchConsignmentsForSetEndDate(action : ActionsModel){
     const varElementId = 'elementId';
-    const consignments = this.consignmentListData.filter(x=> x[varElementId] === action.elementId);
+    const consignments = this.consignmentListData != undefined || this.consignmentListData != null ? this.consignmentListData.filter(x=> x[varElementId] === action.elementId) : [];
     const arrayConsignments : ConsignacionesModel [] = [];
     let arrayAffectations : AffectationModel [] = [];
     if(action.actionTypeId.toLowerCase() === '844a26f7-c079-4430-881b-927724a4552a'){
