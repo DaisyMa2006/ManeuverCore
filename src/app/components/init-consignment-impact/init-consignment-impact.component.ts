@@ -83,7 +83,7 @@ export class InitConsignmentImpactComponent implements OnInit {
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
         }else{
-          if(!c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate)) && (scheduledStartDate == this.date || scheduledEndDate == this.date)){
+          if(!c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate))){
             this.defineObjectAffectation(c);
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
@@ -129,7 +129,6 @@ export class InitConsignmentImpactComponent implements OnInit {
    * @param consginment 
    */
   defineObjectAffectation(consginment){
-    const consignmentElement = consginment.elementId;
     consginment.affectations.forEach(aff =>{
       const scheduledStartDateAff = moment(aff.scheduledStartDate).format("DD/MM/YYYY");
       const scheduledEndDateAff = moment(aff.scheduledEndDate).format("DD/MM/YYYY");
