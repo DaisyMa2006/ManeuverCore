@@ -72,7 +72,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   public toolbarOptions: (ToolbarItems | ItemModel)[];
   public formatoptions: Object;
   public height = {
-    gridHeight: 300
+    gridHeight: 450
   };
 
   /**Variables globales */
