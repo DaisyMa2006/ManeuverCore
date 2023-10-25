@@ -678,7 +678,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.dailyGenerationService.getThermalGeneratingUnitsByElement([this.action.elementId]).subscribe(data => {
         if(!this.utilities.isNullOrUndefined(data.thermalUnit.xmPlant) && !data.thermalUnit.xmPlant.isMinor){
           let listConfig: any = [];
-          data.configurationUnit.forEach(config => {
+          data.configurationUnit.thermalConfigurations.forEach(config => {
             listConfig.push({description: config.configurationNumber, value: config.configurationNumber});
           });
           if(optionThermal)
