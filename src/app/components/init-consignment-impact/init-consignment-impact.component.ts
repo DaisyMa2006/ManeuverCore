@@ -140,9 +140,9 @@ export class InitConsignmentImpactComponent implements OnInit {
           "consignmentId": aff.consignmentId,
           "CauseRealStartDateChangeId": "ea4f8b43-32fa-4268-8d95-c5b4ea5c3b6e"
         }
-        if(this.utilities.isNullOrUndefined(aff.realStartDate) && scheduledStartDateAff == this.date)
+        if(scheduledStartDateAff == this.date)
           jsonObjectAffReturn["RealStartDate"] = realStartDateAff;
-        if(this.utilities.isNullOrUndefined(aff.realEndDate) && scheduledEndDateAff == this.date)
+        if(scheduledEndDateAff == this.date)
           jsonObjectAffReturn["RealEndDate"] = realEndDateAff;
         //Confirma si la afectación debe guardar cambios para el día
         if(this.utilities.isNullOrUndefined(aff.realStartDate) || this.utilities.isNullOrUndefined(aff.realEndDate))
