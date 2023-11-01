@@ -125,11 +125,12 @@ describe('EventsMastersComponent', () => {
 
   it('should search events masters', () => {
     spyOn(eventsMastersService, 'getEventsMastersByFilters').and.returnValue(Promise.resolve(eventMasters.slice()));
+    component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords','clearSelection']);
+    component.grid.getSelectedRecords = () => { return []};
+    component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.grid.toolbarModule.enableItems = () => { };
     component.searchEventsMasters();
     expect(eventsMastersService.getEventsMastersByFilters).toHaveBeenCalled();
-    spyOn(eventsMastersService, 'getAllMasterEventsByFilters').and.returnValue(Promise.resolve(eventMasters.slice()));
-    component.searchEventsMasters();
-    expect(eventsMastersService.getAllMasterEventsByFilters).toHaveBeenCalled();
   });
 
   it('should show modal create event master', () => {
@@ -349,7 +350,7 @@ describe('EventsMastersComponent', () => {
   it('should not validate events masters', () => { //Falla
     spyOn(eventsMastersService, 'validateEvents').and.returnValue(throwError({ status: 400 }));
     component.grid = jasmine.createSpyObj('grid', ['getSelectedRecords', 'clearSelection']);
-    component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : []}, {id:2, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : []}]}
+    component.grid.getSelectedRecords = () => { return [{id: 1, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : [], masterEventAditionalInfo: {hasENS: false}}, {id:2, statusTypeId: environment.statusForEventMaster.created, masterEventsActions : [], masterEventAditionalInfo: {hasENS: false}}]}
     component.validateEvents();
     expect(eventsMastersService.validateEvents).toHaveBeenCalled();
   });

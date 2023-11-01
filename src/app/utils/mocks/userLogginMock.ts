@@ -1164,5 +1164,8 @@ export class UserMocks {
        "fechaConstitucion": null,
        "cimcnd": null
      }
-   ]
+   ],
+   "company":{
+    "sigla": "XM"
+   }
  }

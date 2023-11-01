@@ -821,7 +821,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
       }
     }
     this.setValueNumber(value,item.label);
-    this.setValueAvailability(value);
+    this.setValueAvailability(value);    
+    console.log(this.$numericTextBox);
     this.$numericTextBox.element.value = value.toString();
     this.action[this.convertString.lowerCaseFirstLetter(item.fieldName)] = value;
     if (environment.nuevaDisponibilidad.description.toLowerCase() == item.description.toLowerCase()) {
