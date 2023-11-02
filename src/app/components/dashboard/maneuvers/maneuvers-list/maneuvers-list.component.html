@@ -8,7 +8,7 @@
         </ejs-tooltip>
       </ng-template>
     </e-column>
-    <e-column field='receleIsPresent' headerText='RECELE' width="35">
+    <e-column field='receleIsPresent' headerText='RECELE' width="20">
       <ng-template #template let-data>
         <ejs-tooltip class="tooltipClass" *ngIf="data.receleIsPresent" content="Recomendación Eléctrica">
           <div class="circle" [ngClass]="data.receleError ? 'delayed' : 'nextToRun'">
@@ -19,7 +19,7 @@
         </ejs-tooltip>
       </ng-template>
     </e-column>
-    <e-column field='preAutorization' headerText='Preautorizada' width="50">
+    <e-column field='preAutorization' headerText='Preautorizada' width="30">
       <ng-template #template let-data>
         <ejs-tooltip class="tooltipClass" *ngIf="data.preAutorization" content="Pre-autorizada: Si">
           <div class="circle" [ngClass]="'preAutorization'">
@@ -56,7 +56,7 @@
         </a>
       </ng-template>
     </e-column>
-    <e-column field='description' headerText='Descripción' width="70" headerTooltip='description'>
+    <e-column field='description' headerText='Descripción' width="90" headerTooltip='description'>
       <ng-template #template let-data>
         {{data.description}}
       </ng-template>
