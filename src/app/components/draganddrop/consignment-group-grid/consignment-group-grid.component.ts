@@ -230,7 +230,13 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         affe.CauseRealStartDateChangeId = event.data.statusStartDateElement;
         affe.CauseRealEndDateChangeId = event.data.statusEndDateElement;
         affe.additionalInformation = affectation.affectationType.description;
-        affe.additionalDetail = affectation.aditionalInfo;
+        if (affectation.aditionalInfo.endsWith(',') || affectation.aditionalInfo.startsWith(',')) {
+          affe.additionalDetail = affectation.aditionalInfo.replace(/,/g, '');
+        } else if (affectation.aditionalInfo.startsWith('-')) {
+          affe.additionalDetail = affectation.aditionalInfo.replace('-,', '');
+        } else {
+          affe.additionalDetail = affectation.aditionalInfo;
+        }
         affe.type = affectation.element.typeId;
         if (!this.utilities.isNullOrUndefined(affectation.element.subareaName)) {
           affe.substation = affectation.element.subareaName;
