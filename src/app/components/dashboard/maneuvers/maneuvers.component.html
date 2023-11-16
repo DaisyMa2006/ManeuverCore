@@ -64,16 +64,22 @@
             <a target="_blank" *ngIf="(flow.eventId == null || flow.eventId == undefined) && 
               (flow.consignmentGroup != null && flow.consignmentGroup != undefined)" class="sio-a-primary"
               routerLink="/maniobras/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{flow.consignmentGroup.groupNumber}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
-              <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
+              <span id="linkManeuvers" class="link-primary-action">
+                <strong>{{flow.consignmentId != null ? flow.consignmentId : flow.consecutive}}</strong>
+              </span>
             </a>
             <a target="_blank" *ngIf="(flow.eventId == null || flow.eventId == undefined) && (flow.consignmentGroup == null || flow.consignmentGroup == undefined)"
               class="sio-a-primary"
               routerLink="/maniobras/maneuvers/dashboard/{{flow.consignmentId}}/{{flow.id}}/{{'0'}}/{{'A'}}/{{flow.startDate | date: 'MM-dd-yyyy'}}">
-              <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
+              <span id="linkManeuvers" class="link-primary-action">
+                <strong>{{flow.consignmentId != null ? flow.consignmentId : flow.consecutive}}</strong>
+              </span>
             </a>
             <a target="_blank" *ngIf="flow.eventId != null && flow.eventId != undefined" class="sio-a-primary"
               routerLink="/maniobras/event/dashboard/{{flow.id}}">
-              <span id="linkManeuvers" class="link-primary-action"><strong>{{flow.consignmentId}}</strong></span>
+              <span id="linkManeuvers" class="link-primary-action">
+                <strong>{{flow.consignmentId != null ? flow.consignmentId : flow.consecutive}}</strong>
+              </span>
             </a>
           </div>
         </div>
