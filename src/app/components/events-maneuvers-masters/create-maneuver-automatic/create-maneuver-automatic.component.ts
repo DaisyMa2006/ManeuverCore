@@ -107,7 +107,6 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   setActionsModal(actionsFather: Array<any>) {
-    debugger
     let actionsSort = []
     actionsFather.forEach(actionsChild => {
       let actionsFilter = actionsChild.filter(itemActionChild => !this.utilities.isNullOrUndefined(itemActionChild.actionTypeId));
@@ -255,7 +254,6 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   onChangeInstructionTime(event, actionId) {
-    debugger
     let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
     this.actionsEvent[indexAction].instructionTime = !this.utilities.isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
     if(this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
