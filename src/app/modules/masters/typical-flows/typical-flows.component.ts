@@ -388,6 +388,20 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   validateElementsInFile(elements, elementNames) {
     return new Promise(resolve => {
       let promises = [];
+      let validElements = new Array<ElementModel>();
+      let existingNames = '';
+      for (let index = 0; index < elementNames.length; index++) {
+        if (elementNames[index]) {
+          existingNames += existingNames == '' ? (index+1).toString() : (', ' + (index+1).toString())          
+        }
+      }
+      if (existingNames.length > 3) {
+        this.MessageErrorOrSuccessAlert("Ya están registrados los elementos ubicados en las filas " + existingNames + " del archivo.", "error", "", "text");
+      }
+      else if (existingNames.length > 1){
+        this.MessageErrorOrSuccessAlert("Ya está registrado el elemento ubicado en la fila " + existingNames + " del archivo.", "error", "", "text");
+      }
+
       for(let i = 0; i < elements.length; i++) {
         var removeIncompleteElements=((elements[i].name != null && elements[i].name != '')
         && (elements[i].system != null && elements[i].system != '')
@@ -409,11 +423,13 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
             this.modalValidateElement.showModal(this.errorInFile,0);
             elements = new Array<ElementModel>();
           }
-          else
-            elements.splice(i,i);
+        }
+        else
+        {
+          validElements.push(elements[i]);
         }
       }
-
+      elements = validElements
 
       Promise.all(promises).then(() => {
         if(elements.length != 0)
@@ -432,6 +448,13 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
             this.MessageErrorOrSuccessAlert("Algo salió mal al guardar los elementos.", "error", "", "text");
           });
           resolve(elements);
+        }
+        else
+        {
+          if(this.errorInFile.length > 0)
+          {
+            this.modalValidateElement.showModal(this.errorInFile, 0);
+          }
         }
       });
     });
@@ -472,7 +495,6 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
       if(!this.utilities.isNullOrUndefined(nameFilter)) 
       {
         nameExist=true;
-        this.MessageErrorOrSuccessAlert("El elemento registrado ya existe en la fila: " + (position+2).toString() + ".", "error", "", "text");
         errorInFile = posibleErrors[1];
       }
       var nameValue=name;
@@ -560,14 +582,16 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   {
     return new Promise((resolve) => {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateSubArea").errors;
-      let subAreaFilter = this.subAreaList.find(itemList => itemList.subareaId == subArea 
-        || "SubArea "+itemList.subareaName == subArea);
       let errorInFile = posibleErrors[0];
-      if(!this.utilities.isNullOrUndefined(subAreaFilter)) {
-        this.elementsToCreate[position].subAreaId = subAreaFilter.subareaId;
-        this.elementsToCreate[position].subareaName = "SubArea " + subAreaFilter.subareaName;
-      }else {
-        errorInFile = subArea == '' ? posibleErrors[2] : posibleErrors[1];
+      if (this.subAreaList.length > 0) {
+        let subAreaFilter = this.subAreaList.find(itemList => itemList.subareaId == subArea 
+          || "SubArea "+itemList.subareaName == subArea);
+        if(!this.utilities.isNullOrUndefined(subAreaFilter)) {
+          this.elementsToCreate[position].subAreaId = subAreaFilter.subareaId;
+          this.elementsToCreate[position].subareaName = "SubArea " + subAreaFilter.subareaName;
+        }else {
+          errorInFile = subArea == '' ? posibleErrors[2] : posibleErrors[1];
+        }          
       }
       resolve({position: position, parameter: "subarea", message: errorInFile, elementName: this.elementsToCreate[position].name});
     });   
@@ -593,14 +617,16 @@ export class TypicalFlowsComponent implements OnInit, AfterViewInit {
   {
     return new Promise((resolve) => {
       let posibleErrors = environment.errorsInElementFileByField.find(itemError => itemError.method == "validateSubstation").errors;
-      let substationFilter = this.substationsList.find(itemList => itemList.id == substation
-        || itemList.name == substation);
       let errorInFile = posibleErrors[0];
-      if(!this.utilities.isNullOrUndefined(substationFilter)) {
-        this.elementsToCreate[position].substationid = substationFilter.id;
-        this.elementsToCreate[position].substationName = substationFilter.name;
-      }else {
-        errorInFile = substation == '' ? posibleErrors[2] : posibleErrors[1];
+      if (this.substationsList.length > 0) {
+        let substationFilter = this.substationsList.find(itemList => itemList.id == substation
+          || itemList.name == substation);
+        if(!this.utilities.isNullOrUndefined(substationFilter)) {
+          this.elementsToCreate[position].substationid = substationFilter.id;
+          this.elementsToCreate[position].substationName = substationFilter.name;
+        }else {
+          errorInFile = substation == '' ? posibleErrors[2] : posibleErrors[1];
+        }          
       }
       resolve({position: position, parameter: "substation", message: errorInFile, elementName: this.elementsToCreate[position].name});
     });

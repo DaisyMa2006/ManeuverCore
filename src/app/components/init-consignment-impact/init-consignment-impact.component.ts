@@ -83,7 +83,7 @@ export class InitConsignmentImpactComponent implements OnInit {
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
         }else{
-          if(!c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate)) && (scheduledStartDate == this.date || scheduledEndDate == this.date)){
+          if(!c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate))){
             this.defineObjectAffectation(c);
             return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
           }
@@ -129,11 +129,10 @@ export class InitConsignmentImpactComponent implements OnInit {
    * @param consginment 
    */
   defineObjectAffectation(consginment){
-    const consignmentElement = consginment.elementId;
     consginment.affectations.forEach(aff =>{
       const scheduledStartDateAff = moment(aff.scheduledStartDate).format("DD/MM/YYYY");
       const scheduledEndDateAff = moment(aff.scheduledEndDate).format("DD/MM/YYYY");
-      if((scheduledStartDateAff == this.date ||scheduledEndDateAff == this.date) && consignmentElement == aff.elementId){
+      if(scheduledStartDateAff == this.date || scheduledEndDateAff == this.date){
         const realStartDateAff = moment(aff.scheduledStartDate).format("MM/DD/YYYY HH:mm")
         const realEndDateAff = moment(aff.scheduledEndDate).format("MM/DD/YYYY HH:mm");
         let jsonObjectAffReturn = {
@@ -141,10 +140,14 @@ export class InitConsignmentImpactComponent implements OnInit {
           "consignmentId": aff.consignmentId,
           "CauseRealStartDateChangeId": "ea4f8b43-32fa-4268-8d95-c5b4ea5c3b6e"
         }
-        if(this.utilities.isNullOrUndefined(aff.realStartDate) && scheduledStartDateAff == this.date)
+        if(scheduledStartDateAff == this.date)
           jsonObjectAffReturn["RealStartDate"] = realStartDateAff;
-        if(this.utilities.isNullOrUndefined(aff.realEndDate) && scheduledEndDateAff == this.date)
+        if(scheduledEndDateAff == this.date)
           jsonObjectAffReturn["RealEndDate"] = realEndDateAff;
+        if(!this.utilities.isNullOrUndefined(aff.realStartDate))
+          jsonObjectAffReturn["RealStartDate"] = aff.realStartDate;
+        if(!this.utilities.isNullOrUndefined(aff.realEndDate))
+          jsonObjectAffReturn["RealEndDate"] = aff.realEndDate;
         //Confirma si la afectación debe guardar cambios para el día
         if(this.utilities.isNullOrUndefined(aff.realStartDate) || this.utilities.isNullOrUndefined(aff.realEndDate))
           this.dataAffetationsFiltered.push(jsonObjectAffReturn);

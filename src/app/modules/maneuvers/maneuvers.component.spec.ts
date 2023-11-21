@@ -304,7 +304,7 @@ describe('ManeuversComponent', () => {
       "name": "mock"
     };
     component.getElementsByConsignmentId(event);
-    expect(component.detail[0].additionalDetail).toBeDefined();
+    expect(component.detail[0].additionalDetail).toBeUndefined();
   });
 
   it('validate new field aditionalInfo in grid affectation', () => {

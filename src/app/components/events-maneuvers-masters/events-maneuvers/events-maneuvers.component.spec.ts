@@ -976,6 +976,7 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('cloneEventWithActions', () => {
     component.selectedEvents = [...eventMock.slice()];
+    component.user = {name: 'SIO_PRUEBAS'};
     spyOn(eventsService, 'createEvent').and.returnValue(Promise.resolve());
     spyOn(component, 'clickedSave');
     component.cloneEventWithActions();
@@ -984,6 +985,7 @@ describe('Test in EventsManeuversComponent: ', () => {
 
   it('cloneEventWithActions Error', () => {
     component.selectedEvents = [...eventMock.slice()];
+    component.user = {name: 'SIO_PRUEBAS'};
     spyOn(eventsService, 'createEvent').and.returnValue(Promise.reject({ status: 400 }));
     spyOn(component, 'clickedSave');
     component.cloneEventWithActions();

@@ -70,6 +70,13 @@ export class AffectationsViewComponent implements OnInit {
           affectation.flagColor = affectation.type == 'Inicio' ? affectationItem.flagStartColor : affectationItem.flagEndColor;
           affectation.affectationName = affectationItem.affectationType.value;
           affectation.details = affectationItem.aditionalInfo;
+          if (affectationItem.aditionalInfo.endsWith(',') || affectationItem.aditionalInfo.startsWith(',')) {
+            affectation.details = affectationItem.aditionalInfo.replace(/,/g, '');
+          } else if (affectationItem.aditionalInfo.startsWith('-')) {
+            affectation.details = affectationItem.aditionalInfo.replace('-,', '');
+          } else {
+            affectation.details = affectationItem.aditionalInfo;
+          }
           affectation.elementId = affectationItem.elementId;
           affectation.elementTypeId = affectationItem.element.typeId;
           affectation.elementName = affectationItem.element.name;

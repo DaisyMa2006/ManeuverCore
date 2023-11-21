@@ -1720,14 +1720,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         affe.causeRealStartDateChangeId = event.data.causeRealStartDateChangeId;
         affe.causeRealEndDateChangeId = event.data.causeRealEndDateChangeId;
         affe.additionalInformation = affectation.affectationType.description;
-        ;
-        if(affectation.aditionalInfo.slice(-1) === "," || affectation.aditionalInfo.charAt(0) === ","){
-          affe.additionalDetail = affectation.aditionalInfo.replace(",", "");
-        }else if(affectation.aditionalInfo.charAt(0) === "-"){
-          affe.additionalDetail = affectation.aditionalInfo.replace("-,", "");
-        }else{
+        if (affectation.aditionalInfo.endsWith(',') || affectation.aditionalInfo.startsWith(',')) {
+          affe.additionalDetail = affectation.aditionalInfo.replace(/,/g, '');
+        } else if (affectation.aditionalInfo.startsWith('-')) {
+          affe.additionalDetail = affectation.aditionalInfo.replace('-,', '');
+        } else {
           affe.additionalDetail = affectation.aditionalInfo;
-        } 
+        }
         affe.ifparent = affectation.element.name === event.data.element.name;
         affe.type = affectation.element.typeId;
         affe.consignmentImpact = lockValidateImpact;

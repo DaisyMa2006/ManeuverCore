@@ -286,6 +286,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.loadingScreenService.stopLoading();
         this.eventsMaters = this.setEnsAndSortByDate(dataEventsMasters);
         setTimeout(() => {
+          console.log(this.grid);
           this.grid.clearSelection();
           this.validateButtonsGrid();
         }, 500);

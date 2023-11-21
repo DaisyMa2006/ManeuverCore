@@ -158,7 +158,7 @@
                                             <div id="enableTemplateAuth" (mouseover)="enablePreAuthorization(data.flows)">
                                                 <span *ngIf="validated.EDITAR_AUTORIZACION_GRID && enableRowPreAuthorization; else notLockedAuthorization"
                                                     class="pointer" (click)="preAuthorizationFlowsByConsigment(data, data.flagAuthorization)">
-                                                    <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
+                                                    <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.flagAuthorization != 'Ninguna' && data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
                                                         *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' || data.flagAuthorization == 'Ninguna'"
                                                         class="sio-icon ico-preautorizacion sio-icon-auth"></em>
                 
@@ -168,7 +168,7 @@
                                                 </span>
                                                 <ng-template id="templateNotLockedAuth" #notLockedAuthorization>
                                                     <span id="spanTemplateNotLockedAuth">
-                                                        <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
+                                                        <em [ngClass]="[(data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' ? 'color-purple' : 'color-gray'), (data.flagAuthorization != 'Ninguna' && data.consignmentImpact.preAuthorization ? 'sio-icon ico-autorizacion' : ' sio-icon ico-preautorizacion')]" 
                                                             *ngIf="data.flagAuthorization == 'Todas' || data.flagAuthorization == 'Todas Informadas' || data.flagAuthorization == 'Ninguna'"
                                                             class="sio-icon ico-preautorizacion sio-icon-auth"></em>
                 
