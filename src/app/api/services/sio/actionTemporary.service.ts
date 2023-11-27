@@ -15,6 +15,12 @@ export class ActionsTemporaryService {
   editActionTemporary(actions): Observable<any> {
     return this.httpClient.post('actionsTemporary/EditActionTemporary', actions);
   }
+  createActionTemporaryAll(actions): Observable<any> {
+    return this.httpClient.post('actionsTemporary/CreateActionTemporaryAll', actions);
+  }
+  editActionTemporaryAll(actions): Observable<any> {
+    return this.httpClient.post('actionsTemporary/EditActionTemporaryAll', actions);
+  }
   editUserInActionTemporary(actions): Observable<any> {
     return this.httpClient.post('actionsTemporary/EditUserInActionTemporary', actions);
   }
