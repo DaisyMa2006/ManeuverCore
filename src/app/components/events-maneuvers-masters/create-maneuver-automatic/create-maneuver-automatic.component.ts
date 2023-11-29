@@ -22,6 +22,7 @@ import CreateUtils from '../../../utils/template/create';
 import { ModalNotificationValidatedComponent } from '../modal-notification-validated/modal-notification-validated.component';
 import MatrixUtils from '@utils/template/matrix';
 import { EventsService } from '@services/sio/events.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 @Component({
   selector: 'create-maneuver-automatic',
@@ -80,7 +81,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     private eventManerversControllerService: EventsService,
     private loadingScreenService: LoadingScreenService,
     private elementControllerService: ElementControllerService,
-    private actionService: ActionService,
+              private typeValuesControllerService: TypeValuesControllerService,
+              private actionService: ActionService,
     private localStorageService: LocalStorageService,
     private typeValuesService: TypeValuesService) { 
       this.sioAlert = new sioAlertMessage(sioAlertService);
@@ -537,16 +539,15 @@ export class CreateManeuverAutomaticComponent implements OnInit {
 
   /* istanbul ignore next */
   getMatrixByCollectionIndexWithTargets() {
-    this.typeValuesService.getbytype(environment.collections_maneuvers).then((data) => {
-      this.localStorageService.setMatrixIds(map(data, "id"));
-      this.flowService.getMatrixById(data[0].typeId).then((dataMatrix) => {
-        let ids: Array<any> = this.localStorageService.getMatrixIds();
-        this.matrixUtil.separateMatricesinArray(dataMatrix, ids).then((matrixResponse) => {
-          const idsLocal: Array<any> = this.localStorageService.getMatrixIds();
-            idsLocal.forEach((id, index) => {
-              this.matrices = [...this.matrices, { id, matrix:  matrixResponse[index]}];
-            });
-        });
+    let data = this.typeValuesControllerService.typeValuesFilter(environment.collections_maneuvers);
+    this.localStorageService.setMatrixIds(map(data, "id"));
+    this.flowService.getMatrixById(data[0].typeId).then((dataMatrix) => {
+      let ids: Array<any> = this.localStorageService.getMatrixIds();
+      this.matrixUtil.separateMatricesinArray(dataMatrix, ids).then((matrixResponse) => {
+        const idsLocal: Array<any> = this.localStorageService.getMatrixIds();
+          idsLocal.forEach((id, index) => {
+            this.matrices = [...this.matrices, { id, matrix:  matrixResponse[index]}];
+          });
       });
     });
   }

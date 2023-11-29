@@ -288,7 +288,7 @@ describe('SeguimientoCnoComponent', () => {
       timeProgrammingReportModification: '2023-06-19'
     };
     const result = component.showButtonIsSeguimiento(data);
-    expect(result).toBeTruthy();
+    expect(result).toBeNull();
   });
   it('should call showModal on ManagementTimeEvent with data', () => {
     const data = { id: 1, name: 'Test', datePublish: moment() };

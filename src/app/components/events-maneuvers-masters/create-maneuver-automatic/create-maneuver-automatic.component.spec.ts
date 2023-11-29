@@ -19,6 +19,7 @@ import { BitacoraControllerServiceMock } from '@utils/mocks/servicesMock/bitacor
 import * as moment from 'moment';
 import { of, throwError } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { IndexedDbServiceEvent } from 'src/app/events/indexedDb.service.Event';
 
@@ -32,6 +33,7 @@ describe('CreateManeuverAutomaticComponent', () => {
   let sioAlertService: SioAlertService;
   let actionService: ActionService;
   let typeValuesService: TypeValuesService;
+  let typeValuesControllerService: TypeValuesControllerService;
   let eventsService: EventsService;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -47,6 +49,7 @@ describe('CreateManeuverAutomaticComponent', () => {
         AuthenticationService,
         ElementControllerService,
         DbService,
+        TypeValuesControllerService,
         IndexedDbServiceEvent,
         LocalStorageService,
         TypeValuesService,
@@ -66,6 +69,7 @@ describe('CreateManeuverAutomaticComponent', () => {
     eventsService = TestBed.get(EventsService);
     sioAlertService = TestBed.get(SioAlertService);
     actionService = TestBed.get(ActionService);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
     typeValuesService = TestBed.get(TypeValuesService);
     component = fixture.componentInstance;
     component.getMatrixByCollectionIndexWithTargets = () => {}

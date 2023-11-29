@@ -24,6 +24,9 @@ import { Observable, of, throwError } from 'rxjs';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { eventsList, marketList, masterEventsInFile, masterEventsInFileIncomplete, typeList } from '@utils/mocks/eventsMastersInFileMock';
+import { ElementControllerServiceMock } from '@utils/mocks/servicesMock/elementControllerServiceMock';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { elementsIndexDbMock } from '@utils/mocks/elementsMock';
 
 describe('EventsMastersComponent', () => {
   let component: EventsMastersComponent;
@@ -33,6 +36,7 @@ describe('EventsMastersComponent', () => {
   let eventsMastersService: EventsMastersService;
   let sioAlertService: SioAlertService;
   let typeValuesControllerService: TypeValuesControllerService;
+  let elementControllerService: ElementControllerService;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -51,6 +55,7 @@ describe('EventsMastersComponent', () => {
         TypeValuesControllerService,
         DbService,
         { provide: AuthenticationService, useClass: AuthenticationMock },
+        { provide: ElementControllerService, useClass: ElementControllerServiceMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
         {provide: ActivatedRoute, useValue: { 
           snapshot: {
@@ -83,6 +88,7 @@ describe('EventsMastersComponent', () => {
     eventsMastersService = TestBed.get(EventsMastersService);
     sioAlertService = TestBed.get(SioAlertService);
     typeValuesControllerService = TestBed.get(TypeValuesControllerService);
+    elementControllerService = TestBed.get(ElementControllerService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -99,10 +105,10 @@ describe('EventsMastersComponent', () => {
   });
 
   it('should get agents', () => {
-    spyOn(actionService, 'getFilterOptions').and.returnValue(Promise.resolve(filterOptions.slice()[0]));
+    spyOn(elementControllerService, 'index').and.returnValue(Promise.resolve(JSON.parse(JSON.stringify([elementsIndexDbMock]))));
     component.user = {companies: {nombre: 'XM S.A E.S.P'}};
     component.getAgents();
-    expect(actionService.getFilterOptions).toHaveBeenCalled();
+    expect(component.loginAgent).toBeDefined();
   });
 
   it('should get classification list', () => {
