@@ -112,6 +112,7 @@ export class WindowNewEvent implements OnInit {
   countActionsForStateFinalized: number;
   countActionsForCreate: number;
   actionsTemporaryOld: any[];
+  actionsEdit: any[] = [];
 
   constructor(
     private loadingScreenService: LoadingScreenService,
@@ -148,7 +149,6 @@ export class WindowNewEvent implements OnInit {
       actions[0].selected = actions[1].selected = false;
     });
     event[0].selected = event[1].selected = true;
-    console.log('action: ',event);
   }
 
   orderTemporaryChange(){
@@ -804,13 +804,92 @@ export class WindowNewEvent implements OnInit {
   }
 
   clickedSaveAll() {
+    this.loadingScreenService.startLoading();
+    this.actionsEdit = [];
     this.validateForm();
-    this.countAcitons = 0;
+    this.saveActionsServiceAll();
+  }
+
+  saveActionsServiceAll() {
     this.orderTemporaryChange().then(() => {
-      this.actionsTemporary.forEach(actions => {
-        this.clickedSave(actions, true);
-      });
+      if (this.validateFormBeforeSaveAll(this.actionsTemporary)) {
+        this.setCheckTimeClickedSaveAll(this.actionsTemporary);
+        let actionsCreate = this.actionsTemporary.filter(ac => ac[0].isNew);
+        let actionsUpdate = this.actionsTemporary.filter(ac => !ac[0].isNew);
+        actionsCreate = actionsCreate.map(ac => {
+          ac[0].isNew = false;
+          ac[1].isNew = false;
+        });
+        if(actionsCreate.length > 0){
+            /* istanbul ignore next */
+          this.actionsTemporaryService.createActionTemporaryAll(actionsCreate).subscribe(resp => {
+              if (resp) {
+                this.priorAuthorizationAll = false;
+                this.sioAlert.userMessages('success', 'Las acciones se guardaron con exito.');
+                this.loadingScreenService.stopLoading();
+                this.setStatusEvent(this.event.id);
+              }
+            },
+            error => {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              this.loadingScreenService.stopLoading();
+            });
+        }
+        if(actionsUpdate.length > 0){
+            actionsUpdate.forEach(actions => { this.editActionsServiceAll(actions, actions, actionsUpdate); });
+        }
+      } else {
+        this.loadingScreenService.stopLoading();
+      }
     });
+    this.countAcitons = 0;
+  }
+
+  editActionsServiceAll(actionsData, actionsArray, actionsUpdate) {
+    if (this.validateFormBeforeSave(actionsData)) {
+      this.actionsTemporaryService.getActionById(actionsData[0].id).subscribe(action => {
+        this.countAcitons++;
+          action.userEditing = isNullOrUndefined(action.userEditing) ? this.user.name : action.userEditing;
+          if (action.userEditing == this.user.name) {
+            if (actionsData.length == 2) 
+              actionsData[0].userEditing = actionsData[1].userEditing = this.user.name;
+            else 
+              actionsData[0].userEditing = this.user.name;
+
+            this.setCheckTimeClickedSave(actionsData);
+            this.actionsEdit = [...this.actionsEdit,actionsData];
+            if (this.countAcitons == actionsUpdate.length) {
+                /* istanbul ignore next */
+              this.actionsTemporaryService.editActionTemporaryAll(this.actionsEdit).subscribe(resp => {
+                if (resp) {
+                  this.priorAuthorizationAll = false;
+                  this.setStatusEvent(this.event.id);
+                  this.loadingScreenService.stopLoading();
+                  this.sioAlert.userMessages('success', 'Las acciones se editaron con exito.');
+                  this.setStatusEvent(this.event.id);
+                  if(this.actionsEdit.length != actionsUpdate.length){
+                    this.generateMessageSioNotification('info', '', 'No es posible guardar. La acción esta siendo editada por el usuario ' + action.userEditing, true, true, false);
+                  }
+                }
+              },
+              error => {
+                if (this.countAcitons == actionsUpdate.length)
+                  this.loadingScreenService.stopLoading();
+                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              });
+            }
+          } else {
+              actionsArray.forEach(actionItem => { actionItem.modeEdition = false; });
+              this.loadingScreenService.stopLoading();
+          }
+        },
+        getActionError => {
+          this.loadingScreenService.stopLoading();
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(getActionError));
+        });
+    } else {
+      this.loadingScreenService.stopLoading();
+    }
   }
 
   clickedSave(actionsData, multiple) {
@@ -937,6 +1016,21 @@ export class WindowNewEvent implements OnInit {
     return !this.changeErrorTime;
   }
 
+  validateFormBeforeSaveAll(actionsData) {
+    actionsData.forEach(actions => {
+      actions.forEach(action => {
+      if (action.withPriorAuthorization) {
+        action.instructionTime = action.occurrenceTime;
+      }
+      //Valida tiempos llenos para asignación de valores a nulos
+      this.validateTimeNotNulls(action);
+      //Validación de tiempos
+      this.validateTimesOfaction(action);
+      });
+    });
+    return !this.changeErrorTime;
+  }
+
   validateTimeNotNulls(action) {
     if (action.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && action.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a') {
       if (isNullOrUndefined(action.instructionTime) && isNullOrUndefined(action.occurrenceTime) && !isNullOrUndefined(action.confirmationTime)) {
@@ -994,6 +1088,18 @@ export class WindowNewEvent implements OnInit {
       action.availableTimeChecked = !isNullOrUndefined(action.available);
       action.unavailableTimeChecked = !isNullOrUndefined(action.unavailable);
       action.operativeTimeChecked = !isNullOrUndefined(action.operative);
+    });
+  }
+  setCheckTimeClickedSaveAll(actionsData) {
+    actionsData.forEach((actions) => {
+      actions.forEach((action) => {
+        action.instructionTimeChecked = !isNullOrUndefined(action.instructionTime);
+        action.occurrenceTimeChecked = !isNullOrUndefined(action.occurrenceTime);
+        action.confirmationTimeChecked = !isNullOrUndefined(action.confirmationTime);
+        action.availableTimeChecked = !isNullOrUndefined(action.available);
+        action.unavailableTimeChecked = !isNullOrUndefined(action.unavailable);
+        action.operativeTimeChecked = !isNullOrUndefined(action.operative);
+      });
     });
   }
 

@@ -118,7 +118,7 @@
 </div>
 
 <app-events-masters-validity></app-events-masters-validity>
-<create-event-master [agentList]="agents" [classifications]="classifications" [statusEvent]="statusEvent" [causeList]="causes"
+<create-event-master [agentList]="agents" [classifications]="classifications" [statusEvent]="statusEvent" [causeList]="causes" [marketList]="marketList"
     [validated] ="validated" [loginAgent]="loginAgent" (createOrEditEvent)="createOrEditEvent()"></create-event-master>
 <modal-bulk-upload-ens #modalBulkUploadEns (ensFile)="ensFileEvent($event)"></modal-bulk-upload-ens>
 <modal-validate-enses #modalValidateEns (showModalUpload)="showModalAfterValidate()"></modal-validate-enses>

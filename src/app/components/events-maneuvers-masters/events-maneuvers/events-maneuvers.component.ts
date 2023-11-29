@@ -329,11 +329,8 @@ export class EventsManeuversComponent implements OnInit {
 
   loadDetailedCauses() {
     environment.eventCategories.forEach(item => {
-      this.typeValuesService.getbytype(item.description)
-        .then(res => {
-          this.detailedCauses.push({description: item.description.slice(13), data: res});
-        })
-        .catch((error) => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+      let dataCache = this.typeValuesControllerService.typeValuesFilter(item.description);
+      this.detailedCauses.push({description: item.description.slice(13), data: dataCache});
     });
   }
 

@@ -19,7 +19,6 @@ export class EventsPanelComponent implements OnInit, AfterViewInit {
   statusEventManeuvers: Array<any> = [];
   utilities = new Utilities();
   @ViewChild('actionCause') public tabs: TabComponent;
-  @ViewChild(EventsMastersComponent) masterEvents: EventsMastersComponent;
   isMasterEvent = false;
   private sioAlert: any;
 
