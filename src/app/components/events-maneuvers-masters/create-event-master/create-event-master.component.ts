@@ -38,6 +38,7 @@ export class CreateEventMasterComponent implements OnInit {
   @Input() causeList;
   @Input() validated;
   @Input() loginAgent;
+  @Input() marketList;
   @Output() createOrEditEvent = new EventEmitter();
   
   /**Define propiedades en modal */
@@ -87,7 +88,6 @@ export class CreateEventMasterComponent implements OnInit {
   dataEditEvent: EventsMastersModel;
 
   /** ENS GRID */
-  marketList: Array<any> = [];
   typeList: Array<any> = [];
   periodList: Array<any> = [];
   public ensToolbar: (ToolbarItems | ItemModel)[];
@@ -117,7 +117,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.toolbar = [{ text: '', tooltipText: 'Añadir eventos', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewActions' }];
     this.formatoptions = { type: 'dateTime', format: 'dd/MM/y HH:mm' };
     this.ensToolbar = [{ text: '', tooltipText: 'Añadir ENS', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
-    this.getMarketList();
+    // this.getMarketList();
     this.getPeriodList();
     this.getTypeEnsList();
     this.getCneZoneList();

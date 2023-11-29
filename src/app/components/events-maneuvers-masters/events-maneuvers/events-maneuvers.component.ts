@@ -202,8 +202,8 @@ export class EventsManeuversComponent implements OnInit {
   saveActionsDefault: boolean = true;
 
   /**VieChilds para creación de secuencias de maniobra */
-  @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
-  @ViewChild('maneuverAutomatic') maneuverAutomatic: CreateManeuverAutomaticComponent;
+  // @ViewChild('maneuverModeInput') maneuverModeInput: ManeuverInputModeComponent;
+  // @ViewChild('maneuverAutomatic') maneuverAutomatic: CreateManeuverAutomaticComponent;
   searchEventByElements: any;
   listEventsClone: any;
   elementEventClone: any = null;
@@ -329,12 +329,10 @@ export class EventsManeuversComponent implements OnInit {
 
   loadDetailedCauses() {
     environment.eventCategories.forEach(item => {
-      this.typeValuesService.getbytype(item.description)
-        .then(res => {
-          this.detailedCauses.push({description: item.description.slice(13), data: res});
-        })
-        .catch((error) => this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error)));
+      let dataCache = this.typeValuesControllerService.typeValuesFilter(item.description);
+      this.detailedCauses.push({description: item.description.slice(13), data: dataCache});
     });
+    console.log('cache: ',this.detailedCauses);
   }
 
   /**
@@ -1090,7 +1088,7 @@ export class EventsManeuversComponent implements OnInit {
     this.flow.statusAuthorizationId = environment.type_values.statusAuthorizationNeither;
     this.flowService.saveFlow(this.flow, this.validated.USUARIO_CND)
       .then((flow) => {
-        this.maneuverModeInput.closeModal();
+        // this.maneuverModeInput.closeModal();
         this.setStatusEvent(flow.flow.eventId);
         this.ngZone.run(() => {
           window.open('/maniobras/event/' + flow.id);
@@ -1720,14 +1718,14 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   maneuverInputMode(dataEvent) {
-    this.maneuverModeInput.showModal(dataEvent);
+    // this.maneuverModeInput.showModal(dataEvent);
   }
 
   entryMode(entryMode) {
     if (entryMode.mode) {
-      this.maneuverModeInput.closeModal();
-      this.maneuverAutomatic.user = this.user;
-      this.maneuverAutomatic.showModal(entryMode.dataEvent);
+      // this.maneuverModeInput.closeModal();
+      // this.maneuverAutomatic.user = this.user;
+      // this.maneuverAutomatic.showModal(entryMode.dataEvent);
     } else {
       this.saveManeuver(entryMode.dataEvent);
     }
