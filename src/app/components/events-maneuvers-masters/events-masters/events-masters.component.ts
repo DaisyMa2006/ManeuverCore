@@ -424,7 +424,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         break;
       case 'btnSAEBEvent':
         this.eventMastersSAEBNoSurpasses.showModalMasterEventSAEB();
-        console.log('Funciona boton');
         break;
     }
   }

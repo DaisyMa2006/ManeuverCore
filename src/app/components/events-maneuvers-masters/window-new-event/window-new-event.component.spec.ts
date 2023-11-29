@@ -257,9 +257,23 @@ describe('WindowNewEvent', () => {
   it('clickedSaveAll', () => {
     component.actionsTemporary = [actionsTemporaryValidated.slice()];
     component.clickedSave = () => {};
+    spyOn(actionsTemporaryService, 'createActionTemporaryAll').and.returnValue(of(true));
     component.clickedSaveAll();
     expect(component.countAcitons).toBe(0);
   });
+
+  it('editActionsServiceAll in case update actions', () => {
+    component.event = eventsMock[0];
+    spyOn(eventsService, 'setStatusEvent').and.returnValue(of(true));
+    spyOn(actionsTemporaryService, 'editActionTemporaryAll').and.returnValue(of(true));
+    spyOn(sioAlertService, 'alert').and.returnValue(Promise.resolve({ value: true }));
+    spyOn(actionsTemporaryService, 'getActionById').and.returnValue(of({userEditing: 'SIO_PRUEBAS'}));
+    component.user = {name: 'SIO_PRUEBAS'};
+    let data = actionsTemporaryValidated.slice();
+    component.actionsTemporary = [data];
+    component.editActionsServiceAll(data,data, data);
+    expect(actionsTemporaryService.getActionById).toHaveBeenCalled();
+  })
 
   it('validateForm', () => {
     component.event = eventsMock[0];

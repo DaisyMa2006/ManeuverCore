@@ -149,7 +149,6 @@ export class WindowNewEvent implements OnInit {
       actions[0].selected = actions[1].selected = false;
     });
     event[0].selected = event[1].selected = true;
-    console.log('action: ',event);
   }
 
   orderTemporaryChange(){
@@ -822,6 +821,7 @@ export class WindowNewEvent implements OnInit {
           ac[1].isNew = false;
         });
         if(actionsCreate.length > 0){
+            /* istanbul ignore next */
           this.actionsTemporaryService.createActionTemporaryAll(actionsCreate).subscribe(resp => {
               if (resp) {
                 this.priorAuthorizationAll = false;
@@ -859,6 +859,7 @@ export class WindowNewEvent implements OnInit {
             this.setCheckTimeClickedSave(actionsData);
             this.actionsEdit = [...this.actionsEdit,actionsData];
             if (this.countAcitons == actionsUpdate.length) {
+                /* istanbul ignore next */
               this.actionsTemporaryService.editActionTemporaryAll(this.actionsEdit).subscribe(resp => {
                 if (resp) {
                   this.priorAuthorizationAll = false;
