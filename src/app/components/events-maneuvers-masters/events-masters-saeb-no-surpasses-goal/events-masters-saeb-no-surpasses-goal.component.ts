@@ -26,7 +26,7 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   public showCloseIconMastersEventSAEB = true;
   public positionMasterEVentSAEB: object = { X: 'center', Y: 'top' };
   public isModalMastersEventSAEB: boolean = true;
-  public titleModalMasterEVentSAEB = 'Validación meta no programa SAEB';
+  public titleModalMasterEVentSAEB = 'Validación meta no programada SAEB';
 
   @ViewChild('grid', {static: false}) public grid: GridComponent;
   
@@ -83,12 +83,10 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
       CutOffDateTimeEnd : moment(this.dateStartFilter).format('YYYY-MM-DD 23:59')
     }
     this.eventsMastersService.searchGoalSAEB(dataFilter).subscribe((data) => {
-      console.log("Data", data)
       this.elementsNoSurpassesGoal = data;
       
       setTimeout(() => {
         this.grid.selectRows(this.utilities.getArrayNumbers(this.elementsNoSurpassesGoal.length));
-        console.log("Prueba",this.grid.getSelectedRecords())
       }, 500);
       this.loadingScreenService.stopLoading();
     },
@@ -149,7 +147,6 @@ export class EventsMastersSAEBNoSurpassesGoalComponent implements OnInit {
   }
 
   changeStartDateFilter(event) {
-    console.log("Prueba2",event)
     this.dateStartFilter = moment(event).format('MM/DD/YYYY 23:59');
     this.dateFilter.setValue(new Date(this.dateStartFilter));
   }

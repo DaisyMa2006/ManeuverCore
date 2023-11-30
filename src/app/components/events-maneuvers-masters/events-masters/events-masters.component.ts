@@ -34,6 +34,7 @@ import {ModalValidateEnsesComponent} from '@components/modal-validate-enses/moda
 import {DateComponent} from '@components/date/date.component';
 import {ActivatedRoute} from '@angular/router';
 import {ManagementTimeEventComponent} from '@components/events-maneuvers-masters/management-time-event/management-time-event.component';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 
 @Component({
   selector: 'events-masters',
@@ -72,7 +73,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   public toolbarOptions: (ToolbarItems | ItemModel)[];
   public formatoptions: Object;
   public height = {
-    gridHeight: 300
+    gridHeight: 450
   };
 
   /**Variables globales */
@@ -100,10 +101,12 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
 
   dateMasterEvent: any;
   consecutiveMasterEvent: any;
+  elementsEvents: any;
 
   constructor(private actionService: ActionService,
               private typeValuesService: TypeValuesService,
               private sioAlertService: SioAlertService,
+              private elementControllerService: ElementControllerService,
               private auth: AuthenticationService,
               private eventsMastersService: EventsMastersService,
               private loadingScreenService: LoadingScreenService,
@@ -241,22 +244,30 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     this.modalBulkUploadEns.showModal();
   }
 
-  getAgents() {
-    this.actionService.getFilterOptions()
-      .then((data) => {
-        data.companies.forEach(companyItem => {
-          if (companyItem.companyShortName != '') {
-            this.operadorList.push(companyItem.companyShortName);
-            this.agents.push({id: companyItem.companyId, value: companyItem.companyShortName});
-          }
-        });
-        let loginAgent = data.companies.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
-        this.loginAgent = !this.utilities.isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
-      })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    /**
+   * Carga de todos lo elementos en indexDB
+   */
+     getAllElements() {
 
+    }
+
+  getAgents() {
+    this.elementControllerService.index()
+    .then((data) => {
+      const uniqueItems = data[0].filter((item, index, self) => index === self.findIndex((t) => t.companyId === item.companyId));
+      this.agents = uniqueItems.map(element => {
+        if (element.companyShortName != '') {
+          this.operadorList.push(element.companyShortName);
+          return {id: element.companyId, value: element.companyShortName};
+        }
+      })
+      this.operadorList.sort();
+      let loginAgent = uniqueItems.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
+      this.loginAgent = !this.utilities.isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
   }
 
   getClassificationList() {
@@ -413,7 +424,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         break;
       case 'btnSAEBEvent':
         this.eventMastersSAEBNoSurpasses.showModalMasterEventSAEB();
-        console.log('Funciona boton');
         break;
     }
   }

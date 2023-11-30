@@ -161,7 +161,6 @@ describe('Test in EventsManeuversComponent: ', () => {
     actionsTemporaryService = TestBed.get(ActionsTemporaryService);
     elementControllerService = TestBed.get(ElementControllerService);
     typeValuesControllerService = TestBed.get(TypeValuesControllerService);
-
     component = fixture.componentInstance;
     componentModal = fixtureModal.componentInstance;
   });
@@ -379,18 +378,18 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.getAllElements = () => { };
     component.loadEventCategories = () => { };
     component.loadClassificationEvent = () => { };
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve([{ id: "1" }]))
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.ngOnInit();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   })
 
   it('Should call service to initialize component (getTypes)', () => {
     component.getAllElements = () => { };
     component.loadEventCategories = () => { };
     component.loadClassificationEvent = () => { };
-    spyOn(maneuversService, 'gettypes').and.returnValue(Promise.resolve([{ id: "1" }]))
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.ngOnInit();
-    expect(maneuversService.gettypes).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   })
 
   it('Should set last event', () => {
@@ -399,6 +398,8 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.maneuverSecuence = () => { };
     let arrayData = [{ id: "1" }]
     spyOn(eventsService, 'getLastEvents').and.returnValue(Promise.resolve((arrayData)));
+    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve([{ id: "1" }]))
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve([{ id: "1" }]))
     component.ngOnInit();
     expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
@@ -412,6 +413,10 @@ describe('Test in EventsManeuversComponent: ', () => {
     component.utilsSecuences.listSecuences = () => {
       return dataAfterListSecuencesMock;
     }
+    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.resolve([{ id: "1" }]))
+    spyOn(typeValuesControllerService, 'typeValuesFilter').and.returnValue(Promise.resolve([{ id: "1" }]))
+    component.ngOnInit();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
     component.ngOnInit();
     expect(eventsService.getLastEvents).toHaveBeenCalled();
   })
