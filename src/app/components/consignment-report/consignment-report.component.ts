@@ -122,6 +122,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   getFiltersQueryPanel() {
     let filtersQuery = JSON.parse(localStorage.getItem('TempFilter'));
     let filterSend = JSON.parse(localStorage.getItem('dataFilters'));
+    this.loadingScreenService.startLoading();
     this.maneuversService.get(filtersQuery).then((data) => {
       data = this.utilsSecuences.listSecuences(data);
       this.dataUrl = data;
@@ -129,6 +130,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
       this.utilsSecuences.asignationStructFlag(this.dataUrl);
       this.utilsSecuences.calculateFlagPreAuthorization(this.dataUrl);
       this.setFiltersReport(filterSend);
+      this.loadingScreenService.stopLoading();
     }).catch((error) => {
       console.log('error', error);
     });
