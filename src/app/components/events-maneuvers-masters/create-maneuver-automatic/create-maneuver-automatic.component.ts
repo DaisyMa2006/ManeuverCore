@@ -519,11 +519,12 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   setValidationError(action, actionError, errorDb) {
+    actionError = actionError?.length > 0 ? actionError[0].action : actionError;
     this.actionsError.push({
       id: action.id,
       element: action.elementName,
       actionError: action.actionType.value,
-      beforeAction: actionError.actionType.value,
+      beforeAction: actionError.actionType?.value,
       scheduledStartDate: actionError.scheduledStartDate,
       occurrenceTime: actionError.occurrenceTime,
       errorDb: errorDb,
