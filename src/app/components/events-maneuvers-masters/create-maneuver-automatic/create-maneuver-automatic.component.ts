@@ -167,8 +167,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   setCauses(action){
-    if(action.actionTypeId == environment.type_values.actionsTemporary[0].id){
-      action.causeOperationalId = environment.eventCause;
+    if(action.actionTypeId == environment.type_values.actionsTemporary[0].id || action.actionTypeId == environment.type_values.actionsTemporary[8].id){
+      action.causeOperationalId = this.dataEvent.eventTypeId == '4d66f919-f674-40c8-acc7-3073330f8179' ? environment.cndInstruction : environment.eventCause ;
     }
     if(action.actionTypeId == environment.type_values.actionsTemporary[3].id){
       action.causeOperationalId = environment.eventCause;
@@ -383,7 +383,6 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       action.verificationNote = action.causeOperationalId == this.eventCause ? action.description : null;
       action.description = null;
     });
-
     this.actionsEvent = this.utilities.sortingByLessDate(this.actionsEvent, 'scheduledStartDate');
     this.actionsEvent = this.actionsEvent.map((itemAction, i) => { itemAction.order = itemAction.index = i; return itemAction });
     return this.actionsEvent;
@@ -557,7 +556,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
       .then((flowSave) => {
         this.loadingScreenService.stopLoading();
         this.userMessages("La maniobra fue creada exitosamente.", "success", "", "text", '/maniobras/event/' + flowSave.id);
-        this.setStatusEvent(flow.flow.eventId);
+        this.setStatusEvent(flow.eventId);
       })
       .catch((error) => {
         this.loadingScreenService.stopLoading();
@@ -570,7 +569,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     .then((response) => {
       this.loadingScreenService.stopLoading();
         this.userMessages("La maniobra fue editada exitosamente.", "success", "", "text", '/maniobras/event/' + response.flow.id);
-        this.setStatusEvent(flow.flow.eventId);
+        this.setStatusEvent(flow.eventId);
     })
     .catch((error) => {
       this.loadingScreenService.stopLoading();

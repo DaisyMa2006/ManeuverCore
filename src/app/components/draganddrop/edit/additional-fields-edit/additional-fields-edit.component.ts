@@ -44,6 +44,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
   @Input() allElements;
   @Input() allElementsInDb;
   @Input() allAdditionalFields;
+  @Input() dataEvent: any;
   @Output() additionalFieldsData = new EventEmitter();
   @Output() disableInstructionTimeByCause = new EventEmitter();
   @Output() changeAvailability = new EventEmitter();
@@ -586,7 +587,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
             break;
 
           case "event":
-            cause = environment.event;
+            if(this.action.actionTypeId != environment.type_values.actionsTemporary[0].id && this.action.actionTypeId != environment.type_values.actionsTemporary[8].id)
+              cause = environment.event;
             break;
 
           case "typicalsFlows":
@@ -1184,7 +1186,10 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   getReturnDefaultValue() {
     if (this.typePanel == "event") {
-      return (this.action.actionType.typeId == environment.ms || this.action.actionTypeId == environment.type_values.actionsTemporary[8].id) ? environment.cndInstruction : environment.type_values.default_Value_Panel.defaultValueEvent;
+      if(this.action.actionTypeId == environment.type_values.actionsTemporary[0].id || this.action.actionTypeId == environment.type_values.actionsTemporary[8].id){
+        return this.dataEvent.eventTypeId == '4d66f919-f674-40c8-acc7-3073330f8179' ? environment.cndInstruction : environment.eventCause;
+      }else
+        return (this.action.actionType.typeId == environment.ms) ? environment.cndInstruction : environment.type_values.default_Value_Panel.defaultValueEvent;
     }
     return this.typePanel == "maneuvers" ? environment.type_values.default_Value_Panel.defaultValueManeuver : environment.type_values.default_Value_Panel.defaultValueTypical;
   }
