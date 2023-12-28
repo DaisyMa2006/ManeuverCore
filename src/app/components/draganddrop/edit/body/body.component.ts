@@ -53,6 +53,7 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   @Input() isCreatedStatus: boolean;
   @Input() index: number;
   @Input() allAdditionalFields;
+  @Input() dataEvent: any;
   @Output() changeAction = new EventEmitter();
   @Output() changeElement = new EventEmitter();
   @Output() changeTransition = new EventEmitter();

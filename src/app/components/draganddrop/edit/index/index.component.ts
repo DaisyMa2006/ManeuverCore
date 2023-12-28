@@ -77,6 +77,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   @Input() elementsPartners: Array<any> = [];
   @Input() typePanel: string;
   @Input() validated: any;
+  @Input() dataEvent: any;
 
   private _actions: Array<any>;
   statusCompare: string;
