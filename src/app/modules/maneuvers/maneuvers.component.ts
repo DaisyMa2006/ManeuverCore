@@ -649,6 +649,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.filterByConsigments.ActualStatusIds = [];
     this.filterByConsigments.ScheduledStartDate = this.date;
     this.filterByConsigments.ActualStatusIds = null;
+    localStorage.removeItem('TempFilter');
+    localStorage.setItem('TempFilter', JSON.stringify(this.filterByConsigments));
     this.searchByConsignment();
     if (!this.utilities.isNullOrUndefined(this.grid)) { this.grid.clearFiltering(); }
   }
@@ -669,14 +671,15 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   async openconsignmentReportModal(data) {
+    localStorage.removeItem('dataFilters');   
     let objectTest = {
       panel: 'maneuvers', 
       consignmentId: data.consecutive,
       dateConsult: this.consigmentsFilter.ScheduledStartDate
-    }
-    localStorage.setItem('dataFilters', JSON.stringify(objectTest));
+    } 
+    localStorage.setItem('dataFilters', JSON.stringify(objectTest));    
     window.open("/maniobras/detalle-consignaciones");
-  }
+    }
 
   openCalendarStartRealDate(data: any) {
     this.loadingScreenService.startLoading();
