@@ -328,6 +328,7 @@ export class SuspensionModalComponent implements OnInit {
   }
 
   changeEndDate(event, data){
+    this.startDate = this.utilities.isNullOrUndefined(this.startDate) ? data.startDate : this.startDate;
     this.endDate = this.validateDates(this.startDate, event, 'end');
     this.$endDate.date = this.endDate;
     data.endDate = this.endDate;

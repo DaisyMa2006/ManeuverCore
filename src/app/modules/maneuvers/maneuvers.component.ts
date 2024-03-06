@@ -307,7 +307,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
     //Tiempo real para ingreso de archivo recele
     this.signalRService.broadCastListener('SetReceleImpact_' + this.dateRealTime, this.editReceleListener, this);
-    debugger
     //Tiempo real para proxima ejecución
     this.signalRService.broadCastListener('UpdatedConsigment', this.editConsigmentByFlowListener, this);
 

@@ -20,7 +20,7 @@
                                 <div>
                                     <datetime #startDate [date]="data.startDate" (valueChange)="changeStartDate($event)"></datetime>
                                 </div>
-                                <div id="startDateEdit" class="pt-2 ml-1" *ngIf="data.isEditingStartDate ||!data.modeEdition">
+                                <div id="startDateEdit" class="pt-2 ml-1" *ngIf="data.isEditingStartDate ||!data.modeEdition" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}">
                                     <em  class="sio-icon ico-enviado pointer" style="font-size: 14px;" (click)="startDateEditChecked(data, true)"></em>
                                 </div>
                             </div>
@@ -37,7 +37,7 @@
                                 <div>
                                     <datetime #endDate [date]="data.endDate" (valueChange)="changeEndDate($event, data)" (focus)="changeEndDate($event, data)"></datetime>
                                 </div>
-                                <div id="endDateEdit" class="pt-2 ml-1" *ngIf="!data.modeEdition">
+                                <div id="endDateEdit" class="pt-2 ml-1" *ngIf="!data.modeEdition" [ngClass]="{'disabled': (errorStartDate || errorEndDate)}">
                                     <em  class="sio-icon ico-enviado pointer pt-2 ml-1" style="font-size: 14px;" (click)="endDateEditChecked(data, true)"></em>
                                 </div>
                             </div>
@@ -106,8 +106,7 @@
 </ng-template>
 <ng-template #footerTemplate>
     <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar </button>
-    <button type="submit" [disabled]="!validated.EDITAR_MODAL_SUSPENSION" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
+    <button type="submit" [disabled]="!validated.EDITAR_MODAL_SUSPENSION || (errorStartDate || errorEndDate)" class="btn sio-btn-primary" (click)="saveSuspension()">Guardar </button>
 </ng-template>
 </ejs-dialog>
 <modal-bulk-upload-actions #modalBulkUploadActions (fileLoad)="receivedFileLoad($event)"></modal-bulk-upload-actions>
-
