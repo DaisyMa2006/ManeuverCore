@@ -36,7 +36,7 @@ export class SuspensionModalComponent implements OnInit {
   public sortOptions: Object;
   /**Modal TS*/
   @ViewChild('suspensionModal') public $suspensionModal: DialogComponent;
-  public widthModalCopyConsigment = '70%';
+  public widthModalCopyConsigment = '80%';
   public animationSettingsCopyConsigments = { effect: 'None' };
   public showCloseIconCopyConsigment = true;
   public position: object = { X: 'center', Y: 'top' };
@@ -116,7 +116,8 @@ export class SuspensionModalComponent implements OnInit {
     this.clearForm();
     this.clearAfterSave();
     let elementConsignment = this.allElements.find(e => e.id == dataGridSelect.element.id);
-    this.causeList = elementConsignment.esquemaCalidad != environment.systemSTR ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
+    const validateStr = elementConsignment.esquemaCalidad != environment.systemSTR;
+    this.causeList = validateStr ? [...this.causesSuspension.filter(e => e.id != environment.riesgoVidaHumana)] : [...this.causesSuspension];
     this.loadingScreenService.startLoading();
     this.suspensionsService.getSuspensionsByConsignment(dataGridSelect.id).subscribe(resp =>{
       if(resp.length > 0){
@@ -125,7 +126,7 @@ export class SuspensionModalComponent implements OnInit {
           this.data = [...resp];
           this.dataOld = [...resp];
           if(this.validated.CRUD_MODAL_SUSPENSIONES){
-            this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
+            this.data = [...this.data,this.definedModelSuspension(dataGridSelect, validateStr)];
           }
         }else{
           const suspensionIndex = resp.findIndex(s => isNullOrUndefined(s.endDate));
@@ -140,7 +141,7 @@ export class SuspensionModalComponent implements OnInit {
         }
       }else{
         if(this.validated.CRUD_MODAL_SUSPENSIONES){
-          this.data = [...this.data,this.definedModelSuspension(dataGridSelect)];
+          this.data = [...this.data,this.definedModelSuspension(dataGridSelect, validateStr)];
           this.dataOld = [];
         }
       }
@@ -157,13 +158,18 @@ export class SuspensionModalComponent implements OnInit {
     this.$suspensionModal.show();
   }
 
-  definedModelSuspension(dataGridSelect): SuspensionsModel{
+  definedModelSuspension(dataGridSelect, validateStr): SuspensionsModel{
     this.suspensionModel.id = Guid.create().toString();
     this.suspensionModel.consignmentId = dataGridSelect.id;
     this.startDate = this.suspensionModel.startDate = moment().format('YYYY-MM-DDTHH:mm');
     this.suspensionModel.endDate = null;
-    this.causeIdSelect = this.suspensionModel.causeId = environment.type_values.relativoAgente.id;
-    this.causeValueSelect = this.suspensionModel.causeValue = environment.type_values.relativoAgente.value;
+    if(!validateStr){
+      this.causeIdSelect = this.suspensionModel.causeId = environment.riesgoVidaHumana;
+      this.causeValueSelect = this.suspensionModel.causeValue = 'Riesgo de vida humana';
+    }else{
+      this.causeIdSelect = this.suspensionModel.causeId = environment.type_values.relativoAgente.id;
+      this.causeValueSelect = this.suspensionModel.causeValue = environment.type_values.relativoAgente.value;
+    }
     this.observation = this.suspensionModel.observation = 'Lluvias en la zona';
     this.suspensionModel.fileName = null;
     this.suspensionModel.isNew = true;
