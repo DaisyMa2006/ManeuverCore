@@ -307,6 +307,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
     //Tiempo real para ingreso de archivo recele
     this.signalRService.broadCastListener('SetReceleImpact_' + this.dateRealTime, this.editReceleListener, this);
+    debugger
     //Tiempo real para proxima ejecución
     this.signalRService.broadCastListener('UpdatedConsigment', this.editConsigmentByFlowListener, this);
 
@@ -1421,6 +1422,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
     this.date = event == null ? null : this.utils.convertDateWithoutHours(event);
     this.dateRealTime = this.datepipe.transform(this.date, 'yyyyMMdd');
+    this.signalRService.broadCastListener('SetReceleImpact_' + this.dateRealTime, this.editReceleListener, this);
     this.signalRService.broadCastListener('PanelExecutionDate_' + this.dateRealTime, this.dateModeListener, this);
     this.signalRService.broadCastListener('PanelExecutionEditGroupConsignment_' + this.dateRealTime, this.editConsigmentModeListener, this);
   }
@@ -2186,6 +2188,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.setConsigmentFilter();
       localStorage.setItem('TempFilter', JSON.stringify(this.consigmentsFilter));
       this.date = this.consigmentsFilter.ScheduledStartDate;
+      this.dateRealTime = this.datepipe.transform(this.date, 'yyyyMMdd');
     }
     else {
       this.setConsigmentFilter();
