@@ -232,11 +232,11 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.validated = this.auth.objectPermissions();
     this.getAllElements();
     this.loadEventCategories();
     this.loadDetailedCauses();
     this.loadClassificationEvent();
-    this.validated = this.auth.objectPermissions();
     this.validateButtonsActions = this.validated.HABILITAR_BOTONES_TABLA_EVENTOS_MANIOBRAS;
     this.enableButtonsTemporal = this.validated.HABILITAR_BOTONES_TEMPORALES_EVENTOS;
     this.editSettings = {

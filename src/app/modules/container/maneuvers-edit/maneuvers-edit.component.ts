@@ -164,6 +164,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   };
 
   public enableButtonsUser = false;
+  dataEvent: any;
 
   constructor(
     private actionsServiceEvent: ActionsServiceEvent,
@@ -612,6 +613,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     if (!this.utilities.isNullOrUndefined(this.flowId)) {
       this.loadingScreenService.startLoading();
       this.flowService.getFlowById(this.flowId).subscribe((data) => {
+          this.consultEventById(data.eventId);
           this.flowService.flowSubject.next(data);
           this.flow = data;
           this.flow.actions = data.actions.map((model: ActionsModel) => new ActionsModel().deserialize(model));
@@ -674,6 +676,11 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.redirectLink();
         });
     }
+  }
+  consultEventById(eventId: any) {
+    this.eventsServices.getEventById(eventId).then((data) => {
+      this.dataEvent = data;
+    });
   }
 
   //obtiene transiciones por tipo de acción
