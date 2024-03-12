@@ -307,7 +307,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.signalRService.broadCastListener('ConsignmentFlowUpdated', this.editedFromFlow, this);
     //Tiempo real para ingreso de archivo recele
     this.signalRService.broadCastListener('SetReceleImpact_' + this.dateRealTime, this.editReceleListener, this);
-    debugger
     //Tiempo real para proxima ejecución
     this.signalRService.broadCastListener('UpdatedConsigment', this.editConsigmentByFlowListener, this);
 
@@ -1096,7 +1095,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         ConsignmentId: !this.utilities.isNullOrUndefined(updatedData.Id) ? updatedData.Id : updatedData.consignmentId,
         ScheduledStartDate: !this.utilities.isNullOrUndefined(this.model.ScheduledStartDate) && this.utilities.isNullOrUndefined(this.affectations.ScheduledStartDate) ? this.model.ScheduledStartDate : this.affectations.ScheduledStartDate,
         ScheduledEndDate: !this.utilities.isNullOrUndefined(this.model.ScheduledEndDate) && this.utilities.isNullOrUndefined(this.affectations.ScheduledEndDate) ? this.model.ScheduledEndDate : this.affectations.ScheduledEndDate,
-        RealDate: !this.utilities.isNullOrUndefined(updatedData.RealStartDate) ? updatedData.RealStartDate : updatedData.RealEndDate,
+        RealDate: originUpdate == 'updateDateInit' ? updatedData.RealStartDate : updatedData.RealEndDate,
         CauseRealStartDateChangeId: this.utilities.isNullOrUndefined(updatedData.causeRealStartDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealStartDateChangeId,
         CauseRealEndDateChangeId: this.utilities.isNullOrUndefined(updatedData.CauseRealEndDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealEndDateChangeId
       };
@@ -1155,6 +1154,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if ((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate) {
           updatedDataTemp.id = aff.id;
           updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
+          updatedDataTemp.RealStartDate = updatedData.RealStartDate;
           if(updatedData.removeRealEndDate)
             updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
           else
