@@ -376,7 +376,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   loadTypes() {
     this.maneuversService.gettypes(environment.type_values.stateNow)
       .then((stateNowData) => {
-        this.stateNow = this.states = stateNowData;
+        const index = stateNowData.findIndex(e => e.id == '4302c4bd-34d5-4880-b8cd-36fb2c28efbe');
+        stateNowData[index].value = 'AnalisisCND';
+        this.stateNow = this.states = [...stateNowData];
         this.maneuversService.gettypes(environment.type_values.StatusCauses)
         .then((statusCausesData) => {
           this.statusCauses = statusCausesData;
