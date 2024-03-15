@@ -1623,11 +1623,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeLevelImpactEvent(data: any) {
-    this.dateResult = this.date;
-    this.loadingScreenService.startLoading();
-    this.openLockedImpact(data, this.data);
-    this.QuestionOne();
-    this.updateOperativeLevelImpact();
+    if(data.element.typeId != 'UnidadTermica'){
+      this.dateResult = this.date;
+      this.loadingScreenService.startLoading();
+      this.openLockedImpact(data, this.data);
+      this.QuestionOne();
+      this.updateOperativeLevelImpact();
+    }
+    else {
+      this.sioAlert.userMessages('info', 'El elemento es de tipo Unidad térmica y no puede tener impacto operativo');
+    }
   }
 
   openLockedImpact(data: any, dataGrid: any) {
