@@ -383,6 +383,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             this.typeValuesService.getbytype(item.domainType.name)
               .then((fields) => {
                 fields = fields.filter(itemFields => !itemFields.disabled);
+                fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, item.domainType.name)];
                 this.listThermanlState = [...fields];
                 this.setListsCausesDetail(item.domainType.name, fields);   
                            
@@ -653,6 +654,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.list.filter(item => item.domainTypeId != null).forEach(itemList => { 
         promises.push(
             this.typeValuesService.getbytype(itemList.domainType.name).then((fields) => {
+                fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, itemList.domainType.name)];
                 defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description,itemList.label);  
                 this.listThermanlState = [...fields];
                 this.setListsCausesDetail(itemList.domainType.name, fields);
@@ -785,6 +787,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   setListValuesRf(fields,itemList,action,defaultValueList){
     let defaultValueField = null;
+    fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, itemList.domainType.name)];
     fields = fields.filter(item => !item.disabled);
     fields = this.additionalFieldsUtils.setCausesByPanel(fields, itemList.domainType.name, this.causesActivedByPanel);
     fields = this.additionalFieldsUtils.setCausesByAction(fields, itemList.domainType.name, this.matrixActionCause, this.action)
