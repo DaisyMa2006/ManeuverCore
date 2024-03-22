@@ -211,9 +211,11 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('startDateEditChecked', () => {
+    component.errorEndDate = component.errorStartDate = false;
     component.$startDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
     component.data = dataSuspension.slice();
     component.startDate = null;
+    component.validateDates = () => {}
     component.saveSuspension = () => {}
     component.clickedSave = () => {}
     component.startDateEditChecked(component.data[0], true);
@@ -221,9 +223,11 @@ describe('SuspensionModalComponent', () => {
   });
 
   it('endDateEditChecked', () => {
+    component.errorEndDate = component.errorStartDate = false;
     component.$endDate = jasmine.createSpyObj(DatetimeKendoComponent, ['ngOnInit']);
     component.data = dataSuspension.slice();
     component.startDate = null;
+    component.validateDates = () => {}
     component.saveSuspension = () => {}
     component.clickedSave = () => {}
     component.endDateEditChecked(component.data[0], true);

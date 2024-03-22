@@ -341,6 +341,7 @@ export class SuspensionModalComponent implements OnInit {
       this.startDate = moment().toDate();
       this.$startDate.date = this.startDate;
     }
+    // this.validateDates(this.endDate, event, 'start');
     data.startDate = moment(this.startDate).format('YYYY-MM-DDTHH:mm');
     data.isEditingEndDate = true;
     data.isEditingStartDate = false;
@@ -356,16 +357,21 @@ export class SuspensionModalComponent implements OnInit {
       this.$endDate.date = this.endDate;
       data.endDate = this.endDate;
     }
-    data.isEditingEndDate = false;
-    data.isEditingStartDate = false;
-    data.modeEdition = false;
-    this.startDate = data.startDate;
-    this.causeIdSelect = data.causeId;
-    this.causeValueSelect = data.causeValue;
-    this.observation = data.observation;
-    this.clickedSave(data);
-    this.saveSuspension();
-    this.refreshDataGrid(data);
+    this.validateDates(data.startDate, this.endDate, 'end');
+    if(this.errorEndDate || this.errorStartDate)
+    return;
+    else{
+      this.startDate = data.startDate;
+      data.isEditingEndDate = false;
+      data.isEditingStartDate = false;
+      data.modeEdition = false;
+      this.causeIdSelect = data.causeId;
+      this.causeValueSelect = data.causeValue;
+      this.observation = data.observation;
+      this.clickedSave(data);
+      this.saveSuspension();
+      this.refreshDataGrid(data);
+    }
   }
 
   refreshDataGrid(data){
