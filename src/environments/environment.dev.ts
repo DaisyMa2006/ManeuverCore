@@ -32,7 +32,7 @@ export const environment = {
     classificationEvent: "Clasificación CND de Eventos",
     causesEventMasters: 'Tipo de causa',
     system: 'Sistemas',
-    cause: 'Causa',
+    cause: 'Origen de la acción',
     detailManagementTime: 'Descripción gestión de tiempo',
     statusManagementTime: 'Estado gestión de tiempo',
     thermalState: 'Estado térmico',

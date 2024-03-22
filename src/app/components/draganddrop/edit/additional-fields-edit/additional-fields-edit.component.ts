@@ -521,19 +521,19 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.actionList = Fields;
         this.copyActionList = JSON.parse(JSON.stringify(this.actionList))
         if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) {
-          let cause
-          switch (this.panel) {
-            case "maneuvers":
-              cause = environment.maneuver
-              break;
+          let cause = this.panel == 'typicalsFlows' ? null : action.causeOperationalId;
+          // switch (this.panel) {
+          //   case "maneuvers":
+          //     cause = environment.maneuver
+          //     break;
 
-            case "event":
-              cause = environment.event;
-              break;
+          //   case "event":
+          //     cause = environment.event;
+          //     break;
 
-            case "typicalsFlows":
-              cause = null;
-          }
+          //   case "typicalsFlows":
+          //     cause = null;
+          // }
           let causePosition = this.actionList[3].findIndex(field => field[1] == environment.type_values.cause)
           if (causePosition != -1) {
             let value = this.actionList[3][causePosition][0][1]
@@ -595,7 +595,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           case "typicalsFlows":
             cause = null;
         }
-        this.clearValue(this.action.position, 'Causa', cause)
+        this.clearValue(this.action.position, 'Origen de la acción', cause)
         if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
           this.loadAdditionalFieldByCause(cause, false);
         }
@@ -1030,7 +1030,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.action.configurationDesc = event.itemData.description;
     } 
 
-    if(label == 'Causa'){
+    if(label == 'Origen de la acción'){
       this.selectedCauseChanged.emit(event.itemData);
     }
 
@@ -1173,7 +1173,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     res = environment.type_values.aditional_Fields_DefaultValue.filter(item => item.description == description)[0];
     if (this.utilities.isNullOrUndefined(res)) { return null; }
     switch (itemList) {
-      case "Causa":
+      case "Origen de la acción":
         return this.getReturnDefaultValue();
       case "Causa detallada":
         if(this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id){
