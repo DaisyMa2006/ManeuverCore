@@ -35,7 +35,7 @@ export const environment = {
     detailManagementTime: 'Descripción gestión de tiempo',
     statusManagementTime: 'Estado gestión de tiempo',
     system: 'Sistemas',
-    cause: 'Origen de la acción',
+    cause: 'Origen acción',
     thermalState: 'Estado térmico',
     configuration: 'Configuración',
     event: 'Evento',

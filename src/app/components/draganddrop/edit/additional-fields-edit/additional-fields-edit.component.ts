@@ -521,28 +521,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.actionList = Fields;
         this.copyActionList = JSON.parse(JSON.stringify(this.actionList))
         if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) {
-          let cause = this.panel == 'typicalsFlows' ? null : action.causeOperationalId;
-          // switch (this.panel) {
-          //   case "maneuvers":
-          //     cause = environment.maneuver
-          //     break;
-
-          //   case "event":
-          //     cause = environment.event;
-          //     break;
-
-          //   case "typicalsFlows":
-          //     cause = null;
-          // }
           let causePosition = this.actionList[3].findIndex(field => field[1] == environment.type_values.cause)
           if (causePosition != -1) {
             let value = this.actionList[3][causePosition][0][1]
-            if (value.toLowerCase() == environment.type_values.maneuver.toLowerCase()) { cause = environment.maneuver; }
-            else if (value.toLowerCase() == environment.type_values.event.toLowerCase()) { cause = environment.event }
-            else if (value.toLowerCase() == environment.type_values.cndInstructionString.toLowerCase()) { cause = environment.cndInstruction }
+            if (value.toLowerCase() == environment.type_values.maneuver.toLowerCase()) { action.causeOperationalId = environment.maneuver; }
+            else if (value.toLowerCase() == environment.type_values.event.toLowerCase()) { action.causeOperationalId = environment.event }
+            else if (value.toLowerCase() == environment.type_values.cndInstructionString.toLowerCase()) { action.causeOperationalId = environment.cndInstruction }
           }
 
-          this.loadAdditionalFieldByCause(cause, false);
+          this.loadAdditionalFieldByCause(action.causeOperationalId, false);
           if (this.action.causeOrigin == environment.type_values.esp) {
 
             this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList)
