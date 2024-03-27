@@ -383,6 +383,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
             this.typeValuesService.getbytype(item.domainType.name)
               .then((fields) => {
                 fields = fields.filter(itemFields => !itemFields.disabled);
+                fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, item.domainType.name)];
                 this.listThermanlState = [...fields];
                 this.setListsCausesDetail(item.domainType.name, fields);   
                            
@@ -520,28 +521,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
         this.actionList = Fields;
         this.copyActionList = JSON.parse(JSON.stringify(this.actionList))
         if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || action.actionTypeId == environment.type_values.indisponible.id) {
-          let cause
-          switch (this.panel) {
-            case "maneuvers":
-              cause = environment.maneuver
-              break;
-
-            case "event":
-              cause = environment.event;
-              break;
-
-            case "typicalsFlows":
-              cause = null;
-          }
           let causePosition = this.actionList[3].findIndex(field => field[1] == environment.type_values.cause)
           if (causePosition != -1) {
             let value = this.actionList[3][causePosition][0][1]
-            if (value.toLowerCase() == environment.type_values.maneuver.toLowerCase()) { cause = environment.maneuver; }
-            else if (value.toLowerCase() == environment.type_values.event.toLowerCase()) { cause = environment.event }
-            else if (value.toLowerCase() == environment.type_values.cndInstructionString.toLowerCase()) { cause = environment.cndInstruction }
+            if (value.toLowerCase() == environment.type_values.maneuver.toLowerCase()) { action.causeOperationalId = environment.maneuver; }
+            else if (value.toLowerCase() == environment.type_values.event.toLowerCase()) { action.causeOperationalId = environment.event }
+            else if (value.toLowerCase() == environment.type_values.cndInstructionString.toLowerCase()) { action.causeOperationalId = environment.cndInstruction }
           }
 
-          this.loadAdditionalFieldByCause(cause, false);
+          this.loadAdditionalFieldByCause(action.causeOperationalId, false);
           if (this.action.causeOrigin == environment.type_values.esp) {
 
             this.copyActionList = this.additionalFieldsUtils.showESP(this.copyActionList, this.originalActionList)
@@ -594,7 +582,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           case "typicalsFlows":
             cause = null;
         }
-        this.clearValue(this.action.position, 'Causa', cause)
+        this.clearValue(this.action.position, 'Origen de la acción', cause)
         if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
           this.loadAdditionalFieldByCause(cause, false);
         }
@@ -653,6 +641,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.list.filter(item => item.domainTypeId != null).forEach(itemList => { 
         promises.push(
             this.typeValuesService.getbytype(itemList.domainType.name).then((fields) => {
+                fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, itemList.domainType.name)];
                 defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description,itemList.label);  
                 this.listThermanlState = [...fields];
                 this.setListsCausesDetail(itemList.domainType.name, fields);
@@ -785,6 +774,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   setListValuesRf(fields,itemList,action,defaultValueList){
     let defaultValueField = null;
+    fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, itemList.domainType.name)];
     fields = fields.filter(item => !item.disabled);
     fields = this.additionalFieldsUtils.setCausesByPanel(fields, itemList.domainType.name, this.causesActivedByPanel);
     fields = this.additionalFieldsUtils.setCausesByAction(fields, itemList.domainType.name, this.matrixActionCause, this.action)
@@ -1027,7 +1017,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.action.configurationDesc = event.itemData.description;
     } 
 
-    if(label == 'Causa'){
+    if(label == 'Origen de la acción'){
       this.selectedCauseChanged.emit(event.itemData);
     }
 
@@ -1170,7 +1160,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     res = environment.type_values.aditional_Fields_DefaultValue.filter(item => item.description == description)[0];
     if (this.utilities.isNullOrUndefined(res)) { return null; }
     switch (itemList) {
-      case "Causa":
+      case "Origen de la acción":
         return this.getReturnDefaultValue();
       case "Causa detallada":
         if(this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id){

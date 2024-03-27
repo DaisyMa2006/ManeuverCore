@@ -317,6 +317,18 @@ export default class additionalFieldsUtils {
     return dataFiltered;
   }
 
+  changeOptionEvent(fields, typeCause){
+    if(typeCause == 'Causa Cambio Operativo Maniobra'){
+      fields.forEach(item => {
+        if(item.description == 'Evento'){
+          item.description = 'Evento no programado';
+          item.value = 'Evento no programado';
+        }
+      });
+    }
+    return fields;
+  }
+
   setCausesByPanel(data, domain,causesActivedByPanel){
     let dataFiltered:Array<TypeValueModel> = [];
     if(domain == environment.type_values.causaCambioOperativo && !isNullOrUndefined(causesActivedByPanel)){

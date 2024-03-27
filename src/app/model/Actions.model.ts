@@ -105,6 +105,7 @@ export class ActionsModel extends Deserializable {
     disableAvailabilityField?: boolean;
     dna?: number;
     source?: string;
+    descriptionAdditional?: string;
     //#endregion
 
     constructor() {
