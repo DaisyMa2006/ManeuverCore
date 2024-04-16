@@ -1172,12 +1172,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   //Refactor5 by code smell
   setUpdatedDataAffectations(updatedDataAffectations, updatedData) {
     updatedDataAffectations.forEach((elementAff, index) => {
-      this.saveChangeAffectation(elementAff);
-      if (updatedDataAffectations.length == (index + 1)) {
-        this.hideModals();
-        setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
-        this.sioAlert.userMessages('success', 'Las afectaciones han sido actualizadas');
-      }
+      this.saveChangeAffectation(elementAff, updatedDataAffectations, (index + 1));
     });
     if (updatedDataAffectations.length == 0 && this.utilities.isNullOrUndefined(updatedData.ActualStatusId)) {
       this.updateOneAffectation(updatedData);
@@ -1186,7 +1181,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   updateOneAffectation(updatedData) {
     this.isOneAffectation = true;
-    this.saveChangeAffectation(updatedData);
+    this.saveChangeAffectation(updatedData, [], 0);
   }
 
   thenInAffectation(updatedData) {
@@ -1265,7 +1260,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.maneuversService.updateFields(consigmentData, dateService, this.userConst.userId, this.userConst.userName)
       .then((data) => {
         if(data && data == "Recuerde finalizar las maniobras en estado Aprobado o En ejecución."){
-          this.loadingScreenService.stopLoading();
           this.setObjectAlert(consigmentData);
         }else{
           this.alertUpdateSuccefullConsignment(consigmentData);
@@ -1280,7 +1274,11 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   alertUpdateSuccefullConsignment(consigmentData){
     this.hideModals();
-    this.loadingScreenService.stopLoading();
+    if(!this.isReplicate) {
+      this.loadingScreenService.stopLoading();
+    }else{
+      setTimeout(() => { this.loadingScreenService.stopLoading(); }, 2000);
+    }
     const message = 'Consignación: ' + consigmentData.Consecutive + ' actualizada.';
     const typeMessage = 'success';
     this.sioAlert.userMessages(typeMessage, message);
@@ -1339,10 +1337,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     }
   }
   // actualiza la data en grid de afectaciones
-  saveChangeAffectation(affectationData: AffectationModel) {
+  saveChangeAffectation(affectationData: AffectationModel, updatedDataAffectations : Array<AffectationModel>, index: number) {
     this.maneuversService.updateAffectation(affectationData)
       .then(() => {
         if (this.isOneAffectation) { this.thenInAffectation(affectationData) }
+        if(updatedDataAffectations.length > 0 && updatedDataAffectations.length == index){
+          this.hideModals();
+          this.sioAlert.userMessages('success', 'Las afectaciones han sido actualizadas');
+        }
         this.clearForm();
       })
       .catch((error) => {
