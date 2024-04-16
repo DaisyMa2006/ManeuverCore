@@ -582,7 +582,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
           case "typicalsFlows":
             cause = null;
         }
-        this.clearValue(this.action.position, 'Origen de la acción', cause)
+        this.clearValue(this.action.position, 'Origen acción', cause)
         if (action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id) {
           this.loadAdditionalFieldByCause(cause, false);
         }
@@ -1017,7 +1017,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
       this.action.configurationDesc = event.itemData.description;
     } 
 
-    if(label == 'Origen de la acción'){
+    if(label == 'Origen acción'){
       this.selectedCauseChanged.emit(event.itemData);
     }
 
@@ -1160,7 +1160,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     res = environment.type_values.aditional_Fields_DefaultValue.filter(item => item.description == description)[0];
     if (this.utilities.isNullOrUndefined(res)) { return null; }
     switch (itemList) {
-      case "Origen de la acción":
+      case "Origen acción":
         return this.getReturnDefaultValue();
       case "Causa detallada":
         if(this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id){
