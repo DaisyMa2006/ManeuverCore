@@ -231,7 +231,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         affe.CauseRealEndDateChangeId = event.data.statusEndDateElement;
         affe.additionalInformation = affectation.affectationType.description;
         if (affectation.aditionalInfo.endsWith(',') || affectation.aditionalInfo.startsWith(',')) {
-          affe.additionalDetail = affectation.aditionalInfo.replace(/,/g, '');
+          affe.additionalDetail = affectation.aditionalInfo.replace(/-|,/g, '');
         } else if (affectation.aditionalInfo.startsWith('-')) {
           affe.additionalDetail = affectation.aditionalInfo.replace('-,', '');
         } else {
@@ -267,6 +267,14 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
           !(scheduledEndDate < dateConvert && realStartDate == null) &&
           !(realEndDate !== null && realEndDate < dateConvert)
         ) {
+          var aditionalInfo = affectation['aditionalInfo'];
+          if (aditionalInfo.endsWith(',') || aditionalInfo.startsWith(',')) {
+            affectation['aditionalInfo'] = aditionalInfo.replace(/-|,/g, '');
+          } else if (aditionalInfo.startsWith('-')) {
+            affectation['aditionalInfo'] = aditionalInfo.replace('-,', '');
+          } else {
+            affectation['aditionalInfo'] = aditionalInfo;
+          }
           affectationArray.push(affectation);
         }
       });
