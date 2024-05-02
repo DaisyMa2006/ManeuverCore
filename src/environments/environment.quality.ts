@@ -80,7 +80,7 @@ export const environment = {
         detailedCause: {
             description: 'Causa Cambio Disponibilidad',
             id: 'e555967f-140b-4ba2-a4b5-bd1486d6c12a',
-            label: 'Causa detallada'
+            label: 'Causa'
         },
         detailedCauseCno: {
             description: 'Causa detallada CNO',
@@ -553,7 +553,7 @@ export const environment = {
         { name: "ValorMW" },
         { name: "ValorMVAR" },
         { name: "ValorkV" },
-        { name: "ValorTAP" },
+        { name: "Valor" },
         { name: "DNA[MWh]" }
     ],
 

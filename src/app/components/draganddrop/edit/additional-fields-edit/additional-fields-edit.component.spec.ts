@@ -165,7 +165,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = actionSubirPotenciaActivaMock[0];
     component.action.actionTypeId = '2fa2bee7-1338-48c4-a170-3ce876abc9c7';
     component.typePanel = "event";
-    let res =  component.getDefaultValue('Indisponible',"Causa detallada");
+    let res =  component.getDefaultValue('Indisponible',"Causa");
     expect(res).toEqual("c24455a0-c863-4cd8-a495-b53d3708f909");
     fixture.destroy();
   });
@@ -690,7 +690,7 @@ describe('AdditionalFieldsEditComponent', () => {
 
   it('should test method valueChangeList when label = Causa detallada and itemData.value = Riesgo de la Vida Humana', () => {
     let event = {isInteracted: true, itemData: {description: 'Actuación ESP', value: 'Riesgo de la Vida Humana'}};
-    let label = "Causa detallada";
+    let label = "Causa";
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.action.consignmentId = 'C0097843';
@@ -712,7 +712,7 @@ describe('AdditionalFieldsEditComponent', () => {
 
   it('should test method valueChangeList when label = Causa detallada and itemData.value = Catástrofe Natural', () => {
     let event = {isInteracted: true, itemData: {description: 'Actuación ESP', value: 'Catástrofe Natural'}};
-    let label = "Causa detallada";
+    let label = "Causa";
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.action.consignmentId = 'C0097843';
@@ -734,7 +734,7 @@ describe('AdditionalFieldsEditComponent', () => {
 
   it('should test method valueChangeList when label = Causa detallada and itemData.value = other', () => {
     let event = {isInteracted: true, itemData: {description: 'other', value: 'other'}};
-    let label = "Causa detallada";
+    let label = "Causa";
     let additionalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.action = JSON.parse(JSON.stringify(actionMock));
     component.action.consignmentId = 'C0097843';

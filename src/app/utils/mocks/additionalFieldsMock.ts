@@ -2822,7 +2822,7 @@ export const additionalFieldsData: Array<any> = JSON.parse(`
          "mandatoryTypeId":"52735834-5bae-49e5-a529-a6d24c4eb2d7",
          "fieldTypeId":"6059f523-79d6-408c-9801-59ede4c5c009",
          "domainTypeId":null,
-         "label":"Causa detallada",
+         "label":"Causa",
          "description":"Causa Cambio Disponibilidad",
          "actionType":{
             "id":"c706edba-da80-4e40-ba77-977e47143e4a",
@@ -2877,7 +2877,7 @@ export const additionalFieldsData: Array<any> = JSON.parse(`
          "mandatoryTypeId":"52735834-5bae-49e5-a529-a6d24c4eb2d7",
          "fieldTypeId":"6059f523-79d6-408c-9801-59ede4c5c009",
          "domainTypeId":null,
-         "label":"Causa detallada",
+         "label":"Causa",
          "description":"Causa Cambio Disponibilidad",
          "actionType":{
             "id":"2fa2bee7-1338-48c4-a170-3ce876abc9c7",
