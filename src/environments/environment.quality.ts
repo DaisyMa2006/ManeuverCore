@@ -553,7 +553,7 @@ export const environment = {
         { name: "ValorMW" },
         { name: "ValorMVAR" },
         { name: "ValorkV" },
-        { name: "ValorTAP" },
+        { name: "Valor" },
         { name: "DNA[MWh]" }
     ],
 

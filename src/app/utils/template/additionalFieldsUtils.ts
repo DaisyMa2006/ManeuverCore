@@ -122,7 +122,7 @@ export default class additionalFieldsUtils {
       case environment.fieldsTypeNumber[3].name:
 
       case environment.fieldsTypeNumber[4].name:
-        numberFieldProperties =  this.setNumericProperties(numberFieldProperties.min,999999999999,true,0,numberFieldProperties)
+        numberFieldProperties =  this.setNumericProperties(numberFieldProperties.min,999999999999,true,1,numberFieldProperties)
         break;
 
       case environment.fieldsTypeNumber[5].name:
