@@ -1162,7 +1162,7 @@ export class AdditionalFieldsEditComponent implements OnInit {
     switch (itemList) {
       case "Origen acción":
         return this.getReturnDefaultValue();
-      case "Causa detallada":
+      case "Causa":
         if(this.action.actionTypeId == environment.type_values.cambioDisponibilidad.id || this.action.actionTypeId == environment.type_values.indisponible.id){
           this.action['causeOrigin'] = "Causa forzado";
           return res.defaultValue;

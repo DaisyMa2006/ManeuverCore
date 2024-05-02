@@ -495,7 +495,7 @@ export default class additionalFieldsUtils {
         return false;
       }
       validation = (actionTypes.some(a => a == item.actionTypeId) && item.causeOperationalId == environment.event) ? (item.causeOrigin != null) : true
-      if(!validation) invalidActions.push({action: item, msg:'La causa detallada no puede ser nula'});
+      if(!validation) invalidActions.push({action: item, msg:'La causa no puede ser nula'});
       return validation 
     })
     return {validActions, invalidActions}
