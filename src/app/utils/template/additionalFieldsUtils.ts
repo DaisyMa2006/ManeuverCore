@@ -122,7 +122,7 @@ export default class additionalFieldsUtils {
       case environment.fieldsTypeNumber[3].name:
 
       case environment.fieldsTypeNumber[4].name:
-        numberFieldProperties =  this.setNumericProperties(numberFieldProperties.min,999999999999,true,0,numberFieldProperties)
+        numberFieldProperties =  this.setNumericProperties(numberFieldProperties.min,999999999999,true,1,numberFieldProperties)
         break;
 
       case environment.fieldsTypeNumber[5].name:
@@ -495,7 +495,7 @@ export default class additionalFieldsUtils {
         return false;
       }
       validation = (actionTypes.some(a => a == item.actionTypeId) && item.causeOperationalId == environment.event) ? (item.causeOrigin != null) : true
-      if(!validation) invalidActions.push({action: item, msg:'La causa detallada no puede ser nula'});
+      if(!validation) invalidActions.push({action: item, msg:'La causa no puede ser nula'});
       return validation 
     })
     return {validActions, invalidActions}
