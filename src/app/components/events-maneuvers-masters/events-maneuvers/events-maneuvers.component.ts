@@ -603,7 +603,7 @@ export class EventsManeuversComponent implements OnInit {
         'Análisis por acuerdo': {width: 0},
         'Clasificación CND': {width: 0},
         'Categoría': {width: 0},
-        'Causa detallada': {width: 0},
+        'Causa': {width: 0},
         'Area': {width: 0},
         'Consecutivo': {width: 0}
       };
@@ -624,7 +624,7 @@ export class EventsManeuversComponent implements OnInit {
           'Clasificación CND': this.setColumnWidthForHeaders(colWidth, 'Clasificación CND',
             this.utilities.isNullOrUndefined(event.cndClassification) ? null : event.cndClassification.value),
           'Categoría': this.setColumnWidthForHeaders(colWidth, 'Categoría', event.category),
-          'Causa detallada': this.setColumnWidthForHeaders(colWidth, 'Causa detallada', this.utilities.isNullOrUndefined(event.causeType) ? null : event.causeType.value),
+          'Causa': this.setColumnWidthForHeaders(colWidth, 'Causa', this.utilities.isNullOrUndefined(event.causeType) ? null : event.causeType.value),
           'Area': this.setColumnWidthForHeaders(colWidth, 'Area', event.elementObject.subareaName),
           'Consecutivo': this.setColumnWidthForHeaders(colWidth, 'Consecutivo', event.consecutive)
         });
