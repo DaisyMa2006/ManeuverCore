@@ -292,6 +292,14 @@
                                     <e-column field='affectationType.description' headerText='Afectación'
                                         [filter]='filter' width='110'></e-column>
                                     <e-column field='aditionalInfo' headerText='Detalle' [filter]='filter' width='90'>
+                                        <ng-template id="aditionalInfo" #template let-data>
+                                            <span *ngIf="data.affectationTypeId == 'Traslado De Carga - (TDC)' || data.affectationTypeId == 'Demanda No Atendida - (DNA)'; else loadAditionalInfo">
+                                                {{(data.value != null && data.value != undefined && data.value != '') ? data.value : 0}}%
+                                            </span>
+                                            <ng-template #loadAditionalInfo>
+                                                {{data.aditionalInfo}}
+                                            </ng-template>
+                                        </ng-template>
                                     </e-column>
                                     <e-column field='scheduledStartDate' headerText='Fecha Inicio' width='100'>
                                         <ng-template id="scheduledStartDateId" #template let-dataAfectations>
@@ -311,8 +319,16 @@
                                             </span>
                                         </ng-template>
                                     </e-column>
-                                    <e-column field='element.name' headerText='Elemento' [filter]='filter'
-                                        clipMode='EllipsisWithTooltip' width='90'></e-column>
+                                    <e-column field='element' headerText='Elemento' [filter]='filter' clipMode='EllipsisWithTooltip' width='90'>
+                                        <ng-template id="elementName" #template let-data>
+                                            <span *ngIf="data.affectationTypeId == 'Traslado De Carga - (TDC)'; else loadElement">
+                                                {{data.elementName}} -> {{data.elementName2}}
+                                            </span>
+                                            <ng-template #loadElement>
+                                                {{data.element.name}}
+                                            </ng-template>
+                                        </ng-template>
+                                    </e-column>
                                     <e-column field='element.companyShortName' headerText='Agente' [filter]='filter'
                                         clipMode='EllipsisWithTooltip' width='80'></e-column>
                                 </e-columns>
