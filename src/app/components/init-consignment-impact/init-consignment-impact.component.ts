@@ -125,8 +125,10 @@ export class InitConsignmentImpactComponent implements OnInit {
       }
       if(this.utilities.isNullOrUndefined(consginment.realStartDate) && scheduledStartDate == this.date)
         jsonObjectReturn["RealStartDate"] = realStartDate;
-      if(this.utilities.isNullOrUndefined(consginment.realEndDate) && !this.manageTask && scheduledEndDate == this.date)
+      if(this.utilities.isNullOrUndefined(consginment.realEndDate) && !this.manageTask && scheduledEndDate == this.date) {
+        jsonObjectReturn["RealStartDate"] = realStartDate;
         jsonObjectReturn["RealEndDate"] = realEndDate;
+      }
       if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
         jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealStartDate;
       if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
@@ -155,8 +157,10 @@ export class InitConsignmentImpactComponent implements OnInit {
         }
         if(this.utilities.isNullOrUndefined(aff.realStartDate) && scheduledStartDateAff == this.date)
           jsonObjectAffReturn["RealStartDate"] = realStartDateAff;
-        if(this.utilities.isNullOrUndefined(aff.realEndDate)  && !this.manageTask && scheduledEndDateAff == this.date)
+        if(this.utilities.isNullOrUndefined(aff.realEndDate)  && !this.manageTask && scheduledEndDateAff == this.date) {
+          jsonObjectAffReturn["RealStartDate"] = realStartDateAff;
           jsonObjectAffReturn["RealEndDate"] = realEndDateAff;
+        }
         //Confirma si la afectación debe guardar cambios para el día
         if(this.utilities.isNullOrUndefined(aff.realStartDate) || this.utilities.isNullOrUndefined(aff.realEndDate))
           this.dataAffetationsFiltered.push(jsonObjectAffReturn);
