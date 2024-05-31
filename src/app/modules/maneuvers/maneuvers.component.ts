@@ -1156,7 +1156,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if ((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate) {
           updatedDataTemp.id = aff.id;
           updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-          updatedDataTemp.RealStartDate = updatedData.RealStartDate;
+          updatedDataTemp.RealStartDate = aff.realStartDate;
           if(updatedData.removeRealEndDate)
             updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
           else
@@ -1553,11 +1553,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const index = this.data.findIndex(item => item.consecutive == data.id);
     const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation =>
       (new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD'))
-        || (new Date(moment(this.date).format('YYYY-MM-DD')) >= new Date(moment(typeAffectation.scheduledStartDate).format('YYYY-MM-DD'))
-              && new Date(moment(this.date).format('YYYY-MM-DD')) <= new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD'))
-              )
-      )
-      && environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) && data.elementId == typeAffectation.elementId);
+      || (moment(this.date, "MM/DD/YYYY").isSameOrAfter(typeAffectation.scheduledStartDate) && moment(this.date, "MM/DD/YYYY").isSameOrBefore(typeAffectation.scheduledEndDate)))
+      && environment.typeAffectations.some(affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)));
 
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
     const elementsithRealStartDates = element.filter(startDate => startDate.realStartDate != null).length;
