@@ -583,7 +583,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   }
 
   getMasterEventsNoApplyValidate(masterEvents: any[]) {
-    const masterEventsRejected = masterEvents.filter(x => x['masterEventsActions'].length > 0 && (x['masterEventAditionalInfo']['hasENS'] !== undefined && x['masterEventAditionalInfo']['hasENS']));
+    const masterEventsRejected = masterEvents.filter(x => x['masterEventsActions'].length == 0 && x['masterEventAditionalInfo']['hasENS'] !== undefined && x['masterEventAditionalInfo']['hasENS']);
     const masterEventsToValidate = masterEvents.filter(x => !masterEventsRejected.includes(x));
     return {
       masterEventsToValidate: masterEventsToValidate,
