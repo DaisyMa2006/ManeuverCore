@@ -1340,10 +1340,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveChangeAffectation(affectationData: AffectationModel, updatedDataAffectations : Array<AffectationModel>, index: number) {
     this.maneuversService.updateAffectation(affectationData)
       .then(() => {
+        debugger
         if (this.isOneAffectation) { this.thenInAffectation(affectationData) }
         if(updatedDataAffectations.length > 0 && updatedDataAffectations.length == index){
           this.hideModals();
           this.sioAlert.userMessages('success', 'Las afectaciones han sido actualizadas');
+          this.loadingScreenService.stopLoading();
         }
         this.clearForm();
       })
