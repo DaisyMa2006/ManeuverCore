@@ -20,6 +20,14 @@ export class ElementsService {
     .catch(this.handleError);
   }
 
+  getAllElementsByRangeCurrent(dateStartVig : string, dateEndVig: string): Promise<any> {
+    return this.http
+    .get(`elements?dateStartVig=${dateStartVig}&dateEndVig=${dateEndVig}`)
+    .toPromise()
+    .then(this.extractDataResponse)
+    .catch(this.handleError);
+  }
+
   SaveSioElements(elements:Array<any>): Promise<any>{
     return this.http
     .post('elements/SaveSioElements',elements)

@@ -14,6 +14,7 @@ import * as XLSX from 'xlsx';
 import convertString from '@utils/utilities';
 import {ManagementTimeEventComponent} from '@components/events-maneuvers-masters/management-time-event/management-time-event.component';
 import { AuthenticationService } from '@auth/authentication.service';
+import { ElementsService } from '@services/sio/elements.service';
 
 @Component({
   selector: 'app-seguimiento-cno',
@@ -50,18 +51,22 @@ export class SeguimientoCnoComponent implements OnInit {
   valueEndDate = moment(Date()).set({hour: 23, minute: 59}).format('MM/DD/YYYY HH:mm');
   @ViewChild('ModalSeguimientoCno') public $modalSeguimientoCno: ModalSeguimientoCnoComponent;
   @ViewChild(ManagementTimeEventComponent) public $managementTimeEvent: ManagementTimeEventComponent;
+  allElementsVig: any[] = [];
 
   constructor(private followUpService: FollowUpService,
               private sioAlertService: SioAlertService,
+              private elementsService: ElementsService,
               private loadingScreenService: LoadingScreenService,
               private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
   ngOnInit(): void {
+    localStorage.removeItem('dateElementsVigCNO');
     this.validated = this.auth.objectPermissions();
     this.setGridConf();
     this.endDate?.setValue(new Date(this.valueEndDate));
+    localStorage.setItem('dateElementsVigCNO',JSON.stringify({dateStart: moment(this.valueInitialDate).format('YYYY-MM-DD'), dateEnd: moment(this.valueEndDate).format('YYYY-MM-DD')}));
   }
 
   clearSearch(): void {
@@ -72,10 +77,12 @@ export class SeguimientoCnoComponent implements OnInit {
   }
 
   changeData(event, field: string): void {
-    if (field === 'initialDate') {
-      this.initialDate.setValue(event);
-    } else {
-      this.endDate.setValue(event);
+    field === 'initialDate'? this.initialDate.setValue(event) : this.endDate.setValue(event);
+    if(!this.utilities.isNullOrUndefined(this.initialDate.date) && !this.utilities.isNullOrUndefined(this.endDate.date)){
+      localStorage.removeItem('dateElementsVigCNO');
+      localStorage.setItem('dateElementsVigCNO',JSON.stringify({dateStart: moment(this.initialDate.date).format('YYYY-MM-DD'), dateEnd: moment(this.endDate.date).format('YYYY-MM-DD')}));
+    }else{
+      localStorage.removeItem('dateElementsVigCNO');
     }
   }
 
