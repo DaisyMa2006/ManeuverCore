@@ -941,7 +941,10 @@ export const environment = {
     cancelled: 'Cancelada',
     reprogrammed: 'Reprogramada',
     inExecution: 'EnEjecucion',
-    inExecutionSuspended: 'Ejecucion_Suspendida'
+    inExecutionSuspended: 'Ejecucion_Suspendida',
+    cancelledId: '963d6fa7-9cc8-48dd-9032-d1c4e641e5ee',
+    reprogrammedId: '3082e1c5-b7c1-4e8c-8552-5997a1d4f4e9',
+    executedId: '0b54eae9-d24d-4a5b-9799-b0180cb7806a'
   },
   riesgoVidaHumana: 'b8c13d48-7057-4a2a-b211-b976f6e281a6',
   systemSTR: "Str",
