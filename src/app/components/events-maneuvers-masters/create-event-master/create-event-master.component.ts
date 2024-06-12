@@ -140,7 +140,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.startDateEvent = moment(dataEditEvent.date).format('MM/DD/YYYY HH:mm');
     this.endDateCreateZone.setValue(moment(moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm')).toDate());
     this.endDateEvent = dataEditEvent.masterEventAditionalInfo.endDate != null ? moment(dataEditEvent.masterEventAditionalInfo.endDate).format('MM/DD/YYYY HH:mm') : null;
-    this.defaultAgent = this.agentList.find(itemAgent => itemAgent.value == dataEditEvent.masterEventAditionalInfo.companyShortName)?.id;
+    this.defaultAgent = this.agentList.find(itemAgent => itemAgent?.value == dataEditEvent.masterEventAditionalInfo.companyShortName)?.id;
     this.defaultStatus = dataEditEvent.statusTypeId;
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
     this.clearEnsRecords(this.showEnsGrid);
