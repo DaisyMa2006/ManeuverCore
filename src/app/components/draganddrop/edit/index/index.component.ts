@@ -59,6 +59,7 @@ import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.co
 import { map } from 'lodash';
 import MatrixUtils from '@utils/template/matrix';
 import { AffectationModel } from '@models/Affectations.model';
+import { ElementsService } from '@services/sio/elements.service';
 
 declare var require: any;
 var $ = require('jquery');
@@ -87,6 +88,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   actionsToSetTime = [];
   actionEventClicked: any;
   timeTypeClicked: string;
+  localStarDate: any = null;
+  localEndDate: any = null;
   get actions(): Array<any> {
     return this._actions;
   }
@@ -238,6 +241,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     private elementControllerService: ElementControllerService,
     private matrixControllerService: MatrixControllerService,
     private localStorageService: LocalStorageService,
+    private elementsService: ElementsService,
     private elementActionTypeControllerService: ElementActionTypeControllerService,
     private signalRService: SignalRService,
     private actionService: ActionService,
@@ -2095,7 +2099,33 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   showModalElementos() {
-    this.modalElementos.showModalElementos();
+    if(this.utilities.isNullOrUndefined(this.localStarDate) && this.utilities.isNullOrUndefined(this.localEndDate)){
+      this.localStarDate = moment(this._date).format('YYYY-MM-DD');
+      this.localEndDate =  moment(this._endDate).format('YYYY-MM-DD');
+      this.loadElementsVig();
+    }else{
+      if(this.localStarDate != moment(this._date).format('YYYY-MM-DD') || this.localEndDate != moment(this._endDate).format('YYYY-MM-DD')){
+        this.localStarDate = moment(this._date).format('YYYY-MM-DD');
+        this.localEndDate =  moment(this._endDate).format('YYYY-MM-DD');
+        this.loadElementsVig();
+      }else{
+        this.modalElementos.showModalElementos();
+      }
+    }
+  }
+
+  loadElementsVig(){
+    this.loadingScreenService.startLoading();
+    this.elementsService.getAllElementsByRangeCurrent(this.localStarDate, this.localEndDate).then((elements: any[]) => {
+      elements.forEach((element) => {
+        if (element.substations == null) {
+          element.substations = '';
+        }
+      });
+      this.allElements = [...elements];
+      this.loadingScreenService.stopLoading();
+      this.modalElementos.showModalElementos();
+    });
   }
 
   updateDragActions(isEditing, actions) {

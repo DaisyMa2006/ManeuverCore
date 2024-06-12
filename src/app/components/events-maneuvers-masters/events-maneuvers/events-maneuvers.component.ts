@@ -6,7 +6,6 @@ import {
 } from '@syncfusion/ej2-angular-grids';
 import {ElementModel} from '../../../model/element.model';
 import utils from '../../../utils/utils';
-import {TypeValuesService} from '../../../api/services/sio/type-values.service';
 import {environment} from '../../../../environments/environment';
 import {TypeValuesModel} from '../../../model/type-values.model';
 import {EventsService} from '../../../api/services/sio/events.service';
@@ -18,7 +17,6 @@ import {SignalRService} from 'src/app/events/signalr.service';
 import {ElementControllerService} from '../../../db/controller/element.controller.service';
 import {EventsModel} from 'src/app/model/events.model';
 //Events
-import {EventManeuverServiceEvent} from '../../../events/events-maneuver.service.Event';
 import Utilities from 'src/app/utils/utilities';
 import {FlowModel} from 'src/app/model/Flow.model';
 import {FlowService} from '../../../api/services/sio/flow.service';
@@ -43,6 +41,7 @@ import {ManeuverInputModeComponent} from '../maneuver-input-mode/maneuver-input-
 import {CreateManeuverAutomaticComponent} from '../create-maneuver-automatic/create-maneuver-automatic.component';
 import {TypeValuesControllerService} from 'src/app/db/controller/typevalues.controller.service';
 import * as XLSX from 'xlsx';
+import { ElementsService } from '@services/sio/elements.service';
 
 declare var require: any;
 const $ = require('jquery');
@@ -212,11 +211,10 @@ export class EventsManeuversComponent implements OnInit {
   actionsInEventClone: any[] = [];
 
   constructor(private signalRService: SignalRService,
-              private typeValuesService: TypeValuesService,
+              private elementsService: ElementsService,
               private maneuversService: ManeuversService,
               private actionsTemporaryService: ActionsTemporaryService,
               private elementControllerService: ElementControllerService,
-              private eventManeuverServiceEvent: EventManeuverServiceEvent,
               private typeValuesControllerService: TypeValuesControllerService,
               private eventManerversControllerService: EventsService,
               private auth: AuthenticationService,
@@ -232,6 +230,7 @@ export class EventsManeuversComponent implements OnInit {
   }
 
   ngOnInit() {
+    localStorage.removeItem('dateElementsVig');
     this.validated = this.auth.objectPermissions();
     this.getAllElements();
     this.loadEventCategories();
@@ -994,6 +993,7 @@ export class EventsManeuversComponent implements OnInit {
   changeStartDateManeuver(event) {
     this.dateStart = event;
     this.minDateFilter = event;
+    this.setLocalStorageDateVig();
   }
 
   changeEndDateManeuver(event) {
@@ -1003,15 +1003,33 @@ export class EventsManeuversComponent implements OnInit {
     } else {
       this.dateEnd = event;
     }
-
+    this.setLocalStorageDateVig();
     this.maxDateFilter = event;
   }
 
-  validateMethodGet() {
-    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && this.utilities.isNullOrUndefined(this.searchEventByElements)) {
-      this.getEventsFilterForDateRange();
+  loadElementsVig(){
+    this.loadingScreenService.startLoading();
+    this.elementsService.getAllElementsByRangeCurrent(moment(this.dateStart).format('YYYY-MM-DD'), moment(this.dateEnd).format('YYYY-MM-DD')).then((elements: any[]) => {
+      elements.forEach((element) => {
+        if (element.substations == null) {
+          element.substations = '';
+        }
+      });
+      this.elementsEvents = [...elements];
+      this.loadingScreenService.stopLoading();
+    });
+  }
+
+  setLocalStorageDateVig(){
+    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd)) {
+      this.loadElementsVig();
+      localStorage.removeItem('dateElementsVig');
+      localStorage.setItem('dateElementsVig',JSON.stringify({dateStart: moment(this.dateStart).format('YYYY-MM-DD'), dateEnd: moment(this.dateEnd).format('YYYY-MM-DD')}));
     }
-    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {
+  }
+
+  validateMethodGet() {
+    if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd)) {
       this.getEventsFilterForDateRange();
     }
     if ((this.utilities.isNullOrUndefined(this.dateStart) || this.utilities.isNullOrUndefined(this.dateEnd)) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {

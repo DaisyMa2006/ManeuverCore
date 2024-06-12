@@ -17,12 +17,14 @@ import {SioAlertService} from '@shared/services/sio-alerts.service';
 import {SioNotification} from '@shared/interface/notification.interface';
 import {EventsService} from '@services/sio/events.service';
 import {EventsServiceMock} from '@mocks/servicesMock/eventsServiceMock';
+import { ElementsService } from '@services/sio/elements.service';
 
 describe('ModalSeguimientoCnoComponent', () => {
   let component: ModalSeguimientoCnoComponent;
   let fixture: ComponentFixture<ModalSeguimientoCnoComponent>;
   let followUpService: FollowUpService;
   let loadingService: LoadingScreenService;
+  let elementsService: ElementsService;
   let sioAlertSpy: jasmine.SpyObj<SioAlertService>;
   let mockAllElements: any[];
   let allElements: any[];
@@ -41,6 +43,7 @@ describe('ModalSeguimientoCnoComponent', () => {
       ],
       providers: [
         ElementsServiceEvent,
+        ElementsService,
         SioNotification,
         {provide: AuthenticationService, useClass: AuthenticationMock},
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
@@ -72,6 +75,7 @@ describe('ModalSeguimientoCnoComponent', () => {
     component = fixture.componentInstance;
     followUpService = TestBed.get(FollowUpService);
     sioAlertSpy = TestBed.get(SioAlertService);
+    elementsService = TestBed.get(ElementsService);
     fixture.detectChanges();
   });
 
@@ -223,11 +227,46 @@ describe('ModalSeguimientoCnoComponent', () => {
     component.showModalSucces();
   });
   it('shoudl toolbar add new elements', () => {
+        // localStorage.setItem('dateElementsVigCNO', JSON.stringify({dateStart: '2024-01-01',dateEnd:'2024-01-30'}));
+    localStorage.setItem('dateElementsVigCNO', null);
+    spyOn(elementsService, 'getAllElementsByRangeCurrent').and.returnValue(Promise.resolve([]));
     component.modalElementMaster = jasmine.createSpyObj('modalElementMaster', ['showModal']);
     const itemMock = {item: {id: 'btnNewElement'}};
     component.toolbarEventsClick(itemMock);
     expect(component.modalElementMaster.showModal).toHaveBeenCalled();
   });
+
+  it('shoudl toolbar add new elements with filters dates', () => {
+    localStorage.setItem('dateElementsVigCNO', JSON.stringify({dateStart: '2024-01-01',dateEnd:'2024-01-30'}));
+    spyOn(elementsService, 'getAllElementsByRangeCurrent').and.returnValue(Promise.resolve([]));
+    component.modalElementMaster = jasmine.createSpyObj('modalElementMaster', ['showModal']);
+    const itemMock = {item: {id: 'btnNewElement'}};
+    component.toolbarEventsClick(itemMock);
+    expect(elementsService.getAllElementsByRangeCurrent).toHaveBeenCalled();
+  });
+
+  it('shoudl toolbar add new elements with filters dates not equals', () => {
+    component.localStarDate = '2024-01-01';
+    component.localEndDate = '2024-01-30';
+    localStorage.setItem('dateElementsVigCNO', JSON.stringify({dateStart: '2024-01-01',dateEnd:'2024-01-28'}));
+    spyOn(elementsService, 'getAllElementsByRangeCurrent').and.returnValue(Promise.resolve([{id: 1, substations: null}]));
+    component.modalElementMaster = jasmine.createSpyObj('modalElementMaster', ['showModal']);
+    const itemMock = {item: {id: 'btnNewElement'}};
+    component.toolbarEventsClick(itemMock);
+    expect(elementsService.getAllElementsByRangeCurrent).toHaveBeenCalled();
+  });
+
+  it('shoudl toolbar add new elements with filters dates not nulls', () => {
+    component.localStarDate = '2024-01-01';
+    component.localEndDate = '2024-01-30';
+    localStorage.setItem('dateElementsVigCNO', JSON.stringify({dateStart: '2024-01-01',dateEnd:'2024-01-30'}));
+    component.allElementsVig = [{id: 1, esquemaCalidad: 'Str'}];
+    component.modalElementMaster = jasmine.createSpyObj('modalElementMaster', ['showModal']);
+    const itemMock = {item: {id: 'btnNewElement'}};
+    component.toolbarEventsClick(itemMock);
+    expect(component.modalElementMaster.showModal).toHaveBeenCalled();
+  });
+
   it('shoudl toolbar add new events', () => {
     component.modalEventsmaster = jasmine.createSpyObj('modalEventsmaster', ['showModalEvent']);
     const itemMock = {item: {id: 'btnNewEvents'}};
