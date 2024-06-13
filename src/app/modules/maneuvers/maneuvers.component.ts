@@ -2233,20 +2233,23 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let consignmentUpdate = this.data.find(consignmentItem => consignmentItem.consecutive == updatedConsignment.Consecutive);
     let maneuversConsignment: boolean = false;
     let errorInUpdateConsingment: number = 0;
-    if (updatedConsignment.NewStatusId == environment.consignmentState.executed) {
+    if (updatedConsignment.NewStatusId == environment.consignmentState.executedId) {
       let consignmentsGroupFilter = this.data.some(consignment => consignment.flowConsignmentGroup.flowGroupConsecutive == consignmentUpdate.flowConsignmentGroup.flowGroupConsecutive && consignment.consecutive != consignmentUpdate.consecutive && consignment.actualStatusId != environment.consignmentState.executed);
       
       maneuversConsignment = consignmentsGroupFilter ? false : consignmentUpdate.flows.some(flowItem => (flowItem.flowStatusId == environment.approved) || (flowItem.flowStatusId == environment.inaction));
       //Presentación de errores segun maniobras, afectaciones y cambios de estado
       errorInUpdateConsingment = this.getErrorInUpdateConsingment(updatedConsignment,consignmentUpdate,maneuversConsignment);
 
-    } else if (updatedConsignment.NewStatusId == environment.consignmentState.cancelled || updatedConsignment.NewStatusId == environment.consignmentState.reprogrammed) {
+    } else if (updatedConsignment.NewStatusId == environment.consignmentState.cancelledId || updatedConsignment.NewStatusId == environment.consignmentState.reprogrammedId) {
       let statusConsignment = (consignmentUpdate.actualStatusId == environment.consignmentState.inExecution) ||
         (consignmentUpdate.actualStatusId == environment.consignmentState.inExecutionSuspended) ||
         (consignmentUpdate.actualStatusId == environment.consignmentState.executed);
 
       maneuversConsignment = consignmentUpdate.flows.some(flowItem => (flowItem.flowStatusId == environment.inaction) || (flowItem.flowStatusId == environment.finished) || (flowItem.flowStatusId == environment.validated));
       errorInUpdateConsingment = this.getManeuversConsignmentOtherRule(statusConsignment,maneuversConsignment);
+      if(this.utilities.isNullOrUndefined(this.formModalCauseStatus.value.observation) || this.formModalCauseStatus.value.observation == ""){
+        errorInUpdateConsingment = 7;
+      }
     }
 
     if (!this.utilities.isNullOrUndefined(errorInUpdateConsingment) && errorInUpdateConsingment != 0) {
@@ -2309,6 +2312,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         break;
       case 6:
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado en ejecución, finalizada o validada.'
+        break;
+      case 7:
+        message = 'No es posible actualizar el estado de la consignación porque se necesita que el campo observación sea diligenciado.'
         break;
     }
     if(message != null){

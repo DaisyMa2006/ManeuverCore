@@ -1281,7 +1281,7 @@ describe('ManeuversComponent', () => {
     component.hideModals = () => { }
     spyOn(component.sioAlert, 'userMessages');
     spyOn(maneuversService, 'updateAffectation').and.returnValue(Promise.resolve());
-    component.saveChangeAffectation(arg)
+    component.saveChangeAffectation(arg,[arg],0)
     expect(maneuversService.updateAffectation).toHaveBeenCalled();
   })
 
@@ -1289,7 +1289,7 @@ describe('ManeuversComponent', () => {
     const arg = new AffectationModel();
     component.hideModals = () => { }
     spyOn(maneuversService, 'updateAffectation').and.returnValue(Promise.reject({ status: 400 }));
-    component.saveChangeAffectation(arg)
+    component.saveChangeAffectation(arg,[arg],0)
     expect(maneuversService.updateAffectation).toHaveBeenCalled();
   })
 

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {DialogComponent} from '@syncfusion/ej2-angular-popups';
 import {environment} from '../../../environments/environment';
 import {GridModel, PageSettingsModel, SearchSettingsModel, ToolbarItems} from '@syncfusion/ej2-angular-grids';
@@ -18,6 +18,7 @@ import sioAlertMessage from '@utils/template/sioAlertMessage';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {DateComponent} from '@components/date/date.component';
 import { AuthenticationService } from '@auth/authentication.service';
+import { ElementsService } from '@services/sio/elements.service';
 
 @Component({
   selector: 'app-modal-seguimiento-cno',
@@ -58,18 +59,21 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   @ViewChild('modalDialog') public $modalDialog: DialogComponent;
   @ViewChild('modalEventsMaster') public modalEventsmaster: ModalEventsMastersComponent;
   @ViewChild('modalElementsMaster') public modalElementMaster: ModalElementsMasterComponent;
-
+  @Input() allElementsVig: any[];
   @Output() updateGridAction = new EventEmitter<any>();
 
   detail = {
     actionObjectId: '',
     elementId: ''
   };
+  localStarDate: any;
+  localEndDate: any;
 
   constructor(
     private loadingService: LoadingScreenService,
     private followUpService: FollowUpService,
     private sioAlertService: SioAlertService,
+    private elementsService: ElementsService,
     private elementControllerService: ElementControllerService,
     private elementsServiceEvent: ElementsServiceEvent,
     private auth: AuthenticationService) {
@@ -126,13 +130,42 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   toolbarEventsClick(args: any): void {
     const {item: {id}} = args;
     if (id === 'btnNewElement') {
-      this.modalElementMaster.showModal(
-        [],
-        this.allElements.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR ||
-          itemElement.esquemaCalidad === environment.systemSTN));
+      let dateElementsVigCNO = JSON.parse(localStorage.getItem('dateElementsVigCNO'));
+      this.utilities.isNullOrUndefined(dateElementsVigCNO) ? this.modalElementMaster.showModal([],this.allElements.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR || itemElement.esquemaCalidad === environment.systemSTN)) 
+      : this.showModalElementos(dateElementsVigCNO);
     } else {
       this.modalEventsmaster.showModalEvent();
     }
+  }
+
+  showModalElementos(dateElementsVigCNO) {
+    if(this.utilities.isNullOrUndefined(this.localStarDate) && this.utilities.isNullOrUndefined(this.localEndDate)){
+      this.localStarDate = moment(dateElementsVigCNO.dateStart).format('YYYY-MM-DD');
+      this.localEndDate =  moment(dateElementsVigCNO.dateEnd).format('YYYY-MM-DD');
+      this.loadElementsVig();
+    }else{
+      if(this.localStarDate != moment(dateElementsVigCNO.dateStart).format('YYYY-MM-DD') || this.localEndDate != moment(dateElementsVigCNO.dateEnd).format('YYYY-MM-DD')){
+        this.localStarDate = moment(dateElementsVigCNO.dateStart).format('YYYY-MM-DD');
+        this.localEndDate =  moment(dateElementsVigCNO.dateEnd).format('YYYY-MM-DD');
+        this.loadElementsVig();
+      }else{
+        this.modalElementMaster.showModal([],this.allElementsVig.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR || itemElement.esquemaCalidad === environment.systemSTN));
+      }
+    }
+  }
+
+  loadElementsVig(){
+    this.loadingService.startLoading();
+    this.elementsService.getAllElementsByRangeCurrent(this.localStarDate, this.localEndDate).then((elements: any[]) => {
+      elements.forEach((element) => {
+        if (element.substations == null) {
+          element.substations = '';
+        }
+      });
+      this.allElementsVig = [...elements];
+      this.modalElementMaster.showModal([],this.allElementsVig.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR || itemElement.esquemaCalidad === environment.systemSTN));
+      this.loadingService.stopLoading();
+    });
   }
 
   saveEventMaster(): void {

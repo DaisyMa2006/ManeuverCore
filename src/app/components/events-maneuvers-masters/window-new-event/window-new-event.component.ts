@@ -1,4 +1,4 @@
-import {Component, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import {Component, Input, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import {EventsService} from '@services/sio/events.service';
 import {LoadingScreenService} from '@services/sio/loading-screen.service';
 import {DialogComponent} from '@syncfusion/ej2-angular-popups';
@@ -26,6 +26,7 @@ import {ActivatedRoute} from '@angular/router';
 import {SignalRService} from 'src/app/events/signalr.service';
 import {DatetimeComponent} from '@components/datetime/datetime.component';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { ElementsService } from '@services/sio/elements.service';
 
 
 @Component({
@@ -118,6 +119,7 @@ export class WindowNewEvent implements OnInit {
     private loadingScreenService: LoadingScreenService,
     private signalRService: SignalRService,
     private route: ActivatedRoute,
+    private elementsService: ElementsService,
     private elementControllerService: ElementControllerService,
     private sioAlertService: SioAlertService,
     private typeValuesService: TypeValuesService,
@@ -224,7 +226,10 @@ export class WindowNewEvent implements OnInit {
 
   // Carga de todos lo elementos en indexDB
   getAllElements() {
-    this.elementControllerService.index()
+    this.loadingScreenService.startLoading();
+    let elementsVigCache: any = JSON.parse(localStorage.getItem('dateElementsVig'));
+    if(this.utilities.isNullOrUndefined(elementsVigCache)){
+      this.elementControllerService.index()
       .then((data) => {
         data[0].forEach((element) => {
           if (element.substations == null) {
@@ -232,10 +237,22 @@ export class WindowNewEvent implements OnInit {
           }
         });
         this.allElements = data[0];
+        this.loadingScreenService.stopLoading();
       })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
       });
+    }else{
+      this.elementsService.getAllElementsByRangeCurrent(elementsVigCache.dateStart, elementsVigCache.dateEnd).then((elements: any[]) => {
+        elements.forEach((element) => {
+          if (element.substations == null) {
+            element.substations = '';
+          }
+        });
+        this.allElements = [...elements];
+        this.loadingScreenService.stopLoading();
+      });
+    }
   }
 
   // Define valores por defecto del evento
