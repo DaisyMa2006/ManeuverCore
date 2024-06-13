@@ -64,7 +64,7 @@
             </div>
             <div class="col-md-4">
               <span class="label"><strong>Elemento </strong></span><br>
-              <ejs-multiselect id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent'
+              <ejs-multiselect cssClass="custom-multiselect" id='multiselect-checkbox' #elementsCheck [dataSource]='listFilteredElementsEvent'
                                [allowFiltering]="true"
                                [placeholder]='"Selección de elementos"' [fields]='fields' [value]='elementsSelected'
                                [popupWidth]='popupWidth'
@@ -213,7 +213,7 @@
                                               [text]="'Seleccione Elemento'"
                                               (valueChange)="onChangeSelectElement($event, actionDetail)"
                                               [value]="'id'" [description]="'name'" [enableClear]="false"
-                                              [defaultValue]="detail.elementId" [valuePopupWidth]="'590px'">
+                                              [defaultValue]="detail.elementId">
                                 </dropdownlist>
                                 <span class="sio-message-error"
                                       *ngIf="detail.errorElement">El campo Elemento es obligatorio.</span>
