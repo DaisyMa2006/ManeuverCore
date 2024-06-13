@@ -36,7 +36,7 @@
                                 <div class="row mx-1">
                                     <label class="title m-0">Agente</label>
                                     <div class="w-100">
-                                        <ejs-multiselect #multiselectOperador [value]='operadorValue' [dataSource]='operadorList'
+                                        <ejs-multiselect cssClass="custom-multiselect" #multiselectOperador [value]='operadorValue' [dataSource]='operadorList'
                                             [mode]='"Box"' [fields]='fields' [showDropDownIcon]='true'>
                                         </ejs-multiselect>
                                     </div>
@@ -46,7 +46,7 @@
                                 <div class="row mx-1">
                                     <label class="title m-0">Clasificación</label>
                                     <div class="w-100">
-                                        <ejs-multiselect #multiselectClassification [value]='classificationValue'
+                                        <ejs-multiselect cssClass="custom-multiselect" #multiselectClassification [value]='classificationValue'
                                             [dataSource]='classificationList' [mode]='"Box"' [fields]='fields'
                                             [showDropDownIcon]='true'>
                                         </ejs-multiselect>
