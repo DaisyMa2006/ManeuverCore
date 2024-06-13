@@ -991,7 +991,6 @@ export class EventsManeuversComponent implements OnInit {
   onModalClosed(event) {
     if (event) {
       this.grid.clearSelection();
-      this.validateMethodGet();
     }
   }
 
