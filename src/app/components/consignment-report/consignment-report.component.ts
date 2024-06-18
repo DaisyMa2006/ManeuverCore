@@ -304,7 +304,8 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.origin = dataSelect['maintenanceOrigin'];
     this.descriptionWork = dataSelect['descriptionWork'];
     this.observations = dataSelect['observations'];
-    this.observationCnd = dataSelect['observationCnd'];
+    this.observationCnd = dataSelect['observationCnd'].includes("[la compañía asociada al usuario]") ? dataSelect['observationCnd'].replace("[la compañía asociada al usuario]", dataSelect['element'].companyShortName) :
+    dataSelect['element'].companyShortName + dataSelect['observationCnd'];
     this.conditionEmergency = dataSelect['conditionEmergency'];
     this.observationEmergency = dataSelect['observationEmergency'];
   }
