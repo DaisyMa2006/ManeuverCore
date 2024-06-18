@@ -1,13 +1,13 @@
 <ejs-dropdownlist 
     #combobox 
     ngControlDefault
+    cssClass="custom-dropdown"
     [dataSource]='data'
     [fields]=fields 
     placeholder={{text}} 
     [enabled]=enabled 
     [value]='defaultValue'
     [id]='id'
-    popupWidth={{valuePopupWidth}}
     (change)="change()"
     [showClearButton]="enableClear"
     (actionComplete)="actionCompleteEvent($event)">
