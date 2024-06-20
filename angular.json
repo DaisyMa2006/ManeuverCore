@@ -67,7 +67,7 @@
             }
           },
           "configurations": {
-            "production": {
+            "prod": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -136,6 +136,38 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.gc.ts"
+                }
+              ],
+              "outputHashing": "none",
+              "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
+            },
+            "quality": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.quality.ts"
+                }
+              ],
+              "outputHashing": "none",
+              "namedChunks": false,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "sourceMap": false,
+              "optimization": true,
+              "aot": true,
+              "buildOptimizer": true
+            },
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.production.ts"
                 }
               ],
               "outputHashing": "none",
