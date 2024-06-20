@@ -991,7 +991,6 @@ export class EventsManeuversComponent implements OnInit {
   onModalClosed(event) {
     if (event) {
       this.grid.clearSelection();
-      this.validateMethodGet();
     }
   }
 
@@ -1011,22 +1010,22 @@ export class EventsManeuversComponent implements OnInit {
     this.maxDateFilter = event;
   }
 
-  validateMethodGet() {
+  async validateMethodGet() {
     if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && this.utilities.isNullOrUndefined(this.searchEventByElements)) {
-      this.getEventsFilterForDateRange();
+      await this.getEventsFilterForDateRange();
     }
     if (!this.utilities.isNullOrUndefined(this.dateStart) && !this.utilities.isNullOrUndefined(this.dateEnd) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {
-      this.getEventsFilterForDateRange();
+      await this.getEventsFilterForDateRange();
     }
     if ((this.utilities.isNullOrUndefined(this.dateStart) || this.utilities.isNullOrUndefined(this.dateEnd)) && !this.utilities.isNullOrUndefined(this.searchEventByElements)) {
-      this.searchEventsByElement(this.searchEventByElements);
+      await this.searchEventsByElement(this.searchEventByElements);
     }
   }
 
   //filtra por fecha
-  getEventsFilterForDateRange() {
+  async getEventsFilterForDateRange() {
     this.loadingScreenService.startLoading();
-    this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd HH:mm'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd HH:mm'))
+    await this.eventManerversControllerService.getEventsByDateRange(this.datePipe.transform(this.dateStart, 'yyyy-MM-dd HH:mm'), this.datePipe.transform(this.dateEnd, 'yyyy-MM-dd HH:mm'))
       .then((data) => {
         if (!this.utilities.isNullOrUndefined(this.searchEventByElements)) {
           data = [...this.filterEventsForElementField(data)];

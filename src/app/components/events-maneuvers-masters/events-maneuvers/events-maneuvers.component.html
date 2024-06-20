@@ -474,7 +474,7 @@
   </div>
 </div>
 
-<create-event-modal #createEvent [statusEvent]="statusEvent" [classificationList]="classificationList"
+<create-event-modal (validateMethodGet)="validateMethodGet()" #createEvent [statusEvent]="statusEvent" [classificationList]="classificationList"
                     [detailedCauses]="detailedCauses" [eventCategories]="eventCategories" [allElements]="elementsEvents"
                     (modalClosed)="onModalClosed($event)"></create-event-modal>
 <maneuver-input-mode #maneuverModeInput (maneuverInputMode)="entryMode($event)"></maneuver-input-mode>
