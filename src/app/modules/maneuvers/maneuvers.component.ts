@@ -1156,7 +1156,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         if ((moment(aff.realStartDate).toDate() < moment(mapObjectUpdateDefault.RealDate).toDate()) || updatedData.removeRealEndDate) {
           updatedDataTemp.id = aff.id;
           updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
-          updatedDataTemp.RealStartDate = updatedData.RealStartDate;
+          updatedDataTemp.RealStartDate = aff.realStartDate;
           if(updatedData.removeRealEndDate)
             updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
           else
@@ -1340,10 +1340,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveChangeAffectation(affectationData: AffectationModel, updatedDataAffectations : Array<AffectationModel>, index: number) {
     this.maneuversService.updateAffectation(affectationData)
       .then(() => {
+        debugger
         if (this.isOneAffectation) { this.thenInAffectation(affectationData) }
         if(updatedDataAffectations.length > 0 && updatedDataAffectations.length == index){
           this.hideModals();
           this.sioAlert.userMessages('success', 'Las afectaciones han sido actualizadas');
+          this.loadingScreenService.stopLoading();
         }
         this.clearForm();
       })
@@ -1553,11 +1555,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     const index = this.data.findIndex(item => item.consecutive == data.id);
     const element = this.data.filter(consignment => consignment.id === data.id)[0].affectations.filter(typeAffectation =>
       (new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD'))
-        || (new Date(moment(this.date).format('YYYY-MM-DD')) >= new Date(moment(typeAffectation.scheduledStartDate).format('YYYY-MM-DD'))
-              && new Date(moment(this.date).format('YYYY-MM-DD')) <= new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD'))
-              )
-      )
-      && environment.typeAffectations.some( affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)) && data.elementId == typeAffectation.elementId);
+      || (moment(this.date, "MM/DD/YYYY").isSameOrAfter(typeAffectation.scheduledStartDate) && moment(this.date, "MM/DD/YYYY").isSameOrBefore(typeAffectation.scheduledEndDate)))
+      && environment.typeAffectations.some(affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)));
 
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
     const elementsithRealStartDates = element.filter(startDate => startDate.realStartDate != null).length;
@@ -2234,20 +2233,23 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     let consignmentUpdate = this.data.find(consignmentItem => consignmentItem.consecutive == updatedConsignment.Consecutive);
     let maneuversConsignment: boolean = false;
     let errorInUpdateConsingment: number = 0;
-    if (updatedConsignment.NewStatusId == environment.consignmentState.executed) {
+    if (updatedConsignment.NewStatusId == environment.consignmentState.executedId) {
       let consignmentsGroupFilter = this.data.some(consignment => consignment.flowConsignmentGroup.flowGroupConsecutive == consignmentUpdate.flowConsignmentGroup.flowGroupConsecutive && consignment.consecutive != consignmentUpdate.consecutive && consignment.actualStatusId != environment.consignmentState.executed);
       
       maneuversConsignment = consignmentsGroupFilter ? false : consignmentUpdate.flows.some(flowItem => (flowItem.flowStatusId == environment.approved) || (flowItem.flowStatusId == environment.inaction));
       //Presentación de errores segun maniobras, afectaciones y cambios de estado
       errorInUpdateConsingment = this.getErrorInUpdateConsingment(updatedConsignment,consignmentUpdate,maneuversConsignment);
 
-    } else if (updatedConsignment.NewStatusId == environment.consignmentState.cancelled || updatedConsignment.NewStatusId == environment.consignmentState.reprogrammed) {
+    } else if (updatedConsignment.NewStatusId == environment.consignmentState.cancelledId || updatedConsignment.NewStatusId == environment.consignmentState.reprogrammedId) {
       let statusConsignment = (consignmentUpdate.actualStatusId == environment.consignmentState.inExecution) ||
         (consignmentUpdate.actualStatusId == environment.consignmentState.inExecutionSuspended) ||
         (consignmentUpdate.actualStatusId == environment.consignmentState.executed);
 
       maneuversConsignment = consignmentUpdate.flows.some(flowItem => (flowItem.flowStatusId == environment.inaction) || (flowItem.flowStatusId == environment.finished) || (flowItem.flowStatusId == environment.validated));
       errorInUpdateConsingment = this.getManeuversConsignmentOtherRule(statusConsignment,maneuversConsignment);
+      if(this.utilities.isNullOrUndefined(this.formModalCauseStatus.value.observation) || this.formModalCauseStatus.value.observation == ""){
+        errorInUpdateConsingment = 7;
+      }
     }
 
     if (!this.utilities.isNullOrUndefined(errorInUpdateConsingment) && errorInUpdateConsingment != 0) {
@@ -2310,6 +2312,9 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         break;
       case 6:
         message = 'No es posible actualizar el estado de la consignación porque existen flujos de maniobra en estado en ejecución, finalizada o validada.'
+        break;
+      case 7:
+        message = 'No es posible actualizar el estado de la consignación porque se necesita que el campo observación sea diligenciado.'
         break;
     }
     if(message != null){

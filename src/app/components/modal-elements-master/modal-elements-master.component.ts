@@ -44,7 +44,7 @@ export class ModalElementsMasterComponent implements OnInit {
     this.grid.clearFiltering();
   }
   showModal(elementsSelected, elements) {
-    this.allElementsInDB = elements;
+    this.allElementsInDB = [...elements];
     this.elementAsociated = elementsSelected;
     this.modalElements.width = '900px';
     this.modalElements.show();
