@@ -275,7 +275,13 @@ const consignmentsMocks: Array<any> = [
          "date": "0001-01-01T00:00:00",
          "groupNumber": 0,
          "flowGroupConsecutive": null
-      }
+      },
+      "maintenanceOrigin": "Expansion",
+      "descriptionWork": "Trabajos asociados al origen de mantenimiento de la consignación",
+      "observations": "Bajo esta consignación no se energizan nuevos activos\nProyecto de expansión asociado: GENP-449_Cambio de Nivel de Tension San jose\nNinguna",
+      "observationCnd": "CODENSA S.A. E.S.P. debe informar a los agentes involucrados o afectados por esta intervención.\nNo trabajar en periodos de máxima demanda P19, P20 y P21",
+      "conditionEmergency": null,
+      "observationEmergency": null
    }
 ]
 export const consignmentsGroupListMocks: Array<any> = [

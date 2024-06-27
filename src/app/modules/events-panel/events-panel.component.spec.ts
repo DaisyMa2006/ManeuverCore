@@ -9,18 +9,20 @@ import { statusEventMock } from '@mocks/statusMock';
 import { AuthenticationMock } from '@utils/mocks/authenticationMock';
 import { UserMocks } from '@utils/mocks/userLogginMock';
 import { ExceptionLogBitacoraService } from 'src/app/api/services/sio/exception-log-bitacora.service';
-import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 
 import { EventsPanelComponent } from './events-panel.component';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import { DbServiceMock } from '@utils/mocks/servicesMock/DbServiceMock';
+import { DbService } from 'src/app/db/indexeddb.service';
 
 describe('EventsPanelComponent', () => {
   let component: EventsPanelComponent;
   let fixture: ComponentFixture<EventsPanelComponent>;
-  let typeValuesService: TypeValuesService;
   let service: AuthenticationService;
   let userLogginMock = new UserMocks();
+  let typeValuesControllerService: TypeValuesControllerService;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -33,9 +35,10 @@ describe('EventsPanelComponent', () => {
         RouterTestingModule
       ],
       providers: [
-        TypeValuesService,
+        TypeValuesControllerService,
         { provide: AuthenticationService, useClass: AuthenticationMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
+        {provide: DbService, useClass:DbServiceMock},
         {provide: ActivatedRoute, useValue: {
           snapshot: {
             paramMap: convertToParamMap(
@@ -61,7 +64,7 @@ describe('EventsPanelComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EventsPanelComponent);
-    typeValuesService = TestBed.get(TypeValuesService);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
     service = TestBed.get(AuthenticationService);
     service.user = () => {
       return userLogginMock.loadUserLogginMock();
@@ -75,8 +78,8 @@ describe('EventsPanelComponent', () => {
   });
 
   it('should test service when this return for the then', () => {
-    spyOn(typeValuesService, 'getbytype').and.resolveTo({});
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue([{id:'1'}])
     component.getStatusEvent();
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   });
 });

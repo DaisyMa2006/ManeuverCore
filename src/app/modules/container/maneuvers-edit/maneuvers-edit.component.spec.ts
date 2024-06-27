@@ -800,9 +800,9 @@ it('should delete flow when panel is not typicalsFlows and service return a erro
   });
 
   it('should test service when them return for the catch', () => {
-    spyOn(typeValuesService, 'getbytype').and.returnValue(Promise.reject({ status: 400 }));
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue(Promise.reject({status: 400}))
     component.getActionsByGroupAction('');
-    expect(typeValuesService.getbytype).toHaveBeenCalled();
+    expect(typeValuesControllerService.typeValuesFilter).toHaveBeenCalled();
   });
 
   it('should set short name in actions', () => {
