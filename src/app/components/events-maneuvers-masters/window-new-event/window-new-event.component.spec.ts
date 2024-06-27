@@ -1,5 +1,5 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, QueryList } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpModule } from '@angular/http';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -10,7 +10,6 @@ import { ActionsTemporaryService } from '@services/sio/actionTemporary.service';
 import { EventsService } from '@services/sio/events.service';
 import { ExceptionLogBitacoraService } from '@services/sio/exception-log-bitacora.service';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
-import { TypeValuesService } from '@services/sio/type-values.service';
 import { DatetimeKendoComponent } from '@shared/components/datetimeKendo/datetime.component';
 import { SioAlertService } from '@shared/services/sio-alerts.service';
 import { RadioButtonComponent } from '@syncfusion/ej2-angular-buttons';
@@ -26,6 +25,7 @@ import { statusEventMock } from '@utils/mocks/statusMock';
 import * as moment from 'moment';
 import { of, throwError } from 'rxjs';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { SignalRService } from 'src/app/events/signalr.service';
 import { WindowNewEvent } from './window-new-event.component';
@@ -35,12 +35,13 @@ describe('WindowNewEvent', () => {
   let fixture: ComponentFixture<WindowNewEvent>;
   let eventsService: EventsService;
   let elementControllerService: ElementControllerService;
-  let typeValuesService: TypeValuesService;
   let actionsTemporaryService: ActionsTemporaryService;
   let service: AuthenticationService;
   let objectPermissions = new objectPermissionsMock();
   let serviceSignal: SignalRService;
   let sioAlertService: SioAlertService;
+  let typeValuesControllerService: TypeValuesControllerService;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ WindowNewEvent ],
@@ -54,9 +55,9 @@ describe('WindowNewEvent', () => {
         ElementControllerService,
         LoadingScreenService,
         EventsService,
-        TypeValuesService,
         AuthenticationService,
         ActionsTemporaryService,
+        TypeValuesControllerService,
         { provide: DbService, useClass: DbServiceMock },
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
       ],
@@ -73,10 +74,10 @@ describe('WindowNewEvent', () => {
     eventsService = TestBed.get(EventsService);
     elementControllerService = TestBed.get(ElementControllerService);
     actionsTemporaryService = TestBed.get(ActionsTemporaryService);
-    typeValuesService = TestBed.get(TypeValuesService);
     service = TestBed.get(AuthenticationService);
     serviceSignal = TestBed.get(SignalRService);
     sioAlertService = TestBed.get(SioAlertService);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
     serviceSignal.broadCastListener = function (any, callback) { callback([]); };
     service.user = () => { return { id: 1, name: "Pepito", roles: []};};
     service.objectPermissions = () => { return objectPermissions.loadPermissions().slice()};
@@ -85,7 +86,7 @@ describe('WindowNewEvent', () => {
 
   it('should create', () => {
     spyOn(elementControllerService,'index').and.returnValue(Promise.resolve(elementsIndexDbMock));
-    spyOn(typeValuesService,'getbytype').and.returnValue(Promise.resolve(statusEventMock));
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue(Promise.resolve(statusEventMock));
     spyOn(eventsService,'getEventById').and.returnValue(Promise.resolve(eventMock));
     component.actionsTemporary = eventActionTemporaryMock.slice();
     component.updateActionsTemporaryModeListener = function () {
