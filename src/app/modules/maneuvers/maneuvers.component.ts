@@ -1623,11 +1623,16 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   }
 
   changeLevelImpactEvent(data: any) {
-    this.dateResult = this.date;
-    this.loadingScreenService.startLoading();
-    this.openLockedImpact(data, this.data);
-    this.QuestionOne();
-    this.updateOperativeLevelImpact();
+    if(data.element.typeId != 'UnidadTermica'){
+      this.dateResult = this.date;
+      this.loadingScreenService.startLoading();
+      this.openLockedImpact(data, this.data);
+      this.QuestionOne();
+      this.updateOperativeLevelImpact();
+    }
+    else {
+      this.sioAlert.userMessages('info', 'El elemento es de tipo Unidad térmica y no puede tener impacto operativo');
+    }
   }
 
   openLockedImpact(data: any, dataGrid: any) {
@@ -1721,7 +1726,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         affe.causeRealEndDateChangeId = event.data.causeRealEndDateChangeId;
         affe.additionalInformation = affectation.affectationType.description;
         if (affectation.aditionalInfo.endsWith(',') || affectation.aditionalInfo.startsWith(',')) {
-          affe.additionalDetail = affectation.aditionalInfo.replace(/,/g, '');
+          affe.additionalDetail = affectation.aditionalInfo.replace(/-|,/g, '');
         } else if (affectation.aditionalInfo.startsWith('-')) {
           affe.additionalDetail = affectation.aditionalInfo.replace('-,', '');
         } else {

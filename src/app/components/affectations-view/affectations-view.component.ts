@@ -69,9 +69,8 @@ export class AffectationsViewComponent implements OnInit {
           affectation.date = affectation.type == 'Inicio' ? affectationItem.scheduledStartDate : affectationItem.scheduledEndDate;
           affectation.flagColor = affectation.type == 'Inicio' ? affectationItem.flagStartColor : affectationItem.flagEndColor;
           affectation.affectationName = affectationItem.affectationType.value;
-          affectation.details = affectationItem.aditionalInfo;
           if (affectationItem.aditionalInfo.endsWith(',') || affectationItem.aditionalInfo.startsWith(',')) {
-            affectation.details = affectationItem.aditionalInfo.replace(/,/g, '');
+            affectation.details = affectationItem.aditionalInfo.replace(/-|,/g, '');
           } else if (affectationItem.aditionalInfo.startsWith('-')) {
             affectation.details = affectationItem.aditionalInfo.replace('-,', '');
           } else {

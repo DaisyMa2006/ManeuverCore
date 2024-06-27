@@ -37,6 +37,7 @@ export class CreateEventModalComponent implements OnInit {
 
   @Output() modalClosed = new EventEmitter();
   @Output() refreshGrid = new EventEmitter();
+  @Output() validateMethodGet = new EventEmitter();
 
   @ViewChild('elementsCombo') elementsCombo: ComboboxComponent;
   @ViewChild('classificationCombo') classificationCombo: ComboboxComponent;
@@ -83,20 +84,17 @@ export class CreateEventModalComponent implements OnInit {
   constructor(private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
     private eventManerversControllerService: EventsService,
-    private eventManeuverServiceEvent: EventManeuverServiceEvent,
     private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.event.date = this.date;
     this.typesList = environment.typesNewEvent;
     this.event.hasVoltageEvents = this.event.hasFrecuencyEvents = this.event.hasDNA = false;
     this.validated = this.auth.objectPermissions();
-
   }
 
   ngOnInit() {
     $('#elementsModal').draggable({ handle: '.modal-header' });
     this.dataCANO = environment.yesNotList;
-
   }
 
   redirectLinkManeuvers(){
@@ -380,12 +378,17 @@ export class CreateEventModalComponent implements OnInit {
     }
   }
 
-  callAfterThen() {
+  async callAfterThen() {
+    debugger;
     this.clearForm();
+    this.stateCombo.defaultValue = undefined;
     this.modalClosed.emit(true);
     this.blockButtonSave = false;
     this.createEventModal.hide();
-    this.loadingScreenService.stopLoading();
+    await this.validateMethodGet.emit();
+    setTimeout(() => {
+      this.loadingScreenService.stopLoading();
+  }, 2000);
   }
 
   callAfterCatch(error) {
