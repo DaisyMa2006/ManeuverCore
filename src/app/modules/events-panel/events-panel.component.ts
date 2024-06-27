@@ -1,6 +1,4 @@
-import { EventsMastersComponent } from './../../components/events-maneuvers-masters/events-masters/events-masters.component';
 import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import sioAlertMessage from 'src/app/utils/template/sioAlertMessage';
 import { environment } from 'src/environments/environment';
@@ -8,6 +6,7 @@ import Utilities from 'src/app/utils/utilities';
 import { TabComponent } from '@syncfusion/ej2-angular-navigations';
 import { ActivatedRoute } from '@angular/router';
 import { AuthenticationService } from '@auth/authentication.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 @Component({
   selector: 'events-panel',
@@ -25,9 +24,9 @@ export class EventsPanelComponent implements OnInit, AfterViewInit {
   validated = null;
   enabledButtonsActions = false;
 
-  constructor(private typeValuesService: TypeValuesService,
-              private sioAlertService: SioAlertService,
+  constructor(private sioAlertService: SioAlertService,
               private authservice: AuthenticationService,
+              private typeValuesControllerService: TypeValuesControllerService,
               private route: ActivatedRoute) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
@@ -46,7 +45,8 @@ export class EventsPanelComponent implements OnInit, AfterViewInit {
   }
 
   getStatusEvent() {
-    this.typeValuesService.getbytype(environment.type_values.statusEvent).then((data) => {
+    try{
+      let data = this.typeValuesControllerService.typeValuesFilter(environment.type_values.statusEvent);
       data.forEach(itemStatus => {
         if (itemStatus.id === environment.statusForEventMaster.created) {
           this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
@@ -57,10 +57,10 @@ export class EventsPanelComponent implements OnInit, AfterViewInit {
           this.statusEventMasters.push({id: itemStatus.id, value: itemStatus.value});
         }
       });
-    })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    } 
+    catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
 }

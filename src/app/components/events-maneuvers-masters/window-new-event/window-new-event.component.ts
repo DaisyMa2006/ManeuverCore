@@ -16,7 +16,6 @@ import {ActionsTemporaryModel} from '@models/ActionsTemporary.model';
 import {ActionsTemporaryService} from '@services/sio/actionTemporary.service';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import {SioAlertService} from '@shared/services/sio-alerts.service';
-import {TypeValuesService} from '@services/sio/type-values.service';
 import {ElementControllerService} from 'src/app/db/controller/element.controller.service';
 import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {DatetimeKendoComponent} from '@shared/components/datetimeKendo/datetime.component';
@@ -27,6 +26,7 @@ import {SignalRService} from 'src/app/events/signalr.service';
 import {DatetimeComponent} from '@components/datetime/datetime.component';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ElementsService } from '@services/sio/elements.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 
 @Component({
@@ -122,9 +122,9 @@ export class WindowNewEvent implements OnInit {
     private elementsService: ElementsService,
     private elementControllerService: ElementControllerService,
     private sioAlertService: SioAlertService,
-    private typeValuesService: TypeValuesService,
     private auth: AuthenticationService,
     private eventManerversControllerService: EventsService,
+    private typeValuesControllerService: TypeValuesControllerService,
     private actionsTemporaryService: ActionsTemporaryService) {
     this.eventUrlId = this.route.snapshot.paramMap.get('id');
     this.actionClone = this.route.snapshot.paramMap.get('action');
@@ -212,16 +212,17 @@ export class WindowNewEvent implements OnInit {
 
   // Obtiene el listado de estados de eventos
   getStatusEvent() {
-    this.typeValuesService.getbytype(environment.type_values.statusEvent).then((data) => {
+    try{
+      let data = this.typeValuesControllerService.typeValuesFilter(environment.type_values.statusEvent);
       data.forEach(itemStatus => {
         if (itemStatus.id == environment.statusForEventMaster.created && itemStatus.id != environment.statusForEventMaster.validated) {
           this.statusEvent.push(itemStatus);
         }
       });
-    })
-      .catch((error) => {
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    }
+    catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   // Carga de todos lo elementos en indexDB

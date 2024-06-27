@@ -1652,14 +1652,14 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   }
 
   getActionsByGroupAction(typeActionGroup) {
-    this.typeValuesService.getbytype(typeActionGroup.name)
-      .then((actionsByGroup) => {
-        let actionsGroupWithShortName = this.getActionsWithShortName(actionsByGroup);
-        this.actionsByGroupAction.push({'typeId': typeActionGroup.id, 'actions': actionsGroupWithShortName});
-      })
-      .catch((error) => {
-        this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
+    try{
+      let actionsByGroup = this.typeValuesControllerService.typeValuesFilter(typeActionGroup.name);
+      let actionsGroupWithShortName = this.getActionsWithShortName(actionsByGroup);
+      this.actionsByGroupAction.push({'typeId': typeActionGroup.id, 'actions': actionsGroupWithShortName});
+    }
+    catch (error) {
+      this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   getActionsWithShortName(actionsByGroup) {

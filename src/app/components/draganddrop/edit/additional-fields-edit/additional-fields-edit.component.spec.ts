@@ -10,7 +10,6 @@ import { HttpModule } from '@angular/http';
 import { NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { DbService } from 'src/app/db/indexeddb.service';
 import { DbServiceMock } from '@mocks/servicesMock/DbServiceMock';
-import { TypeValuesService } from 'src/app/api/services/sio/type-values.service';
 import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 import { ElementControllerServiceMock } from '@mocks/servicesMock/elementControllerServiceMock';
 import { actionsMock, actionsOperativeAndNotOperative, actionSubirPotenciaActivaMock } from '@mocks/actionsMock';
@@ -29,14 +28,16 @@ import { LocalStorageServiceMock } from '@utils/mocks/servicesMock/localStorageS
 import { ActionsModel } from '@models/Actions.model';
 import { DailyGenerationService } from '@services/sio/daily-generation.service';
 import { of } from 'rxjs';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 describe('AdditionalFieldsEditComponent', () => {
   let component: AdditionalFieldsEditComponent;
   let fixture: ComponentFixture<AdditionalFieldsEditComponent>;
-  let typeValuesService: TypeValuesService;
   let elementsService: ElementsService;
   let actionsService: ActionService;
   let dailyGenerationService: DailyGenerationService;
+  let typeValuesControllerService: TypeValuesControllerService;
+
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ 
@@ -52,11 +53,11 @@ describe('AdditionalFieldsEditComponent', () => {
         HttpClientTestingModule
       ],
       providers: [
-        TypeValuesService,
         ElementsService,
         ActionsServiceEvent,
         ActionService,
         DailyGenerationService,
+        TypeValuesControllerService,
         {provide: ElementControllerService, useClass: ElementControllerServiceMock},
         {provide: DbService, useClass:DbServiceMock},
         {provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock},
@@ -72,7 +73,7 @@ describe('AdditionalFieldsEditComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(AdditionalFieldsEditComponent);
-    typeValuesService = TestBed.get(TypeValuesService);
+    typeValuesControllerService = TestBed.get(TypeValuesControllerService);
     elementsService = TestBed.get(ElementsService);
     actionsService = TestBed.get(ActionService);
     dailyGenerationService = TestBed.get(DailyGenerationService);
@@ -261,7 +262,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action = JSON.parse(JSON.stringify(actionMock));
     let additonalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.list = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue([{id:'1'}]);
     component.setListField(component.action);
     expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
@@ -272,7 +273,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action.equiposCausantes = [{id: "Beq0376", description: "BARRA CHIVOR 230 KV", value: "BARRA CHIVOR 230 KV"}];
     let additonalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.list = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue([{id:'1'}])
     component.setListField(component.action);
     expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
@@ -283,7 +284,7 @@ describe('AdditionalFieldsEditComponent', () => {
     let additonalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.list = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
     component.list[0].description = environment.type_values.esquemaSuplementario.label;
-    spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue([{id:'1'}])
     component.setListField(component.action);
     expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
@@ -293,7 +294,7 @@ describe('AdditionalFieldsEditComponent', () => {
     component.action.actionTypeId = 'c706edba-da80-4e40-ba77-977e47143e4a';
     let additonalFields = JSON.parse(JSON.stringify(additionalFieldsData));
     component.list = additonalFields.filter(fieldType => fieldType.fieldTypeId == environment.listFieldType && fieldType.actionTypeId == component.action.actionTypeId);
-    spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue([{id:'1'}])
     component.setListField(component.action);
     expect(component.listFields.length).toBeGreaterThanOrEqual(0);
   });
@@ -573,7 +574,7 @@ describe('AdditionalFieldsEditComponent', () => {
   it('should load and set list fields', () => {
     component.list = JSON.parse(JSON.stringify(additionalFieldsData));
     component.action = JSON.parse(JSON.stringify(actionMock));
-    spyOn(typeValuesService ,'getbytype').and.returnValue(Promise.resolve([{"id": 1}]));
+    spyOn(typeValuesControllerService,'typeValuesFilter').and.returnValue([{id:'1'}])
     component.loadAndSetListFields(component.action);
     expect(component.listFields.length).toBeGreaterThan(0);
   });
