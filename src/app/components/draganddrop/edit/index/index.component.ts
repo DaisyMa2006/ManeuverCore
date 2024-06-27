@@ -1053,7 +1053,8 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getMatrixByCollectionIndexWithTargets() {
-    this.typeValuesService.getbytype(environment.collections_maneuvers).then((data) => {
+    try {
+      let data = this.typeValuesControllerService.typeValuesFilter(environment.collections_maneuvers);
       this.localStorageService.setMatrixIds(map(data, "id"));
       this.flowServices.getMatrixById(data[0].typeId).then((dataMatrix) => {
         let ids: Array<any> = this.localStorageService.getMatrixIds();
@@ -1064,7 +1065,9 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             });
         });
       });
-    });
+    } catch (error) {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    }
   }
 
   getActionDate(position) {
