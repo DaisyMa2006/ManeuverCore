@@ -1098,7 +1098,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         ScheduledStartDate: !this.utilities.isNullOrUndefined(this.model.ScheduledStartDate) && this.utilities.isNullOrUndefined(this.affectations.ScheduledStartDate) ? this.model.ScheduledStartDate : this.affectations.ScheduledStartDate,
         ScheduledEndDate: !this.utilities.isNullOrUndefined(this.model.ScheduledEndDate) && this.utilities.isNullOrUndefined(this.affectations.ScheduledEndDate) ? this.model.ScheduledEndDate : this.affectations.ScheduledEndDate,
         RealDate: originUpdate == 'updateDateInit' ? updatedData.RealStartDate : updatedData.RealEndDate,
-        CauseRealStartDateChangeId: this.utilities.isNullOrUndefined(updatedData.causeRealStartDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealStartDateChangeId,
+        CauseRealStartDateChangeId: this.utilities.isNullOrUndefined(updatedData.CauseRealStartDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealStartDateChangeId,
         CauseRealEndDateChangeId: this.utilities.isNullOrUndefined(updatedData.CauseRealEndDateChangeId) ? environment.defaultCauseAffectationId : updatedData.CauseRealEndDateChangeId
       };
       
@@ -1157,11 +1157,12 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
           updatedDataTemp.id = aff.id;
           updatedDataTemp.consignmentId = mapObjectUpdateDefault.ConsignmentId;
           updatedDataTemp.RealStartDate = aff.realStartDate;
+          updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealStartDateChangeId;
           if(updatedData.removeRealEndDate)
             updatedDataTemp.removeRealEndDate = updatedData.removeRealEndDate;
           else
             updatedDataTemp.RealEndDate = mapObjectUpdateDefault.RealDate;
-          updatedDataTemp.CauseRealStartDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
+          updatedDataTemp.CauseRealEndDateChangeId = mapObjectUpdateDefault.CauseRealEndDateChangeId;
           updatedDataAffectations.push(updatedDataTemp);
         }
       }
@@ -1340,7 +1341,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   saveChangeAffectation(affectationData: AffectationModel, updatedDataAffectations : Array<AffectationModel>, index: number) {
     this.maneuversService.updateAffectation(affectationData)
       .then(() => {
-        debugger
         if (this.isOneAffectation) { this.thenInAffectation(affectationData) }
         if(updatedDataAffectations.length > 0 && updatedDataAffectations.length == index){
           this.hideModals();
