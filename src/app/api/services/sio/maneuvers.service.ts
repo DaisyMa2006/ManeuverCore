@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
-import { Observable, timer } from 'rxjs';
+import { Observable } from 'rxjs';
 import { ManiobrasModel } from '../../../model/maniobras.model';
-import { catchError, delayWhen, retryWhen } from 'rxjs/operators';
+import { timeout } from 'rxjs/operators';
 
 @Injectable()
 export class ManeuversService {
@@ -36,13 +36,8 @@ export class ManeuversService {
 
   updateConsignmentsAutomatic(data: any, date: any, userId: string, userName: string): Observable<any> {
     return this.httpClient.post(`maneuverconsignment/updateConsignmentsAndAffectations/${date}/${userId}/${userName}`, data)
-      .pipe(
-        retryWhen(errors => errors.pipe(
-          // Use delay or exponential backoff
-          delayWhen((val, index) => timer(index * 1000))
-        )),
-        catchError(this.handleError)
-      );
+    .pipe(timeout(360000))
+    .catch(this.handleError);
   }
 
   updateAffectation(data): Promise<any> {
