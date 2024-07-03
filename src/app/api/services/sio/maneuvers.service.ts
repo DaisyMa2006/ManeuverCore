@@ -36,8 +36,6 @@ export class ManeuversService {
 
   updateConsignmentsAutomatic(data: any, date: any, userId: string, userName: string): Observable<any> {
     return this.httpClient.post(`maneuverconsignment/updateConsignmentsAndAffectations/${date}/${userId}/${userName}`, data)
-    .pipe(retry(3))
-    .catch(this.handleError);
   }
 
   updateAffectation(data): Promise<any> {
