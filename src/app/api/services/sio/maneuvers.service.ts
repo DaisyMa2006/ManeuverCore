@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import { ManiobrasModel } from '../../../model/maniobras.model';
-import { timeout } from 'rxjs/operators';
+import { retry } from 'rxjs/operators';
 
 @Injectable()
 export class ManeuversService {
@@ -36,7 +36,7 @@ export class ManeuversService {
 
   updateConsignmentsAutomatic(data: any, date: any, userId: string, userName: string): Observable<any> {
     return this.httpClient.post(`maneuverconsignment/updateConsignmentsAndAffectations/${date}/${userId}/${userName}`, data)
-    .pipe(timeout(360000))
+    .pipe(retry(3))
     .catch(this.handleError);
   }
 
