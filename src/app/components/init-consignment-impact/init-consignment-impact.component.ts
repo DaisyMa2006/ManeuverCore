@@ -115,9 +115,9 @@ export class InitConsignmentImpactComponent implements OnInit {
         jsonObjectReturn["RealStartDate"] = realStartDate;
       if(this.utilities.isNullOrUndefined(consginment.realEndDate) && !this.manageTask && scheduledEndDate == this.date)
         jsonObjectReturn["RealEndDate"] = realEndDate;
-      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
+      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]) && scheduledStartDate == this.date)
         jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealStartDate;
-      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
+      if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]) && scheduledEndDate == this.date)
         jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealEndDate;
       if(this.utilities.isNullOrUndefined(consginment.realStartDate) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]))
         return;
