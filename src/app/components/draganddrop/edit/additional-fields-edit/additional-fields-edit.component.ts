@@ -1117,10 +1117,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
   valueChangeListWhenCausaDetallada(event, cause){
     this.action.causeOrigin = cause.description
     this.setValueText(cause.description, "Origen")
-    if ((event.itemData.value == environment.type_values.riesgoVidaHumana.description) || (event.itemData.value == environment.type_values.catastrofeNatural.description) || (this.action.causeOrigin == environment.type_values.ActoTerrorismo.description)) {
+    if (((event.itemData.value == environment.type_values.riesgoVidaHumana.description) || (event.itemData.value == environment.type_values.catastrofeNatural.description) || (event.itemData.value == environment.type_values.ActoTerrorismo.description)) && this.action.actionTypeId != environment.type_values.indisponible.id) {
       this.copyActionList = this.additionalFieldsUtils.showDocumentFiled(this.copyActionList, this.originalActionList);
-    }
-    else {
+    }else if(((event.itemData.value == environment.type_values.catastrofeNatural.description) || (event.itemData.value == environment.type_values.ActoTerrorismo.description)) && this.action.actionTypeId == environment.type_values.indisponible.id){
+      this.copyActionList = this.additionalFieldsUtils.showDocumentFiled(this.copyActionList, this.originalActionList);
+    }else {
       this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
     }
     if (cause.description == environment.type_values.esp) {
