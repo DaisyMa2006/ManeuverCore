@@ -378,17 +378,24 @@ export class CreateEventModalComponent implements OnInit {
     }
   }
 
-  async callAfterThen() {
-    debugger;
-    this.clearForm();
-    this.stateCombo.defaultValue = undefined;
-    this.modalClosed.emit(true);
-    this.blockButtonSave = false;
-    this.createEventModal.hide();
-    await this.validateMethodGet.emit();
-    setTimeout(() => {
-      this.loadingScreenService.stopLoading();
-  }, 2000);
+  callAfterThen(): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      try {
+        // Realiza las operaciones sincrónicas necesarias
+        this.clearForm();
+        this.stateCombo.defaultValue = undefined;
+        this.modalClosed.emit(true);
+        this.blockButtonSave = false;
+        this.createEventModal.hide();
+        this.validateMethodGet.emit();
+        setTimeout(() => {
+          this.loadingScreenService.stopLoading();
+          resolve();
+        }, 2000);
+      } catch (error) {
+        reject(error);
+      }
+    });
   }
 
   callAfterCatch(error) {
