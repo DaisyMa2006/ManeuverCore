@@ -276,7 +276,7 @@ describe('CreateEventModalComponent', () => {
     component.event.statusTypeId = "47c1e6db-6432-4f07-a415-933094b8fb25"
     component.event.date = "11/11/2020 11:11"
     component.event.causeTypeId = '123-234'
-    component.callAfterThen = () => { };
+    component.callAfterThen;
     component.callAfterCatch = () => { };
     component.validateEvent();
     expect(component.messageError).toBe('')
@@ -427,7 +427,7 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should call update service', () => {
-    component.callAfterThen = () => { }
+    component.callAfterThen;
     component.callAfterCatch = () => { };
     component.createEventMode = false;
     spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve([{ id: "1" }]))
@@ -436,7 +436,7 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should call callAfterThen from service', () => {
-    component.callAfterThen = () => { }
+    component.callAfterThen;
     component.callAfterCatch = () => { };
     component.createEventMode = false;
     spyOn(eventsService, 'updateEvent').and.returnValue(Promise.resolve());
@@ -445,7 +445,7 @@ describe('CreateEventModalComponent', () => {
   })
 
   it('Should call callAfterCatch from service', () => {
-    component.callAfterThen = () => { };
+    component.callAfterThen;
     component.callAfterCatch = () => { };
     component.createEventMode = true;
     spyOn(eventsService, 'updateEvent').and.returnValue(Promise.reject({ status: 400 }));
