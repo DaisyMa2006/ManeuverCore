@@ -6,7 +6,6 @@ import additionalFieldsUtils from '../../../../utils/template/additionalFieldsUt
 import Utils from '../../../../utils/utils';
 
 //Services
-import { TypeValuesService } from '../../../../api/services/sio/type-values.service';
 import { ElementsService } from '../../../../api/services/sio/elements.service';
 import convertString from '../../../../utils/utilities';
 import { ComboboxComponent } from 'src/app/components/combobox/combobox.component';
@@ -24,6 +23,7 @@ import { isNullOrUndefined } from '@syncfusion/ej2-base';
 import { DailyGenerationService } from '@services/sio/daily-generation.service';
 import { LocalStorageService } from '@services/local-storage.service';
 import { GeneralComponentsService } from '@services/general-components.service';
+import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
 
 declare var require: any
 var $ = require('jquery');
@@ -111,14 +111,14 @@ export class AdditionalFieldsEditComponent implements OnInit {
   sioAlertService: SioAlertService;
 
   constructor(
-    private typeValuesService: TypeValuesService,
     private elementsService: ElementsService,
     private actionService: ActionService,
     private route: ActivatedRoute,
     private actionsServiceEvent: ActionsServiceEvent,
     private dailyGenerationService: DailyGenerationService,
     private generalComponentsService : GeneralComponentsService,
-    private localStorageService : LocalStorageService
+    private localStorageService : LocalStorageService,
+    private typeValuesControllerService: TypeValuesControllerService
     ) {
     this.sioAlertService = this.generalComponentsService.getSioAlertService();
     this.sioAlert = new sioAlertMessage(this.sioAlertService);
@@ -379,14 +379,15 @@ export class AdditionalFieldsEditComponent implements OnInit {
         let fieldNameAction = this.convertString.lowerCaseFirstLetter(item.fieldName)
         let ValueList = action[fieldNameAction];
         if (item.domainTypeId != null) {
-          promises.push(
-            this.typeValuesService.getbytype(item.domainType.name)
-              .then((fields) => {
+          promises.push(new Promise((resolve) => {
+            setTimeout(() => {
+              try {
+                let fields = this.typeValuesControllerService.typeValuesFilter(item.domainType.name);
                 fields = fields.filter(itemFields => !itemFields.disabled);
                 fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, item.domainType.name)];
                 this.listThermanlState = [...fields];
-                this.setListsCausesDetail(item.domainType.name, fields);   
-                           
+                this.setListsCausesDetail(item.domainType.name, fields);
+
                 fields = this.additionalFieldsUtils.setCausesByPanel(fields, item.domainType.name, this.causesActivedByPanel);
                 fields = this.additionalFieldsUtils.setCausesByAction(fields, item.domainType.name, this.matrixActionCause, this.action);
                 if (item.description == environment.type_values.detailedCauses) {
@@ -397,8 +398,8 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 const resultValue = this.setValueCauseDetailCno(item, fields, action, ValueList);
                 fields = resultValue.field;
                 ValueList = resultValue.value;
-                if (item.description == environment.type_values.detailedThermalState) 
-                  fields = this.listThermanlState;                
+                if (item.description == environment.type_values.detailedThermalState)
+                  fields = this.listThermanlState;
                 fields = this.additionalFieldsUtils.deleteCNDInstructionFromList(fields, action.actionTypeId);
                 valueInDB = fields.filter(field => field.id == ValueList)[0];
                 let description = '';
@@ -409,10 +410,13 @@ export class AdditionalFieldsEditComponent implements OnInit {
                 }
                 this.listFields.push([[fields, description], item.label]);
                 this.setValueList(idValueDB, item.label);
-              })
-              .catch((error) => {
+                resolve(true);
+              } catch (error) {
                 this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-              }));
+                resolve(false);
+              }
+            }, 400);
+          }));
         }
       });
     return promises;
@@ -638,19 +642,25 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
       this.listFilterByTypeValues(consignmentList, action);
 
-      this.list.filter(item => item.domainTypeId != null).forEach(itemList => { 
-        promises.push(
-            this.typeValuesService.getbytype(itemList.domainType.name).then((fields) => {
-                fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, itemList.domainType.name)];
-                defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description,itemList.label);  
-                this.listThermanlState = [...fields];
-                this.setListsCausesDetail(itemList.domainType.name, fields);
-                this.setListValuesRf(fields,itemList,action,defaultValueList);
-              })
-              .catch((error) => {
-                this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-              }));
-        });
+      this.list.filter(item => item.domainTypeId != null).forEach(itemList => {
+        promises.push(new Promise((resolve) => {
+          setTimeout(() => {
+            try {
+              let fields = this.typeValuesControllerService.typeValuesFilter(itemList.domainType.name);
+              //contenido
+              fields = [...this.additionalFieldsUtils.changeOptionEvent(fields, itemList.domainType.name)];
+              defaultValueList = this.typePanel == "maneuvers" ? this.getReturnDefaultValue() : this.getDefaultValue(itemList.actionType.description, itemList.label);
+              this.listThermanlState = [...fields];
+              this.setListsCausesDetail(itemList.domainType.name, fields);
+              this.setListValuesRf(fields, itemList, action, defaultValueList);
+              resolve(true);
+            } catch (error) {
+              this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+              resolve(false);
+            }
+          }, 400);
+        }));
+      });
       if(this.action.actionTypeId == environment.type_actions_id[0].enServicio && this.action.elementTypeId == 'UnidadTermica')
         promises.push(this.loadThemralAndConfiguration(false, null, true));
 
@@ -1107,10 +1117,11 @@ export class AdditionalFieldsEditComponent implements OnInit {
   valueChangeListWhenCausaDetallada(event, cause){
     this.action.causeOrigin = cause.description
     this.setValueText(cause.description, "Origen")
-    if ((event.itemData.value == environment.type_values.riesgoVidaHumana.description) || (event.itemData.value == environment.type_values.catastrofeNatural.description) || (this.action.causeOrigin == environment.type_values.ActoTerrorismo.description)) {
+    if (((event.itemData.value == environment.type_values.riesgoVidaHumana.description) || (event.itemData.value == environment.type_values.catastrofeNatural.description) || (event.itemData.value == environment.type_values.ActoTerrorismo.description)) && this.action.actionTypeId != environment.type_values.indisponible.id) {
       this.copyActionList = this.additionalFieldsUtils.showDocumentFiled(this.copyActionList, this.originalActionList);
-    }
-    else {
+    }else if(((event.itemData.value == environment.type_values.catastrofeNatural.description) || (event.itemData.value == environment.type_values.ActoTerrorismo.description)) && this.action.actionTypeId == environment.type_values.indisponible.id){
+      this.copyActionList = this.additionalFieldsUtils.showDocumentFiled(this.copyActionList, this.originalActionList);
+    }else {
       this.copyActionList = this.additionalFieldsUtils.hideDocumentFiled(this.copyActionList);
     }
     if (cause.description == environment.type_values.esp) {
