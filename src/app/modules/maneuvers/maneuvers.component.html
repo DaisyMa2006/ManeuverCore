@@ -165,7 +165,7 @@
                         <e-column field='consecutive' headerText='Código' [filter]='filter' width='80'>
                             <ng-template #template let-data>
                                 <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
-                                    <div class="sio-a-primary" (click)="openconsignmentReportModal(data)">
+                                    <div class="sio-a-primary-consecutive" (click)="openconsignmentReportModal(data)">
                                         {{data.consecutive}}
                                     </div>
                                 </div>
