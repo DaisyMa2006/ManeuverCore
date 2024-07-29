@@ -171,3 +171,16 @@ a-circleRed {
 .font-bold{
   font-weight: 700;
 }
+.sio-a-primary-consecutive {
+  text-decoration: underline;
+  color: #440099;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  &:hover {
+      color: #440099;
+  }
+  .sio-icon {
+      font-size: 1.2rem;
+  }
+}
