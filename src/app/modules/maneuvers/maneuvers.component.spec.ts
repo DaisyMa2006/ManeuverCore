@@ -1867,6 +1867,16 @@ describe('ManeuversComponent', () => {
     component.classifyOperationalImpactRequestConfirmation();
     expect(component).toBeTruthy();
   });
+  it('should valid timeValid', () => {
+
+    let result = component.timeValid(new Date('2024-02-01'), new Date('2024-01-01'))
+    expect(result).toBe(false);
+  });
+
+  it('should changeStartRealDateElement', () => {
+    component.changeStartRealDateElement(null)
+    expect(component.disabledButtonSaveModalDates).toBe(true);
+  });
 
 });
 

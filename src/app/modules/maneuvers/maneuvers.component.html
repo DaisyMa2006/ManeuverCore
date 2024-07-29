@@ -162,10 +162,10 @@
                     (actionBegin)="actionBegin($event)">
                     <e-columns>
                         <e-column field='id' headerText='Id' [visible]="false" [showInColumnChooser]="false"></e-column>
-                        <e-column field='consecutive' headerText='Código' [filter]='filter' width='75'>
+                        <e-column field='consecutive' headerText='Código' [filter]='filter' width='80'>
                             <ng-template #template let-data>
                                 <div *ngIf="validated.DETALLE_CONSIGNACIONES; else showDetail">
-                                    <div class="sio-a-primary" (click)="openconsignmentReportModal(data)">
+                                    <div class="sio-a-primary-consecutive" (click)="openconsignmentReportModal(data)">
                                         {{data.consecutive}}
                                     </div>
                                 </div>
