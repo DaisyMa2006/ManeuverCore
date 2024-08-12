@@ -156,15 +156,18 @@ export class ReceleDashboardComponent implements OnInit {
       var originSufix = itemRecele.categories[0].values[0].consignmentConsecutives.length > 1 ? '...' : ''
       origin = origin == environment.recomendationMaintenceValue ? '(' + consignments + ') ' + elementNAme + originSufix : origin + ' (' + consignments + ')';
 
-      this.dataGrid.push({
-        'number': itemRecele.consecutiveByDate,
-        'origin': origin,
-        'cuts': { 'circle': !this.utilities.isNullOrUndefined(cuts.circle) && cuts.circle != '' ? cuts.circle : 'C. Blanco', 'recommendations': cuts.recommendations },
-        'generation': { 'circle': !this.utilities.isNullOrUndefined(generation.circle) && generation.circle != '' ? generation.circle : 'C. Blanco', 'recommendations': generation.recommendations },
-        'tension': { 'circle': !this.utilities.isNullOrUndefined(tension.circle) && tension.circle != '' ? tension.circle : 'C. Blanco', 'recommendations': tension.recommendations },
-        'topology': { 'circle': !this.utilities.isNullOrUndefined(topology.circle) && topology.circle != '' ? topology.circle : 'C. Blanco', 'recommendations': topology.recommendations },
-        'errorFlagPI': this.errorFlagPI
-      });
+      if(consignments != '')//esta variable solo se llena cuando la recomendacion aplica para el periodo actual o 10 min antes del siguiente
+      {
+        this.dataGrid.push({
+          'number': itemRecele.consecutiveByDate,
+          'origin': origin,
+          'cuts': { 'circle': !this.utilities.isNullOrUndefined(cuts.circle) && cuts.circle != '' ? cuts.circle : 'C. Blanco', 'recommendations': cuts.recommendations },
+          'generation': { 'circle': !this.utilities.isNullOrUndefined(generation.circle) && generation.circle != '' ? generation.circle : 'C. Blanco', 'recommendations': generation.recommendations },
+          'tension': { 'circle': !this.utilities.isNullOrUndefined(tension.circle) && tension.circle != '' ? tension.circle : 'C. Blanco', 'recommendations': tension.recommendations },
+          'topology': { 'circle': !this.utilities.isNullOrUndefined(topology.circle) && topology.circle != '' ? topology.circle : 'C. Blanco', 'recommendations': topology.recommendations },
+          'errorFlagPI': this.errorFlagPI
+        });
+      }
     });
     this.dataGrid = JSON.parse(JSON.stringify(this.dataGrid));
     
