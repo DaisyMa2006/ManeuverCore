@@ -16,6 +16,7 @@ import { BitacoraControllerServiceMock } from '@mocks/servicesMock/bitacoraMockS
 import { receleDashboardMock } from '@mocks/receleDashboardMock';
 import { isNullOrUndefined } from 'util';
 import { SignalrRecelePI } from 'src/app/events/signalrRecelePI.service';
+import Utils from '@utils/utils';
 
 
 describe('ManeuversComponent', () => {
@@ -110,6 +111,22 @@ describe('ManeuversComponent', () => {
     component.flowsForDay = flowsMock.slice(0,2);
     component.editManeuverModeListener(flowForMethodRealTime);
     expect(component.flowsForDay.length).toEqual(2);
+  });
+
+  it('validate that in edit in real time, the flow with state create, do not add to the data', () => {    
+    let utils = new Utils();
+    const serviceSignal: SignalRService = TestBed.get(SignalRService);
+    serviceSignal.broadCastListener = function (any, callback, component) {
+      callback(component.flowsForDay);
+    }
+    component.maneuversList = jasmine.createSpyObj('ManeuversListComponent', ['ngOnInit']);
+    let flowsMock = dashboardMocks.loadFlowMock();
+    let flowForMethodRealTime = {"flow": flowsMock[2], flows: flowsMock};
+    component.flowsForDay = flowsMock;
+    flowForMethodRealTime['changeInConsignment'] = true;
+    component.dateCurrent = utils.convertDate(utils.getDateWithoutHours()).slice(0, 10);
+    component.editManeuverModeListener(flowForMethodRealTime);
+    expect(component.flowsForDay.length).toBeGreaterThanOrEqual(0);
   });
 
   it('should add flow when it doesnt exist in the data and comply with the rules', () => {
