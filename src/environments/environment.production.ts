@@ -5,7 +5,7 @@ export const environment = {
     base_url_indicator_api: 'https://appb-sio-maneuver-indicators-prd-02.azurewebsites.net/',
     base_host_RecelePI: 'https://appb-sio-maneuver-recele-prd-01.azurewebsites.net/', 
     base_hostweb: 'https://appf-sio-root-prd-03.azurewebsites.net/',
-    url_file_donwload: 'https://storagesioprb.blob.core.windows.net/suspension-flag/',
+    url_file_donwload: 'https://stsioprd01.blob.core.windows.net/suspension-flag/',
     sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828319C479&sr=c&sig=kvBC2HwaUoqyVOO666HvZM6qO76XN3DdIx1mxb%2BLRMI%3D',
     menu_url: '/proyectos/operaciones',
     type_actions_id: [
