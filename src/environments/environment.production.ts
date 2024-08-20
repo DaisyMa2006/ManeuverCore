@@ -5,7 +5,7 @@ export const environment = {
     base_url_indicator_api: 'https://sio-prd-e6c4f3ecb9cfcrb5.a02.azurefd.net/siomaneuverindicators/',
     base_host_RecelePI: 'https://sio-prd-e6c4f3ecb9cfcrb5.a02.azurefd.net/siomaneuverrecele/', 
     base_hostweb: 'https://sio-prd-e6c4f3ecb9cfcrb5.a02.azurefd.net/',
-    url_file_donwload: 'https://stsioprd01.blob.core.windows.net/suspension-flag/',
+    url_file_donwload: 'https://sio-prd-e6c4f3ecb9cfcrb5.a02.azurefd.net/stsioprd/suspension-flag/',
     sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828319C479&sr=c&sig=kvBC2HwaUoqyVOO666HvZM6qO76XN3DdIx1mxb%2BLRMI%3D',
     menu_url: '/proyectos/operaciones',
     type_actions_id: [
