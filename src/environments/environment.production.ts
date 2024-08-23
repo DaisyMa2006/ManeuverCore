@@ -8,8 +8,7 @@ export const environment = {
     url_file_donwload: 'https://sio-prd-e6c4f3ecb9cfcrb5.a02.azurefd.net/stsioprd/suspension-flag/',
     sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828319C479&sr=c&sig=kvBC2HwaUoqyVOO666HvZM6qO76XN3DdIx1mxb%2BLRMI%3D',
     menu_url: '/proyectos/operaciones',
-    urlSignalR: "https://appb-sio-maneuver-core-prd-01.azurewebsites.net/NotificationHub/",
-    // urlSignalR: "https://api-sio.xm.com.co/siomaneuverscore/NotificationHub/",
+    urlSignalR: "https://api-sio.xm.com.co/siomaneuverscore/NotificationHub/",
     type_actions_id: [
         { 'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f' }
     ],
