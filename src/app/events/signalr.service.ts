@@ -12,7 +12,7 @@ export class SignalRService {
 
     return new Promise((resolve, reject) => {
       this.hubConnection = new signalR.HubConnectionBuilder()
-      .withUrl(environment.urlSignalR)
+      .withUrl(environment.urlSignalRManeuver)
       .withAutomaticReconnect([0, 2000, 10000, 20000, null])
       .configureLogging(signalR.LogLevel.Information)
       .build();

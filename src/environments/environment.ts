@@ -9,7 +9,8 @@ export const environment = {
   url_file_donwload: 'https://mvmxmsiostoragedev.blob.core.windows.net/suspension-flag/',
   sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828496D919&sr=c&sig=RYW0Hl8n7mSZdK8bhmCbum5%2FwfGDsoIUeOc8vZZxlXc%3D',
   menu_url: '/proyectos/operaciones',
-  urlSignalR: "https://api.xm.com.co/siomaneuverscore/NotificationHub",
+  urlSignalRManeuver: "https://api-sio.xm.com.co/siomaneuverscore/NotificationHub/",
+  urlSignalRRecele: "https://api-sio.xm.com.co/siomaneuverrecele/NotificationHub/",
   type_actions_id:[
     {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
   ],
