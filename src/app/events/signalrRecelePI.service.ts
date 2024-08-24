@@ -12,7 +12,7 @@ export class SignalrRecelePI {
 
     return new Promise((resolve, reject) => {
       this.hubConnection = new signalR.HubConnectionBuilder()
-      .withUrl(environment.base_host_RecelePI + 'NotificationHub/')
+      .withUrl(environment.urlSignalRRecele)
       .withAutomaticReconnect([0, 2000, 10000, 20000, null])
       .configureLogging(signalR.LogLevel.Information)
       .build();
