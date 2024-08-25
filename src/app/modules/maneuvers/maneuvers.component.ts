@@ -1557,7 +1557,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       (new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD'))
       || (moment(this.date, "MM/DD/YYYY").isSameOrAfter(typeAffectation.scheduledStartDate) && moment(this.date, "MM/DD/YYYY").isSameOrBefore(typeAffectation.scheduledEndDate)))
       && environment.typeAffectations.some(affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)));
-    const elementsForRealEndDate = this.data[index].affectations.filter(aff => aff.elementId == this.data[index].elementId);
+    const elementsForRealEndDate = element.filter(aff => aff.elementId == this.data[index].elementId);
     const elementsAffWithRealEndDate = elementsForRealEndDate.filter(endDate => endDate.realEndDate != null).length;
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
     const elementsithRealStartDates = element.filter(startDate => startDate.realStartDate != null).length;
