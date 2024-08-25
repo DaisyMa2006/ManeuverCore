@@ -1557,12 +1557,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       (new Date(moment(typeAffectation.scheduledEndDate).format('YYYY-MM-DD')) <= new Date(moment(this.date).format('YYYY-MM-DD'))
       || (moment(this.date, "MM/DD/YYYY").isSameOrAfter(typeAffectation.scheduledStartDate) && moment(this.date, "MM/DD/YYYY").isSameOrBefore(typeAffectation.scheduledEndDate)))
       && environment.typeAffectations.some(affectationFilter => typeAffectation.affectationTypeId.includes(affectationFilter)));
-
+    const elementsForRealEndDate = this.data[index].affectations.filter(aff => aff.elementId == this.data[index].elementId);
+    const elementsAffWithRealEndDate = elementsForRealEndDate.filter(endDate => endDate.realEndDate != null).length;
     const elementsWithRealEndDate = element.filter(endDate => endDate.realEndDate != null).length;
     const elementsithRealStartDates = element.filter(startDate => startDate.realStartDate != null).length;
     if (!this.utilities.isNullOrUndefined(this.data[index].realStartDate) && ((this.data[index].actualStatus.value === 'Aprobada') || (this.data[index].actualStatus.value === 'EnEjecucion') || (this.data[index].actualStatus.value === 'Ejecutada'))) {
 
-      if ((element.length == 0) || (elementsithRealStartDates == element.length && elementsWithRealEndDate == element.length)) {
+      if ((element.length == 0) || (elementsithRealStartDates == element.length && elementsWithRealEndDate == element.length) || (elementsForRealEndDate.length == elementsAffWithRealEndDate)) {
         this.realEndDateConsignmentIsOk = true;
       } else {
         this.realEndDateConsignmentIsOk = false;
