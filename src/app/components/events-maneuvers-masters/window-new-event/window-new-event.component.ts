@@ -837,6 +837,7 @@ export class WindowNewEvent implements OnInit {
         actionsCreate = actionsCreate.map(ac => {
           ac[0].isNew = false;
           ac[1].isNew = false;
+          return ac;
         });
         if(actionsCreate.length > 0){
             /* istanbul ignore next */
