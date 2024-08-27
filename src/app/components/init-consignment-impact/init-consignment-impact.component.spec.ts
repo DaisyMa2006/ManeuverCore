@@ -16,7 +16,7 @@ import { of, throwError } from 'rxjs';
 
 import { InitConsignmentImpactComponent } from './init-consignment-impact.component';
 
-fdescribe('InitConsignmentImpactComponent', () => {
+describe('InitConsignmentImpactComponent', () => {
   let component: InitConsignmentImpactComponent;
   let fixture: ComponentFixture<InitConsignmentImpactComponent>;
   let dataConsignamet = new maneuversMocksService();
