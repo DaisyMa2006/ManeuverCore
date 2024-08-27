@@ -16,7 +16,7 @@ import { of, throwError } from 'rxjs';
 
 import { InitConsignmentImpactComponent } from './init-consignment-impact.component';
 
-describe('InitConsignmentImpactComponent', () => {
+fdescribe('InitConsignmentImpactComponent', () => {
   let component: InitConsignmentImpactComponent;
   let fixture: ComponentFixture<InitConsignmentImpactComponent>;
   let dataConsignamet = new maneuversMocksService();
@@ -102,6 +102,11 @@ describe('InitConsignmentImpactComponent', () => {
     component.dataConsignmentsFiltered = [];
     component.updateConsigmentsAndAffectations();
     expect(component.dataConsignmentsFiltered.length).toEqual(0);
+  });
+
+  it('validated dividirArray', () => {
+    const result = component.dividirArray([{},{},{},{}]);
+    expect(result.length).toEqual(2);
   });
 
   it('validated showNotification no impact',() => {

@@ -162,7 +162,7 @@ export class InitConsignmentImpactComponent implements OnInit {
           jsonObjectAffReturn["RealEndDate"] = realEndDateAff;
         }
         //Confirma si la afectación debe guardar cambios para el día
-        if(this.utilities.isNullOrUndefined(aff.realStartDate) || this.utilities.isNullOrUndefined(aff.realEndDate))
+        if(this.utilities.isNullOrUndefined(aff.realStartDate) || (this.utilities.isNullOrUndefined(aff.realEndDate) && scheduledEndDateAff == this.date))
           this.dataAffetationsFiltered.push(jsonObjectAffReturn);
       }
     })
@@ -172,23 +172,47 @@ export class InitConsignmentImpactComponent implements OnInit {
    */
   updateConsigmentsAndAffectations(){
     let message = '';
+    let requestConsignments = [];
+    let requestAffetations = [];
+    let divide = 2;
     if(this.dataConsignmentsFiltered.length > 0){
-      this.maneuversService.updateConsignmentsAutomatic({'consignments': this.dataConsignmentsFiltered,'affectations': this.dataAffetationsFiltered},this.dateService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
-        let consignmentMessage = this.dataConsignmentsFiltered.length > 1 ? ' consignaciones' : ' consignación';
-        let initMessage = this.dataConsignmentsFiltered.length > 1 ? ' iniciaron ' : ' inició ';
-        let getstMessage = this.dataConsignmentsFiltered.length > 1 ? ' gestionaron ' : ' gestionó ';
-        message = this.manageTask ? "Se" + initMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " con impacto." : "Se" + getstMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " sin impacto."
-        this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
-        this.loadingScreenService.stopLoading();
-      },
-      error =>{
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-        this.loadingScreenService.stopLoading();
-      })
+      if(this.dataConsignmentsFiltered.length > 20){
+        requestConsignments = this.dividirArray(this.dataConsignmentsFiltered);
+        requestAffetations = this.dividirArray(this.dataAffetationsFiltered);
+      }else{
+        requestConsignments = [this.dataConsignmentsFiltered];
+        requestAffetations = [this.dataAffetationsFiltered];
+      }
+      requestConsignments.forEach((request, index) => {
+        this.maneuversService.updateConsignmentsAutomatic({'consignments': request,'affectations': requestAffetations[index]},this.dateService,this.userConst.userId, this.userConst.userName).subscribe(() =>{
+          if(index == 1 || requestAffetations.length == 1)
+            this.showNotificationConsignments(message);
+        },
+        error =>{
+          this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+          this.loadingScreenService.stopLoading();
+        })
+      });
     }else{
       message = this.manageTask ? "No hay consignaciones con impacto." : "No hay consignaciones sin impacto."
       this.sioAlertService.alert(new SioAlertModel({ type: "error", title: "", text: message }));
       this.loadingScreenService.stopLoading();
     }
+  }
+
+  dividirArray<T>(arr: T[]): [T[], T[]] {
+    const mitad = Math.floor(arr.length / 2);
+    const primeraParte = arr.slice(0, mitad);
+    const segundaParte = arr.slice(mitad);
+    return [primeraParte, segundaParte];
+  }
+
+  showNotificationConsignments(message){
+    let consignmentMessage = this.dataConsignmentsFiltered.length > 1 ? ' consignaciones' : ' consignación';
+    let initMessage = this.dataConsignmentsFiltered.length > 1 ? ' iniciaron ' : ' inició ';
+    let getstMessage = this.dataConsignmentsFiltered.length > 1 ? ' gestionaron ' : ' gestionó ';
+    message = this.manageTask ? "Se" + initMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " con impacto." : "Se" + getstMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " sin impacto."
+    this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
+    this.loadingScreenService.stopLoading();
   }
 }
