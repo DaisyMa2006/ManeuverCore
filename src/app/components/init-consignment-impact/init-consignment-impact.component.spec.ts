@@ -104,6 +104,11 @@ describe('InitConsignmentImpactComponent', () => {
     expect(component.dataConsignmentsFiltered.length).toEqual(0);
   });
 
+  it('validated dividirArray', () => {
+    const result = component.dividirArray([{},{},{},{}]);
+    expect(result.length).toEqual(2);
+  });
+
   it('validated showNotification no impact',() => {
     component.dataConsignmentsFiltered = [{}];
     const date = moment().format("DD/MM/YYYY");
