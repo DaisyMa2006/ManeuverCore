@@ -249,22 +249,8 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
     const dateConvert = moment(this.dateFilter).format('YYYY-MM-DD');
     let affectationArray = [];
     data.forEach((consigmentAfectation) => {
-      affectationArray = [];
-      consigmentAfectation.affectations.forEach((affectation) => {
-        const scheduledStartDate = moment(affectation.scheduledStartDate).format('YYYY-MM-DD');
-        const scheduledEndDate = moment(affectation.scheduledEndDate).format('YYYY-MM-DD');
-        const realStartDate = affectation.realStartDate !== null? moment(affectation.realStartDate).format('YYYY-MM-DD'): null;
-        const realEndDate = affectation.realEndDate !== null ? moment(affectation.realEndDate).format('YYYY-MM-DD'): null;
-        
-        if (
-          scheduledStartDate <= dateConvert &&
-          !(scheduledEndDate < dateConvert && realStartDate == null) &&
-          !(realEndDate !== null && realEndDate < dateConvert)
-        ) {
-          affectationArray.push(affectation);
-        }
-      });
-      consigmentAfectation.affectations = affectationArray;
+      consigmentAfectation.affectations = consigmentAfectation.affectations.filter(itemAffectation => moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY') == moment(dateConvert).format('MM/DD/YYYY') || 
+        moment(itemAffectation.scheduledEndDate).format('MM/DD/YYYY') == moment(dateConvert).format('MM/DD/YYYY'));
     });
     return data;
   }
