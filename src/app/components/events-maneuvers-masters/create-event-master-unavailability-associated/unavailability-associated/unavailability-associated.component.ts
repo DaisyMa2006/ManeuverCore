@@ -131,8 +131,8 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     let actionsGrid = unavailableActions.map(action => {
     let actionEndDateItem = null;
       if(availableActions.length > 0) {
-        let dateFilter = !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate;
-        actionEndDateItem = availableActions.find(item => ((!this.utilities.isNullOrUndefined(item.occurrenceTime) && item.occurrenceTime >= dateFilter) || (!this.utilities.isNullOrUndefined(item.scheduledStartDate) && item.scheduledStartDate >= dateFilter)) && item.elementId == action.elementId);
+        let dateFilter = !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate; 
+        actionEndDateItem = availableActions.find(item => (!this.utilities.isNullOrUndefined(item.occurrenceTime) ? item.occurrenceTime >= dateFilter : !this.utilities.isNullOrUndefined(item.scheduledStartDate) ? item.scheduledStartDate >= dateFilter : false) && item.elementId == action.elementId);    
         if (!this.utilities.isNullOrUndefined(actionEndDateItem)){
           this.availableActionsByElement.push({idUnavailableAction : action.id, availableAction: actionEndDateItem});
         }       
