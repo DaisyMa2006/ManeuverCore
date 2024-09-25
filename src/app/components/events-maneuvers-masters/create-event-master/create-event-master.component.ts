@@ -330,6 +330,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.dataEditEvent.causeTypeId = this.defaultCause;
     this.dataEditEvent.cndClassificationId = this.defaultClassification;
     this.dataEditEvent.masterEventAditionalInfo.endDate = this.endDateEvent;
+    this.dataEditEvent.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
     this.dataEditEvent.masterEventAditionalInfo.hasDNA = this.checkDNA;
     this.dataEditEvent.masterEventAditionalInfo.hasENS = this.checkENS;
     this.dataEditEvent.masterEventAditionalInfo.hasCNO = this.checkCNO;
