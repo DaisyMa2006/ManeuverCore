@@ -28,7 +28,6 @@ import {ModalBulkUploadEnsComponent} from '@components/modal-bulk-upload-ens/mod
 import {MarketService} from '@services/sio/market.service';
 import {ErrorEnsFileModel} from '@models/error-ens-file.model';
 import {MasterEventsEnergyNotSupplied} from '@models/event-master-EnergyNotSupplied.model';
-import {isNullOrUndefined} from '@syncfusion/ej2-base';
 import {Guid} from 'guid-typescript';
 import {ModalValidateEnsesComponent} from '@components/modal-validate-enses/modal-validate-enses.component';
 import {DateComponent} from '@components/date/date.component';
@@ -364,7 +363,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     dataSort.forEach(item => {
       let ensTotal = 0;
       item.masterEventsEnergyNotSupplied.forEach(masterEventsEnergy => {
-        ensTotal = Math.round((ensTotal + masterEventsEnergy.ensValue) * 100) / 100;
+        ensTotal = Math.round((ensTotal + masterEventsEnergy.ensValue) * 10000) / 10000;
       });
       item.ensValue = ensTotal;
     });
@@ -721,17 +720,17 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let promises = [];
       let ensesCreate = new Array<MasterEventsEnergyNotSupplied>();
       for (let ens of enses) {
-        var removeIncompleteEnses = ((!isNullOrUndefined(ens.id) && ens.id != '')
-          && (!isNullOrUndefined(ens.eventId) && ens.eventId != '')
-          && (!isNullOrUndefined(ens.ensTypeId) && ens.ensTypeId != '')
-          && (!isNullOrUndefined(ens.ensValue) && ens.ensValue != '')
-          && (!isNullOrUndefined(ens.pensValue) && ens.pensValue != '')
-          && (!isNullOrUndefined(ens.marketId) && ens.marketId != '')
-          && (!isNullOrUndefined(ens.marketInitials) && ens.marketInitials != '')
-          && (!isNullOrUndefined(ens.marketName) && ens.marketName != '')
-          && (!isNullOrUndefined(ens.period) && ens.period != '')
-          && (!isNullOrUndefined(ens.publicationDate) && ens.publicationDate != ''));
-
+        var removeIncompleteEnses = ((!this.utilities.isNullOrUndefined(ens.id) && ens.id != '')
+          && (!this.utilities.isNullOrUndefined(ens.eventId) && ens.eventId != '')
+          && (!this.utilities.isNullOrUndefined(ens.ensTypeId) && ens.ensTypeId != '')
+          && (typeof ens.ensValue === 'number' && ens.ensValue >= 0)
+          && (typeof ens.pensValue === 'number' && ens.pensValue >= 0)
+          && (!this.utilities.isNullOrUndefined(ens.marketId) && ens.marketId != '')
+          && (!this.utilities.isNullOrUndefined(ens.marketInitials) && ens.marketInitials != '')
+          && (!this.utilities.isNullOrUndefined(ens.marketName) && ens.marketName != '')
+          && (!this.utilities.isNullOrUndefined(ens.period) && ens.period != '')
+          && (!this.utilities.isNullOrUndefined(ens.publicationDate) && ens.publicationDate != ''));
+          
         if (removeIncompleteEnses) {
           ensesCreate.push(ens);
         }
@@ -802,14 +801,14 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       let eventItem = this.eventsMatersFile.find(itemList => itemList.consecutive == consecutiveEvent);
       let errorInFile = posibleErrors[0];
 
-      if (!isNullOrUndefined(eventItem)) {
+      if (!this.utilities.isNullOrUndefined(eventItem)) {
         if (eventItem.statusTypeId.toLowerCase() != environment.StatusTypeIdValidated.toLocaleLowerCase()) {
           errorInFile = posibleErrors[3];
         } else {
           let duplicateEvent = this.ensesToCreate.find(item => item.eventId == eventItem.id);
           let typeEnsAffected = this.typeList.find(x => x.value == 'Afectado');
           let typeEnsCause = this.typeList.find(x => x.value == 'Causante');
-          if (isNullOrUndefined(duplicateEvent) && eventItem.masterEventsEnergyNotSupplied.length == 0) {
+          if (this.utilities.isNullOrUndefined(duplicateEvent) && eventItem.masterEventsEnergyNotSupplied.length == 0) {
             this.ensesToCreate[position].ensTypeId = typeEnsCause.id;
           } else {
             this.ensesToCreate[position].ensTypeId = typeEnsAffected.id;
@@ -827,10 +826,10 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   validateMc(market, position) {
     return new Promise((resolve) => {
       let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == 'validateMc').errors;
-      let marketItem = this.marketList.find(itemList => itemList.compania == market);
+      let marketItem = this.marketList.find(itemList => itemList.sigla == market);
       let errorInFile = posibleErrors[0];
 
-      if (!isNullOrUndefined(marketItem)) {
+      if (!this.utilities.isNullOrUndefined(marketItem)) {
         this.ensesToCreate[position].marketId = marketItem.objID1;
         this.ensesToCreate[position].marketName = marketItem.compania;
         this.ensesToCreate[position].marketInitials = marketItem.sigla;
@@ -850,7 +849,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       var regex = /(\d+)/g;
       var p = String(period).match(regex);
 
-      if (!isNullOrUndefined(p) && (Number(p) <= 24 && Number(p) > 0)) {
+      if (!this.utilities.isNullOrUndefined(p) && (Number(p) <= 24 && Number(p) > 0)) {
         this.ensesToCreate[position].period = Number(p).toString();
       } else {
         errorInFile = period == '' ? posibleErrors[2] : posibleErrors[1];
@@ -901,7 +900,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       var dateValue = String(date).split(' ');
       let epHour = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
 
-      if (!isNullOrUndefined(dateValue) && dateValue.length == 2) {
+      if (!this.utilities.isNullOrUndefined(dateValue) && dateValue.length == 2) {
         if (ep.test(dateValue[0]) && epHour.test(dateValue[1])) {
           let dateToCreate = dateValue[0].split('/');
           this.ensesToCreate[position].publicationDate = dateToCreate[2] + '-' + dateToCreate[1] + '-' + dateToCreate[0] + ' ' + dateValue[1];
