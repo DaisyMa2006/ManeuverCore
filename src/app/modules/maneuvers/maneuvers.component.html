@@ -227,7 +227,7 @@
                                         <div class="context">
                                             <span>
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                                [ngClass]="data.flag?.flagStartColorId ? 'color-' + data.flag.flagStartColorId : 'color-gray'"></em>
+                                                    [ngClass]="'color-'+data.flag.flagStartColorId"></em>
                                                 <span
                                                     [ngClass]="(data.flag.flagStartDateBold === 'true') ? 'font-bold' : ''">
                                                     {{data.scheduledStartDate | ddMMyyyy}}
@@ -256,7 +256,7 @@
                                     <ng-template #showModalEndDate>
                                         <div class="context">
                                             <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                                [ngClass]="data.flag?.flagEndColorId ? 'color-' + data.flag.flagEndColorId : 'color-gray'"></em>
+                                                [ngClass]="'color-'+data.flag.flagEndColorId"></em>
                                             <span
                                                 [ngClass]="(data.flag.flagEndDateBold === 'true') ? 'font-bold' : ''">{{data.scheduledEndDate
                                                 | ddMMyyyy}}</span>
@@ -564,13 +564,13 @@
 <ng-template #childtemplateFlag let-data>
     <div>
         <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-        [ngClass]="data.flag?.flagStartColorId ? 'color-' + data.flag.flagStartColorId : 'color-gray'"></em>
+        [ngClass]="'color-'+data.flag.flagStartColorId"></em>
     </div>
 </ng-template>
 <ng-template #childtemplateFlagEnd let-data>
     <div>
         <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-            [ngClass]="data.flag?.flagEndColorId ? 'color-' + data.flag.flagEndColorId : 'color-gray'"></em>
+            [ngClass]="'color-'+data.flag.flagEndColorId"></em>
     </div>
 </ng-template>
 <ng-template #childtemplateEndDate let-data>
