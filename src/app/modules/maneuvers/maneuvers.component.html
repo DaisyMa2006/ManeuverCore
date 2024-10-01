@@ -215,7 +215,7 @@
                                             data-toggle="modal" data-target="#startRealDateModal">
                                             <span>
                                                 <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                                [ngClass]="data.flag?.flagStartColorId ? 'color-' + data.flag.flagStartColorId : 'color-gray'" ></em>
+                                                [ngClass]="'color-' + data.flag.flagStartColorId" ></em>
                                                 <span
                                                     [ngClass]="(data.flag.flagStartDateBold === 'true') ? 'font-bold' : ''">
                                                     {{data.scheduledStartDate | ddMMyyyy}}
@@ -246,7 +246,7 @@
                                         <div class="ponter" (click)="openCalendarEndRealDate(data)" data-toggle="modal"
                                             data-target="#endRealDateModal">
                                             <em _ngcontent-bdm-c18="" class="sio-icon ico-tiempo-lighter"
-                                            [ngClass]="data.flag?.flagEndColorId ? 'color-' + data.flag.flagEndColorId : 'color-gray'"></em>
+                                            [ngClass]="'color-' + data.flag.flagEndColorId"></em>
                                             <span
                                                 [ngClass]="(data.flag.flagEndDateBold === 'true') ? 'font-bold' : ''">{{data.scheduledEndDate
                                                 | ddMMyyyy}}</span>
