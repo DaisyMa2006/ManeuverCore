@@ -78,7 +78,7 @@
         <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true" [allowFiltering]="true"
             [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
             [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsMaters'
-            [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)' 
+            [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)'  (recordDoubleClick)='onRecordDoubleClick($event)'
             (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
             <e-columns>
                 <ng-container *ngIf="dateMasterEvent && consecutiveMasterEvent">
@@ -106,9 +106,15 @@
                 </e-column>
                 <e-column field='cndClassification.value' headerText='Clasificación' [filter]='filter' width='140'>
                 </e-column>
+                <e-column field='masterEventAditionalInfo.hasDNAAditional' headerText='DNA' [filter]='filter' width='25'>
+                </e-column>
+                <e-column field='masterEventAditionalInfo.hasENSAditional' headerText='ENS' [filter]='filter' width='25'>
+                </e-column>
+                <e-column field='masterEventAditionalInfo.hasCNOAditional' headerText='CNO' [filter]='filter' width='25'>
+                </e-column>
                 <e-column field='masterEventAditionalInfo.companyShortName' headerText='Agente' [filter]='filter' width='50'>
                 </e-column>
-                <e-column field='description' headerText='Descripción' [filter]='filter' width='200' textAlign='left'>
+                <e-column field='description' headerText='Descripción' [filter]='filter' width='180' textAlign='left'>
                 </e-column>
                 <e-column field='ensValue' headerText='Valor ENS' [filter]='filter' width='35'>
                 </e-column>
