@@ -1086,6 +1086,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       this.callServiceUpdateAdffectations(updatedData, 'updateDateInit');
       this.showAlertdelete = false;
       this.showAlertdelete2 = false;
+      this.searchConsignments(); 
     }
   }
 
@@ -1222,6 +1223,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     
     if (this.showAlert === false && this.showAlert1 === false && this.validateConsignmentForChangeState(updatedData)) {
       this.sendDataForChangeEndRealDate(updatedData);
+      this.searchConsignments(); 
     }
   }
 
