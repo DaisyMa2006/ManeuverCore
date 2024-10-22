@@ -416,9 +416,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.eventMastersValidity.showModal();
         break;
       case 'btnLoadEns':
-        if (this.eventsMatersFile.length == 0) {
-          this.loadAllEvents();
-        }
+        this.loadAllEvents();
         this.openbulkUploadEnsModal();
         break;
       case 'btnSAEBEvent':
