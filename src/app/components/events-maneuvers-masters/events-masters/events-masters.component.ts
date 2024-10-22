@@ -345,19 +345,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     this.filtersEventsMasters = filtersEventsMasters;
   }
 
-  loadAllEvents() {
-    this.loadingScreenService.startLoading();
-    this.eventsMastersService.getAllMasterEventsByFilters(this.filtersEventsMasters)
-      .then((dataEventsMasters) => {
-        this.eventsMatersFile = this.setEnsAndSortByDate(dataEventsMasters);
-        this.loadingScreenService.stopLoading();
-      })
-      .catch((error) => {
-        this.loadingScreenService.stopLoading();
-        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
-      });
-  }
-
   setEnsAndSortByDate(dataEventsMasters: any): EventsMastersModel[] {
     let dataSort = this.orderEventsByLessDate(dataEventsMasters);
     dataSort.forEach(item => {
@@ -416,7 +403,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         this.eventMastersValidity.showModal();
         break;
       case 'btnLoadEns':
-        this.loadAllEvents();
         this.openbulkUploadEnsModal();
         break;
       case 'btnSAEBEvent':
@@ -796,7 +782,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   validateEvent(consecutiveEvent, position) {
     return new Promise((resolve) => {
       let posibleErrors = environment.errorsInFileByField.find(itemError => itemError.method == 'validateEvent').errors;
-      let eventItem = this.eventsMatersFile.find(itemList => itemList.consecutive == consecutiveEvent);
+      let eventItem = this.eventsMaters.find(itemList => itemList.consecutive == consecutiveEvent);
       let errorInFile = posibleErrors[0];
 
       if (!this.utilities.isNullOrUndefined(eventItem)) {
