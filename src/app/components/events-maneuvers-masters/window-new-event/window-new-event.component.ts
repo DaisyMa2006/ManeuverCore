@@ -301,6 +301,7 @@ export class WindowNewEvent implements OnInit {
           }
         }
       });
+      this.actionsTemporary = JSON.parse(JSON.stringify(this.actionsTemporary));
     } else {
       this.clickedAdd(2);
     }
