@@ -727,8 +727,10 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
               return new Promise(() => {
                 if (this.ensesInFile.length - 1 == data.length) {
                   this.MessageErrorOrSuccessAlert('El archivo fue cargado exitosamente.', 'success', '', 'text');
+                  this.searchEventsMasters();
                 } else {
                   this.modalValidateEns.showModal(this.errorInFile, data.length);
+                  this.searchEventsMasters();
                 }
                 resolve(data);
               });
