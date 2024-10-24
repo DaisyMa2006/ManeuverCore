@@ -352,6 +352,9 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       item.masterEventsEnergyNotSupplied.forEach(masterEventsEnergy => {
         ensTotal = Math.round((ensTotal + masterEventsEnergy.ensValue) * 10000) / 10000;
       });
+      item.masterEventAditionalInfo['hasDNAAditional'] = item.masterEventAditionalInfo.hasDNA ? 'Si' : 'No';
+      item.masterEventAditionalInfo['hasENSAditional'] = item.masterEventAditionalInfo.hasENS ? 'Si' : 'No';
+      item.masterEventAditionalInfo['hasCNOAditional'] = item.masterEventAditionalInfo.hasCNO ? 'Si' : 'No';
       item.ensValue = ensTotal;
     });
 
@@ -371,12 +374,12 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   toolbarClick(args: any): void {
     switch (args.item.id) {
       case 'btnNewEventsMasters':
-        this.modalCreateOrEditEventsMaster.showModal();
+        this.modalCreateOrEditEventsMaster.showModal(undefined,true);
         break;
       case 'btnEditEventsMasters':
         let dataToEdit = this.grid.getSelectedRecords();
         if (dataToEdit.length == 1) {
-          this.modalCreateOrEditEventsMaster.showModal(dataToEdit[0]);
+          this.modalCreateOrEditEventsMaster.showModal(dataToEdit[0], true);
         } else {
           const textEdit = this.validated.EVM_CREAR_EVENTO_MAESTRO ? 'editarlo' : 'visualizarlo';
           this.sioAlertService.alert(this.questionNotification('info', '', 'Debe seleccionar un evento para ' + textEdit, false));
@@ -574,6 +577,10 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     };
   }
 
+  onRecordDoubleClick(event){
+    this.modalCreateOrEditEventsMaster.showModal(event.rowData, false);
+  }
+
   /* istanbul ignore next */
   exportQueryToExcel() {
     this.getDataToExcelExport(this.eventsMaters)
@@ -600,6 +607,9 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         'Fecha fin / hora': {width: 0},
         'Estado': {width: 0},
         'Clasificación': {width: 0},
+        'DNA': {width: 0},
+        'ENS': {width: 0},
+        'CNO': {width: 0},
         'Agente': {width: 0},
         'Descripción': {width: 0},
         'Valor ENS': {width: 0},
@@ -612,6 +622,9 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
           'Fecha fin / hora': this.setColumnWidth(colsWidth, 'Fecha fin / hora', moment(eventMaster.masterEventAditionalInfo.endDate).format('DD/MM/YYYY HH:mm')),
           'Estado': this.setColumnWidth(colsWidth, 'Estado', eventMaster.statusType.value),
           'Clasificación': this.setColumnWidth(colsWidth, 'Clasificación', eventMaster.cndClassification.value),
+          'DNA': this.setColumnWidth(colsWidth, 'DNA', eventMaster.masterEventAditionalInfo.hasDNAAditional),
+          'ENS': this.setColumnWidth(colsWidth, 'ENS', eventMaster.masterEventAditionalInfo.hasENSAditional),
+          'CNO': this.setColumnWidth(colsWidth, 'CNO', eventMaster.masterEventAditionalInfo.hasCNOAditional),
           'Agente': this.setColumnWidth(colsWidth, 'Agente', eventMaster.masterEventAditionalInfo.companyShortName),
           'Descripción': this.setColumnWidth(colsWidth, 'Descripción', eventMaster.description),
           'Valor ENS': this.setColumnWidth(colsWidth, 'Valor ENS', eventMaster.ensValue),
