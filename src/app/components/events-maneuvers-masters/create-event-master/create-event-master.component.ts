@@ -127,6 +127,13 @@ export class CreateEventMasterComponent implements OnInit {
   showModal(dataEditEvent?, visualise?: boolean) {
     this.clearForm();
     this.visualise = visualise;
+    if(!this.visualise){
+      this.toolbar = [];
+      this.ensToolbar = [];
+    }else{
+      this.toolbar = [{ text: '', tooltipText: 'Añadir eventos', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewActions' }];
+      this.ensToolbar = [{ text: '', tooltipText: 'Añadir ENS', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
+    }
     if(!this.utilities.isNullOrUndefined(dataEditEvent)) {
       this.modalEventsMaster.width = '800px';     
       this.dataEditEvent = dataEditEvent
