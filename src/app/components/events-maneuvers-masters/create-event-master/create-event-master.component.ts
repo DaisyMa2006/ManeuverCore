@@ -100,6 +100,7 @@ export class CreateEventMasterComponent implements OnInit {
   allElements:  Array<any> = [];
   masterEventBeforeEdit: EventsMastersModel;
   utils = new Utils();
+  visualise: boolean = true;
   
   constructor(private eventsMastersService: EventsMastersService,
     private loadingScreenService: LoadingScreenService,
@@ -123,8 +124,16 @@ export class CreateEventMasterComponent implements OnInit {
     this.getCneZoneList();
   }
 
-  showModal(dataEditEvent?) {
+  showModal(dataEditEvent?, visualise?: boolean) {
     this.clearForm();
+    this.visualise = visualise;
+    if(!this.visualise){
+      this.toolbar = [];
+      this.ensToolbar = [];
+    }else{
+      this.toolbar = [{ text: '', tooltipText: 'Añadir eventos', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewActions' }];
+      this.ensToolbar = [{ text: '', tooltipText: 'Añadir ENS', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewENS' }];
+    }
     if(!this.utilities.isNullOrUndefined(dataEditEvent)) {
       this.modalEventsMaster.width = '800px';     
       this.dataEditEvent = dataEditEvent
@@ -448,6 +457,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.ensAllRecords = [];
     this.showEnsGrid = false;
     this.actionsEvent = [];
+    this.visualise = true;
   }
 
   closeModal() {

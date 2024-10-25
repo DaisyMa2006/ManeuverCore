@@ -44,6 +44,7 @@ import * as moment from 'moment';
 import {TypeValuesControllerService} from 'src/app/db/controller/typevalues.controller.service';
 import {ActionFieldService} from '@services/sio/action-filed.service';
 import {ModalResultTextComponent} from '@components/modal-result-text/modal-result-text.component';
+import UtilsSecuences from '@utils/utilsSecuences';
 
 declare var require: any;
 const $ = require('jquery');
@@ -151,6 +152,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
   saveNewActionsOperative: boolean = false;
   updateFlowSuscription: Subscription;
   allAdditionalFields = new Array<any>();
+  utilsSecuences = new UtilsSecuences();
 
   public dataMessageUpdate = {
     'message': '',
@@ -413,6 +415,8 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     if (this.user.name != userEditingFlow.userEditing) {
       this.isEditing = false;
     }
+
+    this.utilsSecuences.refreshScreen();
   }
 
   searchLockedActions(data: any) {
@@ -426,6 +430,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         action = this.unlockedActions(action);
       }
     });
+    this.utilsSecuences.refreshScreen();
   }
 
   connectedUsersListener(connectedUsers: any) {
@@ -524,6 +529,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones, hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
           this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.flow.actions)));
           this.flowDescription = this.flow.description;
+          this.utilsSecuences.refreshScreen();
         },
         error => {
           this.loadingScreenService.stopLoading();
@@ -670,6 +676,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           this.initialActions = JSON.parse(JSON.stringify(this.flow.actions)); //si se va a setear algun valor a las acciones hacerlo antes de esta linea (funcionalidad confirmar salir del panel sin guardar cambios)
           this.actions = this.$draggableEdit.updateDragActions(this.isEditing, JSON.parse(JSON.stringify(this.flow.actions)));
           this.flowDescription = this.flow.description;
+          this.utilsSecuences.refreshScreen();
         },
         error => {
           this.loadingScreenService.stopLoading();

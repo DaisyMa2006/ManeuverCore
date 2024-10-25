@@ -60,6 +60,7 @@ import { map } from 'lodash';
 import MatrixUtils from '@utils/template/matrix';
 import { AffectationModel } from '@models/Affectations.model';
 import { ElementsService } from '@services/sio/elements.service';
+import UtilsSecuences from '@utils/utilsSecuences';
 
 declare var require: any;
 var $ = require('jquery');
@@ -232,6 +233,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   cloneListTypeAgents = [];
   listTypeAgents = [];
   matrixUtil: any;
+  utilsSecuences = new UtilsSecuences();
 
   constructor(
     private typeValuesService: TypeValuesService,
@@ -448,6 +450,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
         action = this.unlockedActions(action)
       }
     })
+    this.utilsSecuences.refreshScreen();
   }
 
   unlockedActions(action) {
@@ -614,6 +617,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
     const orderActionLocked = this.editUtils.findLockedActionOrder(this.actions);
     this.actions = this.editUtils.lockActionTimes(this.actions, orderActionLocked);
     this.changeTimesActions.emit(this.actions);
+    this.utilsSecuences.refreshScreen();
   }
 
   //Valida si el elemento pertenece al agente logueado
@@ -683,7 +687,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   createAction(type: any, actionTypeId: any, consigmentId: any, elementSelected) {
-    console.log('createAction')
     const actionsParams = this.typePanel == 'typicalsFlows' ? new CreateTypicalsActionsParams() : new CreateActionsParams();
     actionsParams.elementId = elementSelected;
     actionsParams.PriorAuthorizationValue = this.PriorAuthorizationValue;
@@ -1327,8 +1330,6 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   valueChangeOccurrenceTime(event) {
-    console.log("occurrenceTime1361", event.action);
-    console.log("occurrenceTime1361", event.action.configurationId);
     if (this.checkValidationTime) {
       this.actionsCountRecursive = 0;
       this.actionsToSetTime = this.actions.filter(actionSelected => actionSelected.selected);
