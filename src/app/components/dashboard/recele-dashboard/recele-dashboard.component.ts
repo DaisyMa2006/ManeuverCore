@@ -9,6 +9,7 @@ import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { Router } from '@angular/router';
 import { ReceleService } from 'src/app/api/services/sio/recele.service';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
+import UtilsSecuences from '@utils/utilsSecuences';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -28,6 +29,7 @@ export class ReceleDashboardComponent implements OnInit {
   inbucle : boolean = false;
   @Output() dataFlowsForDay = new EventEmitter();
   utilities = new Utilities();
+  utilsSecuences = new UtilsSecuences();
   constructor(private receleService: ReceleService,
     private router: Router,
     private sioAlertService: SioAlertService,
@@ -59,6 +61,7 @@ export class ReceleDashboardComponent implements OnInit {
   recomendationsPiModeListener(recomendations) {
     this.recommendationsRecelePi = recomendations.data;
     this.transformDataReceleForCurrentDay();
+    this.utilsSecuences.refreshScreen();
   }
 
   getReceleForCurrentDay(n = 0) {
@@ -68,6 +71,7 @@ export class ReceleDashboardComponent implements OnInit {
         this.recommendationsForDay = data;
         this.transformDataReceleForCurrentDay();
         this.inbucle = false;
+        this.utilsSecuences.refreshScreen();
       })
       .catch(async (error) => {
         if (n > 3)  {

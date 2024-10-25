@@ -1679,7 +1679,6 @@ export class AdditionalFieldsEditComponent implements OnInit {
 
   setLabelAvailability(){
     if(this.actionList && this.actionList.length > 0){
-      console.log("Lista",JSON.stringify(this.actionList))
       const index = this.actionList[1].findIndex(x=>x[0].label.includes("Disponibilidad ["));
       if(index != -1){
         this.actionList[1][index][0]["label"] = this.isGeneratorElement ? "Disponibilidad [MW]" : "Disponibilidad [%]"

@@ -12,6 +12,7 @@ import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
 import { ManeuversListComponent } from './maneuvers-list/maneuvers-list.component';
+import UtilsSecuences from '@utils/utilsSecuences';
 declare var require: any;
 const $ = require('jquery');
 
@@ -38,6 +39,7 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
   pageSize = 5;
   consigmentsFilter: ConsignmentFilterModel = new ConsignmentFilterModel();
   showListView: boolean = false;
+  utilsSecuences = new UtilsSecuences();
   constructor(
     private sioAlertService: SioAlertService,
     private flowService: FlowService,
@@ -120,6 +122,7 @@ export class ManeuversDashboardComponent implements OnInit, AfterViewInit {
         data = this.sortingByMinorDate(data);
         this.flowsForDay = this.setStatesToFlows(data);        
         this.dataFlowsForDay.emit(this.flowsForDay);
+        this.utilsSecuences.refreshScreen();
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));

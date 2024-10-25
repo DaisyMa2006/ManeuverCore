@@ -8,6 +8,7 @@ import { SignalRService } from 'src/app/events/signalr.service';
 import Utilities from 'src/app/utils/utilities';
 import { SioNotification } from 'src/app/shared/interface/notification.interface';
 import { SioAlertService } from 'src/app/shared/services/sio-alerts.service';
+import UtilsSecuences from '@utils/utilsSecuences';
 
 declare var require: any;
 const $ = require('jquery');
@@ -34,6 +35,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
   @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild('gridActionsDashboard') public grid: GridComponent;
   public initialSort: Object;
+  utilsSecuences = new UtilsSecuences();
   
   constructor(
     private sioAlertService: SioAlertService,
@@ -80,6 +82,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
       }
     });
     this.actions = [...this.actions];
+    this.utilsSecuences.refreshScreen();
   }
 
   editManeuverModeListener(flowEdit) {
@@ -99,6 +102,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
         this.actions[indexAction].startDate = flowEdit.flow.startDate;
       })
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   createModeListenerAction(action) {
@@ -111,6 +115,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
       this.updateAction(action, actionFind);
       this.actions = [...this.actions];
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   realTimeActionsByMinute() {
@@ -126,6 +131,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
           }
           this.actions = JSON.parse(JSON.stringify(actionsNew));
         }
+        this.utilsSecuences.refreshScreen();
       })
       .catch((error) => {
         this.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -141,6 +147,7 @@ export class ActionsDashboardComponent implements OnInit, AfterViewInit {
         action.originPanelId == environment.actionOriginPanelIdEvents ? environment.panelActions.events : environment.panelActions.voltage;
     this.actions.push(action);
     this.actions = JSON.parse(JSON.stringify(this.actions));
+    this.utilsSecuences.refreshScreen();
   }
 
   updateAction(action, actionFind) {

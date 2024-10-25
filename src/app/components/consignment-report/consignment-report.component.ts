@@ -206,6 +206,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   editAffectationListener(editAffectationListener) {
     this.utilsSecuences.editAffectationListener(this.dataGridReport, editAffectationListener);
     this.dataGridReport = [...this.dataGridReport];
+    this.utilsSecuences.refreshScreen();
   }
 
   /**
@@ -215,6 +216,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   editConsigmentModeListener(consignmentSend) {
     this.utilsSecuences.editConsigmentModeListener(this.dataGridReport, this.realTimeResult, this.dateRealTime, consignmentSend);
     this.dataGridReport = [...this.dataGridReport];
+    this.utilsSecuences.refreshScreen();
   }
 
 
@@ -225,6 +227,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   editedFromFlow(consignmentSend) {
     this.utilsSecuences.editedFromFlow(this.dataGridReport, consignmentSend);
     this.dataGridReport = [...this.dataGridReport];
+    this.utilsSecuences.refreshScreen();
   }
   /**
    * trigger event real time in update
@@ -233,6 +236,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
   editConsigmentListener(consignmentSend) {
     this.utilsSecuences.editConsigmentListener(this.dataGridReport, consignmentSend);
     this.dataGridReport = [...this.dataGridReport];
+    this.utilsSecuences.refreshScreen();
   }
 
   callManeuverSecuence(timeSecuence: any) {

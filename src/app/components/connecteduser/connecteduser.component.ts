@@ -3,6 +3,7 @@ import { SessionStorageService } from '../../api/services/session-storage.servic
 import { UserModel } from 'src/app/model/user.model';
 import { environment } from 'src/environments/environment';
 import { UserServiceEvent } from 'src/app/events/user.service.Event';
+import UtilsSecuences from '@utils/utilsSecuences';
 
 @Component({
   selector: 'connecteduser',
@@ -19,7 +20,8 @@ export class ConnecteduserComponent implements OnInit {
   company: string; 
   isOnline: boolean;
   isCND: boolean;
-  connectedUsers: Array<UserModel> = [];  
+  connectedUsers: Array<UserModel> = [];
+  utilsSecuences = new UtilsSecuences();
 
   ngOnInit() {
     this.isCND = this.company == environment.xmId;
@@ -27,6 +29,7 @@ export class ConnecteduserComponent implements OnInit {
       next: (connectedUsers: Array<UserModel>) => {
         this.connectedUsers = connectedUsers;
         this.updateUserStatus();
+        this.utilsSecuences.refreshScreen();
       }
     });
   }

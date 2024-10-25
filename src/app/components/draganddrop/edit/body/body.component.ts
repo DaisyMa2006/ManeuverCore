@@ -489,8 +489,6 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
   }
 
   ocurrenceTimeChecked() {
-    console.log("occurrenceBody490", this.action['configurationId'])
-    console.log("occurrenceBody491", this.actions[0]['configurationId'])
     this.instructionTime = this.action.instructionTime != null ? this.action.instructionTime : '0';
     this.instructionTime = this.instructionTime != '0' ? this.utils.convertDateFormatServer(this.instructionTime) : this.instructionTime;
     this.occurrenceTime = this.occurrenceTime == undefined ? this.utils.convertDate(new Date()) : this.utils.convertDateFormatServer(this.occurrenceTime);
@@ -515,10 +513,8 @@ export class DraggableContentBodyEditComponent implements OnInit, AfterViewInit,
           let positionActionLocked = this.editUtils.findLockedActionOrder(this.actions)
           this.actions = this.editUtils.lockActionTimes(this.actions, positionActionLocked)
           this.changeOccurrenceTime.emit({ action: this.action });
-          console.log("occurrenceBody513", this.action['configurationId'])
         } else {
           this.changeOccurrenceTime.emit({ action: this.action, dateTimeSelected: this.occurrenceTime, instructionTimeChecked: false });
-          console.log("occurrenceBody516", this.action['configurationId'])
         }
       } else {
 

@@ -339,6 +339,7 @@ export class EventsManeuversComponent implements OnInit {
   listEventInit() {
     this.eventManerversControllerService.getLastEvents('').then((data) => {
       this.getEventsByDate(data);
+      this.utilsSecuences.refreshScreen();
     })
       .catch((error) => {
         this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
@@ -424,6 +425,7 @@ export class EventsManeuversComponent implements OnInit {
       this.eventsData = this.eventsData.filter(item => item.id != id);
       this.maneuverSecuence(this.eventsData);
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   /**
@@ -448,6 +450,7 @@ export class EventsManeuversComponent implements OnInit {
         });
       }
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   /**
@@ -469,6 +472,7 @@ export class EventsManeuversComponent implements OnInit {
         this.eventsData[indexEvent].actionsTemporary[indexActions][indexAction] = {...actionsTemporary[0]};
       }
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   /**
@@ -485,6 +489,7 @@ export class EventsManeuversComponent implements OnInit {
         }
       }
     });
+    this.utilsSecuences.refreshScreen();
   }
 
   /**

@@ -27,6 +27,7 @@ import {DatetimeComponent} from '@components/datetime/datetime.component';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ElementsService } from '@services/sio/elements.service';
 import { TypeValuesControllerService } from 'src/app/db/controller/typevalues.controller.service';
+import UtilsSecuences from '@utils/utilsSecuences';
 
 
 @Component({
@@ -114,6 +115,7 @@ export class WindowNewEvent implements OnInit {
   countActionsForCreate: number;
   actionsTemporaryOld: any[];
   actionsEdit: any[] = [];
+  utilsSecuences = new UtilsSecuences();
 
   constructor(
     private loadingScreenService: LoadingScreenService,
@@ -328,6 +330,7 @@ export class WindowNewEvent implements OnInit {
       }
       this.orderActionsInrealtime();
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   orderActionsInrealtime() {
@@ -372,6 +375,7 @@ export class WindowNewEvent implements OnInit {
         this.loadObjectActionsTemporary(data);
         this.validateCheckAllSelected();
       }
+      this.utilsSecuences.refreshScreen();
     }).catch(errorEvent => {
       this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(errorEvent));
     });
@@ -398,6 +402,7 @@ export class WindowNewEvent implements OnInit {
     if (indexAction != -1) {
       this.actionsTemporary.splice(indexAction, 1);
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   /**
@@ -419,6 +424,7 @@ export class WindowNewEvent implements OnInit {
         this.actionsTemporary[indexAction] = [...actionsTemporary];
       }
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   validateForm() {

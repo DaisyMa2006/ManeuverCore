@@ -499,6 +499,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   editAffectationListener(editAffectationListener) {
     this.utilsSecuences.editAffectationListener(this.data, editAffectationListener);
     this.showAffectations.affectationsView(this.data);
+    this.utilsSecuences.refreshScreen();
   }
 
   /**
@@ -509,6 +510,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.utilsSecuences.editConsigmentModeListener(this.data, this.realTimeResult, this.dateRealTime, consignmentSend);
     this.showAffectations.affectationsView(this.data);
     this.data = [...this.data];
+    this.utilsSecuences.refreshScreen();
   }
 
   /**
@@ -520,6 +522,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.showAffectations.affectationsView(this.data);
     this.editConsigmentByFlowListener(consignmentSend[0].id);
     this.data = [...this.data];
+    this.utilsSecuences.refreshScreen();
   }
   /**
    * trigger event real time in update
@@ -528,11 +531,13 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   editConsigmentListener(consignmentSend) {
     this.utilsSecuences.editConsigmentListener(this.data, consignmentSend);
     this.showAffectations.affectationsView(this.data);
+    this.utilsSecuences.refreshScreen();
   }
 
   editReceleListener(consignments) {
     this.utilsSecuences.updateDataWhenLoadRecele(consignments, this.data, this.realTimeResult, this.dateRealTime);
     this.showAffectations.affectationsView(this.data);
+    this.utilsSecuences.refreshScreen();
   }
 
   editConsigmentByFlowListener(consignmentId) {
@@ -559,6 +564,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
             });
           }
           this.data = [...this.data];
+          this.utilsSecuences.refreshScreen();
         })
         .catch((error) => {
           this.loadingScreenService.stopLoading();
@@ -587,6 +593,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       }
 
     }
+    this.utilsSecuences.refreshScreen();
   }
 
   updateConsigmentFromFlow(consigmenteindex, flowIndex, flowEdited) {
@@ -625,6 +632,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   recomendationsPiModeListener(recommendations) {
     this.utilsSecuences.recomendationsPiModeListener(this.data, recommendations);
+    this.utilsSecuences.refreshScreen();
   }
   /**
    * Busqueda de condignaciones por codigo o consecutivo
