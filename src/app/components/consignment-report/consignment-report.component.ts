@@ -26,6 +26,7 @@ import { ReceleService } from 'src/app/api/services/sio/recele.service';
 import { environment } from '@environments/environment';
 import { FlowService } from '@services/sio/flow.service';
 import { SioAlertModel } from '@shared/model/sio-alert.model';
+import { DragManeuverServiceEvent } from 'src/app/events/drag-maneuver.service.Event';
 
 @Component({
   selector: 'consignment-report',
@@ -106,7 +107,8 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     private receleService: ReceleService,
     private flowService: FlowService,
     private readonly sioAlertService: SioAlertService,
-    private route: ActivatedRoute) {
+    private route: ActivatedRoute,
+    private dragManeuverServiceEvent: DragManeuverServiceEvent,) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.model = new ConsignacionesModel();
     this.consignmentImpact = new OperativeImpactLevelModel();
@@ -149,6 +151,7 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
     this.dateConsult = filters.dateConsult;
     this.dateRealTime = moment(this.dateConsult).format('YYYYMMDD');
     this.dataGridReportN = this.dataUrl;
+    this.dragManeuverServiceEvent.loadReportDetail();
 
     this.data = this.dataGridReportN.find(consigment => consigment.id == this.consignmentId);
 
@@ -167,18 +170,20 @@ export class ConsignmentReportComponent implements OnInit, AfterViewInit {
 
   /* istanbul ignore next */
   ngAfterViewInit() {
-    setTimeout(() => {
-      // Tiempo real para obtener la fecha real de la actualización
-      this.signalRService.broadCastListener('PanelExecutionDateReport_' + this.dateRealTime, this.dateModeListener, this);
-      // Tiempo real de las consignaciones
-      this.signalRService.broadCastListener('PanelExecutionEditConsignmentReport', this.editConsigmentListener, this);
-      // Tiempo real de las afectaciones
-      this.signalRService.broadCastListener('PanelEditAffectationReport', this.editAffectationListener, this);
-      // Tiempo real para consignaciones dependiendo de la fecha seleccionada
-      this.signalRService.broadCastListener('PanelExecutionEditGroupConsignmentReport_' + this.dateRealTime, this.editConsigmentModeListener, this);
-      // Tiempo real para cambios de estados de las maniobras y eliminación
-      this.signalRService.broadCastListener('ConsignmentFlowUpdatedReport', this.editedFromFlow, this);
-    }, 3000);
+    this.dragManeuverServiceEvent.onLoadReportDetail.subscribe({
+      next: (date: any) => {
+        // Tiempo real para obtener la fecha real de la actualización
+        this.signalRService.broadCastListener('PanelExecutionDateReport_' + this.dateRealTime, this.dateModeListener, this);
+        // Tiempo real de las consignaciones
+        this.signalRService.broadCastListener('PanelExecutionEditConsignmentReport', this.editConsigmentListener, this);
+        // Tiempo real de las afectaciones
+        this.signalRService.broadCastListener('PanelEditAffectationReport', this.editAffectationListener, this);
+        // Tiempo real para consignaciones dependiendo de la fecha seleccionada
+        this.signalRService.broadCastListener('PanelExecutionEditGroupConsignmentReport_' + this.dateRealTime, this.editConsigmentModeListener, this);
+        // Tiempo real para cambios de estados de las maniobras y eliminación
+        this.signalRService.broadCastListener('ConsignmentFlowUpdatedReport', this.editedFromFlow, this);
+      }
+    });
   }
 
   updateDataFlowConsignment(consignmentPosition, flows) {
