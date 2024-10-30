@@ -136,7 +136,7 @@ export class CreateEventMasterComponent implements OnInit {
     }
     if(!this.utilities.isNullOrUndefined(dataEditEvent)) {
       this.modalEventsMaster.width = '800px';     
-      this.dataEditEvent = dataEditEvent
+      this.dataEditEvent = JSON.parse(JSON.stringify(dataEditEvent));
       this.setDataToEdit(dataEditEvent);
       this.modalEventsMaster.show();
     }else {
@@ -339,7 +339,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.dataEditEvent.causeTypeId = this.defaultCause;
     this.dataEditEvent.cndClassificationId = this.defaultClassification;
     this.dataEditEvent.masterEventAditionalInfo.endDate = this.endDateEvent;
-    this.dataEditEvent.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
+    this.dataEditEvent.masterEventAditionalInfo.companyShortName = JSON.parse(JSON.stringify(this.defaultAgentShorName));
     this.dataEditEvent.masterEventAditionalInfo.hasDNA = this.checkDNA;
     this.dataEditEvent.masterEventAditionalInfo.hasENS = this.checkENS;
     this.dataEditEvent.masterEventAditionalInfo.hasCNO = this.checkCNO;
@@ -458,6 +458,8 @@ export class CreateEventMasterComponent implements OnInit {
     this.showEnsGrid = false;
     this.actionsEvent = [];
     this.visualise = true;
+    this.dataEditEvent = null;
+    this.defaultAgentShorName = '';
   }
 
   closeModal() {
