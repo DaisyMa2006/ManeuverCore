@@ -46,6 +46,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { InitConsignmentImpactComponent } from '@components/init-consignment-impact/init-consignment-impact.component';
 import { SuspensionModalComponent } from '@components/suspension-modal/suspension-modal.component';
 import { ModalFilesReceleComponent } from '@components/modal-files-recele/modal-files-recele.component';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
+import { ElementControllerServiceMock } from '@utils/mocks/servicesMock/elementControllerServiceMock';
 
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
@@ -93,6 +95,7 @@ describe('ManeuversComponent', () => {
         { provide: DateTimeServiceEvent, useClass: DateTimeServiceEventHub },
         { provide: SignalRService, useClass: SignalRService },
         { provide: AuthenticationService, useClass: AuthenticationMock },
+        { provide: ElementControllerService, useClass: ElementControllerServiceMock },
         ManeuversService,
         FlowService,
         LoadingScreenService,
@@ -303,8 +306,34 @@ describe('ManeuversComponent', () => {
       "childGrid": {dataSource: []},
       "name": "mock"
     };
+    component.elementsRingsAndBarSegments = () => {return false};
     component.getElementsByConsignmentId(event);
     expect(component.detail.length).toBeGreaterThan(0);
+  });
+
+  it('validate elementsRingsAndBarSegments', () => {
+    component.allElements = [{
+      "id": "Bar1714",
+      "name": "BOLIVAR 1 - SEC 2 220 kV",
+      "segmentsForBars": [
+        {
+          "barObjId": "Beq0367",
+          "segmentObjId": "Bar1714",
+          "barName": "BARRA BOLIVAR 220 KV",
+          "segmentName": "BOLIVAR 1 - SEC 2 220 kV"
+        }
+      ],
+      "switchesForBays": [
+        {
+          "barObjId": "Beq0367",
+          "segmentObjId": "Bar1714",
+          "barName": "BARRA BOLIVAR 220 KV",
+          "segmentName": "BOLIVAR 1 - SEC 2 220 kV"
+        }
+      ]
+    }];
+    let response = component.elementsRingsAndBarSegments("Beq0367",{elementId:"Bar1714"});
+    expect(response).toBeTrue();
   });
 
   it('validate new field aditionalInfo in grid affectation', () => {
