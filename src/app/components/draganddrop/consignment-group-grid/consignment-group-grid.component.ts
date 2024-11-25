@@ -436,15 +436,30 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
 
   setAffectationToShowIntoGrid() {
+    const startDate = new Date(this.flow['startDate']);
+    const endDate = new Date(this.flow['endDate']);
     this.dataGrid = [];
+    
     this.GroupConsignmentList.forEach((item) => {
-      let elementParent = item['elementId'];
+      const elementParent = item['elementId'];
       item['affectations'].forEach((affectation) => {
-        affectation.isParentElement = elementParent == affectation.elementId ? true : false;
-        this.dataGrid.push(affectation);
+        const scheduleStartDate = new Date(affectation['scheduledStartDate']);
+        const scheduleEndDate = new Date(affectation['scheduledEndDate']);
+        
+        // Verificar si hay intersección con el rango de fechas
+        const isInRange = 
+          (scheduleStartDate <= endDate && scheduleStartDate >= startDate) || // Empieza dentro del rango
+          (scheduleEndDate >= startDate && scheduleEndDate <= endDate) ||    // Termina dentro del rango
+          (scheduleStartDate <= startDate && scheduleEndDate >= endDate);    // Cubre completamente el rango
+  
+        if (isInRange) {
+          affectation.isParentElement = elementParent == affectation.elementId;
+          this.dataGrid.push(affectation);
+        }
       });
     });
   }
+  
 
   validateDatesInAffectation(dateAffectation) {
     return moment(moment(dateAffectation).format("YYYY-MM-DD")).isAfter(moment(this.dateFilter).format("YYYY-MM-DD"));
