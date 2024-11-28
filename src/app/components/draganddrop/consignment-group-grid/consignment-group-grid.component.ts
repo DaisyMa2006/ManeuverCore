@@ -248,8 +248,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   afectationOcult(data: Array<any>) {
     const dateConvert = moment(this.dateFilter).format('YYYY-MM-DD');
     data.forEach((consigmentAfectation) => {
-      consigmentAfectation.affectations = consigmentAfectation.affectations.filter(itemAffectation => moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY') == moment(dateConvert).format('MM/DD/YYYY') || 
-        moment(itemAffectation.scheduledEndDate).format('MM/DD/YYYY') == moment(dateConvert).format('MM/DD/YYYY'));
+      consigmentAfectation.affectations = consigmentAfectation.affectations.filter(itemAffectation => moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY'));
     });
     return data;
   }
