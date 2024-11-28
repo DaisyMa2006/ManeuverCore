@@ -458,6 +458,11 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         }
       });
     });
+    this.dataGrid.sort((a, b) => {
+      const dateA = new Date(a['scheduledStartDate']).getTime();
+      const dateB = new Date(b['scheduledStartDate']).getTime();
+      return dateB - dateA; // Orden descendente
+    });
   }
   
 
