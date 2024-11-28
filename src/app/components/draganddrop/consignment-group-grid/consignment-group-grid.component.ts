@@ -445,7 +445,6 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       item['affectations'].forEach((affectation) => {
         const scheduleStartDate = new Date(affectation['scheduledStartDate']);
         const scheduleEndDate = new Date(affectation['scheduledEndDate']);
-        
         // Verificar si hay intersección con el rango de fechas
         const isInRange = 
           (scheduleStartDate <= endDate && scheduleStartDate >= startDate) || // Empieza dentro del rango
@@ -459,10 +458,18 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       });
     });
     this.dataGrid.sort((a, b) => {
-      const dateA = new Date(a['scheduledStartDate']).getTime();
-      const dateB = new Date(b['scheduledStartDate']).getTime();
-      return dateB - dateA; // Orden descendente
-    });
+      const startDateA = new Date(a['scheduledStartDate']).getTime();
+      const startDateB = new Date(b['scheduledStartDate']).getTime();
+      const endDateA = new Date(a['scheduledEndDate']).getTime();
+      const endDateB = new Date(b['scheduledEndDate']).getTime();
+    
+      // Orden descendente por fecha inicial (se mantiene como está)
+      if (startDateB !== startDateA) {
+        return startDateA - startDateB;
+      }
+      // Orden ascendente por fecha final cuando las iniciales son iguales
+      return endDateA - endDateB;
+    });       
   }
   
 
