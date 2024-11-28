@@ -548,7 +548,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
       filterConsigment.Consecutive = consignmentId;
       filterConsigment.ActualStatusIds = [];
       filterConsigment.ScheduledStartDate = this.date;
-      filterConsigment.ActualStatusIds = null;
       this.maneuversService.get(filterConsigment)
         .then((resposeData) => {
 
@@ -658,7 +657,6 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.filterByConsigments.Consecutive = searchString;
     this.filterByConsigments.ActualStatusIds = [];
     this.filterByConsigments.ScheduledStartDate = this.date;
-    this.filterByConsigments.ActualStatusIds = null;
     localStorage.removeItem('TempFilter');
     localStorage.setItem('TempFilter', JSON.stringify(this.filterByConsigments));
     this.searchByConsignment();
@@ -676,7 +674,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.consigmentsFilter.ScheduledStartDate = this.consigmentsFilter.ScheduledStartDate !== null ?
       this.consigmentsFilter.ScheduledStartDate : this.model.ScheduledStartDate;
     this.consigmentsFilter.ActualStatusIds = this.consigmentsFilter.ActualStatusIds !== null
-      ? this.consigmentsFilter.ActualStatusIds : null;
+      ? this.consigmentsFilter.ActualStatusIds : [];
     this.searchConsignments();
   }
 
