@@ -248,7 +248,11 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   afectationOcult(data: Array<any>) {
     const dateConvert = moment(this.dateFilter).format('YYYY-MM-DD');
     data.forEach((consigmentAfectation) => {
-      consigmentAfectation.affectations = consigmentAfectation.affectations.filter(itemAffectation => moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY'));
+      consigmentAfectation.affectations = consigmentAfectation.affectations.filter(itemAffectation => 
+        moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY') == moment(dateConvert).format('MM/DD/YYYY') || 
+        moment(itemAffectation.scheduledEndDate).format('MM/DD/YYYY') == moment(dateConvert).format('MM/DD/YYYY')
+      || (moment(itemAffectation.scheduledStartDate).format('MM/DD/YYYY') < moment(dateConvert).format('MM/DD/YYYY') && moment(itemAffectation.scheduledEndDate).format('MM/DD/YYYY') > moment(dateConvert).format('MM/DD/YYYY'))
+    );
     });
     return data;
   }
@@ -335,8 +339,8 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
     this.maneuversService
       .getConsigmentsGroup(this.consignmentGroupData)
       .then((data) => {
+        this.consignmentList.emit(data);
         this.GroupConsignmentList = this.afectationOcult(data);
-        this.consignmentList.emit(this.GroupConsignmentList);
         this.elementPartnerControllerService.clean();
         this.GroupConsignmentList.forEach((item: any, index: any) => {
           const count = this.partnersElements.filter(
@@ -436,25 +440,12 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
   }
 
   setAffectationToShowIntoGrid() {
-    const startDate = new Date(this.flow['startDate']);
-    const endDate = new Date(this.flow['endDate']);
     this.dataGrid = [];
-    
     this.GroupConsignmentList.forEach((item) => {
-      const elementParent = item['elementId'];
+      let elementParent = item['elementId'];
       item['affectations'].forEach((affectation) => {
-        const scheduleStartDate = new Date(affectation['scheduledStartDate']);
-        const scheduleEndDate = new Date(affectation['scheduledEndDate']);
-        // Verificar si hay intersección con el rango de fechas
-        const isInRange = 
-          (scheduleStartDate <= endDate && scheduleStartDate >= startDate) || // Empieza dentro del rango
-          (scheduleEndDate >= startDate && scheduleEndDate <= endDate) ||    // Termina dentro del rango
-          (scheduleStartDate <= startDate && scheduleEndDate >= endDate);    // Cubre completamente el rango
-  
-        if (isInRange) {
-          affectation.isParentElement = elementParent == affectation.elementId;
-          this.dataGrid.push(affectation);
-        }
+        affectation.isParentElement = elementParent == affectation.elementId ? true : false;
+        this.dataGrid.push(affectation);
       });
     });
     this.dataGrid.sort((a, b) => {
@@ -469,7 +460,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
       }
       // Orden ascendente por fecha final cuando las iniciales son iguales
       return endDateA - endDateB;
-    });       
+    });  
   }
   
 
