@@ -1,6 +1,7 @@
 export const environment = {
     production: false,
-    base_url_security_auth: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/securityauth/api/',
+    base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
+    //base_url_security_auth: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/securityauth/api/',
     base_host: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/siomaneuverscore/',
     base_url_indicator_api: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/siomaneuverindicators/',
     base_host_RecelePI: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/siomaneuverrecele/', 
