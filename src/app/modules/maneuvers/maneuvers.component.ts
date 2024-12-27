@@ -1806,7 +1806,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     console.log("this.allElements: ", this.allElements);
     console.log("findElement: ",findElement);
     if(findElement.switchesForBays.length > 0){
-      findElementSwSg = findElement.switchesForBays.find(sw => sw.barObjId == mainElement) ? true : false;
+      findElementSwSg = findElement.switchesForBays.find(sw => sw.bayObjId == mainElement) ? true : false;
     }
     if(findElement.segmentsForBars.length > 0){
       findElementSwSg = findElement.segmentsForBars.find(sg => sg.barObjId == mainElement) ? true : false;
