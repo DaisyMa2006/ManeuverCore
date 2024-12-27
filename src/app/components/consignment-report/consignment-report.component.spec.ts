@@ -24,6 +24,7 @@ import { flowsMock } from '@utils/mocks/eventsMock';
 import { maneuversMocksService } from '@utils/mocks/maneuversMocks';
 import { ReceleService } from '@services/sio/recele.service';
 import { of } from 'rxjs';
+import { DragManeuverServiceEvent } from 'src/app/events/drag-maneuver.service.Event';
 
 describe('ConsignmentReportComponent', () => {
   let component: ConsignmentReportComponent;
@@ -56,6 +57,7 @@ describe('ConsignmentReportComponent', () => {
         SignalRService,
         SignalrRecelePI,
         FlowService,
+        DragManeuverServiceEvent,
         { provide: ExceptionLogBitacoraService, useClass: BitacoraControllerServiceMock },
         { provide: AuthenticationService, useClass: AuthenticationMock }
       ],

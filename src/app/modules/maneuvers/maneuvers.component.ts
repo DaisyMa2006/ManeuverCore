@@ -44,6 +44,7 @@ import { SuspensionModalComponent } from '@components/suspension-modal/suspensio
 import { DatetimeComponent } from '@components/datetime/datetime.component';
 import { InitConsignmentImpactComponent } from '@components/init-consignment-impact/init-consignment-impact.component';
 import { ModalFilesReceleComponent } from '@components/modal-files-recele/modal-files-recele.component';
+import { ElementControllerService } from 'src/app/db/controller/element.controller.service';
 declare var require: any;
 const $ = require('jquery');
 enableRipple(true);
@@ -256,12 +257,14 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
   agentSuspension: boolean;
   userConst: any;
   sendRequestForChangeStatus : boolean;
+  allElements: any;
 
   constructor(
     private formBuider: FormBuilder,
     private maneuversService: ManeuversService,
     private flowService: FlowService,
     private receleService: ReceleService,
+    private elementControllerService: ElementControllerService,
     private dateTimeServiceEvent: DateTimeServiceEvent,
     private loadingScreenService: LoadingScreenService,
     private route: ActivatedRoute,
@@ -332,6 +335,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.loadTypes();
+    this.loadElements();
     this.customAttri = { 'class': 'customcss' };
     this.dateRealTime = this.datepipe.transform(this.date, 'yyyyMMdd');
     this.toolbar = ['ColumnChooser'];
@@ -371,6 +375,15 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         this.searchByConsecutive();
       }
     }
+  }
+  // Carga de todos los elementos en cache
+  loadElements() {
+    this.elementControllerService.index().then((data) => {
+      this.allElements = data[0];
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
   }
 
   loadTypes() {
@@ -1744,8 +1757,8 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         } else {
           affe.urlTypeElement = affectation.element.typeId;
         }
+        
         affe.flag = affectation.flag;
-
         affe.id = id;
         affe.idAffectation = affectation.id;
         affe.scheduledStartDate = affectation.scheduledStartDate;
@@ -1766,7 +1779,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         affe.causeRealEndDateChangeId = event.data.causeRealEndDateChangeId;
         affe.additionalInformation = affectation.affectationType.description;
         affe.additionalDetail = affectation.aditionalInfo;
-        affe.ifparent = affectation.element.name === event.data.element.name;
+        affe.ifparent = (affectation.element.name === event.data.element.name || this.elementsRingsAndBarSegments(event.data.elementId, affectation));
         affe.type = affectation.element.typeId;
         affe.consignmentImpact = lockValidateImpact;
         if (!this.utilities.isNullOrUndefined(affectation.element.subareaName)) {
@@ -1782,6 +1795,23 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.detail.filter(dt => dt.name != event.data.element.name).forEach(ae => { affElementFirst.push(ae); });
     this.detail = [...affElementFirst];
     event.childGrid.dataSource = [...this.detail];
+  }
+
+  // Validación para elementos anillos y segmentos barra
+  elementsRingsAndBarSegments(mainElement, affectation){
+    let findElement = null;
+    let findElementSwSg = false;
+    findElement = this.allElements.find(e => e.id == affectation.elementId);
+    console.log("affectation: ", affectation);
+    console.log("this.allElements: ", this.allElements);
+    console.log("findElement: ",findElement);
+    if(findElement.switchesForBays.length > 0){
+      findElementSwSg = findElement.switchesForBays.find(sw => sw.bayObjId == mainElement) ? true : false;
+    }
+    if(findElement.segmentsForBars.length > 0){
+      findElementSwSg = findElement.segmentsForBars.find(sg => sg.barObjId == mainElement) ? true : false;
+    }
+    return findElementSwSg;
   }
 
   clearForm() {
