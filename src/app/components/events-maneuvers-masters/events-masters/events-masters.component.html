@@ -74,11 +74,11 @@
         </ngb-panel>
     </ngb-accordion>
 
-    <div class="sio-grid-12">
+    <div class="sio-grid-12 full-screen-grid">
         <ejs-grid #grid id="grid" [allowPaging]="true" [allowGrouping]="false" [allowSorting]="true" [allowFiltering]="true"
             [allowTextWrap]='true' [sortSettings]='sortOptions' [pageSettings]="pageSettings" [searchSettings]="searchSettings" 
             [filterSettings]='filterSettings' [selectionSettings]='selectionSettings' [dataSource]='eventsMaters'
-            [toolbar]="toolbarOptions" [height]='height.gridHeight'(toolbarClick)='toolbarClick($event)'  (recordDoubleClick)='onRecordDoubleClick($event)'
+            [toolbar]="toolbarOptions" height='100%' (toolbarClick)='toolbarClick($event)'  (recordDoubleClick)='onRecordDoubleClick($event)'
             (rowSelected)='rowSelectOrDeselect($event)' (rowDeselected)='rowSelectOrDeselect($event)' (dataBound)='dataBound($event)'>
             <e-columns>
                 <ng-container *ngIf="dateMasterEvent && consecutiveMasterEvent">

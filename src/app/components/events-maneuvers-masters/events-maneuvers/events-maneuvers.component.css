@@ -149,6 +149,11 @@
     margin-left: 10px;
 }
 
+.full-screen-grid {
+    height: 60vh;
+    min-height: 60vh;
+}
+
 @media screen and (min-width: 1680px) { 
     .margin-search{
         margin-top: 21px;

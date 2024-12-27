@@ -12,17 +12,17 @@
       <ejs-grid #gridActionsDashboard  [allowSelection]="true" [allowPaging]="true" [pageSettings]="pageSettings"
       [allowGrouping]="false" [allowSorting]="true" [sortSettings]='initialSort' [dataSource]='actions' (mouseover)='mouseover($event)' rowHeight='30' height='330'>
           <e-columns>
-            <e-column field='instructionTime'  headerText='Instrucción' width='90'>
+            <e-column field='instructionTime'  headerText='Instrucción' width='76'>
               <ng-template #template let-action>
                 {{action.instructionTime | HHmmssAMPMDmaDme}}
               </ng-template>
             </e-column>
-            <e-column field='occurrenceTime'  headerText='Ocurrencia' width='90'>
+            <e-column field='occurrenceTime'  headerText='Ocurrencia' width='76'>
               <ng-template #template let-action>
                 {{action.occurrenceTime | HHmmssAMPMDmaDme}}
               </ng-template>
             </e-column>
-            <e-column field='confirmationTime'  headerText='Confirmación' width='90'>
+            <e-column field='confirmationTime'  headerText='Confirmación' width='76'>
               <ng-template #template let-action>
                 {{action.confirmationTime | HHmmssAMPMDmaDme}}
               </ng-template>
@@ -32,18 +32,18 @@
                   {{action.actionType.value}}
               </ng-template>
             </e-column>
-            <e-column field='elementName'  headerText='Elemento' width='145'>
+            <e-column field='elementName'  headerText='Elemento' width='150'>
               <ng-template #template let-action>
                   {{action.elementName}}
               </ng-template>
             </e-column>
-              <e-column field='elementCompanyShortName'  headerText='Agente' width='60'></e-column>
-              <e-column field='statusColor.status'  headerText='Estado' width='50' [customAttributes]="{class: 'bgColor'}">
+              <e-column field='elementCompanyShortName'  headerText='Agente' width='80'></e-column>
+              <e-column field='statusColor.status'  headerText='Estado' width='48' [customAttributes]="{class: 'bgColor'}">
                 <ng-template #template let-action>
                   <div class="circleInGrid" [ngClass]="action.statusColor.status"></div>
                 </ng-template>
               </e-column>
-              <e-column field='flow.consignmentId'  headerText='Código' width='70' [customAttributes]="{class: 'bgColor'}">
+              <e-column field='flow.consignmentId'  headerText='Código' width='100' [customAttributes]="{class: 'bgColor'}">
                 <ng-template #template let-action>
                   <a *ngIf="(action.originPanelId == actionOriginPanelIdConsignments) && 
                     (action.flow.consignmentGroup != null && action.flow.consignmentGroup != undefined)" class="link pointer" 
