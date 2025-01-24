@@ -311,7 +311,12 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
 
   changeStartDateFilter(event) {
     this.dateStartFilter = moment(event).format('MM/DD/YYYY');
-    this.dateEndFilter = this.dateStartFilter > this.dateEndFilter ? this.dateStartFilter : this.dateEndFilter;
+    //this.dateEndFilter = this.dateStartFilter > this.dateEndFilter ? this.dateStartFilter : this.dateEndFilter;
+    if (moment(this.dateStartFilter, 'MM/DD/YYYY').isAfter(moment(this.dateEndFilter, 'MM/DD/YYYY'))) {
+      this.dateEndFilter = moment(event).format('MM/DD/YYYY');
+    }else{
+      this.dateEndFilter = moment(this.dateEndFilter).format('MM/DD/YYYY');
+    }
   }
 
   changeEndDateFilter(event) {
