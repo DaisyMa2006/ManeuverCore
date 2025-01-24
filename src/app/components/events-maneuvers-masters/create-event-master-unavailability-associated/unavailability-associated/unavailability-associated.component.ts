@@ -53,6 +53,8 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   sioAlert: any;  
   public editSettings: Object; 
   availableActionsByElement: Array<any> = [];
+  noOpeActionsByElement: Array<any> = [];
+  finNoOpeActionsByElement: Array<any> = [];
   allCneElements: Array<any> = [];
   causeEventMaster: string;
 
@@ -99,7 +101,9 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       ],
       'actionTypeIds': [
         environment.indisponible,   
-        environment.type_values.disponible    
+        environment.type_values.disponible,
+        environment.type_values.noOperativo,
+        environment.type_values.finalizaNoOperativo
       ],
       'limitTo': 10000,
       sourceCND : false,
@@ -128,14 +132,28 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     }
     let unavailableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.indisponible);
     let availableActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.disponible);
+    let noOpeActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.noOperativo);
+    let finNoOpeActions = data.filter(itemActionUnavailable => itemActionUnavailable.actionTypeId == environment.type_values.finalizaNoOperativo);
     let actionsGrid = unavailableActions.map(action => {
-    let actionEndDateItem = null;
+      let dateFilter = !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate; 
+      let actionEndDateItem = null;
       if(availableActions.length > 0) {
-        let dateFilter = !this.utilities.isNullOrUndefined(action.occurrenceTime) ? action.occurrenceTime : action.scheduledStartDate; 
         actionEndDateItem = availableActions.find(item => (!this.utilities.isNullOrUndefined(item.occurrenceTime) ? item.occurrenceTime >= dateFilter : !this.utilities.isNullOrUndefined(item.scheduledStartDate) ? item.scheduledStartDate >= dateFilter : false) && item.elementId == action.elementId);    
         if (!this.utilities.isNullOrUndefined(actionEndDateItem)){
           this.availableActionsByElement.push({idUnavailableAction : action.id, availableAction: actionEndDateItem});
         }       
+      }
+      if(noOpeActions.length > 0) {
+        noOpeActions = [...this.utilities.sortingByLessDate(noOpeActions,'occurrenceTime')];
+        var noOpeElement = noOpeActions.filter(item => item.elementCausingId == action.elementId && (item.occurrenceTime >= dateFilter));     
+        if(noOpeElement.length > 0 && finNoOpeActions.length > 0 ) {
+          noOpeElement.forEach(i => { this.noOpeActionsByElement.push({idUnavailableAction : action.id, noOperative: i})}); 
+          finNoOpeActions = [...this.utilities.sortingByLessDate(finNoOpeActions,'occurrenceTime')];
+          var finNoOpeElement = finNoOpeActions.filter(z => noOpeElement.find(y => y.occurrenceTime >= dateFilter && y.elementId == z.elementId && z.occurrenceTime >= y.occurrenceTime && (actionEndDateItem == null || z.occurrenceTime <= actionEndDateItem)) !== undefined );
+          if(finNoOpeElement.length > 0 ){
+            finNoOpeElement.forEach(i => { this.finNoOpeActionsByElement.push({idUnavailableAction : action.id, finNoOperative: i})}); 
+          }
+        }
       }
       return this.mapToActionModel(action, actionEndDateItem);
     });
@@ -225,10 +243,24 @@ export class UnavailabilityAssociatedComponent implements OnInit {
 
   addAction() {
     let availableAction = this.availableActionsByElement.find(item => item.idUnavailableAction == this.dataGridAction.id); 
+    let noOpeActions = this.noOpeActionsByElement.filter(item => item.idUnavailableAction == this.dataGridAction.id); 
+    let finNoOpeActions = this.finNoOpeActionsByElement.filter(item => item.idUnavailableAction == this.dataGridAction.id); 
     let actionToemit = [this.dataGridAction];
     if (!this.utilities.isNullOrUndefined(availableAction)){
       let action = this.mapToActionModel(availableAction.availableAction,null);
       actionToemit.push(action);
+    }
+    if(noOpeActions.length > 0){
+      noOpeActions.forEach(item => {
+        let action = this.mapToActionModel(item.noOperative,null);
+        actionToemit.push(action);
+      });
+    }
+    if(finNoOpeActions.length > 0){
+      finNoOpeActions.forEach(item => {
+        let action = this.mapToActionModel(item.finNoOperative,null);
+        actionToemit.push(action);
+      });
     }
     this.addActionUnavailable.emit(actionToemit);
     this.closeModal();
@@ -243,6 +275,8 @@ export class UnavailabilityAssociatedComponent implements OnInit {
     this.actionsUnavailable = [];
     this.dataGridAction = undefined;
     this.availableActionsByElement = [];
+    this.noOpeActionsByElement = [];
+    this.finNoOpeActionsByElement = [];
   }
 
   closeModal() {

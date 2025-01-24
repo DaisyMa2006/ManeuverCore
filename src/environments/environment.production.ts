@@ -62,6 +62,8 @@ export const environment = {
         statusValidatedAction: '749f0c3b-b419-4e0f-9838-e566c28c960c',
         statusConsignmentExecuted: '0b54eae9-d24d-4a5b-9799-b0180cb7806a',
         disponible: '6adc442e-27ac-4ea0-9d50-c254a01c507f',
+        noOperativo: 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad',
+        finalizaNoOperativo: '322bd6a7-ac69-46e2-8fdd-720a187af3c6',
         catastrofeNatural: {
             id: 'c159be35-3331-4a28-801d-361f4c698509',
             description: 'Catástrofe Natural'
