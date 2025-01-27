@@ -169,10 +169,10 @@ export class CreateEventMasterComponent implements OnInit {
 
   /* istanbul ignore next */
   dataBound() {
-    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO) { 
+    if (!this.validated.EVM_CREAR_EVENTO_MAESTRO || this.utilities.isNullOrUndefined(this.defaultCause) || this.defaultCause == '') { 
       this.grid.toolbarModule.enableItems(['btnNewActions'], false);
     }else {
-      this.grid.toolbarModule.enableItems(['btnNewActions'], true);
+      this.grid.toolbarModule.enableItems(['btnNewActions'], this.defaultCause != environment.causeTypeElementMaster.eventInSdl);
     }
   }
 
@@ -230,6 +230,7 @@ export class CreateEventMasterComponent implements OnInit {
   onChangeCause(event) {
     if(!this.utilities.isNullOrUndefined(event.itemData)) {
       this.defaultCause = event.itemData.id;
+      this.grid.toolbarModule.enableItems(['btnNewActions'], (this.defaultCause != environment.causeTypeElementMaster.eventInSdl));
       this.causeMessage = '';
       this.calculateClassifications(event.itemData.id);
     }

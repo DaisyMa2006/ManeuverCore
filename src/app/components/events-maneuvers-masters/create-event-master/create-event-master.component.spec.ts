@@ -188,6 +188,11 @@ describe('CreateEventMasterComponent', () => {
   });
 
   it('should change cause when the cause is environment.causeTypeElementMaster.eventInStn', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['toolbarModule', 'Toolbar']);
+    component.grid.refresh = () => { };
+    component.grid.clearSelection = () => { };
+    component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.grid.toolbarModule.enableItems = () => { };
     let event = {itemData: {id: environment.causeTypeElementMaster.eventInStn}};
     spyOn(component, 'setClassificationList');
     component.onChangeCause(event);
@@ -195,6 +200,11 @@ describe('CreateEventMasterComponent', () => {
   });
 
   it('should change cause when the cause is environment.causeTypeElementMaster.eventInStr', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['toolbarModule', 'Toolbar']);
+    component.grid.refresh = () => { };
+    component.grid.clearSelection = () => { };
+    component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.grid.toolbarModule.enableItems = () => { };
     let event = {itemData: {id: environment.causeTypeElementMaster.eventInStr}};
     spyOn(component, 'setClassificationList');
     component.onChangeCause(event);
@@ -202,6 +212,11 @@ describe('CreateEventMasterComponent', () => {
   });
 
   it('should change cause when the cause is environment.causeTypeElementMaster.eventInSdl', () => {
+    component.grid = jasmine.createSpyObj('GridComponent', ['toolbarModule', 'Toolbar']);
+    component.grid.refresh = () => { };
+    component.grid.clearSelection = () => { };
+    component.grid.toolbarModule = jasmine.createSpyObj('Toolbar', ['enableItems']);
+    component.grid.toolbarModule.enableItems = () => { };
     let event = {itemData: {id: environment.causeTypeElementMaster.eventInSdl}};
     spyOn(component, 'setClassificationList');
     component.onChangeCause(event);
