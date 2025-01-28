@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import {environment} from '../../environments/environment';
+import { AuthenticationService } from '@auth/authentication.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,11 +9,21 @@ import {environment} from '../../environments/environment';
 export class SignalrRecelePI {
   private hubConnection: signalR.HubConnection;
   private message: string;
+
+  constructor(private authenticationService: AuthenticationService,
+    ) {    
+    }
+
   public startConnection(): Promise<any> {
 
     return new Promise((resolve, reject) => {
+      const token = this.authenticationService.token();
       this.hubConnection = new signalR.HubConnectionBuilder()
-      .withUrl(environment.urlSignalRRecele)
+      .withUrl(environment.urlSignalRRecele,{
+        skipNegotiation: true,
+        transport: signalR.HttpTransportType.WebSockets,
+        accessTokenFactory: async () => { return this.authenticationService.token().toString()}
+      })
       .withAutomaticReconnect([0, 2000, 10000, 20000, null])
       .configureLogging(signalR.LogLevel.Information)
       .build();
