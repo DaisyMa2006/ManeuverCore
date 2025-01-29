@@ -384,6 +384,9 @@ export class CreateEventMasterComponent implements OnInit {
       this.sioAlertService.alert(this.questionNotification('info', '', 'El evento maestro no puede ser validado porque no tiene acciones asociadas.', false));
       return false;
     }
+    if(eventMaster.masterEventAditionalInfo.companyShortName == ''){
+      eventMaster.masterEventAditionalInfo.companyShortName = this.masterEventBeforeEdit?.masterEventAditionalInfo.companyShortName;
+    }
     this.loadingScreenService.startLoading();
     this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
       this.createOrEditThen('edit');
@@ -565,6 +568,7 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   addActionUnavailableEvent(event) {
+    /*
     if(!this.utilities.isNullOrUndefined(event[0].endDate)){
       let endDate = moment(event[0].endDate);      
       this.endDateCreateZone.setValue(endDate.toDate());
@@ -573,6 +577,10 @@ export class CreateEventMasterComponent implements OnInit {
     this.mapElementsUnavailableFromEmit(event);
     const request = this.getActionRequestObject();
     this.getActionsByDates(request);
+    */
+
+    this.mapElementsUnavailableFromEmit(event);
+    this.actionsEvent = [...this.actionsEvent];
   }
 
   getActionRequestObject(){
