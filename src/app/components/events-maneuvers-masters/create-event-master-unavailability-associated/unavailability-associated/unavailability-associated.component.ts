@@ -146,8 +146,10 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       if(noOpeActions.length > 0) {
         noOpeActions = [...this.utilities.sortingByLessDate(noOpeActions,'occurrenceTime')];
         var noOpeElement = noOpeActions.filter(item => item.elementCausingId == action.elementId && (item.occurrenceTime >= dateFilter));     
-        if(noOpeElement.length > 0 && finNoOpeActions.length > 0 ) {
+        if(noOpeElement.length > 0) {
           noOpeElement.forEach(i => { this.noOpeActionsByElement.push({idUnavailableAction : action.id, noOperative: i})}); 
+        }
+        if(finNoOpeActions.length > 0 ) {
           finNoOpeActions = [...this.utilities.sortingByLessDate(finNoOpeActions,'occurrenceTime')];
           var finNoOpeElement = finNoOpeActions.filter(z => noOpeElement.find(y => y.occurrenceTime >= dateFilter && y.elementId == z.elementId && z.occurrenceTime >= y.occurrenceTime && (actionEndDateItem == null || z.occurrenceTime <= actionEndDateItem)) !== undefined );
           if(finNoOpeElement.length > 0 ){
