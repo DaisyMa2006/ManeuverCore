@@ -568,12 +568,17 @@ export class CreateEventMasterComponent implements OnInit {
   }
 
   addActionUnavailableEvent(event) {
-    /*
+
     if(!this.utilities.isNullOrUndefined(event[0].endDate)){
       let endDate = moment(event[0].endDate);      
       this.endDateCreateZone.setValue(endDate.toDate());
       this.endDateEvent = endDate.format('MM/DD/YYYY HH:mm');      
     }
+    else {
+      this.endDateCreateZone.setValue(null);
+      this.endDateEvent = null;      
+    }
+    /*
     this.mapElementsUnavailableFromEmit(event);
     const request = this.getActionRequestObject();
     this.getActionsByDates(request);
