@@ -574,10 +574,6 @@ export class CreateEventMasterComponent implements OnInit {
       this.endDateCreateZone.setValue(endDate.toDate());
       this.endDateEvent = endDate.format('MM/DD/YYYY HH:mm');      
     }
-    else {
-      this.endDateCreateZone.setValue(null);
-      this.endDateEvent = null;      
-    }
     /*
     this.mapElementsUnavailableFromEmit(event);
     const request = this.getActionRequestObject();
