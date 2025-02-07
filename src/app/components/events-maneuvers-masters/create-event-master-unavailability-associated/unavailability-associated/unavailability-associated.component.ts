@@ -245,8 +245,14 @@ export class UnavailabilityAssociatedComponent implements OnInit {
 
   addAction() {
     let availableAction = this.availableActionsByElement.find(item => item.idUnavailableAction == this.dataGridAction.id); 
-    let noOpeActions = this.noOpeActionsByElement.filter(item => item.idUnavailableAction == this.dataGridAction.id); 
-    let finNoOpeActions = this.finNoOpeActionsByElement.filter(item => item.idUnavailableAction == this.dataGridAction.id); 
+    let noOpeActions = this.noOpeActionsByElement.filter((item, index, self) =>
+      item.idUnavailableAction == this.dataGridAction.id &&
+      self.findIndex(i => i.noOperative.id === item.noOperative.id) === index
+    );
+    let finNoOpeActions = this.finNoOpeActionsByElement.filter((item, index, self) => 
+      item.idUnavailableAction == this.dataGridAction.id &&
+      self.findIndex(i => i.finNoOperative.id === item.finNoOperative.id) === index
+    ); 
     let actionToemit = [this.dataGridAction];
     if (!this.utilities.isNullOrUndefined(availableAction)){
       let action = this.mapToActionModel(availableAction.availableAction,null);
