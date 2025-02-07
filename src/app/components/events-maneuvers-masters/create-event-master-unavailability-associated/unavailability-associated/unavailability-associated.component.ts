@@ -271,6 +271,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       });
     }
     this.addActionUnavailable.emit(actionToemit);
+    this.grid.clearFiltering();
     this.closeModal();
   }
 
@@ -288,6 +289,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   closeModal() {
+    this.grid.clearFiltering();
     this.modalAddUnavailability.hide();
   }
 
