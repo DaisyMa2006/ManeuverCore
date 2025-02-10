@@ -276,6 +276,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
   }
 
   clearFields() {
+    this.grid.clearFiltering();
     this.actionsUnavailable = [];
     this.startDateFilter = null;
     this.endDateFilter = null;
