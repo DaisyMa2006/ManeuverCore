@@ -306,7 +306,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.descriptionMessage = (this.utilities.isNullOrUndefined(this.valueDescription) || this.valueDescription == '') ? 'El campo Descripción es obligatorio.' : '';
     this.causeMessage = (this.utilities.isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
     this.classificationMessage = (this.utilities.isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
-    this.checksMessage = !this.checkDNA && !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
+    this.checksMessage = !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
     if (this.startDateMessage != '' || this.endDateMessage != '' || this.agentMessage != '' || this.descriptionMessage != '' ||
         this.causeMessage != '' || this.classificationMessage != '' || this.checksMessage != '') {
       return false;
@@ -325,7 +325,6 @@ export class CreateEventMasterComponent implements OnInit {
     eventMaster.masterEventAditionalInfo = new MasterEventAditionalInfoModel();
     eventMaster.masterEventAditionalInfo.endDate = this.endDateEvent;
     eventMaster.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
-    eventMaster.masterEventAditionalInfo.hasDNA = this.checkDNA;
     eventMaster.masterEventAditionalInfo.hasENS = this.checkENS;
     eventMaster.masterEventAditionalInfo.hasCNO = this.checkCNO;
     eventMaster.masterEventsEnergyNotSupplied = this.ensAllRecords;
@@ -447,7 +446,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.defaultCause = '';
     this.classificationList = [];
     this.defaultClassification = '';
-    this.checkDNA = false;
+    this.checkDNA = null;
     this.checkENS = true;
     this.checkCNO = false;
     this.startDateMessage = '';

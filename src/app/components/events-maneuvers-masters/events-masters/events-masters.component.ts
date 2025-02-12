@@ -357,7 +357,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
       item.masterEventsEnergyNotSupplied.forEach(masterEventsEnergy => {
         ensTotal = Math.round((ensTotal + masterEventsEnergy.ensValue) * 10000) / 10000;
       });
-      item.masterEventAditionalInfo['hasDNAAditional'] = item.masterEventAditionalInfo.hasDNA ? 'Si' : 'No';
       item.masterEventAditionalInfo['hasENSAditional'] = item.masterEventAditionalInfo.hasENS ? 'Si' : 'No';
       item.masterEventAditionalInfo['hasCNOAditional'] = item.masterEventAditionalInfo.hasCNO ? 'Si' : 'No';
       item.ensValue = ensTotal;
@@ -612,7 +611,6 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
         'Fecha fin / hora': {width: 0},
         'Estado': {width: 0},
         'Clasificación': {width: 0},
-        'DNA': {width: 0},
         'ENS': {width: 0},
         'CNO': {width: 0},
         'Agente': {width: 0},
@@ -626,8 +624,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
           'Fecha inicio / hora': this.setColumnWidth(colsWidth, 'Fecha inicio / hora', moment(eventMaster.date).format('DD/MM/YYYY HH:mm')),
           'Fecha fin / hora': this.setColumnWidth(colsWidth, 'Fecha fin / hora', moment(eventMaster.masterEventAditionalInfo.endDate).format('DD/MM/YYYY HH:mm')),
           'Estado': this.setColumnWidth(colsWidth, 'Estado', eventMaster.statusType.value),
-          'Clasificación': this.setColumnWidth(colsWidth, 'Clasificación', eventMaster.cndClassification.value),
-          'DNA': this.setColumnWidth(colsWidth, 'DNA', eventMaster.masterEventAditionalInfo.hasDNAAditional),
+          'Clasificación': this.setColumnWidth(colsWidth, 'Clasificación', eventMaster.cndClassification.value),      
           'ENS': this.setColumnWidth(colsWidth, 'ENS', eventMaster.masterEventAditionalInfo.hasENSAditional),
           'CNO': this.setColumnWidth(colsWidth, 'CNO', eventMaster.masterEventAditionalInfo.hasCNOAditional),
           'Agente': this.setColumnWidth(colsWidth, 'Agente', eventMaster.masterEventAditionalInfo.companyShortName),
