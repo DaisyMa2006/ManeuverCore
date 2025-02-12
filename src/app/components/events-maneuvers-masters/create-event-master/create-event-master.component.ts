@@ -325,7 +325,6 @@ export class CreateEventMasterComponent implements OnInit {
     eventMaster.masterEventAditionalInfo = new MasterEventAditionalInfoModel();
     eventMaster.masterEventAditionalInfo.endDate = this.endDateEvent;
     eventMaster.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
-    eventMaster.masterEventAditionalInfo.hasDNA = this.checkDNA;
     eventMaster.masterEventAditionalInfo.hasENS = this.checkENS;
     eventMaster.masterEventAditionalInfo.hasCNO = this.checkCNO;
     eventMaster.masterEventsEnergyNotSupplied = this.ensAllRecords;
@@ -447,7 +446,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.defaultCause = '';
     this.classificationList = [];
     this.defaultClassification = '';
-    this.checkDNA = false;
+    this.checkDNA = null;
     this.checkENS = true;
     this.checkCNO = false;
     this.startDateMessage = '';
