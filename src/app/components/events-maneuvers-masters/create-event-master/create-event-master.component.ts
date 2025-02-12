@@ -306,7 +306,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.descriptionMessage = (this.utilities.isNullOrUndefined(this.valueDescription) || this.valueDescription == '') ? 'El campo Descripción es obligatorio.' : '';
     this.causeMessage = (this.utilities.isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
     this.classificationMessage = (this.utilities.isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
-    this.checksMessage = !this.checkDNA && !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
+    this.checksMessage = !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
     if (this.startDateMessage != '' || this.endDateMessage != '' || this.agentMessage != '' || this.descriptionMessage != '' ||
         this.causeMessage != '' || this.classificationMessage != '' || this.checksMessage != '') {
       return false;
