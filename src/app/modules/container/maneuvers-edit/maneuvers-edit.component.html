@@ -8,12 +8,13 @@
       <h1 class="title mb-0" *ngIf="typePanel == 'typicalsFlows'">Acción Típica {{descriptionflowType}}</h1>
     </div>
     <div class="d-inline-flex">
-      <button id="btnRegresoTablero" class="sio-a-primary mr-2 p-1 pr-3 tablero-regreso"
+      <button id="btnRegresoTablero" class="sio-a-primary mr-2 p-1 pr-3"
               [ngClass]="validated.MANEUVER_VOLVER || typePanel == 'typicalsFlows' ? '' : 'disabled-class'"
               (click)="buttonReturnBoardControl(true, null)">
         <em class="fa fa-chevron-left"></em>
         Volver al tablero de control
       </button>
+      <div class="sio-separator-maneuver"></div>
       <button *ngIf="enableButtonsUser" class="btn sio-icon ico-guardar p-0 ico-tablero"
               [ngClass]="(validated.MANEUVER_GUARDAR || (isCreatedStatus && validated.MANEUVER_GUARDAR_AGENTE) ||
          (typePanel == 'typicalsFlows' && validated.EDITAR_MANIOBRA_TIPICA)) &&
