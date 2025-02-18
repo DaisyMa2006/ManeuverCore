@@ -3,8 +3,11 @@
     opacity: 0.4;
   }
 
-.tablero-regreso {
-  border-right: 2px solid #8080804f;
+.sio-separator-maneuver {
+  border-right: 2px solid #7e7a78;
+  width: 5px;
+  height: 30px;
+  margin: auto;
 }
 
 .chipModify{
