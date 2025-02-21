@@ -16,6 +16,8 @@ export default class UtilsSecuences {
     let flowOrderTwo = new Array<any>();
     let flowOrderThree = new Array<any>();
     data.forEach(consignament => {
+      consignament.scheduledStartDate = moment(consignament.scheduledStartDate).format('YYYY-MM-DD HH:mm:ss');
+      consignament.scheduledEndDate = moment(consignament.scheduledEndDate).format('YYYY-MM-DD HH:mm:ss');
       consignament.flows.forEach(flow => {
         if (flow.classColor == 'maneuver-late') {
           flowOrderOne.push(flow);
