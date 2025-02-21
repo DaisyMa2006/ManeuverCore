@@ -47,7 +47,7 @@ export class ConsignmentSummaryComponent implements OnInit {
     let utilities = this.utilities;
     let dataList = consigmentList.map(consingment => {
       if (consingment.affectations.length > 1) {
-        consingment.dateMin = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
+        consingment.dateMin = moment(consingment.affectations.reduce(function (affectationOne, affectationTwo) {
           let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledStartDate) ? moment(affectationOne) : moment(affectationOne.scheduledStartDate);
           let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledStartDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledStartDate);
 
@@ -73,8 +73,8 @@ export class ConsignmentSummaryComponent implements OnInit {
               return affectationTwo.scheduledStartDate;
             }
           }
-        });
-        consingment.dateMax = consingment.affectations.reduce(function (affectationOne, affectationTwo) {
+        })).format('YYYY-MM-DD HH:mm:ss');
+        consingment.dateMax = moment(consingment.affectations.reduce(function (affectationOne, affectationTwo) {
           let valueOne = utilities.isNullOrUndefined(affectationOne.scheduledEndDate) ? moment(affectationOne) : moment(affectationOne.scheduledEndDate);
           let valueTwo = utilities.isNullOrUndefined(affectationTwo.scheduledEndDate) ? moment(affectationTwo) : moment(affectationTwo.scheduledEndDate);
           if(valueOne >= valueTwo)
@@ -99,11 +99,11 @@ export class ConsignmentSummaryComponent implements OnInit {
               return affectationTwo.scheduledEndDate;
             }
           }
-        });
+        })).format('YYYY-MM-DD HH:mm:ss');
       } else {
         if (consingment.affectations.length == 1) {
-          consingment.dateMin = consingment.affectations[0].scheduledStartDate;
-          consingment.dateMax = consingment.affectations[0].scheduledEndDate;
+          consingment.dateMin = moment(consingment.affectations[0].scheduledStartDate).format('YYYY-MM-DD HH:mm:ss');
+          consingment.dateMax = moment(consingment.affectations[0].scheduledEndDate).format('YYYY-MM-DD HH:mm:ss');
         }
       }
       return consingment;
