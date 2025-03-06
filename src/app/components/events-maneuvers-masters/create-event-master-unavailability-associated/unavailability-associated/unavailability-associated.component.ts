@@ -145,13 +145,15 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       }
       if(noOpeActions.length > 0) {
         noOpeActions = [...this.utilities.sortingByLessDate(noOpeActions,'occurrenceTime')];
-        var noOpeElement = noOpeActions.filter(item => item.elementCausingId == action.elementId && (item.occurrenceTime >= dateFilter));     
+        var noOpeElement = noOpeActions.filter(item => item.elementCausingId == action.elementId && item.occurrenceTime >= dateFilter 
+          && (this.utilities.isNullOrUndefined(actionEndDateItem) || item.occurrenceTime <= actionEndDateItem.occurrenceTime));     
         if(noOpeElement.length > 0) {
           noOpeElement.forEach(i => { this.noOpeActionsByElement.push({idUnavailableAction : action.id, noOperative: i})}); 
         }
         if(finNoOpeActions.length > 0 ) {
           finNoOpeActions = [...this.utilities.sortingByLessDate(finNoOpeActions,'occurrenceTime')];
-          var finNoOpeElement = finNoOpeActions.filter(z => noOpeElement.find(y => y.occurrenceTime >= dateFilter && y.elementId == z.elementId && z.occurrenceTime >= y.occurrenceTime && (actionEndDateItem == null || z.occurrenceTime <= actionEndDateItem)) !== undefined );
+          var finNoOpeElement = finNoOpeActions.filter(z => noOpeElement.find(y => y.occurrenceTime >= dateFilter && y.elementId == z.elementId && z.occurrenceTime >= y.occurrenceTime 
+            && (this.utilities.isNullOrUndefined(actionEndDateItem) || z.occurrenceTime <= actionEndDateItem.occurrenceTime)) !== undefined );
           if(finNoOpeElement.length > 0 ){
             finNoOpeElement.forEach(i => { this.finNoOpeActionsByElement.push({idUnavailableAction : action.id, finNoOperative: i})}); 
           }
