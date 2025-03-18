@@ -8,6 +8,8 @@ export const environment = {
   url_file_donwload: 'https://storagesioprb.blob.core.windows.net/suspension-flag/',
   sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828319C479&sr=c&sig=kvBC2HwaUoqyVOO666HvZM6qO76XN3DdIx1mxb%2BLRMI%3D',
   menu_url: '/proyectos/operaciones',
+  urlSignalRManeuver: "https://api-siocal.xm.com.co/siomaneuverscore/NotificationHub/",
+  urlSignalRRecele: "https://api-siocal.xm.com.co/siomaneuverrecele/NotificationHub/",
   type_actions_id:[
     {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
   ],
@@ -48,7 +50,7 @@ export const environment = {
     detailedCausesSystem:'ba18a4a3-8158-488c-8367-2e6cbc60d1ab',
     elementDetailedCause: '35af3bd8-3657-45a9-b5ad-dfd9c4b8bb12',
     elementsType:'Tipo Elemento',
-    statusAction: 'Estado de Acciones de Maniobra', 
+    statusAction: 'Estado de Acciones de Maniobra',
     causeToHide: 'Instrucción CND',
     ensTypes:'Tipos de ENS',
     statusCreateAction: '6e8b871a-df99-4ef3-840f-1647f23a1ac5',

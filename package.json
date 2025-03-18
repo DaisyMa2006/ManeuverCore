@@ -11,7 +11,7 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "build:single-spa-dev": "ng build --configuration=dev  --deploy-url https://xmsioweb-maneuver-core-dev.azurewebsites.net/",
-    "build:single-spa-qa": "ng build --configuration=qa  --deploy-url https://apps18-sio-web-maneuver-core-prb.azurewebsites.net/",
+    "build:single-spa-qa": "ng build --configuration=qa  --deploy-url https://appf-sio-maneuver-core-prb-01.azurewebsites.net/",
     "build:single-spa-prod": "ng build --configuration=production  --deploy-url https://apps18-sio-web-maneuver-core-prd.azurewebsites.net/",
     "build:single-spa-prd": "ng build --configuration=production  --deploy-url https://appf-sio-maneuver-core-prd-02.azurewebsites.net/",
     "build:single-spa-sup": "ng build --configuration=sup  --deploy-url https://appf-sio-maneuver-core-sop-01.azurewebsites.net/",
