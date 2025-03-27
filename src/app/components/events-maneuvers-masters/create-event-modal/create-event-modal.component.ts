@@ -17,6 +17,9 @@ import { LoadingScreenService } from 'src/app/api/services/sio/loading-screen.se
 import { AuthenticationService } from 'src/app/auth/authentication.service';
 import { ElementsComponent } from '@components/elements/elements.component';
 import { DialogComponent } from '@syncfusion/ej2-angular-popups';
+import * as moment from 'moment';
+import { CneZoneService } from '@services/sio/cne-zone.service';
+import { FiltersZoneModel } from '@models/filters-zone.model';
 require('jquery-ui-dist/jquery-ui');
 const $ = require('jquery');
 @Component({
@@ -42,7 +45,7 @@ export class CreateEventModalComponent implements OnInit {
   @ViewChild('classificationCombo') classificationCombo: ComboboxComponent;
   @ViewChild('causeCombo') causeCombo: ComboboxComponent;
   @ViewChild('typeCombo') typeCombo: ComboboxComponent;
- // @ViewChild('canoCombo') canoCombo: ComboboxComponent;
+  // @ViewChild('canoCombo') canoCombo: ComboboxComponent;
   @ViewChild('categoryCombo') categoryCombo: ComboboxComponent;
   @ViewChild('detailedCauseCombo') detailedCauseCombo: ComboboxComponent;
   @ViewChild('descriptionTexBox') descriptionTexBox: TextBoxComponent;
@@ -80,10 +83,12 @@ export class CreateEventModalComponent implements OnInit {
   elementCanoText: any;
   expandlabel = 'col-md-2';
   validated = null;
+  cneZones: any[] = [];
   constructor(private sioAlertService: SioAlertService,
     private loadingScreenService: LoadingScreenService,
     private eventManerversControllerService: EventsService,
     private eventManeuverServiceEvent: EventManeuverServiceEvent,
+    private cneZoneService: CneZoneService,
     private auth: AuthenticationService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
     this.event.date = this.date;
@@ -96,16 +101,16 @@ export class CreateEventModalComponent implements OnInit {
   ngOnInit() {
     $('#elementsModal').draggable({ handle: '.modal-header' });
     this.dataCANO = environment.yesNotList;
-
+    this.getAllCne();
   }
 
-  redirectLinkManeuvers(){
+  redirectLinkManeuvers() {
     let idurl = '0';
-    if(this.event.hasDNA){
+    if (this.event.hasDNA) {
       idurl = '1';
-    } else if (this.event.hasFrecuencyEvents){
+    } else if (this.event.hasFrecuencyEvents) {
       idurl = '2';
-    }else if (this.event.hasVoltageEvents){
+    } else if (this.event.hasVoltageEvents) {
       idurl = '3';
     }
     let newRelativeUrl = environment.base_hostweb;
@@ -148,17 +153,17 @@ export class CreateEventModalComponent implements OnInit {
       this.setStatus(idStatus);
       if (this.typeCombo.defaultValue == undefined) {
         this.typeCombo.defaultValue = 'Evento red de transporte'
-        if (this.typeCombo.combobox!=undefined) this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
+        if (this.typeCombo.combobox != undefined) this.typeCombo.combobox.value = this.event.eventTypeId = "cbd7008e-f86f-47fb-94ce-aa086b3b7f1e";
       }
       this.createEventModal.show();
-    }else{
+    } else {
       this.showModalElementos();
     }
   }
 
   /* istanbul ignore next */
   closeModal() {
-    if (this.typeCombo!= undefined && this.typeCombo.combobox != undefined) {
+    if (this.typeCombo != undefined && this.typeCombo.combobox != undefined) {
       this.typeCombo.defaultValue = undefined;
       this.typeCombo.combobox.value = this.event.eventTypeId = "";
       this.modalClosed.emit(true);
@@ -177,9 +182,9 @@ export class CreateEventModalComponent implements OnInit {
       this.rolesList = !Array.isArray(this.user.roles) ? this.user.roles.split(',') : this.user.roles;
       let rol = this.rolesList.filter(o => o == "SIO_Administrador_XM" || o == "SIO_Analista_XM");
       if (rol.length > 0) {
-        if(idStatus == environment.creado){
+        if (idStatus == environment.creado) {
           this.stateCombo.enabled = true;
-        }else{
+        } else {
           this.stateCombo.enabled = this.validated.MODAL_PANEL_EVENTOS_MANIOBRAS_EDICION;
         }
       } else {
@@ -193,14 +198,14 @@ export class CreateEventModalComponent implements OnInit {
     this.typeCombo.defaultValue = event.eventType.value;
     this.elementsCombo.defaultValue = event.elementName;
     this.elementCanoText = event.cano ? 'Si' : 'No';
-    if(!this.utilities.isNullOrUndefined(event.element) && this.utilities.isNullOrUndefined(event.cndClassificationId)){
-      if(event.element.esquemaCalidad == 'Str')
+    if (!this.utilities.isNullOrUndefined(event.element) && this.utilities.isNullOrUndefined(event.cndClassificationId)) {
+      if (event.element.esquemaCalidad == 'Str')
         event.cndClassificationId = 'fa22e224-6ea3-4669-b668-5e1204d04b2c';
-      if(event.element.esquemaCalidad == 'Stn')
+      if (event.element.esquemaCalidad == 'Stn')
         event.cndClassificationId = 'a6c41ee4-666c-42a5-b687-66903ca26f13';
 
       this.classificationCombo.defaultValue = event.cndClassificationId;
-    }else{
+    } else {
       this.classificationCombo.defaultValue = event.cndClassificationId;
     }
     this.dataAnalysis = this.extractRequireAnalysis(event.cndClassificationId);
@@ -212,7 +217,7 @@ export class CreateEventModalComponent implements OnInit {
       }
     });
 
-    if(this.utilities.isNullOrUndefined(this.detailedCauseCombo.defaultValue) || this.utilities.isNullOrUndefined(event.causeTypeId)){
+    if (this.utilities.isNullOrUndefined(this.detailedCauseCombo.defaultValue) || this.utilities.isNullOrUndefined(event.causeTypeId)) {
       this.categoryCombo.defaultValue = 'Otros';
       event.causeTypeId = '6f2a0fbe-dd9d-4bb5-be40-ebcf6a015b09'
       this.detailedCauseCombo.defaultValue = 'No establecida';
@@ -231,12 +236,12 @@ export class CreateEventModalComponent implements OnInit {
 
   loadDetailedCauseByCategory(category: object) {
     let categorySelected = this.detailedCauses.find(item => item.description === category)
-    if(this.utilities.isNullOrUndefined(categorySelected)) return ['']
+    if (this.utilities.isNullOrUndefined(categorySelected)) return ['']
     return categorySelected.data.length == 0 ? [''] : categorySelected.data
   }
 
   extractRequireAnalysis(id: string) {
-    if(id == null) return ''
+    if (id == null) return ''
     return environment.eventClasificationCND.some(c => c.id == id) ? 'Si' : 'No'
   }
 
@@ -253,13 +258,13 @@ export class CreateEventModalComponent implements OnInit {
 
   onChangeType(event) {
     if (!event.isInteracted) { return }
-    if (event.itemData != null) { 
+    if (event.itemData != null) {
       this.event.eventTypeId = event.itemData.id;
       const type = environment.typesEvent.find(item => item.id == event.itemData.id);
-      if(this.event.eventType == undefined) this.event.eventType = new TypeValuesModel(); 
+      if (this.event.eventType == undefined) this.event.eventType = new TypeValuesModel();
       this.event.eventType.description = type.description;
       this.event.eventType.value = type.value;
-      this.event.eventType.id = type.id;  
+      this.event.eventType.id = type.id;
     }
     else { this.event.eventTypeId = null }
   }
@@ -291,7 +296,7 @@ export class CreateEventModalComponent implements OnInit {
   onChangeCause(event) {
     if (!event.isInteracted) { return }
     if (event.itemData == null) { this.event.causeTypeId = null }
-    else { 
+    else {
       this.event.causeTypeId = event.itemData.id;
       this.event.causeType.id = event.itemData.id;
       this.event.causeType.description = event.itemData.description;
@@ -318,9 +323,11 @@ export class CreateEventModalComponent implements OnInit {
       this.event.elementId = element.id;
       this.event.elementName = element.name;
       this.event.elementSubareaName = element.subareaName;
-      this.event.cano = !this.utilities.isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
-      this.elementCano = this.event.cano ? 'si':'no';
-      this.elementCanoText = this.event.cano ? 'Si':'No';
+      // this.event.cano = !this.utilities.isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
+      this.event.cano = this.findElementCne(this.event);
+      console.log("fecha del evento", this.event["scheduledStartDate"]);
+      this.elementCano = this.event.cano ? 'si' : 'no';
+      this.elementCanoText = this.event.cano ? 'Si' : 'No';
     }
   }
 
@@ -330,11 +337,11 @@ export class CreateEventModalComponent implements OnInit {
   }
 
   onChangeCategory(event) {
-    if(event.isInteracted) this.causeCombo.clean();
+    if (event.isInteracted) this.causeCombo.clean();
     this.event.causeTypeId = null;
-    if (event.itemData == null)  { 
+    if (event.itemData == null) {
       this.detailedCausesByCategory = JSON.parse(JSON.stringify(['']));
-      return 
+      return
     }
     this.detailedCausesByCategory = this.loadDetailedCauseByCategory(event.itemData);
   }
@@ -364,7 +371,7 @@ export class CreateEventModalComponent implements OnInit {
 
   descriptionHandler(event) {
     this.event.description = event.value;
-    this.event['infoAditional']= { description:event.value }
+    this.event['infoAditional'] = { description: event.value }
   }
 
   validateEvent() {
@@ -409,5 +416,37 @@ export class CreateEventModalComponent implements OnInit {
 
   showModalElementos() {
     this.modalElementos.showModalElementos();
+  }
+
+  getAllCne() {
+    let date = moment().format('MM/DD/YYYY HH:mm');
+    let filtersExcludedZones: FiltersZoneModel = new FiltersZoneModel();
+    filtersExcludedZones.dateFrom = moment(date).format('YYYY/MM/DD HH:mm');
+    filtersExcludedZones.dateTo = moment(date).format('YYYY/MM/DD HH:mm');
+    filtersExcludedZones.rangeDateBetweenZone = true;
+    filtersExcludedZones.statusExclude = [environment.statusCreated];
+
+    this.cneZoneService.filterZones(filtersExcludedZones)
+      .then((data) => {
+        console.log("se consultan las cne: ", data);
+        this.cneZones = data;
+      })
+      .catch((error) => {
+        this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+      });
+  }
+
+  findElementCne(event) {
+    let fecha = '';
+    if (event["scheduledStartDate"]) {
+      fecha = moment(event["scheduledStartDate"], "YYYY-MM-DD HH:mm:ss").format("YYYY-MM-DDTHH:mm:ss");
+    } else {
+      fecha = moment(event.date, "MM/DD/YYYY HH:mm").format("YYYY-MM-DDTHH:mm:ss");
+    }
+    let result = this.cneZones.find(obj =>
+      obj.elements.some(element => {
+        return element.elementId === event.elementId && fecha >= obj.startDate && (!obj.endDate || fecha <= obj.endDate)
+      }));
+    if (this.utilities.isNullOrUndefined(result)) { return false; } else { return true; }
   }
 }
