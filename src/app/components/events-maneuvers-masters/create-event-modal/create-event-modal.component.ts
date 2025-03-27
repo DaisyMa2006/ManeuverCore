@@ -428,7 +428,6 @@ export class CreateEventModalComponent implements OnInit {
 
     this.cneZoneService.filterZones(filtersExcludedZones)
       .then((data) => {
-        console.log("se consultan las cne: ", data);
         this.cneZones = data;
       })
       .catch((error) => {
