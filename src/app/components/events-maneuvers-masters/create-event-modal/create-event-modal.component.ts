@@ -323,9 +323,7 @@ export class CreateEventModalComponent implements OnInit {
       this.event.elementId = element.id;
       this.event.elementName = element.name;
       this.event.elementSubareaName = element.subareaName;
-      // this.event.cano = !this.utilities.isNullOrUndefined(element.cano) && element.cano != '' ? true : false;
       this.event.cano = this.findElementCne(this.event);
-      console.log("fecha del evento", this.event["scheduledStartDate"]);
       this.elementCano = this.event.cano ? 'si' : 'no';
       this.elementCanoText = this.event.cano ? 'Si' : 'No';
     }
