@@ -184,7 +184,7 @@ export class SuspensionModalComponent implements OnInit {
       if(this.validated.AGREGAR_ARCHIVO_SUSPENSION){
         permission.loadFile = true;
       }else{
-        permission.loadFile = this.validated.AGREGAR_ARCHIVO_SUSPENSION_AGENTE && (moment().toDate() <=  moment(permission.startDate,'YYYY-MM-DD 12:00').add(1,'d').toDate());
+        permission.loadFile = this.validated.AGREGAR_ARCHIVO_SUSPENSION_AGENTE && (moment().toDate() >=  moment(permission.startDate,'YYYY-MM-DD mm:ss').add(1,'d').toDate());
       }
     });
   }
