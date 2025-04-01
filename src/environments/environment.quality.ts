@@ -6,7 +6,7 @@ export const environment = {
     base_url_indicator_api: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/siomaneuverindicators/',
     base_host_RecelePI: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/siomaneuverrecele/', 
     base_hostweb: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/',
-    url_file_donwload: 'https://storagesioprb.blob.core.windows.net/suspension-flag/',
+    url_file_donwload: 'https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/stsiocal/$web/suspension-flag/',
     sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828319C479&sr=c&sig=kvBC2HwaUoqyVOO666HvZM6qO76XN3DdIx1mxb%2BLRMI%3D',
     menu_url: '/proyectos/operaciones',
     urlSignalRManeuver: "https://api-siocal.xm.com.co/siomaneuverscore/NotificationHub/",
