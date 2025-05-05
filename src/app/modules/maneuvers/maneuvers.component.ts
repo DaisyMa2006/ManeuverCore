@@ -1642,6 +1642,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
         updatedData.consignmentId = consignment.id;
         updatedData.date = updatedData.date = moment(this.date).format('YYYY-MM-DD');
         updatedData.preAuthorization = !consignment.consignmentImpact.preAuthorization;
+        updatedData.suspencion = consignment.consignmentImpact.suspencion;
         this.updateFieldsOfConsignmentImpact(updatedData).then(() => {
           if (!updatedData.preAuthorization) {
             let isPreAuthorization = flagAuthorization != environment.flagsAuthorization.preAuthorizationAllInfo;
