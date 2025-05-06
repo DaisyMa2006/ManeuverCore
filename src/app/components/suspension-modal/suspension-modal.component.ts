@@ -519,6 +519,7 @@ export class SuspensionModalComponent implements OnInit {
     updatedSuspension.date = moment(data.startDate).format('YYYY-MM-DD');
     updatedSuspension.dna = this.dataGridSelect.consignmentImpact.dna;
     updatedSuspension.suspencion = true;
+    updatedSuspension.preAuthorization = true;
     updatedSuspension.npc = this.dataGridSelect.consignmentImpact.npc;
     return updatedSuspension;
   }
