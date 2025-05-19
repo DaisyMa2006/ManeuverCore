@@ -1,15 +1,15 @@
 export const environment = {
   production: false,
   base_url_security_auth: 'https://xmze2gaoprdappf04.azurewebsites.net/api/',
-  base_host: 'https://apps28-sio-back-maneuver-core-prb.azurewebsites.net/',
-  base_url_indicator_api: 'https://xmsioapi-maneuver-indicators-dckr-dev.azurewebsites.net/',
-  base_host_RecelePI: 'https://apps26-sio-back-maneuver-recele-prb.azurewebsites.net/', 
-  base_hostweb: 'https://appf-sio-root-prb-01.azurewebsites.net/',
+  base_host: 'https://sio-prb-fecbd6h4g3hkercw.z01.azurefd.net/siomaneuverscore/',
+  base_url_indicator_api: 'https://sio-prb-fecbd6h4g3hkercw.z01.azurefd.net/siomaneuverindicators/',
+  base_host_RecelePI: 'https://sio-prb-fecbd6h4g3hkercw.z01.azurefd.net/siomaneuverrecele/', 
+  base_hostweb: 'https://sio-prb-fecbd6h4g3hkercw.z01.azurefd.net/',
   url_file_donwload: 'https://storagesioprb.blob.core.windows.net/suspension-flag/',
   sass_azure_storage: '?sv=2020-10-02&si=suspension-flag-1828319C479&sr=c&sig=kvBC2HwaUoqyVOO666HvZM6qO76XN3DdIx1mxb%2BLRMI%3D',
   menu_url: '/proyectos/operaciones',
-  urlSignalRManeuver: "https://api-siocal.xm.com.co/siomaneuverscore/NotificationHub/",
-  urlSignalRRecele: "https://api-siocal.xm.com.co/siomaneuverrecele/NotificationHub/",
+  urlSignalRManeuver: "https://api-sioprb.xm.com.co/siomaneuverscore/NotificationHub/",
+  urlSignalRRecele: "https://api-sioprb.xm.com.co/siomaneuverrecele/NotificationHub/",
   type_actions_id:[
     {'enServicio': 'd561edbd-6358-491c-baeb-a9532976189f'}
   ],
