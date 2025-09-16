@@ -65,7 +65,7 @@ export default class convertString {
                 && action.occurrenceTime > cneElement.startDate))
                 && !(allCneElements.some(cneElement => (cneElement.elementId == action.elementId && cneElement.statusTypeId == environment.statusFinished)
                 && (action.occurrenceTime > cneElement.startDate && action.occurrenceTime < cneElement.endDate ))) 
-                && ((action.actionTypeName == "Indisponible" || action.actionTypeName == "Disponible") && (action.elementTypeId != "BahiaAcople" && action.elementTypeId != "Batería SAEB" ))
+                && ((action.actionTypeName == "Indisponible" || action.actionTypeName == "Disponible") && (action.elementTypeId != "Batería SAEB" ))
                 ){
                 if(actionsEvent == null){
                     actionsFilter.push(action);    
