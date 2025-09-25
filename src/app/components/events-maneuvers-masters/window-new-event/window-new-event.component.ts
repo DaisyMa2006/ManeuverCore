@@ -261,6 +261,7 @@ export class WindowNewEvent implements OnInit {
   // Define valores por defecto del evento
   definedValuesForDefault(data, element, isNew) {
     this.event.id = data.id;
+    this.event.consecutive = data.consecutive;
     this.dateTime.date = moment(data.date).toDate();
     this.event.date = data.date;
     this.event.statusTypeId = data.statusTypeId;
