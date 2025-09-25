@@ -566,8 +566,9 @@ export class WindowNewEvent implements OnInit {
     this.loadingScreenService.startLoading();
     if (this.event.isNew) {
       //Creación de eventos
-      this.eventManerversControllerService.createEvent(event).then(() => {
+      this.eventManerversControllerService.createEvent(event).then((dataCreate) => {
         this.event.isNew = false;
+        this.event.consecutive = dataCreate.consecutive;
         this.saveActionsTemporary();
       })
         .catch(errorEventCreate => {
