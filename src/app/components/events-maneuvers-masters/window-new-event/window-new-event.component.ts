@@ -261,6 +261,7 @@ export class WindowNewEvent implements OnInit {
   // Define valores por defecto del evento
   definedValuesForDefault(data, element, isNew) {
     this.event.id = data.id;
+    this.event.consecutive = data.consecutive;
     this.dateTime.date = moment(data.date).toDate();
     this.event.date = data.date;
     this.event.statusTypeId = data.statusTypeId;
@@ -565,8 +566,9 @@ export class WindowNewEvent implements OnInit {
     this.loadingScreenService.startLoading();
     if (this.event.isNew) {
       //Creación de eventos
-      this.eventManerversControllerService.createEvent(event).then(() => {
+      this.eventManerversControllerService.createEvent(event).then((dataCreate) => {
         this.event.isNew = false;
+        this.event.consecutive = dataCreate.consecutive;
         this.saveActionsTemporary();
       })
         .catch(errorEventCreate => {
