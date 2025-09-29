@@ -447,6 +447,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         affectation.isParentElement = elementParent == affectation.elementId ? true : false;
         affectation.scheduledStartDate = moment(affectation.scheduledStartDate).format('YYYY-MM-DD HH:mm:ss');
         affectation.scheduledEndDate = moment(affectation.scheduledEndDate).format('YYYY-MM-DD HH:mm:ss');
+        affectation['detailColumn'] = this.utilities.isNullOrUndefined(affectation.value) || affectation.value == '' ? affectation.aditionalInfo : affectation.value;
         this.dataGrid.push(affectation);
       });
     });
