@@ -203,10 +203,10 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
 
   setDatesMinAndMax() {
     if (this.typePanel != 'event') {
-      this.min = new Date(this.datePipe.transform(new Date(this.startDate), 'yyyy-M-d'));
-      this.max = new Date(this.datePipe.transform(this.consignment.scheduledEndDate, 'yyyy-M-d'));
+      this.min = new Date(this.startDate);
+      this.max = new Date(this.consignment.scheduledEndDate);
     } else {
-      this.min = new Date(this.datePipe.transform(new Date(this.startDate), 'yyyy-M-d'));
+      this.min = new Date(this.startDate);
       this.max = new Date("2099-12-31");
     }
   }
