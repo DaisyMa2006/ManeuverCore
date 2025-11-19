@@ -65,19 +65,26 @@ export class ModalBulkUploadActionsComponent implements OnInit {
     this.loadFile.clearAll();
   }
 
- /**
- * Evento para eliminar archivo cargado
- * @param args
- */
+  onCancel(): void {
+    this.modalbulkUpdloadActions.hide();
+    if (!this.fileNameReceive) {
+      this.loadFile.clearAll();
+      this.clearModal();
+    }
+    this.messageError = '';
+  }
+
+  loadSelectFile() {
+    this.fileLoad.emit({ dataId: this.data.id, file: this.fileLoadData, deleteFile: this.deleteFile });
+    this.modalbulkUpdloadActions.hide();
+    if (!isNullOrUndefined(this.loadFile)) {
+      this.loadFile.clearAll();
+    }
+  }
+
   onFileRemove(): void {
     this.deleteFile = this.fileName;
     this.clearModal();
-  }
-
-  loadSelectFile(){
-    this.fileLoad.emit({dataId: this.data.id,file: this.fileLoadData, deleteFile: this.deleteFile});
-    this.loadFile.clearAll();
-    this.modalbulkUpdloadActions.hide();
   }
 
   eventUploadFiles(file) {
