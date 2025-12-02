@@ -12,6 +12,8 @@ export function assetUrl(url: string): string {
     publicPath = "https://sio-cal-a9dcf8b8gqa4aueh.a02.azurefd.net/maneuverCore/"
   }else if(publicPath.indexOf("https://appf-sio-maneuver-core-prd-01.azurewebsites.net/") === 0){
     publicPath = "https://sio-prd-e6c4f3ecb9cfcrb5.a02.azurefd.net/maneuverCore/"
+  }else if(publicPath.indexOf("https://appf-sio-maneuver-core-prb-01.azurewebsites.net/") === 0){
+    publicPath = "https://sio-prb-fecbd6h4g3hkercw.z01.azurefd.net/maneuverCore/"
   }
 
   return `${publicPath}${publicPathSuffix}assets${urlPrefix}${url}`;
