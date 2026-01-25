@@ -78,27 +78,32 @@ export class InitConsignmentImpactComponent implements OnInit {
   /**
    * Valida si se debe tener en cuenta el impacto operativo
    */
-  validate(){
+  validate() {
     this.dataAffetationsFiltered = [];
     this.dataConsignmentsFiltered = [];
     this.dataConsignmentsFiltered = this.dataConsignments.map(c => {
       const scheduledStartDate = moment(c.scheduledStartDate).format("DD/MM/YYYY");
       const scheduledEndDate = moment(c.scheduledEndDate).format("DD/MM/YYYY");
-      if(c.actualStatusId == environment.type_values.statusConsignmentApproved || c.actualStatusId == environment.type_values.statusConsignmentInaction){
-        if(this.manageTask){
-          if(c.consignmentImpact.operativeImpact && this.utilities.isNullOrUndefined(c.realStartDate) && scheduledStartDate == this.date){
+      if (c.actualStatusId == environment.type_values.statusConsignmentApproved || c.actualStatusId == environment.type_values.statusConsignmentInaction) {
+        if (this.manageTask) {
+          if (c.consignmentImpact.operativeImpact &&
+            this.utilities.isNullOrUndefined(c.realStartDate) &&
+            scheduledStartDate == this.date) {
             this.defineObjectAffectation(c);
-            return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
+            return this.defineObjectConsignmetWithImpact(c, scheduledStartDate, scheduledEndDate);
           }
-        }else{
-          if(!c.consignmentImpact.operativeImpact && (this.utilities.isNullOrUndefined(c.realStartDate) || this.utilities.isNullOrUndefined(c.realEndDate)) && (scheduledStartDate == this.date || scheduledEndDate == this.date)){
-            this.defineObjectAffectation(c);
-            return this.defineObjectConsignmetWithImpact(c,scheduledStartDate,scheduledEndDate);
+        } else {
+          if (!c.consignmentImpact.operativeImpact) {
+            const needsStartDate = scheduledStartDate == this.date && this.utilities.isNullOrUndefined(c.realStartDate);
+            const needsEndDate = scheduledEndDate == this.date && this.utilities.isNullOrUndefined(c.realEndDate);
+            if (needsStartDate || needsEndDate) {
+              this.defineObjectAffectation(c);
+              return this.defineObjectConsignmetWithImpact(c, scheduledStartDate, scheduledEndDate);
+            }
           }
         }
       }
     }).filter(dm => !this.utilities.isNullOrUndefined(dm));
-    
   }
   executeUpdateConsignments(){
     this.loadingScreenService.startLoading();
@@ -214,5 +219,6 @@ export class InitConsignmentImpactComponent implements OnInit {
     message = this.manageTask ? "Se" + initMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " con impacto." : "Se" + getstMessage + this.dataConsignmentsFiltered.length + consignmentMessage + " sin impacto."
     this.sioAlertService.alert(new SioAlertModel({ type: "success", title: "", text: message }));
     this.loadingScreenService.stopLoading();
+    this.emitSuccessAutomatic.emit(true);
   }
 }
