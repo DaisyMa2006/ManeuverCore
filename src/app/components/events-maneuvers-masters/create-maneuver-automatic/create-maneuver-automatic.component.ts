@@ -522,17 +522,21 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   }
 
   setValidationError(action, actionError, errorDb) {
+    const error = Array.isArray(actionError)
+      ? actionError[0]?.action || actionError[0]
+      : actionError;
+
     this.actionsError.push({
       id: action.id,
       element: action.elementName,
       actionError: action.actionType.value,
-      beforeAction: actionError.actionType.value,
-      scheduledStartDate: actionError.scheduledStartDate,
-      occurrenceTime: actionError.occurrenceTime,
+      beforeAction: error?.actionType?.value,
+      scheduledStartDate: error?.scheduledStartDate,
+      occurrenceTime: error?.occurrenceTime,
       errorDb: errorDb,
-      originPanel: actionError.originPanelId,
-      flow: errorDb ? actionError.flow : null,
-      numberAction: action.errorData.numberAction
+      originPanel: error?.originPanelId,
+      flow: errorDb ? error?.flow : null,
+      numberAction: action.errorData.numberNumber
     });
   }
 
