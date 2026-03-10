@@ -5,6 +5,7 @@ import {GridModel, PageSettingsModel, SearchSettingsModel, ToolbarItems} from '@
 import {ItemModel} from '@syncfusion/ej2-angular-navigations';
 import {ModalEventsMastersComponent} from '@components/modal-events-masters/modal-events-masters.component';
 import {ModalElementsMasterComponent} from '@components/modal-elements-master/modal-elements-master.component';
+import {ModalElementsSdlComponent} from '@components/modal-elements-sdl/modal-elements-sdl.component';
 import {ElementControllerService} from '../../db/controller/element.controller.service';
 import convertString from '@utils/utilities';
 import {Subscription} from 'rxjs';
@@ -31,6 +32,10 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   public boolShowClose = true;
   isCreated = true;
   idParentSelected = '';
+  agents: Array<any> = [];
+  user: any;
+  loginAgent: string = '';
+  public operadorList: Array<any> = [];
   public childGrid: GridModel;
   public dataElementMaster = [];
   public updateElementData = [];
@@ -59,6 +64,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   @ViewChild('modalDialog') public $modalDialog: DialogComponent;
   @ViewChild('modalEventsMaster') public modalEventsmaster: ModalEventsMastersComponent;
   @ViewChild('modalElementsMaster') public modalElementMaster: ModalElementsMasterComponent;
+  @ViewChild('modalElementsSdl') public modalElementSdl: ModalElementsSdlComponent;
   @Input() allElementsVig: any[];
   @Output() updateGridAction = new EventEmitter<any>();
 
@@ -81,9 +87,12 @@ export class ModalSeguimientoCnoComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.user = this.auth.user();
     this.validated = this.auth.objectPermissions();
     this.setGridConf();
     this.getElements();
+    this.getAgents();
+
   }
 
   closeModal(): void {
@@ -105,6 +114,26 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       });
   }
 
+   getAgents() {
+    this.elementControllerService.index()
+    .then((data) => {
+      const uniqueItems = data[0].filter((item, index, self) => index === self.findIndex((t) => t.companyId === item.companyId));
+      this.agents = uniqueItems.map(element => {
+        if (element.companyShortName != '') {
+          this.operadorList.push(element.companyShortName);
+          return {id: element.companyId, value: element.companyShortName};
+        }
+      })
+      this.operadorList.sort();
+      let loginAgent = uniqueItems.find(itemAgent => itemAgent.companyName == this.user.companies.nombre);
+      this.loginAgent = !this.utilities.isNullOrUndefined(loginAgent) ? loginAgent.companyId : '';
+    })
+    .catch((error) => {
+      this.sioAlert.userMessages('error', this.utilities.parseMessageServerInMessageUser(error));
+    });
+  }
+
+
   public setGridConf() {
     this.filter = {type: 'Excel'};
     this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
@@ -115,7 +144,9 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       {text: 'Evento Maestro', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewEventMaster', disabled: !this.canSave()}
     ];
     this.toolbarElementMaster = [
-      {text: 'Nuevos Activos Identificados', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement', disabled: !this.canSave()}
+      { text: 'Nuevos Activos Identificados', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElement', disabled: !this.canSave() },
+      { text: 'Otros', tooltipText: 'Añadir Elemento', prefixIcon: 'sio-icon ico-agregar', id: 'btnNewElementSdl', align: 'Right', disabled: !this.canSave() }
+
     ];
   }
 
@@ -131,11 +162,18 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     const {item: {id}} = args;
     if (id === 'btnNewElement') {
       let dateElementsVigCNO = JSON.parse(localStorage.getItem('dateElementsVigCNO'));
-      this.utilities.isNullOrUndefined(dateElementsVigCNO) ? this.modalElementMaster.showModal([],this.allElements.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR || itemElement.esquemaCalidad === environment.systemSTN)) 
+      this.utilities.isNullOrUndefined(dateElementsVigCNO) ? this.modalElementMaster.showModal([],this.allElements) 
       : this.showModalElementos(dateElementsVigCNO);
+    } 
+    else if (id === 'btnNewElementSdl'){
+        this.showModalElementosSdl()
     } else {
       this.modalEventsmaster.showModalEvent();
     }
+  }
+
+  showModalElementosSdl(){
+    this.modalElementSdl.showModalSdl();
   }
 
   showModalElementos(dateElementsVigCNO) {
@@ -149,7 +187,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         this.localEndDate =  moment(dateElementsVigCNO.dateEnd).format('YYYY-MM-DD');
         this.loadElementsVig();
       }else{
-        this.modalElementMaster.showModal([],this.allElementsVig.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR || itemElement.esquemaCalidad === environment.systemSTN));
+        this.modalElementMaster.showModal([],this.allElementsVig);
       }
     }
   }
@@ -163,7 +201,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         }
       });
       this.allElementsVig = [...elements];
-      this.modalElementMaster.showModal([],this.allElementsVig.filter(itemElement => itemElement.esquemaCalidad === environment.systemSTR || itemElement.esquemaCalidad === environment.systemSTN));
+      this.modalElementMaster.showModal([],this.allElementsVig);
       this.loadingService.stopLoading();
     });
   }
@@ -287,6 +325,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         e = {...e, ...params};
         indexFind = this.dataElementMaster.findIndex(el => el.id === e.id || el.elementId === e.id);
       }
+
       if (indexFind < 0) {
         itemAdd = [e, ...itemAdd];
       }

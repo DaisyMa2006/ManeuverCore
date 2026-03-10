@@ -1,0 +1,76 @@
+<div class="control-section">
+  <ejs-dialog #modalElementsSdl [width]='widthModalElements' [animationSettings]='animationSettingElements'
+    [showCloseIcon]='showCloseIconElements' [position]='position' [visible]='false' [isModal]='true'
+    allowDragging='true'>
+    <ng-template #header>
+      <div title="" class="e-dlg-header">{{titleModal}}</div>
+    </ng-template>
+    <ng-template #content>
+      <div class="dialogContent modal-docs">
+        <div class="row m-0 col-12">
+
+          <div class="row mb-4 classManual">
+
+            <div class="col-8">
+              <label class="title">Elemento Sdl <span class="sio-required">*</span></label>
+              <input [(ngModel)]="valueElementManual" type="text" id="elementSdl" placeholder="Ingrese el elemento si no está en la lista."
+                (input)="onChangeElementSdl($event)" class="mb-2 form-control form-control-sm e-input"
+                maxlength="300" />
+                  <span class="m-1 sio-message-error" *ngIf="elementMessage">
+                    {{elementMessage}}
+                  </span>
+            </div>
+
+            <div class="col-4">
+              <label class="title">Agente <span class="sio-required">*</span></label>
+
+              <dropdownlist [data]="agentList" [text]="'Seleccione agente.'" (valueChange)="onChangeAgent($event)"
+                [value]="'id'" [description]="'value'" [enableClear]="false" class="classManual">
+              </dropdownlist>
+
+              <span class="m-1 sio-message-error" *ngIf="agentMessage">
+                {{ agentMessage }}
+              </span>
+            </div>
+
+          </div>
+              <span class="m-1 sio-message-error" *ngIf="valueElementManual != ''">
+                  Si el elemento existe en la lista, se utilizará ese valor. De lo contrario, se tomará el ingresado manualmente.</span>
+
+          <div class="row mb-3">
+            <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
+              <ejs-grid #gridElements [dataSource]='allElementsInDB' [allowPaging]="true" [enableHover]="false"
+                [allowSelection]="true" (rowSelected)='rowSelectedOrDeselected()' (actionBegin)=begin($event)
+                [filterSettings]='filterSettings' [allowFiltering]="true"
+                (headerCellInfo)="headerCellInfoDesact($event)" (rowDeselected)="rowSelectedOrDeselected()"
+                (actionComplete)="actionComplete($event)" [selectionSettings]='selectionSettings'
+                [pageSettings]="pageSettings" (mouseover)='mouseover($event)'>
+
+                <e-columns>
+                  <e-column type='checkbox' width='50'></e-column>
+                  <e-column field='id' headerText='Id' isPrimaryKey='true' width='50' [visible]="false"></e-column>
+                  <e-column field='name' headerText='Elementos' width='250'></e-column>
+                  <e-column field='typeId' headerText='Tipo elemento' width='100' textAlign="center">
+                    <ng-template #template let-data>
+                      <div class="icono-in-grid">
+                        <span
+                          [ngClass]="(data.typeId)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
+                      </div>
+                    </ng-template>
+                  </e-column>
+                  <e-column field='substations' headerText='Subestación' width='100'></e-column>
+                </e-columns>
+              </ejs-grid>
+            </ejs-tooltip>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template #footerTemplate>
+      <button type="button" class="btn sio-btn-secondary mr-3" (click)="closeModal()"
+        data-dismiss="modal">Cancelar</button>
+      <button type="button" (click)="addElement()" class="btn sio-btn-primary"
+        [disabled]="isInsertDisabled">Insertar</button>
+    </ng-template>
+  </ejs-dialog>
+</div>
