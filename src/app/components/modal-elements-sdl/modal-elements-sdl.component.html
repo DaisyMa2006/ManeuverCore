@@ -48,17 +48,16 @@
 
                 <e-columns>
                   <e-column type='checkbox' width='50'></e-column>
-                  <e-column field='id' headerText='Id' isPrimaryKey='true' width='50' [visible]="false"></e-column>
-                  <e-column field='name' headerText='Elementos' width='250'></e-column>
-                  <e-column field='typeId' headerText='Tipo elemento' width='100' textAlign="center">
-                    <ng-template #template let-data>
-                      <div class="icono-in-grid">
-                        <span
-                          [ngClass]="(data.typeId)=='Batería SAEB' ? 'f-25 mr-2 sio-icon ico-Bateria' : 'f-25 mr-2 sio-icon ico-'+data.typeId"></span>
-                      </div>
+                  <e-column field='elementId' headerText='Id' isPrimaryKey='true' width='10' [visible]="false"></e-column>
+                  <e-column field='elementName' headerText='Elementos ' width='280'></e-column>
+                  <e-column width='30' [allowFiltering]="false">
+                    <ng-template #template let-element>
+                      <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
+                              title="Eliminar"
+                              (click)="deleteObject(element, 'elements')"
+                      ></button>
                     </ng-template>
                   </e-column>
-                  <e-column field='substations' headerText='Subestación' width='100'></e-column>
                 </e-columns>
               </ejs-grid>
             </ejs-tooltip>

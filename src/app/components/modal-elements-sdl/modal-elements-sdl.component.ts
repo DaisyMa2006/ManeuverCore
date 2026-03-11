@@ -46,6 +46,7 @@ export class ModalElementsSdlComponent implements OnInit {
   elementSdlId: string = null;
   lastSdlId: string = null
 
+
     constructor( private followUpSdlService: FollowUpSdlService){
       
     }
@@ -55,6 +56,9 @@ export class ModalElementsSdlComponent implements OnInit {
     this.filterSettings = {mode: 'Immediate', immediateModeDelay: 500};
     this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
     this.agentId = this.agentList;
+    this.followUpSdlService.getAllSdl().subscribe(data => {
+      this.allElementsInDB = data;
+    });
 
   }
   clearGrid() {
@@ -95,9 +99,10 @@ closeModal() {
     if (args.requestType === 'filtering' || args.requestType === 'paging') {
       this.filterData = this.grid.currentViewData;
     }
+
   }
 
-    onChangeElementSdl(event) {
+  onChangeElementSdl(event) {
     this.valueElementManual = event.target.value;
     this.descriptionMessage = '';
     this.validateData();
@@ -206,6 +211,13 @@ async generateIdSdl(): Promise<string> {
   return newId;
 }
 
+deleteObject(){
+
+}
+
+updateObject(){
+  
+}
 
   begin(args: any): void {
     if (args.requestType === 'filtering' && !this.utilities.isNullOrUndefined(args.currentFilteringColumn)) {
@@ -220,6 +232,8 @@ async generateIdSdl(): Promise<string> {
       // tslint:disable-next-line:no-unused-expression
       args.node.getElementsByClassName('e-checkbox-wrapper')[0] && args.node.getElementsByClassName('e-checkbox-wrapper')[0].remove();
     }
+
+
   }
 
   mouseover(args) {

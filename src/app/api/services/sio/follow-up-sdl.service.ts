@@ -2,6 +2,8 @@ import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import { Http,Response} from '@angular/http';
+import { SdlElement } from 'src/app/interfaces/sdlelement';
+
 
 
 @Injectable({
@@ -10,6 +12,10 @@ import { Http,Response} from '@angular/http';
 export class FollowUpSdlService {
   constructor(private httpClient: HttpClient) {
   }
+
+getAllSdl() {
+  return this.httpClient.get<any[]>('InformationManualSDL/getallelementsSdl');
+}
 
 getSdlId(): Promise<string> {
   return this.httpClient

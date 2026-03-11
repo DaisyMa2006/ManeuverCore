@@ -1,3 +1,12 @@
 .classManual {
     width:100%;
 }
+
+::ng-deep .e-grid .e-filterbarcell:last-child .e-input-group {
+  border-bottom: none !important;
+}
+
+::ng-deep .e-grid .e-filterbarcell:last-child input {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
