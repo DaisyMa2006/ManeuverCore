@@ -337,6 +337,7 @@ export class EventsManeuversComponent implements OnInit {
    * carga inicial para la grid de eventos
    */
   listEventInit() {
+    console.log('cargando eventos');
     this.eventManerversControllerService.getLastEvents('').then((data) => {
       this.getEventsByDate(data);
       this.utilsSecuences.refreshScreen();
@@ -731,7 +732,7 @@ export class EventsManeuversComponent implements OnInit {
     action.elementId = actionClone.elementId;
     action.elementName = actionClone.elementName;
     action.elementTypeId = actionClone.elementTypeId;
-    action.elementCompanyName = actionClone.elementCompanyName;
+    action.elementCompanyId = actionClone.elementCompanyId;
     action.qualityScheme = actionClone.qualityScheme;
     action.validatedTypeElement = this.defineTypeElement(actionClone.elementTypeId);
     action.elementCompanyShortName = actionClone.elementCompanyShortName;
@@ -1552,7 +1553,7 @@ export class EventsManeuversComponent implements OnInit {
     arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
     arrayActions[0].elementName = arrayActions[1].elementName = event.itemData.name;
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
-    arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
+    arrayActions[0].elementCompanyId = arrayActions[1].elementCompanyId = event.itemData.companyId;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
     arrayActions[0].qualityScheme = arrayActions[1].qualityScheme = event.itemData.esquemaCalidad;
     arrayActions[0].errorElement = arrayActions[1].errorElement = (this.utilities.isNullOrUndefined(arrayActions[0].elementId) && this.utilities.isNullOrUndefined(arrayActions[1].elementId));
