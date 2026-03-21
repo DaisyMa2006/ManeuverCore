@@ -61,7 +61,7 @@
                                     <ng-template #template let-data>
                                         <datetimekendo class="datetime time" [defaultTab]="'time'" (valueChange)="onChangeInstructionTime($event, data.id)"
                                             [date]="data.instructionTime" [format]="'HH:mm'" [min]="" [enabled]="true"
-                                            *ngIf="!data.withPriorAuthorization && data.causeOperationalId != eventCause && data.actionType.typeId != actionCE && data.actionType.typeId != actionC">
+                                            *ngIf="!data.withPriorAuthorization && data.actionType.typeId != actionCE && data.actionType.typeId != actionC">
                                         </datetimekendo>
                                     </ng-template>
                                 </e-column>
