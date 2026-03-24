@@ -134,12 +134,6 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     });
 
     actionsSort = this.setActionType([...this.sortActions(actionsSort)]);
-    actionsSort = actionsSort.map(action => {
-      if (this.utilities.isNullOrUndefined(action.instructionTime) && !this.utilities.isNullOrUndefined(action.occurrenceTime)) {
-        action.instructionTime = action.occurrenceTime;
-      }
-      return action;
-    });
     return actionsSort;
   }
 
@@ -278,8 +272,7 @@ export class CreateManeuverAutomaticComponent implements OnInit {
     let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
     this.actionsEvent[indexAction].occurrenceTime = !this.utilities.isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
     if(this.actionsEvent[indexAction].withPriorAuthorization ||
-      this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC ||
-      this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
+      this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC) {
         this.actionsEvent[indexAction].instructionTime = this.actionsEvent[indexAction].occurrenceTime;
     }
     if(this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC ||
