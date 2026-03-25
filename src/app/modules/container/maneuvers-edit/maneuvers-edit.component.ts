@@ -562,6 +562,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
               elementType: this.flow.elementTypeId,
               company: this.flow.elementCompanyShortName,
               companyName: this.flow.elementCompanyName,
+              companyId: this.flow.elementCompanyId,
               system: this.flow.system
             }];
           }
@@ -590,6 +591,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                 elementType: action.elementTypeId,
                 company: action.elementCompanyShortName,
                 companyName: action.elementCompanyName,
+                companyId: action.elementCompanyId,
                 system: action.system
               }];
             }
@@ -712,6 +714,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
             elementType: item.elementTypeId,
             company: item.elementCompanyShortName,
             companyName: item.elementCompanyName,
+            companyId: item.elementCompanyId,
             system: item.system
           }];
         }
@@ -1635,6 +1638,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
       elementType: item.typeId,
       company: item.companyShortName,
       companyName: item.companyName,
+      companyId: item.companyId,
       system: item.system
     };
   }
@@ -1806,6 +1810,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
         elementTypeId: actionNotOperative.elementTypeId,
         elementCompanyName: actionNotOperative.elementCompanyName,
         elementCompanyShortName: actionNotOperative.elementCompanyShortName,
+        elementCompanyId: actionNotOperative.elementCompanyId,
         system: actionNotOperative.system,
         esquemaCalidad: actionNotOperative.qualityScheme,
         cano: ''
@@ -1842,6 +1847,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
           elementTypeId: element.typeId,
           elementCompanyName: element.companyName,
           elementCompanyShortName: element.companyShortName,
+          elementCompanyId: element.companyId,
           system: element.system,
           esquemaCalidad: element.esquemaCalidad,
           cano: element.cano
@@ -1860,6 +1866,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
     actionsParams.elementId = element.elementId;
     actionsParams.elementName = element.elementName;
     actionsParams.elementTypeId = element.elementTypeId;
+    actionsParams.elementCompanyId = element.elementCompanyId;
     actionsParams.elementCompanyName = element.elementCompanyName;
     actionsParams.elementCompanyShortName = element.elementCompanyShortName;
     actionsParams.system = element.system;
@@ -1906,6 +1913,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
                 elementType: actionToCreateDisponible.elementTypeId,
                 company: actionToCreateDisponible.elementCompanyShortName,
                 companyName: actionToCreateDisponible.elementCompanyName,
+                companyId: actionToCreateDisponible.elementCompanyId,
                 system: actionToCreateDisponible.system,
                 esquemaCalidad: actionToCreateDisponible.qualityScheme,
                 disabled: 'false'
@@ -1938,6 +1946,7 @@ export class ManeuversEditComponent implements OnInit, OnDestroy {
               elementType: actionToCreateInDisponible.elementTypeId,
               company: actionToCreateInDisponible.elementCompanyShortName,
               companyName: actionToCreateInDisponible.elementCompanyName,
+              companyId: actionToCreateInDisponible.elementCompanyId,
               system: actionToCreateInDisponible.system,
               esquemaCalidad: actionToCreateInDisponible.qualityScheme,
               disabled: 'false'

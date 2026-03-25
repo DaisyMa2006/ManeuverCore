@@ -773,6 +773,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
       actionsParams.elementTypeId = data.elementType;
       actionsParams.elementCompanyName = data.companyName;
       actionsParams.elementCompanyShortName = data.company;
+      actionsParams.elementCompanyId = data.companyId;
       actionsParams.system = data.system;
       actionsParams.qualityScheme = data.esquemaCalidad;
     }
@@ -1179,6 +1180,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           description: elementItem.description,
           company: elementItem.company,
           companyName: elementItem.companyName,
+          companyId: elementItem.companyId,
           system: elementItem.system,
           esquemaCalidad: elementItem.esquemaCalidad,
           id: elementItem.id,
@@ -1272,6 +1274,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
           action.parentTypeTimeAssociatedId, action.typeTimeAssociatedId, action.idAction);
       action.elementName = elementAction.name;
       action.elementTypeId = elementAction.typeId;
+      action.elementCompanyId = elementAction.companyId;
       action.elementCompanyName = elementAction.companyName;
       action.elementCompanyShortName = elementAction.companyShortName;
       action.system = elementAction.system;
@@ -1911,6 +1914,7 @@ export class DraggableEditComponent implements OnInit, AfterViewInit, OnDestroy 
             elementType: action.elementTypeId,
             company: action.elementCompanyShortName,
             companyName: action.elementCompanyName,
+            companyId: action.elementCompanyId,
             system: action.system,
             esquemaCalidad: action.qualityScheme,
             disabled: 'true'

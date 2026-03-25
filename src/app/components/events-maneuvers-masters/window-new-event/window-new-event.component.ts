@@ -587,8 +587,8 @@ export class WindowNewEvent implements OnInit {
 
   //Guardado de acciones tras crear o editar el evento
   saveActionsTemporary() {
-    if (this.actionsTemporary.length == 0) {
-      this.loadingScreenService.stopLoading();
+      if (this.actionsTemporary.length == 0) {
+        this.loadingScreenService.stopLoading();
     }
 
     this.countAcitons = 0;
@@ -666,6 +666,7 @@ export class WindowNewEvent implements OnInit {
     action.elementTypeId = element.typeId;
     action.qualityScheme = element.esquemaCalidad;
     action.validatedTypeElement = index == 0 ? typeActions[0].validatedTypeElement : typeActions[1].validatedTypeElement;
+    action.elementCompanyId = element.companyId;
     action.elementCompanyName = element.companyName;
     action.elementCompanyShortName = element.companyShortName;
     action.order = index == 0 ? 1 : 2;
@@ -1180,7 +1181,7 @@ export class WindowNewEvent implements OnInit {
     arrayActions[0].elementId = arrayActions[1].elementId = event.itemData.id;
     arrayActions[0].elementName = arrayActions[1].elementName = event.itemData.name;
     arrayActions[0].elementTypeId = arrayActions[1].elementTypeId = event.itemData.typeId;
-    arrayActions[0].elementCompanyName = arrayActions[1].elementCompanyName = event.itemData.companyName;
+    arrayActions[0].elementCompanyId = arrayActions[1].elementCompanyId = event.itemData.companyId;
     arrayActions[0].elementCompanyShortName = arrayActions[1].elementCompanyShortName = event.itemData.companyShortName;
     arrayActions[0].qualityScheme = arrayActions[1].qualityScheme = event.itemData.esquemaCalidad;
     arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));

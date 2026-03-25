@@ -113,6 +113,7 @@ export class SubsystemComponent implements OnInit {
         this.elements.push({
           companyName: element.companyName,
           company: element.companyShortName,
+          companyId: element.companyId,
           system: element.system,
           description: element.name,
           elementId: element.id,

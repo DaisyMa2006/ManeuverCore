@@ -219,6 +219,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
         affe.flagStartColor = affectation.flagStartColor;
         affe.flagEndColor = affectation.flagEndColor;
         affe.name = affectation.element.name;
+        affe.CompanyId = affectation.element.companyId;
         affe.company = affectation.element.companyName;
         affe.shorName = affectation.element.companyShortName;
         affe.realStartDateAffectation = affectation.realStartDate;
@@ -371,6 +372,7 @@ export class ConsignmentGroupGridComponent implements OnInit, OnDestroy {
                   value: item.elementName,
                   description: item.elementName,
                   elementType: item.elementTypeId,
+                  companyId: item.elementCompanyId,
                   company: item.elementCompanyShortName,
                   companyName: item.elementCompanyName,
                   system: item.system,

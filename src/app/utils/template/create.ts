@@ -81,6 +81,7 @@ export default class CreateUtil {
         model.elementId = actionModel.elementId;
         model.elementName = actionModel.elementName;
         model.elementTypeId = actionModel.elementTypeId;
+        model.elementCompanyId = actionModel.elementCompanyId;
         model.elementCompanyName = actionModel.elementCompanyName;
         model.elementCompanyShortName = actionModel.elementCompanyShortName;
         model.system = actionModel.system;

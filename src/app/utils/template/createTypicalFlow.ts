@@ -69,6 +69,7 @@ export default class CreateTypicalFlowsUtil {
         model.elementId = typicalActionModel.elementId;
         model.elementName = typicalActionModel.elementName;
         model.elementTypeId = typicalActionModel.elementTypeId;
+        model.elementCompanyId = typicalActionModel.elementCompanyId;
         model.elementCompanyName = typicalActionModel.elementCompanyName;
         model.elementCompanyShortName = typicalActionModel.elementCompanyShortName;
         model.system = typicalActionModel.system;

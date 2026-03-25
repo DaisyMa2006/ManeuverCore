@@ -36,6 +36,7 @@ export class TypicalsActionsModel extends Deserializable {
     verificationNote: string;
     elementName: string;
     elementTypeId: string;
+    elementCompanyId: string;
     elementCompanyName: string;
     elementCompanyShortName: string;
     system: string;
@@ -86,6 +87,7 @@ export class CreateTypicalsActionsParams extends Deserializable {
     idAction: string;
     elementName: string;
     elementTypeId: string;
+    elementCompanyId: string;
     elementCompanyName: string;
     elementCompanyShortName: string;
     system: string;

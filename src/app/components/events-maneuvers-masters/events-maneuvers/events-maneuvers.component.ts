@@ -337,7 +337,6 @@ export class EventsManeuversComponent implements OnInit {
    * carga inicial para la grid de eventos
    */
   listEventInit() {
-    console.log('cargando eventos');
     this.eventManerversControllerService.getLastEvents('').then((data) => {
       this.getEventsByDate(data);
       this.utilsSecuences.refreshScreen();

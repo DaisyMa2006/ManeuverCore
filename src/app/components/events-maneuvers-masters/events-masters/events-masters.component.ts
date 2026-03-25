@@ -60,6 +60,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
   public operadorValue = [];
   public classificationValue = [];
   public fields = {text: 'description', value: 'id'};
+  public fields2 = { text: 'label', value: 'value' };
 
   /** Grid's configuration */
   @ViewChild('grid', {static: false}) public grid: GridComponent;
@@ -251,12 +252,14 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     }
 
   getAgents() {
+    
     this.elementControllerService.index()
     .then((data) => {
+       
       const uniqueItems = data[0].filter((item, index, self) => index === self.findIndex((t) => t.companyId === item.companyId));
       this.agents = uniqueItems.map(element => {
         if (element.companyShortName != '') {
-          this.operadorList.push(element.companyShortName);
+          this.operadorList.push({value: element.companyId, label: element.companyShortName});
           return {id: element.companyId, value: element.companyShortName};
         }
       })
@@ -327,7 +330,7 @@ export class EventsMastersComponent implements OnInit, AfterContentChecked {
     let filtersEventsMasters: FiltersEventsMasters = new FiltersEventsMasters();
     filtersEventsMasters.dateFrom = this.dateStartFilter + ' 00:00';
     filtersEventsMasters.dateTo = this.dateEndFilter + ' 23:59';
-    filtersEventsMasters.companyShortNames = !this.utilities.isNullOrUndefined(this.multiselectOperador) ? this.multiselectOperador.value : [];
+    filtersEventsMasters.companyIds = !this.utilities.isNullOrUndefined(this.multiselectOperador) ? this.multiselectOperador.value : [];
     filtersEventsMasters.cndClasifications = !this.utilities.isNullOrUndefined(this.multiselectClassification) ? this.multiselectClassification.value : [];
     this.eventsMastersService.getEventsMastersByFilters(filtersEventsMasters)
       .then((dataEventsMasters) => {

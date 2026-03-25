@@ -85,6 +85,7 @@ export class ElementsComponent implements OnInit {
       description: element.name,
       company: element.companyShortName,
       companyName: element.companyName,
+      companyId: element.companyId,
       system: element.system,
       esquemaCalidad: element.esquemaCalidad,
       id: element.id,

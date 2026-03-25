@@ -11,7 +11,9 @@ export class TypicalFlowsModel extends Deserializable {
     actions: Array<TypicalsActionsModel>;
     flowType: TypeValuesModel;
 
+    
     elementName: string;
+    elementCompanyId: string;
     elementCompanyName: string;
     elementCompanyShortName: string;
     elementSubstations: string;

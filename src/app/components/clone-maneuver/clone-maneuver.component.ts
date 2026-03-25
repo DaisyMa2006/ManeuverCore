@@ -375,6 +375,7 @@ export class CloneManeuverComponent implements OnInit, OnDestroy {
       actionsParams.originPanelId = action.originPanelId;
       actionsParams.elementName = action.elementName;
       actionsParams.elementTypeId = action.elementTypeId;
+      actionsParams.elementCompanyId = action.elementCompanyId;
       actionsParams.elementCompanyName = action.elementCompanyName;
       actionsParams.elementCompanyShortName = action.elementCompanyShortName;
       actionsParams.system = action.system;

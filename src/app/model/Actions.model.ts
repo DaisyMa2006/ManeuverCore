@@ -51,6 +51,7 @@ export class ActionsModel extends Deserializable {
     locked = false;
     elementName: string;
     elementTypeId: string;
+    elementCompanyId: string;
     elementCompanyName: string;
     elementCompanyShortName: string;
     lockedByActionId: string;
@@ -131,6 +132,7 @@ export class CreateActionsParams extends Deserializable {
     idAction: string;
     elementName: string;
     elementTypeId: string;
+    elementCompanyId: string;
     elementCompanyName: string;
     elementCompanyShortName: string;
     system: string;
