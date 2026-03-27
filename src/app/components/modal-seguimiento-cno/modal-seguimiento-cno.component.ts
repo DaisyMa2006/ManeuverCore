@@ -20,6 +20,7 @@ import {SioAlertModel} from '@shared/model/sio-alert.model';
 import {DateComponent} from '@components/date/date.component';
 import { AuthenticationService } from '@auth/authentication.service';
 import { ElementsService } from '@services/sio/elements.service';
+import { FollowUpSdlService } from '@services/sio/follow-up-sdl.service';
 
 @Component({
   selector: 'app-modal-seguimiento-cno',
@@ -82,7 +83,8 @@ export class ModalSeguimientoCnoComponent implements OnInit {
     private elementsService: ElementsService,
     private elementControllerService: ElementControllerService,
     private elementsServiceEvent: ElementsServiceEvent,
-    private auth: AuthenticationService) {
+    private auth: AuthenticationService,
+    private followUpSdlService: FollowUpSdlService) {
     this.sioAlert = new sioAlertMessage(sioAlertService);
   }
 
@@ -166,7 +168,10 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       : this.showModalElementos(dateElementsVigCNO);
     } 
     else if (id === 'btnNewElementSdl'){
-        this.showModalElementosSdl()
+    this.followUpSdlService.getAllSdl().subscribe(data => {
+      localStorage.setItem('allElementsSdl', JSON.stringify(data?.length > 0 ? data : []));  
+      this.showModalElementosSdl()  
+    });
     } else {
       this.modalEventsmaster.showModalEvent();
     }
@@ -320,7 +325,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         params = {
           id: e.id,
           companyShortName: e.elementCompanyShortName ?? e.companyShortName,
-          name: e.elementName ?? e.name,
+          name: e.elementName ?? e.name
         };
         e = {...e, ...params};
         indexFind = this.dataElementMaster.findIndex(el => el.id === e.id || el.elementId === e.id);
@@ -349,7 +354,8 @@ export class ModalSeguimientoCnoComponent implements OnInit {
 
   deleteitemElement(typeElement, selectItem) {
     if (typeElement === 'elements') {
-      const indexObjEle = this.dataElementMaster.findIndex(item => item.elementId === selectItem.elementId);
+      const indexObjEle = this.dataElementMaster.findIndex(item => item.id === selectItem.id);
+
       if (indexObjEle !== -1) {
         this.deleteItemsData = [...this.deleteItemsData, this.dataElementMaster[indexObjEle]];
         this.dataElementMaster.splice(indexObjEle, 1);
@@ -357,7 +363,8 @@ export class ModalSeguimientoCnoComponent implements OnInit {
       }
       return;
     }
-    const indexObj = this.dataEventsMaster.findIndex(item => item.elementId === selectItem.elementId);
+    const indexObj = this.dataEventsMaster.findIndex(item => item.id === selectItem.id);
+
     if (indexObj !== -1) {
       this.dataEventsMaster.splice(indexObj, 1);
       this.dataEventsMaster = [...this.dataEventsMaster];

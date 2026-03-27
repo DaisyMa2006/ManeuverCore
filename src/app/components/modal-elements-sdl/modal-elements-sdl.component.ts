@@ -1,9 +1,12 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {FilterEventArgs, GridComponent, SelectionSettingsModel} from '@syncfusion/ej2-angular-grids';
+import {LoadingScreenService} from '@services/sio/loading-screen.service';
 
 import {DialogComponent, TooltipComponent} from '@syncfusion/ej2-angular-popups';
 import convertString from '@utils/utilities';
 import { FollowUpSdlService } from '../../api/services/sio/follow-up-sdl.service';
+import { environment } from '@environments/environment';
+import { element } from 'protractor';
 
 @Component({
   selector: 'app-modal-elements-sdl',
@@ -23,7 +26,7 @@ export class ModalElementsSdlComponent implements OnInit {
   @Input() callPage;
   @Input() agentList;
   @Output() addingElements = new EventEmitter();
-
+  @Input() existingElements: any[] = [];
 
   @ViewChild('tooltip') public tooltip: TooltipComponent;
   @ViewChild('modalElementsSdl', {static: false}) public modalElements: DialogComponent;
@@ -44,10 +47,14 @@ export class ModalElementsSdlComponent implements OnInit {
   agentShortName: string  = ''; 
   isInsertDisabled: boolean = true;
   elementSdlId: string = null;
-  lastSdlId: string = null
+  lastSdlId: string = null;
+  noResults: boolean = false;
 
 
-    constructor( private followUpSdlService: FollowUpSdlService){
+
+
+    constructor( private followUpSdlService: FollowUpSdlService,
+          private loadingService: LoadingScreenService ){
       
     }
   
@@ -56,28 +63,19 @@ export class ModalElementsSdlComponent implements OnInit {
     this.filterSettings = {mode: 'Immediate', immediateModeDelay: 500};
     this.selectionSettings = {persistSelection: true, type: 'Multiple', checkboxOnly: true};
     this.agentId = this.agentList;
-    this.followUpSdlService.getAllSdl().subscribe(data => {
-      this.allElementsInDB = data;
-    });
-
   }
+
   clearGrid() {
     this.grid.pageSettings.currentPage = 1;
     this.grid.clearSelection();
     this.grid.clearFiltering();
   }
-  showModal(elementsSelected, elements) {
-    this.allElementsInDB = [...elements];
-    this.elementAsociated = elementsSelected;
-    this.modalElements.width = '900px';
-    this.modalElements.show();
-  }
 
     showModalSdl() {
-    //this.allElementsInDB = [...elements];
-   // this.elementAsociated = elementsSelected;
-    this.modalElements.width = '900px';
-    this.modalElements.show();
+      this.allElementsInDB = localStorage.getItem('allElementsSdl') ? JSON.parse(localStorage.getItem('allElementsSdl')) : [];
+      this.isInsertDisabled = true;
+      this.modalElements.width = '900px';
+      this.modalElements.show();
   }
 
 closeModal() {
@@ -88,18 +86,35 @@ closeModal() {
   this.agentId = '';
   this.agentShortName = '';
   this.elementsSelected = [];
-
-  this.agentMessage = '';
+  this.noResults = false;
   this.elementMessage = '';
-
+  this.agentMessage = '';
   this.modalElements.hide();
 }
 
   actionComplete(args: FilterEventArgs): void {
+
+    
     if (args.requestType === 'filtering' || args.requestType === 'paging') {
       this.filterData = this.grid.currentViewData;
     }
 
+      if (args.requestType === 'filtering') {
+      const filter = args.currentFilterObject;
+
+      if (filter && filter.field === 'elementName') {
+
+        const texto = filter.value;
+
+        // Guardas el valor manual
+        this.valueElementManual = String(texto ?? '');
+
+        const resultados = this.grid?.currentViewData || [];
+
+        this.noResults = resultados.length === 0;
+        this.validateData();
+      }
+    }
   }
 
   onChangeElementSdl(event) {
@@ -114,10 +129,10 @@ onChangeAgent(event) {
     this.agentId = event.itemData.id;
     this.agentShortName = event.itemData.value;
     this.agentMessage = '';
+    this.validateData();
   } else {
     this.agentId = '';
   }
-  this.validateData();
 }
 
 
@@ -125,29 +140,29 @@ validateData(){
 
   this.agentMessage = '';
   this.elementMessage = '';
-
-  const hasSelected = this.elementsSelected && this.elementsSelected.length > 0;
+  this.isInsertDisabled = true;
   const hasManual = this.valueElementManual && this.valueElementManual.trim() !== '';
-const hasAgent = this.agentId !== null && this.agentId !== undefined && this.agentId !== '' && (!Array.isArray(this.agentId) || this.agentId.length > 0);      
-  
+  const hasAgent = this.agentId !== null && this.agentId !== undefined && this.agentId !== '' && (!Array.isArray(this.agentId) || this.agentId.length > 0);  
 
+  const existElementMaster = this.existingElements.some(el =>
+    (el.elementName ?? el.name)?.toLowerCase() === this.valueElementManual?.toLowerCase()
+  );
 
-  // No puede usar lista y manual al mismo tiempo
-  if (hasSelected && hasManual) {
-    this.elementMessage = 'Debe seleccionar un elemento de la lista o ingresarlo manualmente, pero no ambos.';
-    return;
+  if (existElementMaster) {
+      this.noResults = false;
+      this.elementMessage = 'El elemento escrito ya existe en la lista de elementos asociados para guardar.';
+      return;
   }
 
-  // Si es manual, debe tener agente
-  if (hasManual && !hasAgent) {
-    this.agentMessage = 'Debe seleccionar un agente para el elemento ingresado manualmente.';
+  if (this.noResults && this.agentId.length === 0) {
+    this.agentMessage = 'El elemento escrito no existe en la lista. Debe seleccionar un agente para crearlo.';
     return;
-  }
+  } 
 
-  // Si no hay lista ni manual
-  if (!hasSelected && !hasManual) {
-    this.elementMessage = 'Debe seleccionar un elemento de la lista o ingresarlo manualmente.';
-    return;
+// Si es manual, debe tener agente
+  if (this.agentId != null) {
+    this.agentMessage = '';
+    this.elementMessage = '';
   }
 
   // Caso válido
@@ -160,25 +175,20 @@ async addElement() {
 let elementsToInsert: Array<any> = [];
 
     if (this.elementsSelected && this.elementsSelected.length > 0) {
-      this.elementsSelected.forEach(element => {
-        const indexElement = this.elementAsociated.findIndex(itemElement => itemElement.elementId === element.id);
-        if (indexElement === -1) {
-          elementsToInsert.push(element);
-        }
+          this.elementsSelected.forEach(element => {
+            const normalized = this.normalizeElement(element);
+              elementsToInsert.push(normalized);
       });
-    }  
+    }
 
     if (this.valueElementManual != '' && this.agentId != '') {
 
-          const newElement = ({
-            id: await this.generateIdSdl(),
-            elementName: this.valueElementManual,
-            system: 'SDL',
-            typeId: 'SDL',
-            companyId: this.agentId,
-            companyName: this.agentShortName,
-            elementCompanyShortName: this.agentShortName
-          });
+        const newElementRaw = {
+          id: await this.generateIdSdl(),
+          elementName: this.valueElementManual
+        };
+        
+        const newElement = this.normalizeElement(newElementRaw);
 
         elementsToInsert.push(newElement);
     } 
@@ -190,33 +200,56 @@ let elementsToInsert: Array<any> = [];
 async generateIdSdl(): Promise<string> {
 
   const lastBdId = await this.followUpSdlService.getSdlId();
-
-  if (!lastBdId && this.lastSdlId === null) {
-    this.lastSdlId = 'Sdl0000';
-    return this.lastSdlId;
-  }
+  const sdlFormat = environment.ElementSDLFormat;
+  let newId = '';
 
   const lastappSdl = this.lastSdlId ? parseInt(this.lastSdlId.replace('Sdl',''), 10) : 0;
   const numberPart = lastBdId ? parseInt(lastBdId.replace('Sdl',''), 10) : 0;
   let nextNumber: number;
 
-  if (numberPart > lastappSdl) {
+  if (lastBdId === null && lastappSdl === 0) {
+    nextNumber = 1; 
+  } else if (numberPart > lastappSdl) {
     nextNumber = numberPart + 1;
   } else {
     nextNumber = lastappSdl + 1;
   }
 
-  const newId = `Sdl${nextNumber.toString().padStart(4,'0')}`;
+  newId = `${sdlFormat}${nextNumber.toString().padStart(4,'0')}`;
   this.lastSdlId = newId;
+  this.updateTableSdl();
   return newId;
 }
 
-deleteObject(){
+normalizeElement(element: any) {
+  return {
+    id: element.elementId ?? element.id, // 🔥 unificas aquí
+    elementName: element.elementName ?? element.name,
+    system: element.system ?? 'SDL',
+    typeId: element.typeId ?? 'SDL',
+    //companyId: element.companyId ?? this.agentId,
+    companyName: element.companyName ?? this.agentShortName,
+    elementCompanyShortName: element.elementCompanyShortName ?? this.agentShortName
+  };
+}
 
+deleteObject(element: string){
+  this.loadingService.startLoading();
+  this.followUpSdlService.DeleteInformationSDL(element).then(() => {
+    this.updateTableSdl();
+  });
 }
 
 updateObject(){
   
+}
+
+updateTableSdl(){
+  this.followUpSdlService.getAllSdl().subscribe(data => {
+    localStorage.setItem('allElementsSdl', JSON.stringify(data?.length ? data : []));
+    this.allElementsInDB = data;
+    this.loadingService.stopLoading();
+  });
 }
 
   begin(args: any): void {

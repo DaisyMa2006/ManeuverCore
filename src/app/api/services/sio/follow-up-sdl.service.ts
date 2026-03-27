@@ -10,7 +10,7 @@ import { SdlElement } from 'src/app/interfaces/sdlelement';
   providedIn: 'root'
 })
 export class FollowUpSdlService {
-  constructor(private httpClient: HttpClient) {
+  constructor(private httpClient: HttpClient, private http: Http) {
   }
 
 getAllSdl() {
@@ -23,6 +23,15 @@ getSdlId(): Promise<string> {
     .toPromise();
 }
 
+  DeleteInformationSDL(id): Promise<any> {
+    let result = this.http
+      .delete(`InformationManualSDL/DeleteInformationSDL/${id}`, {})
+      .toPromise()
+      .then(this.extractDataResponse)
+      .catch(this.handleError);
+    return result;
+  }
+
     private handleError(error: any): Promise<any> {
         return Promise.reject(error.message || error);
     }
@@ -34,5 +43,6 @@ getSdlId(): Promise<string> {
       let body = res.json();
       return body || {};
     }
+    
 
 }
