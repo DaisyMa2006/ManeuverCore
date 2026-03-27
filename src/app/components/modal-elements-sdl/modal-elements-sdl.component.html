@@ -1,0 +1,69 @@
+<div class="control-section">
+  <ejs-dialog #modalElementsSdl [width]='widthModalElements' [animationSettings]='animationSettingElements'
+    [showCloseIcon]='showCloseIconElements' [position]='position' [visible]='false' [isModal]='true'
+    allowDragging='true'>
+    <ng-template #header>
+      <div title="" class="e-dlg-header">{{titleModal}}</div>
+    </ng-template>
+    <ng-template #content>
+      <div class="dialogContent modal-docs">
+        <div class="row m-0 col-12">
+
+          <div class="row mb-4 classManual">
+
+            <div class="col-4 fade-in" [hidden]="!noResults">
+              <label class="title">Agente <span class="sio-required">*</span></label>
+
+              <dropdownlist [data]="agentList" [text]="'Seleccione un agente.'" (valueChange)="onChangeAgent($event)"
+                [description]="'value'" [value]="selectedAgent" [defaultValue]="agentShortName" [enableClear]="false" class="classManual">
+              </dropdownlist>
+
+            </div>
+
+          </div>
+
+              <span class="m-1 sio-message-error fade-in" *ngIf="agentMessage">
+                {{ agentMessage }}
+              </span>
+
+              <span class="m-1 sio-message-error fade-in" *ngIf="elementMessage">
+                {{ elementMessage }}
+              </span>
+
+          <div class="row mb-3">
+            <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
+              <ejs-grid #gridElements [dataSource]='allElementsInDB' [allowPaging]="true" [enableHover]="false"
+                [allowSelection]="true" (rowSelected)='rowSelectedOrDeselected()' (actionBegin)=begin($event)
+                [filterSettings]='filterSettings' [allowFiltering]="true"
+                (headerCellInfo)="headerCellInfoDesact($event)" (rowDeselected)="rowSelectedOrDeselected()"
+                (actionComplete)="actionComplete($event)" [selectionSettings]='selectionSettings'
+                [pageSettings]="pageSettings" (mouseover)='mouseover($event)'>
+
+                <e-columns>
+                  <e-column type='checkbox' width='50'></e-column>
+                  <e-column field='elementId' headerText='Id' isPrimaryKey='true' width='10' [visible]="false"></e-column>
+                  <e-column field='elementName' headerText='Elementos ' width='280' (input)="onChangeElementSdl($event)" ></e-column>
+                  <e-column field='elementCompanyShortName' headerText='Agente ' width='280' ></e-column>
+                  <e-column width='30' [allowFiltering]="false">
+                    <ng-template #template let-element>
+                      <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
+                              title="Eliminar"
+                              (click)="deleteObject(element.id, 'elements')"
+                      ></button>
+                    </ng-template>
+                  </e-column>
+                </e-columns>
+              </ejs-grid>
+            </ejs-tooltip>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template #footerTemplate>
+      <button type="button" class="btn sio-btn-secondary mr-3" (click)="closeModal()"
+        data-dismiss="modal">Cancelar</button>
+      <button type="button" (click)="addElement()" class="btn sio-btn-primary"
+        [disabled]="isInsertDisabled">Insertar</button>
+    </ng-template>
+  </ejs-dialog>
+</div>
