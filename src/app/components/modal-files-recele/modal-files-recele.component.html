@@ -6,22 +6,59 @@
     </ng-template>
     <ng-template #content>
         <div class="dialogContent modal-docs">
+
+            <!-- Opción 1: Selección desde mantenimientos -->
             <div class="control-section">
-                <ejs-grid #gridFiles [dataSource]='dataFilesRecele' [allowSelection]='true' allowPaging='true' allowSorting='true' allowFiltering='true' [allowTextWrap]='true'
-                [sortSettings]='sortOptions' [pageSettings]='pageSettings'[filterSettings]='filterSettings' [selectionSettings]='selectionOptions' 
-                (rowSelecting)='rowSelecting($event)' (headerCellInfo)="headerCellInfo($event)" (actionComplete)="actionComplete($event)">
+                <p class="sio-label-sm mb-1"><strong>Opción 1:</strong> Seleccionar RECELE de mantenimientos</p>
+                <ejs-grid #gridFiles [dataSource]='dataFilesRecele' [allowSelection]='true' allowPaging='true'
+                    allowSorting='true' allowFiltering='true' [allowTextWrap]='true'
+                    [sortSettings]='sortOptions' [pageSettings]='pageSettings' [filterSettings]='filterSettings'
+                    [selectionSettings]='selectionOptions'
+                    (rowSelecting)='rowSelecting($event)' (headerCellInfo)="headerCellInfo($event)"
+                    (actionComplete)="actionComplete($event)">
                     <e-columns>
-                        <e-column type='checkbox' width='25' ></e-column>
+                        <e-column type='checkbox' width='25'></e-column>
                         <e-column field='id' [visible]="false" isPrimaryKey='true'></e-column>
                         <e-column field='name' headerText='Nombre archivo' width='100'></e-column>
-                        <e-column field='publicationDate' headerText=' Fecha edición' width='80'></e-column>
+                        <e-column field='publicationDate' headerText='Fecha edición' width='80'></e-column>
                     </e-columns>
                 </ejs-grid>
             </div>
+
+            <hr class="my-3" />
+
+            <!-- Opción 2: Carga desde archivo Excel -->
+            <div class="control-section">
+                <p class="sio-label-sm mb-2"><strong>Opción 2:</strong> Cargar desde archivo Excel</p>
+                <input #fileInput type="file" accept=".xls,.xlsx,.xlsm" hidden
+                    (change)="onFileSelected($event.target.files)" />
+                <div class="d-flex align-items-center">
+                    <button type="button" class="btn sio-btn-secondary btn-sm mr-2"
+                        (click)="triggerFileInput()">
+                        Seleccionar archivo
+                    </button>
+                    <span *ngIf="selectedFileName" class="text-truncate flex-grow-1 mr-2"
+                        title="{{ selectedFileName }}">
+                        {{ selectedFileName }}
+                    </span>
+                    <span *ngIf="!selectedFileName" class="text-muted flex-grow-1 mr-2">
+                        Ningún archivo seleccionado
+                    </span>
+                    <button *ngIf="selectedFileName" type="button" class="btn btn-link btn-sm p-0 text-danger"
+                        title="Quitar archivo" (click)="clearFile()">
+                        &#x2715;
+                    </button>
+                </div>
+                <small *ngIf="hasFile && hasGridSelection" class="text-danger mt-1 d-block">
+                    Solo puede seleccionar una opción a la vez para habilitar el botón Cargar.
+                </small>
+            </div>
+
         </div>
     </ng-template>
     <ng-template #footerTemplate>
-        <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar </button>
-        <button type="submit" [disabled]="false" class="btn sio-btn-primary" (click)="loadReportsById()">Cargar </button>
+        <button id="botonCancelar" type="button" class="btn sio-btn-secondary" (click)="closeModal()">Cancelar</button>
+        <button type="submit" [disabled]="isLoadDisabled" class="btn sio-btn-primary"
+            (click)="loadReportsById()">Cargar</button>
     </ng-template>
 </ejs-dialog>
