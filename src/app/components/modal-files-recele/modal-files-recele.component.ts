@@ -9,7 +9,7 @@ import { DialogComponent } from '@syncfusion/ej2-angular-popups';
 import sioAlertMessage from '@utils/template/sioAlertMessage';
 import { Guid } from 'guid-typescript';
 import * as moment from 'moment';
-import XLSX from 'xlsx';
+import * as XLSX from 'xlsx';
 import Utilities from 'src/app/utils/utilities';
 
 // tslint:disable-next-line:variable-name
