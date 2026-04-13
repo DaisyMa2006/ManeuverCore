@@ -22,7 +22,7 @@ export class ModalElementsSdlComponent implements OnInit {
   public showCloseIconElements = true;
   public position: object = {X: 'center', Y: 'top'};
   public isModalElements = true;
-  public titleModal = 'Agregar elementos del SDl manualmente';
+  public titleModal = 'Agregar elementos del SDL manualmente';
 
   utilities = new convertString();
 
