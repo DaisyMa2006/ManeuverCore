@@ -8,6 +8,8 @@ import { FollowUpSdlService } from '../../api/services/sio/follow-up-sdl.service
 import { environment } from '@environments/environment';
 import { element } from 'protractor';
 
+
+
 @Component({
   selector: 'app-modal-elements-sdl',
   templateUrl: './modal-elements-sdl.component.html',
@@ -20,7 +22,8 @@ export class ModalElementsSdlComponent implements OnInit {
   public showCloseIconElements = true;
   public position: object = {X: 'center', Y: 'top'};
   public isModalElements = true;
-  public titleModal = 'Agregar elementos manualmente';
+  public titleModal = 'Agregar elementos del SDl manualmente';
+
   utilities = new convertString();
 
   @Input() callPage;
@@ -50,9 +53,6 @@ export class ModalElementsSdlComponent implements OnInit {
   lastSdlId: string = null;
   noResults: boolean = false;
 
-
-
-
     constructor( private followUpSdlService: FollowUpSdlService,
           private loadingService: LoadingScreenService ){
       
@@ -78,6 +78,8 @@ export class ModalElementsSdlComponent implements OnInit {
       this.modalElements.show();
   }
 
+
+
 closeModal() {
 
   this.clearGrid();
@@ -87,6 +89,12 @@ closeModal() {
   this.agentShortName = '';
   this.elementsSelected = [];
   this.noResults = false;
+  const col = this.grid.getColumnByField('elementCompanyShortName');
+
+  if (col) {
+    col.visible = this.noResults;
+    this.grid.refreshColumns();
+  }
   this.elementMessage = '';
   this.agentMessage = '';
   this.modalElements.hide();
@@ -112,6 +120,14 @@ closeModal() {
         const resultados = this.grid?.currentViewData || [];
 
         this.noResults = resultados.length === 0;
+
+        const col = this.grid.getColumnByField('elementCompanyShortName');
+
+        if (col) {
+          col.visible = this.noResults;
+          this.grid.refreshColumns();
+        }
+
         this.validateData();
       }
     }
@@ -143,13 +159,15 @@ validateData(){
   this.isInsertDisabled = true;
   const hasManual = this.valueElementManual && this.valueElementManual.trim() !== '';
   const hasAgent = this.agentId !== null && this.agentId !== undefined && this.agentId !== '' && (!Array.isArray(this.agentId) || this.agentId.length > 0);  
+  const col = this.grid.getColumnByField('elementCompanyShortName');
 
   const existElementMaster = this.existingElements.some(el =>
     (el.elementName ?? el.name)?.toLowerCase() === this.valueElementManual?.toLowerCase()
   );
 
   if (existElementMaster) {
-      this.noResults = false;
+      col.visible = false;
+      this.grid.refreshColumns();
       this.elementMessage = 'El elemento escrito ya existe en la lista de elementos asociados para guardar.';
       return;
   }

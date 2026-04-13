@@ -1,3 +1,4 @@
+
 <div class="control-section">
   <ejs-dialog #modalElementsSdl [width]='widthModalElements' [animationSettings]='animationSettingElements'
     [showCloseIcon]='showCloseIconElements' [position]='position' [visible]='false' [isModal]='true'
@@ -9,26 +10,29 @@
       <div class="dialogContent modal-docs">
         <div class="row m-0 col-12">
 
-          <div class="row mb-4 classManual">
-
-            <div class="col-4 fade-in" [hidden]="!noResults">
-              <label class="title">Agente <span class="sio-required">*</span></label>
-
-              <dropdownlist [data]="agentList" [text]="'Seleccione un agente.'" (valueChange)="onChangeAgent($event)"
-                [description]="'value'" [value]="selectedAgent" [defaultValue]="agentShortName" [enableClear]="false" class="classManual">
-              </dropdownlist>
-
-            </div>
+          <div class="row pb-3 fade-in"  *ngIf="agentMessage">
+              <section class="my-3 info-card shadow-soft">            
+                <span class="m-1 mb-2" >
+                <em class="align-self-center mr-2 sio-icon ico-informacion color-purple icon-question-circle"
+                            id="tooltipDatosBasicos"></em>
+                            {{ agentMessage }}
+                </span>
+              </section> 
 
           </div>
 
-              <span class="m-1 sio-message-error fade-in" *ngIf="agentMessage">
-                {{ agentMessage }}
-              </span>
+          <div class="row pb-3 fade-in"  *ngIf="elementMessage">
+            <section class="my-3 info-card shadow-soft" >                
+                  <span class="m-1 mb-2 ">
+                    <em class="align-self-center mr-2 sio-icon ico-informacion color-purple icon-question-circle"
+                              id="tooltipDatosBasicos"></em>
+                              {{ elementMessage }}
+                  </span>
+            </section>
+          </div>
+ 
 
-              <span class="m-1 sio-message-error fade-in" *ngIf="elementMessage">
-                {{ elementMessage }}
-              </span>
+
 
           <div class="row mb-3">
             <ejs-tooltip #tooltip position='TopCenter' target=".icono-in-grid">
@@ -43,7 +47,23 @@
                   <e-column type='checkbox' width='50'></e-column>
                   <e-column field='elementId' headerText='Id' isPrimaryKey='true' width='10' [visible]="false"></e-column>
                   <e-column field='elementName' headerText='Elementos ' width='280' (input)="onChangeElementSdl($event)" ></e-column>
-                  <e-column field='elementCompanyShortName' headerText='Agente ' width='280' ></e-column>
+
+                  <!-- <e-column field='elementCompanyShortName' headerText='Agente ' width='280' ></e-column> -->
+
+                  <e-column field="elementCompanyShortName" headerText="Agente" width="130" class="fade-in" [visible]="false" >
+                  <ng-template #template let-data>
+                    {{ data.elementCompanyShortName }}
+                  </ng-template>
+                  <ng-template #filterTemplate>
+                    <ejs-dropdownlist
+                      [dataSource]="agentList"
+                      [fields]="{ text: 'value', value: 'value' }"
+                      placeholder="Filtrar agente"
+                      (change)="onChangeAgent($event)">
+                    </ejs-dropdownlist>
+                  </ng-template>
+                  </e-column>
+
                   <e-column width='30' [allowFiltering]="false">
                     <ng-template #template let-element>
                       <button id="deleteElements" type="reset" class="btn sio-icon ico-eliminar px-1 f-16"
