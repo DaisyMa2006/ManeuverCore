@@ -192,7 +192,7 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         this.localEndDate =  moment(dateElementsVigCNO.dateEnd).format('YYYY-MM-DD');
         this.loadElementsVig();
       }else{
-        this.modalElementMaster.showModal([],this.allElementsVig);
+        this.modalElementMaster.showModal([],this.loadDataElements());
       }
     }
   }
@@ -206,11 +206,20 @@ export class ModalSeguimientoCnoComponent implements OnInit {
         }
       });
       this.allElementsVig = [...elements];
-      this.modalElementMaster.showModal([],this.allElementsVig);
+      this.modalElementMaster.showModal([],this.loadDataElements());
       this.loadingService.stopLoading();
     });
   }
 
+loadDataElements(): any[] {
+  if (!this.allElementsVig) return [];
+
+  return Array.from(
+    new Map(
+      this.allElementsVig.map(item => [`${item.id}_${item.typeId}`, item])
+    ).values()
+  );
+}
   saveEventMaster(): void {
     if (this.dataEventsMaster.length === 0) {
       this.showMessageErrorEvent = true;
