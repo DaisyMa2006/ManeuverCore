@@ -41,20 +41,17 @@
                 [filterSettings]='filterSettings' [allowFiltering]="true"
                 (headerCellInfo)="headerCellInfoDesact($event)" (rowDeselected)="rowSelectedOrDeselected()"
                 (actionComplete)="actionComplete($event)" [selectionSettings]='selectionSettings'
-                [pageSettings]="pageSettings" (mouseover)='mouseover($event)'>
+                [pageSettings]="pageSettings" (mouseover)='mouseover($event)' (dataBound)="dataBound()">
 
                 <e-columns>
                   <e-column type='checkbox' width='50'></e-column>
                   <e-column field='elementId' headerText='Id' isPrimaryKey='true' width='10' [visible]="false"></e-column>
                   <e-column field='elementName' headerText='Elementos ' width='280' (input)="onChangeElementSdl($event)" ></e-column>
-
-                  <!-- <e-column field='elementCompanyShortName' headerText='Agente ' width='280' ></e-column> -->
-
-                  <e-column field="elementCompanyShortName" headerText="Agente" width="130" class="fade-in" [visible]="false" >
-                  <ng-template #template let-data>
+                  <e-column field="elementCompanyShortName" headerText="Agente" width="130" [visible]="false" >
+                  <ng-template #template let-data class="fade-in">
                     {{ data.elementCompanyShortName }}
                   </ng-template>
-                  <ng-template #filterTemplate>
+                  <ng-template #filterTemplate class="fade-in">
                     <ejs-dropdownlist
                       [dataSource]="agentList"
                       [fields]="{ text: 'value', value: 'value' }"
