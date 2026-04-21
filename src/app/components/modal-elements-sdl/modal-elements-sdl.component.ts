@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { FilterEventArgs, GridComponent, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 import { LoadingScreenService } from '@services/sio/loading-screen.service';
 
@@ -55,6 +55,7 @@ export class ModalElementsSdlComponent implements OnInit {
   shouldShowColumn: boolean = false;
   shouldHideColumn: boolean = false;
   pendingColumnUpdate: boolean = false;
+  agentListLocal: any[] = [];
 
 
   constructor(private followUpSdlService: FollowUpSdlService,
@@ -68,6 +69,26 @@ export class ModalElementsSdlComponent implements OnInit {
     this.selectionSettings = { persistSelection: true, type: 'Multiple', checkboxOnly: true };
     this.agentId = this.agentList;
   }
+
+ngOnChanges(changes: SimpleChanges): void {
+  if (changes.agentList && Array.isArray(this.agentList)) {
+
+    const listaLimpia = this.agentList
+      // quitar null/undefined/vacíos
+      .filter(a => a && (a.value || a.name))
+
+      // normalizar estructura
+      .map(a => ({
+        id: a.id,
+        value: a.value ?? a.name
+      }))
+
+    this.agentListLocal = [
+      { id: 'otros', value: 'Otros' },
+      ...listaLimpia
+    ];
+  }
+}
 
   clearGrid() {
     this.grid.pageSettings.currentPage = 1;
@@ -154,7 +175,6 @@ export class ModalElementsSdlComponent implements OnInit {
   }
 
   onChangeAgent(event) {
-
     if (!this.utilities.isNullOrUndefined(event.itemData)) {
       this.agentId = event.itemData.id;
       this.agentShortName = event.itemData.value;
@@ -167,11 +187,9 @@ export class ModalElementsSdlComponent implements OnInit {
 
 
   validateData() {
-
     this.agentMessage = '';
     this.elementMessage = '';
     this.isInsertDisabled = true;
-    const col = this.grid.getColumnByField('elementCompanyShortName');
 
     const existElementMaster = this.existingElements.some(el =>
       (el.elementName ?? el.name)?.toLowerCase() === this.valueElementManual?.toLowerCase()
@@ -258,13 +276,14 @@ export class ModalElementsSdlComponent implements OnInit {
 
   normalizeElement(element: any) {
     return {
-      id: element.elementId ?? element.id, // 🔥 unificas aquí
+      id: element.elementId ?? element.id,
       elementName: element.elementName ?? element.name,
+      Name: element.elementName ?? element.name,
       system: element.system ?? 'SDL',
       typeId: element.typeId ?? 'SDL',
-      //companyId: element.companyId ?? this.agentId,
       companyName: element.companyName ?? this.agentShortName,
-      elementCompanyShortName: element.elementCompanyShortName ?? this.agentShortName
+      elementCompanyShortName: element.elementCompanyShortName ?? this.agentShortName,
+      CompanyShortName: element.elementCompanyShortName ?? this.agentShortName,
     };
   }
 

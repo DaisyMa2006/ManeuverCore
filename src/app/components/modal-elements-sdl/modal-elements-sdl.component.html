@@ -53,7 +53,7 @@
                   </ng-template>
                   <ng-template #filterTemplate class="fade-in">
                     <ejs-dropdownlist
-                      [dataSource]="agentList"
+                      [dataSource]="agentListLocal"
                       [fields]="{ text: 'value', value: 'value' }"
                       placeholder="Filtrar agente"
                       (change)="onChangeAgent($event)">
