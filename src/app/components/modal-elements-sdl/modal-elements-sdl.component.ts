@@ -84,7 +84,7 @@ ngOnChanges(changes: SimpleChanges): void {
       }))
 
     this.agentListLocal = [
-      { id: 'otros', value: 'Otros' },
+      { id: 'Desconocido', value: 'Desconocido' },
       ...listaLimpia
     ];
   }
