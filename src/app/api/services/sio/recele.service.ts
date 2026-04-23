@@ -31,6 +31,13 @@ export class ReceleService {
     return this.httpClient.post(`RECELE/SetImpact/${date}`, file);
   }
 
+  loadFromExcel(jsonData: any, date: string): Observable<any> {
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(jsonData))));
+    return this.httpClient.post(`RECELE/LoadFromExcel/${date}`, JSON.stringify(encoded), {
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
   createPiFormulas(): Promise<any> {
     return this.http
       .get(`RECELE/createPiFormulas`)
