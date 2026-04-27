@@ -7,6 +7,7 @@ export class MasterEventsAction extends Deserializable {
     actionId: string;
     elementId: string;
     elementName: string;
+    elementCompanyId: string;
     companyShortName: string;    
     actionTypeName: string;
     causeOrigin: string;

@@ -176,6 +176,7 @@ export class UnavailabilityAssociatedComponent implements OnInit {
       statusValue: action.statusType.value, 
       statusId: action.statusTypeId,
       actionTypeName: action.actionType.value,
+      elementCompanyId : action.elementCompanyId,
       elementCompanyShortName : action.elementCompanyShortName,
       occurrenceTime : action.occurrenceTime
     };

@@ -165,6 +165,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.calculateClassifications(this.defaultCause);
     this.masterEventBeforeEdit = JSON.parse(JSON.stringify(this.editEventMasterModel()));
     this.masterEventBeforeEdit.masterEventAditionalInfo.companyShortName = JSON.parse(JSON.stringify(dataEditEvent.masterEventAditionalInfo.companyShortName));
+    this.masterEventBeforeEdit.masterEventAditionalInfo.elementCompanyId = JSON.parse(JSON.stringify(dataEditEvent.masterEventAditionalInfo.elementCompanyId));
   }
 
   /* istanbul ignore next */
@@ -325,6 +326,7 @@ export class CreateEventMasterComponent implements OnInit {
     eventMaster.masterEventAditionalInfo = new MasterEventAditionalInfoModel();
     eventMaster.masterEventAditionalInfo.endDate = this.endDateEvent;
     eventMaster.masterEventAditionalInfo.companyShortName = this.defaultAgentShorName;
+    eventMaster.masterEventAditionalInfo.elementCompanyId = this.defaultAgent;
     eventMaster.masterEventAditionalInfo.hasENS = this.checkENS;
     eventMaster.masterEventAditionalInfo.hasCNO = this.checkCNO;
     eventMaster.masterEventsEnergyNotSupplied = this.ensAllRecords;
@@ -340,6 +342,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.dataEditEvent.cndClassificationId = this.defaultClassification;
     this.dataEditEvent.masterEventAditionalInfo.endDate = this.endDateEvent;
     this.dataEditEvent.masterEventAditionalInfo.companyShortName = JSON.parse(JSON.stringify(this.defaultAgentShorName));
+    this.dataEditEvent.masterEventAditionalInfo.elementCompanyId = JSON.parse(JSON.stringify(this.defaultAgent));
     this.dataEditEvent.masterEventAditionalInfo.hasDNA = this.checkDNA;
     this.dataEditEvent.masterEventAditionalInfo.hasENS = this.checkENS;
     this.dataEditEvent.masterEventAditionalInfo.hasCNO = this.checkCNO;
@@ -385,6 +388,7 @@ export class CreateEventMasterComponent implements OnInit {
     }
     if(eventMaster.masterEventAditionalInfo.companyShortName == ''){
       eventMaster.masterEventAditionalInfo.companyShortName = this.masterEventBeforeEdit?.masterEventAditionalInfo.companyShortName;
+      eventMaster.masterEventAditionalInfo.elementCompanyId = this.masterEventBeforeEdit?.masterEventAditionalInfo.elementCompanyId;
     }
     this.loadingScreenService.startLoading();
     this.eventsMastersService.updateEvent(eventMaster).subscribe(() => {
@@ -632,7 +636,8 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.occurrenceTime = action.occurrenceTime
       currentAction.elementId = action.elementId;
       currentAction.elementName = action.elementName;
-      currentAction.companyShortName = action.elementCompanyShortName;     
+      currentAction.companyShortName = action.elementCompanyShortName; 
+      currentAction.elementCompanyId = action.elementCompanyId;    
       return currentAction;
     });
   }
@@ -648,6 +653,7 @@ export class CreateEventMasterComponent implements OnInit {
       currentAction.elementId =  action.elementId;
       currentAction.elementName =  action.elementName;
       currentAction.companyShortName =  action.elementCompanyShortName;
+      currentAction.elementCompanyId = action.elementCompanyId;
       this.actionsEvent.push(currentAction); 
     }); 
   }
