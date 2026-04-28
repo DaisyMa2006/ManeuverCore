@@ -204,7 +204,7 @@
                                                 *ngIf="dataConsignment.consignmentImpact.recele; else templateNameOne"
                                                 (click)="redirectToRecele(dataConsignment)">
                                                 <a class="a-color"
-                                                    href="/recele/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{dateConsult | replace:'/':'-'}}/{{'null'}}"
+                                                    href="/panel-recele/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{dateConsult | replace:'/':'-'}}/{{'null'}}"
                                                     target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
                                             </div>
                                             <ng-template id="templateManeuvers3" #templateNameOne>
