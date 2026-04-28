@@ -321,8 +321,8 @@ export default class additionalFieldsUtils {
     if(typeCause == 'Causa Cambio Operativo Maniobra'){
       fields.forEach(item => {
         if(item.description == 'Evento'){
-          item.description = 'Evento no programado';
-          item.value = 'Evento no programado';
+          item.description = 'Evento';
+          item.value = 'Evento';
         }
       });
     }
