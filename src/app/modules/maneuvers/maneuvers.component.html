@@ -317,7 +317,7 @@
                                     *ngIf="data.consignmentImpact.recele; else templateNameOne"
                                     [ngClass]="data.receleError ? 'circleRed' : ''">
                                     <a [ngClass]="data.receleError ? 'a-circleRed' : 'a-color'"
-                                        href="/recele/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{date | replace:'/':'-'}}/{{'null'}}"
+                                        href="/panel-recele/{{'maneuvers'}}/{{data.consignmentImpact.receleConsecutiveByDate}}/{{date | replace:'/':'-'}}/{{'null'}}"
                                         target="_blank"><strong>{{data.consignmentImpact.receleConsecutiveByDate}}</strong></a>
                                 </div>
                                 <ng-template #templateNameOne>
