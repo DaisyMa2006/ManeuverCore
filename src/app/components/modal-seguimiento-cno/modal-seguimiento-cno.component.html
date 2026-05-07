@@ -87,4 +87,7 @@
 <app-modal-events-masters #modalEventsMaster
                           (addingEvents)='setElementsInGrid($event, "events")'></app-modal-events-masters>
 <app-modal-elements-master #modalElementsMaster
-                           (addingElements)='setElementsInGrid($event, "elements")'></app-modal-elements-master>
+                          (addingElements)='setElementsInGrid($event, "elements")'></app-modal-elements-master>
+<app-modal-elements-sdl [agentList]="agents" #modalElementsSdl
+                        [existingElements]="dataElementMaster"
+                        (addingElements)='setElementsInGrid($event, "elements")'></app-modal-elements-sdl>

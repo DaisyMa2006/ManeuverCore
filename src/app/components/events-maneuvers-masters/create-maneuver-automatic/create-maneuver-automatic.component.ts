@@ -271,9 +271,8 @@ export class CreateManeuverAutomaticComponent implements OnInit {
   onChangeOccurrenceTime(event, actionId) {
     let indexAction = this.actionsEvent.findIndex(itemAction => itemAction.id == actionId);
     this.actionsEvent[indexAction].occurrenceTime = !this.utilities.isNullOrUndefined(event) ? moment(event).format("MM/DD/YYYY HH:mm") : null;
-    if(this.actionsEvent[indexAction].withPriorAuthorization || this.actionsEvent[indexAction].causeOperationalId == this.eventCause || 
-      this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC || 
-      this.utilities.isNullOrUndefined(this.actionsEvent[indexAction].instructionTime)) {
+    if(this.actionsEvent[indexAction].withPriorAuthorization ||
+      this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC) {
         this.actionsEvent[indexAction].instructionTime = this.actionsEvent[indexAction].occurrenceTime;
     }
     if(this.actionsEvent[indexAction].actionType.typeId == this.actionCE || this.actionsEvent[indexAction].actionType.typeId == this.actionC ||

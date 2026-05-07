@@ -167,6 +167,7 @@ import { SeguimientoCnoComponent } from './components/events-maneuvers-masters/s
 import { ModalSeguimientoCnoComponent } from './components/modal-seguimiento-cno/modal-seguimiento-cno.component';
 import { ModalEventsMastersComponent } from './components/modal-events-masters/modal-events-masters.component';
 import { ModalElementsMasterComponent } from './components/modal-elements-master/modal-elements-master.component';
+import { ModalElementsSdlComponent } from './components/modal-elements-sdl/modal-elements-sdl.component'
 import {ElementsServiceEvent} from './events/elements.service.event';
 import { ManagementTimeEventComponent } from './components/events-maneuvers-masters/management-time-event/management-time-event.component';
 
@@ -265,6 +266,7 @@ import { ManagementTimeEventComponent } from './components/events-maneuvers-mast
     ModalSeguimientoCnoComponent,
     ModalEventsMastersComponent,
     ModalElementsMasterComponent,
+    ModalElementsSdlComponent,
     ManagementTimeEventComponent,
   ],
   entryComponents: [

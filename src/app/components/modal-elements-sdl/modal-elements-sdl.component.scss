@@ -1,0 +1,30 @@
+.classManual {
+    width:100%;
+}
+
+::ng-deep .e-grid .e-filterbarcell:last-child .e-input-group {
+  border-bottom: none !important;
+}
+
+::ng-deep .e-grid .e-filterbarcell:last-child input {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.shadow-soft {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
