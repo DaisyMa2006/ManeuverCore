@@ -68,6 +68,7 @@ export class CreateEventMasterComponent implements OnInit {
   defaultAgent: string = '';
   defaultStatus: string = '';
   valueDescription: string = '';
+  descriptionCharCount: number = 0;
   defaultCause: string = '';
   classificationList: { id:string; value: string; }[];
   defaultClassification: string = '';
@@ -154,6 +155,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
     this.clearEnsRecords(this.showEnsGrid);
     this.valueDescription = dataEditEvent.description;
+    this.descriptionCharCount = this.valueDescription ? this.valueDescription.length : 0;
     this.defaultCause = dataEditEvent.causeTypeId;
     this.defaultClassification = dataEditEvent.cndClassificationId;
     this.checkDNA = dataEditEvent.masterEventAditionalInfo.hasDNA;
@@ -225,6 +227,10 @@ export class CreateEventMasterComponent implements OnInit {
   onChangeDescription(event) {
     this.valueDescription = event.target.value;
     this.descriptionMessage = '';
+  }
+
+  onInputDescription(event) {
+    this.descriptionCharCount = event.target.value.length;
   }
 
   onChangeCause(event) {
@@ -443,6 +449,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.defaultAgent = this.loginAgent;
     this.defaultStatus = environment.statusForEventMaster.created;
     this.valueDescription = '';
+    this.descriptionCharCount = 0;
     this.defaultCause = '';
     this.classificationList = [];
     this.defaultClassification = '';

@@ -48,9 +48,12 @@
                     <div class="col-md-12 col-sm-12">
                         <label class="title">Descripción <span class="sio-required">*</span></label>
                         <textarea id="recommendation" placeholder="Ingrese descripción." [value]="valueDescription"
-                            (change)="onChangeDescription($event)" class="mb-2 form-control form-control-sm sio-textarea"
-                            rows="2" maxlength="300" [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO || !visualise"></textarea>
-                        <span class="m-1 sio-message-error" *ngIf="descriptionMessage != ''">{{ descriptionMessage }}</span>
+                            (input)="onInputDescription($event)" (change)="onChangeDescription($event)" class="mb-2 form-control form-control-sm sio-textarea"
+                            rows="2" maxlength="4000" [disabled]="!validated.EVM_CREAR_EVENTO_MAESTRO || !visualise"></textarea>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="m-1 sio-message-error" *ngIf="descriptionMessage != ''">{{ descriptionMessage }}</span>
+                            <span class="text-muted small">{{ descriptionCharCount }} / 4000</span>
+                        </div>
                     </div>
                 </div>
                 <div class="row m-0">
