@@ -207,8 +207,8 @@ export class WindowNewEvent implements OnInit {
   // Carga listado de acciones por defecto
   loadEnableDeafult() {
     this.actionsEvents = environment.type_values.actionsTemporary
-      .filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' &&
-        action.id != '76f5245a-adee-41f6-8b00-48025705bb5e' && action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
+      .filter(action => action.id != 'a60d8e88-feda-4bee-b7a3-a7e212ec40ad' && action.id != '322bd6a7-ac69-46e2-8fdd-720a187af3c6' && 
+        action.id != '0d30900e-b6aa-4e9a-a242-2643ac29ca5e');
     this.actionsEvents.unshift(environment.type_values.actionShot);
   }
 
@@ -640,7 +640,7 @@ export class WindowNewEvent implements OnInit {
   //define tipos de acciones al momento de crear acciones
   defineActionsForEvent(element) {
     let actions = [];
-    if (!element.typeId.toUpperCase().includes('BAHIA')) {
+    if (!element.typeId.toUpperCase().includes('BAHIA') && !element.typeId.toUpperCase().includes('DERIVACIÓN') && !element.typeId.toUpperCase().includes('BARRAEQUIVALENTE') && !element.typeId.toUpperCase().includes('SEGMENTOBARRA')) {
       actions.push({action: environment.type_values.actionsTemporary[3].id, validatedTypeElement: false});
       actions.push({action: environment.type_values.actionsTemporary[7].id, validatedTypeElement: false});
     } else {
@@ -651,6 +651,8 @@ export class WindowNewEvent implements OnInit {
       actions.push({action: environment.type_values.actionsTemporary[8].id, validatedTypeElement: true});
     }
     return actions;
+    
+    
   }
 
   //setea informacion al modelo de acciones desde creacion de eventos
@@ -720,6 +722,7 @@ export class WindowNewEvent implements OnInit {
     for (let i = 0; i < cant; i++) {
       this.addNewActionsInEventSelected(this.event);
     }
+    
   }
 
   //Agrega una accion temporal
@@ -1186,7 +1189,7 @@ export class WindowNewEvent implements OnInit {
     arrayActions[0].errorElement = arrayActions[1].errorElement = (isNullOrUndefined(arrayActions[0].elementId) && isNullOrUndefined(arrayActions[1].elementId));
     //Valida tipo de elemento para definir accion por defecto
     let validatedString = event.itemData.typeId.toUpperCase();
-    if (!validatedString.includes('BAHIA')) {
+    if (!validatedString.includes('BAHIA') && (!validatedString.includes('DERIVACIÓN')) && (!validatedString.includes('BARRAEQUIVALENTE')) && (!validatedString.includes('SEGMENTOBARRA'))) {
       arrayActions[0].available = arrayActions[0].unavailable = arrayActions[0].operative = arrayActions[1].available = arrayActions[1].unavailable = arrayActions[1].operative = null;
       arrayActions[0].actionTypeId = environment.type_values.actionsTemporary[3].id;
       arrayActions[1].validatedTypeElement = arrayActions[0].validatedTypeElement = false;
