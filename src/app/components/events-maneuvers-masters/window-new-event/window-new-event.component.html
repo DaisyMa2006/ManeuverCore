@@ -38,7 +38,7 @@
             <div class="col-3">
               <span class="label"><strong>Descripción</strong></span><br>
               <ejs-textbox #descriptionTexBox [multiline]='false' placeholder='Descripción'
-                           maxlength='200' (input)='descriptionHandler($event)' [value]='event.description'>
+                           maxlength='4000' (input)='descriptionHandler($event)' [value]='event.description'>
               </ejs-textbox>
             </div>
             <div class="col-1-special pointer">
@@ -343,7 +343,7 @@
                                 <span class="label"><strong>Observaciones</strong></span><br>
                                 <ejs-textbox cssClass="e-input e-small" placeholder="Ingresar Observaciones" [enabled]='true'
                                              [value]='detail.description' (input)='onChangeDescription($event, actionDetail)'
-                                             maxlength='30'>
+                                             maxlength='4000'>
                                 </ejs-textbox>
                               </div>
                               <div class="col-md-2-event-actions">
