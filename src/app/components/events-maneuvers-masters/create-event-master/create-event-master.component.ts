@@ -68,6 +68,7 @@ export class CreateEventMasterComponent implements OnInit {
   defaultAgent: string = '';
   defaultStatus: string = '';
   valueDescription: string = '';
+  descriptionCharCount: number = 0;
   defaultCause: string = '';
   classificationList: { id:string; value: string; }[];
   defaultClassification: string = '';
@@ -154,6 +155,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.showEnsGrid = this.defaultStatus == environment.statusForEventMaster.validated;
     this.clearEnsRecords(this.showEnsGrid);
     this.valueDescription = dataEditEvent.description;
+    this.descriptionCharCount = this.valueDescription ? this.valueDescription.length : 0;
     this.defaultCause = dataEditEvent.causeTypeId;
     this.defaultClassification = dataEditEvent.cndClassificationId;
     this.checkDNA = dataEditEvent.masterEventAditionalInfo.hasDNA;
@@ -222,9 +224,18 @@ export class CreateEventMasterComponent implements OnInit {
     this.defaultStatus = event.itemData.id;
   }
 
+  private readonly WAF_FORBIDDEN_CHARS_REGEX = /[<>"'`;|]/;
+  private readonly WAF_FORBIDDEN_CHARS_MESSAGE = "El campo Descripción contiene caracteres no permitidos. Evite el uso de: < > \" ' ; ` |";
+
   onChangeDescription(event) {
     this.valueDescription = event.target.value;
-    this.descriptionMessage = '';
+    this.descriptionMessage = this.WAF_FORBIDDEN_CHARS_REGEX.test(this.valueDescription)
+      ? this.WAF_FORBIDDEN_CHARS_MESSAGE
+      : '';
+  }
+
+  onInputDescription(event) {
+    this.descriptionCharCount = event.target.value.length;
   }
 
   onChangeCause(event) {
@@ -303,7 +314,11 @@ export class CreateEventMasterComponent implements OnInit {
     this.startDateMessage = (this.utilities.isNullOrUndefined(this.startDateEvent)) ? 'La Fecha/Hora inicio es obligatoria.' : '';
     this.endDateMessage = this.endDateMessage != '' ? this.endDateMessage : '';
     this.agentMessage = (this.utilities.isNullOrUndefined(this.defaultAgent) || this.defaultAgent == '') ? 'El campo Agente es obligatorio.' : '';
-    this.descriptionMessage = (this.utilities.isNullOrUndefined(this.valueDescription) || this.valueDescription == '') ? 'El campo Descripción es obligatorio.' : '';
+    this.descriptionMessage = (this.utilities.isNullOrUndefined(this.valueDescription) || this.valueDescription == '')
+      ? 'El campo Descripción es obligatorio.'
+      : this.WAF_FORBIDDEN_CHARS_REGEX.test(this.valueDescription)
+        ? this.WAF_FORBIDDEN_CHARS_MESSAGE
+        : '';
     this.causeMessage = (this.utilities.isNullOrUndefined(this.defaultCause) || this.defaultCause == '') ? 'El campo Causa es obligatorio.' : '';
     this.classificationMessage = (this.utilities.isNullOrUndefined(this.defaultClassification) || this.defaultClassification == '') ? 'El campo Clasificación es obligatorio.' : '';
     this.checksMessage = !this.checkENS && !this.checkCNO ? 'Debe seleccionar alguna de las opciones anteriores.' : '';
@@ -443,6 +458,7 @@ export class CreateEventMasterComponent implements OnInit {
     this.defaultAgent = this.loginAgent;
     this.defaultStatus = environment.statusForEventMaster.created;
     this.valueDescription = '';
+    this.descriptionCharCount = 0;
     this.defaultCause = '';
     this.classificationList = [];
     this.defaultClassification = '';
