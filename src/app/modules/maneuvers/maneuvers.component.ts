@@ -906,7 +906,7 @@ export class ManeuversComponent implements OnInit, AfterViewInit {
     this.model.StatusChangeDate = data.statusChangeDate;
     this.updateDateService = this.model.UpdateDate = data.updateDate;
     this.model.UpdateRealDate = data.updateRealDate;
-    this.statusCauseValue = this.utilities.isNullOrUndefined(ConsignmentSelected.causeStatusChangeId) || ConsignmentSelected.causeStatusChangeId == '00000000-0000-0000-0000-000000000000' ? environment.defaultstatusCauseConsignment : ConsignmentSelected.causeStatusChangeId;
+    this.statusCauseValue = environment.defaultstatusCauseConsignment;
     this.model.CauseStatusChangeId = this.statusCauseValue;
     this.dateChangeValue = new Date();
     this.timeValid(this.dateChangeValue.getTime(), new Date(this.model.UpdateDate));
