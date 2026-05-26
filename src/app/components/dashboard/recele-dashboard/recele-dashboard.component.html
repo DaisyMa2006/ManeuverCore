@@ -171,6 +171,78 @@
             </div>
           </ng-template>
         </e-column>
+        <e-column field='transferDna' headerText='Traslado de Carga - DNA' width='15'>
+          <ng-template #template let-recommendationsForDay>
+            <div *ngIf="recommendationsForDay.transferDna.circle === 'C. Blanco'" class="divCircle">
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" ></em>
+            </div>
+            <div *ngIf="recommendationsForDay.transferDna.circle === 'C. Blanco F. Derecha'" class="divCircle">
+              <em class="sio-icon ico-periodo-siguiente" ></em>
+            </div>
+            <div *ngIf="recommendationsForDay.transferDna.circle === 'C. Blanco Slash'" class="divCircle">
+              <em class="sio-icon ico-calculo-fallado" ></em>
+            </div>
+
+            <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
+              (click)="getDataReceleModal(recommendationsForDay.transferDna.recommendations)">
+              <div *ngIf="recommendationsForDay.transferDna.circle === 'C. G. Claro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.transferDna.circle === 'C. G. Claro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.transferDna.circle === 'C. G. Claro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" ></em>
+              </div>
+
+              <div *ngIf="recommendationsForDay.transferDna.circle === 'C. G. Oscuro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.transferDna.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.transferDna.circle === 'C. G. Oscuro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" ></em>
+              </div>
+            </div>
+          </ng-template>
+        </e-column>
+        <e-column field='dna' headerText='DNA' width='10'>
+          <ng-template #template let-recommendationsForDay>
+            <div *ngIf="recommendationsForDay.dna.circle === 'C. Blanco'" class="divCircle">
+              <em class="sio-icon ico-recomendacion-violacion colorWhite" ></em>
+            </div>
+            <div *ngIf="recommendationsForDay.dna.circle === 'C. Blanco F. Derecha'" class="divCircle">
+              <em class="sio-icon ico-periodo-siguiente" ></em>
+            </div>
+            <div *ngIf="recommendationsForDay.dna.circle === 'C. Blanco Slash'" class="divCircle">
+              <em class="sio-icon ico-calculo-fallado" ></em>
+            </div>
+
+            <div data-toggle="modal" data-target="#recommendationsModal" class="ponter"
+              (click)="getDataReceleModal(recommendationsForDay.dna.recommendations)">
+              <div *ngIf="recommendationsForDay.dna.circle === 'C. G. Claro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayClear" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.dna.circle === 'C. G. Claro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayClear" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.dna.circle === 'C. G. Claro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayClear" ></em>
+              </div>
+
+              <div *ngIf="recommendationsForDay.dna.circle === 'C. G. Oscuro'" class="divCircle">
+                <em class="sio-icon ico-recomendacion-violacion colorGrayDark" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.dna.circle === 'C. G. Oscuro F. Derecha'" class="divCircle">
+                <em class="sio-icon ico-periodo-siguiente colorGrayDark" ></em>
+              </div>
+              <div *ngIf="recommendationsForDay.dna.circle === 'C. G. Oscuro Slash'" class="divCircle">
+                <em class="sio-icon ico-calculo-fallado colorGrayDark" ></em>
+              </div>
+            </div>
+          </ng-template>
+        </e-column>
       </e-columns>
     </ejs-grid>
   </div>

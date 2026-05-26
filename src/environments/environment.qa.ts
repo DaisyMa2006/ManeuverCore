@@ -935,6 +935,8 @@ export const environment = {
   receleCategoryGeneration: 'PLANTA /  MW / UNIDADES',
   receleCategoryTension: 'TENSIONES',
   receleCategoryTopology: 'RECONFIGURACIONES',
+  receleCategoryTransferDna: 'TRASLADO DE CARGA - DEMANDA NO ANTENDIDA  (MW)',
+  receleCategoryDna: 'DEMANDAS NO ATENDIDAS (MW)',
 
   statusEventInAction: 'eca63cb3-0f3d-43b8-a388-8851766ceef6',
   statusEventInCreated: '47c1e6db-6432-4f07-a415-933094b8fb25',

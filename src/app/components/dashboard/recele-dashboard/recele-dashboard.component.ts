@@ -110,6 +110,8 @@ export class ReceleDashboardComponent implements OnInit {
       let generation = { 'circle': '', 'recommendations': '' };
       let tension = { 'circle': '', 'recommendations': '' };
       let topology = { 'circle': '', 'recommendations': '' };
+      let transferDna = { 'circle': '', 'recommendations': '' };
+      let dna = { 'circle': '', 'recommendations': '' };
       let consignmentConsecutives: Array<any> = [];
       let consignments: string = '';
       let elementNAme: string = '';
@@ -154,6 +156,14 @@ export class ReceleDashboardComponent implements OnInit {
             topology.circle = this.setDataGroupsrecomendations(category.values);
             topology.recommendations = category.values;
             break;
+          case environment.receleCategoryTransferDna:
+            transferDna.circle = this.setDataGroupsrecomendations(category.values);
+            transferDna.recommendations = category.values;
+            break;
+          case environment.receleCategoryDna:
+            dna.circle = this.setDataGroupsrecomendations(category.values);
+            dna.recommendations = category.values;
+            break;
         }
       });
       
@@ -169,6 +179,8 @@ export class ReceleDashboardComponent implements OnInit {
           'generation': { 'circle': !this.utilities.isNullOrUndefined(generation.circle) && generation.circle != '' ? generation.circle : 'C. Blanco', 'recommendations': generation.recommendations },
           'tension': { 'circle': !this.utilities.isNullOrUndefined(tension.circle) && tension.circle != '' ? tension.circle : 'C. Blanco', 'recommendations': tension.recommendations },
           'topology': { 'circle': !this.utilities.isNullOrUndefined(topology.circle) && topology.circle != '' ? topology.circle : 'C. Blanco', 'recommendations': topology.recommendations },
+          'transferDna': { 'circle': !this.utilities.isNullOrUndefined(transferDna.circle) && transferDna.circle != '' ? transferDna.circle : 'C. Blanco', 'recommendations': transferDna.recommendations },
+          'dna': { 'circle': !this.utilities.isNullOrUndefined(dna.circle) && dna.circle != '' ? dna.circle : 'C. Blanco', 'recommendations': dna.recommendations },
           'errorFlagPI': this.errorFlagPI
         });
       }
