@@ -18,7 +18,7 @@ export class TypeValuesControllerService {
     typeValuesFilter(name: string): any {
         let typeValues = JSON.parse(localStorage.getItem("typeValues"));
         let typesFilter: any[] = typeValues.filter(type => type.name == name);
-        return typesFilter[0].typeValues;
+        return typesFilter[0].typeValues.sort((a, b) => a.order - b.order);
     }
 
 }

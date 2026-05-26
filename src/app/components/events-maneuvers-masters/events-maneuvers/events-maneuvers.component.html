@@ -139,7 +139,7 @@
                         <div class="col-md-2-event-actions pr-1 mr-1"
                              [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                           <div class="row"
-                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a' && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe'">
+                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a' && detail.actionTypeId != '87e90e50-a912-4e3d-967d-001b3cf5f9fe' && detail.actionTypeId != '2fa2bee7-1338-48c4-a170-3ce876abc9c7'">
                             <div id="eventInstrutionId">
                               <span class="label"><strong>Instrucción</strong></span><br>
                               <datetimekendo #instruction class="datetime time" [defaultTab]="'time'"
@@ -180,7 +180,7 @@
                         </div>
                         <div class="col-md-2-event-actions">
                           <div class="row"
-                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
                             <div id="eventConfirmationId">
                               <span class="label"><strong>Confirmación</strong></span><br>
                               <datetimekendo #confirmation class="datetime time" [defaultTab]="'time'"
@@ -267,7 +267,7 @@
                         <div class="col-md-2-event-actions-two"
                              [ngClass]="detail.withPriorAuthorization ? 'hide-div' : ''">
                           <div class="row"
-                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a' && detail.actionTypeId != '2fa2bee7-1338-48c4-a170-3ce876abc9c7'">
                             <div id="divEventInstructionIdTwo">
                               <span class="label"><strong>Instrucción</strong></span><br>
                               <datetimekendo id="kendoInstructionTwo" #instructionTwo class="datetime time"
@@ -309,7 +309,7 @@
                         </div>
                         <div class="col-md-2-event-actions-two">
                           <div class="row"
-                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined && detail.actionTypeId != '6adc442e-27ac-4ea0-9d50-c254a01c507f' && detail.actionTypeId != 'c706edba-da80-4e40-ba77-977e47143e4a'">
+                               *ngIf="detail.actionTypeId != null && detail.actionTypeId != undefined">
                             <div id="divEventConfirmationIdTwo">
                               <span class="label"><strong>Confirmación</strong></span><br>
                               <datetimekendo id="kendoConfirmationTwo" #confirmationTwo class="datetime time"
