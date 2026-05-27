@@ -94,21 +94,15 @@ export class InitConsignmentImpactComponent implements OnInit {
           }
         } else {
           if (!c.consignmentImpact.operativeImpact) {
-            const currentDateMoment = moment(this.date, "DD/MM/YYYY");
-            const dayInRange = currentDateMoment.isBetween(
-              moment(c.scheduledStartDate).startOf('day'),
-              moment(c.scheduledEndDate).endOf('day'),
-              'day',
-              '[]'
-            );
-            const hasApplicableAffectation = (c.affectations || []).some(aff => {
+            const needsStartDate = scheduledStartDate == this.date && this.utilities.isNullOrUndefined(c.realStartDate);
+            const needsEndDate = scheduledEndDate == this.date && this.utilities.isNullOrUndefined(c.realEndDate);
+            const hasAffectationsForDate = (c.affectations || []).some(aff => {
               const affStart = moment(aff.scheduledStartDate).format("DD/MM/YYYY");
               const affEnd = moment(aff.scheduledEndDate).format("DD/MM/YYYY");
-              const startApplies = affStart == this.date && this.utilities.isNullOrUndefined(aff.realStartDate);
-              const endApplies = affEnd == this.date && this.utilities.isNullOrUndefined(aff.realEndDate);
-              return startApplies || endApplies;
+              return (affStart == this.date && this.utilities.isNullOrUndefined(aff.realStartDate)) ||
+                     (affEnd == this.date && this.utilities.isNullOrUndefined(aff.realEndDate));
             });
-            if (dayInRange && hasApplicableAffectation) {
+            if (needsStartDate || needsEndDate || hasAffectationsForDate) {
               this.defineObjectAffectation(c);
               return this.defineObjectConsignmetWithImpact(c, scheduledStartDate, scheduledEndDate);
             }
@@ -150,12 +144,7 @@ export class InitConsignmentImpactComponent implements OnInit {
         jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealStartDate;
       if(!this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]))
         jsonObjectReturn[ "NewStatusId"] = environment.statusConsignmentWithRealEndDate;
-      const hasAnyDateChange = !this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"])
-        || !this.utilities.isNullOrUndefined(jsonObjectReturn["RealEndDate"]);
-      const hasAffectationsForDay = this.dataAffetationsFiltered.some(
-        (aff: any) => aff.consignmentId === consginment.id || aff.consignmentId === consginment.consecutive
-      );
-      if (!hasAnyDateChange && !hasAffectationsForDay)
+      if(this.utilities.isNullOrUndefined(consginment.realStartDate) && this.utilities.isNullOrUndefined(jsonObjectReturn["RealStartDate"]))
         return;
       return jsonObjectReturn;
     }
