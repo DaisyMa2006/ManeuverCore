@@ -96,7 +96,13 @@ export class InitConsignmentImpactComponent implements OnInit {
           if (!c.consignmentImpact.operativeImpact) {
             const needsStartDate = scheduledStartDate == this.date && this.utilities.isNullOrUndefined(c.realStartDate);
             const needsEndDate = scheduledEndDate == this.date && this.utilities.isNullOrUndefined(c.realEndDate);
-            if (needsStartDate || needsEndDate) {
+            const hasAffectationsForDate = (c.affectations || []).some(aff => {
+              const affStart = moment(aff.scheduledStartDate).format("DD/MM/YYYY");
+              const affEnd = moment(aff.scheduledEndDate).format("DD/MM/YYYY");
+              return (affStart == this.date && this.utilities.isNullOrUndefined(aff.realStartDate)) ||
+                     (affEnd == this.date && this.utilities.isNullOrUndefined(aff.realEndDate));
+            });
+            if (needsStartDate || needsEndDate || hasAffectationsForDate) {
               this.defineObjectAffectation(c);
               return this.defineObjectConsignmetWithImpact(c, scheduledStartDate, scheduledEndDate);
             }
