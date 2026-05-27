@@ -185,6 +185,30 @@ export const environment = {
                 typeId: "e0f66166-36fb-48c0-a264-6b1b2f0c4dfe",
                 value: "Verificación",
                 description: "Verificación"
+            }, 
+            {
+                id: "2fa2bee7-1338-48c4-a170-3ce876abc9c7",
+                typeId: "9303ce99-f32b-47e7-99b8-d233e17e21fb",
+                value: "Cambio disponibilidad",
+                description: "Cambio disponibilidad"
+            },
+            {
+                id: "875803bf-ef39-7f65-e82a-9e5328b3d5c3",
+                typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+                value: "Gen MAX",
+                description: "Gen MAX"
+            },
+            {
+                id : "8925bb64-54ae-13f6-0058-53cea972e8c5",
+                typeId : "e8416b20-b71b-4025-b67a-375188f48353",
+                value : "Gen MIN",
+                description : "Gen MIN"
+            },
+            {
+                id: "76f5245a-adee-41f6-8b00-48025705bb5e",
+                typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+                value: "Cambio de barra",
+                description: "Cambio de barra"
             }
         ],
         actionsTemporary: [
@@ -241,7 +265,50 @@ export const environment = {
                 typeId: "e8416b20-b71b-4025-b67a-375188f48353",
                 value: "Cerrar",
                 description: "Cerrar"
+            },
+            {
+                id: "875803bf-ef39-7f65-e82a-9e5328b3d5c3",
+                typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+                value: "Gen MAX",
+                description: "Gen MAX"
+            },
+            {
+                id : "8925bb64-54ae-13f6-0058-53cea972e8c5",
+                typeId : "e8416b20-b71b-4025-b67a-375188f48353",
+                value : "Gen MIN",
+                description : "Gen MIN"
+            },
+            {
+                id: "76f5245a-adee-41f6-8b00-48025705bb5e",
+                typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+                value: "Cambio de barra",
+                description: "Cambio de barra"
+            },
+            {
+                id: "0463fa16-9e5d-4cc7-a693-ed0919515cbe",
+                typeId: "88c69da7-7be0-40a1-ad50-489b3c113ca3",
+                value: "Habilitar",
+                description: "Habilitar"
+            },
+            {
+                id: "56456739-b252-42cc-9682-f770ace7126d",
+                typeId: "88c69da7-7be0-40a1-ad50-489b3c113ca3",
+                value: "Deshabilitar",
+                description: "Deshabilitar"
+            },
+            {
+                id: "e5cbce05-95b8-408a-bc69-5f630a1f1907",
+                typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+                value: "Inicio DNA",
+                description: "Inicio DNA"
+            },
+            {
+                id: "23e99f1a-739b-489c-8082-fdc30a7c1173",
+                typeId: "e8416b20-b71b-4025-b67a-375188f48353",
+                value: "Finaliza DNA",
+                description: "Finaliza DNA"
             }
+            
         ],
         actionShot: {
             id: "87e90e50-a912-4e3d-967d-001b3cf5f9fe",
